@@ -1,0 +1,79 @@
+name: Compact observation ablation
+
+# Finishes the compact tactician observation ablation on the Messages API: every compaction
+# rewrite on its own, on the own-turn priority decisions the OpenRouter pass did not reach
+# (docs/reviews/compact-ablation-2026-11-29 on the tooling ref). Manual only; it spends money.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit or branch that holds packages/server/src/cli/compact-ab.ts
+        required: true
+        default: 308ebc7c36860363934c52f8bad40229e95cf53d
+        type: string
+
+permissions:
+  contents: read
+
+# One run at a time, so two runs can never spend two caps.
+concurrency:
+  group: compact-ablation
+  cancel-in-progress: false
+
+jobs:
+  ablation:
+    name: AI / Compact observation ablation
+    runs-on: ubuntu-latest
+    # The spend cap bounds API cost; this bounds runner minutes.
+    timeout-minutes: 60
+    env:
+      OUT: ${{ github.workspace }}/compact-ablation-output
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - name: Collect the decision points (offline, free)
+        shell: bash
+        run: |
+          mkdir -p "$OUT"
+          bun run packages/server/src/cli/compact-ab.ts collect --out "$OUT/points.jsonl" --games 6 --target 700 \
+            2>&1 | grep -v '⚠' | tee "$OUT/collect.log"
+      - name: Check every arm's prompt rebuilds exactly (free)
+        run: bun run packages/server/src/cli/compact-ab.ts check --points "$OUT/points.jsonl"
+      - name: Ask Haiku 5.5 on the Messages API, capped at $2 in code
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        # --skip fails before any call if a finished point is not among the points collected here.
+        # --max-usd is fixed: compact-ab stops starting points once spend plus a reserve for the
+        # points in flight reaches it, and refuses any request past it.
+        run: |
+          bun run packages/server/src/cli/compact-ab.ts ablate --in-run-baseline --via anthropic \
+            --own-priority --points "$OUT/points.jsonl" \
+            --skip docs/reviews/compact-ablation-2026-11-29/finished-points.txt \
+            --out "$OUT/ablation-anthropic.jsonl" --max-usd 2 --reserve-usd 0.02 --concurrency 8 \
+            2>&1 | tee "$OUT/ablate.log"
+      - name: Report
+        if: always()
+        shell: bash
+        run: |
+          if [ -s "$OUT/ablation-anthropic.jsonl" ]; then
+            bun run packages/server/src/cli/compact-ab.ts ablation-report --points "$OUT/points.jsonl" \
+              --answers "$OUT/ablation-anthropic.jsonl" | tee "$OUT/report.md"
+            { echo '## Compact observation ablation (Messages API)'; echo; echo '```'; cat "$OUT/report.md"; echo; tail -3 "$OUT/ablate.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-ablation-${{ github.run_id }}
+          # The points are left out: 22 MB, and the collect step rebuilds them exactly.
+          path: |
+            compact-ablation-output/*.log
+            compact-ablation-output/*.md
+            compact-ablation-output/ablation-anthropic.jsonl
+          if-no-files-found: error
+          retention-days: 30
