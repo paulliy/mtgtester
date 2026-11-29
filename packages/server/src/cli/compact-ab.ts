@@ -39,6 +39,8 @@ import {
 } from '../ai';
 import type { AiClient } from '../ai/client';
 import type { AiPrompt } from '../ai/context';
+import { estimateCostUsd } from '../ai/pricing';
+import { tableAiConfig } from '../ai/table-config';
 import {
   compactObservationPrimer,
   compactTacticianPayload,
@@ -207,8 +209,10 @@ async function collect(argv: string[]): Promise<void> {
   const out = arg(argv, '--out') ?? 'compact-ab-points.jsonl';
   const games = Number(arg(argv, '--games') ?? 6);
   const target = Number(arg(argv, '--target') ?? 700);
-  // The configuration of the paid arm. The offline clients answer, so the key is never used.
-  const base = tableSeatsOnOpenRouter(loadAiConfig(process.env));
+  // The table seats, laid out as the OpenRouter arm sends them. Built from an empty environment so
+  // the points are the same wherever they are collected; the offline clients answer, so no key is
+  // used. The Messages API arm sends these same prompts.
+  const base = tableSeatsOnOpenRouter(loadAiConfig({}));
   const all: DecisionPoint[] = [];
   for (let g = 1; g <= games; g++) {
     const points = await collectGame(`compact-ab-${g}`, base);
@@ -286,15 +290,29 @@ const NONE: Required<CompactObservationOptions> = {
   graveyardNames: false,
 };
 
+const SINGLE_REWRITE_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = Object.fromEntries(
+  Object.entries(ONLY).map(([name, only]) => [
+    name,
+    (p: DecisionPoint) => variantPrompt(p.full, { ...NONE, ...only }),
+  ]),
+);
+
 /** Ablation arms: a fresh full call (drift check), then each rewrite on its own. */
 export const ABLATION_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = {
   full3: (p) => p.full,
-  ...Object.fromEntries(
-    Object.entries(ONLY).map(([name, only]) => [
-      name,
-      (p: DecisionPoint) => variantPrompt(p.full, { ...NONE, ...only }),
-    ]),
-  ),
+  ...SINGLE_REWRITE_ARMS,
+};
+
+/**
+ * Ablation arms with their own baseline (`--in-run-baseline`), for a run on another road to the
+ * model, whose answers must not be compared with the A/B's: two full calls, each rewrite on its
+ * own, then all of them.
+ */
+export const IN_RUN_ABLATION_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = {
+  full1: (p) => p.full,
+  full2: (p) => p.full,
+  ...SINGLE_REWRITE_ARMS,
+  compact: (p) => p.compact,
 };
 
 const AB_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = {
@@ -304,7 +322,11 @@ const AB_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = {
 };
 
 async function ask(argv: string[], ablate = false): Promise<void> {
-  const arms = ablate ? ABLATION_ARMS : AB_ARMS;
+  const arms = !ablate
+    ? AB_ARMS
+    : argv.includes('--in-run-baseline')
+      ? IN_RUN_ABLATION_ARMS
+      : ABLATION_ARMS;
   const pointsPath = arg(argv, '--points') ?? 'compact-ab-points.jsonl';
   const out = arg(argv, '--out') ?? 'compact-ab-answers.jsonl';
   const maxUsd = Number(arg(argv, '--max-usd') ?? 2);
@@ -313,13 +335,38 @@ async function ask(argv: string[], ablate = false): Promise<void> {
   const reservePerPoint = Number(arg(argv, '--reserve-usd') ?? 0.01);
   // `--own-priority`: only own-turn priority decisions with a spell or ability on the menu.
   const ownPriority = argv.includes('--own-priority');
-  const points = readFileSync(pointsPath, 'utf8')
+  let points = readFileSync(pointsPath, 'utf8')
     .split('\n')
     .filter((l) => l.trim() !== '')
     .map((l) => JSON.parse(l) as DecisionPoint)
     .filter((p) => !ownPriority || (p.decisionType === 'priority' && p.ownTurn && p.canAct));
-  const base = tableSeatsOnOpenRouter(loadAiConfig(process.env));
-  if (!base.apiKey) throw new Error('No OpenRouter key in the environment');
+  // `--skip file`: point ids already answered, one per line. Every id must be among the points,
+  // which also proves the points were collected the same way as before.
+  const skipPath = arg(argv, '--skip');
+  if (skipPath !== undefined) {
+    const skip = new Set(
+      readFileSync(skipPath, 'utf8')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l !== ''),
+    );
+    const known = new Set(points.map((p) => p.id));
+    const missing = [...skip].filter((id) => !known.has(id));
+    if (missing.length > 0) {
+      throw new Error(`${missing.length} skipped ids are not among the points, e.g. ${missing[0]}`);
+    }
+    points = points.filter((p) => !skip.has(p.id));
+  }
+  // `--via anthropic`: the table's own road, the Messages API with ANTHROPIC_API_KEY. It reports
+  // tokens but no price, so each attempt is priced from `pricing.ts` to hold the cap.
+  const via = arg(argv, '--via') ?? 'openrouter';
+  if (via !== 'openrouter' && via !== 'anthropic')
+    throw new Error('--via must be openrouter or anthropic');
+  const base =
+    via === 'anthropic'
+      ? tableAiConfig(process.env['ANTHROPIC_API_KEY'] ?? '')
+      : tableSeatsOnOpenRouter(loadAiConfig(process.env));
+  if (!base.apiKey) throw new Error(`No ${via} key in the environment`);
   const budget: Budget = {
     maxUsd,
     maxCalls: points.length * Object.keys(arms).length * 2,
@@ -331,10 +378,16 @@ async function ask(argv: string[], ablate = false): Promise<void> {
     configForRole(base, 'tactician'),
     budgetedFetch(budget),
   );
-  // Every attempt's price, accepted or not, as OpenRouter reported it.
+  // Every attempt's price, accepted or not: as OpenRouter reported it, or from the price table
+  // for the Messages API.
   let unpriced = 0;
   client.setAttemptObserver((attempt) => {
-    if (typeof attempt.usage.costUsd === 'number') budget.spentUsd += attempt.usage.costUsd;
+    const cost =
+      attempt.usage.costUsd ??
+      (base.apiFormat === 'anthropic'
+        ? estimateCostUsd(attempt.requestedModel, attempt.usage)
+        : undefined);
+    if (typeof cost === 'number') budget.spentUsd += cost;
     else unpriced++;
   });
   writeFileSync(out, '');
@@ -369,6 +422,7 @@ async function ask(argv: string[], ablate = false): Promise<void> {
   let inFlight = 0;
   let finished = 0;
   let stopped = false;
+  let authFailed = false;
   const worker = async (): Promise<void> => {
     while (next < points.length) {
       if (budget.spentUsd + (inFlight + 1) * reservePerPoint >= maxUsd) {
@@ -381,6 +435,11 @@ async function ask(argv: string[], ablate = false): Promise<void> {
         const answers: AnswerLine[] = [];
         for (const arm of Object.keys(arms)) answers.push(await one(point, arm));
         appendFileSync(out, answers.map((a) => JSON.stringify(a)).join('\n') + '\n');
+        // A refused key fails every call the same way: stop instead of sending the rest.
+        if (answers.every((a) => !a.valid && /HTTP 40[13]\b/.test(a.error ?? ''))) {
+          authFailed = true;
+          next = points.length;
+        }
         finished++;
         if (finished % 25 === 0) {
           console.log(`${finished} points, $${budget.spentUsd.toFixed(4)} spent`);
@@ -397,6 +456,10 @@ async function ask(argv: string[], ablate = false): Promise<void> {
       `+$${settlement.settledUsd.toFixed(4)} settled for ${unpriced} unpriced attempts` +
       `${finished < points.length && (stopped || budget.capped) ? ' (stopped at the spend cap)' : ''}`,
   );
+  if (authFailed) {
+    console.error('The API refused the key (HTTP 401/403); stopped.');
+    process.exitCode = 1;
+  }
 }
 
 function sameAnswer(a: AnswerLine, b: AnswerLine): boolean {
@@ -535,8 +598,11 @@ function ablationReport(argv: string[]): void {
     readPoints(arg(argv, '--points') ?? 'compact-ab-points.jsonl').map((p) => [p.id, p]),
   );
   const byPoint = new Map<string, Record<string, AnswerLine>>();
-  for (const path of [arg(argv, '--answers'), arg(argv, '--ablation')]) {
-    if (path === undefined) throw new Error('--answers and --ablation are both required');
+  // `--ablation` is left out when the answers hold their own baseline (`--in-run-baseline`).
+  const answersPath = arg(argv, '--answers');
+  if (answersPath === undefined) throw new Error('--answers is required');
+  for (const path of [answersPath, arg(argv, '--ablation')]) {
+    if (path === undefined) continue;
     for (const line of readFileSync(path, 'utf8').split('\n')) {
       if (line.trim() === '') continue;
       const a = JSON.parse(line) as AnswerLine;
@@ -551,15 +617,18 @@ function ablationReport(argv: string[]): void {
       : `${a.actionId}:${JSON.stringify(a.targets ?? null)}`;
   };
   const arms = ['full2', ...Object.keys(ABLATION_ARMS), 'compact'];
+  const rewrites = Object.keys(SINGLE_REWRITE_ARMS);
   const stats = Object.fromEntries(
     arms.map((arm) => [arm, { n: 0, differ: 0, passVsAct: 0, actVsPass: 0, saved: 0, base: 0 }]),
   );
   for (const [id, answers] of byPoint) {
     const p = points.get(id);
     const { full1, full2, full3 } = answers;
-    // Only points the ablation answered, so every arm is measured on the same decisions.
-    if (p === undefined || full1?.valid !== true || full2?.valid !== true || full3?.valid !== true)
-      continue;
+    // A point the ablation answered: every arm is then measured on the same decisions. With an
+    // in-run baseline there is no full3, and token savings are measured against full1.
+    if (p === undefined || full1?.valid !== true || full2?.valid !== true) continue;
+    if (!rewrites.some((arm) => answers[arm]?.valid === true)) continue;
+    const reference = full3 ?? full1;
     for (const arm of arms) {
       const a = answers[arm];
       if (a?.valid !== true) continue;
@@ -572,9 +641,9 @@ function ablationReport(argv: string[]): void {
         if (mine === 'pass' && theirs !== 'pass') s.passVsAct++;
         if (mine !== 'pass' && theirs === 'pass') s.actVsPass++;
       }
-      if (full3?.promptTokens !== undefined && a.promptTokens !== undefined && arm !== 'full2') {
-        s.base += full3.promptTokens;
-        s.saved += full3.promptTokens - a.promptTokens;
+      if (reference.promptTokens !== undefined && a.promptTokens !== undefined && arm !== 'full2') {
+        s.base += reference.promptTokens;
+        s.saved += reference.promptTokens - a.promptTokens;
       }
     }
   }
@@ -583,6 +652,7 @@ function ablationReport(argv: string[]): void {
   );
   for (const arm of arms) {
     const s = stats[arm]!;
+    if (s.n === 0) continue;
     const rate = s.n === 0 ? 0 : s.differ / s.n;
     // Wilson interval on the comparisons (the two per point are not independent, so it is optimistic).
     const z = 1.96;
