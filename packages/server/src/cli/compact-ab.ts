@@ -557,7 +557,9 @@ function ablationReport(argv: string[]): void {
   for (const [id, answers] of byPoint) {
     const p = points.get(id);
     const { full1, full2, full3 } = answers;
-    if (p === undefined || full1?.valid !== true || full2?.valid !== true) continue;
+    // Only points the ablation answered, so every arm is measured on the same decisions.
+    if (p === undefined || full1?.valid !== true || full2?.valid !== true || full3?.valid !== true)
+      continue;
     for (const arm of arms) {
       const a = answers[arm];
       if (a?.valid !== true) continue;
