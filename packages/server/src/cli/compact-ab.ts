@@ -1,0 +1,464 @@
+/**
+ * Same-decision A/B for the compact tactician observation (hill-climb token idea 4).
+ *
+ *   bun run packages/server/src/cli/compact-ab.ts collect --out points.jsonl [--games 6] [--target 700]
+ *   bun run packages/server/src/cli/compact-ab.ts ask --points points.jsonl --out answers.jsonl [--max-usd 2] [--concurrency 6]
+ *   bun run packages/server/src/cli/compact-ab.ts report --points points.jsonl --answers answers.jsonl
+ *
+ * `collect` is free. It plays offline games with the table seat configuration, the heuristic bot
+ * answering, and gives every decision to two providers per seat that differ only in
+ * `tacticianCompactObservationEnabled`. Each keeps its own card glossary and strategy context, so
+ * the prompts it records are the ones that seat would really have sent. A decision both
+ * providers would have sent to the model is a decision point. Points are then sampled, weighted
+ * toward own-turn decisions where a spell or ability can be used.
+ *
+ * `ask` sends each point three times to Haiku 5.5 through OpenRouter with the table's settings:
+ * the full prompt, the full prompt again, then the compact prompt. Full against full measures how
+ * often the model changes its mind on identical input; compact against full is the comparison.
+ * Spend is capped in code: no point starts once spent plus a reserve for the calls in flight
+ * reaches the cap, and `budgetedFetch` refuses any physical request past it.
+ *
+ * The offline strategist plans nothing, so neither arm carries live strategist guidance.
+ */
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { DecisionRequest, DecisionResponse, OracleCard, PlayerId } from '@mtg/shared';
+import { Engine, runToCompletionAsync } from '@mtg/engine';
+import { TABLE_ENGINE_LIMITS } from '../match/engine-limits';
+import { buildSupportedPool } from '../cards/pool';
+import { generateCommanderDeck } from '../decks/generate';
+import {
+  configForRole,
+  loadAiConfig,
+  OpenAiCompatibleClient,
+  OpenAiDecisionProvider,
+  RequestQueue,
+  StrategyCoordinator,
+  validateResponse,
+  type AiConfig,
+} from '../ai';
+import type { AiClient } from '../ai/client';
+import type { AiPrompt } from '../ai/context';
+import {
+  budgetedFetch,
+  offlineChatClient,
+  tableSeatsOnOpenRouter,
+  type Budget,
+} from './ai-mode-duel';
+
+const FIXTURE = 'packages/server/fixtures/coverage-oracle.json';
+const SEATS: PlayerId[] = ['P1', 'P2', 'P3', 'P4'];
+const ACTING_TYPES = new Set(['castSpell', 'activateAbility', 'playLand']);
+const PASS_TYPES = new Set([
+  'pass',
+  'passAndYieldTurn',
+  'yieldToAbility',
+  'decline',
+  'findNothing',
+]);
+
+export interface DecisionPoint {
+  id: string;
+  game: string;
+  turn: number;
+  seat: PlayerId;
+  ownTurn: boolean;
+  decisionType: string;
+  /** A spell can be cast or an ability activated from this menu. */
+  canAct: boolean;
+  menu: Array<{ id: number; type: string; description: string }>;
+  request: DecisionRequest;
+  full: AiPrompt;
+  compact: AiPrompt;
+}
+
+function arg(argv: string[], name: string): string | undefined {
+  const i = argv.indexOf(name);
+  return i === -1 ? undefined : argv[i + 1];
+}
+
+/** A client that records the prompt each request was going to send, then lets the bot answer. */
+function capturing(inner: AiClient, seen: Map<string, AiPrompt>): AiClient {
+  return {
+    activeModel: inner.activeModel,
+    setAttemptObserver() {},
+    requestDecision(prompt, request, signal) {
+      seen.set(request.requestId, structuredClone(prompt));
+      return inner.requestDecision(prompt, request, signal);
+    },
+  };
+}
+
+/** A deterministic shuffle, so the sample is the same on every run. */
+function seededOrder<T>(items: T[], seed: string): T[] {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const next = (): number => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
+
+async function collectGame(seed: string, base: AiConfig): Promise<DecisionPoint[]> {
+  const pool = buildSupportedPool(
+    JSON.parse(readFileSync(resolve(FIXTURE), 'utf8')) as OracleCard[],
+  );
+  const decks = SEATS.map((_, i) => generateCommanderDeck(pool, { seed: `${seed}-seat${i + 1}` }));
+  const engine = new Engine(
+    {
+      gameId: `compact-ab-${seed}`,
+      seed,
+      turnCap: 40,
+      players: decks.map((d, i) => ({
+        id: SEATS[i]!,
+        deckId: `ab-${i + 1}`,
+        commanders: [d.commander],
+        cards: d.cards,
+      })),
+    },
+    TABLE_ENGINE_LIMITS,
+  );
+  const queue = new RequestQueue(base);
+  const arms = {
+    full: { config: { ...base, tacticianCompactObservationEnabled: false }, seen: new Map() },
+    compact: { config: { ...base, tacticianCompactObservationEnabled: true }, seen: new Map() },
+  } as const satisfies Record<string, { config: AiConfig; seen: Map<string, AiPrompt> }>;
+  const providers = new Map<
+    PlayerId,
+    { full: OpenAiDecisionProvider; compact: OpenAiDecisionProvider }
+  >();
+  const points: DecisionPoint[] = [];
+  const make = (arm: keyof typeof arms): OpenAiDecisionProvider => {
+    const { config, seen } = arms[arm];
+    const strategist = new StrategyCoordinator(
+      offlineChatClient(engine, 'strategist') as AiClient,
+      queue,
+      engine,
+      config,
+    );
+    return new OpenAiDecisionProvider(
+      capturing(offlineChatClient(engine, 'tactician') as AiClient, seen),
+      queue,
+      engine,
+      config,
+      undefined,
+      undefined,
+      strategist,
+    );
+  };
+  await runToCompletionAsync(
+    engine,
+    (seat) => {
+      let pair = providers.get(seat);
+      if (pair === undefined) {
+        pair = { full: make('full'), compact: make('compact') };
+        providers.set(seat, pair);
+      }
+      const { full, compact } = pair;
+      return {
+        async decide(request: DecisionRequest): Promise<DecisionResponse> {
+          const response = await full.decide(request);
+          await compact.decide(request);
+          const fullPrompt = arms.full.seen.get(request.requestId);
+          const compactPrompt = arms.compact.seen.get(request.requestId);
+          arms.full.seen.delete(request.requestId);
+          arms.compact.seen.delete(request.requestId);
+          if (fullPrompt !== undefined && compactPrompt !== undefined) {
+            points.push({
+              id: `${seed}:${request.requestId}`,
+              game: seed,
+              turn: request.turn,
+              seat: request.decidingPlayer,
+              ownTurn: request.activePlayer === request.decidingPlayer,
+              decisionType: request.decisionType,
+              canAct: request.legalActions.some((a) => ACTING_TYPES.has(a.type)),
+              menu: request.legalActions.map((a) => ({
+                id: a.id,
+                type: a.type,
+                description: a.description,
+              })),
+              request,
+              full: fullPrompt,
+              compact: compactPrompt,
+            });
+          }
+          return response;
+        },
+      };
+    },
+    { maxDecisions: 20_000 },
+  );
+  return points;
+}
+
+async function collect(argv: string[]): Promise<void> {
+  const out = arg(argv, '--out') ?? 'compact-ab-points.jsonl';
+  const games = Number(arg(argv, '--games') ?? 6);
+  const target = Number(arg(argv, '--target') ?? 700);
+  // The configuration of the paid arm. The offline clients answer, so the key is never used.
+  const base = tableSeatsOnOpenRouter(loadAiConfig(process.env));
+  const all: DecisionPoint[] = [];
+  for (let g = 1; g <= games; g++) {
+    const points = await collectGame(`compact-ab-${g}`, base);
+    console.log(`game ${g}: ${points.length} model-bound decisions`);
+    all.push(...points);
+  }
+  // Weighting: up to 60% own-turn points with a spell or ability on the menu, the rest spread
+  // over everything else, each group in a fixed shuffled order.
+  const priority = seededOrder(
+    all.filter((p) => p.ownTurn && p.canAct),
+    'priority',
+  );
+  const rest = seededOrder(
+    all.filter((p) => !(p.ownTurn && p.canAct)),
+    'rest',
+  );
+  const fromPriority = Math.min(priority.length, Math.round(target * 0.6));
+  const fromRest = Math.min(rest.length, target - fromPriority);
+  const chosen = seededOrder(
+    [
+      ...priority.slice(0, fromPriority),
+      ...rest.slice(0, fromRest),
+      ...priority.slice(fromPriority, fromPriority + target - fromPriority - fromRest),
+    ],
+    'ask-order',
+  );
+  writeFileSync(out, chosen.map((p) => JSON.stringify(p)).join('\n') + '\n');
+  const counts: Record<string, number> = {};
+  for (const p of chosen) {
+    const key = `${p.decisionType}${p.ownTurn ? ' own' : ' opp'}${p.canAct ? ' canAct' : ''}`;
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  console.log(`${all.length} decisions collected, ${chosen.length} sampled into ${out}`);
+  console.log(counts);
+}
+
+export interface AnswerLine {
+  point: string;
+  arm: 'full1' | 'full2' | 'compact';
+  actionId?: number;
+  targets?: unknown;
+  valid: boolean;
+  error?: string;
+  promptTokens?: number;
+  costUsd?: number;
+}
+
+async function ask(argv: string[]): Promise<void> {
+  const pointsPath = arg(argv, '--points') ?? 'compact-ab-points.jsonl';
+  const out = arg(argv, '--out') ?? 'compact-ab-answers.jsonl';
+  const maxUsd = Number(arg(argv, '--max-usd') ?? 2);
+  const concurrency = Number(arg(argv, '--concurrency') ?? 6);
+  // What one point (three calls) may cost at most, held back while it is in flight.
+  const reservePerPoint = Number(arg(argv, '--reserve-usd') ?? 0.01);
+  const points = readFileSync(pointsPath, 'utf8')
+    .split('\n')
+    .filter((l) => l.trim() !== '')
+    .map((l) => JSON.parse(l) as DecisionPoint);
+  const base = tableSeatsOnOpenRouter(loadAiConfig(process.env));
+  if (!base.apiKey) throw new Error('No OpenRouter key in the environment');
+  const budget: Budget = {
+    maxUsd,
+    maxCalls: points.length * 6,
+    spentUsd: 0,
+    calls: 0,
+    capped: false,
+  };
+  const client = new OpenAiCompatibleClient(
+    configForRole(base, 'tactician'),
+    budgetedFetch(budget),
+  );
+  // Every attempt's price, accepted or not, as OpenRouter reported it.
+  let unpriced = 0;
+  client.setAttemptObserver((attempt) => {
+    if (typeof attempt.usage.costUsd === 'number') budget.spentUsd += attempt.usage.costUsd;
+    else unpriced++;
+  });
+  writeFileSync(out, '');
+  console.log(
+    `Model ${base.tactician.models.join(', ')} at ${base.baseUrl}; ${points.length} points, cap $${maxUsd}`,
+  );
+
+  const one = async (point: DecisionPoint, arm: AnswerLine['arm']): Promise<AnswerLine> => {
+    // A fresh request id per arm, so nothing keyed on it (logs, OpenRouter's routing) links them.
+    const request = { ...point.request, requestId: `${point.request.requestId}-${arm}` };
+    const prompt = arm === 'compact' ? point.compact : point.full;
+    try {
+      const result = await client.requestDecision(prompt, request);
+      const response = { ...result.response, requestId: point.request.requestId };
+      const error = validateResponse(response, point.request);
+      return {
+        point: point.id,
+        arm,
+        actionId: response.actionId,
+        ...(response.targets !== undefined && { targets: response.targets }),
+        valid: error === null,
+        ...(error !== null && { error }),
+        promptTokens: result.meta.promptTokens,
+        ...(result.meta.costUsd !== undefined && { costUsd: result.meta.costUsd }),
+      };
+    } catch (error) {
+      return { point: point.id, arm, valid: false, error: (error as Error).message.slice(0, 200) };
+    }
+  };
+
+  let next = 0;
+  let inFlight = 0;
+  let finished = 0;
+  let stopped = false;
+  const worker = async (): Promise<void> => {
+    while (next < points.length) {
+      if (budget.spentUsd + (inFlight + 1) * reservePerPoint >= maxUsd) {
+        stopped = true;
+        return;
+      }
+      const point = points[next++]!;
+      inFlight++;
+      try {
+        const answers = [
+          await one(point, 'full1'),
+          await one(point, 'full2'),
+          await one(point, 'compact'),
+        ];
+        appendFileSync(out, answers.map((a) => JSON.stringify(a)).join('\n') + '\n');
+        finished++;
+        if (finished % 25 === 0) {
+          console.log(`${finished} points, $${budget.spentUsd.toFixed(4)} spent`);
+        }
+      } finally {
+        inFlight--;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  const settlement = await client.settleUnknownCosts();
+  console.log(
+    `${finished} of ${points.length} points finished; $${budget.spentUsd.toFixed(4)} reported, ` +
+      `+$${settlement.settledUsd.toFixed(4)} settled for ${unpriced} unpriced attempts` +
+      `${finished < points.length && (stopped || budget.capped) ? ' (stopped at the spend cap)' : ''}`,
+  );
+}
+
+function sameAnswer(a: AnswerLine, b: AnswerLine): boolean {
+  return (
+    a.actionId === b.actionId &&
+    JSON.stringify(a.targets ?? null) === JSON.stringify(b.targets ?? null)
+  );
+}
+
+function report(argv: string[]): void {
+  const points = new Map(
+    readFileSync(arg(argv, '--points') ?? 'compact-ab-points.jsonl', 'utf8')
+      .split('\n')
+      .filter((l) => l.trim() !== '')
+      .map((l) => JSON.parse(l) as DecisionPoint)
+      .map((p) => [p.id, p]),
+  );
+  const byPoint = new Map<string, Partial<Record<AnswerLine['arm'], AnswerLine>>>();
+  for (const line of readFileSync(
+    arg(argv, '--answers') ?? 'compact-ab-answers.jsonl',
+    'utf8',
+  ).split('\n')) {
+    if (line.trim() === '') continue;
+    const a = JSON.parse(line) as AnswerLine;
+    (byPoint.get(a.point) ?? byPoint.set(a.point, {}).get(a.point)!)[a.arm] = a;
+  }
+  // The menu entries that do nothing now: pass priority, let an ability resolve, decline a
+  // "may", find nothing.
+  const isPass = (p: DecisionPoint, id: number | undefined): boolean => {
+    const action = p.menu.find((m) => m.id === id);
+    return action !== undefined && PASS_TYPES.has(action.type);
+  };
+  type Row = {
+    n: number;
+    ff: number;
+    fc: number;
+    invalid: Record<string, number>;
+    cPassFAct: number;
+    cActFPass: number;
+    f2PassF1Act: number;
+    f2ActF1Pass: number;
+  };
+  const rows = new Map<string, Row>();
+  const row = (key: string): Row =>
+    rows.get(key) ??
+    rows
+      .set(key, {
+        n: 0,
+        ff: 0,
+        fc: 0,
+        invalid: {},
+        cPassFAct: 0,
+        cActFPass: 0,
+        f2PassF1Act: 0,
+        f2ActF1Pass: 0,
+      })
+      .get(key)!;
+  let tokens = { full: 0, compact: 0, n: 0 };
+  for (const [id, arms] of byPoint) {
+    const p = points.get(id);
+    const { full1, full2, compact } = arms;
+    if (p === undefined || full1 === undefined || full2 === undefined || compact === undefined)
+      continue;
+    for (const key of [
+      'ALL',
+      `${p.decisionType} ${p.ownTurn ? 'own' : 'opp'}${p.canAct ? ' canAct' : ''}`,
+    ]) {
+      const r = row(key);
+      for (const a of [full1, full2, compact])
+        if (!a.valid) r.invalid[a.arm] = (r.invalid[a.arm] ?? 0) + 1;
+      if (!full1.valid || !full2.valid || !compact.valid) continue;
+      r.n++;
+      if (!sameAnswer(full1, full2)) r.ff++;
+      if (!sameAnswer(full2, compact)) r.fc++;
+      if (isPass(p, compact.actionId) && !isPass(p, full2.actionId)) r.cPassFAct++;
+      if (!isPass(p, compact.actionId) && isPass(p, full2.actionId)) r.cActFPass++;
+      if (isPass(p, full2.actionId) && !isPass(p, full1.actionId)) r.f2PassF1Act++;
+      if (!isPass(p, full2.actionId) && isPass(p, full1.actionId)) r.f2ActF1Pass++;
+    }
+    if (full1.promptTokens !== undefined && compact.promptTokens !== undefined) {
+      tokens = {
+        full: tokens.full + full1.promptTokens,
+        compact: tokens.compact + compact.promptTokens,
+        n: tokens.n + 1,
+      };
+    }
+  }
+  const pct = (a: number, n: number): string => (n === 0 ? '-' : `${((100 * a) / n).toFixed(1)}%`);
+  console.log(
+    'group | n | full vs full differ | compact vs full differ | compact passes, full acts | compact acts, full passes | (full2 passes, full1 acts) | (full2 acts, full1 passes) | invalid',
+  );
+  for (const [key, r] of [...rows].sort((a, b) =>
+    a[0] === 'ALL' ? -1 : b[0] === 'ALL' ? 1 : b[1].n - a[1].n,
+  )) {
+    console.log(
+      `${key} | ${r.n} | ${r.ff} (${pct(r.ff, r.n)}) | ${r.fc} (${pct(r.fc, r.n)}) | ${r.cPassFAct} | ${r.cActFPass} | ${r.f2PassF1Act} | ${r.f2ActF1Pass} | ${JSON.stringify(r.invalid)}`,
+    );
+  }
+  if (tokens.n > 0) {
+    console.log(
+      `prompt tokens per call: full ${Math.round(tokens.full / tokens.n)}, compact ${Math.round(tokens.compact / tokens.n)} over ${tokens.n} points`,
+    );
+  }
+}
+
+const [command, ...rest] = process.argv.slice(2);
+const run =
+  command === 'collect'
+    ? collect(rest)
+    : command === 'ask'
+      ? ask(rest)
+      : command === 'report'
+        ? Promise.resolve(report(rest))
+        : Promise.reject(new Error('usage: compact-ab collect|ask|report'));
+run.catch((error: unknown) => {
+  console.error((error as Error).message);
+  process.exitCode = 1;
+});
