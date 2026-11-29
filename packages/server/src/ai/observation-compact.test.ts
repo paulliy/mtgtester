@@ -5,7 +5,11 @@ import { decide, Rng } from '@mtg/bot';
 import { loadDecks, pod } from '../cli/fuzz-plan';
 import { knowledgeFor } from './bot-tactician';
 import { assemblePrompt } from './context';
-import { COMPACT_OBSERVATION_PRIMER_TEXT, compactTacticianPayload } from './observation-compact';
+import {
+  COMPACT_OBSERVATION_PRIMER_TEXT,
+  compactObservationPrimer,
+  compactTacticianPayload,
+} from './observation-compact';
 import { loadAiConfig } from './config';
 
 describe('compactTacticianPayload', () => {
@@ -167,6 +171,62 @@ describe('compactTacticianPayload', () => {
     });
     expect(payload.recentLog).toEqual(['T6 P1 castSpell name=Sol Ring']);
     expect(payload.opponents).toEqual([{ seat: 'P2', graveyard: ['Swamp'] }]);
+  });
+});
+
+describe('compactTacticianPayload options', () => {
+  const sample = () => ({
+    battlefield: [
+      { id: 'o1', controller: 'P1', name: 'Plains', tapped: false, type: 'Basic Land — Plains' },
+    ],
+    recentLog: ['T6 -- stepBegin step=draw', 'T6 P1 castSpell name=Sol Ring'],
+    legalActions: [
+      {
+        id: 0,
+        type: 'castSpell',
+        description: 'Cast X',
+        data: { sourceName: 'X', manaCost: '{1}' },
+      },
+    ],
+    opponents: [{ seat: 'P2', graveyard: [{ id: 'o9', name: 'Swamp' }] }],
+  });
+  const none = {
+    groupBattlefield: false,
+    trimPermanents: false,
+    trimActions: false,
+    filterLog: false,
+    graveyardNames: false,
+  };
+
+  it('changes nothing with every rewrite off, and only the chosen part with one on', () => {
+    expect(compactTacticianPayload(sample(), none)).toEqual(sample());
+    expect(compactTacticianPayload(sample(), { ...none, trimPermanents: true })).toEqual({
+      ...sample(),
+      battlefield: [{ id: 'o1', controller: 'P1', name: 'Plains' }],
+    });
+    expect(compactTacticianPayload(sample(), { ...none, groupBattlefield: true })).toEqual({
+      ...sample(),
+      battlefield: {
+        P1: [{ id: 'o1', name: 'Plains', type: 'Basic Land — Plains', tapped: false }],
+      },
+    });
+    expect(compactTacticianPayload(sample(), { ...none, filterLog: true }).recentLog).toEqual([
+      'T6 P1 castSpell name=Sol Ring',
+    ]);
+    expect(compactTacticianPayload(sample(), { ...none, trimActions: true }).legalActions).toEqual([
+      { id: 0, type: 'castSpell', description: 'Cast X', data: { manaCost: '{1}' } },
+    ]);
+    expect(compactTacticianPayload(sample(), { ...none, graveyardNames: true }).opponents).toEqual([
+      { seat: 'P2', graveyard: ['Swamp'] },
+    ]);
+  });
+
+  it('writes primer clauses only for the rewrites in use', () => {
+    expect(compactObservationPrimer()).toBe(COMPACT_OBSERVATION_PRIMER_TEXT);
+    expect(compactObservationPrimer(none)).toBe('');
+    expect(compactObservationPrimer({ ...none, filterLog: true })).toBe(
+      '\n\nCOMPACT STATE: recentLog leaves out turn-structure and mana-tapping lines.',
+    );
   });
 });
 

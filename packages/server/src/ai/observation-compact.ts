@@ -33,17 +33,72 @@ const REDUNDANT_DATA_KEYS = [
   'paymentSourceIds',
 ] as const;
 
-/** The primer line that tells the model how a compact observation is written. */
-export const COMPACT_OBSERVATION_PRIMER_TEXT = `\n\nCOMPACT STATE: battlefield lists permanents by controller seat; a row with "ids" stands for that many identical permanents; a permanent is untapped unless marked tapped; recentLog leaves out turn-structure and mana-tapping lines.`;
+/**
+ * Which rewrites apply. Every one is on by default; the others exist so each can be measured on
+ * its own (`cli/compact-ab.ts ablate`).
+ */
+export interface CompactObservationOptions {
+  /** Battlefield rows grouped by controller, identical permanents merged into one row. */
+  groupBattlefield?: boolean;
+  /** `tapped` only when true, and no type line on a basic land. */
+  trimPermanents?: boolean;
+  /** Legal actions without the data fields that repeat the description or only the UI reads. */
+  trimActions?: boolean;
+  /** `recentLog` without turn-structure and mana-tapping lines. */
+  filterLog?: boolean;
+  /** Opponents' graveyards as card names. */
+  graveyardNames?: boolean;
+}
 
-function compactBattlefield(battlefield: unknown[]): Record<string, Entry[]> {
+const ALL_ON: Required<CompactObservationOptions> = {
+  groupBattlefield: true,
+  trimPermanents: true,
+  trimActions: true,
+  filterLog: true,
+  graveyardNames: true,
+};
+
+/** The primer line that tells the model how a compact observation is written. */
+export function compactObservationPrimer(options: CompactObservationOptions = {}): string {
+  const on = { ...ALL_ON, ...options };
+  const clauses = [
+    ...(on.groupBattlefield
+      ? [
+          'battlefield lists permanents by controller seat',
+          'a row with "ids" stands for that many identical permanents',
+        ]
+      : []),
+    ...(on.trimPermanents ? ['a permanent is untapped unless marked tapped'] : []),
+    ...(on.filterLog ? ['recentLog leaves out turn-structure and mana-tapping lines'] : []),
+  ];
+  return clauses.length === 0 ? '' : `\n\nCOMPACT STATE: ${clauses.join('; ')}.`;
+}
+
+export const COMPACT_OBSERVATION_PRIMER_TEXT = compactObservationPrimer();
+
+/** One permanent with `tapped` only when true and no type line on a basic land. */
+function trimPermanent(perm: Entry): Entry {
+  const out = { ...perm };
+  if (out['tapped'] !== true) delete out['tapped'];
+  if (typeof out['type'] === 'string' && /^Basic\b/.test(out['type'])) delete out['type'];
+  return out;
+}
+
+function compactBattlefield(battlefield: unknown[], trim: boolean): Record<string, Entry[]> {
   const rows: Record<string, Entry[]> = {};
   const byKey = new Map<string, Entry>();
   for (const perm of battlefield) {
     if (!isRecord(perm)) continue;
     const { id, controller, tapped, text, ...rest } = perm;
-    if (typeof rest['type'] === 'string' && /^Basic\b/.test(rest['type'])) delete rest['type'];
-    const row: Entry = tapped === true ? { ...rest, tapped: true } : rest;
+    if (trim && typeof rest['type'] === 'string' && /^Basic\b/.test(rest['type']))
+      delete rest['type'];
+    const row: Entry = trim
+      ? tapped === true
+        ? { ...rest, tapped: true }
+        : rest
+      : tapped === undefined
+        ? rest
+        : { ...rest, tapped };
     const seat = String(controller);
     // Rules text is sent once per name, on the first copy only, so it cannot tell copies apart.
     const key = JSON.stringify([seat, row]);
@@ -90,22 +145,30 @@ function compactAction(original: Entry): Entry {
   return action;
 }
 
-export function compactTacticianPayload<T extends Entry>(payload: T): T {
+export function compactTacticianPayload<T extends Entry>(
+  payload: T,
+  options: CompactObservationOptions = {},
+): T {
+  const on = { ...ALL_ON, ...options };
   const record = payload as Entry;
   if (Array.isArray(record['battlefield'])) {
-    record['battlefield'] = compactBattlefield(record['battlefield']);
+    record['battlefield'] = on.groupBattlefield
+      ? compactBattlefield(record['battlefield'], on.trimPermanents)
+      : on.trimPermanents
+        ? record['battlefield'].map((perm) => (isRecord(perm) ? trimPermanent(perm) : perm))
+        : record['battlefield'];
   }
-  if (Array.isArray(record['recentLog'])) {
+  if (on.filterLog && Array.isArray(record['recentLog'])) {
     record['recentLog'] = record['recentLog'].filter(
       (line) => typeof line !== 'string' || !LOG_NOISE.has(line.split(' ')[2] ?? ''),
     );
   }
-  if (Array.isArray(record['legalActions'])) {
+  if (on.trimActions && Array.isArray(record['legalActions'])) {
     record['legalActions'] = record['legalActions'].map((action) =>
       isRecord(action) ? compactAction(action) : action,
     );
   }
-  if (Array.isArray(record['opponents'])) {
+  if (on.graveyardNames && Array.isArray(record['opponents'])) {
     for (const opponent of record['opponents']) {
       if (!isRecord(opponent) || !Array.isArray(opponent['graveyard'])) continue;
       opponent['graveyard'] = opponent['graveyard'].map((card) =>

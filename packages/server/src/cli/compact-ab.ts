@@ -40,6 +40,11 @@ import {
 import type { AiClient } from '../ai/client';
 import type { AiPrompt } from '../ai/context';
 import {
+  compactObservationPrimer,
+  compactTacticianPayload,
+  type CompactObservationOptions,
+} from '../ai/observation-compact';
+import {
   budgetedFetch,
   offlineChatClient,
   tableSeatsOnOpenRouter,
@@ -242,7 +247,8 @@ async function collect(argv: string[]): Promise<void> {
 
 export interface AnswerLine {
   point: string;
-  arm: 'full1' | 'full2' | 'compact';
+  /** `full1`, `full2`, `compact`, or an ablation arm (`ABLATION_ARMS`). */
+  arm: string;
   actionId?: number;
   targets?: unknown;
   valid: boolean;
@@ -251,22 +257,72 @@ export interface AnswerLine {
   costUsd?: number;
 }
 
-async function ask(argv: string[]): Promise<void> {
+/**
+ * The full prompt with one or more compaction rewrites applied, built the way `assemblePrompt`
+ * builds the compact one: the observation (the last user message) rewritten, and the primer
+ * clauses for those rewrites added to the first system message.
+ */
+export function variantPrompt(full: AiPrompt, options: CompactObservationOptions): AiPrompt {
+  const messages = full.messages.map((m) => ({ ...m }));
+  const observation = messages.findLastIndex((m) => m.role === 'user');
+  const payload = JSON.parse(messages[observation]!.content) as Record<string, unknown>;
+  messages[observation]!.content = JSON.stringify(compactTacticianPayload(payload, options));
+  messages[0]!.content += compactObservationPrimer(options);
+  return { ...full, messages };
+}
+
+const ONLY: Record<string, CompactObservationOptions> = {
+  group: { groupBattlefield: true },
+  trim: { trimPermanents: true },
+  actions: { trimActions: true },
+  log: { filterLog: true },
+  graveyard: { graveyardNames: true },
+};
+const NONE: Required<CompactObservationOptions> = {
+  groupBattlefield: false,
+  trimPermanents: false,
+  trimActions: false,
+  filterLog: false,
+  graveyardNames: false,
+};
+
+/** Ablation arms: a fresh full call (drift check), then each rewrite on its own. */
+export const ABLATION_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = {
+  full3: (p) => p.full,
+  ...Object.fromEntries(
+    Object.entries(ONLY).map(([name, only]) => [
+      name,
+      (p: DecisionPoint) => variantPrompt(p.full, { ...NONE, ...only }),
+    ]),
+  ),
+};
+
+const AB_ARMS: Record<string, (p: DecisionPoint) => AiPrompt> = {
+  full1: (p) => p.full,
+  full2: (p) => p.full,
+  compact: (p) => p.compact,
+};
+
+async function ask(argv: string[], ablate = false): Promise<void> {
+  const arms = ablate ? ABLATION_ARMS : AB_ARMS;
   const pointsPath = arg(argv, '--points') ?? 'compact-ab-points.jsonl';
   const out = arg(argv, '--out') ?? 'compact-ab-answers.jsonl';
   const maxUsd = Number(arg(argv, '--max-usd') ?? 2);
   const concurrency = Number(arg(argv, '--concurrency') ?? 6);
   // What one point (three calls) may cost at most, held back while it is in flight.
   const reservePerPoint = Number(arg(argv, '--reserve-usd') ?? 0.01);
+  // `--own-priority`: only own-turn priority decisions with a spell or ability on the menu.
+  const ownPriority = argv.includes('--own-priority');
   const points = readFileSync(pointsPath, 'utf8')
     .split('\n')
     .filter((l) => l.trim() !== '')
-    .map((l) => JSON.parse(l) as DecisionPoint);
+    .map((l) => JSON.parse(l) as DecisionPoint)
+    .filter((p) => !ownPriority || (p.decisionType === 'priority' && p.ownTurn && p.canAct));
   const base = tableSeatsOnOpenRouter(loadAiConfig(process.env));
   if (!base.apiKey) throw new Error('No OpenRouter key in the environment');
   const budget: Budget = {
     maxUsd,
-    maxCalls: points.length * 6,
+    maxCalls: points.length * Object.keys(arms).length * 2,
     spentUsd: 0,
     calls: 0,
     capped: false,
@@ -286,10 +342,10 @@ async function ask(argv: string[]): Promise<void> {
     `Model ${base.tactician.models.join(', ')} at ${base.baseUrl}; ${points.length} points, cap $${maxUsd}`,
   );
 
-  const one = async (point: DecisionPoint, arm: AnswerLine['arm']): Promise<AnswerLine> => {
+  const one = async (point: DecisionPoint, arm: string): Promise<AnswerLine> => {
     // A fresh request id per arm, so nothing keyed on it (logs, OpenRouter's routing) links them.
     const request = { ...point.request, requestId: `${point.request.requestId}-${arm}` };
-    const prompt = arm === 'compact' ? point.compact : point.full;
+    const prompt = arms[arm]!(point);
     try {
       const result = await client.requestDecision(prompt, request);
       const response = { ...result.response, requestId: point.request.requestId };
@@ -322,11 +378,8 @@ async function ask(argv: string[]): Promise<void> {
       const point = points[next++]!;
       inFlight++;
       try {
-        const answers = [
-          await one(point, 'full1'),
-          await one(point, 'full2'),
-          await one(point, 'compact'),
-        ];
+        const answers: AnswerLine[] = [];
+        for (const arm of Object.keys(arms)) answers.push(await one(point, arm));
         appendFileSync(out, answers.map((a) => JSON.stringify(a)).join('\n') + '\n');
         finished++;
         if (finished % 25 === 0) {
@@ -449,15 +502,114 @@ function report(argv: string[]): void {
   }
 }
 
+function readPoints(path: string): DecisionPoint[] {
+  return readFileSync(path, 'utf8')
+    .split('\n')
+    .filter((l) => l.trim() !== '')
+    .map((l) => JSON.parse(l) as DecisionPoint);
+}
+
+/** Every rewrite on must rebuild the compact prompt the provider built, byte for byte. */
+function check(argv: string[]): void {
+  const points = readPoints(arg(argv, '--points') ?? 'compact-ab-points.jsonl');
+  const off = points.filter(
+    (p) =>
+      JSON.stringify(variantPrompt(p.full, {}).messages) !== JSON.stringify(p.compact.messages),
+  );
+  const none = points.filter(
+    (p) => JSON.stringify(variantPrompt(p.full, NONE).messages) !== JSON.stringify(p.full.messages),
+  );
+  console.log(
+    `${points.length} points: all-on differs from the provider's compact prompt on ${off.length}, all-off differs from full on ${none.length}`,
+  );
+  if (off.length > 0 || none.length > 0) process.exitCode = 1;
+}
+
+/**
+ * Each ablation arm against the A/B's two full answers on the same points. Pass, pass-and-yield
+ * and yield count as one answer. A rate is the mean of the arm's disagreement with full1 and with
+ * full2, so it compares directly with full1 against full2.
+ */
+function ablationReport(argv: string[]): void {
+  const points = new Map(
+    readPoints(arg(argv, '--points') ?? 'compact-ab-points.jsonl').map((p) => [p.id, p]),
+  );
+  const byPoint = new Map<string, Record<string, AnswerLine>>();
+  for (const path of [arg(argv, '--answers'), arg(argv, '--ablation')]) {
+    if (path === undefined) throw new Error('--answers and --ablation are both required');
+    for (const line of readFileSync(path, 'utf8').split('\n')) {
+      if (line.trim() === '') continue;
+      const a = JSON.parse(line) as AnswerLine;
+      (byPoint.get(a.point) ?? byPoint.set(a.point, {}).get(a.point)!)[a.arm] = a;
+    }
+  }
+  const yields = new Set(['pass', 'passAndYieldTurn', 'yieldToAbility']);
+  const key = (p: DecisionPoint, a: AnswerLine): string => {
+    const type = p.menu.find((m) => m.id === a.actionId)?.type;
+    return type !== undefined && yields.has(type)
+      ? 'pass'
+      : `${a.actionId}:${JSON.stringify(a.targets ?? null)}`;
+  };
+  const arms = ['full2', ...Object.keys(ABLATION_ARMS), 'compact'];
+  const stats = Object.fromEntries(
+    arms.map((arm) => [arm, { n: 0, differ: 0, passVsAct: 0, actVsPass: 0, saved: 0, base: 0 }]),
+  );
+  for (const [id, answers] of byPoint) {
+    const p = points.get(id);
+    const { full1, full2, full3 } = answers;
+    if (p === undefined || full1?.valid !== true || full2?.valid !== true) continue;
+    for (const arm of arms) {
+      const a = answers[arm];
+      if (a?.valid !== true) continue;
+      const s = stats[arm]!;
+      const refs = arm === 'full2' ? [full1] : [full1, full2];
+      s.n += refs.length;
+      for (const ref of refs) {
+        const [mine, theirs] = [key(p, a), key(p, ref)];
+        if (mine !== theirs) s.differ++;
+        if (mine === 'pass' && theirs !== 'pass') s.passVsAct++;
+        if (mine !== 'pass' && theirs === 'pass') s.actVsPass++;
+      }
+      if (full3?.promptTokens !== undefined && a.promptTokens !== undefined && arm !== 'full2') {
+        s.base += full3.promptTokens;
+        s.saved += full3.promptTokens - a.promptTokens;
+      }
+    }
+  }
+  console.log(
+    'arm | comparisons | differ from full | 95% interval | passes where full acts | acts where full passes | prompt tokens saved',
+  );
+  for (const arm of arms) {
+    const s = stats[arm]!;
+    const rate = s.n === 0 ? 0 : s.differ / s.n;
+    // Wilson interval on the comparisons (the two per point are not independent, so it is optimistic).
+    const z = 1.96;
+    const centre = (rate + (z * z) / (2 * s.n)) / (1 + (z * z) / s.n);
+    const half =
+      (z * Math.sqrt((rate * (1 - rate)) / s.n + (z * z) / (4 * s.n * s.n))) / (1 + (z * z) / s.n);
+    console.log(
+      `${arm === 'full2' ? 'full2 (noise)' : arm} | ${s.n} | ${(100 * rate).toFixed(1)}% | ${(100 * (centre - half)).toFixed(1)}-${(100 * (centre + half)).toFixed(1)}% | ${s.passVsAct} | ${s.actVsPass} | ${s.base === 0 ? '-' : `${((100 * s.saved) / s.base).toFixed(1)}%`}`,
+    );
+  }
+}
+
 const [command, ...rest] = process.argv.slice(2);
 const run =
   command === 'collect'
     ? collect(rest)
     : command === 'ask'
       ? ask(rest)
-      : command === 'report'
-        ? Promise.resolve(report(rest))
-        : Promise.reject(new Error('usage: compact-ab collect|ask|report'));
+      : command === 'ablate'
+        ? ask(rest, true)
+        : command === 'check'
+          ? Promise.resolve(check(rest))
+          : command === 'report'
+            ? Promise.resolve(report(rest))
+            : command === 'ablation-report'
+              ? Promise.resolve(ablationReport(rest))
+              : Promise.reject(
+                  new Error('usage: compact-ab collect|ask|ablate|check|report|ablation-report'),
+                );
 run.catch((error: unknown) => {
   console.error((error as Error).message);
   process.exitCode = 1;
