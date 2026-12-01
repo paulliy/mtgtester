@@ -87,7 +87,9 @@ export interface Detector {
 export const DETECTORS: readonly Detector[] = [
   {
     id: 'mana-activation-rider',
-    open: true,
+    // Closed: a rider now applies only to a mana ability with {T} in its cost, unless it sets
+    // `anyManaAbility` (mana-rider-tap-qualification.test.ts).
+    open: false,
     gap: "A land's tapped-for-mana rider also augments its non-tap mana abilities.",
     examples: [
       'Dictate of Karametra',
@@ -186,7 +188,9 @@ export const DETECTORS: readonly Detector[] = [
   },
   {
     id: 'copy-of-departed-object',
-    open: true,
+    // Closed: a copy of the trigger object that has left uses its last known copiable values
+    // (copy-last-known-values.test.ts).
+    open: false,
     gap: 'Copies read the event object after it left; there is no last-known copiable value.',
     examples: ['Impostor Syndrome', 'Mirrorworks', 'Necroduality'],
     matches: (def) =>

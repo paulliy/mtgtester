@@ -163,10 +163,19 @@ export type RuleStatic =
       /** Maximum uses of this permission for each permanent type during a turn. */
       permanentTypeBudget?: number;
     }
-  /** Add mana inline when a matching permanent's mana ability is activated. */
+  /**
+   * Add mana inline when a matching permanent is tapped for mana: one of its mana abilities with
+   * {T} in its cost is activated (CR 106.12). "Sacrifice this land: Add {G}" is not tapping it for
+   * mana, so it gets nothing.
+   */
   | {
       kind: 'manaActivationRider';
       source: Selector;
+      /**
+       * Any mana ability of the source, {T} in its cost or not: "whenever a land's ability causes
+       * you to add one or more mana" (Caged Sun). Absent, only an ability that taps it.
+       */
+      anyManaAbility?: true;
       add:
         | { kind: 'fixed'; units: ManaUnit[] }
         | { kind: 'oneOfProducedTypes' }

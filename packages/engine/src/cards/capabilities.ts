@@ -776,6 +776,7 @@ const shapes = {
     zone: leaf,
     permanentTypeBudget: leaf,
     source: { node: 'Selector' },
+    anyManaAbility: leaf,
     add: {
       object: {
         kind: leaf,

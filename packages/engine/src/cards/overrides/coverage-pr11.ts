@@ -316,6 +316,8 @@ function registerPr11LifecycleOverrides(): void {
         {
           kind: 'manaActivationRider',
           source: allOf(ofType('Land'), YOURS),
+          // "Whenever a land's ability causes you to add": any land mana ability, not only {T}.
+          anyManaAbility: true,
           add: { kind: 'chosenColorIfProduced' },
         },
       ],
