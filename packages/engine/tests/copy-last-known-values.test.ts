@@ -23,7 +23,8 @@ import { moveObject } from '../src/state/objects';
 import { effectivePT } from '../src/state/queries';
 import type { EnginePermanent, GameContext } from '../src/state/types';
 import { runPrioritySequence } from '../src/turn/priority';
-import { conjure, copies, forest, gameConfig, oracle, pump, spawn } from './fixtures';
+import { conjure, copies, forest, gameConfig, oracle, pump, pumpStrict, spawn } from './fixtures';
+import { script } from './script';
 
 const pinnedOracle = JSON.parse(
   readFileSync(new URL('../../server/fixtures/edhrec-pinned-oracle.json', import.meta.url), 'utf8'),
@@ -67,19 +68,15 @@ function pod(seed: string): GameContext {
 }
 
 /** Put a card onto the battlefield the way the game does, so its enters triggers queue. */
-function enter(
-  ctx: GameContext,
-  card: OracleCard,
-  answer?: Parameters<typeof pump>[1],
-): EnginePermanent {
+function enter(ctx: GameContext, card: OracleCard): EnginePermanent {
   const obj = conjure(ctx, 'P1', card, 'hand');
-  return pump(moveObject(ctx, obj, { zone: 'battlefield', controllerId: 'P1' }), answer)
+  return pumpStrict(moveObject(ctx, obj, { zone: 'battlefield', controllerId: 'P1' }))
     .value as EnginePermanent;
 }
 
 /** Return it to its owner's hand before the trigger it caused resolves. */
 function bounce(ctx: GameContext, permanent: EnginePermanent): void {
-  pump(moveObject(ctx, permanent, { zone: 'hand' }));
+  pumpStrict(moveObject(ctx, permanent, { zone: 'hand' }));
 }
 
 const tokens = (ctx: GameContext) => ctx.state.battlefield.filter((p) => p.isToken);
@@ -94,7 +91,7 @@ describe('Miirym: a token copy of a Dragon that has left', () => {
     spawn(ctx, 'P1', MIIRYM);
     const dragon = enter(ctx, wyrm());
     bounce(ctx, dragon);
-    pump(runPrioritySequence(ctx));
+    pumpStrict(runPrioritySequence(ctx));
 
     const made = tokens(ctx);
     expect(made).toHaveLength(1);
@@ -114,7 +111,7 @@ describe('Miirym: a token copy of a Dragon that has left', () => {
     const ctx = pod('lki-copy-miirym-stays');
     spawn(ctx, 'P1', MIIRYM);
     enter(ctx, wyrm());
-    pump(runPrioritySequence(ctx));
+    pumpStrict(runPrioritySequence(ctx));
     expect(tokens(ctx).map((t) => t.name)).toEqual(['Test Wyrm']);
     expect(ctx.state.battlefield.filter((p) => p.name === 'Test Wyrm')).toHaveLength(2);
   });
@@ -124,13 +121,14 @@ describe('Miirym: a token copy of a Dragon that has left', () => {
     const ctx = pod('lki-copy-miirym-clone');
     spawn(ctx, 'P1', MIIRYM);
     spawn(ctx, 'P1', wyrm());
-    const clone = enter(ctx, CLONE, (decision) => {
-      const index = decision.options.findIndex((o) => o.description.includes('Test Wyrm'));
-      return index < 0 ? undefined : { index, targets: new Map() };
-    });
+    const cloneCard = conjure(ctx, 'P1', CLONE, 'hand');
+    const clone = pump(
+      moveObject(ctx, cloneCard, { zone: 'battlefield', controllerId: 'P1' }),
+      script([{ prompt: 'enter as a copy', choose: 'Test Wyrm' }]),
+    ).value as EnginePermanent;
     expect(clone.name).toBe('Test Wyrm');
     bounce(ctx, clone);
-    pump(runPrioritySequence(ctx));
+    pumpStrict(runPrioritySequence(ctx));
 
     const made = tokens(ctx);
     expect(made).toHaveLength(1);
@@ -147,7 +145,7 @@ describe('Miirym: a token copy of a Dragon that has left', () => {
       oracle({ name: 'Test Bear', manaCost: '{1}{G}', power: '2', toughness: '2' }),
     );
     bounce(ctx, bear);
-    pump(runPrioritySequence(ctx));
+    pumpStrict(runPrioritySequence(ctx));
     expect(tokens(ctx)).toHaveLength(0);
   });
 });
@@ -159,7 +157,7 @@ describe('Sarkhan, Soul Aflame: becomes a copy of a Dragon that has left', () =>
     const sarkhan = spawn(ctx, 'P1', SARKHAN);
     const dragon = enter(ctx, wyrm());
     bounce(ctx, dragon);
-    pump(runPrioritySequence(ctx), () => ({ index: 0, targets: new Map() }));
+    pump(runPrioritySequence(ctx), script([{ prompt: 'Dragon ETB copy', choose: 'Yes' }]));
 
     // Copy of Test Wyrm, except its name is Sarkhan, Soul Aflame and it's legendary.
     expect(sarkhan.name).toBe('Sarkhan, Soul Aflame');
