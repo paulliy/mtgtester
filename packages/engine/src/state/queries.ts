@@ -1145,6 +1145,10 @@ function manaSources(
         })
       )
         continue;
+      // "Tapped for mana" is activating a mana ability with {T} in its cost (CR 106.12).
+      const riderApplies = (ability: ManaAbilitySpec): boolean =>
+        rider.anyManaAbility === true ||
+        (ability.costs ?? TAP_COST).some((cost) => cost.kind === 'tap');
 
       if (rider.add.kind === 'chosenColorIfProduced') {
         const chosen = riderSource?.chosenOption;
@@ -1154,6 +1158,7 @@ function manaSources(
         // color splits into two alternatives (one {T}, so only one is ever used): make that color
         // and get one more, or make only other colors and get nothing.
         abilities = abilities.flatMap((ability) => {
+          if (!riderApplies(ability)) return [ability];
           const first = ability.units.findIndex((unit) => unit.includes(color));
           if (first < 0) return [ability];
           const { productionSpec: _productionSpec, ...fixedProduction } = ability;
@@ -1176,6 +1181,7 @@ function manaSources(
       }
       const add = rider.add;
       abilities = abilities.map((ability) => {
+        if (!riderApplies(ability)) return ability;
         const { productionSpec: _productionSpec, ...fixedProduction } = ability;
         if (add.kind === 'fixed') {
           return {
