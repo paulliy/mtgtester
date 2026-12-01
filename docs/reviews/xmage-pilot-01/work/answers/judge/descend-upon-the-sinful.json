@@ -1,0 +1,1 @@
+{"verdict":"different","differences":["Text A creates the 4/4 white Angel flying token only if there are four or more card types among cards in your graveyard; Text B uses a threshold of three or more card types, so it creates the token in cases where A does not."]}

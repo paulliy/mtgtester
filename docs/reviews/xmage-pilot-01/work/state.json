@@ -12172,5 +12172,184 @@
     "backTranslation": "Whenever you cast an instant spell, a sorcery spell, or a spell with the Wizard creature subtype, deal 1 damage to any target.",
     "verdict": "same",
     "differences": []
+  },
+  {
+    "name": "Descend upon the Sinful",
+    "rank": 12608,
+    "lines": [
+      "Create a 4/4 white Angel creature token with flying if there are four or more card types among cards in your graveyard."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "descend-upon-the-sinful~const-n-n",
+      "expected": "different"
+    },
+    "backTranslation": "Exile each creature.\nThen if there are three or more card types among cards in your graveyard, create one 4/4 white Angel creature token with flying.",
+    "verdict": "different",
+    "differences": [
+      "Text A creates the 4/4 white Angel flying token only if there are four or more card types among cards in your graveyard; Text B uses a threshold of three or more card types, so it creates the token in cases where A does not."
+    ]
+  },
+  {
+    "name": "Goblin Chainwhirler",
+    "rank": 4906,
+    "lines": [
+      "When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "goblin-chainwhirler",
+      "expected": "same"
+    },
+    "backTranslation": "When this creature enters, each opponent is dealt 1 damage. Then 1 damage is dealt to each creature and each planeswalker that an opponent controls.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Guardian of Faith",
+    "rank": 1895,
+    "lines": [
+      "When this creature enters, any number of other target creatures you control phase out."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "guardian-of-faith",
+      "expected": "same"
+    },
+    "backTranslation": "When this creature enters, phase out any number of target creatures you control other than this creature (zero to one thousand targets). Each chosen creature phases out.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Might of Old Krosa",
+    "rank": 10032,
+    "lines": [
+      "Target creature gets +2/+2 until end of turn. If you cast this spell during your main phase, that creature gets +4/+4 until end of turn instead."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "might-of-old-krosa~drop-effect-n",
+      "expected": "different"
+    },
+    "backTranslation": "Target creature.\nThis spell does nothing.",
+    "verdict": "different",
+    "differences": [
+      "Text A gives the target creature +2/+2 until end of turn, or +4/+4 if the spell was cast during the main phase; Text B gives no pump at all and says the spell does nothing.",
+      "Text B omits the main-phase condition and its +4/+4 alternative entirely."
+    ]
+  },
+  {
+    "name": "Minas Morgul, Dark Fortress",
+    "rank": 2113,
+    "lines": [
+      "{3}{B}, {T}: Put a shadow counter on target creature. For as long as that creature has a shadow counter on it, it's a Wraith in addition to its other types."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "minas-morgul-dark-fortress",
+      "expected": "different"
+    },
+    "backTranslation": "{3}{B}, {T}: Put a shadow counter on target creature.\nAll creatures that have a shadow counter on them are Wraiths in addition to their other creature types.",
+    "verdict": "different",
+    "differences": [
+      "Text A makes the Wraith type last for as long as the targeted creature has a shadow counter, covering only that creature and only the counter put by this ability; Text B is a static ability that makes every creature with a shadow counter on it a Wraith, covering counters put by any source and ending when the source leaves the battlefield."
+    ]
+  },
+  {
+    "name": "Samut, Vizier of Naktamun",
+    "rank": 7367,
+    "lines": [
+      "Whenever a creature you control deals combat damage to a player, if that creature entered this turn, draw a card."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "samut-vizier-of-naktamun",
+      "expected": "same"
+    },
+    "backTranslation": "Whenever a creature you control that entered the battlefield this turn deals combat damage to a player, draw a card.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Satyr Wayfinder",
+    "rank": 1765,
+    "lines": [
+      "When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "satyr-wayfinder",
+      "expected": "different"
+    },
+    "backTranslation": "When this creature enters, look at the top four cards of your library. You may reveal a land card from among them and put it into your hand. Put the rest into your graveyard.",
+    "verdict": "different",
+    "differences": [
+      "Text A reveals the top four cards of the library to all players; Text B only has the controller look at them, so the opponents do not see them."
+    ]
+  },
+  {
+    "name": "The Fifth Doctor",
+    "rank": 11545,
+    "lines": [
+      "Peaceful Coexistence — At the beginning of your end step, put a +1/+1 counter on each creature you control that didn't attack or enter this turn. Untap those creatures."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "the-fifth-doctor~flip-optional-to-true",
+      "expected": "different"
+    },
+    "backTranslation": "At the beginning of your end step, you may have the following happen. Put a +1/+1 counter on each creature you control that didn't attack this turn and didn't enter the battlefield this turn. Untap each creature you control that didn't attack this turn and didn't enter the battlefield this turn.",
+    "verdict": "different",
+    "differences": [
+      "Text A is mandatory: at the beginning of your end step, the +1/+1 counters are put and the creatures untapped without any choice. Text B says 'you may have the following happen', making the whole effect optional."
+    ]
+  },
+  {
+    "name": "Wurmwall Sweeper",
+    "rank": 12255,
+    "lines": ["When this Spacecraft enters, surveil 2."],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "wurmwall-sweeper~flip-optional-to-true",
+      "expected": "different"
+    },
+    "backTranslation": "When this artifact enters, you may surveil 2.",
+    "verdict": "different",
+    "differences": [
+      "Text A's surveil 2 is mandatory when the Spacecraft enters; Text B says 'you may surveil 2', making it optional."
+    ]
+  },
+  {
+    "name": "Yavimaya Hollow",
+    "rank": 3619,
+    "lines": ["{G}, {T}: Regenerate target creature."],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "yavimaya-hollow",
+      "expected": "same"
+    },
+    "backTranslation": "{G}, {T}: Regenerate target creature.",
+    "verdict": "same",
+    "differences": []
   }
 ]
