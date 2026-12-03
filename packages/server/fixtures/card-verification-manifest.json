@@ -23239,13 +23239,26 @@
       "clauses": [
         {
           "oracleText": "Dragons you control have indestructible.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "parsed: static layer 6 addKeyword indestructible to allOf(YOURS, Dragon)"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-indestructible"
+          ]
         },
         {
           "oracleText": "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override (extendCard): upkeep (you) trigger -> putCounterOnChosenPerColor (new op: per color W,U,B,R,G choose a Dragon you control of that color, counters as one batch) winIfDistinctAtLeast 5 (CR 104.2b: every other player loses); engine: prepared scenarios report a real game over"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-five-dragons-win",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-win-ends-game",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-four-colors",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-one-dragon-all-colors",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-choose-red",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-no-dragons-other-player"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

@@ -9799,6 +9799,44 @@ function* executeAbilityEffects(
       }
       case 'noOp':
         throw new Error('engine bug: executable noOp effect is prohibited');
+      case 'putCounterOnChosenPerColor': {
+        // Every choice is made before any counter moves: "for each color, put a counter" is one
+        // instruction (CR 608.2d), and a counter changes no permanent's color anyway.
+        const candidates = affectedBy(ctx, source, effect.selector).filter(
+          (perm) => perm.controllerId === controller.id,
+        );
+        const chosen: EnginePermanent[] = [];
+        for (const [color, colorName] of COLOR_NAMES) {
+          const ofColor = candidates.filter((perm) =>
+            computeCharacteristics(ctx, perm).colors.includes(color),
+          );
+          const pick = yield* chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: choose a ${colorName} permanent to get a ${effect.counter} counter`,
+            cards: ofColor,
+            type: 'putCounter',
+            verb: 'Put a counter on',
+            describe: (perm) => `Put a ${effect.counter} counter on ${perm.name} (${colorName})`,
+          });
+          if (pick !== null) chosen.push(pick);
+        }
+        const counts = new Map<EnginePermanent, number>();
+        for (const perm of chosen) counts.set(perm, (counts.get(perm) ?? 0) + 1);
+        const placed = addCounterPlacements(
+          ctx,
+          source,
+          [...counts].map(([perm, count]) => ({
+            perm,
+            counter: effect.counter,
+            count,
+            placingPlayerId: controller.id,
+          })),
+        );
+        const received = [...placed.values()].filter((count) => count > 0).length;
+        if (effect.winIfDistinctAtLeast !== undefined && received >= effect.winIfDistinctAtLeast)
+          winTheGame(ctx, controller, source);
+        break;
+      }
       case 'becomeCopyOfBoundCard': {
         const bound = effectBindings.get(effect.binding);
         // Validation requires an earlier bind in this list, and a search that finds nothing
@@ -12194,4 +12232,29 @@ function* searchLibraryAnyNumber(
     );
   }
   return chosen.map((card) => card.cardId);
+}
+
+const COLOR_NAMES: ReadonlyArray<readonly [Color, string]> = [
+  ['W', 'white'],
+  ['U', 'blue'],
+  ['B', 'black'],
+  ['R', 'red'],
+  ['G', 'green'],
+];
+
+/**
+ * "You win the game" (CR 104.2b). Without the limited range of influence option (CR 104.3h,
+ * which Commander does not use), a player winning ends the game, so every other player still
+ * in it loses together; the next state-based check eliminates them and ends the game with
+ * `winner` as the survivor. A "can't lose the game" effect does not stop it: that effect stops
+ * losing, and the game has a winner. No modeled card says "your opponents can't win the game".
+ */
+function winTheGame(ctx: GameContext, winner: EnginePlayerState, source: EffectSource): void {
+  if (winner.hasLost) return;
+  emit(ctx, 'winGame', { player: winner.id, source: source.name }, winner.id);
+  for (const player of ctx.state.players) {
+    if (player.id === winner.id || player.hasLost) continue;
+    player.hasLost = true;
+    player.lossReason = 'other';
+  }
 }

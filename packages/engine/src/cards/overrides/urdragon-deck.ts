@@ -1,4 +1,4 @@
-import { defineCard, extendCard, unimplemented } from './index';
+import { defineCard, extendCard } from './index';
 import {
   activated,
   grantsKeyword,
@@ -6,6 +6,7 @@ import {
   onAttacks,
   onCast,
   onCombatDamageToPlayer,
+  onUpkeep,
   SAC_SELF,
   TAP,
   triggered,
@@ -162,11 +163,32 @@ export function registerUrdragonDeckOverrides(): void {
     },
   );
 
-  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
-  // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('3ceb23f5-abb1-4569-a1e4-1eed9a9babcf', 'Call the Spirit Dragons', [
-    'At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.',
-  ]);
+  // Call the Spirit Dragons. The indestructible grant parses and is kept. The upkeep trigger
+  // chooses a Dragon of each color (one may serve several colors), puts the counters as one
+  // batch, and wins the game (CR 104.2b) when five different Dragons actually got counters.
+  extendCard(
+    '3ceb23f5-abb1-4569-a1e4-1eed9a9babcf',
+    'Call the Spirit Dragons',
+    [
+      'At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.',
+    ],
+    {
+      triggers: [
+        triggered(onUpkeep(), {
+          effects: [
+            {
+              op: 'putCounterOnChosenPerColor',
+              selector: allOf(YOURS, ofSubtype('Dragon')),
+              counter: '+1/+1',
+              winIfDistinctAtLeast: 5,
+            },
+          ],
+          description:
+            'At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.',
+        }),
+      ],
+    },
+  );
 
   // Dracogenesis. An alternative cost of nothing (CR 118.9) for its controller's Dragon spells,
   // offered wherever those spells may be cast; commander tax and additional costs are still paid.

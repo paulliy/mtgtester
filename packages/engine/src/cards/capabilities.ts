@@ -285,6 +285,7 @@ const shapes = {
     max: { union: [leaf, { node: 'Value' }] },
     relation: leaf,
     sides: leaf,
+    winIfDistinctAtLeast: leaf,
     destination: { node: 'SearchDestination' },
     stackObjectId: leaf,
     powerOverride: { union: [leaf, { node: 'Value' }] },
@@ -961,6 +962,7 @@ const families = {
     prefix: 'Effect',
     discriminator: 'op',
     tags: {
+      putCounterOnChosenPerColor: true,
       becomeCopyOfBoundCard: true,
       searchLibraryAnyNumber: true,
       noMaximumHandSizeForRestOfGame: true,

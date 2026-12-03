@@ -354,6 +354,7 @@ type ExpressionFields<T> = {
   [F in keyof T as Extract<T[F], Selector | Value | Condition> extends never ? never : F]-?: Check;
 };
 const effectExpressions = {
+  putCounterOnChosenPerColor: { selector },
   becomeCopyOfBoundCard: {},
   searchLibraryAnyNumber: { filter: selector },
   noMaximumHandSizeForRestOfGame: {},

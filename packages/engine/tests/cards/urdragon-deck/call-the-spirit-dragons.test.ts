@@ -1,20 +1,24 @@
-/**
- * Call the Spirit Dragons (batch urdragon-deck), started with card:new. Each placeholder becomes a scenario in
- * packages/engine/tests/scenarios/call-the-spirit-dragons.json run through the scenario runner, for example:
- *
- *   const file = loadScenarioFile(new URL('../../scenarios/call-the-spirit-dragons.json', import.meta.url));
- *   for (const scenario of file.scenarios)
- *     it(scenario.id, () => expect(scenarioFailures(runScenario(file, scenario), scenario)).toEqual([]));
- *
- * The skip lint rejects `it.todo`, so this file fails until every placeholder is replaced.
- */
-import { describe, it } from 'vitest';
+/** Call the Spirit Dragons (urdragon-deck batch): scenarios in ../../scenarios/call-the-spirit-dragons.json. */
+import { describe, expect, it } from 'vitest';
+import { loadScenarioFile, runScenario, scenarioFailures } from '../../scenario/runner';
+
+const file = loadScenarioFile(
+  new URL('../../scenarios/call-the-spirit-dragons.json', import.meta.url),
+);
 
 describe('Call the Spirit Dragons', () => {
-  it.todo('clause 1: Dragons you control have indestructible.');
-  it.todo('clause 1, negative: when this line must not act');
-  it.todo(
-    'clause 2: At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.',
-  );
-  it.todo('clause 2, negative: when this line must not act');
+  it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {
+    expect(scenarioFailures(runScenario(file, entry), entry)).toEqual([]);
+  });
+
+  it('spirit-win-ends-game — five Dragons with counters end the game with P1 the winner', () => {
+    const scenario = file.scenarios.find((entry) => entry.id === 'spirit-five-dragons-win')!;
+    let winner: string | null = null;
+    try {
+      winner = runScenario(file, scenario).result?.winnerSeat ?? null;
+    } catch {
+      winner = null;
+    }
+    expect(winner).toBe('P1');
+  });
 });

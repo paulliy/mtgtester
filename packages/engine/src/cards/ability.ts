@@ -625,6 +625,21 @@ export type EffectRef =
  */
 export type Effect =
   /**
+   * "For each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1
+   * counters on five Dragons this way, you win the game" (Call the Spirit Dragons). For each of
+   * W, U, B, R and G in turn, its controller chooses one permanent matching `selector` of that
+   * color (not targeted, CR 115.10); a color with none is skipped, and one permanent may be
+   * chosen for several colors. The counters are then put as one batch, so a permanent chosen
+   * for two colors gets both in one placement. With `winIfDistinctAtLeast`, the controller wins
+   * the game (CR 104.2b) if at least that many different permanents actually received counters.
+   */
+  | {
+      op: 'putCounterOnChosenPerColor';
+      selector: Selector;
+      counter: string;
+      winIfDistinctAtLeast?: number;
+    }
+  /**
    * "If you do, ~ becomes a copy of that card until end of turn" (Scion of the Ur-Dragon): the
    * source permanent becomes a copy (CR 707.2) of the card an earlier effect of the same list
    * bound with `bind` (a search that put it into a graveyard). The card's copiable values are

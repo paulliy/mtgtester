@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "card": "Call the Spirit Dragons",
+  "supportCards": [
+    {
+      "name": "Scenario White Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}{W}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Blue Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}{U}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Black Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}{B}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Red Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}{R}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Green Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Ember Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}{R}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Prism Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{W}{U}{B}{R}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spirit-indestructible",
+      "title": "Call the Spirit Dragons: Dragons you control have indestructible",
+      "clauses": [1],
+      "instructions": ["Look at your Dragon, your Bear and P2's Dragon."],
+      "expectedOutcome": "Only your Dragon has indestructible.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Call the Spirit Dragons", "Scenario Red Dragon", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ember Dragon"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Red Dragon",
+            "has": ["indestructible"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "lacks": ["indestructible"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ember Dragon",
+            "lacks": ["indestructible"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spirit-five-dragons-win",
+      "title": "Call the Spirit Dragons: counters on five different Dragons win the game",
+      "clauses": [2],
+      "instructions": ["With a Dragon of each color, pass to your next upkeep."],
+      "expectedOutcome": "Each Dragon gets a +1/+1 counter and you win the game.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Call the Spirit Dragons",
+            "Scenario White Dragon",
+            "Scenario Blue Dragon",
+            "Scenario Black Dragon",
+            "Scenario Red Dragon",
+            "Scenario Green Dragon"
+          ]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "end": "gameOver",
+      "expect": [
+        {
+          "event": {
+            "type": "winGame",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario White Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Blue Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Black Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Red Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Green Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "spirit-four-colors",
+      "title": "Call the Spirit Dragons: four Dragons get counters but don't win",
+      "clauses": [2],
+      "instructions": ["With white, blue, black and red Dragons only, pass to your next upkeep."],
+      "expectedOutcome": "Each Dragon gets a +1/+1 counter; the game goes on.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Call the Spirit Dragons",
+            "Scenario White Dragon",
+            "Scenario Blue Dragon",
+            "Scenario Black Dragon",
+            "Scenario Red Dragon"
+          ]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "winGame",
+            "payload": "/P1/",
+            "count": 0
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario White Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Blue Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Black Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Red Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "spirit-one-dragon-all-colors",
+      "title": "Call the Spirit Dragons: one five-color Dragon gets five counters but doesn't win",
+      "clauses": [2],
+      "instructions": ["With only a five-color Dragon, pass to your next upkeep."],
+      "expectedOutcome": "It gets five +1/+1 counters; that's one Dragon, so the game goes on.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Call the Spirit Dragons", "Scenario Prism Dragon"]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Prism Dragon",
+            "counter": "+1/+1",
+            "equals": 5
+          }
+        },
+        {
+          "event": {
+            "type": "winGame",
+            "payload": "/P1/",
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "spirit-choose-red",
+      "title": "Call the Spirit Dragons: with two red Dragons, you choose which one gets the red counter",
+      "clauses": [2],
+      "instructions": [
+        "With two red Dragons, pass to your next upkeep and choose Scenario Ember Dragon for red."
+      ],
+      "expectedOutcome": "Scenario Ember Dragon gets the counter; Scenario Red Dragon gets none.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Call the Spirit Dragons", "Scenario Red Dragon", "Scenario Ember Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Put a +1/+1 counter on Scenario Ember Dragon (red)"
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ember Dragon",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Red Dragon",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "spirit-no-dragons-other-player",
+      "title": "Call the Spirit Dragons: P2's Dragons and your non-Dragons get nothing",
+      "clauses": [2],
+      "instructions": ["With a Bear and P2's Dragon, pass to your next upkeep."],
+      "expectedOutcome": "No counters are put.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Call the Spirit Dragons", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ember Dragon"]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ember Dragon",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        }
+      ]
+    }
+  ]
+}
