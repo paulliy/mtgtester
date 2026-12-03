@@ -1447,6 +1447,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'massacre-wurm.json',
+    file: scenarioFile(
+      'massacre-wurm.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/massacre-wurm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'master-of-the-pearl-trident.json',
     file: scenarioFile(
       'master-of-the-pearl-trident.json',
@@ -1633,6 +1643,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'nexus-of-fate.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/nexus-of-fate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'nightshade-harvester.json',
+    file: scenarioFile(
+      'nightshade-harvester.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/nightshade-harvester.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
