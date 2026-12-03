@@ -1586,6 +1586,7 @@ const families = {
       opponentNonHandSpellCostIncrease: true,
       spellCostIncrease: true,
       castAsThoughFlash: true,
+      castWithoutPayingManaCost: true,
       cantBeCountered: true,
       cantCastSpells: true,
       spellCastLimit: true,

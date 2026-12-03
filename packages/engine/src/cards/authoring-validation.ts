@@ -839,6 +839,11 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     if (record['allPlayers'] !== undefined && record['allPlayers'] !== true)
       issues.push({ path: `${path}.allPlayers`, message: 'allPlayers must be true when present' });
   }
+  if (valueKind === 'castWithoutPayingManaCost') {
+    if (record['filter'] === undefined)
+      issues.push({ path: `${path}.filter`, message: 'castWithoutPayingManaCost needs a filter' });
+    else validateExpression('selector', record['filter'], `${path}.filter`, issues);
+  }
   if (valueKind === 'damageReplacement' || valueKind === 'lifeGainReplacement') {
     // Exactly one of a factor of at least 2 ("double", "twice") or an addition of at least 1.
     const factor = record['factor'];

@@ -168,11 +168,14 @@ export function registerUrdragonDeckOverrides(): void {
     'At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.',
   ]);
 
-  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
-  // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('9b06f2bf-146d-4b30-b467-e16f1a942253', 'Dracogenesis', [
-    'You may cast Dragon spells without paying their mana costs.',
-  ]);
+  // Dracogenesis. An alternative cost of nothing (CR 118.9) for its controller's Dragon spells,
+  // offered wherever those spells may be cast; commander tax and additional costs are still paid.
+  defineCard(
+    '9b06f2bf-146d-4b30-b467-e16f1a942253',
+    'Dracogenesis',
+    ['You may cast Dragon spells without paying their mana costs.'],
+    { ruleStatics: [{ kind: 'castWithoutPayingManaCost', filter: ofSubtype('Dragon') }] },
+  );
 
   // Sarkhan Unbroken. The +1 and −2 parse; the −8 is appended beside them. The chosen Dragons
   // move together, so they enter at the same time (CR 603.6a), and the library is shuffled even

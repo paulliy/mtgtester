@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "Dracogenesis",
+  "supportCards": [
+    {
+      "name": "Scenario Fire Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{5}{R}{R}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Dragon Breath",
+      "typeLine": "Kindred Instant — Dragon",
+      "manaCost": "{1}{R}",
+      "oracleText": "Scenario Dragon Breath deals 2 damage to each opponent."
+    },
+    {
+      "name": "Scenario Wurm",
+      "typeLine": "Creature — Wurm",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Lever",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{0}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "draco-free-dragon",
+      "title": "Dracogenesis: cast a Dragon creature spell without paying its mana cost",
+      "clauses": [1],
+      "instructions": ["With no lands, cast Scenario Fire Dragon without paying its mana cost."],
+      "expectedOutcome": "Scenario Fire Dragon resolves and is on the battlefield.",
+      "seats": {
+        "P1": { "battlefield": ["Dracogenesis"], "hand": ["Scenario Fire Dragon"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Fire Dragon .*without paying its mana cost/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Fire Dragon"] } }
+      ]
+    },
+    {
+      "id": "draco-free-kindred-dragon",
+      "title": "Dracogenesis: a Dragon instant is a Dragon spell too",
+      "clauses": [1],
+      "instructions": ["With no lands, cast Scenario Dragon Breath without paying its mana cost."],
+      "expectedOutcome": "It resolves: P2 loses 2 life.",
+      "seats": {
+        "P1": { "battlefield": ["Dracogenesis"], "hand": ["Scenario Dragon Breath"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Dragon Breath .*without paying its mana cost/" }
+      ],
+      "expect": [
+        { "life": { "player": "P2", "equals": 38 } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Dragon Breath"] } }
+      ]
+    },
+    {
+      "id": "draco-not-for-others",
+      "title": "Dracogenesis: non-Dragon spells still cost their mana",
+      "clauses": [1],
+      "instructions": ["With no lands, look at Scenario Wurm."],
+      "expectedOutcome": "Scenario Wurm can't be cast.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dracogenesis", "Scenario Lever"],
+          "hand": ["Scenario Wurm"]
+        }
+      },
+      "script": [],
+      "expect": [{ "zone": { "player": "P1", "zone": "hand", "has": ["Scenario Wurm"] } }]
+    },
+    {
+      "id": "draco-opponents-own",
+      "title": "Dracogenesis: an opponent's Dracogenesis doesn't help you",
+      "clauses": [1],
+      "instructions": ["P2 controls Dracogenesis. With no lands, look at Scenario Fire Dragon."],
+      "expectedOutcome": "Scenario Fire Dragon can't be cast.",
+      "seats": {
+        "P1": { "battlefield": ["Scenario Lever"], "hand": ["Scenario Fire Dragon"] },
+        "P2": { "battlefield": ["Dracogenesis"] }
+      },
+      "script": [],
+      "expect": [{ "zone": { "player": "P1", "zone": "hand", "has": ["Scenario Fire Dragon"] } }]
+    }
+  ]
+}

@@ -23257,8 +23257,19 @@
       "clauses": [
         {
           "oracleText": "You may cast Dragon spells without paying their mana costs.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override: ruleStatic castWithoutPayingManaCost (new kind) filter subtype Dragon -> legal.ts offers alternativeCast staticFree (CR 118.9; X=0, additional costs and commander tax still paid) wherever the normal cast is offered; cast.ts revalidates"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-free-dragon",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-free-kindred-dragon",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-commander-free",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-commander-tax-still-paid",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-not-for-others",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-wurm-not-offered",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-opponents-own",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-opponents-not-offered"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

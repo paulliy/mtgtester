@@ -50,6 +50,7 @@ import {
   getDefByOracleId,
   spellCostIncreaseFor,
   hasInstantTiming,
+  mayCastWithoutPayingManaCost,
   playFromZonePermission,
   wardCostOf,
   requireModeled,
@@ -528,6 +529,7 @@ function* proposeCast(
     ![
       'energy',
       'commanderFree',
+      'staticFree',
       'nonMana',
       'overload',
       'adventure',
@@ -889,6 +891,23 @@ function* proposeCast(
     ) {
       throw new Error('commander-free alternate cost is not legal');
     }
+    cost = emptyCost();
+  } else if (payload.alternativeCast === 'staticFree') {
+    // Dracogenesis (CR 118.9): no mana cost, so an {X} in it is 0 (CR 107.3b); an X announced
+    // only for an additional cost is still chosen (CR 601.2b).
+    if (
+      plotCast ||
+      resolutionPermission !== undefined ||
+      selectedAlternative !== undefined ||
+      !mayCastWithoutPayingManaCost(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
+    ) {
+      throw new Error('cast-without-paying alternative cost is not legal');
+    }
+    if (
+      (payload.x ?? 0) !== 0 &&
+      (printedSpellDef.manaCost?.x !== undefined || printedSpellDef.announcesX !== true)
+    )
+      throw new Error('a spell cast without paying its mana cost has X=0');
     cost = emptyCost();
   } else if (payload.alternativeCast === 'nonMana') {
     const alt = selectedAlternative;
