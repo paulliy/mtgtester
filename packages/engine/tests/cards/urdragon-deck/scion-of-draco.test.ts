@@ -1,24 +1,39 @@
-/**
- * Scion of Draco (batch urdragon-deck), started with card:new. Each placeholder becomes a scenario in
- * packages/engine/tests/scenarios/scion-of-draco.json run through the scenario runner, for example:
- *
- *   const file = loadScenarioFile(new URL('../../scenarios/scion-of-draco.json', import.meta.url));
- *   for (const scenario of file.scenarios)
- *     it(scenario.id, () => expect(scenarioFailures(runScenario(file, scenario), scenario)).toEqual([]));
- *
- * The skip lint rejects `it.todo`, so this file fails until every placeholder is replaced.
- */
-import { describe, it } from 'vitest';
+/** Scion of Draco (urdragon-deck batch): scenarios in ../../scenarios/scion-of-draco.json. */
+import { describe, expect, it } from 'vitest';
+import {
+  firstDecisionOf,
+  loadScenarioFile,
+  runScenario,
+  scenarioFailures,
+} from '../../scenario/runner';
+import { offeredAfter } from './drive';
+
+const file = loadScenarioFile(new URL('../../scenarios/scion-of-draco.json', import.meta.url));
 
 describe('Scion of Draco', () => {
-  it.todo(
-    'clause 1: Domain — This spell costs {2} less to cast for each basic land type among lands you control.',
-  );
-  it.todo('clause 1, negative: when this line must not act');
-  it.todo('clause 2: Flying');
-  it.todo('clause 2, negative: when this line must not act');
-  it.todo(
-    "clause 3: Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
-  );
-  it.todo('clause 3, negative: when this line must not act');
+  it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {
+    expect(scenarioFailures(runScenario(file, entry), entry)).toEqual([]);
+  });
+
+  it('draco-domain-counts-types-once-not-castable — four Plains and an Island leave it at {8}', () => {
+    const offered = offeredAfter(file, 'draco-domain-counts-types-once');
+    expect(offered.some((text) => text.startsWith('Pass priority'))).toBe(true);
+    expect(offered.some((text) => text.startsWith('Cast Scion of Draco'))).toBe(false);
+  });
+
+  it("draco-domain-opponent-lands-not-castable — an opponent's lands give no reduction", () => {
+    const offered = offeredAfter(file, 'draco-domain-opponent-lands');
+    expect(offered.some((text) => text.startsWith('Pass priority'))).toBe(true);
+    expect(offered.some((text) => text.startsWith('Cast Scion of Draco'))).toBe(false);
+  });
+
+  it.each([
+    ['draco-domain-five-castable', 'draco-domain-five'],
+    ['draco-domain-two-castable', 'draco-domain-two'],
+  ])('%s — the reduced cost is offered', (_id, scenarioId) => {
+    const scenario = file.scenarios.find((entry) => entry.id === scenarioId)!;
+    const offered =
+      firstDecisionOf(file, scenario, 'P1')?.legalActions.map((action) => action.description) ?? [];
+    expect(offered.some((text) => text.startsWith('Cast Scion of Draco'))).toBe(true);
+  });
 });

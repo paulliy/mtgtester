@@ -1,8 +1,9 @@
 import { defineCard, unimplemented } from './index';
-import { onAttacks, onBecomesTargeted, onCast, SAC_SELF, TAP, triggered } from '../templates';
+import { grantsKeyword, onAttacks, onCast, SAC_SELF, TAP, triggered } from '../templates';
+import type { KeywordAbility } from '../ability';
 import { TREASURE } from '../tokens';
 import { constant } from '../value';
-import { allOf, ofSubtype, YOURS } from '../selector';
+import { allOf, ofColor, ofSubtype, ofType, YOURS } from '../selector';
 
 const ANY_COLOR: Array<'W' | 'U' | 'B' | 'R' | 'G'> = ['W', 'U', 'B', 'R', 'G'];
 
@@ -60,7 +61,7 @@ export function registerUrdragonDeckOverrides(): void {
           description: 'Whenever Goldspan Dragon attacks, create a Treasure token',
         }),
         triggered(
-          { ...onBecomesTargeted(), targetedBy: 'anySpell' },
+          { when: 'becomesTargeted', subject: { kind: 'self' }, targetedBy: 'anySpell' },
           {
             effects: [goldspanTreasure],
             description: 'Whenever Goldspan Dragon becomes the target of a spell, create a Treasure token',
@@ -121,10 +122,27 @@ export function registerUrdragonDeckOverrides(): void {
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('fd547632-a29a-4dad-a9da-155882391815', 'Scion of Draco', [
-    'This spell costs {2} less to cast for each basic land type among lands you control.',
-    "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
-  ]);
+  // Scion of Draco. Its Domain cost reduction parses (`basicLandTypesAmongLandsYouControl`). The
+  // keyword line is five layer 6 grants, one per color: a creature that is several colors gets
+  // each matching keyword, and a colorless one gets none.
+  const dracoGrant = (color: 'W' | 'U' | 'B' | 'R' | 'G', keyword: KeywordAbility) =>
+    grantsKeyword(allOf(YOURS, ofType('Creature'), ofColor(color)), keyword);
+  defineCard(
+    'fd547632-a29a-4dad-a9da-155882391815',
+    'Scion of Draco',
+    [
+      "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
+    ],
+    {
+      staticEffects: [
+        dracoGrant('W', 'vigilance'),
+        dracoGrant('U', 'hexproof'),
+        dracoGrant('B', 'lifelink'),
+        dracoGrant('R', 'first strike'),
+        dracoGrant('G', 'trample'),
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.

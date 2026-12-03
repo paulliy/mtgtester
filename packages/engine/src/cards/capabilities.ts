@@ -1462,6 +1462,7 @@ const families = {
       countCardsInZone: true,
       colorsAmongPermanents: true,
       colorsAmongPermanentsAndSpellsCastThisTurn: true,
+      basicLandTypesAmongLandsYouControl: true,
       devotionTo: true,
       countOpponents: true,
       greatestToughnessAmong: true,

@@ -172,6 +172,7 @@ const valueShapes = {
   },
   colorsAmongPermanents: {},
   colorsAmongPermanentsAndSpellsCastThisTurn: {},
+  basicLandTypesAmongLandsYouControl: {},
   devotionTo: { color: color, and: optional(color) },
   countOpponents: {},
   greatestToughnessAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },

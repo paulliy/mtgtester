@@ -36,6 +36,9 @@ import {
 } from '../state/queries';
 import { spellManaValue } from '../state/objects';
 
+/** The five basic land types (CR 305.6); Wastes is a land type but not a basic one. */
+const BASIC_LAND_TYPES: readonly string[] = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
+
 function scopedPermanents(
   ctx: GameContext,
   scope: ValueScope,
@@ -146,6 +149,17 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           for (const color of record.candidate.colors) colors.add(color);
       }
       return colors.size;
+    }
+    case 'basicLandTypesAmongLandsYouControl': {
+      const basicTypes = new Set<string>();
+      for (const perm of ctx.state.battlefield) {
+        if (perm.controllerId !== scope.controllerId) continue;
+        const chars = computeCharacteristics(ctx, perm);
+        if (!chars.types.includes('Land')) continue;
+        for (const subtype of chars.subtypes)
+          if (BASIC_LAND_TYPES.includes(subtype)) basicTypes.add(subtype);
+      }
+      return basicTypes.size;
     }
     case 'devotionTo':
       return devotionTo(

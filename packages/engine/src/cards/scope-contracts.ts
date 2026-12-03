@@ -36,6 +36,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   countCardsInZone: null,
   colorsAmongPermanents: null,
   colorsAmongPermanentsAndSpellsCastThisTurn: null,
+  basicLandTypesAmongLandsYouControl: null,
   devotionTo: null,
   countOpponents: null,
   greatestToughnessAmong: null,

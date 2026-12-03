@@ -23252,18 +23252,37 @@
       "clauses": [
         {
           "oracleText": "Domain — This spell costs {2} less to cast for each basic land type among lands you control.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "parser: self costReduction {2} times basicLandTypesAmongLandsYouControl (new Value kind, Domain)"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-five",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-two",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-counts-types-once",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-opponent-lands",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-counts-types-once-not-castable",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-opponent-lands-not-castable",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-five-castable",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-two-castable"
+          ]
         },
         {
           "oracleText": "Flying",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-five",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-color-keywords"
+          ]
         },
         {
           "oracleText": "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override: five layer 6 keyword grants, creatures you control of each color"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-color-keywords",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-opponent-creatures"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
