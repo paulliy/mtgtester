@@ -610,8 +610,9 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
             // "Taps a land for mana": the player who activated the mana ability.
             (trigger.when === 'becomesTapped' &&
               (trigger as { forMana?: unknown }).forMana === true) ||
-            // "That creature's controller": the dying permanent's last controller.
-            (trigger.when === 'dies' &&
+            // "That creature's controller" / "that player": the dying or entering permanent's
+            // controller.
+            ((trigger.when === 'dies' || trigger.when === 'enters') &&
               (trigger as { subjectControllerIsEventPlayer?: unknown })
                 .subjectControllerIsEventPlayer === true);
         } catch {

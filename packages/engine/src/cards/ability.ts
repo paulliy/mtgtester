@@ -2481,7 +2481,8 @@ export type TriggerHead =
       /**
        * "Whenever a creature dies, ~ deals 2 damage to that creature's controller" (Dingus Staff):
        * for a `dies` trigger, `eventPlayer` is the dying permanent's controller as it last existed
-       * on the battlefield (CR 603.10a).
+       * on the battlefield (CR 603.10a). For an `enters` trigger ("whenever a land an opponent
+       * controls enters, that player loses 1 life") it is the entering permanent's controller.
        */
       subjectControllerIsEventPlayer?: true;
       /**

@@ -317,13 +317,13 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['subjectControllerIsEventPlayer'] !== undefined &&
       (head['subjectControllerIsEventPlayer'] !== true ||
-        head['when'] !== 'dies' ||
+        (head['when'] !== 'dies' && head['when'] !== 'enters') ||
         (head['subject'] as { kind?: string } | undefined)?.kind !== 'permanent' ||
         head['aggregate'] !== undefined)
     )
       issues.push({
         path: `${path}.subjectControllerIsEventPlayer`,
-        message: "the dying permanent's controller binding requires a per-permanent dies event",
+        message: "the permanent's controller binding requires a per-permanent dies or enters event",
       });
     if (
       head['counter'] !== undefined &&
