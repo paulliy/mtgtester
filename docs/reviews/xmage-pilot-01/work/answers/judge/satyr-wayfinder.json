@@ -1,0 +1,6 @@
+{
+  "verdict": "different",
+  "differences": [
+    "Text A reveals the top four cards of the library to all players; Text B only has the controller look at them, so the opponents do not see them."
+  ]
+}

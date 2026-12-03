@@ -1,0 +1,10 @@
+docs/reviews/card-compiler-trial-02/work/prompts/back/yavimaya-hollow.md	docs/reviews/card-compiler-trial-02/work/answers/back/yavimaya-hollow.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/damning-verdict.md	docs/reviews/card-compiler-trial-02/work/answers/back/damning-verdict.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/treeguard-duo.md	docs/reviews/card-compiler-trial-02/work/answers/back/treeguard-duo.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/lotus-field.md	docs/reviews/card-compiler-trial-02/work/answers/back/lotus-field.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/thran-turbine.md	docs/reviews/card-compiler-trial-02/work/answers/back/thran-turbine.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/pulse-of-murasa.md	docs/reviews/card-compiler-trial-02/work/answers/back/pulse-of-murasa.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/on-thin-ice.md	docs/reviews/card-compiler-trial-02/work/answers/back/on-thin-ice.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/hard-hitting-question.md	docs/reviews/card-compiler-trial-02/work/answers/back/hard-hitting-question.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/wurmwall-sweeper.md	docs/reviews/card-compiler-trial-02/work/answers/back/wurmwall-sweeper.txt
+docs/reviews/card-compiler-trial-02/work/prompts/back/diary-of-dreams.md	docs/reviews/card-compiler-trial-02/work/answers/back/diary-of-dreams.txt
