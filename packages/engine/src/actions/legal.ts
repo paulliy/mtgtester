@@ -88,6 +88,7 @@ import {
   spellCostIncreaseFor,
   flashPermissionsFor,
   hasInstantTiming,
+  mayCastWithoutPayingManaCost,
   landPlayLimitFor,
   manaSourcesFor,
   previewLandManaSymbols,
@@ -150,6 +151,7 @@ export type PriorityActionPayload =
         | 'nonMana'
         | 'energy'
         | 'commanderFree'
+        | 'staticFree'
         | 'faceDown'
         | 'bestow'
         | 'split'
@@ -1521,6 +1523,25 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         def,
         { alternativeCast: 'commanderFree' },
         ' without paying its mana cost (you control a commander)',
+      );
+    }
+    // "You may cast Dragon spells without paying their mana costs" (Dracogenesis): an alternative
+    // cost (CR 118.9) offered wherever the card's normal cast is, so a zone permission below
+    // still decides whether it may be cast from there. It cannot combine with plot, rebound or
+    // foretell, which are themselves the way the card is cast; a split card is cast as a half.
+    if (
+      !splitCard &&
+      !plotCast &&
+      !reboundCast &&
+      foretold === null &&
+      mayCastWithoutPayingManaCost(ctx, player.id, { def, cardId: obj.cardId })
+    ) {
+      offerCast(
+        emptyCost(),
+        spellAdditionalCosts,
+        def,
+        { alternativeCast: 'staticFree' },
+        ' without paying its mana cost',
       );
     }
     // A card's own "you may cast this card from your graveyard" needs no outside permission and

@@ -48,6 +48,15 @@ export type RuleStatic =
    */
   | { kind: 'castAsThoughFlash'; filter?: Selector; allPlayers?: true }
   /**
+   * "You may cast Dragon spells without paying their mana costs" (Dracogenesis): its controller
+   * may cast a matching spell for the alternative cost of nothing (CR 118.9). It is a cost
+   * permission only: it never lets a card be cast from another zone or at another time, it
+   * cannot combine with another alternative cost (CR 118.9a), additional costs and commander tax
+   * are still paid (CR 118.9d, 903.8), and an {X} in the mana cost is 0 (CR 107.3b). `filter` is
+   * read against the spell as it would be cast.
+   */
+  | { kind: 'castWithoutPayingManaCost'; filter: Selector }
+  /**
    * CR 103.6a: a Leyline begins the game on the battlefield. Gemstone Caverns adds conditions and
    * a cost: only for a player who isn't the starting player, with one counter of `withCounter`,
    * and "if you do, exile a card from your hand".

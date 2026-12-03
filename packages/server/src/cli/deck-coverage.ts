@@ -29,6 +29,7 @@ import {
   NO_PROVISIONAL,
   renderDeckCoverageJson,
   renderDeckCoverageMarkdown,
+  FIXTURE_DECKS_POPULATION,
   headline,
   type DeckInput,
   type PopulationReport,
@@ -125,7 +126,7 @@ function averageDecks(fixturePath: string, oraclePath: string): DeckInput[] {
 async function committedPopulations(lookup: ProvisionalLookup): Promise<PopulationReport[]> {
   const populations: PopulationReport[] = [
     {
-      name: 'fixture decks',
+      name: FIXTURE_DECKS_POPULATION,
       source: `the coverage deck fixtures, Oracle text from \`${PINNED_ORACLE_FIXTURE}\``,
       ...measureDeckCoverage(
         await textDecks(DECK_DIRS, readPinnedOracle(PINNED_ORACLE_FIXTURE)),

@@ -9,6 +9,11 @@ import { targetDomainCandidates, targetIsLegal, withinTotalManaValue } from '../
 import { chooseNewTargets } from './replicate-targets';
 import { spellTargetOccurrences } from './target-occurrences';
 
+/** Whether `entry`'s targets are a spell's (a cast spell or a copy of one) or an ability's. */
+function targetingKindOf(entry: EngineStackObject): 'spell' | 'ability' {
+  return entry.kind === 'spell' ? 'spell' : 'ability';
+}
+
 /**
  * "You may choose new targets for" a spell or ability already on the stack (Deflecting Swat), or
  * for a copy just put there (Reverberate). This changes the targets of that same object; it never
@@ -53,7 +58,7 @@ export function* chooseNewStackTargets(
   const changed = after.filter((id, index) => id !== before[index]);
   const announced = newCopy ? after : changed;
   queueWardTriggers(ctx, entry.controllerId, entry.id, announced);
-  queueBecomesTargetedTriggers(ctx, entry.controllerId, announced);
+  queueBecomesTargetedTriggers(ctx, entry.controllerId, announced, targetingKindOf(entry));
   if (changed.length === 0) return;
   emit(
     ctx,
@@ -124,7 +129,7 @@ export function* changeSingleStackTarget(
     delete entry.divisionAmounts[position.id];
   }
   queueWardTriggers(ctx, entry.controllerId, entry.id, [chosen]);
-  queueBecomesTargetedTriggers(ctx, entry.controllerId, [chosen]);
+  queueBecomesTargetedTriggers(ctx, entry.controllerId, [chosen], targetingKindOf(entry));
   emit(
     ctx,
     'spellTargetChanged',

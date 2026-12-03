@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "card": "Sarkhan Unbroken",
+  "supportCards": [
+    {
+      "name": "Scenario Red Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{4}{R}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Blue Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{4}{U}",
+      "power": "3",
+      "toughness": "5",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Green Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Dragon Shrine",
+      "typeLine": "Kindred Enchantment — Dragon",
+      "manaCost": "{1}{R}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Wurm",
+      "typeLine": "Creature — Wurm",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Lever",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{0}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sarkhan-plus-one",
+      "title": "Sarkhan Unbroken: +1 draws a card, then adds one mana of any color",
+      "clauses": [1],
+      "instructions": ["Activate Sarkhan Unbroken's +1 and choose red."],
+      "expectedOutcome": "You draw a card, add {R}, and Sarkhan goes to 5 loyalty.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 4
+              }
+            }
+          ],
+          "libraryTop": ["Scenario Wurm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "+1: Draw a card"
+        },
+        {
+          "player": "P1",
+          "choose": "/red|\\{R\\}/i"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sarkhan Unbroken",
+            "counter": "loyalty",
+            "equals": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Wurm"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "manaAdded",
+            "payload": "/R/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-minus-two",
+      "title": "Sarkhan Unbroken: −2 creates a 4/4 red Dragon with flying",
+      "clauses": [2],
+      "instructions": ["Activate Sarkhan Unbroken's −2."],
+      "expectedOutcome": "You create a 4/4 red flying Dragon token and Sarkhan goes to 2 loyalty.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 4
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "−2: Create"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sarkhan Unbroken",
+            "counter": "loyalty",
+            "equals": 2
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Dragon\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-ultimate",
+      "title": "Sarkhan Unbroken: −8 puts any number of Dragon creature cards onto the battlefield",
+      "clauses": [3],
+      "instructions": [
+        "Activate Sarkhan Unbroken's −8.",
+        "Choose Scenario Red Dragon, then Scenario Blue Dragon, then Done (leaving Scenario Green Dragon)."
+      ],
+      "expectedOutcome": "The two chosen Dragons enter, Scenario Green Dragon stays in the library, the library is shuffled, and Sarkhan dies with 0 loyalty.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 8
+              }
+            }
+          ],
+          "libraryTop": [
+            "Scenario Red Dragon",
+            "Scenario Blue Dragon",
+            "Scenario Green Dragon",
+            "Scenario Dragon Shrine",
+            "Scenario Wurm"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "−8: Search"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose Scenario Red Dragon"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose Scenario Blue Dragon"
+        },
+        {
+          "player": "P1",
+          "choose": "Done"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Red Dragon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Blue Dragon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Green Dragon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Dragon Shrine"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Wurm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Sarkhan Unbroken"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-ultimate-find-nothing",
+      "title": "Sarkhan Unbroken: −8 may find nothing and still shuffles",
+      "clauses": [3],
+      "instructions": ["Activate Sarkhan Unbroken's −8 and find nothing."],
+      "expectedOutcome": "No card moves, and the library is shuffled.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 9
+              }
+            }
+          ],
+          "libraryTop": ["Scenario Red Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "−8: Search"
+        },
+        {
+          "player": "P1",
+          "choose": "Find nothing"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Red Dragon"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Sarkhan Unbroken",
+            "counter": "loyalty",
+            "equals": 1
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-after-plus-one",
+      "title": "Sarkhan Unbroken: after one loyalty ability, no other is offered this turn",
+      "clauses": [1, 2, 3],
+      "instructions": ["Activate Sarkhan Unbroken's +1, then look at its other abilities."],
+      "expectedOutcome": "Neither −2 nor −8 is offered this turn.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 9
+              }
+            },
+            "Scenario Lever"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "+1: Draw a card"
+        },
+        {
+          "player": "P1",
+          "choose": "/red|\\{R\\}/i"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sarkhan Unbroken",
+            "counter": "loyalty",
+            "equals": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-low-loyalty",
+      "title": "Sarkhan Unbroken: with 1 loyalty, −2 and −8 can't be activated",
+      "clauses": [2, 3],
+      "instructions": ["Look at Sarkhan Unbroken's abilities with 1 loyalty."],
+      "expectedOutcome": "Only +1 is offered.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 1
+              }
+            },
+            "Scenario Lever"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sarkhan Unbroken",
+            "counter": "loyalty",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-seven-loyalty",
+      "title": "Sarkhan Unbroken: with 7 loyalty, −8 can't be activated",
+      "clauses": [3],
+      "instructions": ["Look at Sarkhan Unbroken's abilities with 7 loyalty."],
+      "expectedOutcome": "+1 and −2 are offered; −8 is not.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sarkhan Unbroken",
+              "counters": {
+                "loyalty": 7
+              }
+            },
+            "Scenario Lever"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sarkhan Unbroken",
+            "counter": "loyalty",
+            "equals": 7
+          }
+        }
+      ]
+    }
+  ]
+}

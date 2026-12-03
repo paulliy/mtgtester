@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "card": "Goldspan Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{0}",
+      "oracleText": "Create a Treasure token."
+    },
+    {
+      "name": "Scenario Twin Embers",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{R}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Split Embers",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{G}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Instant",
+      "manaCost": "{G}",
+      "oracleText": "Target creature gets +3/+3 until end of turn."
+    },
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to target creature."
+    },
+    {
+      "name": "Scenario Prod",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{1}: Target creature gets +1/+0 until end of turn."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature \u2014 Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "goldspan-keywords",
+      "title": "Goldspan Dragon: it has flying and haste",
+      "clauses": [1],
+      "instructions": ["Look at Goldspan Dragon."],
+      "expectedOutcome": "Goldspan Dragon has flying and haste.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Goldspan Dragon"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Goldspan Dragon",
+            "has": ["flying", "haste"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-attacks",
+      "title": "Goldspan Dragon: attacking creates a Treasure",
+      "clauses": [1, 2],
+      "instructions": ["Attack P2 with Goldspan Dragon, which came under your control this turn."],
+      "expectedOutcome": "You create a Treasure as it attacks, and P2 takes 4 damage.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Goldspan Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Treasure\"/",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-own-spell-targets",
+      "title": "Goldspan Dragon: your own spell targeting it creates a Treasure",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Growth targeting Goldspan Dragon."],
+      "expectedOutcome": "You create one Treasure, and Goldspan Dragon is 7/7.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Goldspan Dragon", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Goldspan Dragon"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Treasure\"/",
+            "count": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Goldspan Dragon",
+            "power": 7,
+            "toughness": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-opponent-spell-targets",
+      "title": "Goldspan Dragon: an opponent's spell targeting it creates a Treasure for you",
+      "clauses": [2],
+      "instructions": ["As P2, cast Scenario Shock targeting Goldspan Dragon."],
+      "expectedOutcome": "You (P1) create one Treasure; Goldspan Dragon survives 2 damage.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Goldspan Dragon"]
+        },
+        "P2": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Goldspan Dragon"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Treasure\"/",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Goldspan Dragon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Treasure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-ability-targets",
+      "title": "Goldspan Dragon: an ability targeting it creates no Treasure",
+      "clauses": [2],
+      "instructions": ["Activate Scenario Prod targeting Goldspan Dragon."],
+      "expectedOutcome": "No Treasure is created; Goldspan Dragon is 5/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Goldspan Dragon", "Scenario Prod", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Prod/",
+          "targets": ["Goldspan Dragon"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        },
+        {
+          "stats": {
+            "card": "Goldspan Dragon",
+            "power": 5,
+            "toughness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-other-target",
+      "title": "Goldspan Dragon: a spell targeting another creature creates no Treasure",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Growth targeting Scenario Bear."],
+      "expectedOutcome": "No Treasure is created; Scenario Bear is 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Goldspan Dragon", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-treasure-two-mana",
+      "title": "Goldspan Dragon: one Treasure pays {R}{R}",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Hoard, then cast Scenario Twin Embers with the Treasure alone."
+      ],
+      "expectedOutcome": "The Treasure is sacrificed for two red mana and Scenario Twin Embers resolves.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hoard", "Scenario Twin Embers"],
+          "battlefield": ["Goldspan Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Twin Embers/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Twin Embers"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-treasure-one-color",
+      "title": "Goldspan Dragon: one Treasure can't pay {R}{G}",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Hoard; Scenario Split Embers stays uncastable. A second Scenario Hoard keeps a castable spell in hand."
+      ],
+      "expectedOutcome": "The Treasure's two mana are one color, so {R}{G} can't be paid with it alone.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hoard", "Scenario Split Embers", "Scenario Hoard"],
+          "battlefield": ["Goldspan Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Split Embers"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-opponent-treasure",
+      "title": "Goldspan Dragon: an opponent's Treasure still makes one mana",
+      "clauses": [3],
+      "instructions": [
+        "As P2, cast Scenario Hoard; Scenario Twin Embers stays uncastable for P2. A second Scenario Hoard keeps a castable spell in hand."
+      ],
+      "expectedOutcome": "P2's Treasure has only its own ability, so P2 can't pay {R}{R} with it.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Goldspan Dragon"]
+        },
+        "P2": {
+          "hand": ["Scenario Hoard", "Scenario Twin Embers", "Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Twin Embers"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan-treasure-one-color-control",
+      "title": "Goldspan Dragon: after one Treasure, {R}{R} is castable",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Hoard; Scenario Twin Embers is now castable."],
+      "expectedOutcome": "The Treasure alone offers two red mana.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hoard", "Scenario Twin Embers"],
+          "battlefield": ["Goldspan Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

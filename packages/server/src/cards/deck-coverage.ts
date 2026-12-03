@@ -171,6 +171,9 @@ export function measureDeckCoverage(
   };
 }
 
+/** The coverage fixture decks' population name, which the hill-climb deck metric reads. */
+export const FIXTURE_DECKS_POPULATION = 'fixture decks';
+
 /** One measured population, as the committed report records it. */
 export interface PopulationReport extends DeckCoverageReport {
   /** Short label, e.g. "fixture decks". */

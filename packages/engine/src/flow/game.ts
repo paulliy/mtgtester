@@ -165,6 +165,28 @@ export function* playPreparedScenario(
   ctx: GameContext,
   spec: PreparedScenarioSpec,
 ): GameGen<GameResult> {
+  try {
+    return yield* playPreparedScenarioBody(ctx, spec);
+  } catch (err) {
+    // The game really ended inside the arranged window or a continuation (a player won or every
+    // opponent lost): report it exactly as a full game does.
+    if (!(err instanceof GameOverSignal)) throw err;
+    const result = buildResult(ctx, err);
+    emit(ctx, 'gameOver', {
+      winner: result.winnerSeat,
+      finishingOrder: result.finishingOrder,
+      turns: result.turnCount,
+      halted: result.halted,
+      haltReason: result.haltReason,
+    });
+    return result;
+  }
+}
+
+function* playPreparedScenarioBody(
+  ctx: GameContext,
+  spec: PreparedScenarioSpec,
+): GameGen<GameResult> {
   const state = ctx.state;
   if (
     spec.continueThroughNextTurn === true &&

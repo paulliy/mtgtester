@@ -3674,6 +3674,26 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     )
   )
     heads = heads.map((head) => ({ ...head, subjectControllerIsEventPlayer: true as const }));
+  // "Whenever a creature an opponent controls dies, that player loses 2 life" (Massacre Wurm) /
+  // "Whenever a land an opponent controls enters, that player loses 1 life" (Nightshade
+  // Harvester): "that player" is the opponent who controls the permanent, so the event player is
+  // that permanent's controller (as it last existed for a dying one, CR 603.10a). One permanent
+  // per firing, so not for aggregate heads.
+  const opponentsControl = (selector: Selector): boolean =>
+    (selector.kind === 'controller' && selector.who === 'opponents') ||
+    (selector.kind === 'allOf' && selector.of.some(opponentsControl));
+  if (
+    /(?:^| )that player\b/.test(body) &&
+    heads.every(
+      (head) =>
+        (head.when === 'dies' || head.when === 'enters') &&
+        'subject' in head &&
+        head.subject.kind === 'permanent' &&
+        opponentsControl(head.subject.selector) &&
+        head.aggregate === undefined,
+    )
+  )
+    heads = heads.map((head) => ({ ...head, subjectControllerIsEventPlayer: true as const }));
   // "You may pay {R}{G}{W}{U}. When you do, …" (The Thing) / "Put a +1/+1 counter on ~. When you
   // do, …" (Lockjaw): a reflexive trigger (CR 603.12) whose ability announces its own targets
   // when it goes on the stack, after this one has resolved.

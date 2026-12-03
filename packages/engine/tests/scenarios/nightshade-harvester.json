@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Nightshade Harvester",
+  "scenarios": [
+    {
+      "id": "harvester-opponent-land",
+      "title": "Nightshade Harvester: an opponent's land entering costs that player 1 life and grows it",
+      "clauses": [1],
+      "instructions": ["Pass the turn; P2 plays a Plains."],
+      "expectedOutcome": "P2 loses 1 life and Nightshade Harvester gets a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Nightshade Harvester"]
+        },
+        "P2": {
+          "hand": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P2",
+          "choose": "Play Plains"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "counters": {
+            "card": "Nightshade Harvester",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "harvester-own-land",
+      "title": "Nightshade Harvester: your own land entering does nothing",
+      "clauses": [1],
+      "instructions": ["Play a Swamp."],
+      "expectedOutcome": "Nobody loses life and no counter is put.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Nightshade Harvester"],
+          "hand": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Play Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "counters": {
+            "card": "Nightshade Harvester",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        }
+      ]
+    }
+  ]
+}
