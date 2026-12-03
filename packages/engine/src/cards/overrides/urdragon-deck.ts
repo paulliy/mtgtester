@@ -1,5 +1,12 @@
 import { defineCard, unimplemented } from './index';
-import { grantsKeyword, onAttacks, onCast, SAC_SELF, TAP, triggered } from '../templates';
+import {
+  grantsKeyword,
+  onAttacks,
+  onCast,
+  SAC_SELF,
+  TAP,
+  triggered,
+} from '../templates';
 import type { KeywordAbility } from '../ability';
 import { TREASURE } from '../tokens';
 import { constant } from '../value';
@@ -159,7 +166,38 @@ export function registerUrdragonDeckOverrides(): void {
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('b26c91d9-87de-45f7-a24c-bbe0cef3a35c', 'Silumgar, the Drifting Death', [
-    'Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.',
-  ]);
+  // Silumgar, the Drifting Death. Each attacking Dragon triggers separately (CR 508.3a), and its
+  // event player is the player that Dragon attacks; the creatures that player controls are fixed
+  // as the ability resolves (CR 611.2c). The same IR as the compiled patch in
+  // docs/reviews/card-compiler-trial-02, authored here with its evidence.
+  defineCard(
+    'b26c91d9-87de-45f7-a24c-bbe0cef3a35c',
+    'Silumgar, the Drifting Death',
+    [
+      'Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.',
+    ],
+    {
+      triggers: [
+        triggered(
+          {
+            when: 'attacks',
+            subject: { kind: 'permanent', selector: allOf(YOURS, ofSubtype('Dragon')) },
+            defendingPlayerIsEventPlayer: true,
+          },
+          {
+            effects: [
+              {
+                op: 'pumpEachUntilEot',
+                selector: allOf(ofType('Creature'), { kind: 'controller', who: 'eventPlayer' }),
+                power: -1,
+                toughness: -1,
+              },
+            ],
+            description:
+              'Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn',
+          },
+        ),
+      ],
+    },
+  );
 }

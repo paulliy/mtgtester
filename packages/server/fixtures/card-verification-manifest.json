@@ -23340,13 +23340,25 @@
       "clauses": [
         {
           "oracleText": "Flying, hexproof",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["keywords flying, hexproof (parser)"],
+          "engineTestIds": [
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-keywords"
+          ]
         },
         {
           "oracleText": "Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override: attacks trigger, subject Dragon you control, defendingPlayerIsEventPlayer -> pumpEachUntilEot -1/-1 on creatures controlled by the event player"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-attacks",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-two-dragons",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-split-attack",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-non-dragon-attacks",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-opponent-dragon",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-until-end-of-turn",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-shrink-not-optional"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
