@@ -1,4 +1,4 @@
-import { defineCard, unimplemented } from './index';
+import { defineCard, extendCard, unimplemented } from './index';
 import {
   grantsKeyword,
   onAttacks,
@@ -169,11 +169,39 @@ export function registerUrdragonDeckOverrides(): void {
     'You may cast Dragon spells without paying their mana costs.',
   ]);
 
-  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
-  // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('1d37b453-f10c-42f2-8390-626a8a8eb27c', 'Sarkhan Unbroken', [
-    '−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.',
-  ]);
+  // Sarkhan Unbroken. The +1 and −2 parse; the −8 is appended beside them. The chosen Dragons
+  // move together, so they enter at the same time (CR 603.6a), and the library is shuffled even
+  // when nothing is found (CR 701.23b allows finding nothing).
+  extendCard(
+    '1d37b453-f10c-42f2-8390-626a8a8eb27c',
+    'Sarkhan Unbroken',
+    [
+      '−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.',
+    ],
+    {
+      activatedAbilities: [
+        {
+          costs: [{ kind: 'loyalty', delta: -8 }],
+          timing: 'sorcery',
+          oncePerTurn: true,
+          ability: {
+            kind: 'activated',
+            targets: [],
+            effects: [
+              {
+                op: 'searchLibraryAnyNumber',
+                filter: allOf(ofType('Creature'), ofSubtype('Dragon')),
+                destination: { zone: 'battlefield' },
+              },
+              { op: 'shuffle' },
+            ],
+            description:
+              '−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.',
+          },
+        },
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.

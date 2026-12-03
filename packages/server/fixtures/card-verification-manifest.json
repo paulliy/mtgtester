@@ -23270,18 +23270,36 @@
       "clauses": [
         {
           "oracleText": "+1: Draw a card, then add one mana of any color.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "parsed: loyalty +1 activated ability (sorcery timing, one loyalty ability per turn) -> draw 1, addMana 1 any color"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-plus-one",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-one-loyalty-ability-per-turn",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-plus-one-adds-one-mana"
+          ]
         },
         {
           "oracleText": "−2: Create a 4/4 red Dragon creature token with flying.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "parsed: loyalty -2 activated ability -> createToken 4/4 red Dragon with flying"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-minus-two",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-minus-abilities-need-loyalty"
+          ]
         },
         {
           "oracleText": "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override (extendCard, appended to the parsed +1/-2): loyalty -8 -> searchLibraryAnyNumber (new op; one pick at a time, chosen cards move together) filter Creature+Dragon to battlefield, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate-find-nothing",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate-offers-only-dragon-creatures",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate-needs-eight"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
