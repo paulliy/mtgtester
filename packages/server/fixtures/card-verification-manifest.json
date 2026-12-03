@@ -23371,23 +23371,43 @@
       "clauses": [
         {
           "oracleText": "This land enters tapped.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["parsed: entersTapped"],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-enters-tapped",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-taps-for-green"
+          ]
         },
         {
           "oracleText": "{T}: Add {G}.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["parsed: mana ability {T}: Add {G}"],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-taps-for-green",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-green-only"
+          ]
         },
         {
           "oracleText": "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override (extendCard): static layer 6 addManaAbility {T}: any color to allOf(YOURS, Land), condition countPermanents(Land, you) >= 6; engine: activation pays mana before a sacrifice-self/exile-self cost (CR 601.2g-h) so lands still have the granted ability while paying"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-six-lands-grant",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-five-lands-no-grant",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-no-grant-below-six",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-taps-for-green-offers"
+          ]
         },
         {
           "oracleText": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override (extendCard): activated {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, sacrifice self -> searchLibraryAnyNumber subtype God to battlefield, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-finds-gods",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-search-offers-only-gods",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-search-needs-full-cost",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-nine-other-lands"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

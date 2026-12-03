@@ -1,6 +1,8 @@
 import { defineCard, extendCard, unimplemented } from './index';
 import {
+  activated,
   grantsKeyword,
+  mana,
   onAttacks,
   onCast,
   onCombatDamageToPlayer,
@@ -11,6 +13,7 @@ import {
 import type { KeywordAbility } from '../ability';
 import { FAERIE_DRAGON_1_1_FLYING, TREASURE } from '../tokens';
 import { constant } from '../value';
+import { countPermanents } from '../condition';
 import { allOf, ofColor, ofSubtype, ofType, YOURS } from '../selector';
 
 const ANY_COLOR: Array<'W' | 'U' | 'B' | 'R' | 'G'> = ['W', 'U', 'B', 'R', 'G'];
@@ -72,7 +75,8 @@ export function registerUrdragonDeckOverrides(): void {
           { when: 'becomesTargeted', subject: { kind: 'self' }, targetedBy: 'anySpell' },
           {
             effects: [goldspanTreasure],
-            description: 'Whenever Goldspan Dragon becomes the target of a spell, create a Treasure token',
+            description:
+              'Whenever Goldspan Dragon becomes the target of a spell, create a Treasure token',
           },
         ),
       ],
@@ -180,25 +184,21 @@ export function registerUrdragonDeckOverrides(): void {
     ],
     {
       activatedAbilities: [
-        {
+        activated({
           costs: [{ kind: 'loyalty', delta: -8 }],
           timing: 'sorcery',
           oncePerTurn: true,
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'searchLibraryAnyNumber',
-                filter: allOf(ofType('Creature'), ofSubtype('Dragon')),
-                destination: { zone: 'battlefield' },
-              },
-              { op: 'shuffle' },
-            ],
-            description:
-              '−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.',
-          },
-        },
+          effects: [
+            {
+              op: 'searchLibraryAnyNumber',
+              filter: allOf(ofType('Creature'), ofSubtype('Dragon')),
+              destination: { zone: 'battlefield' },
+            },
+            { op: 'shuffle' },
+          ],
+          description:
+            '−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.',
+        }),
       ],
     },
   );
@@ -235,10 +235,42 @@ export function registerUrdragonDeckOverrides(): void {
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('3437d504-bf62-4c27-b15f-f6330182ff7e', 'The World Tree', [
-    'As long as you control six or more lands, lands you control have "{T}: Add one mana of any color."',
-    '{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.',
-  ]);
+  // The World Tree. "Enters tapped" and "{T}: Add {G}" parse and are kept. The grant is a layer 6
+  // ability-adding effect that applies exactly while you control six or more lands (CR 611.3a)
+  // and covers every land you control, The World Tree included. "God cards" are cards with the
+  // God subtype, whatever their card type.
+  extendCard(
+    '3437d504-bf62-4c27-b15f-f6330182ff7e',
+    'The World Tree',
+    [
+      'As long as you control six or more lands, lands you control have "{T}: Add one mana of any color."',
+      '{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.',
+    ],
+    {
+      staticEffects: [
+        {
+          affects: allOf(YOURS, ofType('Land')),
+          op: { layer: 6, addManaAbility: { units: [ANY_COLOR], costs: [TAP] } },
+          condition: countPermanents(ofType('Land'), 'you', '>=', 6),
+        },
+      ],
+      activatedAbilities: [
+        activated({
+          costs: [mana('{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}'), TAP, SAC_SELF],
+          effects: [
+            {
+              op: 'searchLibraryAnyNumber',
+              filter: ofSubtype('God'),
+              destination: { zone: 'battlefield' },
+            },
+            { op: 'shuffle' },
+          ],
+          description:
+            '{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice The World Tree: Search your library for any number of God cards, put them onto the battlefield, then shuffle.',
+        }),
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
