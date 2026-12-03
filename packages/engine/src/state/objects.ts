@@ -2473,6 +2473,8 @@ export interface TriggerEventSubject {
    * the watching permanent's own controller, which nothing else in `TriggerEventSubject` names.
    */
   sourceControllerId?: PlayerId;
+  /** `becomesTargeted`: whether a spell or an ability made this permanent a target. */
+  targetingKind?: 'spell' | 'ability';
   /** `blocks`: the attacking creature this blocker blocked, by object. */
   blockedObjectId?: ObjectId;
   /** `leavesBattlefield`: the zone this permanent went to. */
@@ -2822,8 +2824,13 @@ function queueObjectEventTriggers(
       const matched = subjects.filter((s) => {
         // "an opponent controls" (Thunderbreak Regent) — the watcher's own targeting spells
         // and abilities never qualify, regardless of what the subject selector matches.
-        if (when === 'becomesTargeted' && s.sourceControllerId === source.controllerId)
-          return false;
+        // "Becomes the target of a spell" (Goldspan Dragon) is any player's spell, and only a
+        // spell (CR 115.10).
+        if (when === 'becomesTargeted') {
+          if ('targetedBy' in spec && spec.targetedBy === 'anySpell') {
+            if (s.targetingKind !== 'spell') return false;
+          } else if (s.sourceControllerId === source.controllerId) return false;
+        }
         if (!matchesEntryRestrictions(spec, s.permanent, source.controllerId)) return false;
         if ('leavesTo' in spec && spec.leavesTo !== undefined) {
           if (s.toZone !== 'graveyard' && s.toZone !== 'exile') return false;

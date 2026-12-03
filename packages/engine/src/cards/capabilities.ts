@@ -482,6 +482,7 @@ const shapes = {
     subject: { node: 'TriggerSubject' },
     aggregate: leaf,
     entersUntapped: leaf,
+    targetedBy: leaf,
     entersFrom: { object: { zone: leaf, graveyardOwner: leaf, orCastFrom: leaf } },
     entersWithoutManaSpentToCast: leaf,
     leavesTo: { array: leaf },

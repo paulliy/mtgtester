@@ -114,6 +114,7 @@ import { registerPilotCurrentOverrides } from './pilot-current';
 import { registerPilotNewOverrides } from './pilot-new';
 import { registerEdhrecStapleOverrides } from './edhrec-staples';
 import { registerCompiledOverrides } from './compiled/register';
+import { registerUrdragonDeckOverrides } from './urdragon-deck';
 
 export interface CardOverride {
   oracleId: OracleId;
@@ -278,6 +279,7 @@ registerDeck('mini-pilot', registerMiniPilotOverrides);
 registerDeck('pilot-new', registerPilotNewOverrides);
 registerDeck('pilot-current', registerPilotCurrentOverrides);
 registerDeck('edhrec-staples', registerEdhrecStapleOverrides);
+registerDeck('urdragon-deck', registerUrdragonDeckOverrides);
 // Compiled cards register last, so a card that also has an authored override shows up as a
 // conflicting registration instead of being replaced quietly by the authored one.
 registerDeck('compiled', registerCompiledOverrides);

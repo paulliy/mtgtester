@@ -152,6 +152,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'aggregate',
           'fromAnyOrigin',
           'entersUntapped',
+          'targetedBy',
           'entersFrom',
           'entersWithoutManaSpentToCast',
           'leavesTo',
@@ -232,6 +233,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.entersUntapped`,
         message: 'untapped entry restriction requires an enters event',
+      });
+    if (
+      head['targetedBy'] !== undefined &&
+      (head['targetedBy'] !== 'anySpell' || head['when'] !== 'becomesTargeted')
+    )
+      issues.push({
+        path: `${path}.targetedBy`,
+        message: 'a targeting-source restriction requires a becomesTargeted event',
       });
     if (
       head['withOtherAttackers'] !== undefined &&

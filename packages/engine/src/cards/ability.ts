@@ -2395,6 +2395,12 @@ export type TriggerHead =
        */
       entersUntapped?: true;
       /**
+       * "Whenever this creature becomes the target of **a spell**" (Goldspan Dragon): any
+       * player's spell, and only a spell — not "a spell or ability an opponent controls", which
+       * is what a `becomesTargeted` head without this field means (CR 115.10, 603.2).
+       */
+      targetedBy?: 'anySpell';
+      /**
        * "When this creature enters **from a graveyard**" (Triarch Praetorian) / "enters **from
        * your graveyard**" (Flayer of the Hatebound) — part of the enters event: the zone the
        * permanent moved from (CR 603.6a, 603.10). `graveyardOwner: 'you'` requires the card to

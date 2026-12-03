@@ -10735,7 +10735,7 @@ function* copySpellOnStack(
   if (newTargets) yield* chooseNewStackTargets(ctx, copy, controllerId, sourceName, true);
   else {
     queueWardTriggers(ctx, controllerId, copy.id, allStackTargets(copy));
-    queueBecomesTargetedTriggers(ctx, controllerId, allStackTargets(copy));
+    queueBecomesTargetedTriggers(ctx, controllerId, allStackTargets(copy), 'spell');
   }
   emit(
     ctx,
@@ -10883,7 +10883,7 @@ function* replicateCopies(
       ...Object.values(copy.countTargets ?? {}).flat(),
     ];
     queueWardTriggers(ctx, controllerId, copy.id, allTargets);
-    queueBecomesTargetedTriggers(ctx, controllerId, allTargets);
+    queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell');
   }
 }
 

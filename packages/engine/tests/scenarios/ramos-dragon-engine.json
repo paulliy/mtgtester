@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "card": "Ramos, Dragon Engine",
+  "supportCards": [
+    {
+      "name": "Scenario Boros Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{W}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Prismatic Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}{U}{B}{R}{G}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Trinket Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Ember Study",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Rainbow Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ramos-flying",
+      "title": "Ramos, Dragon Engine: it has flying",
+      "clauses": [1],
+      "instructions": ["Look at Ramos."],
+      "expectedOutcome": "Ramos has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ramos, Dragon Engine"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Ramos, Dragon Engine",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramos-two-colors",
+      "title": "Ramos, Dragon Engine: a red and white spell puts two counters on it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Boros Study."],
+      "expectedOutcome": "Ramos gets two +1/+1 counters and is 6/6.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Boros Study"],
+          "battlefield": ["Ramos, Dragon Engine", "Mountain", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boros Study/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ramos, Dragon Engine",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Ramos, Dragon Engine",
+            "power": 6,
+            "toughness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramos-five-colors",
+      "title": "Ramos, Dragon Engine: a five-color spell puts five counters on it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Prismatic Study."],
+      "expectedOutcome": "Ramos gets five +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Prismatic Study"],
+          "battlefield": ["Ramos, Dragon Engine", "Plains", "Island", "Swamp", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Prismatic Study/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ramos, Dragon Engine",
+            "counter": "+1/+1",
+            "equals": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramos-colorless-spell",
+      "title": "Ramos, Dragon Engine: a colorless spell puts no counters on it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Trinket Study."],
+      "expectedOutcome": "Ramos gets no counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket Study"],
+          "battlefield": ["Ramos, Dragon Engine", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket Study/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ramos, Dragon Engine",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramos-opponent-spell",
+      "title": "Ramos, Dragon Engine: an opponent's spell puts no counters on it",
+      "clauses": [2],
+      "instructions": ["As P2, cast Scenario Ember Study."],
+      "expectedOutcome": "Ramos gets no counters.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ramos, Dragon Engine"]
+        },
+        "P2": {
+          "hand": ["Scenario Ember Study"],
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Ember Study/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ramos, Dragon Engine",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramos-mana",
+      "title": "Ramos, Dragon Engine: five counters pay for a spell costing two of each color",
+      "clauses": [2, 3],
+      "instructions": ["Cast Scenario Rainbow Study, paying with Ramos's mana ability."],
+      "expectedOutcome": "Ramos loses five counters to pay, then the five-color spell puts five back.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rainbow Study"],
+          "battlefield": [
+            {
+              "card": "Ramos, Dragon Engine",
+              "counters": {
+                "+1/+1": 5
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Ramos, Dragon Engine: Remove five/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rainbow Study/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Ramos, Dragon Engine",
+            "counter": "+1/+1",
+            "equals": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramos-mana-once-each-turn",
+      "title": "Ramos, Dragon Engine: the mana ability can't be activated a second time in a turn",
+      "clauses": [3],
+      "instructions": [
+        "Activate Ramos's mana ability with ten counters on it, then cast Scenario Ember Study with the mana."
+      ],
+      "expectedOutcome": "The ability is not offered again this turn; Ramos ends with six counters (ten, minus five, plus one for the red spell).",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Ramos, Dragon Engine",
+              "counters": {
+                "+1/+1": 10
+              }
+            }
+          ],
+          "hand": ["Scenario Ember Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Ramos, Dragon Engine: Remove five/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ember Study/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ramos, Dragon Engine",
+            "counter": "+1/+1",
+            "equals": 6
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

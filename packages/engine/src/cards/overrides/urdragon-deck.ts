@@ -1,0 +1,147 @@
+import { defineCard, unimplemented } from './index';
+import { onAttacks, onBecomesTargeted, onCast, SAC_SELF, TAP, triggered } from '../templates';
+import { TREASURE } from '../tokens';
+import { constant } from '../value';
+import { allOf, ofSubtype, YOURS } from '../selector';
+
+const ANY_COLOR: Array<'W' | 'U' | 'B' | 'R' | 'G'> = ['W', 'U', 'B', 'R', 'G'];
+
+/**
+ * Card batch `urdragon-deck`: the cards blocking the EDHREC average deck for The Ur-Dragon
+ * (`packages/server/fixtures/edhrec-average-decks.json`), started with card:new.
+ */
+export function registerUrdragonDeckOverrides(): void {
+  // Ramos, Dragon Engine. "That spell's colors" are read from the spell as it was cast
+  // (`spellColorCount`, the cast trigger's scope fact); a colorless spell puts no counters.
+  defineCard(
+    '3ed41d2d-211b-4013-8562-8c64d54cc43a',
+    'Ramos, Dragon Engine',
+    ["Whenever you cast a spell, put a +1/+1 counter on ~ for each of that spell's colors."],
+    {
+      triggers: [
+        triggered(onCast('you'), {
+          effects: [
+            {
+              op: 'putCounters',
+              target: 'source',
+              counter: '+1/+1',
+              count: { kind: 'spellColorCount' },
+            },
+          ],
+          description:
+            "Whenever you cast a spell, put a +1/+1 counter on Ramos for each of that spell's colors",
+        }),
+      ],
+    },
+  );
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  // Goldspan Dragon. "Becomes the target of a spell" is any player's spell and never an ability
+  // (`targetedBy: 'anySpell'`). The granted ability is a mana ability added in layer 6 to every
+  // Treasure its controller controls, beside the Treasure's own; "two mana of any one color" is
+  // one linked choice of color for both units.
+  const goldspanTreasure = {
+    op: 'createToken' as const,
+    spec: TREASURE,
+    count: constant(1),
+  };
+  defineCard(
+    '716b3ea2-45b7-4a8f-af72-de7f4e510eff',
+    'Goldspan Dragon',
+    [
+      'Whenever this creature attacks or becomes the target of a spell, create a Treasure token.',
+      'Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."',
+    ],
+    {
+      triggers: [
+        triggered(onAttacks(), {
+          effects: [goldspanTreasure],
+          description: 'Whenever Goldspan Dragon attacks, create a Treasure token',
+        }),
+        triggered(
+          { ...onBecomesTargeted(), targetedBy: 'anySpell' },
+          {
+            effects: [goldspanTreasure],
+            description: 'Whenever Goldspan Dragon becomes the target of a spell, create a Treasure token',
+          },
+        ),
+      ],
+      staticEffects: [
+        {
+          affects: allOf(YOURS, ofSubtype('Treasure')),
+          op: {
+            layer: 6,
+            addManaAbility: {
+              units: [ANY_COLOR, ANY_COLOR],
+              linked: true,
+              costs: [TAP, SAC_SELF],
+            },
+          },
+        },
+      ],
+    },
+  );
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('48daee9d-ddaf-410f-8c3a-12fa1064ab56', 'Ancient Copper Dragon', [
+    'Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('44cb725a-72fc-4e0d-b966-f0b6d33f6b79', 'Ancient Gold Dragon', [
+    'Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('939556c8-e363-4453-a624-ca52b151467e', 'Ancient Silver Dragon', [
+    'Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('3ceb23f5-abb1-4569-a1e4-1eed9a9babcf', 'Call the Spirit Dragons', [
+    'At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('9b06f2bf-146d-4b30-b467-e16f1a942253', 'Dracogenesis', [
+    'You may cast Dragon spells without paying their mana costs.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('1d37b453-f10c-42f2-8390-626a8a8eb27c', 'Sarkhan Unbroken', [
+    '−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('fd547632-a29a-4dad-a9da-155882391815', 'Scion of Draco', [
+    'This spell costs {2} less to cast for each basic land type among lands you control.',
+    "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('b4031540-584b-4c8a-9e4e-d68ae5cdec5b', 'Scion of the Ur-Dragon', [
+    '{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, ~ becomes a copy of that card until end of turn. Then shuffle.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('3437d504-bf62-4c27-b15f-f6330182ff7e', 'The World Tree', [
+    'As long as you control six or more lands, lands you control have "{T}: Add one mana of any color."',
+    '{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.',
+  ]);
+
+  // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
+  // with spell()/triggered()/activated() and targetSlots() named slots.
+  unimplemented('b26c91d9-87de-45f7-a24c-bbe0cef3a35c', 'Silumgar, the Drifting Death', [
+    'Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.',
+  ]);
+}
