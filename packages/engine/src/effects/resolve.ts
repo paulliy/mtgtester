@@ -9849,10 +9849,14 @@ function* executeAbilityEffects(
         const self = ctx.state.battlefield.find(
           (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
         );
-        // The bound card went to a graveyard; "that card" is found there by its stable card id.
-        const card = ctx.state.players
-          .flatMap((player) => player.graveyard)
-          .find((candidate) => bound.includes(candidate.cardId));
+        // The bound card went to a graveyard, or to exile when a replacement effect such as Rest
+        // in Peace moved it there instead. Either way it moved to a public zone, so this effect
+        // can still find it by its stable card id (CR 400.7j), and the search still counts as
+        // done.
+        const card = [
+          ...ctx.state.players.flatMap((player) => player.graveyard),
+          ...ctx.state.exile,
+        ].find((candidate) => bound.includes(candidate.cardId));
         if (self === undefined || card === undefined) break;
         applyCopyOfCard(ctx, self, card, { untilEot: effect.untilEot === true });
         emit(ctx, 'becomeCopy', {

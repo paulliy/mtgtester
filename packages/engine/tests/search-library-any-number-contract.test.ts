@@ -16,7 +16,7 @@ import { spell } from '../src/cards/templates';
 import { executeAbility } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
 import type { GameContext } from '../src/state/types';
-import type { PendingDecision } from '../src/state/types';
+import type { PendingDecision } from '../src/decisions';
 import { conjure, copies, forest, gameConfig, oracle, pump, spawn } from './fixtures';
 
 const effect: Effect = {
@@ -57,7 +57,7 @@ function picks(patterns: RegExp[], asked: string[][]) {
     asked.push(decision.options.map((option) => option.description));
     const pattern = patterns[asked.length - 1];
     const index = decision.options.findIndex((option) => pattern?.test(option.description));
-    return { index: index < 0 ? decision.options.length - 1 : index };
+    return { index: index < 0 ? decision.options.length - 1 : index, targets: new Map() };
   };
 }
 

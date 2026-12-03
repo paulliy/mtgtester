@@ -14,7 +14,8 @@ import { allOf, ofSubtype, YOURS } from '../src/cards/selector';
 import { spell } from '../src/cards/templates';
 import { executeAbility } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
-import type { GameContext, PendingDecision } from '../src/state/types';
+import type { PendingDecision } from '../src/decisions';
+import type { GameContext } from '../src/state/types';
 import { copies, forest, gameConfig, oracle, pump, spawn } from './fixtures';
 
 const effect: Effect = {
@@ -95,7 +96,7 @@ describe('putCounterOnChosenPerColor primitive contract', () => {
       (decision: PendingDecision) => {
         asked.push(decision.options.map((option) => option.description));
         const index = decision.options.findIndex((option) => /Prism/.test(option.description));
-        return { index };
+        return { index, targets: new Map() };
       },
       { strict: true },
     );

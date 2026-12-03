@@ -34,7 +34,7 @@ function commanderOptions(previousCasts: number, wastes: number): string[] {
   const p1 = engine.getState().players.find((player) => player.id === 'P1')!;
   const commander = p1.commandZone.find((card) => card.name === 'Scenario Fire Dragon');
   if (commander === undefined) return [];
-  p1.commanderCastCount[commander.cardId] = previousCasts;
+  p1.commanderCastCount[(commander as { cardId: string }).cardId] = previousCasts;
   for (let count = 0; count < 50; count++) {
     const advanced = engine.advance();
     if (advanced.kind === 'gameOver') return [];

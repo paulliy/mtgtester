@@ -58,7 +58,10 @@
         "P1": { "battlefield": ["Dracogenesis"], "hand": ["Scenario Dragon Breath"] }
       },
       "script": [
-        { "player": "P1", "choose": "/^Cast Scenario Dragon Breath .*without paying its mana cost/" }
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Dragon Breath .*without paying its mana cost/"
+        }
       ],
       "expect": [
         { "life": { "player": "P2", "equals": 38 } },

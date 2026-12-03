@@ -5,6 +5,9 @@
  * takes the bound card's printed copiable values (CR 707.2); an empty binding copies nothing.
  * Contract tests may not use the scenario runner (their evidence hashes this file's closure).
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { OracleCard } from '@mtg/shared';
 import { describe, expect, it } from 'vitest';
 import type { Effect } from '../src/cards/ability';
 import { validateCardDefinition } from '../src/cards/authoring-validation';
@@ -59,7 +62,16 @@ const dragon = () =>
   });
 const sorcery = () =>
   interpretCard(oracle({ name: 'Contract Card', typeLine: 'Sorcery', manaCost: '{R}' }));
-const pickFirst = () => ({ index: 0 });
+/** The pinned Rest in Peace: "If a card or token would be put into a graveyard from anywhere, exile it instead." */
+const restInPeace = (): OracleCard => {
+  const fixture = JSON.parse(
+    readFileSync(join(import.meta.dirname, 'fixtures/graveyard-hand-oracle.json'), 'utf8'),
+  ) as { cards: { card: OracleCard }[] };
+  const entry = fixture.cards.find((candidate) => candidate.card.name === 'Rest in Peace');
+  if (entry === undefined) throw new Error('missing pinned Oracle fixture for Rest in Peace');
+  return entry.card;
+};
+const pickFirst = () => ({ index: 0, targets: new Map() });
 
 describe('becomeCopyOfBoundCard primitive contract', () => {
   it('executes through a real spell or ability, with the engine path', () => {
@@ -79,6 +91,18 @@ describe('becomeCopyOfBoundCard primitive contract', () => {
     ).toEqual([{ source: 'Contract Shifter', target: 'Contract Dragon', untilEot: true }]);
     // The values were locked in: the card leaving the graveyard doesn't change the copy.
     ctx.state.players[0]!.graveyard.length = 0;
+    expect(computeCharacteristics(ctx, self).power).toBe(5);
+  });
+
+  it('finds the card in exile when a replacement effect exiled it instead (CR 400.7j)', () => {
+    const ctx = game();
+    spawn(ctx, 'P2', restInPeace());
+    const self = spawn(ctx, 'P1', shifter());
+    const card = conjure(ctx, 'P1', dragon(), 'library');
+    pump(executeAbility(ctx, self, ability, []), pickFirst, { strict: false });
+    expect(ctx.state.players[0]!.graveyard.map((entry) => entry.cardId)).not.toContain(card.cardId);
+    expect(ctx.state.exile.map((entry) => entry.cardId)).toContain(card.cardId);
+    expect(self.name).toBe('Contract Dragon');
     expect(computeCharacteristics(ctx, self).power).toBe(5);
   });
 
