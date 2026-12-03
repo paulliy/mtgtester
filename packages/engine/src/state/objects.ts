@@ -942,6 +942,30 @@ export function applyCopy(
 }
 
 /**
+ * `perm` becomes a copy of a CARD that is not on the battlefield (Scion of the Ur-Dragon copies
+ * a Dragon card it just put into a graveyard). A card outside the battlefield and stack has only
+ * its printed front face (CR 712.8a), is never face down here, and carries no copy effect of its
+ * own, so its copiable values (CR 707.2) are those of its front face. The values are interned
+ * when this applies, so the copy is unchanged if the card later leaves its zone.
+ */
+export function applyCopyOfCard(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  card: EngineCardObject,
+  opts: ApplyCopyOptions = {},
+): void {
+  const printed = {
+    oracleId: card.oracleId,
+    name: card.name,
+    oracleText: card.oracleText,
+    manaCost: card.manaCost,
+    faceDown: false,
+    transformed: false,
+  } as unknown as EnginePermanent;
+  applyCopy(ctx, perm, printed, opts);
+}
+
+/**
  * Move an object to a new zone, yielding the new object (or null when a token ceases to
  * exist). Emits the zone-change event, applies the CR 903.9b commander replacement, sets
  * the CR 903.9a bookkeeping flag, and queues ETB/dies triggers.

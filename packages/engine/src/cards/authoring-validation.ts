@@ -1650,7 +1650,10 @@ function validateEffectReferences(value: unknown, path: string, issues: Authorin
       const bound = new Set<string>();
       let lifeLossBefore = false;
       value.forEach((effect, index) => {
-        if (effect.op === 'untapBoundIf' && !bound.has(effect.binding))
+        if (
+          (effect.op === 'untapBoundIf' || effect.op === 'becomeCopyOfBoundCard') &&
+          !bound.has(effect.binding)
+        )
           issues.push({
             path: `${path}[${index}].binding`,
             message: `binding "${effect.binding}" is not bound by an earlier effect in the same effect list`,

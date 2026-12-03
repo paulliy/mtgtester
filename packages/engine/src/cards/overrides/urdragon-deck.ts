@@ -14,7 +14,8 @@ import type { KeywordAbility } from '../ability';
 import { FAERIE_DRAGON_1_1_FLYING, TREASURE } from '../tokens';
 import { constant } from '../value';
 import { countPermanents } from '../condition';
-import { allOf, ofColor, ofSubtype, ofType, YOURS } from '../selector';
+import { allOf, anyOf, ofColor, ofSubtype, ofType, YOURS } from '../selector';
+import { PERMANENT_CARD_TYPES } from '../definition';
 
 const ANY_COLOR: Array<'W' | 'U' | 'B' | 'R' | 'G'> = ['W', 'U', 'B', 'R', 'G'];
 
@@ -229,9 +230,39 @@ export function registerUrdragonDeckOverrides(): void {
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('b4031540-584b-4c8a-9e4e-d68ae5cdec5b', 'Scion of the Ur-Dragon', [
-    '{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, ~ becomes a copy of that card until end of turn. Then shuffle.',
-  ]);
+  // Scion of the Ur-Dragon. "A Dragon permanent card" is a Dragon card of a permanent type
+  // (CR 110.4b). "If you do" reads the search's binding: finding nothing copies nothing, and the
+  // library is shuffled either way. The copy is of the card's printed front face (CR 707.2), so
+  // Scion loses this ability until end of turn.
+  extendCard(
+    'b4031540-584b-4c8a-9e4e-d68ae5cdec5b',
+    'Scion of the Ur-Dragon',
+    [
+      '{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, ~ becomes a copy of that card until end of turn. Then shuffle.',
+    ],
+    {
+      activatedAbilities: [
+        activated({
+          costs: [mana('{2}')],
+          effects: [
+            {
+              op: 'searchLibrary',
+              filter: allOf(
+                ofSubtype('Dragon'),
+                anyOf(...PERMANENT_CARD_TYPES.map((type) => ofType(type))),
+              ),
+              destinations: [{ zone: 'graveyard' }],
+              bind: 'found',
+            },
+            { op: 'becomeCopyOfBoundCard', binding: 'found', untilEot: true },
+            { op: 'shuffle' },
+          ],
+          description:
+            '{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.',
+        }),
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.

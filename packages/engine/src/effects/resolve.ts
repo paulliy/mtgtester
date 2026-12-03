@@ -122,6 +122,7 @@ import {
   additionalTypedTriggerCopies,
   discardCard,
   applyCopy,
+  applyCopyOfCard,
   applyTokenCreationReplacements,
   attachPermanent,
   consumeRegenerationShield,
@@ -9798,6 +9799,31 @@ function* executeAbilityEffects(
       }
       case 'noOp':
         throw new Error('engine bug: executable noOp effect is prohibited');
+      case 'becomeCopyOfBoundCard': {
+        const bound = effectBindings.get(effect.binding);
+        // Validation requires an earlier bind in this list, and a search that finds nothing
+        // still binds `[]`, so an unset binding is an engine bug (ADR 0034 decision 2).
+        if (bound === undefined)
+          throw new EngineInvariantError(
+            'resolve.becomeCopyOfBoundCard',
+            `${source.name}: binding "${effect.binding}" was never set`,
+          );
+        const self = ctx.state.battlefield.find(
+          (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
+        );
+        // The bound card went to a graveyard; "that card" is found there by its stable card id.
+        const card = ctx.state.players
+          .flatMap((player) => player.graveyard)
+          .find((candidate) => bound.includes(candidate.cardId));
+        if (self === undefined || card === undefined) break;
+        applyCopyOfCard(ctx, self, card, { untilEot: effect.untilEot === true });
+        emit(ctx, 'becomeCopy', {
+          source: source.name,
+          target: card.name,
+          untilEot: effect.untilEot === true,
+        });
+        break;
+      }
       case 'searchLibraryAnyNumber': {
         yield* searchLibraryAnyNumber(ctx, source, controller, effect);
         break;
@@ -9805,11 +9831,19 @@ function* executeAbilityEffects(
       case 'noMaximumHandSizeForRestOfGame':
         // A rule change for the rest of the game (CR 402.2): it outlives its source.
         controller.noMaximumHandSizeForRestOfGame = true;
-        emit(ctx, 'noMaximumHandSize', { player: controller.id, source: source.name }, controller.id);
+        emit(
+          ctx,
+          'noMaximumHandSize',
+          { player: controller.id, source: source.name },
+          controller.id,
+        );
         break;
       case 'rollDie': {
         if (!Number.isInteger(effect.sides) || effect.sides < 2)
-          throw new EngineInvariantError('resolve.rollDie', `a die needs 2+ sides, got ${effect.sides}`);
+          throw new EngineInvariantError(
+            'resolve.rollDie',
+            `a die needs 2+ sides, got ${effect.sides}`,
+          );
         // CR 706.2: each face equally likely; the result is public.
         const result = 1 + ctx.rng.nextInt(effect.sides);
         scope.dieRolled = result;

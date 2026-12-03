@@ -961,6 +961,7 @@ const families = {
     prefix: 'Effect',
     discriminator: 'op',
     tags: {
+      becomeCopyOfBoundCard: true,
       searchLibraryAnyNumber: true,
       noMaximumHandSizeForRestOfGame: true,
       rollDie: true,

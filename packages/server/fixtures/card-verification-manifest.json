@@ -23353,13 +23353,25 @@
       "clauses": [
         {
           "oracleText": "Flying",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["parsed: keyword flying"],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-flying",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-wears-off"
+          ]
         },
         {
           "oracleText": "{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override (extendCard): activated {2} -> searchLibrary Dragon + permanent card type to graveyard bind found, becomeCopyOfBoundCard (new op; printed front-face copiable values, CR 707.2) untilEot, shuffle"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copies-dragon",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-finds-nothing",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-wears-off",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-offers-only-dragon-permanents",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-has-no-search",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-loses-ability"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

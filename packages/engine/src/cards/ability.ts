@@ -625,6 +625,15 @@ export type EffectRef =
  */
 export type Effect =
   /**
+   * "If you do, ~ becomes a copy of that card until end of turn" (Scion of the Ur-Dragon): the
+   * source permanent becomes a copy (CR 707.2) of the card an earlier effect of the same list
+   * bound with `bind` (a search that put it into a graveyard). The card's copiable values are
+   * its printed front face, read when the effect applies and locked in, so the copy stays if the
+   * card later leaves that zone. "If you do": nothing happens when the binding is empty or the
+   * source is no longer on the battlefield.
+   */
+  | { op: 'becomeCopyOfBoundCard'; binding: string; untilEot?: true }
+  /**
    * "Search your library for any number of Dragon creature cards, put them onto the battlefield,
    * then shuffle" (Sarkhan Unbroken, CR 701.19). The player picks matching cards one at a time and
    * stops whenever they like, finding none if they want (CR 701.19b: "any number" includes zero).
