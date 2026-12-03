@@ -23144,13 +23144,25 @@
       "clauses": [
         {
           "oracleText": "Flying",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-flying"]
         },
         {
           "oracleText": "Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override: dealsCombatDamageToPlayer trigger (self) -> rollDie 20 (new op, CR 706; result recorded as scope fact dieRolled) then createToken TREASURE count dieRolled"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-hits-a",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-hits-b",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-hits-c",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-blocked",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-treasures-equal-roll-a",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-treasures-equal-roll-b",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-treasures-equal-roll-c",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-rolls-once",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-trigger-not-optional"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
@@ -23162,13 +23174,26 @@
       "clauses": [
         {
           "oracleText": "Flying",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-flying"]
         },
         {
           "oracleText": "Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override: dealsCombatDamageToPlayer trigger (self) -> rollDie 20 (new op, CR 706; result recorded as scope fact dieRolled) then createToken FAERIE_DRAGON_1_1_FLYING (new catalog token) count dieRolled"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-hits-a",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-hits-b",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-hits-c",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-blocked",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragons-equal-roll-a",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragons-equal-roll-b",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragons-equal-roll-c",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragon-token",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-rolls-once",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-trigger-not-optional"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
@@ -23180,13 +23205,29 @@
       "clauses": [
         {
           "oracleText": "Flying",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-flying"]
         },
         {
           "oracleText": "Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.",
-          "implementation": [],
-          "engineTestIds": []
+          "implementation": [
+            "override: dealsCombatDamageToPlayer trigger (self) -> rollDie 20 (new op), draw count dieRolled, noMaximumHandSizeForRestOfGame (new op: player flag read by hasNoMaximumHandSize)"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-hits-a",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-hits-b",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-hits-c",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-blocked",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-keeps-hand",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-control-discards",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-draws-equal-roll-a",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-draws-equal-roll-b",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-draws-equal-roll-c",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-no-maximum-hand-size",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-rolls-once",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-trigger-not-optional",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-keeps-hand-for-good"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

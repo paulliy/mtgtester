@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancient Gold Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature \u2014 Drake",
+      "manaCost": "{1}{U}",
+      "power": "1",
+      "toughness": "5",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gold-flying",
+      "title": "Ancient Gold Dragon: it has flying",
+      "clauses": [1],
+      "instructions": ["Look at Ancient Gold Dragon."],
+      "expectedOutcome": "It has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Gold Dragon"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Ancient Gold Dragon",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold-hits-a",
+      "title": "Ancient Gold Dragon: combat damage to a player rolls a d20 (seed a)",
+      "clauses": [2],
+      "seed": "gold-a",
+      "instructions": ["Attack P2 with Ancient Gold Dragon; P2 doesn't block."],
+      "expectedOutcome": "You create that many 1/1 blue Faerie Dragon tokens with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Gold Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold-hits-b",
+      "title": "Ancient Gold Dragon: combat damage to a player rolls a d20 (seed b)",
+      "clauses": [2],
+      "seed": "gold-b",
+      "instructions": ["Attack P2 with Ancient Gold Dragon; P2 doesn't block."],
+      "expectedOutcome": "You create that many 1/1 blue Faerie Dragon tokens with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Gold Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold-hits-c",
+      "title": "Ancient Gold Dragon: combat damage to a player rolls a d20 (seed c)",
+      "clauses": [2],
+      "seed": "gold-c",
+      "instructions": ["Attack P2 with Ancient Gold Dragon; P2 doesn't block."],
+      "expectedOutcome": "You create that many 1/1 blue Faerie Dragon tokens with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Gold Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold-blocked",
+      "title": "Ancient Gold Dragon: blocked, it rolls nothing",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Ancient Gold Dragon; P2 blocks with Scenario Drake."],
+      "expectedOutcome": "No combat damage to a player, so no die roll.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Gold Dragon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/blockers/",
+          "targets": ["Ancient Gold Dragon"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

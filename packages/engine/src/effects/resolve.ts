@@ -9798,6 +9798,29 @@ function* executeAbilityEffects(
       }
       case 'noOp':
         throw new Error('engine bug: executable noOp effect is prohibited');
+      case 'searchLibraryAnyNumber': {
+        yield* searchLibraryAnyNumber(ctx, source, controller, effect);
+        break;
+      }
+      case 'noMaximumHandSizeForRestOfGame':
+        // A rule change for the rest of the game (CR 402.2): it outlives its source.
+        controller.noMaximumHandSizeForRestOfGame = true;
+        emit(ctx, 'noMaximumHandSize', { player: controller.id, source: source.name }, controller.id);
+        break;
+      case 'rollDie': {
+        if (!Number.isInteger(effect.sides) || effect.sides < 2)
+          throw new EngineInvariantError('resolve.rollDie', `a die needs 2+ sides, got ${effect.sides}`);
+        // CR 706.2: each face equally likely; the result is public.
+        const result = 1 + ctx.rng.nextInt(effect.sides);
+        scope.dieRolled = result;
+        emit(
+          ctx,
+          'dieRolled',
+          { player: controller.id, source: source.name, sides: effect.sides, result },
+          controller.id,
+        );
+        break;
+      }
       case 'amass': {
         const armies = () =>
           ctx.state.battlefield.filter(
@@ -12057,4 +12080,84 @@ export function defOf(
   perm: EnginePermanent,
 ): ReturnType<typeof getDefByOracleId> {
   return getDefByOracleId(ctx, perm.oracleId, perm.name);
+}
+
+/**
+ * "Search your library for any number of `<filter>` cards" (`searchLibraryAnyNumber`): one card at
+ * a time, each pick or "done" its own decision, so a large library never becomes a list of every
+ * subset. The found cards then move together (CR 603.6a). Returns the found cards' ids.
+ */
+function* searchLibraryAnyNumber(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  effect: Extract<Effect, { op: 'searchLibraryAnyNumber' }>,
+): GameGen<string[]> {
+  const selectorSource = { cardId: source.cardId, controllerId: player.id };
+  const destination = effect.destination;
+  const where =
+    destination.zone === 'battlefield'
+      ? `onto the battlefield${destination.tapped === true ? ' tapped' : ''}`
+      : destination.zone === 'libraryTop'
+        ? 'on top of your library'
+        : `into your ${destination.zone}`;
+  const chosen: EngineCardObject[] = [];
+  for (;;) {
+    const matches = player.library
+      .filter(
+        (card) =>
+          !chosen.includes(card) &&
+          selectMatches(cardZoneCandidate(ctx, card, player.id), effect.filter, selectorSource),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name) || a.cardId.localeCompare(b.cardId));
+    if (matches.length === 0) break;
+    const picked = chosen.map((card) => card.name);
+    const outcome = yield {
+      decisionType: 'general',
+      player: player.id,
+      prompt: `${source.name}: search your library for any number of cards to put ${where}${
+        picked.length === 0 ? '' : ` (chosen so far: ${picked.join(', ')})`
+      }.`,
+      presentationSource: presentedSource(ctx, source),
+      options: [
+        ...matches.map((card) =>
+          cardOption(ctx, card, {
+            viewerId: player.id,
+            type: 'findCard',
+            description: `Choose ${card.name} to put ${where}`,
+            verb: 'Choose',
+          }),
+        ),
+        plainOption({
+          type: 'findNothing',
+          description: chosen.length === 0 ? 'Find nothing' : `Done (${chosen.length} chosen)`,
+          verb: chosen.length === 0 ? 'Find nothing' : 'Done',
+          role: 'decline',
+        }),
+      ],
+    };
+    if (outcome.index >= matches.length) break;
+    chosen.push(matches[outcome.index] as EngineCardObject);
+  }
+  for (const card of chosen)
+    emit(ctx, 'searchFound', { player: player.id, name: card.name, to: destination.zone });
+  if (chosen.length === 0) return [];
+  if (destination.zone === 'libraryTop') {
+    for (const card of chosen) player.library.splice(player.library.indexOf(card), 1);
+    shuffleLibrary(ctx, player);
+    player.library.unshift(...chosen);
+  } else {
+    yield* moveObjects(
+      ctx,
+      chosen,
+      destination.zone === 'battlefield'
+        ? {
+            zone: 'battlefield',
+            controllerId: player.id,
+            ...(destination.tapped === true ? { entersTapped: true } : {}),
+          }
+        : { zone: destination.zone },
+    );
+  }
+  return chosen.map((card) => card.cardId);
 }

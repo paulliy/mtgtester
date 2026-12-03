@@ -507,6 +507,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'energyPaid']),
         };
+      // A die roll records its result the same way, for "equal to the result" (CR 706).
+      if (effect['op'] === 'rollDie')
+        currentScope = {
+          ...currentScope,
+          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'dieRolled']),
+        };
       if (
         ['commandZoneToBattlefield', 'graveyardToBattlefield'].includes(String(effect['op'])) &&
         typeof effect['target'] === 'number'

@@ -190,6 +190,7 @@ const valueShapes = {
   manaSpent: {},
   treasureManaSpent: {},
   energyPaid: {},
+  dieRolled: {},
   energyAvailable: {},
   stationPower: {},
   countersOnSelf: { counter: text },
@@ -353,6 +354,9 @@ type ExpressionFields<T> = {
   [F in keyof T as Extract<T[F], Selector | Value | Condition> extends never ? never : F]-?: Check;
 };
 const effectExpressions = {
+  searchLibraryAnyNumber: { filter: selector },
+  noMaximumHandSizeForRestOfGame: {},
+  rollDie: { sides: positiveInteger },
   amass: { count: numberValue },
   payLifeOrTopDrawnCards: { count: numberValue, life: numberValue },
   returnCardFromGraveyardToHand: { filter: selector },

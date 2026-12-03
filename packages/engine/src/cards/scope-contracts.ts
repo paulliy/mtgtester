@@ -17,6 +17,7 @@ export type ScopeField =
   | 'manaSpent'
   | 'treasureManaSpent'
   | 'energyPaid'
+  | 'dieRolled'
   | 'stationPower';
 
 /** The scope field each `Value` kind reads, or null for a kind that reads only the board. */
@@ -56,6 +57,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   manaSpent: 'manaSpent',
   treasureManaSpent: 'treasureManaSpent',
   energyPaid: 'energyPaid',
+  dieRolled: 'dieRolled',
   energyAvailable: null,
   stationPower: 'stationPower',
   countersOnSelf: null,

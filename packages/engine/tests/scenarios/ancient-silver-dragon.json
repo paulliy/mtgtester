@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancient Silver Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature \u2014 Drake",
+      "manaCost": "{1}{U}",
+      "power": "1",
+      "toughness": "5",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "silver-flying",
+      "title": "Ancient Silver Dragon: it has flying",
+      "clauses": [1],
+      "instructions": ["Look at Ancient Silver Dragon."],
+      "expectedOutcome": "It has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Silver Dragon"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Ancient Silver Dragon",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "silver-hits-a",
+      "title": "Ancient Silver Dragon: combat damage to a player rolls a d20 (seed a)",
+      "clauses": [2],
+      "seed": "silver-a",
+      "instructions": ["Attack P2 with Ancient Silver Dragon; P2 doesn't block."],
+      "expectedOutcome": "You draw that many cards and have no maximum hand size for the rest of the game.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Silver Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "silver-hits-b",
+      "title": "Ancient Silver Dragon: combat damage to a player rolls a d20 (seed b)",
+      "clauses": [2],
+      "seed": "silver-b",
+      "instructions": ["Attack P2 with Ancient Silver Dragon; P2 doesn't block."],
+      "expectedOutcome": "You draw that many cards and have no maximum hand size for the rest of the game.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Silver Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "silver-hits-c",
+      "title": "Ancient Silver Dragon: combat damage to a player rolls a d20 (seed c)",
+      "clauses": [2],
+      "seed": "silver-c",
+      "instructions": ["Attack P2 with Ancient Silver Dragon; P2 doesn't block."],
+      "expectedOutcome": "You draw that many cards and have no maximum hand size for the rest of the game.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Silver Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "silver-blocked",
+      "title": "Ancient Silver Dragon: blocked, it rolls nothing",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Ancient Silver Dragon; P2 blocks with Scenario Drake."],
+      "expectedOutcome": "No combat damage to a player, so no die roll.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Silver Dragon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/blockers/",
+          "targets": ["Ancient Silver Dragon"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "silver-keeps-hand",
+      "title": "Ancient Silver Dragon: no maximum hand size through cleanup",
+      "clauses": [2],
+      "seed": "silver-a",
+      "instructions": [
+        "Attack P2 with Ancient Silver Dragon, then play to the end of the turn holding every card."
+      ],
+      "expectedOutcome": "You discard nothing in cleanup however many cards you drew.",
+      "seats": {
+        "P1": {
+          "hand": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "battlefield": ["Ancient Silver Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "discard",
+            "count": 0
+          }
+        }
+      ],
+      "end": "gameOver"
+    },
+    {
+      "id": "silver-control-discards",
+      "title": "Ancient Silver Dragon: without a hit, cleanup discards down to seven",
+      "clauses": [2],
+      "instructions": ["Hold eight cards and pass the turn without attacking."],
+      "expectedOutcome": "You discard one card in cleanup.",
+      "seats": {
+        "P1": {
+          "hand": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "battlefield": ["Ancient Silver Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "prompt": "/Discard down to seven/",
+          "choose": "Discard Plains"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 0
+          }
+        },
+        {
+          "event": {
+            "type": "discard",
+            "count": 1
+          }
+        }
+      ],
+      "end": "gameOver"
+    }
+  ]
+}

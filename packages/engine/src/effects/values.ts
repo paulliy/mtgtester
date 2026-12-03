@@ -243,6 +243,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'treasureManaSpent');
     case 'energyPaid':
       return scopeFact(scope, 'energyPaid');
+    case 'dieRolled':
+      return scopeFact(scope, 'dieRolled');
     case 'energyAvailable':
       return ctx.state.players.find((p) => p.id === scope.controllerId)?.energy ?? 0;
     case 'stationPower':

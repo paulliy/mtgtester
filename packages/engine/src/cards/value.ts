@@ -83,6 +83,8 @@ export interface ValueScope {
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
   energyPaid?: number;
+  /** The result of a `rollDie` earlier in this same resolution (CR 706). */
+  dieRolled?: number;
   stationPower?: number;
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
@@ -146,6 +148,7 @@ export type TriggerScope = Pick<
   ValueScope,
   | 'damageDealt'
   | 'energyPaid'
+  | 'dieRolled'
   | 'lifePaid'
   | 'triggerCount'
   | 'spellManaValue'
@@ -263,6 +266,8 @@ export type Value =
   | { kind: 'manaSpent' }
   | { kind: 'treasureManaSpent' }
   | { kind: 'energyPaid' }
+  /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
+  | { kind: 'dieRolled' }
   | { kind: 'energyAvailable' }
   /** Power of the creature tapped to pay a Station activation cost, captured at announcement. */
   | { kind: 'stationPower' }
@@ -356,6 +361,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'energyPaid':
+    case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
     case 'countersOnSelf':
@@ -486,6 +492,7 @@ export function needsScope(value: Value): boolean {
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'energyPaid':
+    case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
     case 'countersOnSelf':
@@ -712,6 +719,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'energyPaid':
+    case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
     case 'allCountersOnSelf':

@@ -3,12 +3,13 @@ import {
   grantsKeyword,
   onAttacks,
   onCast,
+  onCombatDamageToPlayer,
   SAC_SELF,
   TAP,
   triggered,
 } from '../templates';
 import type { KeywordAbility } from '../ability';
-import { TREASURE } from '../tokens';
+import { FAERIE_DRAGON_1_1_FLYING, TREASURE } from '../tokens';
 import { constant } from '../value';
 import { allOf, ofColor, ofSubtype, ofType, YOURS } from '../selector';
 
@@ -93,21 +94,68 @@ export function registerUrdragonDeckOverrides(): void {
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('48daee9d-ddaf-410f-8c3a-12fa1064ab56', 'Ancient Copper Dragon', [
-    'Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.',
-  ]);
+  // Ancient Copper, Gold and Silver Dragon: "roll a d20" is `rollDie` (CR 706), and "equal to
+  // the result" reads it back as the `dieRolled` scope fact of the same resolution.
+  const d20 = { op: 'rollDie' as const, sides: 20 };
+  const theResult = { kind: 'dieRolled' as const };
+  defineCard(
+    '48daee9d-ddaf-410f-8c3a-12fa1064ab56',
+    'Ancient Copper Dragon',
+    [
+      'Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.',
+    ],
+    {
+      triggers: [
+        triggered(onCombatDamageToPlayer(), {
+          effects: [d20, { op: 'createToken', spec: TREASURE, count: theResult }],
+          description:
+            'Whenever Ancient Copper Dragon deals combat damage to a player, roll a d20 and create that many Treasure tokens',
+        }),
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('44cb725a-72fc-4e0d-b966-f0b6d33f6b79', 'Ancient Gold Dragon', [
-    'Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.',
-  ]);
+  defineCard(
+    '44cb725a-72fc-4e0d-b966-f0b6d33f6b79',
+    'Ancient Gold Dragon',
+    [
+      'Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.',
+    ],
+    {
+      triggers: [
+        triggered(onCombatDamageToPlayer(), {
+          effects: [d20, { op: 'createToken', spec: FAERIE_DRAGON_1_1_FLYING, count: theResult }],
+          description:
+            'Whenever Ancient Gold Dragon deals combat damage to a player, roll a d20 and create that many 1/1 blue Faerie Dragon tokens with flying',
+        }),
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  unimplemented('939556c8-e363-4453-a624-ca52b151467e', 'Ancient Silver Dragon', [
-    'Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.',
-  ]);
+  defineCard(
+    '939556c8-e363-4453-a624-ca52b151467e',
+    'Ancient Silver Dragon',
+    [
+      'Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.',
+    ],
+    {
+      triggers: [
+        triggered(onCombatDamageToPlayer(), {
+          effects: [
+            d20,
+            { op: 'draw', count: theResult },
+            { op: 'noMaximumHandSizeForRestOfGame' },
+          ],
+          description:
+            'Whenever Ancient Silver Dragon deals combat damage to a player, roll a d20, draw that many cards, and have no maximum hand size for the rest of the game',
+        }),
+      ],
+    },
+  );
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.

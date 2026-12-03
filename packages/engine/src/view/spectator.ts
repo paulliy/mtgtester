@@ -581,6 +581,19 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         text: `${str(p, 'source') ?? 'An ability'}: chooses ${str(p, 'name') ?? 'no permanent'}`,
       };
 
+    // A die roll's result is public (CR 706.2).
+    case 'dieRolled':
+      return {
+        ...base,
+        text: `${str(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}`,
+      };
+
+    case 'noMaximumHandSize':
+      return {
+        ...base,
+        text: `${str(p, 'source') ?? 'An ability'}: has no maximum hand size for the rest of the game`,
+      };
+
     // A council vote names a battlefield permanent, so it is public like every other board fact —
     // and the log says who voted for what, not just that someone voted.
     case 'vote':

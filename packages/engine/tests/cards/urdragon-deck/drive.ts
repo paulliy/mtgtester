@@ -7,7 +7,12 @@
  * failed assertions as kills).
  */
 import type { DecisionRequest, GameState } from '@mtg/shared';
-import { buildCardScenario, type CardScenarioFile } from '../../../src/testing/card-scenario';
+import {
+  buildCardScenario,
+  scenarioAction,
+  scenarioTargets,
+  type CardScenarioFile,
+} from '../../../src/testing/card-scenario';
 import { resolveScenarioCard } from '../../scenario/runner';
 
 export interface Driven {
@@ -65,4 +70,63 @@ export function driveScenario(file: CardScenarioFile, id: string, seat = 'P1'): 
 /** The action descriptions of `seat`'s next decision after scenario `id`'s script. */
 export function offeredAfter(file: CardScenarioFile, id: string, seat = 'P1'): string[] {
   return driveScenario(file, id, seat).next?.legalActions.map((action) => action.description) ?? [];
+}
+
+/** Every `dieRolled` result in the game's event log for dice with `sides` faces, in order. */
+export function dieResults(state: GameState, sides: number): number[] {
+  return state.eventLog
+    .filter((event) => event.type === 'dieRolled' && event.payload['sides'] === sides)
+    .map((event) => event.payload['result'] as number);
+}
+
+/** How many permanents named `name` the seat controls. */
+export function permanentsNamed(state: GameState, seat: string, name: string): number {
+  return state.battlefield.filter(
+    (permanent) => permanent.controllerId === seat && permanent.name === name,
+  ).length;
+}
+
+/**
+ * Play scenario `id` to the end of the game: its script first, then every other decision with
+ * its pass (or first) option. Returns the final state and never throws for a halted or early
+ * game, so a test asserts on what happened.
+ */
+export function playOut(file: CardScenarioFile, id: string): GameState {
+  const scenario = file.scenarios.find((entry) => entry.id === id);
+  if (scenario === undefined) throw new Error(`no scenario ${id}`);
+  const { engine } = buildCardScenario(file, scenario, resolveScenarioCard, {
+    gameId: `play-out-${id}`,
+    strictInvariants: true,
+  });
+  let step = 0;
+  for (let count = 0; count < 2000; count++) {
+    let advanced;
+    try {
+      advanced = engine.advance();
+    } catch {
+      break;
+    }
+    if (advanced.kind === 'gameOver') break;
+    if (advanced.kind === 'continue') continue;
+    const request = advanced.request;
+    const scripted = scenario.script[step];
+    const action = scripted === undefined ? null : scenarioAction(request, scripted);
+    if (action !== null && scripted !== undefined) {
+      step += 1;
+      engine.submit({
+        requestId: request.requestId,
+        actionId: action.id,
+        ...(action.targets !== undefined || scripted.targets !== undefined
+          ? { targets: scenarioTargets(engine.getState(), request, action, scripted) ?? [] }
+          : {}),
+      });
+      continue;
+    }
+    const pass = request.legalActions.find((candidate) => candidate.type === 'pass');
+    engine.submit({
+      requestId: request.requestId,
+      actionId: (pass ?? request.legalActions[0]!).id,
+    });
+  }
+  return engine.getState();
 }

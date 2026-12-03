@@ -625,6 +625,26 @@ export type EffectRef =
  */
 export type Effect =
   /**
+   * "Search your library for any number of Dragon creature cards, put them onto the battlefield,
+   * then shuffle" (Sarkhan Unbroken, CR 701.19). The player picks matching cards one at a time and
+   * stops whenever they like, finding none if they want (CR 701.19b: "any number" includes zero).
+   * Every found card then moves to `destination` together, as one event (CR 603.6a, so each one's
+   * entry sees the others). Does not shuffle: pair it with a `shuffle` op, as the card does.
+   */
+  | { op: 'searchLibraryAnyNumber'; filter: Selector; destination: SearchDestination }
+  /**
+   * "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon, CR 402.2,
+   * 514.1): a one-shot effect that changes a rule for its controller for good. It is not an
+   * emblem and lives on no permanent, so it survives its source leaving the battlefield.
+   */
+  | { op: 'noMaximumHandSizeForRestOfGame' }
+  /**
+   * "Roll a d20" (CR 706). Its controller rolls a die with `sides` faces; the result is public and
+   * is recorded in the resolution's scope as `dieRolled`, which later effects of the same ability
+   * read as the `dieRolled` Value ("create a number of Treasure tokens equal to the result").
+   */
+  | { op: 'rollDie'; sides: number }
+  /**
    * "Amass Orcs 1" (CR 701.47a): if the controller controls no Army creature, they create a 0/0
    * black `subtype` Army creature token; then they choose an Army creature they control, put
    * `count` +1/+1 counters on it, and it becomes a `subtype` in addition to its other types if it
