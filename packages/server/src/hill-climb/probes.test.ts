@@ -196,11 +196,11 @@ describe('probe helpers', () => {
     expect(
       playableDeckPct({
         populations: [
-          { summary: { decks: 13, playableExactly: 13 } },
-          { summary: { decks: 187, playableExactly: 37 } },
+          { name: 'fixture decks', summary: { decks: 13, playableExactly: 12 } },
+          { name: 'EDHREC average decks', summary: { decks: 500, playableExactly: 1 } },
         ],
       }),
-    ).toBe(25);
+    ).toBe(92.31);
     expect(playableDeckPct({ populations: [] })).toBeNull();
   });
 });
