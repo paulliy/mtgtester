@@ -21,6 +21,8 @@ const NOT_BECOMING_TAPPED: Record<string, string> = {
     'a token created tapped and attacking enters tapped; it never becomes tapped (CR 508.4)',
   'effects/resolve.ts: token.tapped = true; #2':
     'a myriad copy is created tapped and attacking; it never becomes tapped (CR 702.116a, 508.4)',
+  'effects/resolve.ts: if (tapped) token.tapped = true; #1':
+    "a replacement's extra token joins a tapped-and-attacking creation event and enters tapped (CR 508.4)",
 };
 
 function sourceFiles(directory: string): string[] {

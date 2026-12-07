@@ -204,6 +204,41 @@ function tokensCreatedSince(ctx: GameContext, before: ReadonlySet<string>): Engi
 }
 
 /**
+ * A replacement's extra token (Queen Allenal's Soldier) joins a "tapped and attacking" creation
+ * event, so the event's entry instructions apply to it too: it enters tapped (if the others did)
+ * and attacking one of the event's defending players (Queen Allenal ruling; CR 508.4).
+ */
+function* enterExtrasAttacking(
+  ctx: GameContext,
+  controller: EnginePlayerState,
+  sourceName: string,
+  extras: readonly EnginePermanent[],
+  defenderIds: readonly PlayerId[],
+  tapped: boolean,
+): GameGen<void> {
+  const combat = ctx.state.combat;
+  if (combat === null || combat === undefined || defenderIds.length === 0) return;
+  for (const token of extras) {
+    if (!computeCharacteristics(ctx, token).types.includes('Creature')) continue;
+    const choice = yield* chooseEnteringAttackTarget(
+      ctx,
+      controller,
+      sourceName,
+      defenderIds,
+      true,
+    );
+    if (tapped) token.tapped = true;
+    token.attacking = choice.defenderId;
+    token.attackingPlaneswalker = choice.planeswalkerId;
+    token.statuses.push('attacking');
+    if (!combat.defendingPlayers.includes(choice.defenderId)) {
+      combat.defendingPlayers.push(choice.defenderId);
+      playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
+    }
+  }
+}
+
+/**
  * One delayed trigger that sacrifices or exiles a group of tokens one effect created (mobilize's
  * "Sacrifice them at the beginning of the next end step", myriad's "exile the tokens at end of
  * combat"): a single stack object for the group, as printed.
@@ -7092,6 +7127,10 @@ function* executeAbilityEffects(
             created.map((permanent) => ({ permanent })),
           );
           applyTokenCreationReplacements(ctx, spec, owner.id);
+          const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
+            (token) => !created.includes(token),
+          );
+          yield* enterExtrasAttacking(ctx, owner, source.name, extras, defenders, !effect.untapped);
           // "Sacrifice them": every token this creation event made, a replacement's addition
           // (Queen Allenal's Soldier) included.
           if (effect.sacrificeAt === 'endStep')
@@ -7099,7 +7138,7 @@ function* executeAbilityEffects(
               ctx,
               source,
               owner.id,
-              [...created, ...tokensCreatedSince(ctx, battlefieldBefore)],
+              [...created, ...extras],
               'sacrifice',
               'endStep',
             );
@@ -7399,7 +7438,11 @@ function* executeAbilityEffects(
             }
           }
           // "The tokens": every token the event made, a replacement's addition included.
-          const myriadCopies = [...created, ...tokensCreatedSince(ctx, battlefieldBefore)];
+          const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
+            (token) => !created.includes(token),
+          );
+          yield* enterExtrasAttacking(ctx, controller, source.name, extras, accepted, true);
+          const myriadCopies = [...created, ...extras];
           // "If one or more tokens are created this way, exile the tokens at end of combat": one
           // delayed trigger for every copy this instance made (CR 702.116a).
           if (myriadCopies.length > 0)

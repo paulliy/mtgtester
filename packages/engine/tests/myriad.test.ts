@@ -67,6 +67,8 @@ interface Snapshot {
   tokens: { tapped: boolean; attacking: string | null | undefined }[];
   /** Group sizes of the pending "exile the tokens" delayed triggers. */
   removals: number[];
+  /** Other tokens on the battlefield while the copies exist, such as a replacement's extra token. */
+  others: { name: string; tapped: boolean; attacking: string | null | undefined }[];
 }
 
 /**
@@ -80,7 +82,7 @@ function combat(
   accept: (description: string) => boolean = () => true,
 ) {
   const offers: string[] = [];
-  const seen: Snapshot = { tokens: [], removals: [] };
+  const seen: Snapshot = { tokens: [], removals: [], others: [] };
   pump(
     runCombatAndExtraCombats(ctx),
     (decision) => {
@@ -93,6 +95,14 @@ function combat(
           tapped: token.tapped,
           attacking: token.attacking,
         }));
+      if (current.length > 0)
+        seen.others = ctx.state.battlefield
+          .filter((perm) => perm.isToken && perm.name !== name)
+          .map((token) => ({
+            name: token.name,
+            tapped: token.tapped,
+            attacking: token.attacking,
+          }));
       if (current.length > 0)
         seen.removals = ctx.state.delayedTriggers.flatMap((trigger) =>
           trigger.ability.effects.flatMap((effect) =>
@@ -263,7 +273,7 @@ describe('myriad', () => {
     expect(p(ctx, 'P1').life).toBe(41);
   });
 
-  it('myriad-replacement-tokens-exiled — a token a replacement adds to the event is exiled with the copies', () => {
+  it('myriad-replacement-tokens-exiled — a token a replacement adds to the event attacks and is exiled with the copies', () => {
     const support = JSON.parse(
       readFileSync(new URL('./fixtures/myriad-support-oracle.json', import.meta.url), 'utf8'),
     ) as { cards: { sha256: string; card: OracleCard }[] };
@@ -285,12 +295,20 @@ describe('myriad', () => {
       }),
     );
     golem.enteredTurnNumber = 1;
+    spawn(ctx, 'P3', bear());
+    spawn(ctx, 'P4', bear());
     const thopters = () =>
       ctx.state.battlefield.filter(
         (permanent) => permanent.isToken && permanent.name === 'Thopter',
       );
-    const { offers } = combat(ctx, golem.id, golem.name);
+    const { offers, seen } = combat(ctx, golem.id, golem.name);
     expect(offers).toHaveLength(2);
+    // The Thopter joins the copies' event, so it too enters tapped and attacking (Queen Allenal
+    // ruling: everything the creating effect specifies applies to the added token).
+    expect(seen.others).toHaveLength(1);
+    expect(seen.others[0]).toMatchObject({ name: 'Thopter', tapped: true });
+    expect(['P3', 'P4']).toContain(seen.others[0]!.attacking);
+    expect(seen.removals).toEqual([3]);
     // The Automaton added a Thopter to the copies' creation event; "the tokens" include it.
     expect(thopters()).toHaveLength(0);
     expect(copiesOf(ctx, golem.name)).toHaveLength(0);
