@@ -1,0 +1,1 @@
+Choose target creature you control and target permanent an opponent controls that is a creature or planeswalker. This spell deals damage equal to the power of the creature you control to the opponent's permanent. The creature you control is the source of the damage.

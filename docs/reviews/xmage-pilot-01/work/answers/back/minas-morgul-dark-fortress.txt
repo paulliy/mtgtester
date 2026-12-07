@@ -1,0 +1,2 @@
+{3}{B}, {T}: Put a shadow counter on target creature.
+All creatures that have a shadow counter on them are Wraiths in addition to their other creature types.

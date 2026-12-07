@@ -15,6 +15,7 @@ import {
   replayScreen,
 } from '../cards/compiler-screen';
 import { measureCoverage } from '../cards/coverage';
+import { FIXTURE_DECKS_POPULATION } from '../cards/deck-coverage';
 import { PINNED_ORACLE_PATH, type PinnedCard } from '../cards/edhrec-pins';
 import type { EdhrecRanking } from '../cards/edhrec-ranking';
 import { censusPod } from '../cli/ai-call-census';
@@ -368,13 +369,18 @@ export function backlogRefusals(backlog: { refusals?: unknown }): number | null 
   return typeof backlog.refusals === 'number' ? backlog.refusals : null;
 }
 
-/** Share of the measured real decks that play with every card modeled (`bun run deck-coverage`). */
+/**
+ * Share of the coverage fixture decks that play with every card modeled (`bun run deck-coverage`).
+ * Only the fixture population counts: the EDHREC average decks are a coverage target still being
+ * worked through deck by deck, and adding them would turn every new population into a regression.
+ */
 export function playableDeckPct(report: {
-  populations?: Array<{ summary?: { decks?: number; playableExactly?: number } }>;
+  populations?: Array<{ name?: string; summary?: { decks?: number; playableExactly?: number } }>;
 }): number | null {
   let decks = 0;
   let playable = 0;
   for (const population of report.populations ?? []) {
+    if (population.name !== FIXTURE_DECKS_POPULATION) continue;
     decks += population.summary?.decks ?? 0;
     playable += population.summary?.playableExactly ?? 0;
   }

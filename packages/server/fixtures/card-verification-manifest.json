@@ -23045,6 +23045,438 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "3ed41d2d-211b-4013-8562-8c64d54cc43a": {
+      "name": "Ramos, Dragon Engine",
+      "oracleSha256": "0e847b704a5282c5944fac852454b44ab4d66d7db581262e697f8d1bca52c176",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-flying"]
+        },
+        {
+          "oracleText": "Whenever you cast a spell, put a +1/+1 counter on Ramos for each of that spell's colors.",
+          "implementation": [
+            "override: castsSpell trigger (caster you) -> putCounters +1/+1 on source, count spellColorCount"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-two-colors",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-five-colors",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-colorless-spell",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-opponent-spell",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-mana",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-trigger-asks-nothing"
+          ]
+        },
+        {
+          "oracleText": "Remove five +1/+1 counters from Ramos: Add {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}. Activate only once each turn.",
+          "implementation": ["parser: mana ability, removeCounters 5 +1/+1 cost, oncePerTurn"],
+          "engineTestIds": [
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-mana",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-mana-once-each-turn",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-mana-not-offered-twice",
+            "cards/urdragon-deck/ramos-dragon-engine.test.ts::ramos-mana-adds-two-of-each"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": [],
+      "equivalentMutants": [
+        {
+          "mutant": "activatedAbilities[0].ability.effects[0].amount: const 10 + 1",
+          "reason": "The parser's addMana carries fixedSymbols {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, and the addMana executor produces exactly those symbols when fixedSymbols is set (effects/resolve.ts, executeAddMana), never reading amount; ramos-mana-adds-two-of-each pins the ten symbols."
+        },
+        {
+          "mutant": "activatedAbilities[0].ability.effects[0].amount: const 10 - 1",
+          "reason": "The parser's addMana carries fixedSymbols {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, and the addMana executor produces exactly those symbols when fixedSymbols is set (effects/resolve.ts, executeAddMana), never reading amount; ramos-mana-adds-two-of-each pins the ten symbols."
+        }
+      ]
+    },
+    "716b3ea2-45b7-4a8f-af72-de7f4e510eff": {
+      "name": "Goldspan Dragon",
+      "oracleSha256": "4e73abb21fa55d806e018b64419cc19d2577a80ed54b3f326fdf2657fe8e679d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, haste",
+          "implementation": ["keywords flying, haste (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-keywords"]
+        },
+        {
+          "oracleText": "Whenever this creature attacks or becomes the target of a spell, create a Treasure token.",
+          "implementation": [
+            "override: attacks trigger (self) -> createToken TREASURE",
+            "override: becomesTargeted trigger (self) with targetedBy anySpell -> createToken TREASURE; new trigger option targetedBy: any player's spell, never an ability"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-attacks",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-own-spell-targets",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-opponent-spell-targets",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-ability-targets",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-other-target",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-attack-treasure-not-optional",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-target-treasure-not-optional"
+          ]
+        },
+        {
+          "oracleText": "Treasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+          "implementation": [
+            "override: layer 6 static, Treasures you control gain mana ability {T}, sacrifice self: two linked units of any one color"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-treasure-two-mana",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-treasure-one-color",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-treasure-one-color-control",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-opponent-treasure",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-treasure-one-color-not-castable",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-treasure-two-mana-castable",
+            "cards/urdragon-deck/goldspan-dragon.test.ts::goldspan-opponent-treasure-not-castable"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48daee9d-ddaf-410f-8c3a-12fa1064ab56": {
+      "name": "Ancient Copper Dragon",
+      "oracleSha256": "297faaf1dcbd3b06c4bb26e869b910d1550320e6735e71794814c9feb0b00c81",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-flying"]
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.",
+          "implementation": [
+            "override: dealsCombatDamageToPlayer trigger (self) -> rollDie 20 (new op, CR 706; result recorded as scope fact dieRolled) then createToken TREASURE count dieRolled"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-hits-a",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-hits-b",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-hits-c",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-blocked",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-treasures-equal-roll-a",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-treasures-equal-roll-b",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-treasures-equal-roll-c",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-rolls-once",
+            "cards/urdragon-deck/ancient-copper-dragon.test.ts::copper-trigger-not-optional"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44cb725a-72fc-4e0d-b966-f0b6d33f6b79": {
+      "name": "Ancient Gold Dragon",
+      "oracleSha256": "af322d96a2c8b7f7d4b6e43517c46ae1e703934946cee204aa9eed644b0b4f8f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-flying"]
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.",
+          "implementation": [
+            "override: dealsCombatDamageToPlayer trigger (self) -> rollDie 20 (new op, CR 706; result recorded as scope fact dieRolled) then createToken FAERIE_DRAGON_1_1_FLYING (new catalog token) count dieRolled"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-hits-a",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-hits-b",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-hits-c",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-blocked",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragons-equal-roll-a",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragons-equal-roll-b",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragons-equal-roll-c",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-faerie-dragon-token",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-rolls-once",
+            "cards/urdragon-deck/ancient-gold-dragon.test.ts::gold-trigger-not-optional"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "939556c8-e363-4453-a624-ca52b151467e": {
+      "name": "Ancient Silver Dragon",
+      "oracleSha256": "13f825319a4d0e286d4865c6f4dad89867dab14c4b49dea01b935f4e4c56e987",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": ["cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-flying"]
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.",
+          "implementation": [
+            "override: dealsCombatDamageToPlayer trigger (self) -> rollDie 20 (new op), draw count dieRolled, noMaximumHandSizeForRestOfGame (new op: player flag read by hasNoMaximumHandSize)"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-hits-a",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-hits-b",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-hits-c",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-blocked",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-keeps-hand",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-control-discards",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-draws-equal-roll-a",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-draws-equal-roll-b",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-draws-equal-roll-c",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-no-maximum-hand-size",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-rolls-once",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-trigger-not-optional",
+            "cards/urdragon-deck/ancient-silver-dragon.test.ts::silver-keeps-hand-for-good"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3ceb23f5-abb1-4569-a1e4-1eed9a9babcf": {
+      "name": "Call the Spirit Dragons",
+      "oracleSha256": "762adb698ed8afe8f0b0a1d2f2d91d61c68f7f8bdcb79ea73873a07ec3d8236e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Dragons you control have indestructible.",
+          "implementation": [
+            "parsed: static layer 6 addKeyword indestructible to allOf(YOURS, Dragon)"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-indestructible"
+          ]
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.",
+          "implementation": [
+            "override (extendCard): upkeep (you) trigger -> putCounterOnChosenPerColor (new op: per color W,U,B,R,G choose a Dragon you control of that color, counters as one batch) winIfDistinctAtLeast 5 (CR 104.2b: every other player loses); engine: prepared scenarios report a real game over"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-five-dragons-win",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-win-ends-game",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-four-colors",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-one-dragon-all-colors",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-choose-red",
+            "cards/urdragon-deck/call-the-spirit-dragons.test.ts::spirit-no-dragons-other-player"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b06f2bf-146d-4b30-b467-e16f1a942253": {
+      "name": "Dracogenesis",
+      "oracleSha256": "745736a0814d4194a8c449887bfe2a7bb916190dfcb1b60d2540897131dce831",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast Dragon spells without paying their mana costs.",
+          "implementation": [
+            "override: ruleStatic castWithoutPayingManaCost (new kind) filter subtype Dragon -> legal.ts offers alternativeCast staticFree (CR 118.9; X=0, additional costs and commander tax still paid) wherever the normal cast is offered; cast.ts revalidates"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-free-dragon",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-free-kindred-dragon",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-commander-free",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-commander-tax-still-paid",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-not-for-others",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-wurm-not-offered",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-opponents-own",
+            "cards/urdragon-deck/dracogenesis.test.ts::draco-opponents-not-offered"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1d37b453-f10c-42f2-8390-626a8a8eb27c": {
+      "name": "Sarkhan Unbroken",
+      "oracleSha256": "cb84778bd21bb3237fdd9927795d5865e3511cb96f3156412ed7d5873ad32520",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "+1: Draw a card, then add one mana of any color.",
+          "implementation": [
+            "parsed: loyalty +1 activated ability (sorcery timing, one loyalty ability per turn) -> draw 1, addMana 1 any color"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-plus-one",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-one-loyalty-ability-per-turn",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-plus-one-adds-one-mana"
+          ]
+        },
+        {
+          "oracleText": "−2: Create a 4/4 red Dragon creature token with flying.",
+          "implementation": [
+            "parsed: loyalty -2 activated ability -> createToken 4/4 red Dragon with flying"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-minus-two",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-minus-abilities-need-loyalty"
+          ]
+        },
+        {
+          "oracleText": "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
+          "implementation": [
+            "override (extendCard, appended to the parsed +1/-2): loyalty -8 -> searchLibraryAnyNumber (new op; one pick at a time, chosen cards move together) filter Creature+Dragon to battlefield, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate-find-nothing",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate-offers-only-dragon-creatures",
+            "cards/urdragon-deck/sarkhan-unbroken.test.ts::sarkhan-ultimate-needs-eight"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fd547632-a29a-4dad-a9da-155882391815": {
+      "name": "Scion of Draco",
+      "oracleSha256": "e20ae50cade807bf9a1186f138811312112ff108edf15b91db0c4636869fb37c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Domain — This spell costs {2} less to cast for each basic land type among lands you control.",
+          "implementation": [
+            "parser: self costReduction {2} times basicLandTypesAmongLandsYouControl (new Value kind, Domain)"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-five",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-two",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-counts-types-once",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-opponent-lands",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-counts-types-once-not-castable",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-opponent-lands-not-castable",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-five-castable",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-two-castable"
+          ]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword flying (parser)"],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-domain-five",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-color-keywords"
+          ]
+        },
+        {
+          "oracleText": "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.",
+          "implementation": [
+            "override: five layer 6 keyword grants, creatures you control of each color"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-color-keywords",
+            "cards/urdragon-deck/scion-of-draco.test.ts::draco-opponent-creatures"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b4031540-584b-4c8a-9e4e-d68ae5cdec5b": {
+      "name": "Scion of the Ur-Dragon",
+      "oracleSha256": "dbe5980e31319f3aac94ba6bf28236026c8ad2797db4604866d424d651b11836",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["parsed: keyword flying"],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-flying",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-wears-off"
+          ]
+        },
+        {
+          "oracleText": "{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.",
+          "implementation": [
+            "override (extendCard): activated {2} -> searchLibrary Dragon + permanent card type to graveyard bind found, becomeCopyOfBoundCard (new op; printed front-face copiable values, CR 707.2) untilEot, shuffle"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copies-dragon",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-finds-nothing",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-wears-off",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-offers-only-dragon-permanents",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-has-no-search",
+            "cards/urdragon-deck/scion-of-the-ur-dragon.test.ts::scion-copy-loses-ability"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3437d504-bf62-4c27-b15f-f6330182ff7e": {
+      "name": "The World Tree",
+      "oracleSha256": "934382ae8a403358a995e14578212b2e26dfa67b479cadea4d53d31e79a95569",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["parsed: entersTapped"],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-enters-tapped",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-taps-for-green"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {G}.",
+          "implementation": ["parsed: mana ability {T}: Add {G}"],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-taps-for-green",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-green-only"
+          ]
+        },
+        {
+          "oracleText": "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
+          "implementation": [
+            "override (extendCard): static layer 6 addManaAbility {T}: any color to allOf(YOURS, Land), condition countPermanents(Land, you) >= 6; engine: activation pays mana before a sacrifice-self/exile-self cost (CR 601.2g-h) so lands still have the granted ability while paying"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-six-lands-grant",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-five-lands-no-grant",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-no-grant-below-six",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-taps-for-green-offers"
+          ]
+        },
+        {
+          "oracleText": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.",
+          "implementation": [
+            "override (extendCard): activated {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, sacrifice self -> searchLibraryAnyNumber subtype God to battlefield, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-finds-gods",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-search-offers-only-gods",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-search-needs-full-cost",
+            "cards/urdragon-deck/the-world-tree.test.ts::tree-nine-other-lands"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b26c91d9-87de-45f7-a24c-bbe0cef3a35c": {
+      "name": "Silumgar, the Drifting Death",
+      "oracleSha256": "03312751b92249a32bac8d30ad9cf984105bb03f6c0868ac379f3f838b301cff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, hexproof",
+          "implementation": ["keywords flying, hexproof (parser)"],
+          "engineTestIds": [
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-keywords"
+          ]
+        },
+        {
+          "oracleText": "Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.",
+          "implementation": [
+            "override: attacks trigger, subject Dragon you control, defendingPlayerIsEventPlayer -> pumpEachUntilEot -1/-1 on creatures controlled by the event player"
+          ],
+          "engineTestIds": [
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-attacks",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-two-dragons",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-split-attack",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-non-dragon-attacks",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-opponent-dragon",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-until-end-of-turn",
+            "cards/urdragon-deck/silumgar-the-drifting-death.test.ts::silumgar-shrink-not-optional"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

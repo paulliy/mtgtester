@@ -1,0 +1,10 @@
+docs/reviews/xmage-pilot-01/work/prompts/back/yavimaya-hollow.md	docs/reviews/xmage-pilot-01/work/answers/back/yavimaya-hollow.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/goblin-chainwhirler.md	docs/reviews/xmage-pilot-01/work/answers/back/goblin-chainwhirler.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/minas-morgul-dark-fortress.md	docs/reviews/xmage-pilot-01/work/answers/back/minas-morgul-dark-fortress.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/guardian-of-faith.md	docs/reviews/xmage-pilot-01/work/answers/back/guardian-of-faith.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/might-of-old-krosa.md	docs/reviews/xmage-pilot-01/work/answers/back/might-of-old-krosa.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/the-fifth-doctor.md	docs/reviews/xmage-pilot-01/work/answers/back/the-fifth-doctor.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/descend-upon-the-sinful.md	docs/reviews/xmage-pilot-01/work/answers/back/descend-upon-the-sinful.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/satyr-wayfinder.md	docs/reviews/xmage-pilot-01/work/answers/back/satyr-wayfinder.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/samut-vizier-of-naktamun.md	docs/reviews/xmage-pilot-01/work/answers/back/samut-vizier-of-naktamun.txt
+docs/reviews/xmage-pilot-01/work/prompts/back/wurmwall-sweeper.md	docs/reviews/xmage-pilot-01/work/answers/back/wurmwall-sweeper.txt

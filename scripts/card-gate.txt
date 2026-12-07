@@ -265,3 +265,4 @@ packages/engine/tests/evasion-blocking.test.ts
 packages/engine/tests/graveyard-hand.test.ts
 packages/engine/tests/cards/graveyard-hand
 packages/engine/tests/cards/common-lines
+packages/engine/tests/cards/urdragon-deck

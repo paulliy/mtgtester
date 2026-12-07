@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancient Copper Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature \u2014 Drake",
+      "manaCost": "{1}{U}",
+      "power": "1",
+      "toughness": "5",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "copper-flying",
+      "title": "Ancient Copper Dragon: it has flying",
+      "clauses": [1],
+      "instructions": ["Look at Ancient Copper Dragon."],
+      "expectedOutcome": "It has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Copper Dragon"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Ancient Copper Dragon",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper-hits-a",
+      "title": "Ancient Copper Dragon: combat damage to a player rolls a d20 (seed a)",
+      "clauses": [2],
+      "seed": "copper-a",
+      "instructions": ["Attack P2 with Ancient Copper Dragon; P2 doesn't block."],
+      "expectedOutcome": "You create Treasure tokens equal to the die result.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Copper Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper-hits-b",
+      "title": "Ancient Copper Dragon: combat damage to a player rolls a d20 (seed b)",
+      "clauses": [2],
+      "seed": "copper-b",
+      "instructions": ["Attack P2 with Ancient Copper Dragon; P2 doesn't block."],
+      "expectedOutcome": "You create Treasure tokens equal to the die result.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Copper Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper-hits-c",
+      "title": "Ancient Copper Dragon: combat damage to a player rolls a d20 (seed c)",
+      "clauses": [2],
+      "seed": "copper-c",
+      "instructions": ["Attack P2 with Ancient Copper Dragon; P2 doesn't block."],
+      "expectedOutcome": "You create Treasure tokens equal to the die result.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Copper Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "/\"sides\":20/",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper-blocked",
+      "title": "Ancient Copper Dragon: blocked, it rolls nothing",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Ancient Copper Dragon; P2 blocks with Scenario Drake."],
+      "expectedOutcome": "No combat damage to a player, so no die roll.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ancient Copper Dragon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Drake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/blockers/",
+          "targets": ["Ancient Copper Dragon"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

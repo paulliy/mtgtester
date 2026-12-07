@@ -58,6 +58,11 @@ function parseDynamicCountValueUntraced(
   if (/^the number of colou?rs? among permanents you control$/.test(text)) {
     return { kind: 'colorsAmongPermanents' };
   }
+  // Domain: "for each basic land type among lands you control" reaches here as "the number of
+  // basic land type among …" from the per-each cost and buff parses.
+  if (/^the number of basic land types? among lands you control$/.test(text)) {
+    return { kind: 'basicLandTypesAmongLandsYouControl' };
+  }
   if (
     /^the number of colors among permanents you control and spells you've cast this turn$/.test(
       text,

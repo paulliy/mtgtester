@@ -9922,6 +9922,57 @@
     "compose": "append"
   },
   {
+    "oracleId": "1d37b453-f10c-42f2-8390-626a8a8eb27c",
+    "name": "Sarkhan Unbroken",
+    "handledLines": [
+      "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
+            "effects": [
+              {
+                "destination": {
+                  "zone": "battlefield"
+                },
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Dragon"
+                    }
+                  ]
+                },
+                "op": "searchLibraryAnyNumber"
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "kind": "activated",
+            "targets": []
+          },
+          "costs": [
+            {
+              "delta": -8,
+              "kind": "loyalty"
+            }
+          ],
+          "oncePerTurn": true,
+          "timing": "sorcery"
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "1d5ff280-7f4d-4801-aefd-9b6e6b1f2818",
     "name": "Ajani, Caller of the Pride",
     "handledLines": [
@@ -17037,6 +17088,110 @@
     "compose": "append"
   },
   {
+    "oracleId": "3437d504-bf62-4c27-b15f-f6330182ff7e",
+    "name": "The World Tree",
+    "handledLines": [
+      "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
+      "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice The World Tree: Search your library for any number of God cards, put them onto the battlefield, then shuffle.",
+            "effects": [
+              {
+                "destination": {
+                  "zone": "battlefield"
+                },
+                "filter": {
+                  "kind": "subtype",
+                  "value": "God"
+                },
+                "op": "searchLibraryAnyNumber"
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "kind": "activated",
+            "targets": []
+          },
+          "costs": [
+            {
+              "cost": {
+                "colored": {
+                  "B": 2,
+                  "G": 2,
+                  "R": 2,
+                  "U": 2,
+                  "W": 2
+                },
+                "colorless": 0,
+                "generic": 0
+              },
+              "kind": "mana"
+            },
+            {
+              "kind": "tap"
+            },
+            {
+              "kind": "sacrificeSelf"
+            }
+          ],
+          "timing": "any"
+        }
+      ],
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Land"
+              }
+            ]
+          },
+          "condition": {
+            "cmp": ">=",
+            "kind": "countPermanents",
+            "n": 6,
+            "scope": "you",
+            "selector": {
+              "kind": "type",
+              "value": "Land"
+            }
+          },
+          "op": {
+            "addManaAbility": {
+              "costs": [
+                {
+                  "kind": "tap"
+                }
+              ],
+              "units": [
+                [
+                  "W",
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ]
+              ]
+            },
+            "layer": 6
+          }
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "3469463e-ed4d-44bb-81f3-42bbe09d34ad",
     "name": "Hunted Horror",
     "handledLines": [
@@ -19592,6 +19747,47 @@
     "compose": "append"
   },
   {
+    "oracleId": "3ceb23f5-abb1-4569-a1e4-1eed9a9babcf",
+    "name": "Call the Spirit Dragons",
+    "handledLines": [
+      "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.",
+          "effects": [
+            {
+              "counter": "+1/+1",
+              "op": "putCounterOnChosenPerColor",
+              "selector": {
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Dragon"
+                  }
+                ]
+              },
+              "winIfDistinctAtLeast": 5
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "player": "you",
+            "when": "upkeep"
+          }
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "3d2bd4f6-174d-411a-b930-9161aeefd33a",
     "name": "Tinybones Joins Up",
     "handledLines": [
@@ -20304,6 +20500,36 @@
       ]
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "3ed41d2d-211b-4013-8562-8c64d54cc43a",
+    "name": "Ramos, Dragon Engine",
+    "handledLines": [
+      "Whenever you cast a spell, put a +1/+1 counter on ~ for each of that spell's colors."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever you cast a spell, put a +1/+1 counter on Ramos for each of that spell's colors",
+          "effects": [
+            {
+              "count": {
+                "kind": "spellColorCount"
+              },
+              "counter": "+1/+1",
+              "op": "putCounters",
+              "target": "source"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "caster": "you",
+            "when": "castsSpell"
+          }
+        }
+      ]
+    }
   },
   {
     "oracleId": "3ee78cfc-0e9e-4737-a7e2-b42f94228040",
@@ -21658,6 +21884,59 @@
       ]
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "44cb725a-72fc-4e0d-b966-f0b6d33f6b79",
+    "name": "Ancient Gold Dragon",
+    "handledLines": [
+      "Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever Ancient Gold Dragon deals combat damage to a player, roll a d20 and create that many 1/1 blue Faerie Dragon tokens with flying",
+          "effects": [
+            {
+              "op": "rollDie",
+              "sides": 20
+            },
+            {
+              "count": {
+                "kind": "dieRolled"
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [
+                  "U"
+                ],
+                "keywords": [
+                  "flying"
+                ],
+                "name": "Faerie Dragon",
+                "power": 1,
+                "subtypes": [
+                  "Faerie",
+                  "Dragon"
+                ],
+                "toughness": 1,
+                "typeLine": "Creature — Faerie Dragon",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "dealsCombatDamageToPlayer"
+          }
+        }
+      ]
+    }
   },
   {
     "oracleId": "44cbf70c-61cf-473e-901d-039956ced642",
@@ -23031,6 +23310,74 @@
       ]
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "48daee9d-ddaf-410f-8c3a-12fa1064ab56",
+    "name": "Ancient Copper Dragon",
+    "handledLines": [
+      "Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever Ancient Copper Dragon deals combat damage to a player, roll a d20 and create that many Treasure tokens",
+          "effects": [
+            {
+              "op": "rollDie",
+              "sides": 20
+            },
+            {
+              "count": {
+                "kind": "dieRolled"
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [],
+                "manaAbilities": [
+                  {
+                    "costs": [
+                      {
+                        "kind": "tap"
+                      },
+                      {
+                        "kind": "sacrificeSelf"
+                      }
+                    ],
+                    "units": [
+                      [
+                        "W",
+                        "U",
+                        "B",
+                        "R",
+                        "G"
+                      ]
+                    ]
+                  }
+                ],
+                "name": "Treasure",
+                "power": null,
+                "subtypes": [
+                  "Treasure"
+                ],
+                "toughness": null,
+                "typeLine": "Artifact — Treasure",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "dealsCombatDamageToPlayer"
+          }
+        }
+      ]
+    }
   },
   {
     "oracleId": "48ddba1e-2ad7-463f-9307-d2379a800e51",
@@ -35136,6 +35483,174 @@
     "compose": "append"
   },
   {
+    "oracleId": "716b3ea2-45b7-4a8f-af72-de7f4e510eff",
+    "name": "Goldspan Dragon",
+    "handledLines": [
+      "Treasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+      "Whenever this creature attacks or becomes the target of a spell, create a Treasure token."
+    ],
+    "def": {
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "subtype",
+                "value": "Treasure"
+              }
+            ]
+          },
+          "op": {
+            "addManaAbility": {
+              "costs": [
+                {
+                  "kind": "tap"
+                },
+                {
+                  "kind": "sacrificeSelf"
+                }
+              ],
+              "linked": true,
+              "units": [
+                [
+                  "W",
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ],
+                [
+                  "W",
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ]
+              ]
+            },
+            "layer": 6
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "description": "Whenever Goldspan Dragon attacks, create a Treasure token",
+          "effects": [
+            {
+              "count": {
+                "kind": "const",
+                "n": 1
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [],
+                "manaAbilities": [
+                  {
+                    "costs": [
+                      {
+                        "kind": "tap"
+                      },
+                      {
+                        "kind": "sacrificeSelf"
+                      }
+                    ],
+                    "units": [
+                      [
+                        "W",
+                        "U",
+                        "B",
+                        "R",
+                        "G"
+                      ]
+                    ]
+                  }
+                ],
+                "name": "Treasure",
+                "power": null,
+                "subtypes": [
+                  "Treasure"
+                ],
+                "toughness": null,
+                "typeLine": "Artifact — Treasure",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "attacks"
+          }
+        },
+        {
+          "description": "Whenever Goldspan Dragon becomes the target of a spell, create a Treasure token",
+          "effects": [
+            {
+              "count": {
+                "kind": "const",
+                "n": 1
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [],
+                "manaAbilities": [
+                  {
+                    "costs": [
+                      {
+                        "kind": "tap"
+                      },
+                      {
+                        "kind": "sacrificeSelf"
+                      }
+                    ],
+                    "units": [
+                      [
+                        "W",
+                        "U",
+                        "B",
+                        "R",
+                        "G"
+                      ]
+                    ]
+                  }
+                ],
+                "name": "Treasure",
+                "power": null,
+                "subtypes": [
+                  "Treasure"
+                ],
+                "toughness": null,
+                "typeLine": "Artifact — Treasure",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "targetedBy": "anySpell",
+            "when": "becomesTargeted"
+          }
+        }
+      ]
+    }
+  },
+  {
     "oracleId": "7194a262-5e7a-4c12-b271-2bc5e0799477",
     "name": "Font of Mythos",
     "handledLines": [
@@ -44869,6 +45384,43 @@
     "compose": "append"
   },
   {
+    "oracleId": "939556c8-e363-4453-a624-ca52b151467e",
+    "name": "Ancient Silver Dragon",
+    "handledLines": [
+      "Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever Ancient Silver Dragon deals combat damage to a player, roll a d20, draw that many cards, and have no maximum hand size for the rest of the game",
+          "effects": [
+            {
+              "op": "rollDie",
+              "sides": 20
+            },
+            {
+              "count": {
+                "kind": "dieRolled"
+              },
+              "op": "draw"
+            },
+            {
+              "op": "noMaximumHandSizeForRestOfGame"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "dealsCombatDamageToPlayer"
+          }
+        }
+      ]
+    }
+  },
+  {
     "oracleId": "9396546c-d067-4ce3-9c3d-b62cca970b4f",
     "name": "Asceticism",
     "handledLines": [
@@ -47650,6 +48202,24 @@
       ]
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "9b06f2bf-146d-4b30-b467-e16f1a942253",
+    "name": "Dracogenesis",
+    "handledLines": [
+      "You may cast Dragon spells without paying their mana costs."
+    ],
+    "def": {
+      "ruleStatics": [
+        {
+          "filter": {
+            "kind": "subtype",
+            "value": "Dragon"
+          },
+          "kind": "castWithoutPayingManaCost"
+        }
+      ]
+    }
   },
   {
     "oracleId": "9b1f0780-072a-4fe6-91d8-e546a8aaea20",
@@ -54819,6 +55389,62 @@
     "compose": "append"
   },
   {
+    "oracleId": "b26c91d9-87de-45f7-a24c-bbe0cef3a35c",
+    "name": "Silumgar, the Drifting Death",
+    "handledLines": [
+      "Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn",
+          "effects": [
+            {
+              "op": "pumpEachUntilEot",
+              "power": -1,
+              "selector": {
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "type",
+                    "value": "Creature"
+                  },
+                  {
+                    "kind": "controller",
+                    "who": "eventPlayer"
+                  }
+                ]
+              },
+              "toughness": -1
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "defendingPlayerIsEventPlayer": true,
+            "subject": {
+              "kind": "permanent",
+              "selector": {
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Dragon"
+                  }
+                ]
+              }
+            },
+            "when": "attacks"
+          }
+        }
+      ]
+    }
+  },
+  {
     "oracleId": "b2d1f87b-a11f-43eb-8b89-b48945320d73",
     "name": "Life of the Party",
     "handledLines": [
@@ -55561,6 +56187,99 @@
         }
       ]
     }
+  },
+  {
+    "oracleId": "b4031540-584b-4c8a-9e4e-d68ae5cdec5b",
+    "name": "Scion of the Ur-Dragon",
+    "handledLines": [
+      "{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, ~ becomes a copy of that card until end of turn. Then shuffle."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.",
+            "effects": [
+              {
+                "bind": "found",
+                "destinations": [
+                  {
+                    "zone": "graveyard"
+                  }
+                ],
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "subtype",
+                      "value": "Dragon"
+                    },
+                    {
+                      "kind": "anyOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Land"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Planeswalker"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Battle"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "op": "searchLibrary"
+              },
+              {
+                "binding": "found",
+                "op": "becomeCopyOfBoundCard",
+                "untilEot": true
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "kind": "activated",
+            "targets": []
+          },
+          "costs": [
+            {
+              "cost": {
+                "colored": {
+                  "B": 0,
+                  "G": 0,
+                  "R": 0,
+                  "U": 0,
+                  "W": 0
+                },
+                "colorless": 0,
+                "generic": 2
+              },
+              "kind": "mana"
+            }
+          ],
+          "timing": "any"
+        }
+      ]
+    },
+    "compose": "append"
   },
   {
     "oracleId": "b43350a8-fc4d-41ed-becd-f0277512bb5f",
@@ -80340,6 +81059,132 @@
     "compose": "append"
   },
   {
+    "oracleId": "fd547632-a29a-4dad-a9da-155882391815",
+    "name": "Scion of Draco",
+    "handledLines": [
+      "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green."
+    ],
+    "def": {
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "W"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "vigilance",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "U"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "hexproof",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "B"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "lifelink",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "R"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "first strike",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "G"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "trample",
+            "layer": 6
+          }
+        }
+      ]
+    }
+  },
+  {
     "oracleId": "fd5651f7-52f8-4845-8a1b-32e5d2e9b00e",
     "name": "Hijack",
     "handledLines": [
@@ -84332,6 +85177,164 @@
       }
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "oracle-ancient-copper-dragon",
+    "name": "Ancient Copper Dragon",
+    "handledLines": [
+      "Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever Ancient Copper Dragon deals combat damage to a player, roll a d20 and create that many Treasure tokens",
+          "effects": [
+            {
+              "op": "rollDie",
+              "sides": 20
+            },
+            {
+              "count": {
+                "kind": "dieRolled"
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [],
+                "manaAbilities": [
+                  {
+                    "costs": [
+                      {
+                        "kind": "tap"
+                      },
+                      {
+                        "kind": "sacrificeSelf"
+                      }
+                    ],
+                    "units": [
+                      [
+                        "W",
+                        "U",
+                        "B",
+                        "R",
+                        "G"
+                      ]
+                    ]
+                  }
+                ],
+                "name": "Treasure",
+                "power": null,
+                "subtypes": [
+                  "Treasure"
+                ],
+                "toughness": null,
+                "typeLine": "Artifact — Treasure",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "dealsCombatDamageToPlayer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "oracleId": "oracle-ancient-gold-dragon",
+    "name": "Ancient Gold Dragon",
+    "handledLines": [
+      "Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever Ancient Gold Dragon deals combat damage to a player, roll a d20 and create that many 1/1 blue Faerie Dragon tokens with flying",
+          "effects": [
+            {
+              "op": "rollDie",
+              "sides": 20
+            },
+            {
+              "count": {
+                "kind": "dieRolled"
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [
+                  "U"
+                ],
+                "keywords": [
+                  "flying"
+                ],
+                "name": "Faerie Dragon",
+                "power": 1,
+                "subtypes": [
+                  "Faerie",
+                  "Dragon"
+                ],
+                "toughness": 1,
+                "typeLine": "Creature — Faerie Dragon",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "dealsCombatDamageToPlayer"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "oracleId": "oracle-ancient-silver-dragon",
+    "name": "Ancient Silver Dragon",
+    "handledLines": [
+      "Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever Ancient Silver Dragon deals combat damage to a player, roll a d20, draw that many cards, and have no maximum hand size for the rest of the game",
+          "effects": [
+            {
+              "op": "rollDie",
+              "sides": 20
+            },
+            {
+              "count": {
+                "kind": "dieRolled"
+              },
+              "op": "draw"
+            },
+            {
+              "op": "noMaximumHandSizeForRestOfGame"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "dealsCombatDamageToPlayer"
+          }
+        }
+      ]
+    }
   },
   {
     "oracleId": "oracle-angel-of-the-ruins",
@@ -91665,6 +92668,47 @@
               ]
             },
             "when": "castsSpell"
+          }
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
+    "oracleId": "oracle-call-the-spirit-dragons",
+    "name": "Call the Spirit Dragons",
+    "handledLines": [
+      "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.",
+          "effects": [
+            {
+              "counter": "+1/+1",
+              "op": "putCounterOnChosenPerColor",
+              "selector": {
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Dragon"
+                  }
+                ]
+              },
+              "winIfDistinctAtLeast": 5
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "player": "you",
+            "when": "upkeep"
           }
         }
       ]
@@ -100660,6 +101704,24 @@
       }
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "oracle-dracogenesis",
+    "name": "Dracogenesis",
+    "handledLines": [
+      "You may cast Dragon spells without paying their mana costs."
+    ],
+    "def": {
+      "ruleStatics": [
+        {
+          "filter": {
+            "kind": "subtype",
+            "value": "Dragon"
+          },
+          "kind": "castWithoutPayingManaCost"
+        }
+      ]
+    }
   },
   {
     "oracleId": "oracle-draconic-destiny",
@@ -111146,6 +112208,174 @@
       ]
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "oracle-goldspan-dragon",
+    "name": "Goldspan Dragon",
+    "handledLines": [
+      "Treasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+      "Whenever this creature attacks or becomes the target of a spell, create a Treasure token."
+    ],
+    "def": {
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "subtype",
+                "value": "Treasure"
+              }
+            ]
+          },
+          "op": {
+            "addManaAbility": {
+              "costs": [
+                {
+                  "kind": "tap"
+                },
+                {
+                  "kind": "sacrificeSelf"
+                }
+              ],
+              "linked": true,
+              "units": [
+                [
+                  "W",
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ],
+                [
+                  "W",
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ]
+              ]
+            },
+            "layer": 6
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "description": "Whenever Goldspan Dragon attacks, create a Treasure token",
+          "effects": [
+            {
+              "count": {
+                "kind": "const",
+                "n": 1
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [],
+                "manaAbilities": [
+                  {
+                    "costs": [
+                      {
+                        "kind": "tap"
+                      },
+                      {
+                        "kind": "sacrificeSelf"
+                      }
+                    ],
+                    "units": [
+                      [
+                        "W",
+                        "U",
+                        "B",
+                        "R",
+                        "G"
+                      ]
+                    ]
+                  }
+                ],
+                "name": "Treasure",
+                "power": null,
+                "subtypes": [
+                  "Treasure"
+                ],
+                "toughness": null,
+                "typeLine": "Artifact — Treasure",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "attacks"
+          }
+        },
+        {
+          "description": "Whenever Goldspan Dragon becomes the target of a spell, create a Treasure token",
+          "effects": [
+            {
+              "count": {
+                "kind": "const",
+                "n": 1
+              },
+              "op": "createToken",
+              "spec": {
+                "colors": [],
+                "manaAbilities": [
+                  {
+                    "costs": [
+                      {
+                        "kind": "tap"
+                      },
+                      {
+                        "kind": "sacrificeSelf"
+                      }
+                    ],
+                    "units": [
+                      [
+                        "W",
+                        "U",
+                        "B",
+                        "R",
+                        "G"
+                      ]
+                    ]
+                  }
+                ],
+                "name": "Treasure",
+                "power": null,
+                "subtypes": [
+                  "Treasure"
+                ],
+                "toughness": null,
+                "typeLine": "Artifact — Treasure",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "targetedBy": "anySpell",
+            "when": "becomesTargeted"
+          }
+        }
+      ]
+    }
   },
   {
     "oracleId": "oracle-goldvein-hydra",
@@ -136372,6 +137602,36 @@
     "compose": "append"
   },
   {
+    "oracleId": "oracle-ramos-dragon-engine",
+    "name": "Ramos, Dragon Engine",
+    "handledLines": [
+      "Whenever you cast a spell, put a +1/+1 counter on ~ for each of that spell's colors."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever you cast a spell, put a +1/+1 counter on Ramos for each of that spell's colors",
+          "effects": [
+            {
+              "count": {
+                "kind": "spellColorCount"
+              },
+              "counter": "+1/+1",
+              "op": "putCounters",
+              "target": "source"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "caster": "you",
+            "when": "castsSpell"
+          }
+        }
+      ]
+    }
+  },
+  {
     "oracleId": "oracle-rampaging-aetherhood",
     "name": "Rampaging Aetherhood",
     "handledLines": [
@@ -140064,6 +141324,57 @@
     }
   },
   {
+    "oracleId": "oracle-sarkhan-unbroken",
+    "name": "Sarkhan Unbroken",
+    "handledLines": [
+      "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
+            "effects": [
+              {
+                "destination": {
+                  "zone": "battlefield"
+                },
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Dragon"
+                    }
+                  ]
+                },
+                "op": "searchLibraryAnyNumber"
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "kind": "activated",
+            "targets": []
+          },
+          "costs": [
+            {
+              "delta": -8,
+              "kind": "loyalty"
+            }
+          ],
+          "oncePerTurn": true,
+          "timing": "sorcery"
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "oracle-saruman-s-trickery",
     "name": "Saruman's Trickery",
     "handledLines": [
@@ -140414,6 +141725,132 @@
     }
   },
   {
+    "oracleId": "oracle-scion-of-draco",
+    "name": "Scion of Draco",
+    "handledLines": [
+      "Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green."
+    ],
+    "def": {
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "W"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "vigilance",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "U"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "hexproof",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "B"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "lifelink",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "R"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "first strike",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              },
+              {
+                "kind": "color",
+                "value": "G"
+              }
+            ]
+          },
+          "op": {
+            "addKeyword": "trample",
+            "layer": 6
+          }
+        }
+      ]
+    }
+  },
+  {
     "oracleId": "oracle-scion-of-opulence",
     "name": "Scion of Opulence",
     "handledLines": [
@@ -140467,6 +141904,99 @@
                   }
                 ]
               }
+            }
+          ],
+          "timing": "any"
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
+    "oracleId": "oracle-scion-of-the-ur-dragon",
+    "name": "Scion of the Ur-Dragon",
+    "handledLines": [
+      "{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, ~ becomes a copy of that card until end of turn. Then shuffle."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.",
+            "effects": [
+              {
+                "bind": "found",
+                "destinations": [
+                  {
+                    "zone": "graveyard"
+                  }
+                ],
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "subtype",
+                      "value": "Dragon"
+                    },
+                    {
+                      "kind": "anyOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Land"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Planeswalker"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Battle"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "op": "searchLibrary"
+              },
+              {
+                "binding": "found",
+                "op": "becomeCopyOfBoundCard",
+                "untilEot": true
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "kind": "activated",
+            "targets": []
+          },
+          "costs": [
+            {
+              "cost": {
+                "colored": {
+                  "B": 0,
+                  "G": 0,
+                  "R": 0,
+                  "U": 0,
+                  "W": 0
+                },
+                "colorless": 0,
+                "generic": 2
+              },
+              "kind": "mana"
             }
           ],
           "timing": "any"
@@ -143435,6 +144965,62 @@
       ]
     },
     "compose": "append"
+  },
+  {
+    "oracleId": "oracle-silumgar-the-drifting-death",
+    "name": "Silumgar, the Drifting Death",
+    "handledLines": [
+      "Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn",
+          "effects": [
+            {
+              "op": "pumpEachUntilEot",
+              "power": -1,
+              "selector": {
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "type",
+                    "value": "Creature"
+                  },
+                  {
+                    "kind": "controller",
+                    "who": "eventPlayer"
+                  }
+                ]
+              },
+              "toughness": -1
+            }
+          ],
+          "kind": "triggered",
+          "targets": [],
+          "trigger": {
+            "defendingPlayerIsEventPlayer": true,
+            "subject": {
+              "kind": "permanent",
+              "selector": {
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Dragon"
+                  }
+                ]
+              }
+            },
+            "when": "attacks"
+          }
+        }
+      ]
+    }
   },
   {
     "oracleId": "oracle-silver-surfer-galactus-s-herald",
@@ -152212,6 +153798,110 @@
         }
       ]
     }
+  },
+  {
+    "oracleId": "oracle-the-world-tree",
+    "name": "The World Tree",
+    "handledLines": [
+      "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
+      "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice The World Tree: Search your library for any number of God cards, put them onto the battlefield, then shuffle.",
+            "effects": [
+              {
+                "destination": {
+                  "zone": "battlefield"
+                },
+                "filter": {
+                  "kind": "subtype",
+                  "value": "God"
+                },
+                "op": "searchLibraryAnyNumber"
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "kind": "activated",
+            "targets": []
+          },
+          "costs": [
+            {
+              "cost": {
+                "colored": {
+                  "B": 2,
+                  "G": 2,
+                  "R": 2,
+                  "U": 2,
+                  "W": 2
+                },
+                "colorless": 0,
+                "generic": 0
+              },
+              "kind": "mana"
+            },
+            {
+              "kind": "tap"
+            },
+            {
+              "kind": "sacrificeSelf"
+            }
+          ],
+          "timing": "any"
+        }
+      ],
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Land"
+              }
+            ]
+          },
+          "condition": {
+            "cmp": ">=",
+            "kind": "countPermanents",
+            "n": 6,
+            "scope": "you",
+            "selector": {
+              "kind": "type",
+              "value": "Land"
+            }
+          },
+          "op": {
+            "addManaAbility": {
+              "costs": [
+                {
+                  "kind": "tap"
+                }
+              ],
+              "units": [
+                [
+                  "W",
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ]
+              ]
+            },
+            "layer": 6
+          }
+        }
+      ]
+    },
+    "compose": "append"
   },
   {
     "oracleId": "oracle-their-name-is-death",

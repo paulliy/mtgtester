@@ -4585,7 +4585,7 @@ rank	outcome	definition
 10190	blocked	74a87451da4aecf2
 10195	blocked	513b1d31597032b8
 10197	blocked	5ebaeb4ac966e784
-10199	blocked	077cd45aabe45f30
+10199	["instant/sorcery with no interpretable effect"]	24c1edbec7fc6986
 10204	modeled	9f5e6f7c850a9612
 10205	blocked	c6453a47d39187e3
 10210	blocked	4e39796046fa1042

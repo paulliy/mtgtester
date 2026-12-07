@@ -1631,6 +1631,28 @@ export function flashPermissionsFor(ctx: GameContext, playerId: PlayerId): Flash
 }
 
 /**
+ * Does a `castWithoutPayingManaCost` rule static of `playerId`'s (Dracogenesis) let them cast
+ * `spell` for no mana cost? The filter reads the spell as it would be cast.
+ */
+export function mayCastWithoutPayingManaCost(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spell: SpellBeingCast,
+): boolean {
+  if (spell.def.types.includes('Land')) return false;
+  const candidate = spellCandidate(ctx, playerId, spell.def, spell.cardId);
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.controllerId === playerId &&
+      entry.static.kind === 'castWithoutPayingManaCost' &&
+      selectMatches(candidate, entry.static.filter, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      }),
+  );
+}
+
+/**
  * May `playerId` cast `spell` any time they could cast an instant (CR 307.1, 601.3b)? An instant,
  * a spell with flash, or one a flash permission covers. A land is never cast (CR 305.1), so no
  * permission reaches it. `permissions` may be passed in when one caller asks for many spells.
@@ -1687,6 +1709,8 @@ export function landPlayLimitFor(ctx: GameContext, playerId: PlayerId): number {
 
 /** Does this player currently have no maximum hand size? */
 export function hasNoMaximumHandSize(ctx: GameContext, playerId: PlayerId): boolean {
+  if (ctx.state.players.find((player) => player.id === playerId)?.noMaximumHandSizeForRestOfGame)
+    return true;
   return gatherRuleStatics(ctx).some(
     (entry) => entry.static.kind === 'noMaximumHandSize' && entry.controllerId === playerId,
   );

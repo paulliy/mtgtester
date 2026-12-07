@@ -18973,5 +18973,189 @@
     "stage": "inexpressible",
     "validatorIssues": [],
     "inexpressibleReason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
+  },
+  {
+    "name": "Damning Verdict",
+    "rank": 1105,
+    "lines": [
+      "Destroy all creatures with no counters on them."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "damning-verdict~drop-effect-n",
+      "expected": "different"
+    },
+    "backTranslation": "This spell does nothing.",
+    "verdict": "different",
+    "differences": [
+      "Text A destroys all creatures with no counters on them; Text B says the spell does nothing, so no creatures are destroyed."
+    ]
+  },
+  {
+    "name": "Diary of Dreams",
+    "rank": 9034,
+    "lines": [
+      "{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "diary-of-dreams~const-n-n",
+      "expected": "different"
+    },
+    "backTranslation": "{5}, {T}: Draw two cards.\nThis ability costs {1} less to activate for each page counter on this.",
+    "verdict": "different",
+    "differences": [
+      "Text A's ability draws one card; Text B's ability draws two cards."
+    ]
+  },
+  {
+    "name": "Hard-Hitting Question",
+    "rank": 9792,
+    "lines": [
+      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "hard-hitting-question",
+      "expected": "same"
+    },
+    "backTranslation": "Choose target creature you control and target permanent an opponent controls that is a creature or planeswalker. This spell deals damage equal to the power of the creature you control to the opponent's permanent. The creature you control is the source of the damage.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Lotus Field",
+    "rank": 843,
+    "lines": [
+      "When this land enters, sacrifice two lands."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "lotus-field",
+      "expected": "different"
+    },
+    "backTranslation": "When this enters, sacrifice a land. Then sacrifice a land.",
+    "verdict": "different",
+    "differences": [
+      "Text A has the controller sacrifice two lands as one action; Text B has the controller sacrifice a land and then sacrifice a second land as two separate sacrifices (the order and separation of steps is stated to matter)."
+    ]
+  },
+  {
+    "name": "On Thin Ice",
+    "rank": 9470,
+    "lines": [
+      "Enchant snow land you control"
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "on-thin-ice",
+      "expected": "same"
+    },
+    "backTranslation": "Enchant snow land you control\nThis Aura does nothing.",
+    "verdict": "different",
+    "differences": [
+      "Text A's Aura, when it enters, exiles target creature an opponent controls until the Aura leaves the battlefield; Text B says the Aura does nothing, so no creature is exiled."
+    ]
+  },
+  {
+    "name": "Pulse of Murasa",
+    "rank": 10599,
+    "lines": [
+      "Return target creature or land card from a graveyard to its owner's hand. You gain 6 life."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "pulse-of-murasa~widen-target-n-to-its-kind-drop-filter-",
+      "expected": "different"
+    },
+    "backTranslation": "Put target card from a graveyard into its owner's hand. You gain 6 life.",
+    "verdict": "different",
+    "differences": [
+      "Text A allows only a creature card or land card to be targeted in a graveyard; Text B allows any card in a graveyard to be targeted."
+    ]
+  },
+  {
+    "name": "Thran Turbine",
+    "rank": 10288,
+    "lines": [
+      "At the beginning of your upkeep, you may add {C}{C}. This mana can't be spent to cast spells."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "thran-turbine",
+      "expected": "different"
+    },
+    "backTranslation": "At the beginning of your upkeep, you may add {C}{C}. Spend this mana only to activate abilities.",
+    "verdict": "different",
+    "differences": [
+      "Text A's mana can't be spent to cast spells, so it may be spent on anything else (for example special actions or other non-ability uses); Text B's mana can be spent only to activate abilities, so it cannot be spent on those other uses."
+    ]
+  },
+  {
+    "name": "Treeguard Duo",
+    "rank": 7787,
+    "lines": [
+      "When this creature enters, until end of turn, target creature you control gains vigilance and gets +X/+X, where X is the number of creatures you control."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "treeguard-duo",
+      "expected": "same"
+    },
+    "backTranslation": "When this enters, target creature you control gains vigilance until end of turn and gets +X/+X until end of turn, where X is the number of creatures you control.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Wurmwall Sweeper",
+    "rank": 12255,
+    "lines": [
+      "When this Spacecraft enters, surveil 2."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "wurmwall-sweeper",
+      "expected": "same"
+    },
+    "backTranslation": "When this enters, surveil 2.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Yavimaya Hollow",
+    "rank": 3619,
+    "lines": [
+      "{G}, {T}: Regenerate target creature."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "yavimaya-hollow~drop-effect-n",
+      "expected": "different"
+    },
+    "backTranslation": "{G}, {T}: Target creature. This ability does nothing.",
+    "verdict": "different",
+    "differences": [
+      "Text A gives {G},{T} the ability to regenerate target creature; Text B makes it target a creature but do nothing at all, so no regeneration shield is created."
+    ]
   }
 ]

@@ -1,0 +1,10 @@
+docs/reviews/card-compiler-trial-02/work/prompts/judge/yavimaya-hollow.md	docs/reviews/card-compiler-trial-02/work/answers/judge/yavimaya-hollow.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/damning-verdict.md	docs/reviews/card-compiler-trial-02/work/answers/judge/damning-verdict.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/treeguard-duo.md	docs/reviews/card-compiler-trial-02/work/answers/judge/treeguard-duo.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/lotus-field.md	docs/reviews/card-compiler-trial-02/work/answers/judge/lotus-field.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/thran-turbine.md	docs/reviews/card-compiler-trial-02/work/answers/judge/thran-turbine.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/pulse-of-murasa.md	docs/reviews/card-compiler-trial-02/work/answers/judge/pulse-of-murasa.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/on-thin-ice.md	docs/reviews/card-compiler-trial-02/work/answers/judge/on-thin-ice.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/hard-hitting-question.md	docs/reviews/card-compiler-trial-02/work/answers/judge/hard-hitting-question.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/wurmwall-sweeper.md	docs/reviews/card-compiler-trial-02/work/answers/judge/wurmwall-sweeper.json
+docs/reviews/card-compiler-trial-02/work/prompts/judge/diary-of-dreams.md	docs/reviews/card-compiler-trial-02/work/answers/judge/diary-of-dreams.json

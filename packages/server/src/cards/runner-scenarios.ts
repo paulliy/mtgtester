@@ -172,6 +172,45 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'ancient-copper-dragon.json',
+    file: scenarioFile(
+      'ancient-copper-dragon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ancient-copper-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'ancient-gold-dragon.json',
+    file: scenarioFile(
+      'ancient-gold-dragon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ancient-gold-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'ancient-silver-dragon.json',
+    file: scenarioFile(
+      'ancient-silver-dragon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ancient-silver-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ancient-stone-idol.json',
     file: scenarioFile(
       'ancient-stone-idol.json',
@@ -443,6 +482,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'call-the-spirit-dragons.json',
+    file: scenarioFile(
+      'call-the-spirit-dragons.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/call-the-spirit-dragons.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'challenger-troll.json',
     file: scenarioFile(
       'challenger-troll.json',
@@ -681,6 +733,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'doom-blade.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/doom-blade.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dracogenesis.json',
+    file: scenarioFile(
+      'dracogenesis.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dracogenesis.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1040,6 +1102,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'goldspan-dragon.json',
+    file: scenarioFile(
+      'goldspan-dragon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/goldspan-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'gonti-lord-of-luxury.json',
     file: scenarioFile(
       'gonti-lord-of-luxury.json',
@@ -1372,6 +1447,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'massacre-wurm.json',
+    file: scenarioFile(
+      'massacre-wurm.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/massacre-wurm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'master-of-the-pearl-trident.json',
     file: scenarioFile(
       'master-of-the-pearl-trident.json',
@@ -1558,6 +1643,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'nexus-of-fate.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/nexus-of-fate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'nightshade-harvester.json',
+    file: scenarioFile(
+      'nightshade-harvester.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/nightshade-harvester.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -1773,6 +1871,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'ramos-dragon-engine.json',
+    file: scenarioFile(
+      'ramos-dragon-engine.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ramos-dragon-engine.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'rampaging-ceratops.json',
     file: scenarioFile(
       'rampaging-ceratops.json',
@@ -1921,12 +2032,48 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sarkhan-unbroken.json',
+    file: scenarioFile(
+      'sarkhan-unbroken.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sarkhan-unbroken.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'saved-by-the-shell.json',
     file: scenarioFile(
       'saved-by-the-shell.json',
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/saved-by-the-shell.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scion-of-draco.json',
+    file: scenarioFile(
+      'scion-of-draco.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/scion-of-draco.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scion-of-the-ur-dragon.json',
+    file: scenarioFile(
+      'scion-of-the-ur-dragon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scion-of-the-ur-dragon.json',
           import.meta.url,
         ),
         'utf8',
@@ -2075,6 +2222,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/silhana-ledgewalker.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'silumgar-the-drifting-death.json',
+    file: scenarioFile(
+      'silumgar-the-drifting-death.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/silumgar-the-drifting-death.json',
           import.meta.url,
         ),
         'utf8',
@@ -2333,6 +2493,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'the-ozolith.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/the-ozolith.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'the-world-tree.json',
+    file: scenarioFile(
+      'the-world-tree.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/the-world-tree.json', import.meta.url),
         'utf8',
       ),
     ),

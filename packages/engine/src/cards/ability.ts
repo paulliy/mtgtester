@@ -625,6 +625,50 @@ export type EffectRef =
  */
 export type Effect =
   /**
+   * "For each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1
+   * counters on five Dragons this way, you win the game" (Call the Spirit Dragons). For each of
+   * W, U, B, R and G in turn, its controller chooses one permanent matching `selector` of that
+   * color (not targeted, CR 115.10); a color with none is skipped, and one permanent may be
+   * chosen for several colors. The counters are then put as one batch, so a permanent chosen
+   * for two colors gets both in one placement. With `winIfDistinctAtLeast`, the controller wins
+   * the game (CR 104.2b) if at least that many different permanents actually received counters.
+   */
+  | {
+      op: 'putCounterOnChosenPerColor';
+      selector: Selector;
+      counter: string;
+      winIfDistinctAtLeast?: number;
+    }
+  /**
+   * "If you do, ~ becomes a copy of that card until end of turn" (Scion of the Ur-Dragon): the
+   * source permanent becomes a copy (CR 707.2) of the card an earlier effect of the same list
+   * bound with `bind` (a search that put it into a graveyard). The card's copiable values are
+   * its printed front face, read when the effect applies and locked in, so the copy stays if the
+   * card later leaves that zone. "If you do": nothing happens when the binding is empty or the
+   * source is no longer on the battlefield.
+   */
+  | { op: 'becomeCopyOfBoundCard'; binding: string; untilEot?: true }
+  /**
+   * "Search your library for any number of Dragon creature cards, put them onto the battlefield,
+   * then shuffle" (Sarkhan Unbroken, CR 701.19). The player picks matching cards one at a time and
+   * stops whenever they like, finding none if they want (CR 701.19b: "any number" includes zero).
+   * Every found card then moves to `destination` together, as one event (CR 603.6a, so each one's
+   * entry sees the others). Does not shuffle: pair it with a `shuffle` op, as the card does.
+   */
+  | { op: 'searchLibraryAnyNumber'; filter: Selector; destination: SearchDestination }
+  /**
+   * "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon, CR 402.2,
+   * 514.1): a one-shot effect that changes a rule for its controller for good. It is not an
+   * emblem and lives on no permanent, so it survives its source leaving the battlefield.
+   */
+  | { op: 'noMaximumHandSizeForRestOfGame' }
+  /**
+   * "Roll a d20" (CR 706). Its controller rolls a die with `sides` faces; the result is public and
+   * is recorded in the resolution's scope as `dieRolled`, which later effects of the same ability
+   * read as the `dieRolled` Value ("create a number of Treasure tokens equal to the result").
+   */
+  | { op: 'rollDie'; sides: number }
+  /**
    * "Amass Orcs 1" (CR 701.47a): if the controller controls no Army creature, they create a 0/0
    * black `subtype` Army creature token; then they choose an Army creature they control, put
    * `count` +1/+1 counters on it, and it becomes a `subtype` in addition to its other types if it
@@ -2395,6 +2439,12 @@ export type TriggerHead =
        */
       entersUntapped?: true;
       /**
+       * "Whenever this creature becomes the target of **a spell**" (Goldspan Dragon): any
+       * player's spell, and only a spell — not "a spell or ability an opponent controls", which
+       * is what a `becomesTargeted` head without this field means (CR 115.10, 603.2).
+       */
+      targetedBy?: 'anySpell';
+      /**
        * "When this creature enters **from a graveyard**" (Triarch Praetorian) / "enters **from
        * your graveyard**" (Flayer of the Hatebound) — part of the enters event: the zone the
        * permanent moved from (CR 603.6a, 603.10). `graveyardOwner: 'you'` requires the card to
@@ -2431,7 +2481,8 @@ export type TriggerHead =
       /**
        * "Whenever a creature dies, ~ deals 2 damage to that creature's controller" (Dingus Staff):
        * for a `dies` trigger, `eventPlayer` is the dying permanent's controller as it last existed
-       * on the battlefield (CR 603.10a).
+       * on the battlefield (CR 603.10a). For an `enters` trigger ("whenever a land an opponent
+       * controls enters, that player loses 1 life") it is the entering permanent's controller.
        */
       subjectControllerIsEventPlayer?: true;
       /**

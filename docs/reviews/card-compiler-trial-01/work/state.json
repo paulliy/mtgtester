@@ -3517,5 +3517,187 @@
     "verdict": "same",
     "differences": [],
     "source": "compiler@haiku-worker"
+  },
+  {
+    "name": "Astral Cornucopia",
+    "rank": 1288,
+    "lines": [
+      "{T}: Choose a color. Add one mana of that color for each charge counter on this artifact."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "astral-cornucopia",
+      "expected": "same"
+    },
+    "backTranslation": "{T}: Add {W} for each charge counter on this.\n{T}: Add {U} for each charge counter on this.\n{T}: Add {B} for each charge counter on this.\n{T}: Add {R} for each charge counter on this.\n{T}: Add {G} for each charge counter on this.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Bramble Wurm",
+    "rank": 12458,
+    "lines": [
+      "{2}{G}, Exile this card from your graveyard: You gain 5 life."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "bramble-wurm~const-n-n",
+      "expected": "different"
+    },
+    "backTranslation": "{2}{G}, Exile this card from your graveyard: You gain 4 life.",
+    "verdict": "different",
+    "differences": [
+      "Text A gains 5 life; Text B gains 4 life."
+    ]
+  },
+  {
+    "name": "Death Baron",
+    "rank": 1642,
+    "lines": [
+      "Skeletons you control and other Zombies you control get +1/+1 and have deathtouch."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "death-baron",
+      "expected": "same"
+    },
+    "backTranslation": "Skeletons you control and other Zombies you control get +1/+1 and have deathtouch.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Dogged Detective",
+    "rank": 7058,
+    "lines": [
+      "Whenever an opponent draws their second card each turn, you may return this card from your graveyard to your hand."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "dogged-detective~flip-optional-to-false",
+      "expected": "different"
+    },
+    "backTranslation": "Whenever an opponent draws their second card each turn, return this card from your graveyard to your hand.\nThis ability functions while this card is in your graveyard.",
+    "verdict": "different",
+    "differences": [
+      "Text A makes the return optional (\"you may return this card from your graveyard to your hand\"); Text B makes it mandatory (\"return this card from your graveyard to your hand\")."
+    ]
+  },
+  {
+    "name": "Exsanguinator Cavalry",
+    "rank": 6760,
+    "lines": [
+      "Whenever a Knight you control deals combat damage to a player, put a +1/+1 counter on that creature and create a Blood token."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "exsanguinator-cavalry~widen-trigger-subject-drop-condition-n-",
+      "expected": "different"
+    },
+    "backTranslation": "Whenever a Knight deals combat damage to a player, put a +1/+1 counter on that Knight. Then create a Blood token.\nA Blood token is an artifact token with \"{1}, {T}, Discard a card, Sacrifice this artifact: Draw a card.\"",
+    "verdict": "different",
+    "differences": [
+      "Text A's trigger is for a Knight you control; Text B's trigger is for any Knight, with no 'you control' restriction, so opponents' Knights dealing combat damage to a player would also trigger it in Text B."
+    ]
+  },
+  {
+    "name": "Lotus Field",
+    "rank": 843,
+    "lines": [
+      "When this land enters, sacrifice two lands."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "lotus-field",
+      "expected": "different"
+    },
+    "backTranslation": "When this enters, sacrifice a land. Then sacrifice a land.",
+    "verdict": "different",
+    "differences": [
+      "Text A sacrifices two lands as a single action (\"sacrifice two lands\"); Text B sacrifices one land and then sacrifices a second land as two separate steps. The instructions treat these as different."
+    ]
+  },
+  {
+    "name": "Might of Old Krosa",
+    "rank": 10032,
+    "lines": [
+      "Target creature gets +2/+2 until end of turn. If you cast this spell during your main phase, that creature gets +4/+4 until end of turn instead."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "might-of-old-krosa",
+      "expected": "same"
+    },
+    "backTranslation": "Target creature gets +2/+2 until end of turn. If you cast this spell during your main phase, that creature gets +4/+4 until end of turn instead.",
+    "verdict": "same",
+    "differences": []
+  },
+  {
+    "name": "Scale the Heights",
+    "rank": 6064,
+    "lines": [
+      "Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "scale-the-heights~const-n-n",
+      "expected": "different"
+    },
+    "backTranslation": "Up to one target creature. Put a +1/+1 counter on each creature chosen this way. You gain 1 life. You may play an additional land this turn. Draw a card.",
+    "verdict": "different",
+    "differences": [
+      "Text A has the spell gain 2 life; Text B has it gain 1 life."
+    ]
+  },
+  {
+    "name": "The Fifth Doctor",
+    "rank": 11545,
+    "lines": [
+      "Peaceful Coexistence — At the beginning of your end step, put a +1/+1 counter on each creature you control that didn't attack or enter this turn. Untap those creatures."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "the-fifth-doctor~flip-optional-to-true",
+      "expected": "different"
+    },
+    "backTranslation": "At the beginning of your end step, you may put a +1/+1 counter on each creature you control that didn't attack this turn and didn't enter the battlefield this turn. Then untap each of those creatures.",
+    "verdict": "different",
+    "differences": [
+      "Text A makes the +1/+1 counter placement mandatory (\"put a +1/+1 counter on each creature...\"); Text B makes it optional (\"you may put a +1/+1 counter\")."
+    ]
+  },
+  {
+    "name": "The Gold Saucer",
+    "rank": 3196,
+    "lines": [
+      "{2}, {T}: Flip a coin. If you win the flip, create a Treasure token."
+    ],
+    "rounds": 0,
+    "stage": "done",
+    "validatorIssues": [],
+    "calibration": {
+      "id": "the-gold-saucer",
+      "expected": "same"
+    },
+    "backTranslation": "{2}, {T}: Flip a coin. If you win the flip, create a Treasure token. If you lose the flip, there is no effect.\nA Treasure token is an artifact token with \"{T}, Sacrifice this artifact: Add one mana of any color.\"",
+    "verdict": "same",
+    "differences": []
   }
 ]
