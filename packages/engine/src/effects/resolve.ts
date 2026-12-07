@@ -9501,6 +9501,68 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, card, { zone: 'hand' });
         break;
       }
+      case 'encore': {
+        // The card itself, as printed (CR 707.2): it was exiled as the cost.
+        const card = findObjectByCardId(ctx, source.cardId);
+        const printed = ctx.defs.get(source.oracleId);
+        if (printed === undefined) break;
+        const spec = tokenSpecCopying(
+          ctx,
+          {
+            id: source.id ?? source.cardId,
+            cardId: source.cardId,
+            oracleId: source.oracleId,
+            name: printed.name,
+            typeLine: printed.typeLine,
+            oracleText: card?.oracleText ?? '',
+            manaCost: card?.manaCost ?? null,
+            transformed: false,
+          } as unknown as EnginePermanent,
+          false,
+        );
+        // One copy per opponent, all created in one event (CR 702.141a); a doubler's extra
+        // copies of one opponent's token attack that same opponent.
+        const perOpponent: PlayerId[] = [];
+        for (const opponent of opponentsOf(ctx, controller.id)) {
+          if (opponent.hasLost) continue;
+          const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
+          for (let n = 0; n < multiplier; n++) perOpponent.push(opponent.id);
+        }
+        if (perOpponent.length === 0) break;
+        const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
+        const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+        const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
+          (token) => !created.includes(token),
+        );
+        const tokens = [...created, ...extras];
+        for (const [index, token] of created.entries()) {
+          const opponentId = perOpponent[index];
+          if (opponentId === undefined) continue;
+          (ctx.state.attackRequirements ??= []).push({
+            id: `ar-${ctx.state.nextObjectNum++}`,
+            controllerId: controller.id,
+            sourceCardId: source.cardId,
+            affects: { kind: 'objects', objectIds: [token.id] },
+            requirements: [{ kind: 'player', playerId: opponentId }],
+            expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
+          });
+        }
+        // "They gain haste": no duration, so it lasts as long as they do.
+        if (tokens.length > 0)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: `${printed.name}'s encore tokens gain haste`,
+            targetCardIds: tokens.map((token) => token.cardId),
+            kind: 'grantKeyword',
+            keyword: 'haste',
+            duration: 'permanent',
+            timestamp: ctx.state.nextTimestamp++,
+          });
+        if (tokens.length > 0)
+          pushGroupRemoval(ctx, source, controller.id, tokens, 'sacrifice', 'endStep');
+        break;
+      }
       case 'createTokenCopyOfSourceCard': {
         // The card itself, as printed (CR 707.2): it was exiled as the cost, and whatever became
         // of it since, the token copies the card's copiable values.

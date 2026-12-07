@@ -9297,39 +9297,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1b415806-a3e3-4d87-b4c1-ccd11a8ee589",
-    "name": "Saruman's Trickery",
-    "handledLines": [
-      "Amass Orcs 1."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell. Amass Orcs 1.",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "amass",
-            "subtype": "Orc"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1b4a07bd-5345-4520-bd05-b5173e08135c",
     "name": "Eivor, Battle-Ready",
     "handledLines": [
@@ -23416,45 +23383,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "492108b7-f831-4739-925f-c3a419859c52",
-    "name": "Mordor Muster",
-    "handledLines": [
-      "Amass Orcs 1."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You draw a card and you lose 1 life. Amass Orcs 1.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "loseLife"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "amass",
-            "subtype": "Orc"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -40792,40 +40720,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "85643f9b-49ea-434b-9f27-c1431064345e",
-    "name": "Lazotep Reaver",
-    "handledLines": [
-      "When this creature enters, amass Zombies 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, amass Zombies 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Zombie"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "85aa53e8-f062-4d02-bc69-1413f7f0dcf1",
     "name": "Kairi, the Swirling Sky",
     "handledLines": [
@@ -42596,39 +42490,6 @@
     }
   },
   {
-    "oracleId": "8ba24644-8dff-4f1e-a96a-7361baf46b5a",
-    "name": "Saruman the White",
-    "handledLines": [
-      "Whenever you cast your second spell each turn, amass Orcs 2."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast your second spell each turn, amass Orcs 2.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "ordinal": 2,
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8ba2a7ad-a09b-4f52-9c76-c70510dc4feb",
     "name": "Vastwood Surge",
     "handledLines": [
@@ -42876,45 +42737,6 @@
                 }
               ]
             }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "8c7641b6-3a6c-4441-a98c-3b5d61d91f76",
-    "name": "Rage into the Valley",
-    "handledLines": [
-      "Amass Goblins 2."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You draw a card and lose 1 life. Amass Goblins 2.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "loseLife"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "amass",
-            "subtype": "Goblin"
           }
         ],
         "kind": "spell",
@@ -46216,45 +46038,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "978e07fd-8b8c-4eab-850e-e4c0e712251e",
-    "name": "Bothersome Noisemaker",
-    "handledLines": [
-      "Whenever you cast a noncreature spell, amass Goblins 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a noncreature spell, amass Goblins 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Goblin"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "not",
-              "of": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "979a5d92-1c67-4fa4-b932-638b0cc1adcd",
     "name": "Commander's Insignia",
     "handledLines": [
@@ -48648,40 +48431,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9dd755a5-0bef-4bde-92fa-14ef2a1a1410",
-    "name": "Dunland Crebain",
-    "handledLines": [
-      "When this creature enters, amass Orcs 2."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, amass Orcs 2.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -62564,72 +62313,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c96402dc-1509-4136-bbfd-c86a85e3ee6f",
-    "name": "Swarming of Moria",
-    "handledLines": [
-      "Amass Orcs 2."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a Treasure token. Amass Orcs 2.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "manaAbilities": [
-                {
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "units": [
-                    [
-                      "W",
-                      "U",
-                      "B",
-                      "R",
-                      "G"
-                    ]
-                  ]
-                }
-              ],
-              "name": "Treasure",
-              "power": null,
-              "subtypes": [
-                "Treasure"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Treasure",
-              "types": [
-                "Artifact"
-              ]
-            }
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "amass",
-            "subtype": "Orc"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c98163f4-4a78-43f8-9855-4a23ebb9ceeb",
     "name": "Fully Grown",
     "handledLines": [
@@ -69293,43 +68976,6 @@
                 "generic": 0
               },
               "kind": "mana"
-            }
-          ],
-          "oncePerTurn": true,
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "de08f5d4-8868-4d0f-8c0e-d0d3a2105581",
-    "name": "Angrath, Captain of Chaos",
-    "handledLines": [
-      "−2: Amass Zombies 2."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "−2: Amass Zombies 2.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "amass",
-                "subtype": "Zombie"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "delta": -2,
-              "kind": "loyalty"
             }
           ],
           "oncePerTurn": true,
@@ -77356,40 +77002,6 @@
     }
   },
   {
-    "oracleId": "f3817f63-7bde-46c5-93cb-b4756f5f821e",
-    "name": "Gothmog, Morgul Lieutenant",
-    "handledLines": [
-      "When ~ enters, amass Orcs 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Gothmog enters, amass Orcs 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f38e43b6-9a8c-4f6a-bd1c-d5c4913a28a1",
     "name": "Open the Gates",
     "handledLines": [
@@ -84911,43 +84523,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-angrath-captain-of-chaos",
-    "name": "Angrath, Captain of Chaos",
-    "handledLines": [
-      "−2: Amass Zombies 2."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "−2: Amass Zombies 2.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "amass",
-                "subtype": "Zombie"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "delta": -2,
-              "kind": "loyalty"
-            }
-          ],
-          "oncePerTurn": true,
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-animar-soul-of-elements",
     "name": "Animar, Soul of Elements",
     "handledLines": [
@@ -90323,45 +89898,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-bothersome-noisemaker",
-    "name": "Bothersome Noisemaker",
-    "handledLines": [
-      "Whenever you cast a noncreature spell, amass Goblins 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a noncreature spell, amass Goblins 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Goblin"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "not",
-              "of": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-bottomless-pit",
@@ -101979,40 +101515,6 @@
     }
   },
   {
-    "oracleId": "oracle-dunland-crebain",
-    "name": "Dunland Crebain",
-    "handledLines": [
-      "When this creature enters, amass Orcs 2."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, amass Orcs 2.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-duplicant",
     "name": "Duplicant",
     "handledLines": [
@@ -111555,40 +111057,6 @@
                   }
                 ]
               }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-gothmog-morgul-lieutenant",
-    "name": "Gothmog, Morgul Lieutenant",
-    "handledLines": [
-      "When ~ enters, amass Orcs 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Gothmog enters, amass Orcs 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
             },
             "when": "enters"
           }
@@ -121591,40 +121059,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-lazotep-reaver",
-    "name": "Lazotep Reaver",
-    "handledLines": [
-      "When this creature enters, amass Zombies 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, amass Zombies 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Zombie"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-leafkin-druid",
     "name": "Leafkin Druid",
     "handledLines": [
@@ -127883,45 +127317,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-mordor-muster",
-    "name": "Mordor Muster",
-    "handledLines": [
-      "Amass Orcs 1."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You draw a card and you lose 1 life. Amass Orcs 1.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "loseLife"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "amass",
-            "subtype": "Orc"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-mortuary-mire",
@@ -136145,45 +135540,6 @@
     }
   },
   {
-    "oracleId": "oracle-rage-into-the-valley",
-    "name": "Rage into the Valley",
-    "handledLines": [
-      "Amass Goblins 2."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You draw a card and lose 1 life. Amass Goblins 2.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "loseLife"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "amass",
-            "subtype": "Goblin"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ragged-playmate",
     "name": "Ragged Playmate",
     "handledLines": [
@@ -140316,72 +139672,6 @@
           ],
           "oncePerTurn": true,
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-saruman-s-trickery",
-    "name": "Saruman's Trickery",
-    "handledLines": [
-      "Amass Orcs 1."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell. Amass Orcs 1.",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "amass",
-            "subtype": "Orc"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-saruman-the-white",
-    "name": "Saruman the White",
-    "handledLines": [
-      "Whenever you cast your second spell each turn, amass Orcs 2."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast your second spell each turn, amass Orcs 2.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "ordinal": 2,
-            "when": "castsSpell"
-          }
         }
       ]
     },
@@ -149248,72 +148538,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-swarming-of-moria",
-    "name": "Swarming of Moria",
-    "handledLines": [
-      "Amass Orcs 2."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a Treasure token. Amass Orcs 2.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "manaAbilities": [
-                {
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "units": [
-                    [
-                      "W",
-                      "U",
-                      "B",
-                      "R",
-                      "G"
-                    ]
-                  ]
-                }
-              ],
-              "name": "Treasure",
-              "power": null,
-              "subtypes": [
-                "Treasure"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Treasure",
-              "types": [
-                "Artifact"
-              ]
-            }
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "amass",
-            "subtype": "Orc"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

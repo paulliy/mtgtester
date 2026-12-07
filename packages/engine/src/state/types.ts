@@ -373,7 +373,9 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   wasKicked?: boolean;
   kicked?: boolean;
   /** Counts of optional additional costs paid while this permanent was cast. */
-  optionalCostCounts?: Partial<Record<'kicker' | 'squad' | 'offspring' | 'replicate', number>>;
+  optionalCostCounts?: Partial<
+    Record<'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback', number>
+  >;
   /** X announced for the spell that became this permanent (Ravenous). */
   announcedX?: number;
   /** The `key` chosen for `CardDefinition.entersChoosingOption`, e.g. a color or mode. */
@@ -452,7 +454,9 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * on the hand object by a draw, so it is gone once the card leaves the hand (CR 400.7).
    */
   drawnOnTurn?: number;
-  optionalCostCounts?: Partial<Record<'kicker' | 'squad' | 'offspring' | 'replicate', number>>;
+  optionalCostCounts?: Partial<
+    Record<'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback', number>
+  >;
   /** Mana from Treasure permanents spent to cast this card, retained until it enters. */
   treasureManaSpentToCast?: number;
   /** Counters last held while this card was a permanent, for death-triggered effects. */
@@ -588,7 +592,9 @@ export interface EngineStackObject extends StackObject {
   /** Kicker announcement state retained while the spell is on the stack. */
   wasKicked?: boolean;
   kicked?: boolean;
-  optionalCostCounts?: Partial<Record<'kicker' | 'squad' | 'offspring' | 'replicate', number>>;
+  optionalCostCounts?: Partial<
+    Record<'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback', number>
+  >;
   /** The X announced when this spell was cast (CR 601.2b), for its own effects to read. */
   announcedX?: number;
   /**

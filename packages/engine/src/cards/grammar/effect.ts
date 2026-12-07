@@ -3603,6 +3603,26 @@ function parseEffectSentenceUntraced(
   }
   // "proliferate" — the resolver asks its controller which eligible permanents and players to affect.
   if (/^proliferate$/i.test(s)) return [{ op: 'proliferate' }];
+  // "amass Orcs 2" / "amass Zombies X, where X is …" (CR 701.47a): put that many +1/+1 counters
+  // on an Army you control, creating a 0/0 Army token first if you control none; it becomes the
+  // named type too.
+  {
+    const m = s.match(/^amass (orcs|zombies|goblins) (\w+)(?:, where x is (.+))?$/);
+    if (m) {
+      const subtype = { orcs: 'Orc', zombies: 'Zombie', goblins: 'Goblin' }[m[1] as 'orcs'];
+      const word = m[2] as string;
+      if (word === 'x') {
+        const count =
+          m[3] === undefined ? ({ kind: 'xValue' } as const) : parseDynamicCountValue(m[3], card);
+        if (count === null) return null;
+        return [{ op: 'amass', subtype, count }];
+      }
+      if (m[3] !== undefined) return null;
+      const n = parseAmount(word);
+      if (n === null) return null;
+      return [{ op: 'amass', subtype, count: constant(n) }];
+    }
+  }
   // "the Ring tempts you" (CR 701.54) — the resolver asks which creature becomes the Ring-bearer.
   if (/^the ring tempts you$/i.test(s)) return [{ op: 'ringTemptsYou' }];
   // "surveil 1" — choose each looked-at card to keep on top or put into the graveyard.

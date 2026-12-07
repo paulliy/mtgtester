@@ -134,7 +134,7 @@ export interface ValueScope {
    * `optionalCostCount` cannot find it there (Hunting Wilds' "if this spell was kicked").
    */
   resolvingOptionalCostCounts?: Partial<
-    Record<'kicker' | 'squad' | 'offspring' | 'replicate', number>
+    Record<'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback', number>
   >;
   countPermanents?: (selector: Selector, scope: 'you' | 'opponents' | 'all') => number;
 }
@@ -244,7 +244,10 @@ export type Value =
   /** The X announced for this spell (CR 601.2b). */
   | { kind: 'xValue' }
   /** Number of times an optional additional cost was paid for the resolving/entering spell. */
-  | { kind: 'optionalCostCount'; mechanic: 'kicker' | 'squad' | 'offspring' | 'replicate' }
+  | {
+      kind: 'optionalCostCount';
+      mechanic: 'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback';
+    }
   /** "that many" / "equal to that damage" — the damage that caused this trigger. */
   | { kind: 'damageDealt' }
   /** "that many" where the trigger aggregated several objects (CR 603.2c). */

@@ -58,6 +58,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: fabricate still offers counters it cannot place, yielding no Servos."
     },
     {
+      "name": "Angrath, Captain of Chaos",
+      "oracleId": "de08f5d4-8868-4d0f-8c0e-d0d3a2105581",
+      "patchSha256": "1d8c3a3a85971129d69a2667f977399c3636b1ca6202c2fcd93da30d18c94b5d",
+      "batch": "chunk-014",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
       "name": "Anim Pakal, Thousandth Moon",
       "oracleId": "05551d91-50c6-46d1-86a4-cd3d177d0923",
       "patchSha256": "705f4eea68ff7eb9eec0cb55f4b5785b1e43ca1192d71c90b46be1f802a1e98c",
@@ -140,6 +147,13 @@
       "patchSha256": "9ea565609c0565fcca03627f4bed7132a9bca373961e5c8aa7673363fb9f34c8",
       "batch": "chunk-001",
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
+    },
+    {
+      "name": "Bothersome Noisemaker",
+      "oracleId": "978e07fd-8b8c-4eab-850e-e4c0e712251e",
+      "patchSha256": "f5ccf1904991d6e9a9c0c2eea533108891ce2903a2e8ecc8dffc5adbc0b0704e",
+      "batch": "chunk-012",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
       "name": "Bounty of the Luxa",
@@ -280,6 +294,13 @@
       "patchSha256": "704515a6b6f06257800fac945218b57634942d3491cad0da9032a1d5b8c2aad5",
       "batch": "chunk-003",
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
+    },
+    {
+      "name": "Dunland Crebain",
+      "oracleId": "9dd755a5-0bef-4bde-92fa-14ef2a1a1410",
+      "patchSha256": "62fb1c90364d76ea0d0df238dfb1e2b1a02e1da7e856a9acc40ee6a1fd871e59",
+      "batch": "chunk-011",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
       "name": "Eidolon of Rhetoric",
@@ -436,6 +457,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: its rider applies even when it fails to become a copy."
     },
     {
+      "name": "Gothmog, Morgul Lieutenant",
+      "oracleId": "f3817f63-7bde-46c5-93cb-b4756f5f821e",
+      "patchSha256": "8181c5dc22881f836ce8c96cdf5d367baa20cca3dc4c21e7e1a8abfe7c295e00",
+      "batch": "chunk-005",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
       "name": "Gratuitous Violence",
       "oracleId": "7c340a39-4ee0-4ba1-bb66-6674f8020fda",
       "patchSha256": "cbfea6a3925f22721cf2ccd77fb1d4fee97e278821e161c4ce7156227b639b05",
@@ -590,6 +618,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the intervening-if is missing from the trigger, so it triggers when the condition is false. drawUpTo draws after the hand is emptied in response."
     },
     {
+      "name": "Lazotep Reaver",
+      "oracleId": "85643f9b-49ea-434b-9f27-c1431064345e",
+      "patchSha256": "deb5f0997a49d8343aa77d03df59cfa5998935141661934d12d081852c7d7214",
+      "batch": "chunk-014",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
       "name": "Lembas",
       "oracleId": "f71fcdc3-5e96-416e-a49d-37019806e2e2",
       "patchSha256": "0afa2a40157ef0b785cd0f0fa14082834b7e2bd92d3bbe74715768503ab567b9",
@@ -693,6 +728,13 @@
       "patchSha256": "3be2d924a86e8842be6482e976d54f1d95aaf91010592c97918f1a1b3d04b189",
       "batch": "chunk-016",
       "reason": "Owner review on PR #72, 2026-11-17: token creation is gated on the self-sacrifice and counts entrants wrongly."
+    },
+    {
+      "name": "Mordor Muster",
+      "oracleId": "492108b7-f831-4739-925f-c3a419859c52",
+      "patchSha256": "96837b38ab9001ee2cadb133eb1b78459755419937a9b5ce9d8fbf1fbeb9f577",
+      "batch": "chunk-009",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
       "name": "Muddle the Mixture",
@@ -800,6 +842,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
     },
     {
+      "name": "Rage into the Valley",
+      "oracleId": "8c7641b6-3a6c-4441-a98c-3b5d61d91f76",
+      "patchSha256": "0f9bf86a0f1414eaf0ba0d63c2ebe967195ff5bb5a6cb53b04d19cdd07a16e54",
+      "batch": "chunk-016",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
       "name": "Rampaging Ceratops",
       "oracleId": "91d01119-9b3e-4629-8cf0-bbca2c19a7cc",
       "patchSha256": "e1b26e637a29e4a34e2a3f0b728c9b3ae099f91470eec8e1362c043996f57157",
@@ -889,6 +938,20 @@
       "patchSha256": "4d57b82f13d96a69b8f1d02140cbca2c65c0cda7cdddd8f084cce2b159319e1b",
       "batch": "chunk-007",
       "reason": "Owner review on PR #72, 2026-11-17: its retained +1 acts as a mana ability, usable at any time and outside loyalty limits."
+    },
+    {
+      "name": "Saruman the White",
+      "oracleId": "8ba24644-8dff-4f1e-a96a-7361baf46b5a",
+      "patchSha256": "38d61b9dedbd3f4bc3510659ebce46f90a3c135763d119afd603a86ba310c27d",
+      "batch": "chunk-010",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
+      "name": "Saruman's Trickery",
+      "oracleId": "1b415806-a3e3-4d87-b4c1-ccd11a8ee589",
+      "patchSha256": "423d39a55a8567de30efed9808f76d772a64d505372d0a8900ab8ee830d51c83",
+      "batch": "chunk-005",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
       "name": "Sauron, the Lidless Eye",
@@ -1036,6 +1099,13 @@
       "patchSha256": "298b2d110a1116806a1a41e6670101f5fb9a8d9c7c90c30790b9c30eae99362d",
       "batch": "chunk-009",
       "reason": "Sweep 2026-11-19 (#95): created attacking tokens share one defender choice, limited to players already attacked (same as Leonin Warleader)."
+    },
+    {
+      "name": "Swarming of Moria",
+      "oracleId": "c96402dc-1509-4136-bbfd-c86a85e3ee6f",
+      "patchSha256": "0b15dcae9769f4104446de7307e6145fa8092e232605f6a8d4940edd0af6c83c",
+      "batch": "chunk-011",
+      "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
       "name": "Sword of War and Peace",

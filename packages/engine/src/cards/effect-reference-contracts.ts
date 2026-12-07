@@ -405,6 +405,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   extraCombatPhase: {},
   becomeMonarch: {},
   ringTemptsYou: {},
+  encore: {},
   druidPurification: {},
   attackingCreaturesToOwnerLibraries: {},
   rotateSourceAtUpkeep: {},

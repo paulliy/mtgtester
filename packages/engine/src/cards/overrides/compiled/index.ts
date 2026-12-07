@@ -15367,42 +15367,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f3817f63-7bde-46c5-93cb-b4756f5f821e',
-    name: 'Gothmog, Morgul Lieutenant',
-    handledLines: ['When ~ enters, amass Orcs 1.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Orc',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'When Gothmog enters, amass Orcs 1.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '8181c5dc22881f836ce8c96cdf5d367baa20cca3dc4c21e7e1a8abfe7c295e00',
-    behaviorSha256: '2451ed7d86bdd67c4de691ec2dfd6ed24e937b77fd789aa92f74fb37d77eac00',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '411ba1a2-30bb-4618-b874-6be0d996f07d',
     name: 'Grim Affliction',
     handledLines: ['Put a -1/-1 counter on target creature, then proliferate.'],
@@ -16496,41 +16460,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '3d3f45578bae34e2adb5f5e925b36e7b585835378b91dfd76ddba5cc5ae52613',
     behaviorSha256: 'd3bc7256a9e4b6a82ffd534279f0cbdc06a990d6c9be4723cdd90e711a0e4669',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1b415806-a3e3-4d87-b4c1-ccd11a8ee589',
-    name: "Saruman's Trickery",
-    handledLines: ['Amass Orcs 1.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'spell',
-          },
-        ],
-        effects: [
-          {
-            op: 'counter',
-            target: 0,
-          },
-          {
-            op: 'amass',
-            subtype: 'Orc',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: 'Counter target spell. Amass Orcs 1.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '423d39a55a8567de30efed9808f76d772a64d505372d0a8900ab8ee830d51c83',
-    behaviorSha256: '5b9262d0a0cd816ee1202d0d09ec40197a987587bb12f76a29e94645763d672a',
     acceptedBy: 'main-thread',
   },
   {
@@ -31930,47 +31859,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '492108b7-f831-4739-925f-c3a419859c52',
-    name: 'Mordor Muster',
-    handledLines: ['Amass Orcs 1.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          {
-            op: 'loseLife',
-            amount: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          {
-            op: 'amass',
-            subtype: 'Orc',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: 'You draw a card and you lose 1 life. Amass Orcs 1.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '96837b38ab9001ee2cadb133eb1b78459755419937a9b5ce9d8fbf1fbeb9f577',
-    behaviorSha256: '37dc7905ec233f4f245966a3ed123f21d1c82d95fbb2df1d198bf3433659af1f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '9f970385-e7c6-40bf-999e-7015693c2250',
     name: 'Necklace of Girion',
     handledLines: [
@@ -36339,41 +36227,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8ba24644-8dff-4f1e-a96a-7361baf46b5a',
-    name: 'Saruman the White',
-    handledLines: ['Whenever you cast your second spell each turn, amass Orcs 2.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            ordinal: 2,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Orc',
-              count: {
-                kind: 'const',
-                n: 2,
-              },
-            },
-          ],
-          description: 'Whenever you cast your second spell each turn, amass Orcs 2.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '38d61b9dedbd3f4bc3510659ebce46f90a3c135763d119afd603a86ba310c27d',
-    behaviorSha256: 'a7215ddddcca637c855f72fd75312b695219386ede866b5e6b309a3896004c19',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '25c83d45-581f-48ba-b6bb-feb66e8a65c7',
     name: 'Sewer-veillance Cam',
     handledLines: [
@@ -39070,42 +38923,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '9dd755a5-0bef-4bde-92fa-14ef2a1a1410',
-    name: 'Dunland Crebain',
-    handledLines: ['When this creature enters, amass Orcs 2.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Orc',
-              count: {
-                kind: 'const',
-                n: 2,
-              },
-            },
-          ],
-          description: 'When this creature enters, amass Orcs 2.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '62fb1c90364d76ea0d0df238dfb1e2b1a02e1da7e856a9acc40ee6a1fd871e59',
-    behaviorSha256: 'f0dce2e468338f7027e347597386145e88d9304c0f714e8a2a9df2686e79f9c3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'cbbca098-0b33-4693-8ea7-a2005b79af3d',
     name: 'Dwarven Bloodboiler',
     handledLines: [
@@ -41229,62 +41046,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c96402dc-1509-4136-bbfd-c86a85e3ee6f',
-    name: 'Swarming of Moria',
-    handledLines: ['Amass Orcs 2.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Treasure',
-              typeLine: 'Artifact — Treasure',
-              types: ['Artifact'],
-              subtypes: ['Treasure'],
-              colors: [],
-              power: null,
-              toughness: null,
-              manaAbilities: [
-                {
-                  units: [['W', 'U', 'B', 'R', 'G']],
-                  costs: [
-                    {
-                      kind: 'tap',
-                    },
-                    {
-                      kind: 'sacrificeSelf',
-                    },
-                  ],
-                },
-              ],
-            },
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          {
-            op: 'amass',
-            subtype: 'Orc',
-            count: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-        ],
-        description: 'Create a Treasure token. Amass Orcs 2.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '0b15dcae9769f4104446de7307e6145fa8092e232605f6a8d4940edd0af6c83c',
-    behaviorSha256: '000ab0cc00a6da8b4a2190d7a8e5b81438263aea2f92c890f5099edec0a85d08',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'beaf7a85-426a-4a33-80c8-33ad01614ad3',
     name: 'Sylvan Advocate',
     handledLines: [
@@ -42107,47 +41868,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '02506585547b322a265f083e80082b2a753ba7da01f7d7cdcc1a9ff995e0c3b4',
     behaviorSha256: 'e5d1e2a09a324203c57c796da5c07bc218cab3de144be3ec238e515f93c81673',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '978e07fd-8b8c-4eab-850e-e4c0e712251e',
-    name: 'Bothersome Noisemaker',
-    handledLines: ['Whenever you cast a noncreature spell, amass Goblins 1.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            filter: {
-              kind: 'not',
-              of: {
-                kind: 'type',
-                value: 'Creature',
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Goblin',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever you cast a noncreature spell, amass Goblins 1.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'f5ccf1904991d6e9a9c0c2eea533108891ce2903a2e8ecc8dffc5adbc0b0704e',
-    behaviorSha256: '2d256ccfd8313951002a0bbcd48b784daeee7fc972d7c48a779db170347b6f7a',
     acceptedBy: 'main-thread',
   },
   {
@@ -49429,45 +49149,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'de08f5d4-8868-4d0f-8c0e-d0d3a2105581',
-    name: 'Angrath, Captain of Chaos',
-    handledLines: ['−2: Amass Zombies 2.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'loyalty',
-              delta: -2,
-            },
-          ],
-          timing: 'sorcery',
-          oncePerTurn: true,
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'amass',
-                subtype: 'Zombie',
-                count: {
-                  kind: 'const',
-                  n: 2,
-                },
-              },
-            ],
-            description: '−2: Amass Zombies 2.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '1d8c3a3a85971129d69a2667f977399c3636b1ca6202c2fcd93da30d18c94b5d',
-    behaviorSha256: 'df7e3c0d53614e2c61a20e2671839c5da6b008ea127e9e4f22772274183ab59d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd1580692-ca1c-4682-8cad-7ad380b39454',
     name: 'Aspect of Hydra',
     handledLines: [
@@ -51913,42 +51594,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '850d713bc809a78eaa7796385bc45b5b69b1a1ff70b249bacca9a19c9b4af4ce',
     behaviorSha256: '272f302edb2b687db15203dc8b43262b514a8aee1fcb6584dc7237b88b13a4bf',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '85643f9b-49ea-434b-9f27-c1431064345e',
-    name: 'Lazotep Reaver',
-    handledLines: ['When this creature enters, amass Zombies 1.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Zombie',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'When this creature enters, amass Zombies 1.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'deb5f0997a49d8343aa77d03df59cfa5998935141661934d12d081852c7d7214',
-    behaviorSha256: '05d96d54f248443b292b51ddd663e9d0b65f4670408e0f8f3d2bea5573af02a1',
     acceptedBy: 'main-thread',
   },
   {
@@ -60353,47 +59998,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '07f04442949cc418a3bb82a1703349ebbcb8040ca6dc64e646f9e010aa587fad',
     behaviorSha256: '3f949afb515b6d60aa97c8a21f3f77dbf0043825adbd1f6449f8b15c643f602a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8c7641b6-3a6c-4441-a98c-3b5d61d91f76',
-    name: 'Rage into the Valley',
-    handledLines: ['Amass Goblins 2.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          {
-            op: 'loseLife',
-            amount: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          {
-            op: 'amass',
-            subtype: 'Goblin',
-            count: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-        ],
-        description: 'You draw a card and lose 1 life. Amass Goblins 2.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '0f9bf86a0f1414eaf0ba0d63c2ebe967195ff5bb5a6cb53b04d19cdd07a16e54',
-    behaviorSha256: '5db4c4537a14a8f10fcc0d0b159eda8691261ab26eab348ba6d6f9ad5fbad4f3',
     acceptedBy: 'main-thread',
   },
   {

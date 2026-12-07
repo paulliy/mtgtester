@@ -1290,6 +1290,7 @@ const families = {
       extraCombatPhase: true,
       becomeMonarch: true,
       ringTemptsYou: true,
+      encore: true,
       druidPurification: true,
       attackingCreaturesToOwnerLibraries: true,
       rotateSourceAtUpkeep: true,
