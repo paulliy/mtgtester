@@ -9,6 +9,20 @@
       "reason": "Its draw condition is an intervening-if on the trigger; the card checks it on resolution (PR review)."
     },
     {
+      "name": "Act of Aggression",
+      "oracleId": "9d7624ea-ffff-470b-928b-bbac66ddbd1c",
+      "patchSha256": "cb4365d0f47ddf5bba67244e97bf98d07b0137ca666704bc221931c2041b93a2",
+      "batch": "chunk-011",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
+      "name": "Act of Treason",
+      "oracleId": "9d08af23-9f4a-4097-9abc-3b17475ab744",
+      "patchSha256": "b440eba8c229e9474e4124b2baf3334f6299599131043db21d3ba3f430d6a282",
+      "batch": "chunk-006",
+      "reason": "superseded by the interpreter: threaten sentences (gain control until end of turn, untap, it gains haste) now parse"
+    },
+    {
       "name": "Agate Instigator",
       "oracleId": "e1a2bd31-b800-47cd-8866-1b849a601b09",
       "patchSha256": "6ed2a6c7afe258454a13e7320edc7892efb455dce21b52e24c6fc76ee6476a91",
@@ -107,6 +121,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Biosynthic Burst",
+      "oracleId": "3abd2342-f783-4871-ac78-1a54b35722c2",
+      "patchSha256": "42860ae53ea2a1daf911af24250ba4fc878a23b53aa97aa0e65b43fa8f49ca3e",
+      "batch": "chunk-006",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
       "name": "Blade of the Bloodchief",
       "oracleId": "8985e545-07c3-45f9-9058-fe3c1f50de04",
       "patchSha256": "a212953d3b36687fa32f6ef9c34db4c57d1bc611d467fed1052908e26482fde1",
@@ -142,6 +163,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: created attacking tokens share one defender choice, limited to players already attacked; each token may attack any legal defender."
     },
     {
+      "name": "Captivating Crew",
+      "oracleId": "1049bc06-83de-4ed6-ae38-f259e5038a95",
+      "patchSha256": "1c1068d37ca236ffd2670599d0c6a2d9ffb98285a2de69b4467e12fbe6be3045",
+      "batch": "chunk-004",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
       "name": "Cartouche of Strength",
       "oracleId": "cba6563e-96e5-4cd3-bddf-0cf1368f9e15",
       "patchSha256": "d5981c82626a01d846a23160acae304f34600b2051c3a9b3739641990f349a3f",
@@ -161,6 +189,13 @@
       "patchSha256": "5aa3f47bed6ca8f5f527fec5677fa2eb7ffbad7fbaf51e3d193df64283c48044",
       "batch": "chunk-008",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Claim the Firstborn",
+      "oracleId": "9bb82829-05e8-4cdd-91e4-b837a620bfc8",
+      "patchSha256": "38d189977c7b2b29e9f425eb130e223fbfc1b8b39e81629cf5e1fd255672feed",
+      "batch": "chunk-008",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
       "name": "Coalition Relic",
@@ -273,6 +308,20 @@
       "patchSha256": "dc0f8f263622cac1ef3ec4e3d132fe8507a476700e99becf767c190bcc1a5e2a",
       "batch": "chunk-010",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Empress Galina",
+      "oracleId": "ea2614bc-00ad-4859-98f5-689f33357fe6",
+      "patchSha256": "e733e46c89b5298f64b4e967c4387979dace785f632ca7d35b89a19300fbeb3b",
+      "batch": "chunk-012",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
+      "name": "Eriette's Tempting Apple",
+      "oracleId": "b26a2875-c704-491a-b82d-07c316e53611",
+      "patchSha256": "58359a9a419d44b4d1207d8f36edc69b9eca0488bd7db32e8a4bae5f66cade0a",
+      "batch": "chunk-010",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
       "name": "Fear of Missing Out",
@@ -429,6 +478,13 @@
       "reason": "Its draw condition is an intervening-if on the trigger; the card checks it on resolution (PR review)."
     },
     {
+      "name": "Hijack",
+      "oracleId": "fd5651f7-52f8-4845-8a1b-32e5d2e9b00e",
+      "patchSha256": "8fe26697fb577522da542c73a6eec1928c946441ab3255275bb48b3d3c7e6958",
+      "batch": "chunk-012",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
       "name": "Horn of the Mark",
       "oracleId": "9b836c32-84f0-41ae-b7d9-67b92c743c60",
       "patchSha256": "1f3d68068140bfe3484f4af33482d06e36f8802a0d3b64d99ae8369b24bf8a47",
@@ -469,6 +525,13 @@
       "patchSha256": "489200db238ca390a898ed618a2563f2988d67fac097c7a52016c6c899714d0a",
       "batch": "chunk-005",
       "reason": "Owner review on PR #72, 2026-11-17: the station threshold is rechecked on resolution as an intervening-if; removing counters after the trigger cancels it."
+    },
+    {
+      "name": "Involuntary Employment",
+      "oracleId": "7e86fb1e-9987-43ba-b59e-0cb03bbdedb6",
+      "patchSha256": "221143a09a98b4ac122778c3aa0a95ee0c76a22ebe5507df14783d54456a2c1c",
+      "batch": "chunk-007",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
       "name": "Jirina, Dauntless General",
@@ -828,6 +891,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: its retained +1 acts as a mana ability, usable at any time and outside loyalty limits."
     },
     {
+      "name": "Sauron, the Lidless Eye",
+      "oracleId": "00b9d3a3-fd64-4757-9159-b3af06b5f5b1",
+      "patchSha256": "b7e0440691030300487db38625dc488c4b0253103057580f3698f30ab3ae1da6",
+      "batch": "chunk-014",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
       "name": "Saved by the Shell",
       "oracleId": "7ef5c812-ad7d-4d6c-8ee5-68561e7e4bd7",
       "patchSha256": "11152a00fd851085c8671752313cff378e9f098caec6d99d606eb7dee2a4659c",
@@ -891,6 +961,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Sliver Overlord",
+      "oracleId": "762d864b-69bc-43ac-af2f-e18186010169",
+      "patchSha256": "08265d19d1439b04431b5845dd32ac4ac6bd9b414853e97849fe5d6b9c3134a3",
+      "batch": "chunk-009",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
       "name": "Smoke Shroud",
       "oracleId": "a621c5f6-c1c6-4bc9-88b1-f459efa07a39",
       "patchSha256": "006b2757e467adb92f6a1cdd1708b53a03374df07b546b200666282708aef6f6",
@@ -905,11 +982,25 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Spider-Man, Peter Parker",
+      "oracleId": "5be3243a-6840-4601-96c8-ffb756041d49",
+      "patchSha256": "f031cc6e1f0cc3ff6fa8d311be9bfc0b4fbdd64d49d332163204abf77eca71ea",
+      "batch": "chunk-014",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
       "name": "Spider-Woman, Stunning Savior",
       "oracleId": "be2b9c6d-4ecb-49ec-b276-4aa93c5dfc00",
       "patchSha256": "34ce8bc2db845c430b0ea625b25ebb857f8a0d29e622efb9c09cf1b54dafe83e",
       "batch": "chunk-006",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring only)"
+    },
+    {
+      "name": "Spreading Insurrection",
+      "oracleId": "bc59977f-b3a7-4bc1-9f20-0a1e36d418ae",
+      "patchSha256": "76ad97df3f7066b737f896684abe47e064d11ee27d4c21984186e8c12ca536f1",
+      "batch": "chunk-016",
+      "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
       "name": "Spreading Seas",

@@ -13,9 +13,10 @@ import { applyPriorityAction } from '../src/actions/apply';
 import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
 import { interpretCard } from '../src/cards/interpret';
 import { addMana } from '../src/mana/pool';
-import { moveObject, playerById } from '../src/state/objects';
+import { moveObject, playerById, stackAbilitySnapshot } from '../src/state/objects';
 import { createGame } from '../src/state/game';
 import type { EnginePermanent, GameContext } from '../src/state/types';
+import { queueAbilityCopy } from '../src/stack/copy';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { runCombatAndExtraCombats } from '../src/turn/turn';
 import {
@@ -336,5 +337,22 @@ describe('ninjutsu', () => {
     );
     expect(trigger?.ability.description).toMatch(/return up to one target creature/i);
     expect(ctx.state.battlefield.some((permanent) => permanent.id === target.id)).toBe(true);
+  });
+
+  it("ninjutsu-copied-ability — a copy (Rowan Kenrith's emblem) carries the revealed card and puts it in once", () => {
+    const ctx = inCombat('ninjutsu-copy');
+    attacker(ctx, 'Scout');
+    const ninja = conjure(ctx, 'P1', deepHours, 'hand');
+    addMana(p(ctx, 'P1'), [{ symbol: 'U' }, { symbol: 'C' }]);
+    activate(ctx, ninja.id, 'Scout');
+    queueAbilityCopy(ctx, stackAbilitySnapshot(ctx.state.stack[0]!), 'P1');
+    expect(ctx.state.stack).toHaveLength(2);
+    // The copy resolves first and puts the ninja in attacking; the original then finds the card
+    // no longer in hand and does nothing (CR 707.10, 400.7).
+    pumpStrict(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
+    const entered = ctx.state.battlefield.filter((permanent) => permanent.cardId === ninja.cardId);
+    expect(entered).toHaveLength(1);
+    expect(entered[0]!.attacking).toBe('P2');
   });
 });

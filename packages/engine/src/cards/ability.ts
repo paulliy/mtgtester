@@ -448,6 +448,8 @@ export interface StackAbilitySnapshot {
   /** The original's event facts, carried unchanged (CR 707.10). */
   triggerScope?: import('./value').TriggerScope;
   triggerObjectCardId?: string;
+  /** A ninjutsu ability's revealed card and defender, which a copy resolves with too (CR 707.10). */
+  ninjutsu?: { cardObjectId: string; defenderId: string; planeswalkerId: string | null };
 }
 
 /** What a target slot may point at. Slot options are computed at cast/announcement time. */
@@ -1213,6 +1215,13 @@ export type Effect =
    */
   | { op: 'suspendRemoveTimeCounter' }
   /**
+   * A delayed "sacrifice them" / "exile the tokens" for a group of tokens one effect created
+   * (mobilize, myriad): one trigger for the whole group, acting on the members still on the
+   * battlefield as the same objects, all at once. A sacrifice skips any member its controller no
+   * longer controls (CR 701.21a). Engine-built only.
+   */
+  | { op: 'removeCreatedObjects'; objectIds: string[]; how: 'sacrifice' | 'exile' }
+  /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.
    */
@@ -1551,6 +1560,13 @@ export type Effect =
       toughnessOverride?: number | Value;
       addKeywords?: KeywordAbility[];
       sacrificeAt?: 'endStep';
+      /**
+       * Myriad (CR 702.116a): instead of `count` copies for the controller, for each opponent
+       * other than the source's defending player, the controller may create a copy that's tapped
+       * and attacking that player or a planeswalker they control; the tokens are exiled at end of
+       * combat.
+       */
+      myriad?: true;
       /**
        * "Each opponent creates a token that's a copy of it" (Life of the Party): each opponent of
        * the ability's controller is the creator and controls their own copies, and any

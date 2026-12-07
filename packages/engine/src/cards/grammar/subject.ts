@@ -149,6 +149,11 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   // your commanders that are creatures, wherever control has gone.
   if (noun === 'commander creatures you own')
     return allOf({ kind: 'isCommander' }, ofType('Creature'), { kind: 'owner', who: 'you' });
+  // "Commander creatures you control get +2/+2 and have indestructible" (Bastion Protector):
+  // control, not ownership, so a commander of yours an opponent took loses it and an opponent's
+  // commander you took gains it.
+  if (noun === 'commander creatures you control')
+    return allOf({ kind: 'isCommander' }, ofType('Creature'), YOURS);
   // "creatures that are enchanted by an Aura you control" (Killian, Decisive Mentor).
   const enchantedByYours = noun.match(/^(.+) that are enchanted by an aura you control$/);
   if (enchantedByYours !== null) {

@@ -58,7 +58,8 @@ import {
   ANTHEM_RE,
   appendSentenceEffects,
   solePlayerTargetSince,
-  soleTargetSince,
+  carriedTargetAfter,
+  targetStaysOnBattlefield,
   MANA_ABILITY_RE,
   manaSymbols,
   parseCreateTokenSentence,
@@ -1418,12 +1419,14 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     for (const sentence of splitSentences(split.effectText)) {
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, alloc, card, {
-        ...(lastTarget === undefined ? {} : { lastTarget }),
+        ...(lastTarget === undefined
+          ? {}
+          : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
         ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
       });
       if (parsed === null) return null;
       appendSentenceEffects(effects, sentence, parsed);
-      lastTarget = soleTargetSince(targets, slotsBefore);
+      lastTarget = carriedTargetAfter(lastTarget, targets, slotsBefore, parsed);
       lastPlayerTarget = solePlayerTargetSince(targets, slotsBefore);
     }
   }
@@ -4275,6 +4278,38 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       doesntUntapDuringUntapStep = true;
       continue;
     }
+    // Myriad (CR 702.116a), alone or in a keyword list ("Trample, myriad", "Myriad, myriad"):
+    // each instance is its own attack trigger copying this creature once per other opponent.
+    {
+      const parts = lower
+        .replace(/\s*\(.*\)$/, '')
+        .split(/,\s*/)
+        .map((part) => part.trim());
+      const instances = parts.filter((part) => part === 'myriad').length;
+      const rest = parts.filter((part) => part !== 'myriad');
+      const others = rest.length === 0 ? null : parseKeywordLine(rest.join(', '));
+      if (
+        instances > 0 &&
+        card.types.includes('Creature') &&
+        (rest.length === 0 || (others !== null && others.ward === undefined))
+      ) {
+        if (others !== null) {
+          keywords.push(...others.keywords);
+          if (others.protectionFrom !== undefined)
+            protectionFrom = [...(protectionFrom ?? []), ...others.protectionFrom];
+        }
+        for (let i = 0; i < instances; i++)
+          triggers.push({
+            kind: 'triggered',
+            trigger: { when: 'attacks', subject: { kind: 'self' } },
+            optional: false,
+            targets: [],
+            effects: [{ op: 'createTokenCopyOf', ref: 'source', count: constant(1), myriad: true }],
+            description: 'Myriad',
+          });
+        continue;
+      }
+    }
     // 1. A pure keyword list ("Flying, vigilance", "Flying, ward {3}").
     {
       const parsed = parseKeywordLine(lower.replace(/;/g, ','));
@@ -5118,7 +5153,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       for (const sentence of sentences) {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, lineAlloc, card, {
-          ...(lastTarget === undefined ? {} : { lastTarget }),
+          ...(lastTarget === undefined
+            ? {}
+            : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),
           ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
         });
         if (parsed === null) {
@@ -5126,7 +5163,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           break;
         }
         appendSentenceEffects(lineEffects, sentence, parsed);
-        const local = soleTargetSince(lineTargets, slotsBefore);
+        const local = carriedTargetAfter(
+          lastTarget === undefined ? undefined : lastTarget - base,
+          lineTargets,
+          slotsBefore,
+          parsed,
+        );
         lastTarget = local === undefined ? undefined : base + local;
         const localPlayer = solePlayerTargetSince(lineTargets, slotsBefore);
         lastPlayerTarget = localPlayer === undefined ? undefined : base + localPlayer;

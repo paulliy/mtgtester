@@ -196,6 +196,87 @@ import type {
   NinjutsuEntry,
 } from '../state/types';
 
+/** Tokens on the battlefield now that were not there before (by object id). */
+function tokensCreatedSince(ctx: GameContext, before: ReadonlySet<string>): EnginePermanent[] {
+  return ctx.state.battlefield.filter(
+    (permanent) => permanent.isToken && !before.has(permanent.id),
+  );
+}
+
+/**
+ * A replacement's extra token (Queen Allenal's Soldier) joins a "tapped and attacking" creation
+ * event, so the event's entry instructions apply to it too: it enters tapped (if the others did)
+ * and attacking one of the event's defending players (Queen Allenal ruling; CR 508.4).
+ */
+function* enterExtrasAttacking(
+  ctx: GameContext,
+  controller: EnginePlayerState,
+  sourceName: string,
+  extras: readonly EnginePermanent[],
+  defenderIds: readonly PlayerId[],
+  tapped: boolean,
+): GameGen<void> {
+  const combat = ctx.state.combat;
+  if (combat === null || combat === undefined || defenderIds.length === 0) return;
+  for (const token of extras) {
+    if (!computeCharacteristics(ctx, token).types.includes('Creature')) continue;
+    const choice = yield* chooseEnteringAttackTarget(
+      ctx,
+      controller,
+      sourceName,
+      defenderIds,
+      true,
+    );
+    if (tapped) token.tapped = true;
+    token.attacking = choice.defenderId;
+    token.attackingPlaneswalker = choice.planeswalkerId;
+    token.statuses.push('attacking');
+    if (!combat.defendingPlayers.includes(choice.defenderId)) {
+      combat.defendingPlayers.push(choice.defenderId);
+      playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
+    }
+  }
+}
+
+/**
+ * One delayed trigger that sacrifices or exiles a group of tokens one effect created (mobilize's
+ * "Sacrifice them at the beginning of the next end step", myriad's "exile the tokens at end of
+ * combat"): a single stack object for the group, as printed.
+ */
+function pushGroupRemoval(
+  ctx: GameContext,
+  source: EffectSource,
+  controllerId: PlayerId,
+  tokens: readonly EnginePermanent[],
+  how: 'sacrifice' | 'exile',
+  when: 'endStep' | 'endOfCombat',
+): void {
+  ctx.state.delayedTriggers.push({
+    id: `dt-${ctx.state.nextObjectNum++}`,
+    sourceCardId: source.cardId,
+    sourceOracleId: source.oracleId,
+    controllerId,
+    when,
+    expiry: 'endStep',
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      // Each token once, however many lists named it.
+      effects: [
+        {
+          op: 'removeCreatedObjects',
+          objectIds: [...new Set(tokens.map((token) => token.id))],
+          how,
+        },
+      ],
+      description:
+        how === 'sacrifice'
+          ? 'Sacrifice the tokens at the beginning of the next end step'
+          : 'Exile the tokens at end of combat',
+    },
+  });
+}
+
 /**
  * The cards a mill of `count` takes: fixed before any of them moves (CR 701.17a), so a card that
  * shuffles itself back instead (Darksteel Colossus) does not change which cards the rest take.
@@ -3994,6 +4075,26 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'removeCreatedObjects': {
+        // The same objects only (CR 400.7), all at once; a sacrifice only of what the
+        // trigger's controller still controls (CR 701.21a).
+        const members = [...new Set(effect.objectIds)].flatMap((id) => {
+          const live = ctx.state.battlefield.find((permanent) => permanent.id === id);
+          return live === undefined ||
+            (effect.how === 'sacrifice' && live.controllerId !== controller.id)
+            ? []
+            : [live];
+        });
+        if (members.length > 0)
+          yield* moveObjects(
+            ctx,
+            members,
+            effect.how === 'sacrifice'
+              ? { zone: 'graveyard', reason: 'sacrifice' }
+              : { zone: 'exile' },
+          );
+        break;
+      }
       case 'sacrifice': {
         const t = ref(effect.target);
         const perm = t === null ? undefined : findPermanent(ctx, t);
@@ -6990,6 +7091,7 @@ function* executeAbilityEffects(
             : { toughness: amountOf(effect.toughnessOverride) }),
         };
         const created: EnginePermanent[] = [];
+        const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
         const multiplier = tokenCreationMultiplierFor(ctx, owner.id);
         for (let i = 0; i < count * multiplier; i++) {
           // "Create a tapped … token that's attacking" enters tapped; "a token that's attacking"
@@ -7011,23 +7113,6 @@ function* executeAbilityEffects(
               playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
             }
           }
-          if (effect.sacrificeAt === 'endStep') {
-            ctx.state.delayedTriggers.push({
-              id: `dt-${ctx.state.nextObjectNum++}`,
-              sourceCardId: source.cardId,
-              sourceOracleId: source.oracleId,
-              controllerId: owner.id,
-              targetId: token.cardId,
-              when: 'endStep',
-              expiry: 'endStep',
-              ability: {
-                kind: 'triggered',
-                targets: [],
-                effects: [{ op: 'sacrifice', target: 'triggerObject' }],
-                description: 'Sacrifice the token at the beginning of the next end step',
-              },
-            });
-          }
           created.push(token);
         }
         if (created.length > 0) {
@@ -7042,6 +7127,21 @@ function* executeAbilityEffects(
             created.map((permanent) => ({ permanent })),
           );
           applyTokenCreationReplacements(ctx, spec, owner.id);
+          const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
+            (token) => !created.includes(token),
+          );
+          yield* enterExtrasAttacking(ctx, owner, source.name, extras, defenders, !effect.untapped);
+          // "Sacrifice them": every token this creation event made, a replacement's addition
+          // (Queen Allenal's Soldier) included.
+          if (effect.sacrificeAt === 'endStep')
+            pushGroupRemoval(
+              ctx,
+              source,
+              owner.id,
+              [...created, ...extras],
+              'sacrifice',
+              'endStep',
+            );
         }
         break;
       }
@@ -7276,6 +7376,79 @@ function* executeAbilityEffects(
             if (yield* paysEntersUnlessDiscard(ctx, copied, playerId, enterCost)) entering++;
           return entering;
         };
+        if (copyOptions.myriad === true) {
+          // CR 702.116a: only while attacking, for the attacking player (CR 506.3b), and for each
+          // opponent other than the defending player, each a separate "you may".
+          const combat = ctx.state.combat;
+          const attacker = source.id === undefined ? undefined : findPermanent(ctx, source.id);
+          // A source that left in response still resolves from last known information: its
+          // copiable values and the player it was attacking (CR 113.7a, 608.2h).
+          const defendingId =
+            attacker?.attacking ??
+            attacker?.lastAttackingDefendingPlayerId ??
+            source.lastKnownFacts?.lastAttackingDefendingPlayerId ??
+            scope.triggerObjectFacts?.lastAttackingDefendingPlayerId;
+          if (
+            combat === null ||
+            combat === undefined ||
+            controller.id !== ctx.state.currentTurnPlayer ||
+            defendingId === undefined ||
+            defendingId === null
+          )
+            break;
+          // Every offer is answered first; then all the accepted copies are created in one
+          // creation event, so they enter simultaneously (CR 702.116a, 111.1).
+          const accepted: PlayerId[] = [];
+          for (const opponent of opponentsOf(ctx, controller.id)) {
+            if (opponent.id === defendingId || opponent.hasLost) continue;
+            const offer = yield {
+              decisionType: 'general' as const,
+              player: controller.id,
+              prompt: `${source.name}: myriad — create a token copy attacking ${opponent.id}?`,
+              options: [
+                { type: 'myriadCopy', description: `Create a copy attacking ${opponent.id}` },
+                { type: 'decline', description: `No copy for ${opponent.id}` },
+              ],
+            };
+            if (offer.index === 0) accepted.push(opponent.id);
+          }
+          const perOpponent: PlayerId[] = [];
+          for (const opponentId of accepted) {
+            const entering = yield* tokensEntering(controller.id);
+            for (let n = 0; n < entering; n++) perOpponent.push(opponentId);
+          }
+          if (perOpponent.length === 0) break;
+          const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
+          const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+          for (const [index, token] of created.entries()) {
+            const choice = yield* chooseEnteringAttackTarget(
+              ctx,
+              controller,
+              source.name,
+              [perOpponent[index]!],
+              true,
+            );
+            token.tapped = true;
+            token.attacking = choice.defenderId;
+            token.attackingPlaneswalker = choice.planeswalkerId;
+            token.statuses.push('attacking');
+            if (!combat.defendingPlayers.includes(choice.defenderId)) {
+              combat.defendingPlayers.push(choice.defenderId);
+              playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
+            }
+          }
+          // "The tokens": every token the event made, a replacement's addition included.
+          const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
+            (token) => !created.includes(token),
+          );
+          yield* enterExtrasAttacking(ctx, controller, source.name, extras, accepted, true);
+          const myriadCopies = [...created, ...extras];
+          // "If one or more tokens are created this way, exile the tokens at end of combat": one
+          // delayed trigger for every copy this instance made (CR 702.116a).
+          if (myriadCopies.length > 0)
+            pushGroupRemoval(ctx, source, controller.id, myriadCopies, 'exile', 'endOfCombat');
+          break;
+        }
         if (copyOptions.eachOpponent === true) {
           // Each opponent, in turn order from the active player, creates their own copies.
           for (const opponent of opponentsOf(ctx, controller.id)) {

@@ -27549,9 +27549,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine. Meaning check flag reviewed by a Sonnet reviewer and judged a back-translation or judge artifact."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
       }
     },
     {

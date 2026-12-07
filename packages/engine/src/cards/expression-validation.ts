@@ -538,6 +538,7 @@ const effectExpressions = {
   unearth: {},
   ninjutsu: {},
   suspendRemoveTimeCounter: {},
+  removeCreatedObjects: {},
   suspendPlay: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},

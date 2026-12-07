@@ -159,4 +159,23 @@ describe('mobilize', () => {
     combat(ctx, self.id);
     expect(warriors(ctx)).toHaveLength(2);
   });
+
+  it('mobilize-one-sacrifice-trigger — one delayed trigger sacrifices the group; a Warrior an opponent took is kept', () => {
+    const ctx = pod('mobilize-group');
+    const beasts = spawn(ctx, 'P1', packbeasts);
+    beasts.enteredTurnNumber = 1;
+    combat(ctx, beasts.id);
+    expect(warriors(ctx)).toHaveLength(3);
+    const removal = ctx.state.delayedTriggers.filter((trigger) =>
+      trigger.ability.effects.some((effect) => effect.op === 'removeCreatedObjects'),
+    );
+    expect(removal).toHaveLength(1);
+    // Each Warrior is named once, so three die, not six.
+    expect((removal[0]!.ability.effects[0] as { objectIds: string[] }).objectIds).toHaveLength(3);
+    // A player can sacrifice only what they control (CR 701.21a).
+    const stolen = warriors(ctx)[0]!;
+    stolen.controllerId = 'P2';
+    endStep(ctx);
+    expect(warriors(ctx)).toEqual([stolen]);
+  });
 });

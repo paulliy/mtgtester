@@ -2391,6 +2391,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     for (const card of player.hand) {
       const def = getDefByOracleId(ctx, card.oracleId, card.name);
       if (def.suspend === undefined) continue;
+      // The card's own prohibitions too (Deafening Silence's one noncreature spell, CR 702.62c).
+      if (castingSpellsBlockedFor(ctx, player.id, def)) continue;
       if (
         !sorcerySpeed &&
         !hasInstantTiming(ctx, player.id, { def, cardId: card.cardId }, flashPermissions)

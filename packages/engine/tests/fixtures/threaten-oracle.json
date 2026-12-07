@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "60f6c34d447c9114ab162bd830b07e8e6ac3af96e849d221e6e4c06b6a5b370f",
+      "card": {
+        "oracleId": "7f1a9248-8e7b-46a8-942b-ca18c7da8c4a",
+        "scryfallId": "8220f18a-f23f-4fe6-bb58-58b6c5f36c79",
+        "name": "Traitorous Blood",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Gain control of target creature until end of turn. Untap it. It gains trample and haste until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8e4d3690f378fa16042ab739fdc951545c285f69eab67f9f7b8a47832007825",
+      "card": {
+        "oracleId": "721c3255-953c-49cd-a5dd-852c3d09eae4",
+        "scryfallId": "ad7b423a-bfd1-47aa-bd2c-64a169b96924",
+        "name": "Invoke the Winds",
+        "manaCost": "{1}{U}{U}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Gain control of target artifact or creature. Untap it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d32ac2ecba0bcd7960482693a4b8716f78cd81161ec1f0a0c4d842ebfe7ba54e",
+      "card": {
+        "oracleId": "521b1598-58c6-47a0-a7b3-021d70bf2b05",
+        "scryfallId": "84d9c584-322f-49c9-9826-4838c6d2f36a",
+        "name": "Keiga, the Tide Star",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Dragon Spirit",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Spirit"
+        ],
+        "oracleText": "Flying\nWhen Keiga dies, gain control of target creature.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "84e4261f9fda46d45301a6485c0b9d06c95d35cf6d198db4c96c0ec24e41758b",
+      "card": {
+        "oracleId": "9c4fdd20-0396-40b7-8687-43b1035b6956",
+        "scryfallId": "c44e0ad6-9f44-4e4c-8c3b-3ee99409a740",
+        "name": "Rosa, Resolute White Mage",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Noble Cleric",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Noble",
+          "Cleric"
+        ],
+        "oracleText": "Reach (This creature can block creatures with flying.)\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature you control. It gains lifelink until end of turn. (Damage dealt by the creature also causes you to gain that much life.)",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "353ea6e80a05fd49e11aadd56c81a75197914d08c992018ff01691eaf4184fab",
+      "card": {
+        "oracleId": "1dae6f39-2cbd-485c-b190-017a26401fd4",
+        "scryfallId": "b5ca6c08-bfe0-4021-b6ad-e235c8905661",
+        "name": "Zealous Conscripts",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Haste\nWhen this creature enters, gain control of target permanent until end of turn. Untap that permanent. It gains haste until end of turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e082cd8f6558245e47458cfb8f81f7a58cc40857418516d111b59cafe7517e45",
+      "card": {
+        "oracleId": "858f53ef-3fec-4aa0-867d-b7f040614b3c",
+        "scryfallId": "1582488a-ad15-487e-9271-6d9330b46fb4",
+        "name": "Bastion Protector",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Commander creatures you control get +2/+2 and have indestructible.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d61bfb975f51b50c7efd33c3e87c47b30b125ea6cce47b3191ba5c96f23f8f3",
+      "card": {
+        "oracleId": "a5ec7ccd-d1fe-4ca6-b019-d4616c233771",
+        "scryfallId": "4023f86a-91af-439b-b591-8bb621255eee",
+        "name": "Bloodsworn Steward",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Vampire Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Knight"
+        ],
+        "oracleText": "Flying\nCommander creatures you control get +2/+2 and have haste.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f10aadb553f6ab3d96ea4cd3426c5cb1f1e0a5781e6086d7fd57c9c089dee71",
+      "card": {
+        "oracleId": "a6c5c5ea-0bd0-4d5a-bd3f-6217f14c9939",
+        "scryfallId": "b4810704-beb8-499c-a921-26f672fd33b2",
+        "name": "Piper of the Swarm",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Rats you control have menace.\n{1}{B}, {T}: Create a 1/1 black Rat creature token.\n{2}{B}{B}, {T}, Sacrifice three Rats: Gain control of target creature.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e50b62e95e062c0982c05849f9ca55ea89ff4aa9ea36bfbce3fbba88fc768ae4",
+      "card": {
+        "oracleId": "81b61770-2ed5-4a50-84d0-97790002fc5a",
+        "scryfallId": "782ca27f-9f18-476c-b582-89c06fb2e322",
+        "name": "Song-Mad Treachery // Song-Mad Ruins",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Song-Mad Ruins",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {R}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    }
+  ]
+}
