@@ -64,6 +64,7 @@ import type {
 import type { PriorityActionPayload } from './legal';
 import {
   activationCostReductionFor,
+  foretellCostOf,
   computeTargetOptions,
   handActivationCost,
   manaPortionOf,
@@ -658,22 +659,11 @@ function* applyPriorityActionBody(
       // face down. It keeps the foretell cost it had in hand (Dream Devourer's mana cost
       // reduced by {2}) and may be cast after this turn.
       const card = player.hand.find((candidate) => candidate.id === payload.objectId);
-      const grant = gatherRuleStatics(ctx).find(
-        (entry) => entry.static.kind === 'grantForetell' && entry.controllerId === player.id,
-      );
       const def = card === undefined ? undefined : getDefByOracleId(ctx, card.oracleId, card.name);
-      if (
-        card === undefined ||
-        grant === undefined ||
-        grant.static.kind !== 'grantForetell' ||
-        s.currentTurnPlayer !== player.id ||
-        def === undefined ||
-        def.types.includes('Land') ||
-        def.manaCost === null
-      ) {
+      const foretellCost = def === undefined ? undefined : foretellCostOf(ctx, player.id, def);
+      if (card === undefined || s.currentTurnPlayer !== player.id || foretellCost === undefined) {
         throw new Error('illegal action: this card cannot be foretold');
       }
-      const foretellCost = subtractGeneric(def.manaCost, grant.static.reduction);
       yield* payManaCost(ctx, player, { ...emptyCost(), generic: 2 });
       const exiled = yield* moveObject(ctx, card, { zone: 'exile', faceDown: true });
       if (exiled !== null && exiled.zone === 'exile') {

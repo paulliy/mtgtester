@@ -278,6 +278,11 @@ export interface CardDefinition {
   /** Morph is represented as a face-down cast/activation marker in the authored model. */
   morphCost?: ParsedManaCost;
   /**
+   * Printed "Foretell [cost]" (CR 702.143a): during your turn, pay {2} and exile this card from
+   * your hand face down; cast it on a later turn for this cost.
+   */
+  foretellCost?: ParsedManaCost;
+  /**
    * Which face-down keyword `morphCost` belongs to: megamorph puts a +1/+1 counter on it as it
    * is turned face up for that cost (CR 702.37b); disguise gives the face-down permanent ward
    * {2} (CR 702.168a). Absent for plain morph.

@@ -3360,6 +3360,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let castFromGraveyard = false;
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
   let morphCost: ParsedManaCost | undefined;
+  let foretellCost: ParsedManaCost | undefined;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let doesntUntapDuringUntapStep = false;
@@ -4140,6 +4141,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             },
             description: `Sneak ${m[1]!.toUpperCase()} — return an unblocked attacker you control`,
           });
+          continue;
+        }
+      }
+    }
+    // Foretell [cost] (CR 702.143a): the foretell special action (pay {2}, exile it from your hand
+    // face down during your turn) and the right to cast it on a later turn for this cost.
+    {
+      const m = lower.match(/^foretell ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (m !== null && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          foretellCost = cost.cost;
           continue;
         }
       }
@@ -5210,6 +5223,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(ravenous ? { ravenous: true as const } : {}),
       ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),
       ...(morphCost !== undefined ? { morphCost } : {}),
+      ...(foretellCost !== undefined ? { foretellCost } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),

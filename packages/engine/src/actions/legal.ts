@@ -318,6 +318,25 @@ export function modalSelections(
 const COMPANION_COST: ParsedManaCost = { ...emptyCost(), generic: 3 };
 /** The foretell special action's cost (CR 702.143a). */
 const FORETELL_COST: ParsedManaCost = { ...emptyCost(), generic: 2 };
+
+/**
+ * The foretell cost a hand card would be exiled with (CR 702.143a): its printed foretell cost,
+ * or, for a nonland card without foretell, its mana cost reduced by a Dream Devourer that
+ * `playerId` controls. Undefined when the card cannot be foretold.
+ */
+export function foretellCostOf(
+  ctx: GameContext,
+  playerId: PlayerId,
+  def: CardDefinition,
+): ParsedManaCost | undefined {
+  if (def.foretellCost !== undefined) return def.foretellCost;
+  if (def.types.includes('Land') || def.manaCost === null) return undefined;
+  const grant = gatherRuleStatics(ctx).find(
+    (entry) => entry.static.kind === 'grantForetell' && entry.controllerId === playerId,
+  );
+  if (grant === undefined || grant.static.kind !== 'grantForetell') return undefined;
+  return subtractGeneric(def.manaCost, grant.static.reduction);
+}
 /** The face-down cast cost of a morph card (CR 702.37c). */
 const FACE_DOWN_COST: ParsedManaCost = { ...emptyCost(), generic: 3 };
 
@@ -2329,10 +2348,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   // Foretell (CR 702.143a, 702.143b): during your turn, any time you have priority, pay {2} and
   // exile a card with foretell from your hand face down — a special action. Dream Devourer gives
   // nonland cards in hand foretell for their mana cost reduced by {2}.
-  const foretellGrant = gatherRuleStatics(ctx).find(
-    (entry) => entry.static.kind === 'grantForetell' && entry.controllerId === player.id,
-  );
-  if (foretellGrant !== undefined && ctx.state.currentTurnPlayer === player.id) {
+  if (ctx.state.currentTurnPlayer === player.id && player.hand.length > 0) {
     const allows = allowanceFor(ctx, player.id, { kind: 'other' });
     if (
       canPay(
@@ -2345,7 +2361,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     ) {
       for (const card of player.hand) {
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
-        if (def.types.includes('Land') || def.manaCost === null) continue;
+        if (foretellCostOf(ctx, player.id, def) === undefined) continue;
         options.push({
           type: 'activateAbility',
           description: `Foretell ${card.name} ({2})`,

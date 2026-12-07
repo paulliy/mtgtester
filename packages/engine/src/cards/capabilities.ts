@@ -689,6 +689,7 @@ const shapes = {
       } satisfies Fields<Objects<Property<CardDefinition, 'entersAsCopy'>>>,
     },
     morphCost: { node: 'ParsedManaCost' },
+    foretellCost: { node: 'ParsedManaCost' },
     faceDownVariant: leaf,
     asTurnedFaceUpCounters: { record: leaf },
     castFromGraveyard: leaf,
