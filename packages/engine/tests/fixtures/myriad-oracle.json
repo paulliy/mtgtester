@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "25e57901ec1d74c5c0c6b00b1bc61ff2217077f6f66697d9a66899de44d14409",
+      "card": {
+        "oracleId": "86d76078-9af3-45a7-90d6-72946afdc78b",
+        "scryfallId": "2876d57a-a17e-4892-9992-321a32562e13",
+        "name": "Goldlust Triad",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nWhenever this creature deals combat damage to a player, create a Treasure token.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Myriad",
+          "Flying",
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "06b4768d25630db48d259d3eccb8063b71c13d9631cd29c356d2b91b6928de77",
+      "card": {
+        "oracleId": "75fddffb-68f4-4b65-bf3b-4e2ada62a522",
+        "scryfallId": "75db3c02-7a03-4de5-a70e-220777227dd3",
+        "name": "Scion of Calamity",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nWhenever this creature deals combat damage to a player, destroy target artifact or enchantment that player controls.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6623f14cbf649ce84eefcc179c8ea07de40a5dce8bea44f53b6919f5daf73372",
+      "card": {
+        "oracleId": "3beed054-a099-4887-b1bd-39cf9e514e94",
+        "scryfallId": "0739248e-a76f-4713-84ab-95a0f8c15f4f",
+        "name": "Scurry of Squirrels",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Squirrel Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Squirrel",
+          "Scout"
+        ],
+        "oracleText": "Myriad, myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker they control. Then do it again. Exile the tokens at end of combat.)\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on target creature you control.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4fc6c0119fe20c22d9474d8f3244c2cc35fa017cbbc58e4060fcb2e0a92076a0",
+      "card": {
+        "oracleId": "18ae6be7-cfb6-42e3-a04e-99e9c1471ecd",
+        "scryfallId": "76573f9d-f0f2-47b8-88e7-17d58d0d20d3",
+        "name": "Dalek Squadron",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact Creature — Dalek",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Dalek"
+        ],
+        "oracleText": "Menace\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace",
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1d7cf7de4ff72b40a09dbaeb78100c7917cd0362239bfb57d625dfaf208d384e",
+      "card": {
+        "oracleId": "6021f2e3-f915-428c-8289-2aa675b5bc78",
+        "scryfallId": "00b4625c-ce91-4b86-8db7-a6c2d4fb9c92",
+        "name": "Polygoyf",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Lhurgoyf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lhurgoyf"
+        ],
+        "oracleText": "Trample, myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nPolygoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.",
+        "power": "*",
+        "toughness": "1+*",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample",
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e5da0a7acc952662741ef3036037e7e2a5c3c19d3a5d11580f08aa9d9a24218a",
+      "card": {
+        "oracleId": "fad2d14f-8825-4b08-8804-010d9659f6dc",
+        "scryfallId": "f00a57fc-b4a6-48fa-a20c-864c10099e4b",
+        "name": "Wyrm's Crossing Patrol",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cedfa196f3f32c39327314b35422b3ccf12df80568ae4418ee487dd89b563988",
+      "card": {
+        "oracleId": "4371d5bc-1760-477b-822e-6d4999fb0a6b",
+        "scryfallId": "e8d57d75-275d-45c8-85f4-aab230af35b2",
+        "name": "Herald of the Host",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, vigilance\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Myriad",
+          "Flying",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e229c669f85990e01219d23ef3ce32997e1947f8d30095dc3ea16d9bcaa03fc5",
+      "card": {
+        "oracleId": "6eef7583-0716-49b5-b70e-8feb0e7c99fb",
+        "scryfallId": "279c2ec3-abfc-4054-bdd9-3c8fa7d8b426",
+        "name": "Tiamat's Fanatics",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Warrior"
+        ],
+        "oracleText": "Haste\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a4b7dc9fc06da79513ba8b4982e530734ad355570a568074f1e9bdfbdc16f810",
+      "card": {
+        "oracleId": "589abb40-04b4-4dbe-9c2a-446b6c3075d1",
+        "scryfallId": "49b311c5-90f5-4d26-86ce-b9f645c137e4",
+        "name": "Warchief Giant",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Giant Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Giant",
+          "Warrior"
+        ],
+        "oracleText": "Haste\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "5",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b03c2c85e45c56889f61cdef64dba06c5774015a384d8ad159cff760bf90a2a",
+      "card": {
+        "oracleId": "3b6cbd2a-02ba-4afb-a081-0f25d830a8ee",
+        "scryfallId": "08620dc9-3a83-4d09-a6d4-b25a7d0ac644",
+        "name": "Caller of the Pack",
+        "manaCost": "{5}{G}{G}",
+        "cmc": 7,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast"
+        ],
+        "oracleText": "Trample\nMyriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "8",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample",
+          "Myriad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

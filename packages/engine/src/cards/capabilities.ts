@@ -310,6 +310,7 @@ const shapes = {
       union: [{ object: { targetPlayer: leaf } }, { object: { chooseOpponent: leaf } }],
     },
     eachOpponent: leaf,
+    myriad: leaf,
     goadedForRestOfGame: leaf,
     untilEot: leaf,
     addSupertypes: { array: leaf },

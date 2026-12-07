@@ -1,0 +1,192 @@
+/**
+ * Myriad (CR 702.116a): "Whenever this creature attacks, for each opponent other than the
+ * defending player, you may create a token that's a copy of this creature that's tapped and
+ * attacking that player or a planeswalker they control. If one or more tokens are created this
+ * way, exile the tokens at end of combat." Multiple instances trigger separately (702.116b).
+ */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { OracleCard } from '@mtg/shared';
+import { interpretCard } from '../src/cards/interpret';
+import { createGame } from '../src/state/game';
+import { playerById } from '../src/state/objects';
+import type { GameContext } from '../src/state/types';
+import { runCombatAndExtraCombats } from '../src/turn/turn';
+import {
+  bear,
+  copies,
+  declareAttacks,
+  declareNoBlocks,
+  forest,
+  gameConfig,
+  pump,
+  spawn,
+} from './fixtures';
+
+const fixture = JSON.parse(
+  readFileSync(new URL('./fixtures/myriad-oracle.json', import.meta.url), 'utf8'),
+) as { cards: { sha256: string; card: OracleCard }[] };
+const pinned = (name: string): OracleCard => {
+  const entry = fixture.cards.find((candidate) => candidate.card.name === name);
+  if (entry === undefined) throw new Error(`missing pin for ${name}`);
+  return entry.card;
+};
+const patrol = pinned("Wyrm's Crossing Patrol");
+const scurry = pinned('Scurry of Squirrels');
+
+function pod(seed: string, players = 4): GameContext {
+  const ctx = createGame(
+    gameConfig(
+      Array.from({ length: players }, () => ({ cards: copies(8, forest) })),
+      { seed },
+    ),
+  );
+  Object.assign(ctx.state, {
+    currentTurnPlayer: 'P1',
+    activePlayerIndex: 0,
+    turnNumber: 4,
+    phase: 'combat',
+    step: 'beginCombat',
+    combat: null,
+  });
+  for (const player of ctx.state.players) player.hand = [];
+  return ctx;
+}
+
+const p = (ctx: GameContext, id: string) => playerById(ctx, id);
+const copiesOf = (ctx: GameContext, name: string) =>
+  ctx.state.battlefield.filter((perm) => perm.isToken && perm.name === name);
+
+interface Snapshot {
+  tokens: { tapped: boolean; attacking: string | null | undefined }[];
+}
+
+/**
+ * Run P1's whole combat with `attackerId` attacking P2 and nobody blocking. `accept` decides each
+ * myriad offer. Returns the offers seen and the copies as they stood before they left.
+ */
+function combat(
+  ctx: GameContext,
+  attackerId: string,
+  name: string,
+  accept: (description: string) => boolean = () => true,
+) {
+  const offers: string[] = [];
+  const seen: Snapshot = { tokens: [] };
+  pump(
+    runCombatAndExtraCombats(ctx),
+    (decision) => {
+      if (decision.presentationAttackDeclaration !== undefined)
+        return declareAttacks(decision, (id) => (id === attackerId ? 'P2' : null));
+      // Remember the copies as they stand at the latest decision made while they exist.
+      const current = copiesOf(ctx, name);
+      if (current.length > 0)
+        seen.tokens = current.map((token) => ({
+          tapped: token.tapped,
+          attacking: token.attacking,
+        }));
+      if (decision.presentationBlockDeclaration !== undefined) return declareNoBlocks(decision);
+      const myriad = decision.options.findIndex((option) => option.type === 'myriadCopy');
+      if (myriad >= 0) {
+        const description = decision.options[myriad]!.description;
+        offers.push(description);
+        const decline = decision.options.findIndex((option) => option.type === 'decline');
+        return { index: accept(description) ? myriad : decline, targets: new Map() };
+      }
+      const pass = decision.options.findIndex((option) => option.type === 'pass');
+      return { index: Math.max(pass, 0), targets: new Map() };
+    },
+    { strict: true },
+  );
+  return { offers, seen };
+}
+
+describe('myriad', () => {
+  it('myriad-pinned-interpret — each pinned myriad card has one attack trigger per instance', () => {
+    for (const entry of fixture.cards) {
+      expect(createHash('sha256').update(JSON.stringify(entry.card)).digest('hex')).toBe(
+        entry.sha256,
+      );
+      const def = interpretCard(entry.card);
+      expect(def.modeled, `${entry.card.name}: ${def.unmodeledReasons.join('; ')}`).toBe(true);
+      const myriad = def.triggers.filter((trigger) => trigger.description === 'Myriad');
+      expect(myriad, entry.card.name).toHaveLength(
+        entry.card.name === 'Scurry of Squirrels' ? 2 : 1,
+      );
+      for (const trigger of myriad) {
+        expect(trigger.trigger).toEqual({ when: 'attacks', subject: { kind: 'self' } });
+        expect(trigger.effects[0]).toMatchObject({ op: 'createTokenCopyOf', myriad: true });
+      }
+    }
+  });
+
+  it('myriad-positive-copies-attack-other-opponents — copies enter tapped and attacking each other opponent', () => {
+    const ctx = pod('myriad-positive');
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    const { offers, seen } = combat(ctx, self.id, patrol.name);
+    // The defending player P2 gets no offer; P3 and P4 each get one.
+    expect(offers).toEqual(['Create a copy attacking P3', 'Create a copy attacking P4']);
+    expect(seen.tokens).toEqual([
+      { tapped: true, attacking: 'P3' },
+      { tapped: true, attacking: 'P4' },
+    ]);
+    // Each 1/1 deals its combat damage to the player it attacks.
+    expect(p(ctx, 'P2').life).toBe(39);
+    expect(p(ctx, 'P3').life).toBe(39);
+    expect(p(ctx, 'P4').life).toBe(39);
+  });
+
+  it('myriad-exiled-at-end-of-combat — the copies are exiled at end of combat; the original stays', () => {
+    const ctx = pod('myriad-exile');
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    combat(ctx, self.id, patrol.name);
+    expect(copiesOf(ctx, patrol.name)).toHaveLength(0);
+    expect(ctx.state.battlefield).toContain(self);
+  });
+
+  it('myriad-optional-per-opponent — declining one offer skips only that copy', () => {
+    const ctx = pod('myriad-decline');
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    const { offers } = combat(ctx, self.id, patrol.name, (description) =>
+      description.endsWith('P4'),
+    );
+    expect(offers).toEqual(['Create a copy attacking P3', 'Create a copy attacking P4']);
+    // Only the accepted copy attacked: P3 took nothing, P4 took the copy's 1 damage.
+    expect(p(ctx, 'P3').life).toBe(40);
+    expect(p(ctx, 'P4').life).toBe(39);
+  });
+
+  it('myriad-instances-trigger-separately — Scurry of Squirrels makes two copies for each other opponent', () => {
+    const ctx = pod('myriad-twice');
+    const self = spawn(ctx, 'P1', scurry);
+    self.enteredTurnNumber = 1;
+    const { offers, seen } = combat(ctx, self.id, scurry.name);
+    expect(offers).toHaveLength(4);
+    expect(seen.tokens.filter((token) => token.attacking === 'P3')).toHaveLength(2);
+    expect(seen.tokens.filter((token) => token.attacking === 'P4')).toHaveLength(2);
+  });
+
+  it('myriad-negative-two-player — with only the defending player as an opponent, nothing is offered', () => {
+    const ctx = pod('myriad-duel', 2);
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    const { offers } = combat(ctx, self.id, patrol.name);
+    expect(offers).toHaveLength(0);
+    expect(copiesOf(ctx, patrol.name)).toHaveLength(0);
+  });
+
+  it('myriad-negative-not-attacking — a myriad creature that stays home makes no copies', () => {
+    const ctx = pod('myriad-home');
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    const other = spawn(ctx, 'P1', bear());
+    other.enteredTurnNumber = 1;
+    const { offers } = combat(ctx, other.id, patrol.name);
+    expect(offers).toHaveLength(0);
+    expect(copiesOf(ctx, patrol.name)).toHaveLength(0);
+  });
+});

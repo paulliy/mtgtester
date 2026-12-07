@@ -4275,6 +4275,38 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       doesntUntapDuringUntapStep = true;
       continue;
     }
+    // Myriad (CR 702.116a), alone or in a keyword list ("Trample, myriad", "Myriad, myriad"):
+    // each instance is its own attack trigger copying this creature once per other opponent.
+    {
+      const parts = lower
+        .replace(/\s*\(.*\)$/, '')
+        .split(/,\s*/)
+        .map((part) => part.trim());
+      const instances = parts.filter((part) => part === 'myriad').length;
+      const rest = parts.filter((part) => part !== 'myriad');
+      const others = rest.length === 0 ? null : parseKeywordLine(rest.join(', '));
+      if (
+        instances > 0 &&
+        card.types.includes('Creature') &&
+        (rest.length === 0 || (others !== null && others.ward === undefined))
+      ) {
+        if (others !== null) {
+          keywords.push(...others.keywords);
+          if (others.protectionFrom !== undefined)
+            protectionFrom = [...(protectionFrom ?? []), ...others.protectionFrom];
+        }
+        for (let i = 0; i < instances; i++)
+          triggers.push({
+            kind: 'triggered',
+            trigger: { when: 'attacks', subject: { kind: 'self' } },
+            optional: false,
+            targets: [],
+            effects: [{ op: 'createTokenCopyOf', ref: 'source', count: constant(1), myriad: true }],
+            description: 'Myriad',
+          });
+        continue;
+      }
+    }
     // 1. A pure keyword list ("Flying, vigilance", "Flying, ward {3}").
     {
       const parsed = parseKeywordLine(lower.replace(/;/g, ','));

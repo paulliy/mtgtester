@@ -1552,6 +1552,13 @@ export type Effect =
       addKeywords?: KeywordAbility[];
       sacrificeAt?: 'endStep';
       /**
+       * Myriad (CR 702.116a): instead of `count` copies for the controller, for each opponent
+       * other than the source's defending player, the controller may create a copy that's tapped
+       * and attacking that player or a planeswalker they control; the tokens are exiled at end of
+       * combat.
+       */
+      myriad?: true;
+      /**
        * "Each opponent creates a token that's a copy of it" (Life of the Party): each opponent of
        * the ability's controller is the creator and controls their own copies, and any
        * replacement of THEIR token creation applies.

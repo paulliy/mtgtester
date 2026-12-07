@@ -7271,6 +7271,68 @@ function* executeAbilityEffects(
             if (yield* paysEntersUnlessDiscard(ctx, copied, playerId, enterCost)) entering++;
           return entering;
         };
+        if (copyOptions.myriad === true) {
+          // CR 702.116a: only while attacking, for the attacking player (CR 506.3b), and for each
+          // opponent other than the defending player, each a separate "you may".
+          const combat = ctx.state.combat;
+          const attacker = source.id === undefined ? undefined : findPermanent(ctx, source.id);
+          const defendingId = attacker?.attacking ?? attacker?.lastAttackingDefendingPlayerId;
+          if (
+            combat === null ||
+            combat === undefined ||
+            controller.id !== ctx.state.currentTurnPlayer ||
+            defendingId === undefined ||
+            defendingId === null
+          )
+            break;
+          for (const opponent of opponentsOf(ctx, controller.id)) {
+            if (opponent.id === defendingId || opponent.hasLost) continue;
+            const offer = yield {
+              decisionType: 'general' as const,
+              player: controller.id,
+              prompt: `${source.name}: myriad — create a token copy attacking ${opponent.id}?`,
+              options: [
+                { type: 'myriadCopy', description: `Create a copy attacking ${opponent.id}` },
+                { type: 'decline', description: `No copy for ${opponent.id}` },
+              ],
+            };
+            if (offer.index !== 0) continue;
+            const entering = yield* tokensEntering(controller.id);
+            for (const token of createTokens(ctx, spec, entering, controller.id, false, true)) {
+              const choice = yield* chooseEnteringAttackTarget(
+                ctx,
+                controller,
+                source.name,
+                [opponent.id],
+                true,
+              );
+              token.tapped = true;
+              token.attacking = choice.defenderId;
+              token.attackingPlaneswalker = choice.planeswalkerId;
+              token.statuses.push('attacking');
+              if (!combat.defendingPlayers.includes(choice.defenderId)) {
+                combat.defendingPlayers.push(choice.defenderId);
+                playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
+              }
+              ctx.state.delayedTriggers.push({
+                id: `dt-${ctx.state.nextObjectNum++}`,
+                sourceCardId: source.cardId,
+                sourceOracleId: source.oracleId,
+                controllerId: controller.id,
+                targetId: token.cardId,
+                when: 'endOfCombat',
+                expiry: 'endStep',
+                ability: {
+                  kind: 'triggered',
+                  targets: [],
+                  effects: [{ op: 'exile', target: 'triggerObject' }],
+                  description: 'Myriad — exile the token at end of combat',
+                },
+              });
+            }
+          }
+          break;
+        }
         if (copyOptions.eachOpponent === true) {
           // Each opponent, in turn order from the active player, creates their own copies.
           for (const opponent of opponentsOf(ctx, controller.id)) {
