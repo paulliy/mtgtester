@@ -10,17 +10,21 @@ import { describe, expect, it } from 'vitest';
 import type { OracleCard } from '@mtg/shared';
 import { interpretCard } from '../src/cards/interpret';
 import { createGame } from '../src/state/game';
-import { playerById } from '../src/state/objects';
+import { moveObject, playerById } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
 import { runCombatAndExtraCombats } from '../src/turn/turn';
 import {
   bear,
+  bolt,
+  conjure,
   copies,
   declareAttacks,
   declareNoBlocks,
   forest,
+  mountain,
   gameConfig,
   pump,
+  pumpStrict,
   spawn,
 } from './fixtures';
 
@@ -204,5 +208,38 @@ describe('myriad', () => {
     const { offers } = combat(ctx, other.id, patrol.name);
     expect(offers).toHaveLength(0);
     expect(copiesOf(ctx, patrol.name)).toHaveLength(0);
+  });
+
+  it('myriad-source-left — the trigger still makes copies after the attacker leaves in response (CR 113.7a)', () => {
+    const ctx = pod('myriad-left');
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    // An instant and a land, so P1 really gets priority with the trigger on the stack.
+    conjure(ctx, 'P1', bolt(), 'hand');
+    spawn(ctx, 'P1', mountain());
+    const offers: string[] = [];
+    pump(
+      runCombatAndExtraCombats(ctx),
+      (decision) => {
+        if (decision.presentationAttackDeclaration !== undefined)
+          return declareAttacks(decision, (id) => (id === self.id ? 'P2' : null));
+        if (decision.presentationBlockDeclaration !== undefined) return declareNoBlocks(decision);
+        // With the myriad trigger on the stack, the attacker is destroyed in response.
+        if (ctx.state.stack.length > 0 && ctx.state.battlefield.includes(self))
+          pumpStrict(moveObject(ctx, self, { zone: 'graveyard' }));
+        const myriad = decision.options.findIndex((option) => option.type === 'myriadCopy');
+        if (myriad >= 0) {
+          offers.push(decision.options[myriad]!.description);
+          return { index: myriad, targets: new Map() };
+        }
+        const pass = decision.options.findIndex((option) => option.type === 'pass');
+        return { index: Math.max(pass, 0), targets: new Map() };
+      },
+      { strict: true },
+    );
+    expect(ctx.state.battlefield).not.toContain(self);
+    expect(offers).toEqual(['Create a copy attacking P3', 'Create a copy attacking P4']);
+    expect(p(ctx, 'P3').life).toBe(39);
+    expect(p(ctx, 'P4').life).toBe(39);
   });
 });

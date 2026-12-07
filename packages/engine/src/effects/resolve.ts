@@ -7313,7 +7313,13 @@ function* executeAbilityEffects(
           // opponent other than the defending player, each a separate "you may".
           const combat = ctx.state.combat;
           const attacker = source.id === undefined ? undefined : findPermanent(ctx, source.id);
-          const defendingId = attacker?.attacking ?? attacker?.lastAttackingDefendingPlayerId;
+          // A source that left in response still resolves from last known information: its
+          // copiable values and the player it was attacking (CR 113.7a, 608.2h).
+          const defendingId =
+            attacker?.attacking ??
+            attacker?.lastAttackingDefendingPlayerId ??
+            source.lastKnownFacts?.lastAttackingDefendingPlayerId ??
+            scope.triggerObjectFacts?.lastAttackingDefendingPlayerId;
           if (
             combat === null ||
             combat === undefined ||
