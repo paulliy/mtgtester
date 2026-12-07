@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2322 | 10.56% |
-| line | 1282 | 7.16% |
-| subject | 1158 | 5.70% |
+| effect | 2299 | 10.50% |
+| line | 1309 | 7.23% |
+| subject | 1153 | 5.69% |
 | trigger event | 391 | 1.55% |
 | cost | 299 | 1.26% |
-| amount | 150 | 0.71% |
+| amount | 151 | 0.71% |
 | condition | 148 | 0.64% |
 | target | 131 | 0.55% |
 | card filter | 25 | 0.07% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2322)
+## effect (2299)
 
 - 39 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 
-## line (1282)
+## line (1309)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,20 +55,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
 - 5 × `encore {m}{m}{m}` (Mist Dancer, Jubilation, Lamentation)
 
-## subject (1158)
+## subject (1153)
 
-- 27 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
+- 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
 - 14 × `target creature you control` (Sylvan Safekeeper, Zack Fair, Royal Treatment)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 9 × `shrines you control` (Sanctum of Stone Fangs, Sanctum of Calm Waters, Sanctum of Fruitful Harvest)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
-- 8 × `it` (Idolized, Rampaging Brontodon, Flaming Fist)
 - 8 × `opponent` (Goblin Chainwhirler, Voldaren Epicure, Knight Paladin)
 - 8 × `this spacecraft` (Extinguisher Battleship, Larval Scoutlander, Sledge-Class Seedship)
 - 7 × `aura` (Open the Armory, Axgard Armory, Heliod's Pilgrim)
 - 7 × `equipment` (Steelshaper's Gift, Masterwork of Ingenuity, Stonehewer Giant)
 - 7 × `shrine you control` (Honden of Seeing Winds, Go-Shintai of Shared Purpose, Honden of Cleansing Fire)
+- 7 × `it` (Idolized, Rampaging Brontodon, Goblin Piledriver)
 - 6 × `artifact card with mana value n` (Whir of Invention, Trinket Mage, Trophy Mage)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
@@ -109,12 +109,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `tap an untapped wizard you control` (Azami, Lady of Scrolls, Patron Wizard, Galecaster Colossus)
 - 3 × `{m}, sacrifice another creature or artifact` (Ahriman, Acolyte of Aclazotz, Stormclaw Rager)
 
-## amount (150)
+## amount (151)
 
 - 23 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
+- 8 × `that creature's toughness` (Verdant Sun's Avatar, Canopy Gargantuan, Pantlaza, Sun-Favored)
 - 7 × `the sacrificed creature's power` (Greater Good, Altar of Dementia, Kazuul's Fury)
-- 7 × `that creature's toughness` (Verdant Sun's Avatar, Canopy Gargantuan, Pantlaza, Sun-Favored)
 - 7 × `the amount of life you gained this turn` (Celestine, the Living Saint, Defiling Daemogoth, Assemble the Entmoot)
 - 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
 - 5 × `an additional` (Howling Mine, Dictate of Kruphix, Kami of the Crescent Moon)

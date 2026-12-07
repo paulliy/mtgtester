@@ -44679,33 +44679,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b95f704d-96b9-437e-8c49-aba874139e12',
-    name: 'Sudden Edict',
-    handledLines: ['Target player sacrifices a creature of their choice.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'player',
-          },
-        ],
-        effects: [
-          {
-            op: 'sacrificeTargetPlayerCreature',
-            target: 0,
-          },
-        ],
-        description: 'Target player sacrifices a creature of their choice.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '87b367714a83bf591a4aab008f4b7f0615db029a4ccaafabcfef6f3747d3803f',
-    behaviorSha256: 'b5cd3c987f3a9129a08c772849cdd34708e032ae061c264d8992f0303c5e6738',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fada8f16-85e8-44f1-9d2c-99da1e27851f',
     name: 'Taunting Sliver',
     handledLines: [
@@ -49877,33 +49850,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '8d1db0b3a017b3383a5a09bcb9e4b8c3a4750542a4c42a39ad03544007d9c043',
     behaviorSha256: '8485f29547926c2509d621175b7e098e5d6b2a5e580aa0e153b8d34517aff5fd',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '058917c1-21ab-488a-9f9c-591c55f3c596',
-    name: 'Diabolic Edict',
-    handledLines: ['Target player sacrifices a creature of their choice.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'player',
-          },
-        ],
-        effects: [
-          {
-            op: 'sacrificeTargetPlayerCreature',
-            target: 0,
-          },
-        ],
-        description: 'Target player sacrifices a creature of their choice.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'cb41821313d9669935ac9aabc467ae3748483f11bf43bef96bec4648b493cc8e',
-    behaviorSha256: '0479846906c7299125da3704f3f6e9f93c0aeb028afe6a6cc7f13f13bae2b0b2',
     acceptedBy: 'main-thread',
   },
   {
@@ -57671,64 +57617,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '4999cc3e74a7c07cb364f6b0572b30e19897f9c8270b9eec29a42f888998c4d6',
     behaviorSha256: '4793d5415bd41d21dcb5ac5c03e07c4cf4c36b6ef4dd5d9c6232b68b8c7c4af3',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b8f3da11-7c8f-4846-98a6-204bfd8d572b',
-    name: 'Blighted Fen',
-    handledLines: [
-      '{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'player',
-                controller: 'opponent',
-              },
-            ],
-            effects: [
-              {
-                op: 'sacrificeTargetPlayerCreature',
-                target: 0,
-              },
-            ],
-            description:
-              '{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: 'e88e6658be5058307358f42d4a2257542925dc472953b9e8fa6aa417ef171b1f',
-    behaviorSha256: '0b4038eafbedf0aaa0bfb47be96ecb2afc198af5f91c136d03a5442853c9540f',
     acceptedBy: 'main-thread',
   },
   {

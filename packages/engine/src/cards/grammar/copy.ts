@@ -13,7 +13,9 @@ import type { OracleCard } from '@mtg/shared';
 import { IMPLEMENTED_KEYWORDS, type KeywordAbility } from '../ability';
 import type { CardDefinition } from '../definition';
 import type { Selector } from '../selector';
-import { OPPONENTS, YOURS, allOf, not, ofSubtype, ofType } from '../selector';
+import { OPPONENTS, SELF, YOURS, allOf, not, ofSubtype, ofType } from '../selector';
+import type { StaticEffect } from '../continuous-types';
+import { resolveSubtype } from './words';
 import { noteSlotFailure } from './diagnostics';
 import { parseCompoundPermanentTypeNoun, parseTriggerSubject } from './subject';
 
@@ -52,7 +54,7 @@ function parseCopyCandidates(phrase: string, card: OracleCard): Selector | null 
 }
 
 /** "it's an artifact in addition to its other types", "it isn't legendary", "it has haste". */
-function parseCopyExceptions(text: string): Partial<EntersAsCopy> | null {
+function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCopy> | null {
   const clauses = text
     .split(/,? and (?=(?:it|is|has|isn't)\b)|, (?=(?:it|is|has|isn't)\b)/)
     .map((clause) =>
@@ -64,13 +66,18 @@ function parseCopyExceptions(text: string): Partial<EntersAsCopy> | null {
   const addTypes: string[] = [];
   const addKeywords: KeywordAbility[] = [];
   const removeSupertypes: string[] = [];
+  const addSubtypes: string[] = [];
   for (const clause of clauses) {
     const types = clause.match(/^is (?:an? )?(.+) in addition to its other types$/);
     if (types !== null) {
+      // "it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic), "a Synth
+      // artifact creature …" (Synth Infiltrator): card types and creature types alike.
       for (const word of (types[1] as string).split(/ and | /)) {
         const type = CARD_TYPES[word];
-        if (type === undefined) return null;
-        addTypes.push(type);
+        const subtype = type === undefined ? resolveSubtype(word, card) : null;
+        if (type !== undefined) addTypes.push(type);
+        else if (subtype !== null) addSubtypes.push(subtype);
+        else return null;
       }
       continue;
     }
@@ -85,7 +92,12 @@ function parseCopyExceptions(text: string): Partial<EntersAsCopy> | null {
     }
     return null;
   }
+  // A subtype added by the copy's exception is part of its copiable values (CR 707.9b), so it
+  // rides on the copy as a self static in layer 4, as the copied definition's own ability would.
+  const addStaticEffects: StaticEffect[] =
+    addSubtypes.length === 0 ? [] : [{ affects: SELF, op: { layer: 4, addSubtypes } }];
   return {
+    ...(addStaticEffects.length > 0 ? { addStaticEffects } : {}),
     ...(addTypes.length > 0 ? { addTypes } : {}),
     ...(addKeywords.length > 0 ? { addKeywords } : {}),
     ...(removeSupertypes.length > 0 ? { removeSupertypes } : {}),
@@ -98,7 +110,7 @@ export function parseEntersAsCopy(lower: string, card: OracleCard): EntersAsCopy
   if (m === null) return null;
   const selector = parseCopyCandidates(m[1] as string, card);
   if (selector === null) return null;
-  const exceptions = m[2] === undefined ? {} : parseCopyExceptions(m[2]);
+  const exceptions = m[2] === undefined ? {} : parseCopyExceptions(m[2], card);
   if (exceptions === null) {
     noteSlotFailure('effect', m[2] as string);
     return null;

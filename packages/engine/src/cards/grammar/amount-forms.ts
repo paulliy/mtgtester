@@ -88,8 +88,9 @@ export function parseForEachCount(noun: string, card: OracleCard): Value | null 
   if (text === 'opponent you have' || text === 'opponent') return { kind: 'countOpponents' };
   // Every player still in the game: your opponents and you.
   if (text === 'player') return { kind: 'plus', of: { kind: 'countOpponents' }, n: 1 };
-  if (text === 'card in your hand')
-    return parseDynamicCountValue('the number of cards in your hand', card);
+  // "for each card in your hand / graveyard" (Countervailing Winds): the plural count.
+  if (/^card in your (?:hand|graveyard)$/.test(text))
+    return parseDynamicCountValue(`the number of cards ${text.slice('card '.length)}`, card);
   return parseDynamicCountValue(`the number of ${text}`, card);
 }
 

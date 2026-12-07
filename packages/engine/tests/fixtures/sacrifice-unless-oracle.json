@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "22593429632dba59967868fcc8db5c32be9d09e320a111a44e91037e3641730f",
+      "card": {
+        "oracleId": "d4e875d9-2245-470d-aa2f-1dfe66ce2d15",
+        "scryfallId": "a0eeca39-6f76-488e-b3c0-99441539705f",
+        "name": "Karoo",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Plains you control to its owner's hand.\n{T}: Add {C}{W}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9d707682709f0864c224d70ccfe5a99da921a72ce5a545ccabc4bc5294bde7c7",
+      "card": {
+        "oracleId": "3f347ebf-e0d2-4ae0-ad84-df7a460404e0",
+        "scryfallId": "77e3ea71-ea9f-4bbf-93cb-0f6339f8a3ab",
+        "name": "Coral Atoll",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Island you control to its owner's hand.\n{T}: Add {C}{U}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3cc7f5357ddd257a150b51756567343bd30c35ddbe8e3d38ffbd13df203bcf5b",
+      "card": {
+        "oracleId": "f922f90a-b1a2-4630-9266-40726ca89f74",
+        "scryfallId": "d4929e39-fccc-450b-bb18-f5ad56a397bd",
+        "name": "Jungle Basin",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Forest you control to its owner's hand.\n{T}: Add {C}{G}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ffa48ce1915bb9aecbb56391e7f360d301dbaac99fb91b2c52f684d1b2e77357",
+      "card": {
+        "oracleId": "ef3b8b0c-cea7-4bae-934c-9c65fd64245d",
+        "scryfallId": "5f82ffe7-c5a2-453d-9820-3c576b6f263c",
+        "name": "Everglades",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Swamp you control to its owner's hand.\n{T}: Add {C}{B}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d5417b080bb3740e6f611b4667b0842fad02d92cb7bc0e4f8eecc23a3037cf3b",
+      "card": {
+        "oracleId": "38ba1956-5505-4a7a-b6af-e75715b1401f",
+        "scryfallId": "83f90da4-9b01-431d-83b1-f54c132efec1",
+        "name": "Dormant Volcano",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Mountain you control to its owner's hand.\n{T}: Add {C}{R}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4470b5940d83a222bf5ce7508886cb1b8a875afc7e32ff14de3a60e2d9a3ecdb",
+      "card": {
+        "oracleId": "e9a7dede-3968-4b0e-a707-419d46a6fec9",
+        "scryfallId": "52ce462b-e4de-4972-9e96-2e3d3a20d1fc",
+        "name": "Crosis's Catacombs",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "typeLine": "Land — Lair",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Lair"
+        ],
+        "oracleText": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {U}, {B}, or {R}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "482622223aba6304f253f7cad5c0f409dcec8e78b03c27d5da259ebc7965474b",
+      "card": {
+        "oracleId": "d8b57707-796d-4488-8f91-65bb75bc6281",
+        "scryfallId": "10380662-88bd-4bc5-b8c3-14af425fc5a5",
+        "name": "Dromar's Cavern",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "typeLine": "Land — Lair",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Lair"
+        ],
+        "oracleText": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {W}, {U}, or {B}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "936a9a347b7385dc44e2436f7379b8b504c8e4af851b640a1a0a6286b156dc85",
+      "card": {
+        "oracleId": "e13289e5-370b-435b-a38e-cf57c3078cec",
+        "scryfallId": "8a605ce4-ede6-44dd-a2ea-e953902be6bd",
+        "name": "Rith's Grove",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "typeLine": "Land — Lair",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Lair"
+        ],
+        "oracleText": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {R}, {G}, or {W}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "baba7ce359b9619782efa61c5a1744e4551357f0865a6af9ebbf886880b79483",
+      "card": {
+        "oracleId": "7b2c7758-2b89-49ff-8838-8dc9880c7209",
+        "scryfallId": "4f39366c-00df-4528-a324-6a89d0c53f0a",
+        "name": "Treva's Ruins",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "typeLine": "Land — Lair",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Lair"
+        ],
+        "oracleText": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {G}, {W}, or {U}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d003e414a055af8ae4a9849cdc41b3dc34e6cf69febb98c4122c43b931f71130",
+      "card": {
+        "oracleId": "19b58ec9-bb88-4193-8ea8-c8f09ceec1ed",
+        "scryfallId": "27b1ad2d-f02e-4e6b-a49a-f65d174bb0fc",
+        "name": "Darigaaz's Caldera",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "G",
+          "R"
+        ],
+        "typeLine": "Land — Lair",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Lair"
+        ],
+        "oracleText": "When this land enters, sacrifice it unless you return a non-Lair land you control to its owner's hand.\n{T}: Add {B}, {R}, or {G}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1c6923997447c0cd9e94578f1dffc183f3ae96c127545d5728bcc86d30224f82",
+      "card": {
+        "oracleId": "87c8e1ed-258a-4a89-bcc6-211405e49692",
+        "scryfallId": "247670d2-a7cd-4ed7-9c77-704c7962b815",
+        "name": "Command Bridge",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you tap an untapped permanent you control.\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9b7bcf95037280e8197fa47ea9b568d1d13c6da0fdee2a579df7954c7cf0f7d1",
+      "card": {
+        "oracleId": "de5b995c-9691-4555-9070-66bcbc29f955",
+        "scryfallId": "1f8b915f-3e82-4b05-b963-01ebff7a8f7b",
+        "name": "Public Thoroughfare",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you tap an untapped artifact or land you control.\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
+      "card": {
+        "oracleId": "109899e1-abd7-4582-8b67-b0852755bf75",
+        "scryfallId": "278fbdb9-51e3-4ed6-bcc5-c5b86f06c216",
+        "name": "Quickling",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Rogue"
+        ],
+        "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nWhen this creature enters, sacrifice it unless you return another creature you control to its owner's hand.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

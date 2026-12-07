@@ -1482,6 +1482,24 @@ function parseEffectSentenceUntraced(
       ];
     }
   }
+  // "Target player sacrifices a creature of their choice" (Diabolic Edict), "…target opponent…",
+  // and "that player sacrifices a creature of their choice" naming the trigger's event player
+  // (Demon of Loathing) or the previous sentence's player target.
+  {
+    const edict = s.match(
+      /^(target player|target opponent|that player) sacrifices a creature(?: of their choice)?$/,
+    );
+    if (edict !== null) {
+      if (edict[1] === 'that player') {
+        const ref =
+          opts.lastPlayerTarget ?? (opts.eventPlayer === true ? ('eventPlayer' as const) : null);
+        return ref === null ? null : [{ op: 'sacrificeTargetPlayerCreature', target: ref }];
+      }
+      const target =
+        edict[1] === 'target opponent' ? alloc('player', undefined, 'opponent') : alloc('player');
+      return [{ op: 'sacrificeTargetPlayerCreature', target }];
+    }
+  }
   {
     const sacrifice = s.match(/^each opponent sacrifices an? (.+?)(?: of their choice)?$/);
     // "each opponent sacrifices a nonland permanent of their choice" (Shard of the Void Dragon).
@@ -1901,6 +1919,31 @@ function parseEffectSentenceUntraced(
   // Fog: "Prevent all combat damage that would be dealt this turn" (CR 615).
   if (s === 'prevent all combat damage that would be dealt this turn')
     return [{ op: 'preventCombatDamageAll' }];
+  // "Sacrifice it unless you return an untapped Plains you control to its owner's hand" (Karoo),
+  // "…unless you return a non-Lair land you control…" (the Lairs), "…another creature you
+  // control…" (Quickling), "…unless you tap an untapped permanent you control" (Command Bridge).
+  {
+    const m = s.match(
+      /^sacrifice (?:it|~|this (?:land|creature|permanent)) unless you (?:return (an?(?: untapped)?|another) (.+) you control to its owner's hand|tap an untapped (.+) you control)$/,
+    );
+    if (m !== null) {
+      const noun = (m[2] ?? m[3]) as string;
+      const kind = unlessNounSelector(noun, card);
+      if (kind === null) return null;
+      const parts: Selector[] = kind === YOURS ? [YOURS] : [kind, YOURS];
+      // "an untapped …" for return, and every tap: a tapped permanent can't be tapped.
+      if (m[3] !== undefined || (m[1] as string).endsWith('untapped'))
+        parts.push(not({ kind: 'tapped' }));
+      if (m[1] === 'another') parts.push(OTHER);
+      return [
+        {
+          op: 'sacrificeSelfUnless',
+          action: m[3] !== undefined ? 'tap' : 'returnToHand',
+          selector: allOf(...parts),
+        },
+      ];
+    }
+  }
   // Karoo lands: "return a land you control to its owner's hand", chosen on resolution.
   {
     const m = s.match(/^return an? (.+) you control to its owner's hand$/);
@@ -2297,6 +2340,23 @@ function parseEffectSentenceUntraced(
     }
   }
 
+  // "Whenever this creature attacks, it gains double strike until end of turn" (the ability
+  // Flaming Fist grants): with a self subject, "it" is the source itself.
+  if (opts.selfSubject === true) {
+    const m = s.match(/^it gains ([a-z ,]+) until end of turn$/);
+    const listed = m === null ? null : parseKeywordLine(m[1] as string);
+    if (
+      listed !== null &&
+      listed.keywords.length > 0 &&
+      listed.ward === undefined &&
+      listed.protectionFrom === undefined
+    )
+      return listed.keywords.map((keyword) => ({
+        op: 'grantKeywordEachUntilEot' as const,
+        selector: SELF,
+        keyword,
+      }));
+  }
   // Aura/Equipment activated effects such as Pemmin's Aura's "{U}: Untap enchanted creature."
   // Their subject is not a target: it is the object currently attached to this source.
   if (s === 'untap enchanted creature' || s === 'untap equipped creature') {
@@ -2809,6 +2869,28 @@ function parseEffectSentenceUntraced(
   }
   if (s === 'counter target noncreature spell') {
     return [{ op: 'counter', target: alloc('noncreatureSpell') }];
+  }
+  // A tax counted on resolution: "…unless its controller pays {X}, where X is the greatest power
+  // among creatures you control" (Spell Rupture), "…pays {1} for each card in your graveyard"
+  // (Countervailing Winds), "…pays {2} plus an additional {1} for each Faerie you control"
+  // (Spell Stutter).
+  {
+    const m = s.match(
+      /^counter target (noncreature )?spell unless its controller pays (?:(\{\d+\}) plus an additional \{1\} for each (.+)|\{1\} for each (.+)|\{x\}, where x is (.+))$/,
+    );
+    if (m !== null) {
+      const genericValue =
+        m[5] !== undefined
+          ? parseDynamicCountValue(m[5] as string, card)
+          : parseForEachCount((m[3] ?? m[4]) as string, card);
+      const base =
+        m[2] === undefined
+          ? emptyCost()
+          : parseManaCost((m[2] as string).toUpperCase() as never).cost;
+      if (genericValue === null || base === null) return null;
+      const target = alloc(m[1] === undefined ? 'spell' : 'noncreatureSpell');
+      return [{ op: 'counterUnlessControllerPays', target, cost: base, genericValue }];
+    }
   }
   // "Counter target spell unless its controller pays {3}" (Mystic Confluence's first mode).
   // `counterUnlessControllerPays` already exists for Stubborn Denial, but only inside that
@@ -4192,4 +4274,36 @@ function parseAmountForm(
     return parsed === null ? null : scaleByCount(parsed, per);
   }
   return null;
+}
+
+/**
+ * The permanent a "sacrifice it unless you return/tap …" clause names (Karoo, the Lairs,
+ * Quickling, Command Bridge, Public Thoroughfare), without its controller or tapped status.
+ */
+function unlessNounSelector(noun: string, card: OracleCard): Selector | null {
+  const basic = ['plains', 'island', 'swamp', 'mountain', 'forest'];
+  if (basic.includes(noun)) return ofSubtype(titleCaseWord(noun));
+  const nonSub = noun.match(/^non-(\w+) land$/);
+  if (nonSub !== null) {
+    const sub = resolveSubtype(nonSub[1] as string, card);
+    return sub === null ? null : allOf(ofType('Land'), not(ofSubtype(sub)));
+  }
+  // Any permanent: the battlefield scan already limits it, and the caller adds "you control".
+  if (noun === 'permanent') return YOURS;
+  const types = noun.split(' or ').map((word) => TYPE_WORDS[word]);
+  if (types.some((t) => t === undefined)) return null;
+  return types.length === 1
+    ? ofType(types[0] as string)
+    : anyOf(...types.map((t) => ofType(t as string)));
+}
+
+const TYPE_WORDS: Record<string, string> = {
+  land: 'Land',
+  creature: 'Creature',
+  artifact: 'Artifact',
+  enchantment: 'Enchantment',
+};
+
+function titleCaseWord(word: string): string {
+  return word.charAt(0).toUpperCase() + word.slice(1);
 }

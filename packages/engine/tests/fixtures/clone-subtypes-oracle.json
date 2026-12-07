@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "cc656ef572413ab6d98ec08d0bcf551907de9da1ec00c9038e3b7b703eb295d7",
+      "card": {
+        "oracleId": "c178953c-3888-4edd-9d0c-265bd82b1d24",
+        "scryfallId": "5adcb500-8c77-4925-8e2c-1243502827d1",
+        "name": "Glasspool Mimic // Glasspool Shore",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter",
+          "Rogue"
+        ],
+        "oracleText": "You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Glasspool Shore",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {U}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "07131165dc9bf1bcccdf2edaf7a843f0fdf46326ffc290fb2b98e7964d186be6",
+      "card": {
+        "oracleId": "96d7b761-b0b2-4ba3-98bd-3a9191ba544e",
+        "scryfallId": "1f87120f-d2a7-4c06-aadd-3ed5729d7abf",
+        "name": "Deceptive Frostkite",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nYou may have this creature enter as a copy of a creature you control with power 4 or greater, except it's a Dragon in addition to its other types and it has flying.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "85e42bbd88e6f213bd37312a665eb5639b3a7d6a260d00e03b1488a264b19112",
+      "card": {
+        "oracleId": "acd209d1-37e9-4713-b320-ee52854790bb",
+        "scryfallId": "ad0fc934-f49d-4607-a52b-aea5c1d5d342",
+        "name": "Malleable Impostor",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Shapeshifter"
+        ],
+        "oracleText": "Flash\nFlying\nYou may have this creature enter as a copy of a creature an opponent controls, except it's a Faerie Shapeshifter in addition to its other types and it has flying.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dfb8c0646ffc2e79755185d245d84cd3e7df92206f4e3904c3e6a4fc6d2a5002",
+      "card": {
+        "oracleId": "3d3553df-0036-47d9-b0e3-4a3261a0f73c",
+        "scryfallId": "3fe16bc4-8457-4c5f-902a-0746112e80a4",
+        "name": "Synth Infiltrator",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Synth",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Synth"
+        ],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nYou may have this creature enter as a copy of any creature on the battlefield, except it's a Synth artifact creature in addition to its other types.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c9097a712e7199ef423a8b240e2031b95f1b85d9fb8736b9454d0126dcb028ba",
+      "card": {
+        "oracleId": "42226b87-0746-4ebf-9fd0-108d508462af",
+        "scryfallId": "5e648262-3b9b-4c58-8e29-48356e3cb064",
+        "name": "Clone",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

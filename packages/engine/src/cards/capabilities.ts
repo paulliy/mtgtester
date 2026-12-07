@@ -1205,6 +1205,7 @@ const families = {
       graveyardToLibraryBottom: true,
       returnToHand: true,
       returnOneToHand: true,
+      sacrificeSelfUnless: true,
       handToBattlefield: true,
       lookAtTopN: true,
       destroyEach: true,

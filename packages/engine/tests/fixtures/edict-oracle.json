@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "c3dff700def8d42ba72ca51a83739002b74b2c95047c9305e57ff1fd8192a9b9",
+      "card": {
+        "oracleId": "2e55fc03-779c-4a71-beb7-aa0ade738c24",
+        "scryfallId": "57564f6f-7c99-4325-8a0e-22342e73767b",
+        "name": "Demon of Loathing",
+        "manaCost": "{5}{B}{B}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Flying, trample\nWhenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "542f04d2c899fc88f3f65708929b21e648ecb2536c0a57afb7725a2bbec5d258",
+      "card": {
+        "oracleId": "68a58e0b-1506-492e-8ca3-016e520c10ba",
+        "scryfallId": "688fcf8a-0a44-416a-8086-83acf9a6fe69",
+        "name": "Cornered by Black Mages",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target opponent sacrifices a creature of their choice.\nCreate a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1450db5051e872025ea0daceeb26bc9e8ef3af0d519af14adcbe86a36d3936a8",
+      "card": {
+        "oracleId": "058917c1-21ab-488a-9f9c-591c55f3c596",
+        "scryfallId": "4eabbed2-1399-4cf1-9eba-b53c56caced4",
+        "name": "Diabolic Edict",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player sacrifices a creature of their choice.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d98ce180bab3c65d77c6af1e48219a7ef06280e313f38b02b05a39bc5ef48800",
+      "card": {
+        "oracleId": "b95f704d-96b9-437e-8c49-aba874139e12",
+        "scryfallId": "57cc8aeb-221d-46a1-b03f-df8499bba26d",
+        "name": "Sudden Edict",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nTarget player sacrifices a creature of their choice.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Split second"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f6f67b7013a63b46aea49f5d1717ddc076f1c72f51ee0934a42e2618eebd8b50",
+      "card": {
+        "oracleId": "b8f3da11-7c8f-4846-98a6-204bfd8d572b",
+        "scryfallId": "29d02950-cd50-4662-97af-3106598dc3c4",
+        "name": "Blighted Fen",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

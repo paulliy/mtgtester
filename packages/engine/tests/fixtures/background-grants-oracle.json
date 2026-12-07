@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "3f68799f1d39b86778d88e9c8d39c8823bb69fdc9d0e883706728eebd05a117b",
+      "card": {
+        "oracleId": "6ebd4b3f-246e-475f-8cec-838eaaf597e2",
+        "scryfallId": "3e82f96f-bd2b-4672-b729-c44c943fcac9",
+        "name": "Clan Crafter",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7d2d3dd8dcd856bb2aa14f81e0d37ee47e37a625f2810c35f94f377f6bb22588",
+      "card": {
+        "oracleId": "cdaefc96-4560-43bb-9514-bf87657bd481",
+        "scryfallId": "ec122c9f-5513-4ba7-ae04-3c2060121d73",
+        "name": "Flaming Fist",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever this creature attacks, it gains double strike until end of turn.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

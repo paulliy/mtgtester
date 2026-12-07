@@ -1843,34 +1843,6 @@
     },
     {
       "rank": 44,
-      "feature": "Unless-you-do non-mana payments",
-      "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 23705,
-      "slotShare": 0.0000282,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Crosis's Catacombs",
-          "rank": 9079,
-          "decks": 14314,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no choice to return a non-Lair land or else sacrifice this land; returnOneToHand is mandatory and unlessPays takes a mana cost."
-        },
-        {
-          "name": "Rent Is Due",
-          "rank": 11588,
-          "decks": 9391,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no optional 'may tap two creatures and/or Treasures' choice (tapping as a trigger cost) that branches to draw a card or sacrifice the enchantment."
-        }
-      ]
-    },
-    {
-      "rank": 45,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 2,
@@ -1898,7 +1870,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 45,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1918,7 +1890,7 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 46,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1942,6 +1914,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "feature": "Unless-you-do non-mana payments",
+      "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 9391,
+      "slotShare": 0.00001117,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Rent Is Due",
+          "rank": 11588,
+          "decks": 9391,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no optional 'may tap two creatures and/or Treasures' choice (tapping as a trigger cost) that branches to draw a card or sacrifice the enchantment."
         }
       ]
     }
@@ -2276,6 +2268,10 @@
     },
     {
       "name": "City on Fire",
+      "by": "modeled"
+    },
+    {
+      "name": "Crosis's Catacombs",
       "by": "modeled"
     },
     {
