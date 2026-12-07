@@ -20,7 +20,7 @@ import { createGame } from '../src/state/game';
 import type { EngineCardObject, GameContext } from '../src/state/types';
 import { runPrioritySequence } from '../src/turn/priority';
 import { queueSuspendUpkeepTriggers } from '../src/turn/turn';
-import { conjure, copies, gameConfig, oracle, pump, pumpStrict } from './fixtures';
+import { conjure, copies, gameConfig, oracle, pump, pumpStrict, spawn } from './fixtures';
 import type { PendingDecision } from '../src/decisions';
 
 const fixture = JSON.parse(
@@ -240,5 +240,25 @@ describe('suspend', () => {
     const bloom = ctx.state.battlefield.find((perm) => perm.cardId === exiled.cardId)!;
     expect(bloom).toBeDefined();
     expect(computeCharacteristics(ctx, bloom).keywords).not.toContain('haste');
+  });
+
+  it("suspend-card-prohibition — Deafening Silence's one noncreature spell also stops suspending one (CR 702.62c)", () => {
+    const ctx = pod('suspend-silence');
+    const silence = oracle({
+      name: 'Lab Silence',
+      typeLine: 'Enchantment',
+      manaCost: '{W}',
+      oracleText: "Each player can't cast more than one noncreature spell each turn.",
+    });
+    expect(interpretCard(silence).modeled).toBe(true);
+    spawn(ctx, 'P2', silence);
+    const sorcery = conjure(ctx, 'P1', searchForTomorrow, 'hand');
+    const creature = conjure(ctx, 'P1', starWhale, 'hand');
+    addMana(p(ctx, 'P1'), [{ symbol: 'G' }, { symbol: 'U' }, { symbol: 'U' }, { symbol: 'C' }]);
+    expect(suspendOf(ctx, sorcery.id)).toBeDefined();
+    p(ctx, 'P1').noncreatureSpellsCastThisTurn = 1;
+    expect(suspendOf(ctx, sorcery.id)).toBeUndefined();
+    // A creature card is not a noncreature spell: still suspendable.
+    expect(suspendOf(ctx, creature.id)).toBeDefined();
   });
 });

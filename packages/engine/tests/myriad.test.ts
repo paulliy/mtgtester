@@ -60,6 +60,8 @@ const copiesOf = (ctx: GameContext, name: string) =>
 
 interface Snapshot {
   tokens: { tapped: boolean; attacking: string | null | undefined }[];
+  /** Group sizes of the pending "exile the tokens" delayed triggers. */
+  removals: number[];
 }
 
 /**
@@ -73,7 +75,7 @@ function combat(
   accept: (description: string) => boolean = () => true,
 ) {
   const offers: string[] = [];
-  const seen: Snapshot = { tokens: [] };
+  const seen: Snapshot = { tokens: [], removals: [] };
   pump(
     runCombatAndExtraCombats(ctx),
     (decision) => {
@@ -86,6 +88,12 @@ function combat(
           tapped: token.tapped,
           attacking: token.attacking,
         }));
+      if (current.length > 0)
+        seen.removals = ctx.state.delayedTriggers.flatMap((trigger) =>
+          trigger.ability.effects.flatMap((effect) =>
+            effect.op === 'removeCreatedObjects' ? [effect.objectIds.length] : [],
+          ),
+        );
       if (decision.presentationBlockDeclaration !== undefined) return declareNoBlocks(decision);
       const myriad = decision.options.findIndex((option) => option.type === 'myriadCopy');
       if (myriad >= 0) {
@@ -125,6 +133,9 @@ describe('myriad', () => {
     const ctx = pod('myriad-positive');
     const self = spawn(ctx, 'P1', patrol);
     self.enteredTurnNumber = 1;
+    // Potential blockers, so the other defenders get a block declaration while the copies exist.
+    spawn(ctx, 'P3', bear());
+    spawn(ctx, 'P4', bear());
     const { offers, seen } = combat(ctx, self.id, patrol.name);
     // The defending player P2 gets no offer; P3 and P4 each get one.
     expect(offers).toEqual(['Create a copy attacking P3', 'Create a copy attacking P4']);
@@ -142,7 +153,10 @@ describe('myriad', () => {
     const ctx = pod('myriad-exile');
     const self = spawn(ctx, 'P1', patrol);
     self.enteredTurnNumber = 1;
-    combat(ctx, self.id, patrol.name);
+    spawn(ctx, 'P3', bear());
+    const { seen } = combat(ctx, self.id, patrol.name);
+    // One "exile the tokens" trigger for both copies (CR 702.116a), not one per token.
+    expect(seen.removals).toEqual([2]);
     expect(copiesOf(ctx, patrol.name)).toHaveLength(0);
     expect(ctx.state.battlefield).toContain(self);
   });
@@ -164,6 +178,8 @@ describe('myriad', () => {
     const ctx = pod('myriad-twice');
     const self = spawn(ctx, 'P1', scurry);
     self.enteredTurnNumber = 1;
+    spawn(ctx, 'P3', bear());
+    spawn(ctx, 'P4', bear());
     const { offers, seen } = combat(ctx, self.id, scurry.name);
     expect(offers).toHaveLength(4);
     expect(seen.tokens.filter((token) => token.attacking === 'P3')).toHaveLength(2);

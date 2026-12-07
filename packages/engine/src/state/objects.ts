@@ -3679,6 +3679,7 @@ export function stackAbilitySnapshot(entry: EngineStackObject): StackAbilitySnap
     ...(entry.triggerObjectCardId === undefined
       ? {}
       : { triggerObjectCardId: entry.triggerObjectCardId }),
+    ...(entry.ninjutsu === undefined ? {} : { ninjutsu: { ...entry.ninjutsu } }),
   };
 }
 

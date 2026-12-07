@@ -448,6 +448,8 @@ export interface StackAbilitySnapshot {
   /** The original's event facts, carried unchanged (CR 707.10). */
   triggerScope?: import('./value').TriggerScope;
   triggerObjectCardId?: string;
+  /** A ninjutsu ability's revealed card and defender, which a copy resolves with too (CR 707.10). */
+  ninjutsu?: { cardObjectId: string; defenderId: string; planeswalkerId: string | null };
 }
 
 /** What a target slot may point at. Slot options are computed at cast/announcement time. */
@@ -1212,6 +1214,13 @@ export type Effect =
    * triggers `suspendPlay`.
    */
   | { op: 'suspendRemoveTimeCounter' }
+  /**
+   * A delayed "sacrifice them" / "exile the tokens" for a group of tokens one effect created
+   * (mobilize, myriad): one trigger for the whole group, acting on the members still on the
+   * battlefield as the same objects, all at once. A sacrifice skips any member its controller no
+   * longer controls (CR 701.21a). Engine-built only.
+   */
+  | { op: 'removeCreatedObjects'; objectIds: string[]; how: 'sacrifice' | 'exile' }
   /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.

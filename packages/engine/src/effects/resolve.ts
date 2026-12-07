@@ -196,6 +196,38 @@ import type {
 } from '../state/types';
 
 /**
+ * One delayed trigger that sacrifices or exiles a group of tokens one effect created (mobilize's
+ * "Sacrifice them at the beginning of the next end step", myriad's "exile the tokens at end of
+ * combat"): a single stack object for the group, as printed.
+ */
+function pushGroupRemoval(
+  ctx: GameContext,
+  source: EffectSource,
+  controllerId: PlayerId,
+  tokens: readonly EnginePermanent[],
+  how: 'sacrifice' | 'exile',
+  when: 'endStep' | 'endOfCombat',
+): void {
+  ctx.state.delayedTriggers.push({
+    id: `dt-${ctx.state.nextObjectNum++}`,
+    sourceCardId: source.cardId,
+    sourceOracleId: source.oracleId,
+    controllerId,
+    when,
+    expiry: 'endStep',
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'removeCreatedObjects', objectIds: tokens.map((token) => token.id), how }],
+      description:
+        how === 'sacrifice'
+          ? 'Sacrifice the tokens at the beginning of the next end step'
+          : 'Exile the tokens at end of combat',
+    },
+  });
+}
+
+/**
  * The cards a mill of `count` takes: fixed before any of them moves (CR 701.17a), so a card that
  * shuffles itself back instead (Darksteel Colossus) does not change which cards the rest take.
  */
@@ -3993,6 +4025,26 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'removeCreatedObjects': {
+        // The same objects only (CR 400.7), all at once; a sacrifice only of what the
+        // trigger's controller still controls (CR 701.21a).
+        const members = effect.objectIds.flatMap((id) => {
+          const live = ctx.state.battlefield.find((permanent) => permanent.id === id);
+          return live === undefined ||
+            (effect.how === 'sacrifice' && live.controllerId !== controller.id)
+            ? []
+            : [live];
+        });
+        if (members.length > 0)
+          yield* moveObjects(
+            ctx,
+            members,
+            effect.how === 'sacrifice'
+              ? { zone: 'graveyard', reason: 'sacrifice' }
+              : { zone: 'exile' },
+          );
+        break;
+      }
       case 'sacrifice': {
         const t = ref(effect.target);
         const perm = t === null ? undefined : findPermanent(ctx, t);
@@ -7010,25 +7062,10 @@ function* executeAbilityEffects(
               playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
             }
           }
-          if (effect.sacrificeAt === 'endStep') {
-            ctx.state.delayedTriggers.push({
-              id: `dt-${ctx.state.nextObjectNum++}`,
-              sourceCardId: source.cardId,
-              sourceOracleId: source.oracleId,
-              controllerId: owner.id,
-              targetId: token.cardId,
-              when: 'endStep',
-              expiry: 'endStep',
-              ability: {
-                kind: 'triggered',
-                targets: [],
-                effects: [{ op: 'sacrifice', target: 'triggerObject' }],
-                description: 'Sacrifice the token at the beginning of the next end step',
-              },
-            });
-          }
           created.push(token);
         }
+        if (effect.sacrificeAt === 'endStep' && created.length > 0)
+          pushGroupRemoval(ctx, source, owner.id, created, 'sacrifice', 'endStep');
         if (created.length > 0) {
           queueTriggersForEvent(
             ctx,
@@ -7285,6 +7322,7 @@ function* executeAbilityEffects(
             defendingId === null
           )
             break;
+          const myriadCopies: EnginePermanent[] = [];
           for (const opponent of opponentsOf(ctx, controller.id)) {
             if (opponent.id === defendingId || opponent.hasLost) continue;
             const offer = yield {
@@ -7314,23 +7352,13 @@ function* executeAbilityEffects(
                 combat.defendingPlayers.push(choice.defenderId);
                 playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
               }
-              ctx.state.delayedTriggers.push({
-                id: `dt-${ctx.state.nextObjectNum++}`,
-                sourceCardId: source.cardId,
-                sourceOracleId: source.oracleId,
-                controllerId: controller.id,
-                targetId: token.cardId,
-                when: 'endOfCombat',
-                expiry: 'endStep',
-                ability: {
-                  kind: 'triggered',
-                  targets: [],
-                  effects: [{ op: 'exile', target: 'triggerObject' }],
-                  description: 'Myriad — exile the token at end of combat',
-                },
-              });
+              myriadCopies.push(token);
             }
           }
+          // "If one or more tokens are created this way, exile the tokens at end of combat": one
+          // delayed trigger for every copy this instance made (CR 702.116a).
+          if (myriadCopies.length > 0)
+            pushGroupRemoval(ctx, source, controller.id, myriadCopies, 'exile', 'endOfCombat');
           break;
         }
         if (copyOptions.eachOpponent === true) {

@@ -196,6 +196,15 @@ export function queueAbilityCopy(
     ...(original.triggerObjectCardId === undefined
       ? {}
       : { triggerObjectCardId: original.triggerObjectCardId }),
+    ...(original.ninjutsu === undefined
+      ? {}
+      : {
+          ninjutsu: {
+            cardObjectId: original.ninjutsu.cardObjectId as ObjectId,
+            defenderId: original.ninjutsu.defenderId as PlayerId,
+            planeswalkerId: original.ninjutsu.planeswalkerId as ObjectId | null,
+          },
+        }),
     isCommanderCast: false,
   };
   ctx.state.stack.push(copy);
