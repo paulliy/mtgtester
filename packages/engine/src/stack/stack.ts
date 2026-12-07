@@ -193,6 +193,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
           ...(top.sourceDamageKeywords !== undefined
             ? { lastKnownDamageKeywords: top.sourceDamageKeywords }
             : {}),
+          ...(top.ninjutsu === undefined ? {} : { ninjutsu: top.ninjutsu }),
         },
         top.ability,
         top.targets,
@@ -274,6 +275,18 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       delete moved.isCardCopy;
     }
     if (moved !== null && moved.zone === 'battlefield') applyDash(ctx, spell, moved);
+    if (spell.suspendHaste === true && moved && moved.zone === 'battlefield') {
+      ctx.state.effects.push({
+        id: `eff-${ctx.state.nextObjectNum++}`,
+        sourceId: spell.sourceCardId,
+        description: `${moved.name} has haste (suspend)`,
+        targetCardIds: [moved.cardId],
+        kind: 'grantKeyword',
+        keyword: 'haste',
+        duration: 'permanent',
+        timestamp: ctx.state.nextTimestamp++,
+      });
+    }
     if (spell.grantHasteOnResolution && moved && moved.zone === 'battlefield') {
       ctx.state.effects.push({
         id: `eff-${ctx.state.nextObjectNum++}`,

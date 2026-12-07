@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "9a20bd630fe96086e2a2f16f5d0a5424927753b007fc598ee778d7bcb6e8387f",
+      "card": {
+        "oracleId": "cdd1a043-bd47-4197-be26-e2f7d3f1d209",
+        "scryfallId": "4df7b253-6107-47d6-b650-cb4d3e0aec6b",
+        "name": "Dalkovan Packbeasts",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Ox",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ox"
+        ],
+        "oracleText": "Vigilance\nMobilize 3 (Whenever this creature attacks, create three tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "94fc2488e8fb3b77e6c7276498c2160ee026a13ff34219b1daf4289f84bc8708",
+      "card": {
+        "oracleId": "158d0272-a850-4399-8afa-d0caa143c3cb",
+        "scryfallId": "d5397366-151f-46b0-b9b2-fa4d5bd892d8",
+        "name": "Avenger of the Fallen",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Deathtouch\nMobilize X, where X is the number of creature cards in your graveyard. (Whenever this creature attacks, create X tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mobilize",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bc0752752326275d0adb40f16d6e4979c130be863090007671f4162232a67a58",
+      "card": {
+        "oracleId": "b12cbda1-ac09-49eb-96b3-a4df27bc37ea",
+        "scryfallId": "ec3de5f4-bb55-4ab9-995f-f3e0dc22c1bb",
+        "name": "Voice of Victory",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Bard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Bard"
+        ],
+        "oracleText": "Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\nYour opponents can't cast spells during your turn.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2e373ed6083f31a4c6280cc00a5baa46dd53bed0f0f1b354668145a791e79b2",
+      "card": {
+        "oracleId": "449db6bf-d766-4d09-a7bd-9c45b3d4c4c3",
+        "scryfallId": "78bf36bc-6702-4c5d-b52d-ab7217cc8787",
+        "name": "Bone-Cairn Butcher",
+        "manaCost": "{1}{R}{W}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\nAttacking tokens you control have deathtouch.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4a07a4b65a685f7311d7334472168f0f118b5729652d07812ddd63cc9265ef10",
+      "card": {
+        "oracleId": "4aff2f31-619f-406e-b2c9-a2c733c04bc4",
+        "scryfallId": "a4a4e985-facd-47e6-b680-3023c82c2957",
+        "name": "Venerated Stormsinger",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Orc Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Orc",
+          "Cleric"
+        ],
+        "oracleText": "Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\nWhenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b25164f63206330e234eae8727e8098cfbd25125ebcbf73e62f5f79d8481075",
+      "card": {
+        "oracleId": "8676e917-17dd-4047-99c4-402f2e909e16",
+        "scryfallId": "66940466-8e9d-4a85-bfb0-e92189b7a121",
+        "name": "Shock Brigade",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Soldier"
+        ],
+        "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace",
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5d65ee17eea87d94a41044468ec7854dec873d18294f00a98ada559f7ea260e6",
+      "card": {
+        "oracleId": "d6fdfd94-cef5-482c-83ed-11c5ba40abe9",
+        "scryfallId": "a1aa3501-5738-4063-a7f4-51d2600b0041",
+        "name": "Zurgo's Vanguard",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dog Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dog",
+          "Soldier"
+        ],
+        "oracleText": "Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\nZurgo's Vanguard's power is equal to the number of creatures you control.",
+        "power": "*",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "94196ed4539514eaf598444718424d3ca283a18f0b28331cc14c3770da702699",
+      "card": {
+        "oracleId": "36d04190-7ce3-431a-b18e-3a1895ec6fc7",
+        "scryfallId": "648debd9-d4cf-4788-8882-f1601a3d87f5",
+        "name": "Nightblade Brigade",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Goblin Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Soldier"
+        ],
+        "oracleText": "Deathtouch\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil",
+          "Mobilize",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05c9867807e8cb090f7a45b30a1fe1e371b5c5f040184a70f083063dcdf61a01",
+      "card": {
+        "oracleId": "7875c063-19c3-4e6e-81d8-1a378a4e16e5",
+        "scryfallId": "0200a8c5-3293-48d0-a523-ba148680f588",
+        "name": "Dragonback Lancer",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Flying\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Mobilize"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

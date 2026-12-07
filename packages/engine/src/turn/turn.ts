@@ -21,7 +21,12 @@ import {
   expireRegenerationShields,
   playerById,
 } from '../state/objects';
-import { gatherRuleStatics, hasNoMaximumHandSize, triggersOf } from '../state/queries';
+import {
+  gatherRuleStatics,
+  getDefByOracleId,
+  hasNoMaximumHandSize,
+  triggersOf,
+} from '../state/queries';
 import type { EffectExpiry, EngineCardObject, ExtraCombat, GameContext } from '../state/types';
 import { allOf, ofType, YOURS } from '../cards/selector';
 import { emptyManaPools, runPrioritySequence } from './priority';
@@ -326,6 +331,33 @@ export function queueStepTriggers(
 }
 
 /**
+ * Suspend's first triggered ability (CR 702.62a) functions from exile: "At the beginning of your
+ * upkeep, if this card is suspended, remove a time counter from it." Each suspended card the
+ * active player owns triggers; the intervening-if is checked again as it resolves.
+ */
+export function queueSuspendUpkeepTriggers(ctx: GameContext): void {
+  const apId = ctx.state.currentTurnPlayer;
+  for (const card of ctx.state.exile) {
+    if (card.ownerId !== apId || (card.timeCounters ?? 0) <= 0) continue;
+    if (getDefByOracleId(ctx, card.oracleId, card.name).suspend === undefined) continue;
+    ctx.state.pendingTriggers.push({
+      controllerId: apId,
+      sourceCardId: card.cardId,
+      sourceOracleId: card.oracleId,
+      sourceName: card.name,
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [{ op: 'suspendRemoveTimeCounter' }],
+        description: 'Suspend — remove a time counter',
+      },
+      scope: { triggerObjectId: card.id },
+    });
+    debug(ctx, 'stack', `suspend upkeep trigger queued: ${card.name}`);
+  }
+}
+
+/**
  * CR 725.2: the monarch designation carries an inherent triggered ability — "At the beginning of
  * the monarch's end step, that player draws a card." It uses the stack like any other trigger, so
  * it is queued alongside the step's other beginning-of-end-step triggers rather than drawn inline.
@@ -530,6 +562,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   }
   setStep(ctx, 'upkeep');
   queueStepTriggers(ctx, 'upkeep');
+  queueSuspendUpkeepTriggers(ctx);
   yield* runPrioritySequence(ctx);
   emptyManaPools(ctx);
 

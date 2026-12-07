@@ -1200,6 +1200,23 @@ export type Effect =
   /** As above, into hands: `scope: 'all'` returns each card to its owner's hand. */
   | { op: 'graveyardToHandEach'; filter: Selector; scope?: 'you' | 'all' }
   | { op: 'unearth' }
+  /**
+   * Ninjutsu's effect (CR 702.49a): "Put this card onto the battlefield from your hand tapped and
+   * attacking", attacking what the returned creature attacked (CR 702.49c). Reads the hand object
+   * and defender the cost recorded on the stack entry (`EngineStackObject.ninjutsu`).
+   */
+  | { op: 'ninjutsu' }
+  /**
+   * Suspend's upkeep trigger (CR 702.62a): "if this card is suspended, remove a time counter
+   * from it", on the exiled card named by the trigger's `triggerObjectId`. Removing the last one
+   * triggers `suspendPlay`.
+   */
+  | { op: 'suspendRemoveTimeCounter' }
+  /**
+   * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
+   * its mana cost if able"; a creature spell cast this way gains haste.
+   */
+  | { op: 'suspendPlay' }
   | { op: 'grantUnearthToArtifactCreaturesInGraveyard'; cost: ParsedManaCost }
   | { op: 'exileSource' }
   | { op: 'draw'; count: Value; player?: 'controller' | 'eventPlayer' }
@@ -1491,6 +1508,8 @@ export type Effect =
       player?: 'eventPlayer';
       defender?: 'attackedPlayer';
       untapped?: true;
+      /** "Sacrifice them at the beginning of the next end step" (mobilize, CR 702.181a). */
+      sacrificeAt?: 'endStep';
     }
   /** Create one token already attached to an announced permanent target. */
   | { op: 'createAttachedToken'; spec: TokenSpec; target: EffectRef }

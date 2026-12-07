@@ -118,7 +118,7 @@ import {
   whenEnters,
   whenPermanent,
 } from './templates';
-import { SOLDIER_1_1, TREASURE } from './tokens';
+import { SOLDIER_1_1, TREASURE, WARRIOR_1_1_RED } from './tokens';
 // Use the explicit module path so the registry imported by authored override modules and the
 // interpreter share one module instance under Bun/TypeScript path resolution.
 import { applyOverride, getOverride } from './overrides/index';
@@ -3360,6 +3360,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let castFromGraveyard = false;
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
   let morphCost: ParsedManaCost | undefined;
+  let foretellCost: ParsedManaCost | undefined;
+  let suspend: { timeCounters: number; cost: ParsedManaCost } | undefined;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let doesntUntapDuringUntapStep = false;
@@ -4139,6 +4141,93 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
               of: [{ kind: 'yourTurn' }, { kind: 'duringStep', step: 'declareBlockers' }],
             },
             description: `Sneak ${m[1]!.toUpperCase()} — return an unblocked attacker you control`,
+          });
+          continue;
+        }
+      }
+    }
+    // Foretell [cost] (CR 702.143a): the foretell special action (pay {2}, exile it from your hand
+    // face down during your turn) and the right to cast it on a later turn for this cost.
+    {
+      const m = lower.match(/^foretell ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (m !== null && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          foretellCost = cost.cost;
+          continue;
+        }
+      }
+    }
+    // Suspend N—[cost] (CR 702.62a): exile it from your hand with N time counters as a special
+    // action, remove one at the beginning of each of your upkeeps, and play it for free when the
+    // last is removed. The upkeep and last-counter triggers are inherent to suspended cards in
+    // exile (`queueSuspendUpkeepTriggers`), so the definition carries only the action's terms.
+    {
+      const m = lower.match(
+        /^suspend (\w+)\s*[\u2014\u2013-]\s*((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/,
+      );
+      const n = m === null ? null : parseAmount(m[1] as string);
+      if (m !== null && n !== null && n > 0 && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[2] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          suspend = { timeCounters: n, cost: cost.cost };
+          continue;
+        }
+      }
+    }
+    // Mobilize N (CR 702.181a): "Whenever this creature attacks, create N tapped and attacking
+    // 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step."
+    // Each token's controller chooses what it attacks as it enters (CR 508.4).
+    {
+      const m = lower.match(/^mobilize (?:x, where x is (.+?)|(\w+))(?:\s*\(.*\))?\.?$/);
+      const fixed = m === null || m[2] === undefined ? null : parseAmount(m[2]);
+      const count: Value | null =
+        m === null
+          ? null
+          : m[1] !== undefined
+            ? parseDynamicCountValue(m[1], card)
+            : fixed !== null && fixed > 0
+              ? constant(fixed)
+              : null;
+      if (m !== null && count !== null && card.types.includes('Creature')) {
+        triggers.push({
+          kind: 'triggered',
+          trigger: { when: 'attacks', subject: { kind: 'self' } },
+          optional: false,
+          targets: [],
+          effects: [
+            {
+              op: 'createTokenAttacking',
+              spec: WARRIOR_1_1_RED,
+              count,
+              sacrificeAt: 'endStep',
+            },
+          ],
+          description: line,
+        });
+        continue;
+      }
+    }
+    // Ninjutsu [cost] (CR 702.49a): "[Cost], Reveal this card from your hand, Return an unblocked
+    // attacking creature you control to its owner's hand: Put this card onto the battlefield from
+    // your hand tapped and attacking." The return is a cost, so the ability resolves even if
+    // nothing else is left in combat; the card enters attacking what the returned creature
+    // attacked (CR 702.49c). Commander ninjutsu (from the command zone) stays unparsed.
+    {
+      const m = lower.match(/^ninjutsu ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (m !== null && card.types.includes('Creature')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          activatedAbilities.push({
+            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'returnUnblockedAttacker' }],
+            timing: 'any',
+            zone: 'hand',
+            ability: {
+              kind: 'activated',
+              targets: [],
+              effects: [{ op: 'ninjutsu' }],
+              description: `Ninjutsu ${m[1]!.toUpperCase()}`,
+            },
           });
           continue;
         }
@@ -5185,6 +5274,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(ravenous ? { ravenous: true as const } : {}),
       ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),
       ...(morphCost !== undefined ? { morphCost } : {}),
+      ...(foretellCost !== undefined ? { foretellCost } : {}),
+      ...(suspend !== undefined ? { suspend } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
