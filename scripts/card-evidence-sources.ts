@@ -557,6 +557,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/spell-faces.ts',
   'packages/engine/src/stack/copy.ts',
   'packages/engine/src/state/phasing.ts',
+  'packages/engine/src/state/ring.ts',
   'packages/engine/tests/fixtures/target-untap-oracle.json',
   'packages/server/src/cards/target-untap-scenarios.ts',
   'packages/engine/src/cards/cost-contracts.ts',
