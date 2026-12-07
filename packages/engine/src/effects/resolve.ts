@@ -116,6 +116,7 @@ import type { SpellPaymentChoice } from '../mana/spell-payment';
 import { addMana, removeMana, selectEntriesToSpend } from '../mana/pool';
 import type { GainControlIRDuration, ManaEntry, PaymentPurpose } from '../cards/ability';
 import { debug, emit } from '../log/log';
+import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
 import { chooseCard, type ChooseCardSpec } from './choose';
 import { applyDamageModifiers, chooseDamageSource } from './damage-modifiers';
@@ -8529,6 +8530,9 @@ function* executeAbilityEffects(
         ctx.state.monarchPlayerId = controller.id;
         emit(ctx, 'monarch', { player: controller.id }, controller.id);
         break;
+      case 'ringTemptsYou':
+        yield* ringTemptsPlayer(ctx, controller, source.name);
+        break;
       case 'rotateSourceAtUpkeep': {
         const permanent = sourcePermanent();
         const player = ctx.state.players.find(
@@ -11155,6 +11159,71 @@ function* copySpellOnStack(
     controllerId,
   );
   return copy;
+}
+
+/**
+ * "The Ring tempts you" (CR 701.54): the emblem first if the player has none (701.54c), then the
+ * choice of a creature they control to be their Ring-bearer (701.54a). Choosing the same creature
+ * again is allowed; a player with no creature is still tempted (701.54d).
+ */
+function* ringTemptsPlayer(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  sourceName: string,
+): GameGen<void> {
+  if (player.hasLost) return;
+  if (!player.emblems.some((emblem) => emblem.name === THE_RING))
+    player.emblems.push({
+      id: `emblem-${ctx.state.nextObjectNum++}`,
+      name: THE_RING,
+      controllerId: player.id,
+      abilities: [],
+    });
+  player.ringTemptations = (player.ringTemptations ?? 0) + 1;
+  const creatures = ctx.state.battlefield
+    .filter(
+      (perm) =>
+        perm.controllerId === player.id &&
+        computeCharacteristics(ctx, perm).types.includes('Creature'),
+    )
+    // The current Ring-bearer first, then the biggest: the default keeps the Ring where it is.
+    .sort(
+      (a, b) =>
+        Number(isRingBearer(b)) - Number(isRingBearer(a)) ||
+        effectivePT(ctx, b).power - effectivePT(ctx, a).power,
+    );
+  let bearer: EnginePermanent | undefined = creatures[0];
+  if (creatures.length > 1) {
+    const choice = yield {
+      decisionType: 'general',
+      player: player.id,
+      prompt: `${sourceName}: the Ring tempts you. Choose your Ring-bearer.`,
+      options: creatures.map((perm) =>
+        cardOption(ctx, perm, {
+          type: 'chooseOption',
+          description: `Make ${perm.name} your Ring-bearer`,
+          verb: 'Choose',
+          controller: player.id,
+        }),
+      ),
+    };
+    bearer = creatures[choice.index];
+  }
+  if (bearer !== undefined) {
+    for (const perm of ctx.state.battlefield)
+      if (perm.ringBearer === player.id && perm !== bearer) delete perm.ringBearer;
+    bearer.ringBearer = player.id;
+  }
+  emit(
+    ctx,
+    'ringTempts',
+    {
+      player: player.id,
+      times: player.ringTemptations,
+      ...(bearer === undefined ? {} : { ringBearer: bearer.name, ringBearerCardId: bearer.cardId }),
+    },
+    player.id,
+  );
 }
 
 /**

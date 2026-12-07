@@ -399,6 +399,14 @@ function addEffect(
       );
       return null;
     }
+    case 'ringTemptsYou': {
+      // The Ring tempts P1 once (CR 701.54): one event, counting P1's first temptation.
+      draft.expect.push({
+        event: { type: 'ringTempts', payload: '"player":"P1","times":1', count: 1 },
+      });
+      draft.outcome.push('the Ring tempts P1 for the first time');
+      return null;
+    }
     case 'gainEnergy': {
       const n = amountOf(e['amount'] as Value);
       if (n === null) return 'energy of a non-constant amount';

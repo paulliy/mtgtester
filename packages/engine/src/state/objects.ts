@@ -490,6 +490,8 @@ function applyControllerTransition(
   perm.controllerId = controllerId;
   if (!transition) return;
   perm.summoningSick = true;
+  // Another player gaining control ends the Ring-bearer designation (CR 701.54a).
+  delete perm.ringBearer;
   retainAttackDefender(perm);
   perm.attacking = null;
   perm.attackingPlaneswalker = null;

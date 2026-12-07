@@ -260,6 +260,12 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    */
   bestowed?: boolean;
   /**
+   * The player whose Ring-bearer this is (CR 701.54a). Not copiable (701.54b); it ends when that
+   * player chooses another Ring-bearer or another player gains control of it. A designation only
+   * counts while that player controls it (701.54e).
+   */
+  ringBearer?: PlayerId;
+  /**
    * Animate Dead's enchant swap: once its enters trigger resolves, it enchants only the creature
    * put onto the battlefield with it (that object's id), or nothing (`null`) if none was.
    */
@@ -642,6 +648,8 @@ export interface EnginePlayerState extends PlayerState {
   additionalLandPlays?: { turn: number; count: number };
   /** "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon). */
   noMaximumHandSizeForRestOfGame?: true;
+  /** How many times the Ring has tempted this player (CR 701.54c); absent before the first. */
+  ringTemptations?: number;
   /**
    * Cards this player saw in another player's hand with "look at target player's hand"
    * (CR 402.3). An entry stays true only while that owner's hand still holds that object id:

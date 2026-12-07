@@ -2066,6 +2066,11 @@ export type Effect =
   | { op: 'extraCombatPhase'; additionalMain?: true; untapYourCreatures?: true }
   /** Make the ability's controller the monarch (CR  monarch). */
   | { op: 'becomeMonarch' }
+  /**
+   * "The Ring tempts you" (CR 701.54): the controller gets The Ring emblem if they have none, the
+   * Ring's temptation count goes up, and they choose a creature they control as their Ring-bearer.
+   */
+  | { op: 'ringTemptsYou' }
   | { op: 'druidPurification' }
   | { op: 'attackingCreaturesToOwnerLibraries' }
   /** The active player gains this exact source, untaps it, puts a counter and grants haste. */
