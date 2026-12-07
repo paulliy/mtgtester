@@ -3143,6 +3143,7 @@
           "add": {
             "kind": "chosenColorIfProduced"
           },
+          "anyManaAbility": true,
           "kind": "manaActivationRider",
           "source": {
             "kind": "allOf",
@@ -91836,6 +91837,7 @@
           "add": {
             "kind": "chosenColorIfProduced"
           },
+          "anyManaAbility": true,
           "kind": "manaActivationRider",
           "source": {
             "kind": "allOf",

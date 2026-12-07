@@ -36,6 +36,7 @@ import { isPermanentCard, PERMANENT_CARD_TYPES } from '../cards/definition';
 import type { ObjectFacts } from '../cards/source-identity';
 import {
   eventObjectFacts,
+  lastKnownCopiable,
   sourceObjectFacts,
   sourceObjectState,
   targetObjectFacts,
@@ -7254,7 +7255,8 @@ function* executeAbilityEffects(
           const t = ref(effect.ref);
           const live = t === null ? undefined : findPermanent(ctx, t);
           // The referent may have left before this resolved. `'triggerObject'` is not a target
-          // (CR 115.10a), so that is a no-op rather than a fizzle. A trigger that copies ITS OWN
+          // (CR 115.10a), so the ability does not fizzle: it copies the object's last known
+          // copiable values (below). A trigger that copies ITS OWN
           // source ("each opponent creates a copy of it") still copies it with its last known
           // copiable values (CR 608.2h, 707.2): the source's definition at the time it triggered,
           // which for a copy is the copied definition.
@@ -7268,6 +7270,9 @@ function* executeAbilityEffects(
               : undefined;
           original =
             live ??
+            // "A copy of that creature" when it has left: its copiable values as it last existed
+            // (CR 608.2h, 707.2), not nothing. A new object the card became is not it (CR 400.7).
+            (effect.ref === 'triggerObject' ? lastKnownCopiable(ctx, scope) : undefined) ??
             (effect.ref === 'source' && lastKnownSourceDef !== undefined
               ? ({
                   id: source.id ?? source.cardId,
@@ -7449,7 +7454,11 @@ function* executeAbilityEffects(
       }
       case 'becomeCopyOf': {
         const targetId = ref(effect.ref);
-        const target = targetId === null ? undefined : findPermanent(ctx, targetId);
+        // "Becomes a copy of that creature" after it left: its last known copiable values
+        // (CR 608.2h, 707.2), as for a token copy.
+        const target =
+          (targetId === null ? undefined : findPermanent(ctx, targetId)) ??
+          (effect.ref === 'triggerObject' ? lastKnownCopiable(ctx, scope) : undefined);
         const self = ctx.state.battlefield.find(
           (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
         );

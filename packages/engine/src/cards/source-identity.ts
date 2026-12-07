@@ -52,6 +52,99 @@ export interface ObjectFacts extends SourceCastState {
   attachedAuraControllerIds?: string[];
   /** Cards exiled with it (CR 607.2a), so a linked ability still finds them after it leaves. */
   exiledWithIds?: string[];
+  /**
+   * What its copiable values are computed from (CR 707.2), so "create a token that's a copy of
+   * that creature" still copies it after it has left, as it last existed (CR 608.2h).
+   */
+  copiable?: CopiableState;
+}
+
+/**
+ * The fields of a permanent that `copiableDefinition`, `tokenSpecCopying` and `applyCopy` read
+ * from the copied object: its definition (an interned copy definition for a copy), face and
+ * face-down state, and the exceptions of a copy effect applied to it. Counters, attachments and
+ * other continuous effects are not copiable and are not kept.
+ */
+export type CopiableState = Pick<
+  EnginePermanent,
+  | 'id'
+  | 'cardId'
+  | 'ownerId'
+  | 'controllerId'
+  | 'oracleId'
+  | 'name'
+  | 'typeLine'
+  | 'oracleText'
+  | 'manaCost'
+  | 'transformed'
+  | 'isToken'
+> &
+  Partial<
+    Pick<
+      EnginePermanent,
+      | 'face'
+      | 'unlockedDoors'
+      | 'faceDown'
+      | 'copyOriginal'
+      | 'copyImageFace'
+      | 'copyAddTypes'
+      | 'copyAddKeywords'
+      | 'copyAddTriggers'
+      | 'copyRemoveSupertypes'
+      | 'copyAddSupertypes'
+      | 'copyNameOverride'
+    >
+  >;
+
+function copiableStateOf(permanent: EnginePermanent): CopiableState {
+  const state: CopiableState = {
+    id: permanent.id,
+    cardId: permanent.cardId,
+    ownerId: permanent.ownerId,
+    controllerId: permanent.controllerId,
+    oracleId: permanent.oracleId,
+    name: permanent.name,
+    typeLine: permanent.typeLine,
+    oracleText: permanent.oracleText,
+    manaCost: permanent.manaCost,
+    transformed: permanent.transformed,
+    isToken: permanent.isToken,
+  };
+  if (permanent.face !== undefined) state.face = permanent.face;
+  if (permanent.unlockedDoors !== undefined) state.unlockedDoors = [...permanent.unlockedDoors];
+  if (permanent.faceDown !== undefined) state.faceDown = permanent.faceDown;
+  if (permanent.copyOriginal !== undefined) state.copyOriginal = { ...permanent.copyOriginal };
+  if (permanent.copyImageFace !== undefined) state.copyImageFace = permanent.copyImageFace;
+  if (permanent.copyAddTypes !== undefined) state.copyAddTypes = [...permanent.copyAddTypes];
+  if (permanent.copyAddKeywords !== undefined)
+    state.copyAddKeywords = [...permanent.copyAddKeywords];
+  if (permanent.copyAddTriggers !== undefined)
+    state.copyAddTriggers = [...permanent.copyAddTriggers];
+  if (permanent.copyRemoveSupertypes !== undefined)
+    state.copyRemoveSupertypes = [...permanent.copyRemoveSupertypes];
+  if (permanent.copyAddSupertypes !== undefined)
+    state.copyAddSupertypes = [...permanent.copyAddSupertypes];
+  if (permanent.copyNameOverride !== undefined) state.copyNameOverride = permanent.copyNameOverride;
+  return state;
+}
+
+/**
+ * The event object as it last existed, for copying (CR 608.2h, 707.2): the copiable fields of
+ * that exact object, never a new object the same card became (CR 400.7). A stand-in permanent
+ * that only the copy readers may see; undefined when nothing was recorded.
+ */
+export function lastKnownCopiable(
+  ctx: GameContext,
+  scope: ValueScope,
+): EnginePermanent | undefined {
+  const copiable = eventObjectFacts(ctx, scope)?.copiable;
+  if (copiable === undefined) return undefined;
+  return {
+    ...copiable,
+    counters: {},
+    attachedTo: null,
+    tapped: false,
+  } as unknown as EnginePermanent;
 }
 
 export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent): ObjectFacts {
@@ -109,6 +202,7 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     announcedX: permanent.announcedX ?? 0,
     escaped: permanent.escaped === true,
     ...(attachedAuraControllerIds.length === 0 ? {} : { attachedAuraControllerIds }),
+    copiable: copiableStateOf(permanent),
   };
 }
 
