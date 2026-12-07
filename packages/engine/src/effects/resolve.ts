@@ -7010,6 +7010,23 @@ function* executeAbilityEffects(
               playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
             }
           }
+          if (effect.sacrificeAt === 'endStep') {
+            ctx.state.delayedTriggers.push({
+              id: `dt-${ctx.state.nextObjectNum++}`,
+              sourceCardId: source.cardId,
+              sourceOracleId: source.oracleId,
+              controllerId: owner.id,
+              targetId: token.cardId,
+              when: 'endStep',
+              expiry: 'endStep',
+              ability: {
+                kind: 'triggered',
+                targets: [],
+                effects: [{ op: 'sacrifice', target: 'triggerObject' }],
+                description: 'Sacrifice the token at the beginning of the next end step',
+              },
+            });
+          }
           created.push(token);
         }
         if (created.length > 0) {

@@ -1508,6 +1508,8 @@ export type Effect =
       player?: 'eventPlayer';
       defender?: 'attackedPlayer';
       untapped?: true;
+      /** "Sacrifice them at the beginning of the next end step" (mobilize, CR 702.181a). */
+      sacrificeAt?: 'endStep';
     }
   /** Create one token already attached to an announced permanent target. */
   | { op: 'createAttachedToken'; spec: TokenSpec; target: EffectRef }

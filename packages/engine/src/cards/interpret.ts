@@ -118,7 +118,7 @@ import {
   whenEnters,
   whenPermanent,
 } from './templates';
-import { SOLDIER_1_1, TREASURE } from './tokens';
+import { SOLDIER_1_1, TREASURE, WARRIOR_1_1_RED } from './tokens';
 // Use the explicit module path so the registry imported by authored override modules and the
 // interpreter share one module instance under Bun/TypeScript path resolution.
 import { applyOverride, getOverride } from './overrides/index';
@@ -4173,6 +4173,39 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           suspend = { timeCounters: n, cost: cost.cost };
           continue;
         }
+      }
+    }
+    // Mobilize N (CR 702.181a): "Whenever this creature attacks, create N tapped and attacking
+    // 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step."
+    // Each token's controller chooses what it attacks as it enters (CR 508.4).
+    {
+      const m = lower.match(/^mobilize (?:x, where x is (.+?)|(\w+))(?:\s*\(.*\))?\.?$/);
+      const fixed = m === null || m[2] === undefined ? null : parseAmount(m[2]);
+      const count: Value | null =
+        m === null
+          ? null
+          : m[1] !== undefined
+            ? parseDynamicCountValue(m[1], card)
+            : fixed !== null && fixed > 0
+              ? constant(fixed)
+              : null;
+      if (m !== null && count !== null && card.types.includes('Creature')) {
+        triggers.push({
+          kind: 'triggered',
+          trigger: { when: 'attacks', subject: { kind: 'self' } },
+          optional: false,
+          targets: [],
+          effects: [
+            {
+              op: 'createTokenAttacking',
+              spec: WARRIOR_1_1_RED,
+              count,
+              sacrificeAt: 'endStep',
+            },
+          ],
+          description: line,
+        });
+        continue;
       }
     }
     // Ninjutsu [cost] (CR 702.49a): "[Cost], Reveal this card from your hand, Return an unblocked
