@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "77d97742ea0180ab025579ba46d7592f607869483af3d968cc25142eefc0d977",
+      "card": {
+        "oracleId": "7d9fc9e7-d80b-49c3-871c-ed25b3059ae8",
+        "scryfallId": "0f020359-5ad1-43c4-8588-172be635cccc",
+        "name": "Impulsive Pilferer",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Pirate",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Pirate"
+        ],
+        "oracleText": "When this creature dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEncore {3}{R} ({3}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "453519d4bde64d069dd35d83cf79c27b858ccc23b069f65ce244431cdc8bf16f",
+      "card": {
+        "oracleId": "4f57a320-b6b5-49de-af0a-f2e2649758a7",
+        "scryfallId": "41163f43-7357-4bbc-a1e7-9c8070135c93",
+        "name": "Angel of Indemnity",
+        "manaCost": "{5}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel",
+          "Warrior"
+        ],
+        "oracleText": "Flying, lifelink\nWhen this creature enters, return target permanent card with mana value 4 or less from your graveyard to the battlefield.\nEncore {6}{W}{W} ({6}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink",
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "63e1b0f761002352b2375efda7edf68dc4dfebfe1c832958e7dd4798e8587fcd",
+      "card": {
+        "oracleId": "f8526a36-eb8f-457d-b532-e12b47622cfa",
+        "scryfallId": "b55fcddd-e7c8-4f57-8f49-dd86e2d5fe49",
+        "name": "Phyrexian Triniform",
+        "manaCost": "{9}",
+        "cmc": 9,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Phyrexian Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Golem"
+        ],
+        "oracleText": "When this creature dies, create three 3/3 colorless Phyrexian Golem artifact creature tokens.\nEncore {12} ({12}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "9",
+        "toughness": "9",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "de07902cd225b7f053045e7a7ca3977752309574cae59dd1776997f90925e550",
+      "card": {
+        "oracleId": "bf76ba01-e06f-4451-a4b4-cf548b43eafc",
+        "scryfallId": "97d8fcf4-4606-4560-87da-a3c1a9d8da7e",
+        "name": "Mist Dancer",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nOther Merfolk you control get +1/+0 and have flying.\nEncore {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bd25f84c93f5f6bf7b79627e3fb37e73f5dee50aef863e9ecce44d17f445e912",
+      "card": {
+        "oracleId": "2cf04076-adc4-4831-a3b8-9120d516f204",
+        "scryfallId": "a8eef44d-113c-428f-89e1-821418def041",
+        "name": "Jubilation",
+        "manaCost": "{5}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elemental Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Incarnation"
+        ],
+        "oracleText": "When this creature enters, creatures you control get +2/+2 and gain trample until end of turn.\nEncore {7}{G}{G} ({7}{G}{G}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a566bd5120378e36b16ff9a26d4555732547ea9d11a91afcc9fe9a7248ea3d78",
+      "card": {
+        "oracleId": "88e43e62-8bce-41b3-ac2d-47043fcc7077",
+        "scryfallId": "2dbc775a-ec2b-442f-a817-4108c05d7fab",
+        "name": "Lamentation",
+        "manaCost": "{5}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Elemental Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Incarnation"
+        ],
+        "oracleText": "When this creature enters, destroy target creature an opponent controls. You gain 3 life.\nEncore {6}{B}{B} ({6}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f560bf6b628f49163a752212eec90b49fbd593f1da2e41d83d9e43a09f45e744",
+      "card": {
+        "oracleId": "0ec88e35-191b-411b-9eb0-2dfef7ae4174",
+        "scryfallId": "a930c3f1-9c59-4627-829a-3cefb87ae2f4",
+        "name": "Belonging",
+        "manaCost": "{5}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Elemental Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Incarnation"
+        ],
+        "oracleText": "When this creature enters, create three 1/1 colorless Shapeshifter creature tokens with changeling. (They're every creature type.)\nEncore {6}{W}{W} ({6}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Encore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "822210711902cf257f4a5464125724b5f97029002401f9ecaa86acd2b7b7d60c",
+      "card": {
+        "oracleId": "51b9d8ea-b0df-4a57-804e-6d395e301242",
+        "scryfallId": "1f452927-4d04-4c1d-9d88-19901fd06937",
+        "name": "Elvish Dreadlord",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Elf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Elf"
+        ],
+        "oracleText": "Deathtouch\nWhen this creature dies, non-Elf creatures get -3/-3 until end of turn.\nEncore {5}{B}{B} ({5}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Encore",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

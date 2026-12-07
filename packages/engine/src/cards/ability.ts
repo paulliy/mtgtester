@@ -1044,7 +1044,7 @@ export type Effect =
         countTargets?: Record<number, string[]>;
         divisionAmounts?: Record<string, number>;
         optionalCostCounts?: Partial<
-          Record<'kicker' | 'squad' | 'offspring' | 'replicate', number>
+          Record<'kicker' | 'squad' | 'offspring' | 'replicate' | 'buyback', number>
         >;
         wasKicked?: boolean;
         kicked?: boolean;
@@ -2071,6 +2071,12 @@ export type Effect =
    * Ring's temptation count goes up, and they choose a creature they control as their Ring-bearer.
    */
   | { op: 'ringTemptsYou' }
+  /**
+   * Encore's effect (CR 702.141a): "For each opponent, create a token copy of this card that
+   * attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of
+   * the next end step." The card was exiled as the cost, so the copy reads the printed card.
+   */
+  | { op: 'encore' }
   | { op: 'druidPurification' }
   | { op: 'attackingCreaturesToOwnerLibraries' }
   /** The active player gains this exact source, untaps it, puts a counter and grants haste. */

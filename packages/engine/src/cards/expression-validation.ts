@@ -711,6 +711,7 @@ const effectExpressions = {
   extraCombatPhase: {},
   becomeMonarch: {},
   ringTemptsYou: {},
+  encore: {},
   druidPurification: {},
   attackingCreaturesToOwnerLibraries: {},
   rotateSourceAtUpkeep: {},

@@ -775,6 +775,8 @@ describe('independent selected spell face contracts', () => {
     'Rosethorn Acolyte // Seasonal Ritual',
     // Batch 5's qualified target nouns read "Destroy target tapped creature."
     'Threadbind Clique // Rip the Seams',
+    // The amass sentence grammar reads "Amass Goblins 2."; tests/amass.test.ts casts it.
+    'Great Ugly-Looking Goblin // Clap! Snap!',
   ];
 
   it.each(

@@ -4850,6 +4850,23 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // "Buyback {3}" (CR 702.27a): an optional additional cost; a spell whose buyback was paid goes
+    // to its owner's hand instead of the graveyard as it resolves (`stack/stack.ts`). A non-mana
+    // buyback cost ("Buyback—Discard two cards") stays unmodeled.
+    {
+      const m = lower.match(/^buyback ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
+      if (
+        m &&
+        optionalAdditionalCost === undefined &&
+        (card.types.includes('Instant') || card.types.includes('Sorcery'))
+      ) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          optionalAdditionalCost = { mechanic: 'buyback', cost: cost.cost };
+          continue;
+        }
+      }
+    }
     // "Embalm {W}" / "Eternalize {2}{G}{G}" (CR 702.128a, 702.129a): "{cost}, Exile this card
     // from your graveyard: Create a token that's a copy of it, except it's a white [black] Zombie
     // [4/4 Zombie] ... and has no mana cost. [Activate] only as a sorcery." The exile is a cost,
@@ -4875,6 +4892,29 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
                   ...(eternalize ? { basePower: 4, baseToughness: 4 } : {}),
                 },
               ],
+              description: line,
+            },
+          });
+          continue;
+        }
+      }
+    }
+    // "Encore {5}{B}{B}" (CR 702.141a): "{cost}, Exile this card from your graveyard: For each
+    // opponent, create a token copy that attacks that opponent this turn if able. They gain haste.
+    // Sacrifice them at the beginning of the next end step. Activate only as a sorcery."
+    {
+      const m = lower.match(/^encore ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
+      if (m) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          activatedAbilities.push({
+            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'exileSelfFromGraveyard' }],
+            timing: 'sorcery',
+            zone: 'graveyard',
+            ability: {
+              kind: 'activated',
+              targets: [],
+              effects: [{ op: 'encore' }],
               description: line,
             },
           });

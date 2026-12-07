@@ -300,6 +300,9 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
     }
   } else if (spell.exileOnResolution) {
     yield* moveObject(ctx, card, { zone: 'exile' });
+  } else if ((spell.optionalCostCounts?.buyback ?? 0) > 0) {
+    // Buyback (CR 702.27a): "put this card into your hand as it resolves" — its owner's hand.
+    yield* moveObject(ctx, card, { zone: 'hand' });
   } else if (spell.reboundPending) {
     const moved = yield* moveObject(ctx, card, { zone: 'exile' });
     if (moved !== null && moved.zone === 'exile') {
