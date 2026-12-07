@@ -226,7 +226,14 @@ function pushGroupRemoval(
     ability: {
       kind: 'triggered',
       targets: [],
-      effects: [{ op: 'removeCreatedObjects', objectIds: tokens.map((token) => token.id), how }],
+      // Each token once, however many lists named it.
+      effects: [
+        {
+          op: 'removeCreatedObjects',
+          objectIds: [...new Set(tokens.map((token) => token.id))],
+          how,
+        },
+      ],
       description:
         how === 'sacrifice'
           ? 'Sacrifice the tokens at the beginning of the next end step'
@@ -4036,7 +4043,7 @@ function* executeAbilityEffects(
       case 'removeCreatedObjects': {
         // The same objects only (CR 400.7), all at once; a sacrifice only of what the
         // trigger's controller still controls (CR 701.21a).
-        const members = effect.objectIds.flatMap((id) => {
+        const members = [...new Set(effect.objectIds)].flatMap((id) => {
           const live = ctx.state.battlefield.find((permanent) => permanent.id === id);
           return live === undefined ||
             (effect.how === 'sacrifice' && live.controllerId !== controller.id)
@@ -7392,9 +7399,7 @@ function* executeAbilityEffects(
             }
           }
           // "The tokens": every token the event made, a replacement's addition included.
-          const myriadCopies = [...created, ...tokensCreatedSince(ctx, battlefieldBefore)].filter(
-            (token, index, all) => all.indexOf(token) === index,
-          );
+          const myriadCopies = [...created, ...tokensCreatedSince(ctx, battlefieldBefore)];
           // "If one or more tokens are created this way, exile the tokens at end of combat": one
           // delayed trigger for every copy this instance made (CR 702.116a).
           if (myriadCopies.length > 0)

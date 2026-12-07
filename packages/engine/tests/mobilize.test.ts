@@ -170,6 +170,8 @@ describe('mobilize', () => {
       trigger.ability.effects.some((effect) => effect.op === 'removeCreatedObjects'),
     );
     expect(removal).toHaveLength(1);
+    // Each Warrior is named once, so three die, not six.
+    expect((removal[0]!.ability.effects[0] as { objectIds: string[] }).objectIds).toHaveLength(3);
     // A player can sacrifice only what they control (CR 701.21a).
     const stolen = warriors(ctx)[0]!;
     stolen.controllerId = 'P2';
