@@ -34,6 +34,11 @@ function ringEmblem(ctx: GameContext, playerId: PlayerId): EngineEmblem | undefi
   return player.emblems.find((emblem) => emblem.name === THE_RING);
 }
 
+/** How many times the Ring has tempted `playerId` (CR 701.54c). */
+export function ringTemptationsOf(ctx: GameContext, playerId: PlayerId): number {
+  return ctx.state.players.find((entry) => entry.id === playerId)?.ringTemptations ?? 0;
+}
+
 /** The number of times the Ring has tempted the Ring-bearer's controller, or 0 without one. */
 function temptations(ctx: GameContext, perm: EnginePermanent): number {
   if (!isRingBearer(perm)) return 0;

@@ -70,6 +70,11 @@ export interface PermanentView {
   attacking?: PlayerId;
   /** The planeswalker this creature attacks, when it attacks one. */
   attackingPlaneswalker?: ObjectId;
+  /**
+   * Set on its controller's Ring-bearer (CR 701.54): how many times the Ring has tempted that
+   * player, which says which of The Ring's four abilities apply.
+   */
+  ringBearer?: number;
 }
 
 export interface StackObjectView {

@@ -1,3 +1,4 @@
+import { isRingBearer, ringTemptationsOf } from '../state/ring';
 import { withReadScope } from '../effects/layer-cache';
 /**
  * The spectator projection (brief §10.2) and the minimal action log derived from the event
@@ -124,6 +125,7 @@ function permanentView(ctx: GameContext, perm: EnginePermanent): SpectatorPerman
     scryfallId: scryfallIdOf(ctx, perm.oracleId),
     owner: perm.ownerId,
     ...(ctx.defs.get(perm.oracleId)?.trust === 'provisional' && { provisional: true as const }),
+    ...(isRingBearer(perm) && { ringBearer: ringTemptationsOf(ctx, perm.controllerId) }),
   };
 }
 
@@ -374,6 +376,8 @@ const FACE_DOWN_PERMANENT_FIELDS = {
   boardGroup: 'redact',
   colors: 'redact',
   provisional: 'redact',
+  // Which creature is a Ring-bearer is public, face down or not (CR 701.54).
+  ringBearer: 'keep',
 } satisfies Record<keyof SpectatorPermanent, Disclosure>;
 
 /** Another player's view of a card exiled face down: whose it is, and nothing about it. */
@@ -718,6 +722,14 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
 
     case 'scry':
       return { ...base, text: `scries ${num(p, 'looked') ?? 0}` };
+
+    case 'ringTempts': {
+      const bearer = str(p, 'ringBearer');
+      return {
+        ...base,
+        text: `is tempted by the Ring (${num(p, 'times') ?? 1} time${num(p, 'times') === 1 ? '' : 's'})${bearer === undefined ? '' : `; ${bearer} is the Ring-bearer`}`,
+      };
+    }
 
     case 'surveil':
       return { ...base, text: `surveils ${num(p, 'looked') ?? 0}` };

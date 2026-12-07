@@ -86,6 +86,11 @@ export interface SpectatorPermanent extends SpectatorCard {
   blockedBy: ObjectId[];
   /** Keyword abilities the engine currently grants this permanent. */
   keywords: string[];
+  /**
+   * Set on its controller's Ring-bearer (CR 701.54): how many times the Ring has tempted that
+   * player, which says which of The Ring's four abilities apply.
+   */
+  ringBearer?: number;
   /** Board row, from computed types. Optional only because older snapshots lack it. */
   boardGroup?: BoardGroup;
   /**

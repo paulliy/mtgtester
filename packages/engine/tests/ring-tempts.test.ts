@@ -14,7 +14,8 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { OracleCard, PendingDecision } from '@mtg/shared';
+import type { OracleCard } from '@mtg/shared';
+import type { PendingDecision } from '../src/decisions';
 import { applyPriorityAction } from '../src/actions/apply';
 import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
 import { interpretCard } from '../src/cards/interpret';
@@ -25,6 +26,8 @@ import { changeController, playerById } from '../src/state/objects';
 import type { EnginePermanent, GameContext } from '../src/state/types';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { runCombatAndExtraCombats } from '../src/turn/turn';
+import { buildPlayerView } from '../src/view/view';
+import { buildSpectatorState, formatSpectatorLog } from '../src/view/spectator';
 import {
   bear,
   conjure,
@@ -184,6 +187,27 @@ describe('the Ring tempts you', () => {
     expect(p(ctx, 'P1').hand).toHaveLength(1);
     expect(legendary(ctx, bearPerm)).toBe(true);
     expect(legendary(ctx, giantPerm)).toBe(false);
+  });
+
+  it('ring-public-view — the Ring-bearer and its temptation count reach players, spectators and the log', () => {
+    const ctx = pod('ring-view');
+    const bearPerm = spawn(ctx, 'P1', bear());
+    const giantPerm = spawn(ctx, 'P1', giant);
+    tempt(ctx, bearPerm);
+    tempt(ctx, bearPerm);
+    const opponentView = buildPlayerView(ctx, 'P2').battlefield;
+    expect(opponentView.find((perm) => perm.id === bearPerm.id)?.ringBearer).toBe(2);
+    expect(opponentView.find((perm) => perm.id === giantPerm.id)?.ringBearer).toBeUndefined();
+    const spectator = buildSpectatorState(ctx).battlefield;
+    expect(spectator.find((perm) => perm.id === bearPerm.id)?.ringBearer).toBe(2);
+    expect(
+      formatSpectatorLog(ctx.state.eventLog)
+        .map((line) => line.text)
+        .filter((text) => text.includes('Ring')),
+    ).toEqual([
+      `is tempted by the Ring (1 time); ${bearPerm.name} is the Ring-bearer`,
+      `is tempted by the Ring (2 times); ${bearPerm.name} is the Ring-bearer`,
+    ]);
   });
 
   it('ring-new-bearer — a second temptation moves the designation and keeps one emblem', () => {

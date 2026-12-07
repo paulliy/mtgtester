@@ -153,6 +153,8 @@ const statusLines = computed(() => {
     out.push(`Attacking ${props.nameById?.get(target) ?? target}`);
   }
   if (p.blocking !== null) out.push(`Blocking ${props.nameById?.get(p.blocking) ?? p.blocking}`);
+  if (p.ringBearer !== undefined)
+    out.push(`Ring-bearer (the Ring has tempted its controller ${p.ringBearer}×)`);
   return out;
 });
 
