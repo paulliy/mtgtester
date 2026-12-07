@@ -1744,7 +1744,9 @@ function parseEffectSentenceUntraced(
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
       return [{ op: 'untapTarget', target }];
     const m =
-      s.match(/^(?:it|that creature) gets ([+-]\d+)\/([+-]\d+)(?: and gains (.+))? until end of turn$/) ??
+      s.match(
+        /^(?:it|that creature) gets ([+-]\d+)\/([+-]\d+)(?: and gains (.+))? until end of turn$/,
+      ) ??
       s.match(/^(?:it|that creature)()() gains (.+) until end of turn$/) ??
       s.match(/^until end of turn, (?:it|that creature)()() gains (.+)$/);
     if (m !== null) {

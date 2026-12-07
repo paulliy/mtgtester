@@ -6,27 +6,26 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2375 | 10.74% |
-| line | 1238 | 6.99% |
-| subject | 1163 | 5.73% |
+| effect | 2349 | 10.66% |
+| line | 1257 | 7.06% |
+| subject | 1157 | 5.70% |
 | trigger event | 391 | 1.55% |
 | cost | 299 | 1.26% |
 | amount | 149 | 0.70% |
 | condition | 148 | 0.64% |
-| target | 118 | 0.51% |
+| target | 131 | 0.55% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2375)
+## effect (2349)
 
 - 39 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
 - 14 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
 - 13 × `choose a creature type` (Distant Melody, Kindred Dominance, Raise the Palisade)
 - 12 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Reckless Impulse)
-- 12 × `gain control of target creature until end of turn` (Coercive Recruiter, Act of Treason, Song-Mad Treachery)
 - 11 × `reveal the top card of your library` (Ad Nauseam, Coiling Oracle, Descendants' Path)
 - 11 × `look at the top card of your library` (Risen Reef, Explorer's Scope, Sarinth Steelseeker)
 - 10 × `the ring tempts you` (Fiery Inscription, Ringsight, Claim the Precious)
@@ -36,8 +35,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `create a token that's a copy of this creature` (Homunculus Horde, Giant Adephage, Polyraptor)
 - 8 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 8 × `populate` (Nesting Dovehawk, Determined Iteration, Growing Ranks)
+- 8 × `amass orcs n` (Gothmog, Morgul Lieutenant, Saruman's Trickery, Grishnákh, Brash Instigator)
 
-## line (1238)
+## line (1257)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,15 +55,15 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
 - 5 × `buyback {m}` (Capsize, Sprout Swarm, Mystic Speculation)
 
-## subject (1163)
+## subject (1157)
 
 - 27 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 14 × `target creature you control` (Sylvan Safekeeper, Zack Fair, Royal Treatment)
-- 14 × `it` (Idolized, Rampaging Brontodon, Biosynthic Burst)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 9 × `shrines you control` (Sanctum of Stone Fangs, Sanctum of Calm Waters, Sanctum of Fruitful Harvest)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
+- 8 × `it` (Idolized, Rampaging Brontodon, Flaming Fist)
 - 8 × `opponent` (Goblin Chainwhirler, Voldaren Epicure, Knight Paladin)
 - 8 × `this spacecraft` (Extinguisher Battleship, Larval Scoutlander, Sledge-Class Seedship)
 - 7 × `aura` (Open the Armory, Axgard Armory, Heliod's Pilgrim)
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `a creature died under your control this turn` (Denethor, Ruling Steward, Essenceknit Scholar)
 - 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
 
-## target (118)
+## target (131)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
@@ -153,15 +153,15 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
+- 2 × `creature for as long as you control this creature` (Roil Elemental, Mind Flayer)
 - 2 × `creature you control, then double the number of +n/+n counters on that creature` (Invigorating Surge, Growth Curve)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature defending player controls` (Conformer Shuriken, Sensational Spider-Man)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
+- 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
+- 2 × `creature or vehicle` (Kari Zev's Expertise, Bounce Off)
 - 2 × `creature that was dealt damage this turn` (You Are Already Dead, Mirrodin Avenged)
-- 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
-- 1 × `card that's an instant or sorcery from your graveyard` (Mizzix's Mastery)
-- 1 × `artifacts and/or enchantments` (Angel of the Ruins)
 
 ## card filter (25)
 
