@@ -512,6 +512,13 @@ export interface EngineCardObject extends EngineObject, CastRecord {
 /** The keywords that change how a source's damage is dealt (CR 702.2, 702.15, 702.90). */
 export type DamageKeyword = 'deathtouch' | 'lifelink' | 'infect';
 
+/** What a ninjutsu cost recorded for its ability to put the card onto the battlefield attacking. */
+export interface NinjutsuEntry {
+  cardObjectId: ObjectId;
+  defenderId: PlayerId;
+  planeswalkerId: ObjectId | null;
+}
+
 export interface EngineStackObject extends StackObject {
   giftRecipientId?: PlayerId;
   /** Addendum (Unbreakable Formation): cast during a main phase of its caster's own turn. */
@@ -589,6 +596,11 @@ export interface EngineStackObject extends StackObject {
    */
   divisionAmounts?: Record<ObjectId, number>;
   grantHasteOnResolution?: boolean;
+  /**
+   * Ninjutsu (CR 702.49): the card object revealed in hand, and the player and planeswalker the
+   * returned unblocked attacker was attacking when the cost was paid (CR 702.49c).
+   */
+  ninjutsu?: NinjutsuEntry;
   /** The original hand-cast carried Rebound and should be exiled after resolving. */
   reboundPending?: boolean;
   /**

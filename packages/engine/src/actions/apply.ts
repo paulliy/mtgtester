@@ -29,6 +29,7 @@ import type { AbilityCost } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
 import { payAbilityCosts, payManaCost, placeCountersOn } from '../effects/resolve';
 import { computeCharacteristics } from '../effects/continuous';
+import { chooseCard } from '../effects/choose';
 
 import { emit, debug } from '../log/log';
 
@@ -50,6 +51,7 @@ import {
   getDefByOracleId,
   abilityOfPermanent,
   targetingFromDefinition,
+  unblockedAttackersOf,
 } from '../state/queries';
 import type {
   EngineCardObject,
@@ -57,6 +59,7 @@ import type {
   EnginePlayerState,
   EngineStackObject,
   GameContext,
+  NinjutsuEntry,
 } from '../state/types';
 import type { PriorityActionPayload } from './legal';
 import {
@@ -308,6 +311,7 @@ function* applyPriorityActionBody(
         // `activationCostReductionFor` cannot see. Read BEFORE the discard, because the card
         // leaving hand must not change what it costs.
         const manaCost = handActivationCost(ctx, def, activated.costs, player.id, card.cardId);
+        let ninjutsu: NinjutsuEntry | undefined;
 
         const [, lifePaid] = yield* withLifePaidTally(
           ctx,
@@ -321,6 +325,25 @@ function* applyPriorityActionBody(
                 sourceOracleId: card.oracleId,
               });
             }
+            if (activated.costs.some((c) => c.kind === 'returnUnblockedAttacker')) {
+              // Ninjutsu (CR 702.49a): return an unblocked attacker you control. What it was
+              // attacking is recorded first, for the card entering attacking (CR 702.49c).
+              const returned = yield* chooseCard(ctx, {
+                player: player.id,
+                cards: unblockedAttackersOf(ctx, player.id),
+                type: 'returnNinjutsuCost',
+                verb: 'Return to hand',
+                prompt: `Return an unblocked attacker you control to its owner's hand for ${card.name}'s ninjutsu.`,
+              });
+              if (returned === null || returned.attacking === null)
+                throw new Error('engine bug: ninjutsu return cost is not payable');
+              ninjutsu = {
+                cardObjectId: card.id,
+                defenderId: returned.attacking,
+                planeswalkerId: returned.attackingPlaneswalker,
+              };
+              yield* moveObject(ctx, returned, { zone: 'hand' });
+            }
           })(),
         );
 
@@ -329,6 +352,7 @@ function* applyPriorityActionBody(
         const stackEntry: EngineStackObject = {
           id,
           sourceId: id,
+          ...(ninjutsu === undefined ? {} : { ninjutsu }),
           controllerId: player.id,
           kind: 'activatedAbility' as const,
           description: `${card.name} — ${description}`,

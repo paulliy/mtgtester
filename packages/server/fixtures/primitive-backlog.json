@@ -1268,42 +1268,6 @@
     },
     {
       "rank": 27,
-      "feature": "Put onto battlefield tapped and attacking or attached",
-      "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 83505,
-      "slotShare": 0.00009932,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Ninja of the Deep Hours",
-          "rank": 3570,
-          "decks": 46003,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No op puts this card from hand onto the battlefield tapped and attacking, so ninjutsu's effect cannot be stated."
-        },
-        {
-          "name": "Winota, Joiner of Forces",
-          "rank": 7482,
-          "decks": 19069,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot put a card onto the battlefield tapped and attacking from a look at the top cards, or grant indestructible to that specific card."
-        },
-        {
-          "name": "Gryff's Boon",
-          "rank": 7665,
-          "decks": 18433,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No op returns this departed Aura from the graveyard attached to a chosen target creature; returnDepartedSourceToBattlefield can only attach to the trigger object."
-        }
-      ]
-    },
-    {
-      "rank": 28,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 3,
@@ -1339,7 +1303,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -1367,7 +1331,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -1395,7 +1359,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -1431,7 +1395,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -1467,7 +1431,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -1511,7 +1475,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 4,
@@ -1556,7 +1520,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1601,7 +1565,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -1629,7 +1593,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 3,
@@ -1665,7 +1629,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1701,7 +1665,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 4,
@@ -1741,6 +1705,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "feature": "Put onto battlefield tapped and attacking or attached",
+      "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 37502,
+      "slotShare": 0.00004461,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Winota, Joiner of Forces",
+          "rank": 7482,
+          "decks": 19069,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot put a card onto the battlefield tapped and attacking from a look at the top cards, or grant indestructible to that specific card."
+        },
+        {
+          "name": "Gryff's Boon",
+          "rank": 7665,
+          "decks": 18433,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No op returns this departed Aura from the graveyard attached to a chosen target creature; returnDepartedSourceToBattlefield can only attach to the trigger object."
         }
       ]
     },
@@ -2328,6 +2320,10 @@
     },
     {
       "name": "Greater Sandwurm",
+      "by": "modeled"
+    },
+    {
+      "name": "Ninja of the Deep Hours",
       "by": "modeled"
     },
     {

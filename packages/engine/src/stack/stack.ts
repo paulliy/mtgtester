@@ -193,6 +193,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
           ...(top.sourceDamageKeywords !== undefined
             ? { lastKnownDamageKeywords: top.sourceDamageKeywords }
             : {}),
+          ...(top.ninjutsu === undefined ? {} : { ninjutsu: top.ninjutsu }),
         },
         top.ability,
         top.targets,

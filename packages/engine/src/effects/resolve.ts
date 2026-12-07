@@ -192,6 +192,7 @@ import type {
   EnginePlayerState,
   EngineStackObject,
   GameContext,
+  NinjutsuEntry,
 } from '../state/types';
 
 /**
@@ -320,6 +321,8 @@ export interface EffectSource {
   lastKnownTypes?: readonly string[];
   /** The source's damage keywords as it left the battlefield — LKI for damage it deals after. */
   lastKnownDamageKeywords?: readonly DamageKeyword[];
+  /** A ninjutsu ability's revealed card and the defender its returned attacker attacked. */
+  ninjutsu?: NinjutsuEntry;
 }
 
 /**
@@ -5811,6 +5814,51 @@ function* executeAbilityEffects(
           },
           expiry: 'endStep',
         });
+        break;
+      }
+      case 'ninjutsu': {
+        // CR 702.49a: put the revealed card onto the battlefield from your hand, tapped and
+        // attacking. If that card is no longer the same object in your hand, nothing happens.
+        const entry = source.ninjutsu;
+        if (entry === undefined) throw new Error('engine bug: ninjutsu resolved without its cost');
+        const card = controller.hand.find((candidate) => candidate.id === entry.cardObjectId);
+        if (card === undefined) break;
+        const entered = yield* moveObject(ctx, card, {
+          zone: 'battlefield',
+          controllerId: controller.id,
+          entersTapped: true,
+        });
+        if (entered === null || entered.zone !== 'battlefield') break;
+        const permanent = entered as EnginePermanent;
+        // CR 702.49c: it attacks what the returned creature attacked. It is never an attacking
+        // creature if combat is over, its controller is not the attacking player (CR 506.3b), or
+        // that player or planeswalker is gone or no longer a defending one (CR 508.4a).
+        const combat = ctx.state.combat;
+        const defender = ctx.state.players.find((player) => player.id === entry.defenderId);
+        const walker =
+          entry.planeswalkerId === null
+            ? undefined
+            : ctx.state.battlefield.find((candidate) => candidate.id === entry.planeswalkerId);
+        const walkerStands =
+          entry.planeswalkerId === null ||
+          (walker !== undefined &&
+            walker.controllerId === entry.defenderId &&
+            computeCharacteristics(ctx, walker).types.includes('Planeswalker'));
+        if (
+          combat === null ||
+          combat === undefined ||
+          controller.id !== ctx.state.currentTurnPlayer ||
+          defender === undefined ||
+          defender.hasLost ||
+          !walkerStands
+        )
+          break;
+        // Put onto the battlefield after blockers, it is unblocked (CR 508.4d).
+        permanent.attacking = entry.defenderId;
+        permanent.attackingPlaneswalker = entry.planeswalkerId;
+        permanent.statuses.push('attacking');
+        if (!combat.defendingPlayers.includes(entry.defenderId))
+          combat.defendingPlayers.push(entry.defenderId);
         break;
       }
       case 'exileSource': {

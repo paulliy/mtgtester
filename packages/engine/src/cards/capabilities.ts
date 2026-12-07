@@ -1125,6 +1125,7 @@ const families = {
       returnOneFromYourGraveyardToBattlefield: true,
       graveyardToHandEach: true,
       unearth: true,
+      ninjutsu: true,
       grantUnearthToArtifactCreaturesInGraveyard: true,
       exileSource: true,
       draw: true,

@@ -536,6 +536,7 @@ const effectExpressions = {
   returnOneFromYourGraveyardToBattlefield: { filter: selector },
   graveyardToHandEach: { filter: selector },
   unearth: {},
+  ninjutsu: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: { count: numberValue },

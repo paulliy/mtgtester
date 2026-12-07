@@ -99,6 +99,7 @@ import {
   abilityOfPermanent,
   targetingFromDefinition,
   preparedCopyHolder,
+  unblockedAttackersOf,
 } from '../state/queries';
 import { faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -2185,10 +2186,21 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         kind: 'activateAbility',
         sourceOracleId: card.oracleId,
       });
-      // `discardSelf` is the only non-mana cost any hand ability in this pool has, and a card
-      // being enumerated is by definition still in hand, so it is always payable. Anything else
+      // A card being enumerated is by definition still in hand, so `discardSelf` is always
+      // payable; ninjutsu's return cost needs an unblocked attacker you control. Anything else
       // has no payment branch in `apply.ts` and must not be offered.
-      if (activated.costs.some((c) => c.kind !== 'mana' && c.kind !== 'discardSelf')) continue;
+      if (
+        activated.costs.some(
+          (c) =>
+            c.kind !== 'mana' && c.kind !== 'discardSelf' && c.kind !== 'returnUnblockedAttacker',
+        )
+      )
+        continue;
+      if (
+        activated.costs.some((c) => c.kind === 'returnUnblockedAttacker') &&
+        unblockedAttackersOf(ctx, player.id).length === 0
+      )
+        continue;
       const manaCost = handActivationCost(ctx, def, activated.costs, player.id, card.cardId);
       if (
         !canPay(

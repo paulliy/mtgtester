@@ -4144,6 +4144,31 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // Ninjutsu [cost] (CR 702.49a): "[Cost], Reveal this card from your hand, Return an unblocked
+    // attacking creature you control to its owner's hand: Put this card onto the battlefield from
+    // your hand tapped and attacking." The return is a cost, so the ability resolves even if
+    // nothing else is left in combat; the card enters attacking what the returned creature
+    // attacked (CR 702.49c). Commander ninjutsu (from the command zone) stays unparsed.
+    {
+      const m = lower.match(/^ninjutsu ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (m !== null && card.types.includes('Creature')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          activatedAbilities.push({
+            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'returnUnblockedAttacker' }],
+            timing: 'any',
+            zone: 'hand',
+            ability: {
+              kind: 'activated',
+              targets: [],
+              effects: [{ op: 'ninjutsu' }],
+              description: `Ninjutsu ${m[1]!.toUpperCase()}`,
+            },
+          });
+          continue;
+        }
+      }
+    }
     // Modular N (CR 702.43a): "This permanent enters with N +1/+1 counters on it" and "When this
     // permanent is put into a graveyard from the battlefield, you may put a +1/+1 counter on
     // target artifact creature for each +1/+1 counter on this permanent."

@@ -243,6 +243,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   returnOneFromYourGraveyardToBattlefield: {},
   graveyardToHandEach: {},
   unearth: {},
+  ninjutsu: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: {},

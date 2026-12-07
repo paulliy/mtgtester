@@ -1200,6 +1200,12 @@ export type Effect =
   /** As above, into hands: `scope: 'all'` returns each card to its owner's hand. */
   | { op: 'graveyardToHandEach'; filter: Selector; scope?: 'you' | 'all' }
   | { op: 'unearth' }
+  /**
+   * Ninjutsu's effect (CR 702.49a): "Put this card onto the battlefield from your hand tapped and
+   * attacking", attacking what the returned creature attacked (CR 702.49c). Reads the hand object
+   * and defender the cost recorded on the stack entry (`EngineStackObject.ninjutsu`).
+   */
+  | { op: 'ninjutsu' }
   | { op: 'grantUnearthToArtifactCreaturesInGraveyard'; cost: ParsedManaCost }
   | { op: 'exileSource' }
   | { op: 'draw'; count: Value; player?: 'controller' | 'eventPlayer' }
