@@ -1991,13 +1991,16 @@ export function createToken(
         created.push(token);
         if (plan.named) first ??= token;
       }
-    queueTokenCreatedEvent(ctx, created);
+    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
+    // enter simultaneously with the rest and every observer sees one event.
+    const entered = [...created];
+    applyTokenCreationReplacements(ctx, spec, controllerId, entered);
+    queueTokenCreatedEvent(ctx, entered);
     queueTriggersForEvent(
       ctx,
       'enters',
-      created.map((permanent) => ({ permanent })),
+      entered.map((permanent) => ({ permanent })),
     );
-    applyTokenCreationReplacements(ctx, spec, controllerId);
     if (first === undefined) throw new Error('engine bug: token multiplier created no token');
     return first;
   }
@@ -2214,13 +2217,17 @@ export function createTokens(
         createToken(ctx, plan.spec, controllerId, false, false, false, entersTapped),
       );
   if (created.length > 0) {
-    queueTokenCreatedEvent(ctx, created);
+    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
+    // enter simultaneously with the rest and every observer sees one event. The return value
+    // stays the tokens the effect named; callers find the extras on the battlefield.
+    const entered = [...created];
+    applyTokenCreationReplacements(ctx, spec, controllerId, entered);
+    queueTokenCreatedEvent(ctx, entered);
     queueTriggersForEvent(
       ctx,
       'enters',
-      created.map((permanent) => ({ permanent })),
+      entered.map((permanent) => ({ permanent })),
     );
-    applyTokenCreationReplacements(ctx, spec, controllerId);
   }
   return created;
 }

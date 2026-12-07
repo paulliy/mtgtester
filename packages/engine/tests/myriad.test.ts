@@ -313,4 +313,35 @@ describe('myriad', () => {
     expect(thopters()).toHaveLength(0);
     expect(copiesOf(ctx, golem.name)).toHaveLength(0);
   });
+
+  it('myriad-replacement-token-same-event — the copies and the added Thopter enter as one event', () => {
+    const support = JSON.parse(
+      readFileSync(new URL('./fixtures/myriad-support-oracle.json', import.meta.url), 'utf8'),
+    ) as { cards: { sha256: string; card: OracleCard }[] };
+    const pinned = JSON.parse(
+      readFileSync(new URL('./fixtures/coverage-pr04-oracle.json', import.meta.url), 'utf8'),
+    ) as { cards: { sha256: string; card: OracleCard }[] };
+    const bessEntry = pinned.cards.find((entry) => entry.card.name === 'Bess, Soul Nourisher')!;
+    // pr04-card-coverage.test.ts verifies this fixture's canonical hash.
+    const ctx = pod('myriad-replacement-event');
+    spawn(ctx, 'P1', support.cards[0]!.card);
+    const bess = spawn(ctx, 'P1', bessEntry.card);
+    const golem = spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Lab Myriad Golem',
+        typeLine: 'Artifact Creature — Golem',
+        oracleText: 'Myriad',
+        power: '1',
+        toughness: '1',
+      }),
+    );
+    golem.enteredTurnNumber = 1;
+    spawn(ctx, 'P3', bear());
+    spawn(ctx, 'P4', bear());
+    combat(ctx, golem.id, golem.name);
+    // Two 1/1 copies plus the 1/1 Thopter enter together: Bess's "one or more" trigger fires once.
+    expect(bess.counters['+1/+1'] ?? 0).toBe(1);
+  });
 });
