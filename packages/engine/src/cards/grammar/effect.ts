@@ -83,6 +83,43 @@ import { triggerProvidesEventPlayer } from '../trigger-contracts';
  * The slot a sentence allocated, when it allocated exactly one and that one is a permanent: what a
  * following "its controller" refers back to.
  */
+/**
+ * The permanent target a later sentence's "it" / "that creature" names: the one the sentence
+ * just parsed chose, or, when it chose none and made nothing ("Untap that creature."), the one
+ * it inherited. A sentence that creates an object hands "it" to that object instead.
+ */
+export function carriedTargetAfter(
+  previous: number | undefined,
+  targets: TargetSpec[],
+  before: number,
+  parsed: readonly Effect[],
+): number | undefined {
+  if (targets.length !== before) return soleTargetSince(targets, before);
+  return parsed.some((effect) => effect.op.startsWith('create')) ? undefined : previous;
+}
+
+/**
+ * Ops that act on a permanent target and leave it where it is, so a later "it gains …" or
+ * "untap it" still finds the same object. Anything else (a blink, a bounce, a destroy) may make
+ * it a new object (CR 400.7), which "it" then no longer names on the battlefield.
+ */
+const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
+  'gainControlTarget',
+  'untapTarget',
+  'tapTarget',
+  'putCounters',
+  'pumpUntilEot',
+  'grantKeywordUntilEot',
+]);
+
+/** Whether every effect so far that names `target` left that permanent on the battlefield. */
+export function targetStaysOnBattlefield(effects: readonly Effect[], target: number): boolean {
+  return effects.every(
+    (effect) =>
+      !('target' in effect) || effect.target !== target || TARGET_STAYS_OPS.has(effect.op),
+  );
+}
+
 export function soleTargetSince(targets: TargetSpec[], before: number): number | undefined {
   if (targets.length !== before + 1) return undefined;
   const kind = targets[before]?.kind;
@@ -104,6 +141,33 @@ export function soleTargetSince(targets: TargetSpec[], before: number): number |
  */
 export function solePlayerTargetSince(targets: TargetSpec[], before: number): number | undefined {
   return targets.length === before + 1 && targets[before]?.kind === 'player' ? before : undefined;
+}
+
+/** Target kinds that name a permanent, which "gain control of target …" can take. */
+const STEALABLE_TARGET_KINDS: ReadonlySet<TargetKind> = new Set<TargetKind>([
+  'creature',
+  'artifact',
+  'enchantment',
+  'land',
+  'planeswalker',
+  'permanent',
+  'nonlandPermanent',
+  'artifactOrEnchantment',
+  'artifactEnchantmentOrPlaneswalker',
+]);
+
+/**
+ * "trample and haste", "flying, vigilance, and lifelink": plain implemented keywords only. A
+ * quoted ability, protection or ward in the list is refused rather than dropped.
+ */
+function parseGrantedKeywordList(text: string): KeywordAbility[] | null {
+  if (/["{]|protection|ward/.test(text)) return null;
+  const words = text
+    .split(/,\s*(?:and\s+)?|\s+and\s+/)
+    .map((word) => word.trim())
+    .filter((word) => word.length > 0);
+  if (words.length === 0 || !words.every((word) => KEYWORD_SET.has(word))) return null;
+  return words as KeywordAbility[];
 }
 
 /** Split a line into sentences, dropping the terminal period of each. */
@@ -1354,6 +1418,8 @@ function parseEffectSentenceUntraced(
     afterToken?: boolean;
     /** The previous sentence's one permanent target, which "its controller" names. */
     lastTarget?: number;
+    /** `lastTarget` is still the same object on the battlefield ("It gains haste" may name it). */
+    lastTargetHere?: boolean;
     /** The previous sentence's one player target, which "that player" and "they" name. */
     lastPlayerTarget?: number;
     /** Every head is this object leaving the battlefield: its last-known facts are the event's. */
@@ -1651,6 +1717,47 @@ function parseEffectSentenceUntraced(
           target: alloc('creature', undefined, m[1] === 'you control' ? 'you' : 'opponent'),
         },
       ];
+  }
+  // "Gain control of target creature until end of turn" (Act of Treason and the other threaten
+  // effects): a control change ending at cleanup (CR 514.2); without the duration it lasts
+  // indefinitely (CR 611.2). Only a permanent can be stolen.
+  {
+    const m = s.match(/^gain control of target (.+?)( until end of turn)?$/);
+    if (m !== null) {
+      const clause = parseTargetClause(m[1] as string);
+      if (clause === null || !STEALABLE_TARGET_KINDS.has(clause.kind)) return null;
+      return [
+        {
+          op: 'gainControlTarget',
+          target: alloc(clause.kind, clause.filter, clause.controller),
+          duration: m[2] === undefined ? 'permanent' : 'untilEndOfTurn',
+        },
+      ];
+    }
+  }
+  // The previous sentence's one permanent target, named again: "Untap that creature. It gains
+  // haste until end of turn." (Act of Treason), "Put two +1/+1 counters on target creature. It
+  // gains trample until end of turn." Read before the bare-"it" readings below, because the
+  // nearest antecedent is the target the previous sentence just chose.
+  if (opts.lastTarget !== undefined && opts.lastTargetHere === true) {
+    const target = opts.lastTarget;
+    if (/^untap (?:that creature|that permanent|it)$/.test(s))
+      return [{ op: 'untapTarget', target }];
+    const m =
+      s.match(/^(?:it|that creature) gets ([+-]\d+)\/([+-]\d+)(?: and gains (.+))? until end of turn$/) ??
+      s.match(/^(?:it|that creature)()() gains (.+) until end of turn$/) ??
+      s.match(/^until end of turn, (?:it|that creature)()() gains (.+)$/);
+    if (m !== null) {
+      const out: Effect[] = [];
+      if (m[1] !== undefined && m[1] !== '')
+        out.push({ op: 'pumpUntilEot', target, power: Number(m[1]), toughness: Number(m[2]) });
+      if (m[3] !== undefined) {
+        const keywords = parseGrantedKeywordList(m[3]);
+        if (keywords === null) return null;
+        for (const keyword of keywords) out.push({ op: 'grantKeywordUntilEot', target, keyword });
+      }
+      if (out.length > 0) return out;
+    }
   }
   if (s === 'it gains haste until end of turn') {
     // Right after "create a … token", "it" is the token, which no op here can name.
@@ -3913,12 +4020,14 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
               ...opts,
               selfSubject: false,
               ...(afterToken ? { triggerObject: false, afterToken: true } : {}),
-              ...(lastTarget !== undefined ? { lastTarget } : {}),
+              ...(lastTarget !== undefined
+                ? { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }
+                : {}),
               ...(lastPlayerTarget !== undefined ? { lastPlayerTarget } : {}),
             };
       const parsed = parseEffectSentence(sentence, alloc, card, sentenceOpts);
       if (parsed === null) return null;
-      lastTarget = soleTargetSince(targets, slotsBefore);
+      lastTarget = carriedTargetAfter(lastTarget, targets, slotsBefore, parsed);
       lastPlayerTarget = solePlayerTargetSince(targets, slotsBefore);
       appendSentenceEffects(effects, sentence, parsed);
     }

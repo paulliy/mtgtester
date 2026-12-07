@@ -487,51 +487,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "00b9d3a3-fd64-4757-9159-b3af06b5f5b1",
-    "name": "Sauron, the Lidless Eye",
-    "handledLines": [
-      "When ~ enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.",
-          "effects": [
-            {
-              "duration": "untilEndOfTurn",
-              "op": "gainControlTarget",
-              "target": 0
-            },
-            {
-              "op": "untapTarget",
-              "target": 0
-            },
-            {
-              "keyword": "haste",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "00de57d2-7cb6-4337-9bc6-f6711e4dfabf",
     "name": "Game Trail",
     "handledLines": [],
@@ -5244,63 +5199,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1049bc06-83de-4ed6-ae38-f259e5038a95",
-    "name": "Captivating Crew",
-    "handledLines": [
-      "{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery.",
-            "effects": [
-              {
-                "duration": "untilEndOfTurn",
-                "op": "gainControlTarget",
-                "target": 0
-              },
-              {
-                "op": "untapTarget",
-                "target": 0
-              },
-              {
-                "keyword": "haste",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "opponent",
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "sorcery"
         }
       ]
     },
@@ -19544,56 +19442,6 @@
     }
   },
   {
-    "oracleId": "3abd2342-f783-4871-ac78-1a54b35722c2",
-    "name": "Biosynthic Burst",
-    "handledLines": [
-      "Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "counter": "+1/+1",
-            "op": "putCounters",
-            "target": 0
-          },
-          {
-            "keyword": "reach",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3ac01298-e45b-4ea0-8379-2074279716a4",
     "name": "Citywide Bust",
     "handledLines": [
@@ -29480,49 +29328,6 @@
     }
   },
   {
-    "oracleId": "5be3243a-6840-4601-96c8-ffb756041d49",
-    "name": "Spider-Man, Peter Parker",
-    "handledLines": [
-      "Whenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "indestructible",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "gainsLife"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5be6f245-31cf-4294-ace0-ca6ce3463fed",
     "name": "Raucous Audience",
     "handledLines": [
@@ -37310,57 +37115,6 @@
     }
   },
   {
-    "oracleId": "762d864b-69bc-43ac-af2f-e18186010169",
-    "name": "Sliver Overlord",
-    "handledLines": [
-      "{3}: Gain control of target Sliver."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}: Gain control of target Sliver. (This effect lasts indefinitely.)",
-            "effects": [
-              {
-                "duration": "permanent",
-                "op": "gainControlTarget",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Sliver"
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7635fb35-7ac8-4e61-8a52-6b0c14cd88b8",
     "name": "Lodestone Myr",
     "handledLines": [
@@ -39107,82 +38861,6 @@
           },
           {
             "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "7e86fb1e-9987-43ba-b59e-0cb03bbdedb6",
-    "name": "Involuntary Employment",
-    "handledLines": [
-      "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "manaAbilities": [
-                {
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "units": [
-                    [
-                      "W",
-                      "U",
-                      "B",
-                      "R",
-                      "G"
-                    ]
-                  ]
-                }
-              ],
-              "name": "Treasure",
-              "power": null,
-              "subtypes": [
-                "Treasure"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Treasure",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
             "kind": "creature"
           }
         ]
@@ -48460,45 +48138,6 @@
     }
   },
   {
-    "oracleId": "9bb82829-05e8-4cdd-91e4-b837a620bfc8",
-    "name": "Claim the Firstborn",
-    "handledLines": [
-      "Gain control of target creature with mana value 3 or less until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature with mana value 3 or less until end of turn. Untap that creature. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "manaValueAtMost",
-              "n": 3
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9bc8a69b-6065-4ef7-a580-adb1e7c72ef4",
     "name": "Timber Protector",
     "handledLines": [
@@ -48952,77 +48591,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9d08af23-9f4a-4097-9abc-3b17475ab744",
-    "name": "Act of Treason",
-    "handledLines": [
-      "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9d7624ea-ffff-470b-928b-bbac66ddbd1c",
-    "name": "Act of Aggression",
-    "handledLines": [
-      "Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -55344,50 +54912,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b26a2875-c704-491a-b82d-07c316e53611",
-    "name": "Eriette's Tempting Apple",
-    "handledLines": [
-      "When ~ enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Eriette's Tempting Apple enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
-          "effects": [
-            {
-              "duration": "untilEndOfTurn",
-              "op": "gainControlTarget",
-              "target": 0
-            },
-            {
-              "op": "untapTarget",
-              "target": 0
-            },
-            {
-              "keyword": "haste",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b26c91d9-87de-45f7-a24c-bbe0cef3a35c",
     "name": "Silumgar, the Drifting Death",
     "handledLines": [
@@ -58489,42 +58013,6 @@
               "value": "Creature"
             },
             "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "bc59977f-b3a7-4bc1-9f20-0a1e36d418ae",
-    "name": "Spreading Insurrection",
-    "handledLines": [
-      "Gain control of target creature you don't control until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature you don't control until end of turn. Untap that creature. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "opponent",
-            "kind": "creature"
           }
         ]
       }
@@ -74682,60 +74170,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ea2614bc-00ad-4859-98f5-689f33357fe6",
-    "name": "Empress Galina",
-    "handledLines": [
-      "{U}{U}, {T}: Gain control of target legendary permanent."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{U}{U}, {T}: Gain control of target legendary permanent.",
-            "effects": [
-              {
-                "duration": "permanent",
-                "op": "gainControlTarget",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 2,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ea5103f5-27e0-4eb1-902c-7f34652d6bf3",
     "name": "Orcish Bowmasters",
     "handledLines": [
@@ -81184,54 +80618,6 @@
     }
   },
   {
-    "oracleId": "fd5651f7-52f8-4845-8a1b-32e5d2e9b00e",
-    "name": "Hijack",
-    "handledLines": [
-      "Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "fd6e1967-237a-41f6-bbf4-2c869f9447c8",
     "name": "Twitching Doll",
     "handledLines": [
@@ -82952,77 +82338,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-act-of-aggression",
-    "name": "Act of Aggression",
-    "handledLines": [
-      "Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-act-of-treason",
-    "name": "Act of Treason",
-    "handledLines": [
-      "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -89280,56 +88595,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-biosynthic-burst",
-    "name": "Biosynthic Burst",
-    "handledLines": [
-      "Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "counter": "+1/+1",
-            "op": "putCounters",
-            "target": 0
-          },
-          {
-            "keyword": "reach",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-biotransference",
     "name": "Biotransference",
     "handledLines": [
@@ -93062,63 +92327,6 @@
     }
   },
   {
-    "oracleId": "oracle-captivating-crew",
-    "name": "Captivating Crew",
-    "handledLines": [
-      "{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery.",
-            "effects": [
-              {
-                "duration": "untilEndOfTurn",
-                "op": "gainControlTarget",
-                "target": 0
-              },
-              {
-                "op": "untapTarget",
-                "target": 0
-              },
-              {
-                "keyword": "haste",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "opponent",
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-caress-of-phyrexia",
     "name": "Caress of Phyrexia",
     "handledLines": [
@@ -94549,45 +93757,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-claim-the-firstborn",
-    "name": "Claim the Firstborn",
-    "handledLines": [
-      "Gain control of target creature with mana value 3 or less until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature with mana value 3 or less until end of turn. Untap that creature. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "manaValueAtMost",
-              "n": 3
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-clammy-prowler",
@@ -103986,60 +103155,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-empress-galina",
-    "name": "Empress Galina",
-    "handledLines": [
-      "{U}{U}, {T}: Gain control of target legendary permanent."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{U}{U}, {T}: Gain control of target legendary permanent.",
-            "effects": [
-              {
-                "duration": "permanent",
-                "op": "gainControlTarget",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 2,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-empyrial-plate",
     "name": "Empyrial Plate",
     "handledLines": [
@@ -104721,50 +103836,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-eriette-s-tempting-apple",
-    "name": "Eriette's Tempting Apple",
-    "handledLines": [
-      "When ~ enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Eriette's Tempting Apple enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
-          "effects": [
-            {
-              "duration": "untilEndOfTurn",
-              "op": "gainControlTarget",
-              "target": 0
-            },
-            {
-              "op": "untapTarget",
-              "target": 0
-            },
-            {
-              "keyword": "haste",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-essence-capture",
@@ -115857,54 +114928,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hijack",
-    "name": "Hijack",
-    "handledLines": [
-      "Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-hissing-quagmire",
     "name": "Hissing Quagmire",
     "handledLines": [
@@ -118774,82 +117797,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-involuntary-employment",
-    "name": "Involuntary Employment",
-    "handledLines": [
-      "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "manaAbilities": [
-                {
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "units": [
-                    [
-                      "W",
-                      "U",
-                      "B",
-                      "R",
-                      "G"
-                    ]
-                  ]
-                }
-              ],
-              "name": "Treasure",
-              "power": null,
-              "subtypes": [
-                "Treasure"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Treasure",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -141439,51 +140386,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-sauron-the-lidless-eye",
-    "name": "Sauron, the Lidless Eye",
-    "handledLines": [
-      "When ~ enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.",
-          "effects": [
-            {
-              "duration": "untilEndOfTurn",
-              "op": "gainControlTarget",
-              "target": 0
-            },
-            {
-              "op": "untapTarget",
-              "target": 0
-            },
-            {
-              "keyword": "haste",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-savage-thallid",
     "name": "Savage Thallid",
     "handledLines": [
@@ -146026,57 +144928,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-sliver-overlord",
-    "name": "Sliver Overlord",
-    "handledLines": [
-      "{3}: Gain control of target Sliver."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}: Gain control of target Sliver. (This effect lasts indefinitely.)",
-            "effects": [
-              {
-                "duration": "permanent",
-                "op": "gainControlTarget",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Sliver"
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-slobad-goblin-tinkerer",
     "name": "Slobad, Goblin Tinkerer",
     "handledLines": [
@@ -147929,49 +146780,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-spider-man-peter-parker",
-    "name": "Spider-Man, Peter Parker",
-    "handledLines": [
-      "Whenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "indestructible",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "gainsLife"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-spider-suit",
     "name": "Spider-Suit",
     "handledLines": [
@@ -148389,42 +147197,6 @@
         "kind": "spell",
         "targets": [
           {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spreading-insurrection",
-    "name": "Spreading Insurrection",
-    "handledLines": [
-      "Gain control of target creature you don't control until end of turn. Untap that creature. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature you don't control until end of turn. Untap that creature. It gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "opponent",
             "kind": "creature"
           }
         ]

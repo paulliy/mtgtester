@@ -11622,68 +11622,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1049bc06-83de-4ed6-ae38-f259e5038a95',
-    name: 'Captivating Crew',
-    handledLines: [
-      '{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                controller: 'opponent',
-              },
-            ],
-            effects: [
-              {
-                op: 'gainControlTarget',
-                target: 0,
-                duration: 'untilEndOfTurn',
-              },
-              {
-                op: 'untapTarget',
-                target: 0,
-              },
-              {
-                op: 'grantKeywordUntilEot',
-                target: 0,
-                keyword: 'haste',
-              },
-            ],
-            description:
-              '{3}{R}: Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '1c1068d37ca236ffd2670599d0c6a2d9ffb98285a2de69b4467e12fbe6be3045',
-    behaviorSha256: 'a665957d20df0d51f99e0626b2c821c3cd37085d6f87101c2d506ece1d5114c3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4f1b68d7-7d16-4bb1-af5f-f1708b23ca73',
     name: 'Celestial Armor',
     handledLines: [
@@ -17655,46 +17593,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '9d08af23-9f4a-4097-9abc-3b17475ab744',
-    name: 'Act of Treason',
-    handledLines: [
-      'Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-        ],
-        description:
-          'Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'b440eba8c229e9474e4124b2baf3334f6299599131043db21d3ba3f430d6a282',
-    behaviorSha256: '94cd35f61710586378699ab090724e3e8dc0f8593871be3e44bcf5dba714f7c3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '43f81514-e812-4e17-9b1a-704c136d8ffd',
     name: 'Al Bhed Salvagers',
     handledLines: [
@@ -18184,61 +18082,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '4b619196a8167663d652eb03f535a1870697d24f569fbd5d10bf69206cb604ce',
     behaviorSha256: '6984d1b8996b6fcdbf6e455f063818fa305655b6a3841d3352d1480bd0335c26',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3abd2342-f783-4871-ac78-1a54b35722c2',
-    name: 'Biosynthic Burst',
-    handledLines: [
-      'Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'putCounters',
-            target: 0,
-            counter: '+1/+1',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'reach',
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'trample',
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'indestructible',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-        ],
-        description:
-          'Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '42860ae53ea2a1daf911af24250ba4fc878a23b53aa97aa0e65b43fa8f49ca3e',
-    behaviorSha256: '55282f6965cf6c23eb62b6d74e38f3ae9aa3fa9c15332c5954a8cc20804891fc',
     acceptedBy: 'main-thread',
   },
   {
@@ -24357,75 +24200,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7e86fb1e-9987-43ba-b59e-0cb03bbdedb6',
-    name: 'Involuntary Employment',
-    handledLines: [
-      'Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Treasure',
-              typeLine: 'Artifact — Treasure',
-              types: ['Artifact'],
-              subtypes: ['Treasure'],
-              colors: [],
-              power: null,
-              toughness: null,
-              manaAbilities: [
-                {
-                  units: [['W', 'U', 'B', 'R', 'G']],
-                  costs: [
-                    {
-                      kind: 'tap',
-                    },
-                    {
-                      kind: 'sacrificeSelf',
-                    },
-                  ],
-                },
-              ],
-            },
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          'Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token. (It\'s an artifact with "{T}, Sacrifice this token: Add one mana of any color.")',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '221143a09a98b4ac122778c3aa0a95ee0c76a22ebe5507df14783d54456a2c1c',
-    behaviorSha256: 'f46098dc1bafcceb946f13095fde9d2313986cf665f690034dbbc02e3f4e56ce',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f976a244-1240-4430-9182-bb8d6d932ea0',
     name: 'Itzquinth, Firstborn of Gishath',
     handledLines: [
@@ -26672,50 +26446,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '22b1bced04f61fe97e64a89207e50045e9e2da47bb02ecdd7e587a780f01bc9d',
     behaviorSha256: '4a70a879ec3eee8ae812cf56273d979e260183a10c002b92c10f72fcc58ecbef',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9bb82829-05e8-4cdd-91e4-b837a620bfc8',
-    name: 'Claim the Firstborn',
-    handledLines: [
-      'Gain control of target creature with mana value 3 or less until end of turn. Untap that creature. It gains haste until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            filter: {
-              kind: 'manaValueAtMost',
-              n: 3,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-        ],
-        description:
-          'Gain control of target creature with mana value 3 or less until end of turn. Untap that creature. It gains haste until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '38d189977c7b2b29e9f425eb130e223fbfc1b8b39e81629cf5e1fd255672feed',
-    behaviorSha256: '5870e77baff2ee377eb7ae8a1578eef28936ddf10a408781484c4fa6d5b0a815',
     acceptedBy: 'main-thread',
   },
   {
@@ -33074,59 +32804,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '762d864b-69bc-43ac-af2f-e18186010169',
-    name: 'Sliver Overlord',
-    handledLines: ['{3}: Gain control of target Sliver.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'permanent',
-                filter: {
-                  kind: 'subtype',
-                  value: 'Sliver',
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'gainControlTarget',
-                target: 0,
-                duration: 'permanent',
-              },
-            ],
-            description: '{3}: Gain control of target Sliver. (This effect lasts indefinitely.)',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '08265d19d1439b04431b5845dd32ac4ac6bd9b414853e97849fe5d6b9c3134a3',
-    behaviorSha256: '85752410d4e27707cd260bc662cd3c42684ad871e8f92c21b49afe45da9c9cb2',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1f2d6cf4-b8f4-440f-ac08-ca47ada868ac',
     name: 'Slobad, Goblin Tinkerer',
     handledLines: [
@@ -35074,55 +34751,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: '9941b87994fd65db8a12e6c9f66340f6758a96434331277ef34f7b12e1e76939',
     behaviorSha256: '5110bed4741ca251baec150d461e5816e423a7570f79c2310edf1399ed865887',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b26a2875-c704-491a-b82d-07c316e53611',
-    name: "Eriette's Tempting Apple",
-    handledLines: [
-      'When ~ enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'gainControlTarget',
-              target: 0,
-              duration: 'untilEndOfTurn',
-            },
-            {
-              op: 'untapTarget',
-              target: 0,
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'haste',
-            },
-          ],
-          description:
-            "When Eriette's Tempting Apple enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '58359a9a419d44b4d1207d8f36edc69b9eca0488bd7db32e8a4bae5f66cade0a',
-    behaviorSha256: '659d30af34ee57e3f412432ce78711bbc7534d3ed467868881f4cbaedb7e752c',
     acceptedBy: 'main-thread',
   },
   {
@@ -38264,47 +37892,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'e0683ef2cc5a71f639e94ee964dae04daa4dde65a9fc41b92463d8ec45dc5276',
     behaviorSha256: '2ec9e3f0ddd90ef364f0f9de66819655487858f88a27e53aff31f85b65a109eb',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9d7624ea-ffff-470b-928b-bbac66ddbd1c',
-    name: 'Act of Aggression',
-    handledLines: [
-      'Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'opponent',
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-        ],
-        description:
-          'Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: 'cb4365d0f47ddf5bba67244e97bf98d07b0137ca666704bc221931c2041b93a2',
-    behaviorSha256: 'b54369b6b3f4af45d817c4027fd24deaf2a12a1ed8124b48567268ef6e78327f',
     acceptedBy: 'main-thread',
   },
   {
@@ -43015,62 +42602,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'ea2614bc-00ad-4859-98f5-689f33357fe6',
-    name: 'Empress Galina',
-    handledLines: ['{U}{U}, {T}: Gain control of target legendary permanent.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 2,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'permanent',
-                filter: {
-                  kind: 'supertype',
-                  value: 'Legendary',
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'gainControlTarget',
-                target: 0,
-                duration: 'permanent',
-              },
-            ],
-            description: '{U}{U}, {T}: Gain control of target legendary permanent.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'e733e46c89b5298f64b4e967c4387979dace785f632ca7d35b89a19300fbeb3b',
-    behaviorSha256: '7a3d11661a580bee2937cdbbe2e3d459b7b2c613bb6aded745eb50da56b68730',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f9837988-a097-4f00-a94f-4856d5d9894e',
     name: 'Evolutionary Escalation',
     handledLines: [
@@ -43879,59 +43410,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '7235213e0c2bafafbca01fa35163ae3edeade669c498edf6e5a86ef4ee341750',
     behaviorSha256: '2eb74627d499472ad94f42ddb18b69f63e9f4acea4cc163ff8ec37080225e32f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'fd5651f7-52f8-4845-8a1b-32e5d2e9b00e',
-    name: 'Hijack',
-    handledLines: [
-      'Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'permanent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-        ],
-        description:
-          'Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '8fe26697fb577522da542c73a6eec1928c946441ab3255275bb48b3d3c7e6958',
-    behaviorSha256: '5b02c791590afef81ec3c1c4489e2073ff8a36cbe684a24149a53dd429687332',
     acceptedBy: 'main-thread',
   },
   {
@@ -53080,56 +52558,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '00b9d3a3-fd64-4757-9159-b3af06b5f5b1',
-    name: 'Sauron, the Lidless Eye',
-    handledLines: [
-      'When ~ enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'opponent',
-            },
-          ],
-          effects: [
-            {
-              op: 'gainControlTarget',
-              target: 0,
-              duration: 'untilEndOfTurn',
-            },
-            {
-              op: 'untapTarget',
-              target: 0,
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'haste',
-            },
-          ],
-          description:
-            'When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'b7e0440691030300487db38625dc488c4b0253103057580f3698f30ab3ae1da6',
-    behaviorSha256: '5763d9ddca44e883235cf2fead07b0759cd8d3a7a1aa55ad272d9f6084b33380',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '309a57cb-cc08-4892-bc63-c424ca9c5b43',
     name: 'Savage Thallid',
     handledLines: ['Sacrifice a Saproling: Regenerate target Fungus.'],
@@ -53834,54 +53262,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'b7edb317c137d236a19f390cb60faa7c427ebf23a467c18d8312e1af8c0e8a48',
     behaviorSha256: '591e393ad3f5bd1e5633ae4a8ddd8432993c5afe2cbdccb6ad6bc8f438219c68',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5be3243a-6840-4601-96c8-ffb756041d49',
-    name: 'Spider-Man, Peter Parker',
-    handledLines: [
-      'Whenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'gainsLife',
-            player: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'you',
-            },
-          ],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 0,
-              counter: '+1/+1',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 0,
-              keyword: 'indestructible',
-            },
-          ],
-          description:
-            'Whenever you gain life, put a +1/+1 counter on target creature you control. It gains indestructible until end of turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'f031cc6e1f0cc3ff6fa8d311be9bfc0b4fbdd64d49d332163204abf77eca71ea',
-    behaviorSha256: '5e02ae42e1b4b76f055d044a6af4827157e349f415ffd92a0fafce36e35d27c6',
     acceptedBy: 'main-thread',
   },
   {
@@ -61190,47 +60570,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '1ec0bb6970486976727982231a5e4419299bdc00862a792b1125f934bf29d429',
     behaviorSha256: 'd2f853ca03085f2af60590dd68b2b091053c7b1f69489edb95dc7105bf4098c5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'bc59977f-b3a7-4bc1-9f20-0a1e36d418ae',
-    name: 'Spreading Insurrection',
-    handledLines: [
-      "Gain control of target creature you don't control until end of turn. Untap that creature. It gains haste until end of turn.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'opponent',
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-        ],
-        description:
-          "Gain control of target creature you don't control until end of turn. Untap that creature. It gains haste until end of turn.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '76ad97df3f7066b737f896684abe47e064d11ee27d4c21984186e8c12ca536f1',
-    behaviorSha256: 'ce11bcd57014f529665f79d196cd608bf6b1e11595ea08f97d88513c37cfc55c',
     acceptedBy: 'main-thread',
   },
   {

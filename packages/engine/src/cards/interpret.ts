@@ -58,7 +58,8 @@ import {
   ANTHEM_RE,
   appendSentenceEffects,
   solePlayerTargetSince,
-  soleTargetSince,
+  carriedTargetAfter,
+  targetStaysOnBattlefield,
   MANA_ABILITY_RE,
   manaSymbols,
   parseCreateTokenSentence,
@@ -1418,12 +1419,14 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     for (const sentence of splitSentences(split.effectText)) {
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, alloc, card, {
-        ...(lastTarget === undefined ? {} : { lastTarget }),
+        ...(lastTarget === undefined
+          ? {}
+          : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
         ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
       });
       if (parsed === null) return null;
       appendSentenceEffects(effects, sentence, parsed);
-      lastTarget = soleTargetSince(targets, slotsBefore);
+      lastTarget = carriedTargetAfter(lastTarget, targets, slotsBefore, parsed);
       lastPlayerTarget = solePlayerTargetSince(targets, slotsBefore);
     }
   }
@@ -5150,7 +5153,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       for (const sentence of sentences) {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, lineAlloc, card, {
-          ...(lastTarget === undefined ? {} : { lastTarget }),
+          ...(lastTarget === undefined
+            ? {}
+            : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),
           ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
         });
         if (parsed === null) {
@@ -5158,7 +5163,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           break;
         }
         appendSentenceEffects(lineEffects, sentence, parsed);
-        const local = soleTargetSince(lineTargets, slotsBefore);
+        const local = carriedTargetAfter(
+          lastTarget === undefined ? undefined : lastTarget - base,
+          lineTargets,
+          slotsBefore,
+          parsed,
+        );
         lastTarget = local === undefined ? undefined : base + local;
         const localPlayer = solePlayerTargetSince(lineTargets, slotsBefore);
         lastPlayerTarget = localPlayer === undefined ? undefined : base + localPlayer;
