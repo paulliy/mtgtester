@@ -11220,7 +11220,12 @@ function* ringTemptsPlayer(
     {
       player: player.id,
       times: player.ringTemptations,
-      ...(bearer === undefined ? {} : { ringBearer: bearer.name, ringBearerCardId: bearer.cardId }),
+      // The event is public: a face-down Ring-bearer is named only as such (CR 708.5).
+      ...(bearer === undefined
+        ? {}
+        : bearer.faceDown === true || bearer.statuses.includes('faceDown')
+          ? { ringBearer: 'a face-down creature' }
+          : { ringBearer: bearer.name, ringBearerCardId: bearer.cardId }),
     },
     player.id,
   );

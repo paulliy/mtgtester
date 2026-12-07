@@ -210,6 +210,19 @@ describe('the Ring tempts you', () => {
     ]);
   });
 
+  it('ring-face-down-bearer — the public temptation event does not name a face-down Ring-bearer', () => {
+    const ctx = pod('ring-face-down');
+    const hidden = spawn(ctx, 'P1', giant);
+    hidden.faceDown = true;
+    tempt(ctx, hidden);
+    expect(legendary(ctx, hidden)).toBe(true);
+    const lines = formatSpectatorLog(ctx.state.eventLog).map((line) => line.text);
+    expect(lines.filter((text) => text.includes('Ring'))).toEqual([
+      'is tempted by the Ring (1 time); a face-down creature is the Ring-bearer',
+    ]);
+    expect(JSON.stringify(ctx.state.eventLog)).not.toContain(giant.name);
+  });
+
   it('ring-new-bearer — a second temptation moves the designation and keeps one emblem', () => {
     const ctx = pod('ring-second');
     const giantPerm = spawn(ctx, 'P1', giant);
