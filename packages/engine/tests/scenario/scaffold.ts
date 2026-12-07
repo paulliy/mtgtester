@@ -407,6 +407,15 @@ function addEffect(
       draft.outcome.push('the Ring tempts P1 for the first time');
       return null;
     }
+    case 'sacrificeSelfUnless': {
+      // The draft arranges no permanent the selector accepts, so nothing is offered and the
+      // source is sacrificed (Karoo, Quickling); returning or tapping one is a hand-written case.
+      draft.expect.push({ zone: { player: 'P1', zone: 'graveyard', has: [sourceName] } });
+      draft.outcome.push(
+        `nothing qualifies to ${e['action'] === 'tap' ? 'tap' : 'return'}, so ${sourceName} is sacrificed`,
+      );
+      return null;
+    }
     case 'gainEnergy': {
       const n = amountOf(e['amount'] as Value);
       if (n === null) return 'energy of a non-constant amount';
@@ -1134,7 +1143,12 @@ function draftPart(
     instructions.push(
       `${isLand ? 'Play' : 'Cast'} ${card.name}${draft.slotChoice.size > 0 ? ` targeting ${[...draft.slotChoice.values()].join(' and ')}` : ''}, and let it resolve.`,
     );
-    if (isPermanent)
+    // A permanent stays unless an effect of its own put it in the graveyard (sacrificeSelfUnless).
+    const sacrificed = draft.expect.some(
+      (entry) =>
+        'zone' in entry && entry.zone.zone === 'graveyard' && entry.zone.has?.includes(card.name),
+    );
+    if (isPermanent && !sacrificed)
       draft.expect.unshift({ zone: { player: 'P1', zone: 'battlefield', has: [card.name] } });
   } else if (part.start === 'watch') {
     const watcher = part.watch!;
