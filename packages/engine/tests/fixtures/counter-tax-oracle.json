@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "3705b52e55725fe6d6d66396e8c4eb2513bc56e50b122ca75d1ea6b331f9c693",
+      "card": {
+        "oracleId": "318f7f70-e374-40ef-8afb-3389c10461d8",
+        "scryfallId": "83e1cd8d-5b97-427a-be75-2a1947f9c59b",
+        "name": "Syncopate",
+        "manaCost": "{X}{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05a394f356f95b8e2b578208dd0b6791f44726c9361b9d988bc36aafa073d8be",
+      "card": {
+        "oracleId": "ead1ee6a-e0da-46d5-89e8-31e8c0270bc2",
+        "scryfallId": "1e0c695d-62f9-4805-9e2f-7032e8464136",
+        "name": "No More Lies",
+        "manaCost": "{W}{U}",
+        "cmc": 2,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {3}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3c8f55fb2cd2f39fad979038b727cf9273478a3784af5d1213492cdb71d78760",
+      "card": {
+        "oracleId": "934c50aa-7d2e-4c9e-b91b-1e8c4055e1c6",
+        "scryfallId": "7267fcec-0879-4743-a45f-35057ccb2596",
+        "name": "Spell Rupture",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {X}, where X is the greatest power among creatures you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "763a6b4d122f0d565d6d56bb8c4ae160418ba918bdcd4500afe107c09a347b7b",
+      "card": {
+        "oracleId": "2c51e20b-07b2-4c96-8d73-87379aafbc7c",
+        "scryfallId": "de1c0ef3-b32c-403a-93cb-29cf05795711",
+        "name": "Countervailing Winds",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {1} for each card in your graveyard.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c017147845b0a163de713abcce25da4fcd55e2091d70e7fe09eab30a7feb7ac1",
+      "card": {
+        "oracleId": "f9bf996e-ae14-40a3-a8d8-f5725ddaa270",
+        "scryfallId": "24447e36-a42f-40a9-ad44-e904b6f9b276",
+        "name": "Spell Stutter",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {2} plus an additional {1} for each Faerie you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

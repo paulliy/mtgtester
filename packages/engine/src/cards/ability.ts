@@ -1663,6 +1663,13 @@ export type Effect =
   /** Return one permanent matching a selector; used by bounce lands' mandatory ETB. */
   | { op: 'returnOneToHand'; selector: Selector }
   /**
+   * "Sacrifice it unless you return an untapped Plains you control to its owner's hand" (Karoo),
+   * "…unless you tap an untapped permanent you control" (Command Bridge). The controller chooses
+   * on resolution: return (or tap) one matching permanent, or let the source be sacrificed. Doing
+   * it is optional even when possible, and with no matching permanent the source is sacrificed.
+   */
+  | { op: 'sacrificeSelfUnless'; action: 'returnToHand' | 'tap'; selector: Selector }
+  /**
    * "Put a/any number of `<filter>` cards from your hand onto the battlefield" — Broodcaller
    * Scourge's single bounded pick and Last March of the Ents' unbounded "any number" share one
    * op because both are the same decision loop, asked once or repeated to a decline.
@@ -1835,7 +1842,20 @@ export type Effect =
    * by id because ward's trigger is never targeted), this reads its OWN ability's `target`
    * slot — an ordinary, announced target.
    */
-  | { op: 'counterUnlessControllerPays'; target: number; cost: ParsedManaCost }
+  | {
+      op: 'counterUnlessControllerPays';
+      target: number;
+      cost: ParsedManaCost;
+      /**
+       * Generic mana known only on resolution, added to `cost`: "pays {X}, where X is the
+       * greatest power among creatures you control" (Spell Rupture), "pays {1} for each card in
+       * your graveyard" (Countervailing Winds), "{2} plus an additional {1} for each Faerie you
+       * control" (Spell Stutter).
+       */
+      genericValue?: Value;
+      /** "If that spell is countered this way, exile it instead…" (Syncopate, No More Lies). */
+      exileIfCountered?: true;
+    }
   /**
    * Execute `then` unless the designated player pays the cost (for example, Rhystic Study).
    *

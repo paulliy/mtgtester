@@ -261,6 +261,8 @@ export interface CardDefinition {
     selector: import('./selector').Selector;
     /** "…except it's also an artifact" (Phyrexian Metamorph)-style additions. */
     addTypes?: string[];
+    /** "…except it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic). */
+    addSubtypes?: string[];
     /** Keywords granted beyond what the copy itself has (Dack's Duplicate's "and has haste"). */
     addKeywords?: import('./ability').KeywordAbility[];
     /** Triggered abilities granted beyond what the copy itself has, for mechanics with no

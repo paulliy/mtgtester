@@ -1738,31 +1738,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "058917c1-21ab-488a-9f9c-591c55f3c596",
-    "name": "Diabolic Edict",
-    "handledLines": [
-      "Target player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player sacrifices a creature of their choice.",
-        "effects": [
-          {
-            "op": "sacrificeTargetPlayerCreature",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "05a4f8ff-49da-42af-add5-6248c4b0644b",
     "name": "Darksteel Mutation",
     "handledLines": [
@@ -3514,7 +3489,6 @@
     "oracleId": "0ba134d8-ee7d-48ec-8dc6-57942b8e9261",
     "name": "Liliana of the Veil",
     "handledLines": [
-      "unrecognized rules text: \"−2: Target player sacrifices a creature.\"",
       "unrecognized rules text: \"−6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.\""
     ],
     "def": {
@@ -56484,59 +56458,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b8f3da11-7c8f-4846-98a6-204bfd8d572b",
-    "name": "Blighted Fen",
-    "handledLines": [
-      "{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice.",
-            "effects": [
-              {
-                "op": "sacrificeTargetPlayerCreature",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "opponent",
-                "kind": "player"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
     "name": "Explore",
     "handledLines": [
@@ -56793,31 +56714,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "b95f704d-96b9-437e-8c49-aba874139e12",
-    "name": "Sudden Edict",
-    "handledLines": [
-      "Target player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player sacrifices a creature of their choice.",
-        "effects": [
-          {
-            "op": "sacrificeTargetPlayerCreature",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -88593,59 +88489,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-blighted-fen",
-    "name": "Blighted Fen",
-    "handledLines": [
-      "{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{B}, {T}, Sacrifice this land: Target opponent sacrifices a creature of their choice.",
-            "effects": [
-              {
-                "op": "sacrificeTargetPlayerCreature",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "opponent",
-                "kind": "player"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-blizzard-brawl",
     "name": "Blizzard Brawl",
     "handledLines": [
@@ -99166,31 +99009,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-diabolic-edict",
-    "name": "Diabolic Edict",
-    "handledLines": [
-      "Target player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player sacrifices a creature of their choice.",
-        "effects": [
-          {
-            "op": "sacrificeTargetPlayerCreature",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -121781,7 +121599,6 @@
     "oracleId": "oracle-liliana-of-the-veil",
     "name": "Liliana of the Veil",
     "handledLines": [
-      "unrecognized rules text: \"−2: Target player sacrifices a creature.\"",
       "unrecognized rules text: \"−6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.\""
     ],
     "def": {
@@ -148131,31 +147948,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sudden-edict",
-    "name": "Sudden Edict",
-    "handledLines": [
-      "Target player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player sacrifices a creature of their choice.",
-        "effects": [
-          {
-            "op": "sacrificeTargetPlayerCreature",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          }
-        ]
-      }
     },
     "compose": "append"
   },

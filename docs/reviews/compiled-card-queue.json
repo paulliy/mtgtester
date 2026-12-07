@@ -3784,9 +3784,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The edict sentence grammar now reads \"target player/opponent sacrifices a creature of their choice\" (sacrificeTargetPlayerCreature)."
       }
     },
     {

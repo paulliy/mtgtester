@@ -88,6 +88,7 @@ export type CopiableState = Pick<
       | 'copyOriginal'
       | 'copyImageFace'
       | 'copyAddTypes'
+      | 'copyAddSubtypes'
       | 'copyAddKeywords'
       | 'copyAddTriggers'
       | 'copyRemoveSupertypes'
@@ -116,6 +117,8 @@ function copiableStateOf(permanent: EnginePermanent): CopiableState {
   if (permanent.copyOriginal !== undefined) state.copyOriginal = { ...permanent.copyOriginal };
   if (permanent.copyImageFace !== undefined) state.copyImageFace = permanent.copyImageFace;
   if (permanent.copyAddTypes !== undefined) state.copyAddTypes = [...permanent.copyAddTypes];
+  if (permanent.copyAddSubtypes !== undefined)
+    state.copyAddSubtypes = [...permanent.copyAddSubtypes];
   if (permanent.copyAddKeywords !== undefined)
     state.copyAddKeywords = [...permanent.copyAddKeywords];
   if (permanent.copyAddTriggers !== undefined)

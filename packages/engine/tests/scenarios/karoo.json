@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Karoo",
+  "scenarios": [
+    {
+      "id": "karoo-returns-untapped-plains",
+      "title": "Karoo: it enters tapped and stays when you return an untapped Plains",
+      "clauses": [1, 2],
+      "instructions": [
+        "Play Karoo; it enters tapped.",
+        "When its trigger resolves, return your untapped Plains to your hand."
+      ],
+      "expectedOutcome": "Karoo stays on the battlefield tapped, and the Plains is in your hand.",
+      "seats": {
+        "P1": { "hand": ["Karoo"], "battlefield": ["Plains"] },
+        "P2": {}
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Play Karoo/" },
+        { "player": "P1", "choose": "Return Plains to its owner’s hand" }
+      ],
+      "expect": [
+        { "tapped": { "card": "Karoo", "equals": true } },
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Plains"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Karoo"], "lacks": ["Plains"] } }
+      ]
+    },
+    {
+      "id": "karoo-only-tapped-plains-sacrificed",
+      "title": "Karoo: a tapped Plains or an untapped Island cannot save it",
+      "clauses": [2],
+      "instructions": [
+        "Your only Plains is tapped and you also control an untapped Island. Play Karoo."
+      ],
+      "expectedOutcome": "No land qualifies, so nothing is offered: Karoo is sacrificed, and the Plains and Island stay on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Karoo"],
+          "battlefield": [{ "card": "Plains", "tapped": true }, "Island"]
+        },
+        "P2": {}
+      },
+      "script": [{ "player": "P1", "choose": "/^Play Karoo/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Karoo"] } },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains", "Island"],
+            "lacks": ["Karoo"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "karoo-decline-sacrifices",
+      "title": "Karoo: choosing not to return the Plains sacrifices Karoo",
+      "clauses": [2],
+      "instructions": ["Play Karoo, and when its trigger resolves choose to sacrifice it instead."],
+      "expectedOutcome": "Karoo is in your graveyard and the untapped Plains stays on the battlefield.",
+      "seats": {
+        "P1": { "hand": ["Karoo"], "battlefield": ["Plains"] },
+        "P2": {}
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Play Karoo/" },
+        { "player": "P1", "choose": "Sacrifice Karoo" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Karoo"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Plains"] } }
+      ]
+    },
+    {
+      "id": "karoo-taps-for-colorless-and-white",
+      "title": "Karoo: {T}: Add {C}{W} pays for a two-mana spell",
+      "clauses": [3],
+      "instructions": ["With an untapped Karoo and nothing else, cast Scenario Squire ({1}{W})."],
+      "expectedOutcome": "Karoo taps for {C}{W}, which pays for Scenario Squire.",
+      "seats": {
+        "P1": { "hand": ["Scenario Squire"], "battlefield": ["Karoo"] },
+        "P2": {}
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Squire/" }],
+      "expect": [
+        { "tapped": { "card": "Karoo", "equals": true } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Squire"] } }
+      ]
+    }
+  ],
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Creature — Human Soldier",
+      "manaCost": "{1}{W}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ]
+}

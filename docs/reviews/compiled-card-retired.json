@@ -142,6 +142,13 @@
       "reason": "Its Vampire condition selects attachedToSource, which never matches in a condition (chunk 011)."
     },
     {
+      "name": "Blighted Fen",
+      "oracleId": "b8f3da11-7c8f-4846-98a6-204bfd8d572b",
+      "patchSha256": "e88e6658be5058307358f42d4a2257542925dc472953b9e8fa6aa417ef171b1f",
+      "batch": "chunk-016",
+      "reason": "The edict sentence grammar now reads \"target player/opponent sacrifices a creature of their choice\" (sacrificeTargetPlayerCreature)."
+    },
+    {
       "name": "Bonders' Enclave",
       "oracleId": "f33ce38a-34ec-4b65-a0fc-160484a02007",
       "patchSha256": "9ea565609c0565fcca03627f4bed7132a9bca373961e5c8aa7673363fb9f34c8",
@@ -252,6 +259,13 @@
       "patchSha256": "9130c00e72c379f1b6ef6be05d8861a5737e578f801f8dfa390c6caca2c6e92a",
       "batch": "chunk-004",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Diabolic Edict",
+      "oracleId": "058917c1-21ab-488a-9f9c-591c55f3c596",
+      "patchSha256": "cb41821313d9669935ac9aabc467ae3748483f11bf43bef96bec4648b493cc8e",
+      "batch": "chunk-014",
+      "reason": "The edict sentence grammar now reads \"target player/opponent sacrifices a creature of their choice\" (sacrificeTargetPlayerCreature)."
     },
     {
       "name": "Dictate of Karametra",
@@ -1092,6 +1106,13 @@
       "patchSha256": "297bb16f6dfcdd101370f23e95873e3b5938b52203e541e8cbbccf382fa7975b",
       "batch": "chunk-012",
       "reason": "Owner review on PR #72, 2026-11-17: cast-target matching ignores countTargets, so a six-target Hex gives no trigger."
+    },
+    {
+      "name": "Sudden Edict",
+      "oracleId": "b95f704d-96b9-437e-8c49-aba874139e12",
+      "patchSha256": "87b367714a83bf591a4aab008f4b7f0615db029a4ccaafabcfef6f3747d3803f",
+      "batch": "chunk-012",
+      "reason": "The edict sentence grammar now reads \"target player/opponent sacrifices a creature of their choice\" (sacrificeTargetPlayerCreature)."
     },
     {
       "name": "Suki, Kyoshi Warrior",

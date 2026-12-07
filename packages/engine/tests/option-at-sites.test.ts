@@ -249,6 +249,17 @@ describe('an out-of-range answer at an optionAt site throws EngineInvariantError
     expect(site).toBe('resolve.returnOneToHand');
   });
 
+  it('resolve.sacrificeSelfUnless', () => {
+    const ctx = pod(2, 'option-at-sacrifice-self-unless');
+    spawn(ctx, 'P1', named('Return Me'));
+    const site = resolveOutOfRange(
+      ctx,
+      [{ op: 'sacrificeSelfUnless', action: 'returnToHand', selector: ofType('Creature') }],
+      /or sacrifice/,
+    );
+    expect(site).toBe('resolve.sacrificeSelfUnless');
+  });
+
   it('resolve.chooseOpponentForSource', () => {
     const ctx = pod(4, 'option-at-choose-opponent');
     const site = resolveOutOfRange(ctx, [{ op: 'chooseOpponentForSource' }], /choose an opponent/);

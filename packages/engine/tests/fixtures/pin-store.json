@@ -139,6 +139,7 @@
     "Conjurer's Closet": "d80cdb0f2c13939c9ac36f2137931ba2cd340fb6e524f8906c038be6c7818b2c",
     "Consign to the Pit": "432ac6b2fdf0e5ca024d50ffc83ff7c4678a76afc4d1f3126d4c9a3d5fef3f06",
     "Convergence of Dominion": "d6f51e80f201a57dad225bd9f055c7d41727a5a5e286652550d2825dd828acdc",
+    "Cornered by Black Mages": "542f04d2c899fc88f3f65708929b21e648ecb2536c0a57afb7725a2bbec5d258",
     "Coruscation Mage": "e2ff60cbea5e62cfb5d1b04e119acb743e436e98567dd44420f3e0d4158a2c27",
     "Cosmic Crucible": "d5e787d2c259e80b35dab329c6c7b5d3f2f46be5560bb80dbefba98f69e05352",
     "Cosmic Cube": "47efe05e916a05b4078df0d57fe57f90993b3de3b20b8e8bf58e161d1231c5ea",
@@ -281,6 +282,7 @@
     "Gitaxian Probe": "9ce669bc5d6856ad604519c11b1119d762f1b3ff12d5564c4410fcdc0c02bf0e",
     "Gixian Puppeteer": "b9d0e2f1dca41d03d328c442ac4f640378a0fb496fa2fda7dbcb368ee7544fb1",
     "Glasses of Urza": "e0a17638116a28cc492deec29ba97a438046d7aea79c3b4f465a330eac3256f9",
+    "Glasspool Mimic // Glasspool Shore": "cc656ef572413ab6d98ec08d0bcf551907de9da1ec00c9038e3b7b703eb295d7",
     "Gleeful Arsonist": "b4a3ce9d3e4fe7ed7f998c785be7bba031639225544a3a577952cd0bfe875143",
     "Glen Elendra Archmage": "13ec34cf29e69f3cc44cf9c8d95e931ce380bfb01361c0e6778e12daf91a9578",
     "Glimpse the Unthinkable": "59f2909db161b8881b303f79dae09c1cf82b2928a47912a542f1c340f2290a72",
@@ -351,6 +353,7 @@
     "Karametra's Favor": "fe49fa4bdb3ce143c1061103384fabaa3040916d9ca134f94284c26687062683",
     "Kardur, Doomscourge": "72604f8eb1df87c4020f3d5029549aca480358b6e0ebbb6e680f72dae76bcaa7",
     "Karn, Argent Defender": "ec2e361baa13f02b293184d4bf02f337a0c17c88cff306fbad163b3909acd63b",
+    "Karoo": "22593429632dba59967868fcc8db5c32be9d09e320a111a44e91037e3641730f",
     "Karvanista, Loyal Lupari // Lupari Shield": "99ac8436b415aba82ddb34f89b2f6f3422cca4c1db4005d6726481dc91af5eb2",
     "Kazuul, Tyrant of the Cliffs": "5abee12570a0c0eb3f59f49417651ea5416ef70a985d592cf714d5457c008c0c",
     "Keen Duelist": "627aac8300f02188c46ce9ace0f40bff9e43f22c526c632c06b0ce9cbd6f1856",
@@ -498,6 +501,7 @@
     "Psychomancer": "a9688ee818cfe44f6d23dd346d4e998a40205b0c24397080ecd37f21f26c481c",
     "Puppeteer Clique": "6cc92266c44c063db23abbdaf1b36dd0d9059367a482a19352ffa09749abb939",
     "Queen Allenal of Ruadach": "0a196282a0213107fdbb59458d7334ed2fc84cc3a8e17a800d50333f8e708e0c",
+    "Quickling": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
     "Rabble Rousing": "1f38ae0c31db3230f52fa616257d866895a1e898fa8d214fdbaa722b674b3872",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
@@ -625,6 +629,7 @@
     "Sweet-Gum Recluse": "b7a06140e0022bef19a4a2e2b61c1d72dd7173f61421f1acfe414da5eee7e541",
     "Sylvan Library": "cd4deadd3315a0dc7a4fb3c9bfc11ebd861c095e0b7d5e56383c8e9ba6437678",
     "Sylvan Reclamation": "5682177705c6c6ef5b2dccfc5926514a68168bac41623daea143bf738b440274",
+    "Syncopate": "3705b52e55725fe6d6d66396e8c4eb2513bc56e50b122ca75d1ea6b331f9c693",
     "Syphon Mind": "3f874892d271ffd03fbd6abc86fc342537719e1d1a86765af3187ae7ca698d12",
     "Syr Konrad, the Grim": "026e7c0ad1c97f0ddfb18a3d5dce3ff7dfb07ea1f7563f1d31a31dd97d8ab8fc",
     "Szarekh, the Silent King": "e4fff6dac7991e615f0b4bf6b98bb646ba85908af5dd83192cd29634bb3d26c1",
@@ -4066,6 +4071,32 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "22593429632dba59967868fcc8db5c32be9d09e320a111a44e91037e3641730f": {
+      "oracleId": "d4e875d9-2245-470d-aa2f-1dfe66ce2d15",
+      "scryfallId": "a0eeca39-6f76-488e-b3c0-99441539705f",
+      "name": "Karoo",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Plains you control to its owner's hand.\n{T}: Add {C}{W}.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "2282eee96e7fab34d482770704f913a3f2e579f20336e7ce52bf0c79d1df9fce": {
       "oracleId": "fe8c2b7e-f80d-4acb-a976-edcf436a78a9",
       "scryfallId": "b760ebdf-bea6-4c43-a187-4a02ebf95ebf",
@@ -6092,6 +6123,34 @@
       ],
       "subtypes": [],
       "oracleText": "Target creature gets +2/+2 and gains reach until end of turn. Untap it.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3705b52e55725fe6d6d66396e8c4eb2513bc56e50b122ca75d1ea6b331f9c693": {
+      "oracleId": "318f7f70-e374-40ef-8afb-3389c10461d8",
+      "scryfallId": "83e1cd8d-5b97-427a-be75-2a1947f9c59b",
+      "name": "Syncopate",
+      "manaCost": "{X}{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -8732,6 +8791,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "542f04d2c899fc88f3f65708929b21e648ecb2536c0a57afb7725a2bbec5d258": {
+      "oracleId": "68a58e0b-1506-492e-8ca3-016e520c10ba",
+      "scryfallId": "688fcf8a-0a44-416a-8086-83acf9a6fe69",
+      "name": "Cornered by Black Mages",
+      "manaCost": "{1}{B}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target opponent sacrifices a creature of their choice.\nCreate a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "545deccdecdfa8ffa11609ba6900608e7cadb1283cce9892ae1ca9b0e6c27870": {
       "oracleId": "86bf58f2-7f25-4e10-b797-25e0e8e67769",
       "scryfallId": "f900eeb7-7c45-44bc-ad3a-0bbe594ecf50",
@@ -10246,6 +10333,40 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a": {
+      "oracleId": "109899e1-abd7-4582-8b67-b0852755bf75",
+      "scryfallId": "278fbdb9-51e3-4ed6-bcc5-c5b86f06c216",
+      "name": "Quickling",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Faerie Rogue",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Faerie",
+        "Rogue"
+      ],
+      "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nWhen this creature enters, sacrifice it unless you return another creature you control to its owner's hand.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Flash"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -19769,6 +19890,48 @@
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
+    },
+    "cc656ef572413ab6d98ec08d0bcf551907de9da1ec00c9038e3b7b703eb295d7": {
+      "oracleId": "c178953c-3888-4edd-9d0c-265bd82b1d24",
+      "scryfallId": "5adcb500-8c77-4925-8e2c-1243502827d1",
+      "name": "Glasspool Mimic // Glasspool Shore",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter Rogue",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter",
+        "Rogue"
+      ],
+      "oracleText": "You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "modal_dfc",
+      "commanderLegality": "legal",
+      "isBasicLand": false,
+      "backFace": {
+        "name": "Glasspool Shore",
+        "typeLine": "Land",
+        "oracleText": "This land enters tapped.\n{T}: Add {U}.",
+        "manaCost": null,
+        "colors": [],
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null
+      }
     },
     "cc793f0486cdb04f472c10c7449ef03a7813227931f526a6b8d296ccdbabe932": {
       "oracleId": "6c948f71-5c86-450c-8828-df4d8deaf1dd",

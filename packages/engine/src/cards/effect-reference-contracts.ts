@@ -316,6 +316,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   graveyardToLibraryBottom: { target: graveyard },
   returnToHand: { target: spellOrPermanent },
   returnOneToHand: {},
+  sacrificeSelfUnless: {},
   handToBattlefield: {},
   lookAtTopN: {},
   destroyEach: {},

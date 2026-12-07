@@ -1936,10 +1936,15 @@ function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null
       // The printed casing, so the granted ability reads as printed on the board.
       const quoted = (m[1] as string).replace(/\.$/, '');
       const at = card.oracleText.toLowerCase().indexOf(quoted);
-      const tr = parseTriggerLine(
-        at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length),
-        card,
-      );
+      const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
+      // "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card"
+      // (Clan Crafter): an activated ability the commander has, "this creature" being it.
+      const mana = parseManaAbilityLines(printed, card);
+      if (mana !== null && mana.length === 1)
+        return [{ affects, op: { layer: 6, addManaAbility: mana[0] as ManaAbilitySpec } }];
+      const act = parseActivatedLine(printed, card);
+      if (act !== null) return [{ affects, op: { layer: 6, addActivatedAbility: act } }];
+      const tr = parseTriggerLine(printed, card);
       if (tr === null || tr.length === 0) return null;
       return tr.map((ability) => ({ affects, op: { layer: 6, addTrigger: ability } }));
     }
@@ -5107,6 +5112,26 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         );
         spellEffects.push({ op: 'counter', target, exileIfCountered: true });
         continue;
+      }
+      // Syncopate, No More Lies: the same exile replacement on a counter with a tax.
+      const counterTaxExile = lower.match(
+        /^counter target (noncreature )?spell unless its controller pays (\{[^}]+\})\. if that spell is countered this way, exile it instead of putting it into its owner's graveyard$/,
+      );
+      if (counterTaxExile !== null) {
+        const parsedCost = parseManaCost((counterTaxExile[2] as string).toUpperCase() as never);
+        if (parsedCost.cost !== null) {
+          const target = spellTargets.length;
+          spellTargets.push(
+            counterSpellTarget(counterTaxExile[1] === undefined ? 'spell' : 'noncreatureSpell'),
+          );
+          spellEffects.push({
+            op: 'counterUnlessControllerPays',
+            target,
+            cost: parsedCost.cost,
+            exileIfCountered: true,
+          });
+          continue;
+        }
       }
       const counterAndKeyword = lower.match(
         /^put (\w+) ([+-]\d+\/[+-]\d+) counters? on target creature( you control)?(?:, where x is (.+?))?\. it gains ([a-z ,]+) until end of turn$/,

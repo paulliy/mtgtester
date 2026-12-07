@@ -7811,6 +7811,61 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, selected, { zone: 'hand' });
         break;
       }
+      case 'sacrificeSelfUnless': {
+        // Karoo, the Lairs, Quickling, Command Bridge: returning (or tapping) a matching permanent
+        // is the controller's choice even when one exists; otherwise the source is sacrificed.
+        // The candidates are read now, on resolution (CR 608.2), so an Island tapped in response
+        // can no longer save a Coral Atoll.
+        const candidates = affectedBy(ctx, source, effect.selector);
+        const self = sourcePermanent();
+        // The permanent's own name: a trigger source's name carries its rules text.
+        const name = self?.name ?? source.name;
+        const verb = effect.action === 'tap' ? 'Tap' : 'Return';
+        let chosen: EnginePermanent | undefined;
+        if (candidates.length > 0) {
+          const choice = yield {
+            decisionType: 'general',
+            player: source.controllerId,
+            prompt:
+              effect.action === 'tap'
+                ? `${name}: tap an untapped permanent, or sacrifice ${name}`
+                : `${name}: return a permanent to its owner’s hand, or sacrifice ${name}`,
+            presentationSource: presentedSource(ctx, source),
+            options: [
+              ...candidates.map((perm) =>
+                cardOption(ctx, perm, {
+                  viewerId: source.controllerId,
+                  type: 'choose',
+                  description:
+                    effect.action === 'tap'
+                      ? `Tap ${perm.name}`
+                      : `Return ${perm.name} to its owner’s hand`,
+                  payload: perm.id,
+                  verb,
+                  role: 'affirm',
+                }),
+              ),
+              { type: 'decline', description: `Sacrifice ${name}` },
+            ],
+          };
+          // The last option is the sacrifice; an index past it is a driver bug (ADR 0034).
+          chosen =
+            optionAt([...candidates, null], choice, 'resolve.sacrificeSelfUnless') ?? undefined;
+        }
+        if (chosen !== undefined && effect.action === 'tap') {
+          chosen.tapped = true;
+          queueTriggersForObject(ctx, 'becomesTapped', chosen);
+          emit(ctx, 'tap', { name: chosen.name, cardId: chosen.cardId }, source.controllerId);
+        } else if (chosen !== undefined) {
+          emit(ctx, 'returnToHand', { target: chosen.name, source: name });
+          yield* moveObject(ctx, chosen, { zone: 'hand' });
+        } else if (self !== undefined && self.controllerId === source.controllerId) {
+          // A player sacrifices only a permanent they control (CR 701.21a): if another player
+          // took the source before this resolved, declining sacrifices nothing.
+          yield* moveObject(ctx, self, { zone: 'graveyard', reason: 'sacrifice' });
+        }
+        break;
+      }
       case 'handToBattlefield': {
         const maxMv = effect.maxManaValue === undefined ? undefined : amountOf(effect.maxManaValue);
         yield* handToBattlefield(ctx, source, controller, effect.filter, maxMv, effect.count);
@@ -8998,10 +9053,19 @@ function* executeAbilityEffects(
         if (t === null) break;
         // "unless its controller pays {X}" (Spectral Denial): X is the value announced for the
         // resolving spell (CR 107.3a, 601.2b); a cost with no {X} is unchanged.
-        yield* counterUnlessPays(ctx, source, t, {
-          kind: 'mana',
-          cost: withX(effect.cost, source.resolvingStackObject?.announcedX ?? 0),
-        });
+        const printed = withX(effect.cost, source.resolvingStackObject?.announcedX ?? 0);
+        // A counted tax ("{1} for each card in your graveyard") is read now (CR 608.2h).
+        const owed =
+          effect.genericValue === undefined
+            ? printed
+            : addGeneric(printed, evaluateValueIn(ctx, effect.genericValue, scope));
+        yield* counterUnlessPays(
+          ctx,
+          source,
+          t,
+          { kind: 'mana', cost: owed },
+          effect.exileIfCountered === true,
+        );
         break;
       }
       case 'unlessPays': {
@@ -10887,6 +10951,7 @@ function* counterUnlessPays(
   source: EffectSource,
   stackObjectId: string,
   cost: WardCost,
+  exileIfCountered = false,
 ): GameGen<void> {
   const index = ctx.state.stack.findIndex((s) => s.id === stackObjectId);
   const entry = ctx.state.stack[index];
@@ -10931,7 +10996,10 @@ function* counterUnlessPays(
   ctx.state.stack.splice(index, 1);
   emit(ctx, 'counterSpell', { countered: entry.description, by: source.name });
   debug(ctx, 'stack', `${entry.description} countered by ${source.name} (unpaid)`);
-  if (entry.card !== null) yield* moveObject(ctx, entry.card, { zone: counteredCardZone(entry) });
+  if (entry.card !== null)
+    yield* moveObject(ctx, entry.card, {
+      zone: exileIfCountered ? 'exile' : counteredCardZone(entry),
+    });
 }
 
 /**
@@ -11765,6 +11833,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
     delete perm.copyUntilEot;
     delete perm.copyImageFace;
     delete perm.copyAddTypes;
+    delete perm.copyAddSubtypes;
     delete perm.copyAddKeywords;
     delete perm.copyAddTriggers;
     delete perm.copyRemoveSupertypes;

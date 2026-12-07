@@ -677,6 +677,7 @@ const shapes = {
       object: {
         selector: { node: 'Selector' },
         addTypes: { array: leaf },
+        addSubtypes: { array: leaf },
         addKeywords: { array: leaf },
         addTriggers: { array: { node: 'Ability' } },
         removeSupertypes: { array: leaf },
@@ -1205,6 +1206,7 @@ const families = {
       graveyardToLibraryBottom: true,
       returnToHand: true,
       returnOneToHand: true,
+      sacrificeSelfUnless: true,
       handToBattlefield: true,
       lookAtTopN: true,
       destroyEach: true,
