@@ -617,6 +617,8 @@ export interface EnginePlayerState extends PlayerState {
    * turn", CR 305.2), for the turn numbered `turn`; a later turn ignores it.
    */
   additionalLandPlays?: { turn: number; count: number };
+  /** "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon). */
+  noMaximumHandSizeForRestOfGame?: true;
   /**
    * Cards this player saw in another player's hand with "look at target player's hand"
    * (CR 402.3). An entry stays true only while that owner's hand still holds that object id:

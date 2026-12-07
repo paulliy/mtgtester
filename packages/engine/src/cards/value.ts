@@ -83,6 +83,8 @@ export interface ValueScope {
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
   energyPaid?: number;
+  /** The result of a `rollDie` earlier in this same resolution (CR 706). */
+  dieRolled?: number;
   stationPower?: number;
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
@@ -146,6 +148,7 @@ export type TriggerScope = Pick<
   ValueScope,
   | 'damageDealt'
   | 'energyPaid'
+  | 'dieRolled'
   | 'lifePaid'
   | 'triggerCount'
   | 'spellManaValue'
@@ -213,6 +216,12 @@ export type Value =
    * Family): one set of colors over both, the resolving spell included — it was cast this turn.
    */
   | { kind: 'colorsAmongPermanentsAndSpellsCastThisTurn' }
+  /**
+   * Domain (CR 207.2c ability word): "the number of basic land types among lands you control" —
+   * Plains, Island, Swamp, Mountain and Forest (CR 305.6), each counted once however many lands
+   * have it, read from the lands as the layers have them now.
+   */
+  | { kind: 'basicLandTypesAmongLandsYouControl' }
   /** Colored mana symbols in the mana costs of permanents controlled by the resolving player. */
   /** Devotion (CR 700.5); `and` makes it "devotion to red and green" (CR 700.5a). */
   | { kind: 'devotionTo'; color: import('@mtg/shared').Color; and?: import('@mtg/shared').Color }
@@ -257,6 +266,8 @@ export type Value =
   | { kind: 'manaSpent' }
   | { kind: 'treasureManaSpent' }
   | { kind: 'energyPaid' }
+  /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
+  | { kind: 'dieRolled' }
   | { kind: 'energyAvailable' }
   /** Power of the creature tapped to pay a Station activation cost, captured at announcement. */
   | { kind: 'stationPower' }
@@ -332,6 +343,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'countCardsInZone':
     case 'colorsAmongPermanents':
     case 'colorsAmongPermanentsAndSpellsCastThisTurn':
+    case 'basicLandTypesAmongLandsYouControl':
     case 'devotionTo':
     case 'countOpponents':
     case 'greatestToughnessAmong':
@@ -349,6 +361,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'energyPaid':
+    case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
     case 'countersOnSelf':
@@ -461,6 +474,7 @@ export function needsScope(value: Value): boolean {
     case 'countCardsInZone':
     case 'colorsAmongPermanents':
     case 'colorsAmongPermanentsAndSpellsCastThisTurn':
+    case 'basicLandTypesAmongLandsYouControl':
     case 'devotionTo':
     case 'countOpponents':
     case 'greatestToughnessAmong':
@@ -478,6 +492,7 @@ export function needsScope(value: Value): boolean {
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'energyPaid':
+    case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
     case 'countersOnSelf':
@@ -687,6 +702,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'countPermanentsControlledByTarget':
     case 'colorsAmongPermanents':
     case 'colorsAmongPermanentsAndSpellsCastThisTurn':
+    case 'basicLandTypesAmongLandsYouControl':
     case 'countOpponents':
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
@@ -703,6 +719,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'energyPaid':
+    case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
     case 'allCountersOnSelf':

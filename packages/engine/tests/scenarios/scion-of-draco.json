@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "card": "Scion of Draco",
+  "supportCards": [
+    {
+      "name": "Scenario Prismatic Land",
+      "typeLine": "Land \u2014 Plains Island Swamp Mountain Forest"
+    },
+    {
+      "name": "Scenario White Knight",
+      "typeLine": "Creature \u2014 Knight",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blue Drake",
+      "typeLine": "Creature \u2014 Drake",
+      "manaCost": "{U}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Black Rat",
+      "typeLine": "Creature \u2014 Rat",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Red Goblin",
+      "typeLine": "Creature \u2014 Goblin",
+      "manaCost": "{R}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Green Bear",
+      "typeLine": "Creature \u2014 Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Azorius Knight",
+      "typeLine": "Creature \u2014 Knight",
+      "manaCost": "{W}{U}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature \u2014 Golem",
+      "manaCost": "{3}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Lever",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{0}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "draco-domain-five",
+      "title": "Scion of Draco: five basic land types make it cost {2}",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scion of Draco with Scenario Prismatic Land and Wastes."],
+      "expectedOutcome": "It costs {2}, so the two lands cast it; it has flying.",
+      "seats": {
+        "P1": {
+          "hand": ["Scion of Draco"],
+          "battlefield": ["Scenario Prismatic Land", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scion of Draco/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scion of Draco"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scion of Draco",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "draco-domain-two",
+      "title": "Scion of Draco: Plains and Island make it cost {8}",
+      "clauses": [1],
+      "instructions": ["Cast Scion of Draco with four Plains, an Island and three Wastes."],
+      "expectedOutcome": "Two basic land types reduce it by {4}; eight lands pay {8}.",
+      "seats": {
+        "P1": {
+          "hand": ["Scion of Draco"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Island",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scion of Draco/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scion of Draco"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "draco-domain-counts-types-once",
+      "title": "Scion of Draco: four Plains count as one basic land type",
+      "clauses": [1],
+      "instructions": [
+        "With four Plains, an Island and two Wastes, Scion of Draco stays in hand (activate Scenario Lever to pass the window)."
+      ],
+      "expectedOutcome": "It costs {8} and seven lands can't pay for it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scion of Draco"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Island",
+            "Wastes",
+            "Wastes",
+            "Scenario Lever"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Lever/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scion of Draco"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "draco-domain-opponent-lands",
+      "title": "Scion of Draco: an opponent's lands don't count",
+      "clauses": [1],
+      "instructions": [
+        "P2 controls Scenario Prismatic Land; with two Wastes, Scion of Draco stays in hand (activate Scenario Lever to pass the window)."
+      ],
+      "expectedOutcome": "No basic land types among your lands: it costs {12}.",
+      "seats": {
+        "P1": {
+          "hand": ["Scion of Draco"],
+          "battlefield": ["Wastes", "Wastes", "Scenario Lever"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Prismatic Land"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Lever/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scion of Draco"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "draco-color-keywords",
+      "title": "Scion of Draco: each color grants its own keyword",
+      "clauses": [3],
+      "instructions": ["Look at your creatures with Scion of Draco on the battlefield."],
+      "expectedOutcome": "White has vigilance, blue hexproof, black lifelink, red first strike, green trample; the white-blue creature has both of its keywords; colorless creatures get none.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scion of Draco",
+            "Scenario White Knight",
+            "Scenario Blue Drake",
+            "Scenario Black Rat",
+            "Scenario Red Goblin",
+            "Scenario Green Bear",
+            "Scenario Azorius Knight",
+            "Scenario Golem"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario White Knight",
+            "has": ["vigilance"],
+            "lacks": ["hexproof", "lifelink", "first strike", "trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Blue Drake",
+            "has": ["hexproof"],
+            "lacks": ["vigilance", "lifelink", "first strike", "trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Black Rat",
+            "has": ["lifelink"],
+            "lacks": ["vigilance", "hexproof", "first strike", "trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Red Goblin",
+            "has": ["first strike"],
+            "lacks": ["vigilance", "hexproof", "lifelink", "trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Green Bear",
+            "has": ["trample"],
+            "lacks": ["vigilance", "hexproof", "lifelink", "first strike"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Azorius Knight",
+            "has": ["vigilance", "hexproof"],
+            "lacks": ["lifelink", "first strike", "trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Golem",
+            "lacks": ["vigilance", "hexproof", "lifelink", "first strike", "trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scion of Draco",
+            "has": ["flying"],
+            "lacks": ["vigilance", "hexproof", "lifelink", "first strike", "trample"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "draco-opponent-creatures",
+      "title": "Scion of Draco: an opponent's creatures get nothing",
+      "clauses": [3],
+      "instructions": ["Look at P2's red and white creatures."],
+      "expectedOutcome": "P2's creatures have no granted keywords.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scion of Draco"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Red Goblin", "Scenario White Knight"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Red Goblin",
+            "player": "P2",
+            "lacks": ["first strike"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario White Knight",
+            "player": "P2",
+            "lacks": ["vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

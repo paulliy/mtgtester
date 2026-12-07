@@ -83,6 +83,16 @@ export function artifactToken(spec: {
 // Creature tokens
 // ---------------------------------------------------------------------------
 
+/** "1/1 blue Faerie Dragon creature token with flying" (Ancient Gold Dragon). */
+export const FAERIE_DRAGON_1_1_FLYING: TokenSpec = creatureToken({
+  name: 'Faerie Dragon',
+  subtypes: ['Faerie', 'Dragon'],
+  colors: ['U'],
+  power: 1,
+  toughness: 1,
+  keywords: ['flying'],
+});
+
 export const SOLDIER_1_1: TokenSpec = creatureToken({
   name: 'Soldier',
   subtypes: ['Soldier'],

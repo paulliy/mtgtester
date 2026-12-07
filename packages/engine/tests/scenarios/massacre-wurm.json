@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Massacre Wurm",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Ox",
+      "typeLine": "Creature — Ox",
+      "manaCost": "{3}{W}",
+      "power": "2",
+      "toughness": "4",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wurm-opponents-lose-life",
+      "title": "Massacre Wurm: each opponent whose creature dies loses 2 life",
+      "clauses": [1, 2],
+      "instructions": ["Cast Massacre Wurm."],
+      "expectedOutcome": "P2's and P3's Bears die; P2 and P3 each lose 2 life. P2's Ox survives, and P4 (no creatures) loses nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Massacre Wurm"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ox"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Cast Massacre Wurm"
+        },
+        {
+          "player": "P1",
+          "prompt": "/triggered simultaneously/",
+          "choose": "event player: P2"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ox"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "card": "The World Tree",
+  "supportCards": [
+    {
+      "name": "Scenario Sapling",
+      "typeLine": "Creature — Plant",
+      "manaCost": "{G}",
+      "power": "0",
+      "toughness": "1",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Ember",
+      "typeLine": "Creature — Elemental",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Prism",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{U}{B}{R}{G}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Sky God",
+      "typeLine": "Legendary Enchantment Creature — God",
+      "manaCost": "{3}{W}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Sea God",
+      "typeLine": "Legendary Enchantment Creature — God",
+      "manaCost": "{3}{U}",
+      "power": "4",
+      "toughness": "6",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Angel",
+      "typeLine": "Creature — Angel",
+      "manaCost": "{3}{W}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Lever",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{0}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tree-enters-tapped",
+      "title": "The World Tree: it enters tapped",
+      "clauses": [1],
+      "instructions": ["Play The World Tree."],
+      "expectedOutcome": "The World Tree is on the battlefield tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["The World Tree"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Play The World Tree"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "The World Tree",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-taps-for-green",
+      "title": "The World Tree: {T} adds {G}",
+      "clauses": [2],
+      "instructions": ["With only The World Tree, cast Scenario Sapling ({G})."],
+      "expectedOutcome": "The World Tree pays for it.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The World Tree"],
+          "hand": ["Scenario Sapling", "Scenario Ember"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Cast Scenario Sapling"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Sapling"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "The World Tree",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-taps-for-green-offers",
+      "title": "The World Tree: alone, it offers {G} but no other color",
+      "clauses": [2, 3],
+      "instructions": [
+        "With only The World Tree, look at Scenario Sapling ({G}) and Scenario Ember ({R})."
+      ],
+      "expectedOutcome": "Scenario Sapling can be cast; Scenario Ember cannot.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The World Tree", "Scenario Lever"],
+          "hand": ["Scenario Sapling", "Scenario Ember"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Sapling", "Scenario Ember"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-five-lands-no-grant",
+      "title": "The World Tree: with five lands, lands make no mana of any color",
+      "clauses": [2, 3],
+      "instructions": ["With The World Tree and four Plains, look at Scenario Ember ({R})."],
+      "expectedOutcome": "Scenario Ember can't be cast; the opponent's lands don't count.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "The World Tree",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Lever"
+          ],
+          "hand": ["Scenario Ember"]
+        },
+        "P2": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ember"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-six-lands-grant",
+      "title": "The World Tree: with six lands, every land you control taps for any color",
+      "clauses": [3],
+      "instructions": [
+        "With The World Tree tapped and five Plains, cast Scenario Prism ({U}{B}{R}{G})."
+      ],
+      "expectedOutcome": "The Plains pay blue, black, red and green.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "The World Tree",
+              "tapped": true
+            },
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Scenario Prism"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Cast Scenario Prism"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Prism"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-finds-gods",
+      "title": "The World Tree: the sacrifice ability puts any number of God cards onto the battlefield",
+      "clauses": [4],
+      "instructions": [
+        "With The World Tree and ten Plains, activate its last ability.",
+        "Choose Scenario Sky God, then Scenario Sea God."
+      ],
+      "expectedOutcome": "Both Gods enter, Scenario Angel stays in the library, The World Tree is in the graveyard, and the library is shuffled.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "The World Tree",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "libraryTop": ["Scenario Sky God", "Scenario Angel", "Scenario Sea God"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Search your library for any number of God cards"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose Scenario Sky God"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose Scenario Sea God"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Sky God", "Scenario Sea God"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Angel"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["The World Tree"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-nine-other-lands",
+      "title": "The World Tree: with only nine other lands, the sacrifice ability can't be paid",
+      "clauses": [4],
+      "instructions": ["With The World Tree and nine Plains, look at its abilities."],
+      "expectedOutcome": "The search ability is not offered.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "The World Tree",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Lever"
+          ],
+          "libraryTop": ["Scenario Sky God"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Sky God"]
+          }
+        }
+      ]
+    }
+  ]
+}

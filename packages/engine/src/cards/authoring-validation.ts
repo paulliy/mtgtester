@@ -507,6 +507,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'energyPaid']),
         };
+      // A die roll records its result the same way, for "equal to the result" (CR 706).
+      if (effect['op'] === 'rollDie')
+        currentScope = {
+          ...currentScope,
+          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'dieRolled']),
+        };
       if (
         ['commandZoneToBattlefield', 'graveyardToBattlefield'].includes(String(effect['op'])) &&
         typeof effect['target'] === 'number'
@@ -604,8 +610,9 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
             // "Taps a land for mana": the player who activated the mana ability.
             (trigger.when === 'becomesTapped' &&
               (trigger as { forMana?: unknown }).forMana === true) ||
-            // "That creature's controller": the dying permanent's last controller.
-            (trigger.when === 'dies' &&
+            // "That creature's controller" / "that player": the dying or entering permanent's
+            // controller.
+            ((trigger.when === 'dies' || trigger.when === 'enters') &&
               (trigger as { subjectControllerIsEventPlayer?: unknown })
                 .subjectControllerIsEventPlayer === true);
         } catch {
@@ -832,6 +839,11 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       validateExpression('selector', record['filter'], `${path}.filter`, issues);
     if (record['allPlayers'] !== undefined && record['allPlayers'] !== true)
       issues.push({ path: `${path}.allPlayers`, message: 'allPlayers must be true when present' });
+  }
+  if (valueKind === 'castWithoutPayingManaCost') {
+    if (record['filter'] === undefined)
+      issues.push({ path: `${path}.filter`, message: 'castWithoutPayingManaCost needs a filter' });
+    else validateExpression('selector', record['filter'], `${path}.filter`, issues);
   }
   if (valueKind === 'damageReplacement' || valueKind === 'lifeGainReplacement') {
     // Exactly one of a factor of at least 2 ("double", "twice") or an addition of at least 1.
@@ -1644,7 +1656,10 @@ function validateEffectReferences(value: unknown, path: string, issues: Authorin
       const bound = new Set<string>();
       let lifeLossBefore = false;
       value.forEach((effect, index) => {
-        if (effect.op === 'untapBoundIf' && !bound.has(effect.binding))
+        if (
+          (effect.op === 'untapBoundIf' || effect.op === 'becomeCopyOfBoundCard') &&
+          !bound.has(effect.binding)
+        )
           issues.push({
             path: `${path}[${index}].binding`,
             message: `binding "${effect.binding}" is not bound by an earlier effect in the same effect list`,

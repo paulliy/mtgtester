@@ -50,6 +50,7 @@ import {
   getDefByOracleId,
   spellCostIncreaseFor,
   hasInstantTiming,
+  mayCastWithoutPayingManaCost,
   playFromZonePermission,
   wardCostOf,
   requireModeled,
@@ -177,16 +178,24 @@ function describeWardCost(cost: WardCost): string {
  * permanent named in `targets` just became a target, regardless of whose. `queueTriggersForEvent`
  * itself enforces "an opponent controls" against `sourceControllerId`, and the controller of the
  * targeting spell or ability is the event player, "that player" in the trigger's text.
+ * `targetingKind` says whether a spell or an ability targets them, for "becomes the target of a
+ * spell" (Goldspan Dragon).
  */
 export function queueBecomesTargetedTriggers(
   ctx: GameContext,
   sourceControllerId: PlayerId,
   targets: readonly ObjectId[],
+  targetingKind: 'spell' | 'ability',
 ): void {
   const subjects = [...new Set(targets)]
     .map((id) => ctx.state.battlefield.find((p) => p.id === id))
     .filter((p): p is EnginePermanent => p !== undefined)
-    .map((permanent) => ({ permanent, sourceControllerId, playerId: sourceControllerId }));
+    .map((permanent) => ({
+      permanent,
+      sourceControllerId,
+      playerId: sourceControllerId,
+      targetingKind,
+    }));
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
 }
 
@@ -520,6 +529,7 @@ function* proposeCast(
     ![
       'energy',
       'commanderFree',
+      'staticFree',
       'nonMana',
       'overload',
       'adventure',
@@ -882,6 +892,23 @@ function* proposeCast(
       throw new Error('commander-free alternate cost is not legal');
     }
     cost = emptyCost();
+  } else if (payload.alternativeCast === 'staticFree') {
+    // Dracogenesis (CR 118.9): no mana cost, so an {X} in it is 0 (CR 107.3b); an X announced
+    // only for an additional cost is still chosen (CR 601.2b).
+    if (
+      plotCast ||
+      resolutionPermission !== undefined ||
+      selectedAlternative !== undefined ||
+      !mayCastWithoutPayingManaCost(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
+    ) {
+      throw new Error('cast-without-paying alternative cost is not legal');
+    }
+    if (
+      (payload.x ?? 0) !== 0 &&
+      (printedSpellDef.manaCost?.x !== undefined || printedSpellDef.announcesX !== true)
+    )
+      throw new Error('a spell cast without paying its mana cost has X=0');
+    cost = emptyCost();
   } else if (payload.alternativeCast === 'nonMana') {
     const alt = selectedAlternative;
     if (alt?.kind !== 'nonMana') throw new Error('missing non-mana alternative cost');
@@ -1072,7 +1099,7 @@ function* proposeCast(
   // CR 601.2c: target triggers are recorded now, even if their sources leave during payment.
   // They are placed only at the enclosing priority checkpoint after this cast/resolution ends.
   queueWardTriggers(ctx, player.id, spellCard.id, allTargets);
-  queueBecomesTargetedTriggers(ctx, player.id, allTargets);
+  queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'spell');
   // CR 601.2f: reductions apply once, to the TOTAL — mana cost with X announced plus every
   // additional cost — exactly as `computePriorityOptions` priced the offered action.
   cost = subtractGeneric(

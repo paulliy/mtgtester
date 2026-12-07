@@ -85,10 +85,13 @@ function* withLifePaidTally<T>(ctx: GameContext, pay: GameGen<T>): GameGen<[T, n
 
 /**
  * Pay a whole activation cost. A source that is itself tapped as a cost must be excluded from
- * the mana plan, so those non-mana costs are paid first. Sacrifice-another costs are different:
- * the player may use the permanent for mana before sacrificing it, and the sacrifice choice is
- * interactive. Paying mana first keeps a legal action from becoming unpayable when the player
- * chooses a mana-producing artifact as the sacrifice.
+ * the mana plan, so those non-mana costs are paid first. Sacrifice costs are different: mana
+ * abilities are activated before costs are paid (CR 601.2g-h, 602.2b), so the player may use a
+ * permanent for mana before sacrificing it. For sacrifice-another the choice is interactive, and
+ * paying mana first keeps a legal action from becoming unpayable when the player chooses a
+ * mana-producing artifact. For sacrifice-self or exile-self the source is excluded from the
+ * plan either way, but mana that other permanents make only because of it (The World Tree's
+ * granted "{T}: Add one mana of any color") must be made while it is still there.
  */
 function* payActivationCosts(
   ctx: GameContext,
@@ -98,7 +101,10 @@ function* payActivationCosts(
   announcedX = 0,
 ): GameGen<{ stationPower?: number }> {
   const mana = manaPortionOf(costs);
-  const paysManaBeforeSacrifice = costs.some((cost) => cost.kind === 'sacrificeOther');
+  const paysManaBeforeSacrifice = costs.some(
+    (cost) =>
+      cost.kind === 'sacrificeOther' || cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf',
+  );
   const payMana = function* (): GameGen<void> {
     if (totalPips(mana) > 0) {
       // The purpose must match the one `computePriorityOptions` used to decide affordability, or
@@ -354,7 +360,7 @@ function* applyPriorityActionBody(
           player.id,
         );
         queueWardTriggers(ctx, player.id, id, allTargets);
-        queueBecomesTargetedTriggers(ctx, player.id, allTargets);
+        queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
         queueActivationTriggers(ctx, stackEntry, lifePaid);
         debug(ctx, 'stack', `${player.id} activates ${card.name} (hand) — ${description}`);
         return;
@@ -618,7 +624,7 @@ function* applyPriorityActionBody(
       );
       debug(ctx, 'stack', `${player.id} activates ${perm.name} — ${description}`);
       queueWardTriggers(ctx, player.id, id, allTargets);
-      queueBecomesTargetedTriggers(ctx, player.id, allTargets);
+      queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
       queueActivationTriggers(ctx, stackEntry, lifePaid);
       return;
     }

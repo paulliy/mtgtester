@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "card": "Scion of the Ur-Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Fire Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{5}{R}{R}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": "Haste"
+    },
+    {
+      "name": "Scenario Dragon Breath",
+      "typeLine": "Kindred Instant — Dragon",
+      "manaCost": "{1}{R}",
+      "oracleText": "Scenario Dragon Breath deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Wurm",
+      "typeLine": "Creature — Wurm",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Lever",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{0}: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scion-copies-dragon",
+      "title": "Scion of the Ur-Dragon: it puts a Dragon card into your graveyard and becomes a copy of it",
+      "clauses": [2],
+      "instructions": [
+        "Activate Scion of the Ur-Dragon's {2} ability and choose Scenario Fire Dragon."
+      ],
+      "expectedOutcome": "Scenario Fire Dragon is in your graveyard, Scion is a 6/6 Scenario Fire Dragon with haste, and the library is shuffled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scion of the Ur-Dragon", "Wastes", "Wastes"],
+          "libraryTop": ["Scenario Fire Dragon", "Scenario Dragon Breath", "Scenario Wurm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Search your library for a Dragon permanent card"
+        },
+        {
+          "player": "P1",
+          "choose": "Scenario Fire Dragon"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Fire Dragon"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Fire Dragon",
+            "power": 6,
+            "toughness": 6
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Fire Dragon",
+            "has": ["haste"],
+            "lacks": ["flying"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "scion-finds-nothing",
+      "title": "Scion of the Ur-Dragon: with no Dragon permanent card, it stays itself and still shuffles",
+      "clauses": [2],
+      "instructions": [
+        "With only a Dragon instant and a Wurm in the library, activate the {2} ability."
+      ],
+      "expectedOutcome": "No card is found, Scion stays a 4/4 flying Scion of the Ur-Dragon, and the library is shuffled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scion of the Ur-Dragon", "Wastes", "Wastes"],
+          "libraryTop": ["Scenario Dragon Breath", "Scenario Wurm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Search your library for a Dragon permanent card"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Dragon Breath", "Scenario Wurm"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scion of the Ur-Dragon",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scion of the Ur-Dragon",
+            "has": ["flying"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "scion-flying",
+      "title": "Scion of the Ur-Dragon: it has flying",
+      "clauses": [1],
+      "instructions": ["Look at Scion of the Ur-Dragon."],
+      "expectedOutcome": "It has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scion of the Ur-Dragon"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scion of the Ur-Dragon",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scion-copy-wears-off",
+      "title": "Scion of the Ur-Dragon: the copy ends at end of turn",
+      "clauses": [2],
+      "instructions": [
+        "Activate Scion of the Ur-Dragon's {2} ability and choose Scenario Fire Dragon.",
+        "Don't attack, and pass to the next turn."
+      ],
+      "expectedOutcome": "After the turn ends, Scion is a 4/4 flying Scion of the Ur-Dragon again.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scion of the Ur-Dragon", "Wastes", "Wastes"],
+          "libraryTop": ["Scenario Fire Dragon", "Scenario Dragon Breath", "Scenario Wurm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Search your library for a Dragon permanent card"
+        },
+        {
+          "player": "P1",
+          "choose": "Scenario Fire Dragon"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scion of the Ur-Dragon",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scion of the Ur-Dragon",
+            "has": ["flying"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Fire Dragon"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      }
+    },
+    {
+      "id": "scion-copy-loses-ability",
+      "title": "Scion of the Ur-Dragon: while it's a copy, it no longer has the search ability",
+      "clauses": [2],
+      "instructions": [
+        "Activate Scion of the Ur-Dragon's {2} ability and choose Scenario Fire Dragon.",
+        "Look at its abilities with two more lands untapped."
+      ],
+      "expectedOutcome": "The search ability is not offered again this turn.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scion of the Ur-Dragon",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Scenario Lever"
+          ],
+          "libraryTop": ["Scenario Fire Dragon", "Scenario Dragon Breath", "Scenario Wurm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Search your library for a Dragon permanent card"
+        },
+        {
+          "player": "P1",
+          "choose": "Scenario Fire Dragon"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Fire Dragon",
+            "power": 6,
+            "toughness": 6
+          }
+        }
+      ]
+    }
+  ]
+}
