@@ -889,6 +889,8 @@ export interface ApplyCopyOptions {
   /** Supertypes the copy has that the copied object doesn't ("it's legendary in addition to
    * its other types" — Sarkhan, Soul Aflame). */
   addSupertypes?: string[] | undefined;
+  /** Subtypes the copy has that the copied object doesn't (Glasspool Mimic). */
+  addSubtypes?: string[] | undefined;
   /** Name kept instead of the copied object's ("except its name is Sarkhan, Soul Aflame" —
    * Sarkhan, Soul Aflame). */
   nameOverride?: string | undefined;
@@ -933,6 +935,7 @@ export function applyCopy(
   if (copied.cantBeBlocked) perm.cantBeBlocked = true;
   else delete perm.cantBeBlocked;
   perm.copyAddTypes = opts.addTypes === undefined ? [] : [...opts.addTypes];
+  perm.copyAddSubtypes = opts.addSubtypes === undefined ? [] : [...opts.addSubtypes];
   perm.copyAddKeywords = opts.addKeywords === undefined ? [] : [...opts.addKeywords];
   perm.copyAddTriggers = opts.addTriggers === undefined ? [] : [...opts.addTriggers];
   perm.copyRemoveSupertypes = opts.removeSupertypes === undefined ? [] : [...opts.removeSupertypes];
@@ -1468,6 +1471,7 @@ export function* moveObject(
         const copyTargetPerm = copyTarget as EnginePermanent;
         applyCopy(ctx, perm, copyTargetPerm, {
           addTypes: config.addTypes,
+          addSubtypes: config.addSubtypes,
           addKeywords: config.addKeywords,
           addTriggers: config.addTriggers,
           removeSupertypes: config.removeSupertypes,
@@ -2461,6 +2465,7 @@ export function copiableDefinition(ctx: GameContext, perm: EnginePermanent): Car
     };
   } else {
     result.types = [...new Set([...result.types, ...(perm.copyAddTypes ?? [])])];
+    result.subtypes = [...new Set([...result.subtypes, ...(perm.copyAddSubtypes ?? [])])];
     result.keywords = [...new Set([...result.keywords, ...(perm.copyAddKeywords ?? [])])];
     result.triggers = [...result.triggers, ...(perm.copyAddTriggers ?? [])];
     result.supertypes = [

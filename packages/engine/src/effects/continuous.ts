@@ -1264,6 +1264,8 @@ function runLayerPass(
     } else {
       if (perm.copyAddTypes !== undefined)
         for (const type of perm.copyAddTypes) if (!types.includes(type)) types.push(type);
+      if (perm.copyAddSubtypes !== undefined)
+        for (const sub of perm.copyAddSubtypes) if (!subtypes.includes(sub)) subtypes.push(sub);
       if (perm.copyAddKeywords !== undefined)
         for (const kw of perm.copyAddKeywords) if (!keywords.includes(kw)) keywords.push(kw);
       if (perm.copyRemoveSupertypes !== undefined && perm.copyRemoveSupertypes.length > 0) {

@@ -407,6 +407,10 @@ export function digestOf(
     // `?? []` would allocate a throwaway array on every digest call for the overwhelming
     // majority of permanents, which never set any of these — an `undefined` guard keeps the
     // fast path (this function runs on every characteristics query) allocation-free.
+    if (perm.copyAddSubtypes !== undefined) {
+      feed(perm.copyAddSubtypes.length);
+      for (const sub of perm.copyAddSubtypes) feedString(sub);
+    }
     if (perm.copyAddTypes !== undefined) {
       feed(perm.copyAddTypes.length);
       for (const type of perm.copyAddTypes) feedString(type);

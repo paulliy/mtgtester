@@ -677,6 +677,7 @@ const shapes = {
       object: {
         selector: { node: 'Selector' },
         addTypes: { array: leaf },
+        addSubtypes: { array: leaf },
         addKeywords: { array: leaf },
         addTriggers: { array: { node: 'Ability' } },
         removeSupertypes: { array: leaf },

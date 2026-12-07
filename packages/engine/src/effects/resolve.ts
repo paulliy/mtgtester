@@ -11833,6 +11833,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
     delete perm.copyUntilEot;
     delete perm.copyImageFace;
     delete perm.copyAddTypes;
+    delete perm.copyAddSubtypes;
     delete perm.copyAddKeywords;
     delete perm.copyAddTriggers;
     delete perm.copyRemoveSupertypes;

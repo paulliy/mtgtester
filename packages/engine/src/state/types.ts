@@ -395,6 +395,9 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   /** Printing face inherited by a copy of one exposed face, independently of physical turns. */
   copyImageFace?: 'front' | 'back';
   copyAddTypes?: string[];
+  /** Subtypes a copy exception adds ("it's a Shapeshifter Rogue in addition to its other
+   * types" — Glasspool Mimic), part of the copiable values (CR 707.9b), applied in layer 1. */
+  copyAddSubtypes?: string[];
   /** Keywords granted alongside a copy that the copied object doesn't itself have (Dack's
    * Duplicate's "and it has haste"). */
   copyAddKeywords?: KeywordAbility[];

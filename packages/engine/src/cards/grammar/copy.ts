@@ -13,8 +13,7 @@ import type { OracleCard } from '@mtg/shared';
 import { IMPLEMENTED_KEYWORDS, type KeywordAbility } from '../ability';
 import type { CardDefinition } from '../definition';
 import type { Selector } from '../selector';
-import { OPPONENTS, SELF, YOURS, allOf, not, ofSubtype, ofType } from '../selector';
-import type { StaticEffect } from '../continuous-types';
+import { OPPONENTS, YOURS, allOf, not, ofSubtype, ofType } from '../selector';
 import { resolveSubtype } from './words';
 import { noteSlotFailure } from './diagnostics';
 import { parseCompoundPermanentTypeNoun, parseTriggerSubject } from './subject';
@@ -92,12 +91,8 @@ function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCo
     }
     return null;
   }
-  // A subtype added by the copy's exception is part of its copiable values (CR 707.9b), so it
-  // rides on the copy as a self static in layer 4, as the copied definition's own ability would.
-  const addStaticEffects: StaticEffect[] =
-    addSubtypes.length === 0 ? [] : [{ affects: SELF, op: { layer: 4, addSubtypes } }];
   return {
-    ...(addStaticEffects.length > 0 ? { addStaticEffects } : {}),
+    ...(addSubtypes.length > 0 ? { addSubtypes } : {}),
     ...(addTypes.length > 0 ? { addTypes } : {}),
     ...(addKeywords.length > 0 ? { addKeywords } : {}),
     ...(removeSupertypes.length > 0 ? { removeSupertypes } : {}),

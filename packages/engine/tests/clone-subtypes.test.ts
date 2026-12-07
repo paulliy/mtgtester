@@ -15,6 +15,7 @@ import type { OracleCard } from '@mtg/shared';
 import { interpretCard } from '../src/cards/interpret';
 import { computeCharacteristics } from '../src/effects/continuous';
 import { resolveTopOfStack } from '../src/stack/stack';
+import { applyCopy } from '../src/state/objects';
 import type { EnginePermanent, GameContext } from '../src/state/types';
 import { pump, spawn } from './fixtures';
 import { bear, castFromHand, choose, pod } from './pr10-helpers';
@@ -138,6 +139,38 @@ describe('clones that add creature types', () => {
     expect(chars(ctx, clone).subtypes).toEqual(
       expect.arrayContaining(['Bear', 'Shapeshifter', 'Rogue']),
     );
+  });
+
+  it('clone-subtypes-layer-one — an older type-setting effect still wins over the copied subtypes', () => {
+    const ctx = pod('mimic-layer');
+    spawn(ctx, 'P1', bear('Ally Bear'));
+    const { entered: mimic } = castClone(
+      ctx,
+      pinned('Glasspool Mimic // Glasspool Shore'),
+      /Ally Bear/,
+    );
+    // A Frogify-style layer-4 effect on another creature, older than the copy that follows.
+    const frog = spawn(ctx, 'P2', bear('Frogged Bear'));
+    ctx.state.effects.push({
+      id: 'eff-test-frog',
+      sourceId: 'test-frogify',
+      description: 'Frogged Bear is a 1/1 Frog',
+      targetCardIds: [frog.cardId],
+      kind: 'becomeCreature',
+      duration: 'permanent',
+      becomeCreature: {
+        addSubtypes: ['Frog'],
+        replaceTypes: ['Creature'],
+        power: 1,
+        toughness: 1,
+        addKeywords: [],
+      },
+      timestamp: ctx.state.nextTimestamp++,
+    });
+    // Copying the Mimic later: its added subtypes are copiable values (layer 1), so the older
+    // layer-4 effect still replaces them (CR 613.1a, 613.1d).
+    applyCopy(ctx, frog, mimic);
+    expect(chars(ctx, frog).subtypes).toEqual(['Frog']);
   });
 
   it('glasspool-mimic-declined — entering normally, it is a plain 0/0 Shapeshifter Rogue', () => {
