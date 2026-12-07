@@ -404,6 +404,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   setMustBlockThisTurn: { target: permanent },
   extraCombatPhase: {},
   becomeMonarch: {},
+  ringTemptsYou: {},
   druidPurification: {},
   attackingCreaturesToOwnerLibraries: {},
   rotateSourceAtUpkeep: {},

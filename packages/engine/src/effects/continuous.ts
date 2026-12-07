@@ -31,6 +31,7 @@
  * previous layer produced, not the printed ones.
  */
 
+import { isRingBearer } from '../state/ring';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
 import type { Color } from '@mtg/shared';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
@@ -1273,6 +1274,8 @@ function runLayerPass(
         for (const st of perm.copyAddSupertypes) if (!supertypes.includes(st)) supertypes.push(st);
       if (perm.copyAddTriggers !== undefined) triggers = [...triggers, ...perm.copyAddTriggers];
     }
+    // The Ring emblem: "Your Ring-bearer is legendary" (CR 701.54c), face down or not.
+    if (isRingBearer(perm) && !supertypes.includes('Legendary')) supertypes.push('Legendary');
     work.set(perm.cardId, {
       perm,
       chars: {

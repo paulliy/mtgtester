@@ -3603,6 +3603,8 @@ function parseEffectSentenceUntraced(
   }
   // "proliferate" — the resolver asks its controller which eligible permanents and players to affect.
   if (/^proliferate$/i.test(s)) return [{ op: 'proliferate' }];
+  // "the Ring tempts you" (CR 701.54) — the resolver asks which creature becomes the Ring-bearer.
+  if (/^the ring tempts you$/i.test(s)) return [{ op: 'ringTemptsYou' }];
   // "surveil 1" — choose each looked-at card to keep on top or put into the graveyard.
   {
     const m = s.match(/^surveil (\w+)$/);

@@ -710,6 +710,7 @@ const effectExpressions = {
   setMustBlockThisTurn: {},
   extraCombatPhase: {},
   becomeMonarch: {},
+  ringTemptsYou: {},
   druidPurification: {},
   attackingCreaturesToOwnerLibraries: {},
   rotateSourceAtUpkeep: {},

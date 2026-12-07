@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "d57175788fcfd415fb9f7940b4f625f608fcdc5809e5393ba82ffafed72cafac",
+      "card": {
+        "oracleId": "111889d4-bcca-4b1f-ad48-3077e2f5136f",
+        "scryfallId": "8c321159-43e5-40fc-9f0c-4ecc4f6cfd20",
+        "name": "Fiery Inscription",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, the Ring tempts you.\nWhenever you cast an instant or sorcery spell, this enchantment deals 2 damage to each opponent.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c0d45775917aeabbd1ced80d7699dc80c2009b7ed0e3f116af720bee5b029656",
+      "card": {
+        "oracleId": "8b0a0991-2327-45ea-b47f-c31db367fa1d",
+        "scryfallId": "121c12c4-83ea-463e-8fdf-30718968a2bd",
+        "name": "Claim the Precious",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature. The Ring tempts you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ad8c1905923510e224059a9272ac2bec85aa04b048bb8c75e77b3749a61493eb",
+      "card": {
+        "oracleId": "2f1ae834-f6b8-458c-ac0d-3510ddb85193",
+        "scryfallId": "b590d028-ea6a-4550-b5e2-ba328a81bbc0",
+        "name": "Inherited Envelope",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "When this artifact enters, the Ring tempts you.\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "38a47e37637b3b370ba77372f377a313eff0bbc3c263a77845c4a577f376ef22",
+      "card": {
+        "oracleId": "4f958678-2a32-4a30-8fe7-47df9ada6b2f",
+        "scryfallId": "42db2313-b13d-4292-bef2-bf86f989d32f",
+        "name": "Birthday Escape",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw a card. The Ring tempts you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20f87d882e394c85cdc4028c59d1fa580d7ad16e7a97c02546ff5e75fe892936",
+      "card": {
+        "oracleId": "5a3336f1-614a-4b3f-8752-522a34d0417a",
+        "scryfallId": "bdd4d735-8cda-47c1-865b-48b51ac8f666",
+        "name": "Sam's Desperate Rescue",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target creature card from your graveyard to your hand. The Ring tempts you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "46cf0589e8aae1c76c88caf80322731df1a096dac385d06a79cb7373d9a4cc12",
+      "card": {
+        "oracleId": "35a17b42-9d3f-49ef-8218-2780c5ef5f08",
+        "scryfallId": "be6400e8-7f99-4005-9a92-ffbc359d3871",
+        "name": "Soothing of Sméagol",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target nontoken creature to its owner's hand. The Ring tempts you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b1250fa5c17faaff10ad2bf9f07ec255158de00f72d378ced808217d8757ec2b",
+      "card": {
+        "oracleId": "60092fb4-98db-4f2d-a5d7-24b5f11c8acc",
+        "scryfallId": "6391699e-987a-499f-9fec-96f2362760b9",
+        "name": "Bombadil's Song",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control gets +1/+1 and gains hexproof until end of turn. The Ring tempts you. (A creature with hexproof can't be the target of spells or abilities your opponents control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45e85b8008d07c12006d0ad1f660fffeeea6e0354591c12e062aa4e483212017",
+      "card": {
+        "oracleId": "2e7e3be5-04dd-4ff4-b121-3e65b3e00699",
+        "scryfallId": "527df93e-cc2b-4216-909a-4ada1abcbfd3",
+        "name": "Bilbo, Retired Burglar",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Halfling Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Rogue"
+        ],
+        "oracleText": "When Bilbo enters or leaves the battlefield, the Ring tempts you.\nWhenever Bilbo deals combat damage to a player, create a Treasure token.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5556d3f655b51bd5cea74ff3ed12d8a74a4643cb1248c71dae9fe268877004b6",
+      "card": {
+        "oracleId": "c0afbb32-dc50-436a-bd24-2990c103a4f8",
+        "scryfallId": "1e63983d-c36b-4440-b9e1-baaa6c7c0ba9",
+        "name": "The Black Breath",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures your opponents control get -1/-1 until end of turn. The Ring tempts you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6a2f4b97b1a4b31e404c69886da4ead305a11fa9be200b52c0b767625a99d82e",
+      "card": {
+        "oracleId": "0e353a41-b523-4c22-9bda-d10460ba99c7",
+        "scryfallId": "936421a0-2c2a-4410-941d-4e6b88166bd1",
+        "name": "Uruk-hai Berserker",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Orc Berserker",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Orc",
+          "Berserker"
+        ],
+        "oracleText": "When this creature enters, the Ring tempts you.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

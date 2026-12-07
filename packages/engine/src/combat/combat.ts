@@ -17,6 +17,12 @@
  * a decision. First/double strike create the extra combat damage step when present (CR 510.5).
  */
 
+import {
+  isRingBearer,
+  queueRingAttackTriggers,
+  queueRingBlockedTriggers,
+  queueRingCombatDamageTriggers,
+} from '../state/ring';
 import type {
   AttackDeclarationSubject,
   BlockDeclarationSubject,
@@ -718,6 +724,8 @@ function evasionAllows(
   )
     return false;
   if (a.keywords.includes('skulk') && b.power > a.power) return false;
+  // The Ring: "Your Ring-bearer ... can't be blocked by creatures with greater power" (701.54c).
+  if (isRingBearer(attacker) && b.power > a.power) return false;
   const walks = LANDWALK.filter(([keyword]) => a.keywords.includes(keyword));
   const nonbasicWalk = a.keywords.includes('nonbasic landwalk');
   if ((walks.length > 0 || nonbasicWalk) && attacker.attacking !== null) {
@@ -1524,6 +1532,7 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     declared.map((permanent) => ({ permanent, playerId: permanent.controllerId })),
   );
   queueAttackDeclarationTriggers(ctx, declared);
+  queueRingAttackTriggers(ctx, declared);
   emit(ctx, 'attackersDeclared', { count: declared.length }, ap.id);
 }
 
@@ -1716,6 +1725,7 @@ function applyBlockDeclaration(
     // Bushido and similar abilities trigger once when an attacker becomes blocked, regardless
     // of how many creatures block it (CR 509.1h).
     queueTriggersForObject(ctx, 'becomesBlocked', attacker);
+    queueRingBlockedTriggers(ctx, attacker, blockers);
   }
 }
 
@@ -2400,6 +2410,7 @@ function* dealCombatDamage(
       playerId: permanent.attacking ?? undefined,
     })),
   );
+  queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());
 }
 
 /** Any combatant with first or double strike ⇒ the extra damage step exists (CR 510.5). */

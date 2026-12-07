@@ -1,3 +1,4 @@
+import { isRingBearer, ringTemptationsOf } from '../state/ring';
 import { withReadScope } from '../effects/layer-cache';
 /**
  * `PlayerView` projection (brief §7.1) — the anti-cheat boundary. Everything the AI will
@@ -114,6 +115,8 @@ function permanentViews(ctx: GameContext): PermanentView[] {
         ...(perm.summoningSick && isCreaturePermanent(ctx, perm) ? ['summoningSick'] : []),
       ],
     };
+    // The Ring-bearer designation and the temptation count are public (CR 701.54).
+    if (isRingBearer(perm)) view.ringBearer = ringTemptationsOf(ctx, perm.controllerId);
     // A battlefield is public information, and §7.4 lists battlefield permanents among the
     // zones whose oracle text is relevant. The projection is faithful; trimming redundant
     // text (basic lands, repeats) is the context assembler's job, as it already is for hand.

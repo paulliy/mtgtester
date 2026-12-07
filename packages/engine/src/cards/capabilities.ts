@@ -1289,6 +1289,7 @@ const families = {
       setMustBlockThisTurn: true,
       extraCombatPhase: true,
       becomeMonarch: true,
+      ringTemptsYou: true,
       druidPurification: true,
       attackingCreaturesToOwnerLibraries: true,
       rotateSourceAtUpkeep: true,
