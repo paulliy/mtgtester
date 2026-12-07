@@ -22,6 +22,7 @@ import {
   declareNoBlocks,
   forest,
   mountain,
+  oracle,
   gameConfig,
   pump,
   pumpStrict,
@@ -241,5 +242,57 @@ describe('myriad', () => {
     expect(offers).toEqual(['Create a copy attacking P3', 'Create a copy attacking P4']);
     expect(p(ctx, 'P3').life).toBe(39);
     expect(p(ctx, 'P4').life).toBe(39);
+  });
+
+  it("myriad-copies-enter-together — all of one resolution's copies are one entry event", () => {
+    const ctx = pod('myriad-together');
+    const self = spawn(ctx, 'P1', patrol);
+    self.enteredTurnNumber = 1;
+    spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Lab Welcome',
+        typeLine: 'Enchantment',
+        oracleText: 'Whenever one or more other creatures you control enter, you gain 1 life.',
+      }),
+    );
+    const { offers } = combat(ctx, self.id, patrol.name);
+    expect(offers).toHaveLength(2);
+    // One trigger for both copies, not one per opponent.
+    expect(p(ctx, 'P1').life).toBe(41);
+  });
+
+  it('myriad-replacement-tokens-exiled — a token a replacement adds to the event is exiled with the copies', () => {
+    const support = JSON.parse(
+      readFileSync(new URL('./fixtures/myriad-support-oracle.json', import.meta.url), 'utf8'),
+    ) as { cards: { sha256: string; card: OracleCard }[] };
+    const automaton = support.cards[0]!;
+    expect(createHash('sha256').update(JSON.stringify(automaton.card)).digest('hex')).toBe(
+      automaton.sha256,
+    );
+    const ctx = pod('myriad-replacement');
+    spawn(ctx, 'P1', automaton.card);
+    const golem = spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Lab Myriad Golem',
+        typeLine: 'Artifact Creature — Golem',
+        oracleText: 'Myriad',
+        power: '1',
+        toughness: '1',
+      }),
+    );
+    golem.enteredTurnNumber = 1;
+    const thopters = () =>
+      ctx.state.battlefield.filter(
+        (permanent) => permanent.isToken && permanent.name === 'Thopter',
+      );
+    const { offers } = combat(ctx, golem.id, golem.name);
+    expect(offers).toHaveLength(2);
+    // The Automaton added a Thopter to the copies' creation event; "the tokens" include it.
+    expect(thopters()).toHaveLength(0);
+    expect(copiesOf(ctx, golem.name)).toHaveLength(0);
   });
 });

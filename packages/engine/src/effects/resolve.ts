@@ -195,6 +195,13 @@ import type {
   NinjutsuEntry,
 } from '../state/types';
 
+/** Tokens on the battlefield now that were not there before (by object id). */
+function tokensCreatedSince(ctx: GameContext, before: ReadonlySet<string>): EnginePermanent[] {
+  return ctx.state.battlefield.filter(
+    (permanent) => permanent.isToken && !before.has(permanent.id),
+  );
+}
+
 /**
  * One delayed trigger that sacrifices or exiles a group of tokens one effect created (mobilize's
  * "Sacrifice them at the beginning of the next end step", myriad's "exile the tokens at end of
@@ -7041,6 +7048,7 @@ function* executeAbilityEffects(
             : { toughness: amountOf(effect.toughnessOverride) }),
         };
         const created: EnginePermanent[] = [];
+        const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
         const multiplier = tokenCreationMultiplierFor(ctx, owner.id);
         for (let i = 0; i < count * multiplier; i++) {
           // "Create a tapped … token that's attacking" enters tapped; "a token that's attacking"
@@ -7064,8 +7072,6 @@ function* executeAbilityEffects(
           }
           created.push(token);
         }
-        if (effect.sacrificeAt === 'endStep' && created.length > 0)
-          pushGroupRemoval(ctx, source, owner.id, created, 'sacrifice', 'endStep');
         if (created.length > 0) {
           queueTriggersForEvent(
             ctx,
@@ -7078,6 +7084,17 @@ function* executeAbilityEffects(
             created.map((permanent) => ({ permanent })),
           );
           applyTokenCreationReplacements(ctx, spec, owner.id);
+          // "Sacrifice them": every token this creation event made, a replacement's addition
+          // (Queen Allenal's Soldier) included.
+          if (effect.sacrificeAt === 'endStep')
+            pushGroupRemoval(
+              ctx,
+              source,
+              owner.id,
+              [...created, ...tokensCreatedSince(ctx, battlefieldBefore)],
+              'sacrifice',
+              'endStep',
+            );
         }
         break;
       }
@@ -7328,7 +7345,9 @@ function* executeAbilityEffects(
             defendingId === null
           )
             break;
-          const myriadCopies: EnginePermanent[] = [];
+          // Every offer is answered first; then all the accepted copies are created in one
+          // creation event, so they enter simultaneously (CR 702.116a, 111.1).
+          const accepted: PlayerId[] = [];
           for (const opponent of opponentsOf(ctx, controller.id)) {
             if (opponent.id === defendingId || opponent.hasLost) continue;
             const offer = yield {
@@ -7340,27 +7359,37 @@ function* executeAbilityEffects(
                 { type: 'decline', description: `No copy for ${opponent.id}` },
               ],
             };
-            if (offer.index !== 0) continue;
+            if (offer.index === 0) accepted.push(opponent.id);
+          }
+          const perOpponent: PlayerId[] = [];
+          for (const opponentId of accepted) {
             const entering = yield* tokensEntering(controller.id);
-            for (const token of createTokens(ctx, spec, entering, controller.id, false, true)) {
-              const choice = yield* chooseEnteringAttackTarget(
-                ctx,
-                controller,
-                source.name,
-                [opponent.id],
-                true,
-              );
-              token.tapped = true;
-              token.attacking = choice.defenderId;
-              token.attackingPlaneswalker = choice.planeswalkerId;
-              token.statuses.push('attacking');
-              if (!combat.defendingPlayers.includes(choice.defenderId)) {
-                combat.defendingPlayers.push(choice.defenderId);
-                playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
-              }
-              myriadCopies.push(token);
+            for (let n = 0; n < entering; n++) perOpponent.push(opponentId);
+          }
+          if (perOpponent.length === 0) break;
+          const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
+          const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+          for (const [index, token] of created.entries()) {
+            const choice = yield* chooseEnteringAttackTarget(
+              ctx,
+              controller,
+              source.name,
+              [perOpponent[index]!],
+              true,
+            );
+            token.tapped = true;
+            token.attacking = choice.defenderId;
+            token.attackingPlaneswalker = choice.planeswalkerId;
+            token.statuses.push('attacking');
+            if (!combat.defendingPlayers.includes(choice.defenderId)) {
+              combat.defendingPlayers.push(choice.defenderId);
+              playerById(ctx, choice.defenderId).yieldUntilEndOfTurn = false;
             }
           }
+          // "The tokens": every token the event made, a replacement's addition included.
+          const myriadCopies = [...created, ...tokensCreatedSince(ctx, battlefieldBefore)].filter(
+            (token, index, all) => all.indexOf(token) === index,
+          );
           // "If one or more tokens are created this way, exile the tokens at end of combat": one
           // delayed trigger for every copy this instance made (CR 702.116a).
           if (myriadCopies.length > 0)
