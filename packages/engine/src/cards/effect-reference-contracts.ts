@@ -244,6 +244,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   graveyardToHandEach: {},
   unearth: {},
   ninjutsu: {},
+  suspendRemoveTimeCounter: {},
+  suspendPlay: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: {},

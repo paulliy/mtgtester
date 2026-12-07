@@ -673,6 +673,29 @@ function* applyPriorityActionBody(
       return;
     }
 
+    case 'suspend': {
+      // Suspend (CR 702.62a, 116.2f): a special action — pay the suspend cost and exile the card
+      // from your hand face up with its time counters. From then on it is suspended (702.62b).
+      const card = player.hand.find((candidate) => candidate.id === payload.objectId);
+      const def = card === undefined ? undefined : getDefByOracleId(ctx, card.oracleId, card.name);
+      const suspend = def?.suspend;
+      if (card === undefined || suspend === undefined) {
+        throw new Error('illegal action: this card cannot be suspended');
+      }
+      yield* payManaCost(ctx, player, suspend.cost);
+      const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+      if (exiled !== null && exiled.zone === 'exile') {
+        (exiled as EngineCardObject).timeCounters = suspend.timeCounters;
+      }
+      emit(
+        ctx,
+        'suspended',
+        { player: player.id, name: card.name, counters: suspend.timeCounters },
+        player.id,
+      );
+      return;
+    }
+
     case 'turnFaceUp': {
       const perm = s.battlefield.find((candidate) => candidate.id === payload.objectId);
       const way =

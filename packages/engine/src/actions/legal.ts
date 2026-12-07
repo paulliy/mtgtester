@@ -182,6 +182,8 @@ export type PriorityActionPayload =
   | ActivateManaAbilityPayload
   /** Foretell (CR 702.143a): pay {2} and exile this hand card face down. */
   | { kind: 'foretell'; objectId: ObjectId }
+  /** Suspend (CR 702.62a): pay the suspend cost and exile this hand card with time counters. */
+  | { kind: 'suspend'; objectId: ObjectId }
   /**
    * Turning a face-down permanent face up (CR 116.2b): for its morph cost (CR 702.37e), or, when
    * it was manifested and is a creature card, for its mana cost (`via: 'manaCost'`, CR 701.40b).
@@ -2378,6 +2380,46 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
         });
       }
+    }
+  }
+
+  // Suspend (CR 702.62a, 116.2f): any time you have priority and could begin to cast a card with
+  // suspend, pay its suspend cost and exile it from your hand with its time counters — a special
+  // action, so it uses no stack. Casting timing applies; affording the mana cost does not.
+  if (player.hand.length > 0 && !castingSpellsBlockedFor(ctx, player.id)) {
+    const allows = allowanceFor(ctx, player.id, { kind: 'other' });
+    for (const card of player.hand) {
+      const def = getDefByOracleId(ctx, card.oracleId, card.name);
+      if (def.suspend === undefined) continue;
+      if (
+        !sorcerySpeed &&
+        !hasInstantTiming(ctx, player.id, { def, cardId: card.cardId }, flashPermissions)
+      )
+        continue;
+      const cost = def.suspend.cost;
+      if (
+        !canPay(
+          cost,
+          player.manaEntries,
+          baseCastSources,
+          allows,
+          playerLifeLocked(ctx, player.id) ? 0 : player.life,
+        )
+      )
+        continue;
+      options.push({
+        type: 'activateAbility',
+        description: `Suspend ${card.name} (${describeManaCost(cost)}, ${def.suspend.timeCounters} time counters)`,
+        payload: { kind: 'suspend', objectId: card.id },
+        data: {
+          sourceName: card.name,
+          sourceZone: 'hand',
+          abilityDescription: 'Suspend',
+          manaCost: describeManaCost(cost),
+          ...paymentPreview(ctx, player, cost, baseCastSources, allows),
+        },
+        interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
+      });
     }
   }
 

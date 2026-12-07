@@ -3361,6 +3361,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
   let morphCost: ParsedManaCost | undefined;
   let foretellCost: ParsedManaCost | undefined;
+  let suspend: { timeCounters: number; cost: ParsedManaCost } | undefined;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let doesntUntapDuringUntapStep = false;
@@ -4153,6 +4154,23 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
           foretellCost = cost.cost;
+          continue;
+        }
+      }
+    }
+    // Suspend N—[cost] (CR 702.62a): exile it from your hand with N time counters as a special
+    // action, remove one at the beginning of each of your upkeeps, and play it for free when the
+    // last is removed. The upkeep and last-counter triggers are inherent to suspended cards in
+    // exile (`queueSuspendUpkeepTriggers`), so the definition carries only the action's terms.
+    {
+      const m = lower.match(
+        /^suspend (\w+)\s*[\u2014\u2013-]\s*((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/,
+      );
+      const n = m === null ? null : parseAmount(m[1] as string);
+      if (m !== null && n !== null && n > 0 && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[2] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          suspend = { timeCounters: n, cost: cost.cost };
           continue;
         }
       }
@@ -5224,6 +5242,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),
       ...(morphCost !== undefined ? { morphCost } : {}),
       ...(foretellCost !== undefined ? { foretellCost } : {}),
+      ...(suspend !== undefined ? { suspend } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),

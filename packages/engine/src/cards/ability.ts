@@ -1206,6 +1206,17 @@ export type Effect =
    * and defender the cost recorded on the stack entry (`EngineStackObject.ninjutsu`).
    */
   | { op: 'ninjutsu' }
+  /**
+   * Suspend's upkeep trigger (CR 702.62a): "if this card is suspended, remove a time counter
+   * from it", on the exiled card named by the trigger's `triggerObjectId`. Removing the last one
+   * triggers `suspendPlay`.
+   */
+  | { op: 'suspendRemoveTimeCounter' }
+  /**
+   * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
+   * its mana cost if able"; a creature spell cast this way gains haste.
+   */
+  | { op: 'suspendPlay' }
   | { op: 'grantUnearthToArtifactCreaturesInGraveyard'; cost: ParsedManaCost }
   | { op: 'exileSource' }
   | { op: 'draw'; count: Value; player?: 'controller' | 'eventPlayer' }

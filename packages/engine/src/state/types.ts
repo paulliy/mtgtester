@@ -497,6 +497,11 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   faceDownVisibleTo?: PlayerId[];
   /** Rebound's one-shot permission to cast this card from exile at the next upkeep. */
   reboundCastBy?: PlayerId;
+  /**
+   * Time counters on this card in exile. A card with suspend, in exile, with a time counter on it
+   * is suspended (CR 702.62b); a new object after a zone change has none (CR 400.7).
+   */
+  timeCounters?: number;
   /** Power Pack replaces only a move from the spell’s stack object to a graveyard. */
   exileIfGraveyardFromStack?: true;
   /**
@@ -596,6 +601,12 @@ export interface EngineStackObject extends StackObject {
    */
   divisionAmounts?: Record<ObjectId, number>;
   grantHasteOnResolution?: boolean;
+  /**
+   * A creature spell cast with suspend (CR 702.62a): the permanent it becomes has haste for as
+   * long as it stays that object. (Haste ends at a control change in the rules; this engine
+   * keeps it on the object.)
+   */
+  suspendHaste?: true;
   /**
    * Ninjutsu (CR 702.49): the card object revealed in hand, and the player and planeswalker the
    * returned unblocked attacker was attacking when the cost was paid (CR 702.49c).

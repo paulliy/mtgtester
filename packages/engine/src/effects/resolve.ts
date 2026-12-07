@@ -1865,6 +1865,37 @@ function* resolveCascade(
   }
 }
 
+/**
+ * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
+ * its mana cost if able. If you don't, it remains exiled. If you cast a creature spell this way,
+ * it gains haste until you lose control of the spell or the permanent it becomes."
+ */
+function* resolveSuspendPlay(
+  ctx: GameContext,
+  objectId: string | undefined,
+  controllerId: PlayerId,
+): GameGen<void> {
+  const card = ctx.state.exile.find((candidate) => candidate.id === objectId);
+  if (card === undefined || !freeCardIsCastable(ctx, card, controllerId)) return;
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: controllerId,
+    prompt: `${card.name}: the last time counter is removed. Cast it without paying its mana cost?`,
+    options: [
+      { type: 'castFree', description: `Cast ${card.name} without paying its mana cost` },
+      { type: 'decline', description: `Leave ${card.name} in exile` },
+    ],
+  };
+  if (outcome.index !== 0) return;
+  const creature = getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature');
+  yield* resolveFreeCard(ctx, card, controllerId);
+  if (!creature) return;
+  const spell = ctx.state.stack.find(
+    (entry) => entry.kind === 'spell' && entry.card?.cardId === card.cardId,
+  );
+  if (spell !== undefined) spell.suspendHaste = true;
+}
+
 /** Resolve Rebound's one-shot cast permission when its next-upkeep trigger resolves. */
 function* resolveReboundCastFromExile(
   ctx: GameContext,
@@ -6446,6 +6477,40 @@ function* executeAbilityEffects(
         break;
       case 'reboundCastFromExile':
         yield* resolveReboundCastFromExile(ctx, source, controller.id);
+        break;
+      case 'suspendRemoveTimeCounter': {
+        // CR 702.62a: only while this exiled object is still suspended (the intervening-if,
+        // checked again on resolution).
+        const card = ctx.state.exile.find((candidate) => candidate.id === scope.triggerObjectId);
+        if (card === undefined || (card.timeCounters ?? 0) <= 0) break;
+        card.timeCounters = card.timeCounters! - 1;
+        emit(
+          ctx,
+          'suspendTimeCounterRemoved',
+          { player: controller.id, name: card.name, counters: card.timeCounters },
+          controller.id,
+        );
+        if (card.timeCounters === 0) {
+          // "When the last time counter is removed from this card" triggers now and goes on the
+          // stack the next time a player would receive priority (CR 603.3).
+          ctx.state.pendingTriggers.push({
+            controllerId: controller.id,
+            sourceCardId: card.cardId,
+            sourceOracleId: card.oracleId,
+            sourceName: card.name,
+            ability: {
+              kind: 'triggered',
+              targets: [],
+              effects: [{ op: 'suspendPlay' }],
+              description: 'Suspend — play it without paying its mana cost',
+            },
+            scope: { triggerObjectId: card.id },
+          });
+        }
+        break;
+      }
+      case 'suspendPlay':
+        yield* resolveSuspendPlay(ctx, scope.triggerObjectId, controller.id);
         break;
       case 'searchLibrary': {
         const destinations =

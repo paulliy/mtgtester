@@ -537,6 +537,8 @@ const effectExpressions = {
   graveyardToHandEach: { filter: selector },
   unearth: {},
   ninjutsu: {},
+  suspendRemoveTimeCounter: {},
+  suspendPlay: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: { count: numberValue },
