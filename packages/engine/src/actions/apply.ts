@@ -47,7 +47,6 @@ import {
 import {
   activatingAbilitiesBlockedFor,
   colorsOf,
-  gatherRuleStatics,
   getDefByOracleId,
   abilityOfPermanent,
   targetingFromDefinition,

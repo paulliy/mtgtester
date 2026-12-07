@@ -17,7 +17,7 @@ import { playerById } from '../src/state/objects';
 import { createGame } from '../src/state/game';
 import type { GameContext } from '../src/state/types';
 import { resolveTopOfStack } from '../src/stack/stack';
-import { bear, conjure, copies, forest, gameConfig, pump, spawn } from './fixtures';
+import { bear, conjure, copies, forest, gameConfig, pumpStrict, spawn } from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/foretell-oracle.json', import.meta.url), 'utf8'),
@@ -67,7 +67,7 @@ const take = (
   ctx: GameContext,
   payload: PriorityActionPayload,
   targets: ReadonlyMap<number, string> = new Map(),
-) => pump(applyPriorityAction(ctx, p(ctx, 'P1'), payload, { index: 0, targets }));
+) => pumpStrict(applyPriorityAction(ctx, p(ctx, 'P1'), payload, { index: 0, targets }));
 const generic = (n: number) => Array.from({ length: n }, () => ({ symbol: 'C' as const }));
 
 function foretell(ctx: GameContext, card: OracleCard) {
@@ -130,7 +130,7 @@ describe('printed foretell', () => {
     ]);
     take(ctx, casts[0]!.payload as PriorityActionPayload, new Map([[0, target.id]]));
     expect(p(ctx, 'P1').manaEntries).toEqual([]);
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(p(ctx, 'P2').hand.some((card) => card.cardId === target.cardId)).toBe(true);
     expect(p(ctx, 'P1').graveyard.some((card) => card.cardId === exiled.cardId)).toBe(true);
   });
@@ -145,7 +145,7 @@ describe('printed foretell', () => {
     const cast = castsOf(ctx, exiled.id)[0]!;
     expect(cast.description).toBe('Cast Vengeful Reaper ({1}{B}) (foretold)');
     take(ctx, cast.payload as PriorityActionPayload);
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.battlefield.some((perm) => perm.cardId === exiled.cardId)).toBe(true);
   });
 

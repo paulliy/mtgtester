@@ -29,6 +29,7 @@ import {
   island,
   oracle,
   pump,
+  pumpStrict,
   spawn,
 } from './fixtures';
 
@@ -135,7 +136,7 @@ describe('ninjutsu', () => {
     expect(ctx.state.stack).toHaveLength(1);
     expect(p(ctx, 'P1').manaEntries).toHaveLength(0);
 
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     const entered = ctx.state.battlefield.find((permanent) => permanent.cardId === ninja.cardId);
     expect(entered).toBeDefined();
     expect(entered!.tapped).toBe(true);
@@ -157,7 +158,7 @@ describe('ninjutsu', () => {
     const ninja = conjure(ctx, 'P1', deepHours, 'hand');
     addMana(p(ctx, 'P1'), [{ symbol: 'U' }, { symbol: 'C' }]);
     activate(ctx, ninja.id, 'Scout');
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     const entered = ctx.state.battlefield.find((permanent) => permanent.cardId === ninja.cardId)!;
     expect(entered.attacking).toBe('P2');
     expect(entered.attackingPlaneswalker).toBe(walker.id);
@@ -175,8 +176,8 @@ describe('ninjutsu', () => {
     const ninja = conjure(ctx, 'P1', deepHours, 'hand');
     addMana(p(ctx, 'P1'), [{ symbol: 'U' }, { symbol: 'C' }]);
     activate(ctx, ninja.id, 'Scout');
-    pump(moveObject(ctx, walker, { zone: 'graveyard' }));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(moveObject(ctx, walker, { zone: 'graveyard' }));
+    pumpStrict(resolveTopOfStack(ctx));
     const entered = ctx.state.battlefield.find((permanent) => permanent.cardId === ninja.cardId)!;
     expect(entered.tapped).toBe(true);
     expect(entered.attacking).toBeNull();
@@ -190,8 +191,8 @@ describe('ninjutsu', () => {
     addMana(p(ctx, 'P1'), [{ symbol: 'U' }, { symbol: 'C' }]);
     activate(ctx, ninja.id, 'Scout');
     const inHand = p(ctx, 'P1').hand.find((card) => card.id === ninja.id)!;
-    pump(moveObject(ctx, inHand, { zone: 'graveyard' }));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(moveObject(ctx, inHand, { zone: 'graveyard' }));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.battlefield.some((permanent) => permanent.cardId === ninja.cardId)).toBe(
       false,
     );
@@ -207,7 +208,7 @@ describe('ninjutsu', () => {
     addMana(p(ctx, 'P1'), [{ symbol: 'U' }, { symbol: 'C' }]);
     activate(ctx, ninja.id, 'Scout');
     p(ctx, 'P2').hasLost = true;
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     const entered = ctx.state.battlefield.find((permanent) => permanent.cardId === ninja.cardId)!;
     expect(entered.attacking).toBeNull();
   });
@@ -291,25 +292,29 @@ describe('ninjutsu', () => {
     const ninja = conjure(ctx, 'P1', deepHours, 'hand');
     const libraryBefore = p(ctx, 'P1').library.length;
     let activated = false;
-    pump(runCombatAndExtraCombats(ctx), (decision) => {
-      if (decision.presentationAttackDeclaration !== undefined)
-        return declareAttacks(decision, (id) => (id === scout.id ? 'P2' : null));
-      if (decision.presentationBlockDeclaration !== undefined) return declareNoBlocks(decision);
-      const descriptions = decision.options.map((option) => option.description);
-      const ninjutsu = descriptions.findIndex((text) => text.includes('Ninjutsu'));
-      if (!activated && ninjutsu >= 0) {
-        activated = true;
-        return { index: ninjutsu, targets: new Map() };
-      }
-      const returned = descriptions.indexOf(`Return to hand ${scout.name}`);
-      if (returned >= 0) return { index: returned, targets: new Map() };
-      // "You may draw a card": yes.
-      const yes = descriptions.findIndex((text) => /^(yes|draw)/i.test(text));
-      if (decision.decisionType !== 'priority' && yes >= 0)
-        return { index: yes, targets: new Map() };
-      const pass = decision.options.findIndex((option) => option.type === 'pass');
-      return { index: Math.max(pass, 0), targets: new Map() };
-    });
+    pump(
+      runCombatAndExtraCombats(ctx),
+      (decision) => {
+        if (decision.presentationAttackDeclaration !== undefined)
+          return declareAttacks(decision, (id) => (id === scout.id ? 'P2' : null));
+        if (decision.presentationBlockDeclaration !== undefined) return declareNoBlocks(decision);
+        const descriptions = decision.options.map((option) => option.description);
+        const ninjutsu = descriptions.findIndex((text) => text.includes('Ninjutsu'));
+        if (!activated && ninjutsu >= 0) {
+          activated = true;
+          return { index: ninjutsu, targets: new Map() };
+        }
+        const returned = descriptions.indexOf(`Return to hand ${scout.name}`);
+        if (returned >= 0) return { index: returned, targets: new Map() };
+        // "You may draw a card": yes.
+        const yes = descriptions.findIndex((text) => /^(yes|draw)/i.test(text));
+        if (decision.decisionType !== 'priority' && yes >= 0)
+          return { index: yes, targets: new Map() };
+        const pass = decision.options.findIndex((option) => option.type === 'pass');
+        return { index: Math.max(pass, 0), targets: new Map() };
+      },
+      { strict: true },
+    );
     expect(activated).toBe(true);
     expect(p(ctx, 'P1').hand.some((card) => card.cardId === scout.cardId)).toBe(true);
     expect(ctx.state.battlefield.some((permanent) => permanent.cardId === ninja.cardId)).toBe(true);
@@ -325,7 +330,7 @@ describe('ninjutsu', () => {
     const ninja = conjure(ctx, 'P1', moonsnare, 'hand');
     addMana(p(ctx, 'P1'), [{ symbol: 'U' }, { symbol: 'C' }, { symbol: 'C' }]);
     activate(ctx, ninja.id, 'Scout');
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     const trigger = ctx.state.pendingTriggers.find(
       (pending) => pending.sourceCardId === ninja.cardId,
     );
