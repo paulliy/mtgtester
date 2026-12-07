@@ -1,0 +1,10 @@
+docs/reviews/xmage-pilot-01/work/prompts/judge/yavimaya-hollow.md	docs/reviews/xmage-pilot-01/work/answers/judge/yavimaya-hollow.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/goblin-chainwhirler.md	docs/reviews/xmage-pilot-01/work/answers/judge/goblin-chainwhirler.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/minas-morgul-dark-fortress.md	docs/reviews/xmage-pilot-01/work/answers/judge/minas-morgul-dark-fortress.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/guardian-of-faith.md	docs/reviews/xmage-pilot-01/work/answers/judge/guardian-of-faith.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/might-of-old-krosa.md	docs/reviews/xmage-pilot-01/work/answers/judge/might-of-old-krosa.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/the-fifth-doctor.md	docs/reviews/xmage-pilot-01/work/answers/judge/the-fifth-doctor.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/descend-upon-the-sinful.md	docs/reviews/xmage-pilot-01/work/answers/judge/descend-upon-the-sinful.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/satyr-wayfinder.md	docs/reviews/xmage-pilot-01/work/answers/judge/satyr-wayfinder.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/samut-vizier-of-naktamun.md	docs/reviews/xmage-pilot-01/work/answers/judge/samut-vizier-of-naktamun.json
+docs/reviews/xmage-pilot-01/work/prompts/judge/wurmwall-sweeper.md	docs/reviews/xmage-pilot-01/work/answers/judge/wurmwall-sweeper.json

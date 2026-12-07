@@ -15,6 +15,11 @@ creature. The selectors of "destroyEach", "exileEach" and "returnToHandEach" onl
 permanents on the battlefield. A "subtype" in a target filter is a creature type unless the filter
 says otherwise. A layer 7 "d" power/toughness change adds to the current values ("gets +1/+1");
 only sublayer "b" sets base power and toughness. Write every flag on an effect, for example
-"cantRegenerate" as "They can't be regenerated."
+"cantRegenerate" as "They can't be regenerated." A value shown as "<text>" was hidden on purpose
+(a name or free text): never quote "<text>"; write around it, e.g. "a token" or "this ability".
+
+The data is usually only part of a card. Write only what it contains. Never remark that an
+ability, cost, type or line is absent ("this has no equip ability"), and add no notes or
+explanations.
 
 Answer with only the rules text.
