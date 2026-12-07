@@ -8783,19 +8783,16 @@
     "27e17542-549b-4c05-8091-c10a245c916b": {
       "name": "Great Ugly-Looking Goblin // Clap! Snap!",
       "oracleSha256": "6d89104f9c19a53bdce3b26d7bd675305cd296e5d138be404ee0c8e9c9cf955a",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Amass Goblins 2. (Then exile this card. You may cast the creature later from exile.)",
-          "implementation": [
-            "explicit unsupported spell clause: Clap! Snap!: unrecognized rules text: \"Amass Goblins 2.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["Adventure face: amass Goblins 2 (the amass sentence grammar)"],
+          "engineTestIds": ["amass-adventure-face"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Clap! Snap!: unrecognized rules text: \"Amass Goblins 2.\""
+      "gameplayAiScenarioIds": []
     },
     "288da486-393c-4995-ad02-c5093a71970d": {
       "name": "Beorn, Reluctant Host // Till and Tend",
