@@ -7859,7 +7859,9 @@ function* executeAbilityEffects(
         } else if (chosen !== undefined) {
           emit(ctx, 'returnToHand', { target: chosen.name, source: name });
           yield* moveObject(ctx, chosen, { zone: 'hand' });
-        } else if (self !== undefined) {
+        } else if (self !== undefined && self.controllerId === source.controllerId) {
+          // A player sacrifices only a permanent they control (CR 701.21a): if another player
+          // took the source before this resolved, declining sacrifices nothing.
           yield* moveObject(ctx, self, { zone: 'graveyard', reason: 'sacrifice' });
         }
         break;

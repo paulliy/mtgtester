@@ -17,7 +17,7 @@ import type { DecisionOutcome, PendingDecision } from '../src/decisions';
 import { addMana } from '../src/mana/pool';
 import { priorityCheckpoint } from '../src/sba/sba';
 import { createGame } from '../src/state/game';
-import { playerById } from '../src/state/objects';
+import { changeController, playerById } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
 import { resolveTopOfStack } from '../src/stack/stack';
 import {
@@ -156,6 +156,16 @@ describe('sacrifice it unless you return or tap', () => {
     pumpStrict(resolveTopOfStack(ctx));
     expect(onBattlefield(ctx, 'Karoo')).toHaveLength(0);
     expect(onBattlefield(ctx, 'Plains')).toHaveLength(1);
+  });
+
+  it('karoo-stolen-before-resolution — declining sacrifices nothing once another player controls Karoo', () => {
+    const ctx = pod('karoo-stolen');
+    playLand(ctx, pinned('Karoo'));
+    const karoo = onBattlefield(ctx, 'Karoo')[0]!;
+    changeController(ctx, karoo, 'P2');
+    // P1 has no Plains, so nothing is asked, and P1 can't sacrifice P2's permanent.
+    pumpStrict(resolveTopOfStack(ctx));
+    expect(onBattlefield(ctx, 'Karoo')).toHaveLength(1);
   });
 
   it('lair-returns-non-lair-land — a tapped land counts for a Lair, another Lair does not', () => {
