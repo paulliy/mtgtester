@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Syncopate",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "syncopate-unpaid-spell-is-exiled",
+      "title": "Syncopate: a spell whose controller cannot pay X is countered and exiled",
+      "clauses": [1],
+      "instructions": [
+        "P2 casts Scenario Bolt at P1 with its only Mountain; P1 responds with Syncopate with X=1."
+      ],
+      "expectedOutcome": "P2 cannot pay {1}, so Scenario Bolt is countered and goes to exile, not the graveyard. P1 stays at 40.",
+      "turn": { "player": "P2" },
+      "seats": {
+        "P1": { "hand": ["Syncopate"], "battlefield": ["Island", "Island"] },
+        "P2": { "hand": ["Scenario Bolt"], "battlefield": ["Mountain"] }
+      },
+      "script": [
+        { "player": "P2", "choose": "/^Cast Scenario Bolt/", "targets": ["P1"] },
+        { "player": "P1", "choose": "/^Cast Syncopate.* with X=1$/", "targets": ["Scenario Bolt"] }
+      ],
+      "expect": [
+        { "life": { "player": "P1", "equals": 40 } },
+        { "zone": { "player": "P2", "zone": "exile", "has": ["Scenario Bolt"] } },
+        { "zone": { "player": "P2", "zone": "graveyard", "lacks": ["Scenario Bolt"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Syncopate"] } }
+      ]
+    },
+    {
+      "id": "syncopate-paid-spell-resolves",
+      "title": "Syncopate: a spell whose controller pays X resolves and goes to the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "P2 casts Scenario Bolt at P1 and keeps a second Mountain; P1 responds with Syncopate with X=1, and P2 pays {1}."
+      ],
+      "expectedOutcome": "Scenario Bolt is not countered: P1 goes to 37 and the Bolt ends in P2's graveyard, not exile.",
+      "turn": { "player": "P2" },
+      "seats": {
+        "P1": { "hand": ["Syncopate"], "battlefield": ["Island", "Island"] },
+        "P2": { "hand": ["Scenario Bolt"], "battlefield": ["Mountain", "Mountain"] }
+      },
+      "script": [
+        { "player": "P2", "choose": "/^Cast Scenario Bolt/", "targets": ["P1"] },
+        { "player": "P1", "choose": "/^Cast Syncopate.* with X=1$/", "targets": ["Scenario Bolt"] },
+        { "player": "P2", "choose": "/^Pay \\{1\\}/", "prompt": "pay {1}" }
+      ],
+      "expect": [
+        { "life": { "player": "P1", "equals": 37 } },
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Bolt"] } },
+        { "zone": { "player": "P2", "zone": "exile", "lacks": ["Scenario Bolt"] } }
+      ]
+    }
+  ]
+}

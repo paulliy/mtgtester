@@ -1,0 +1,219 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { hand, permanent, seatZone } from './pr09-viewer-helpers';
+
+type Flow = (page: Page) => Promise<void>;
+type Helpers = {
+  passUntil: (page: Page, target: Locator) => Promise<void>;
+  passStackUntil: (page: Page, target: Locator) => Promise<void>;
+};
+
+/**
+ * Viewer flows for the coverage hill-climb PRs: one representative card per new engine feature
+ * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts).
+ */
+export function coverageFlows(h: Helpers): Record<string, Flow> {
+  const { passUntil, passStackUntil } = h;
+
+  const confirmButton = (page: Page): Locator =>
+    page.getByRole('button', { name: 'Confirm', exact: true });
+  const logLine = (page: Page, text: string | RegExp): Locator =>
+    page.locator('.log').getByText(text).first();
+  const life = (page: Page, seat: string): Locator =>
+    page.locator(`${seat === 'P1' ? '.human-zone' : `.opponent[data-seat="${seat}"]`} .life-badge`);
+  const inZone = (page: Page, seat: string, zone: string, name: string | RegExp): Locator =>
+    seatZone(page, seat, zone).getByRole('img', { name, exact: typeof name === 'string' });
+  const actionable = (page: Page): Locator => page.locator('.actionable');
+  const tapBadge = (page: Page, seat: string, name: string): Locator =>
+    permanent(page, seat, name).locator('.tap-badge');
+  const gameOver = (page: Page): Locator => logLine(page, /game over/);
+  /** The decision-panel button `verb` for the option about the card named `card`. */
+  const cardChoice = (page: Page, card: string, verb: string): Locator =>
+    page
+      .locator('.decision-panel .panel-group')
+      .filter({ has: page.getByText(card, { exact: true }) })
+      .getByRole('button', { name: verb, exact: true });
+
+  async function playLand(page: Page, name: string): Promise<void> {
+    const land = hand(page, name);
+    await passUntil(page, land.and(actionable(page)));
+    await land.click();
+    const play = page.locator('.source-actions').getByRole('button', { name: /^Play/ }).first();
+    if (
+      await play.waitFor({ state: 'visible', timeout: 1_000 }).then(
+        () => true,
+        () => false,
+      )
+    )
+      await play.click();
+    await expect(hand(page, name)).toHaveCount(0);
+  }
+
+  /**
+   * Answer a sacrifice-unless trigger by returning `card`: the choice is made on the board, the
+   * way Simic Growth Chamber's is, and the source's "Sacrifice" button is the other way out.
+   */
+  async function returnOnBoard(
+    page: Page,
+    source: string,
+    seat: string,
+    card: string,
+  ): Promise<void> {
+    await passStackUntil(page, page.getByRole('button', { name: `Sacrifice ${source}` }));
+    const chosen = permanent(page, seat, card).first();
+    await expect(chosen).toHaveClass(/actionable|targetable/);
+    await chosen.click();
+    const confirm = confirmButton(page);
+    if ((await confirm.isVisible()) && (await confirm.isEnabled())) await confirm.click();
+  }
+
+  /** Click a hand card, pick its Cast mode when it offers more than one, and open the cast. */
+  async function startCast(page: Page, name: string): Promise<void> {
+    const source = hand(page, name);
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const modes = page.locator('.source-actions .source-action-row button');
+    if ((await modes.count()) > 1)
+      await modes
+        .filter({ has: page.locator('span', { hasText: /^Cast$/ }) })
+        .first()
+        .click();
+  }
+
+  /** Cast a hand card with no targets and wait for the spell to resolve. */
+  async function cast(page: Page, name: string, resolves: RegExp): Promise<void> {
+    await startCast(page, name);
+    const confirm = confirmButton(page);
+    if (
+      await confirm.waitFor({ state: 'visible', timeout: 1_000 }).then(
+        () => true,
+        () => false,
+      )
+    )
+      await confirm.click();
+    await passStackUntil(page, logLine(page, resolves));
+  }
+
+  /** Cast Cornered by Black Mages at P2 by clicking P2's name bar, and wait for it to resolve. */
+  async function cornerP2(page: Page): Promise<void> {
+    await startCast(page, 'Cornered by Black Mages');
+    const p2 = page.locator('.opponent[data-seat="P2"]');
+    await expect(p2).toHaveClass(/targetable/);
+    await p2.locator('> header').click();
+    await confirmButton(page).click();
+    await passStackUntil(page, logLine(page, /Cornered by Black Mages[^]*resolves/));
+    await passUntil(page, permanent(page, 'P1', 'Wizard').first());
+  }
+
+  /** P2 casts Scenario Bolt at P1; P1 answers with Syncopate for X=1 and lets the game run out. */
+  async function syncopateTheBolt(page: Page): Promise<void> {
+    const bolt = page.locator('.stack li', { hasText: 'Scenario Bolt' });
+    const syncopate = hand(page, 'Syncopate');
+    await passUntil(page, bolt);
+    await passUntil(page, syncopate.and(actionable(page)));
+    await syncopate.click();
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill('1');
+    await row.getByRole('button').click();
+    await expect(bolt.first()).toHaveClass(/targetable/);
+    await bolt.first().click();
+    await confirmButton(page).click();
+    await passUntil(page, gameOver(page));
+    await expect(inZone(page, 'P1', 'Graveyard', 'Syncopate')).toHaveCount(1);
+  }
+
+  return {
+    'karoo-returns-untapped-plains': async (page) => {
+      await playLand(page, 'Karoo');
+      await returnOnBoard(page, 'Karoo', 'P1', 'Plains');
+      await passUntil(page, hand(page, 'Plains'));
+      await expect(tapBadge(page, 'P1', 'Karoo')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
+    },
+    'karoo-only-tapped-plains-sacrificed': async (page) => {
+      await playLand(page, 'Karoo');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Karoo'));
+      await expect(permanent(page, 'P1', 'Karoo')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Island')).toHaveCount(1);
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'karoo-decline-sacrifices': async (page) => {
+      await playLand(page, 'Karoo');
+      const sacrifice = page.getByRole('button', { name: 'Sacrifice Karoo' });
+      await passStackUntil(page, sacrifice);
+      await sacrifice.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Karoo'));
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+    },
+    'karoo-taps-for-colorless-and-white': async (page) => {
+      await cast(page, 'Scenario Squire', /Scenario Squire[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Scenario Squire')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Karoo')).toHaveCount(1);
+    },
+
+    'quickling-returns-another-creature': async (page) => {
+      await cast(page, 'Quickling', /Quickling[^]*resolves/);
+      await passStackUntil(page, page.getByRole('button', { name: 'Sacrifice Quickling' }));
+      // Quickling cannot return itself: only the Bear is offered.
+      await expect(permanent(page, 'P1', 'Quickling')).not.toHaveClass(/actionable|targetable/);
+      await returnOnBoard(page, 'Quickling', 'P1', 'Scenario Bear');
+      await passUntil(page, hand(page, 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Quickling')).toHaveCount(1);
+    },
+    'quickling-alone-is-sacrificed': async (page) => {
+      await cast(page, 'Quickling', /Quickling[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Quickling'));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+
+    'syncopate-unpaid-spell-is-exiled': async (page) => {
+      await syncopateTheBolt(page);
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bolt')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bolt')).toHaveCount(0);
+    },
+    'syncopate-paid-spell-resolves': async (page) => {
+      await syncopateTheBolt(page);
+      await expect(life(page, 'P1')).toHaveText('37');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bolt')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bolt')).toHaveCount(0);
+    },
+
+    'cornered-opponent-chooses-sacrifice': async (page) => {
+      await cornerP2(page);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P2', 'Scenario Brute')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Wizard')).toHaveCount(1);
+    },
+    'cornered-spares-your-own-creature': async (page) => {
+      await cornerP2(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
+    'cornered-wizard-pings-on-noncreature-spell': async (page) => {
+      await cornerP2(page);
+      await cast(page, 'Scenario Tonic', /Scenario Tonic[^]*resolves/);
+      await expect(life(page, 'P2')).toHaveText('39');
+      await expect(life(page, 'P1')).toHaveText('41');
+    },
+
+    'glasspool-mimic-copies-your-creature': async (page) => {
+      await startCast(page, 'Glasspool Mimic // Glasspool Shore');
+      const confirm = confirmButton(page);
+      if (await confirm.isVisible()) await confirm.click();
+      const giant = cardChoice(page, 'Scenario Giant', 'Copy');
+      await passStackUntil(page, giant);
+      await giant.click();
+      await passUntil(page, permanent(page, 'P1', 'Scenario Giant').nth(1));
+      await expect(permanent(page, 'P1', 'Scenario Giant')).toHaveCount(2);
+    },
+    'glasspool-mimic-cannot-copy-opponents-creature': async (page) => {
+      await startCast(page, 'Glasspool Mimic // Glasspool Shore');
+      const confirm = confirmButton(page);
+      if (await confirm.isVisible()) await confirm.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', /Glasspool Mimic/));
+      await expect(permanent(page, 'P2', 'Scenario Giant')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Giant')).toHaveCount(0);
+    },
+  };
+}

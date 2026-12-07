@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Glasspool Mimic // Glasspool Shore",
+  "supportCards": [
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{R}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glasspool-mimic-copies-your-creature",
+      "title": "Glasspool Mimic: it enters as a copy of a creature you control",
+      "clauses": [1],
+      "instructions": ["Cast Glasspool Mimic and have it enter as a copy of your Scenario Giant."],
+      "expectedOutcome": "You control two 5/5 Scenario Giants; the copy also is a Shapeshifter Rogue.",
+      "seats": {
+        "P1": {
+          "hand": ["Glasspool Mimic // Glasspool Shore"],
+          "battlefield": ["Island", "Island", "Island", "Scenario Giant"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Glasspool Mimic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Scenario Giant"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Glasspool Mimic"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Glasspool Mimic"]
+          }
+        },
+        {
+          "event": {
+            "type": "becomeCopy",
+            "payload": "Scenario Giant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "glasspool-mimic-cannot-copy-opponents-creature",
+      "title": "Glasspool Mimic: an opponent's creature is not offered, so it enters as a 0/0 and dies",
+      "clauses": [1],
+      "instructions": [
+        "You control no creature; P2 controls Scenario Giant. Cast Glasspool Mimic."
+      ],
+      "expectedOutcome": "No copy is offered: Glasspool Mimic enters as a 0/0 and goes to your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Glasspool Mimic // Glasspool Shore"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Glasspool Mimic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Glasspool Mimic // Glasspool Shore"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Giant"]
+          }
+        }
+      ]
+    }
+  ]
+}

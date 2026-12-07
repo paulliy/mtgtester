@@ -23474,6 +23474,165 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "d4e875d9-2245-470d-aa2f-1dfe66ce2d15": {
+      "name": "Karoo",
+      "oracleSha256": "22593429632dba59967868fcc8db5c32be9d09e320a111a44e91037e3641730f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["entersTapped replacement"],
+          "engineTestIds": [
+            "cards/karoo.test.ts::karoo-returns-untapped-plains",
+            "sacrifice-unless.test.ts::karoo-returns-untapped-plains"
+          ],
+          "viewerScenarioIds": ["karoo-returns-untapped-plains"]
+        },
+        {
+          "oracleText": "When this land enters, sacrifice it unless you return an untapped Plains you control to its owner's hand.",
+          "implementation": [
+            "enters trigger; Effect.sacrificeSelfUnless (return) over untapped Plains you control, chosen on resolution; declining or no candidate sacrifices it"
+          ],
+          "engineTestIds": [
+            "cards/karoo.test.ts::karoo-returns-untapped-plains",
+            "cards/karoo.test.ts::karoo-only-tapped-plains-sacrificed",
+            "cards/karoo.test.ts::karoo-decline-sacrifices",
+            "sacrifice-unless.test.ts::karoo-tapped-plains-does-not-count",
+            "sacrifice-unless.test.ts::karoo-opponents-plains-does-not-count",
+            "sacrifice-unless.test.ts::karoo-stolen-before-resolution"
+          ],
+          "viewerScenarioIds": [
+            "karoo-returns-untapped-plains",
+            "karoo-only-tapped-plains-sacrificed",
+            "karoo-decline-sacrifices"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {C}{W}.",
+          "implementation": ["mana ability adding {C}{W}"],
+          "engineTestIds": ["cards/karoo.test.ts::karoo-taps-for-colorless-and-white"],
+          "viewerScenarioIds": ["karoo-taps-for-colorless-and-white"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "109899e1-abd7-4582-8b67-b0852755bf75": {
+      "name": "Quickling",
+      "oracleSha256": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash (You may cast this spell any time you could cast an instant.)",
+          "implementation": ["Flash keyword"],
+          "engineTestIds": ["cards/quickling.test.ts::quickling-returns-another-creature"],
+          "viewerScenarioIds": ["quickling-returns-another-creature"]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["Flying keyword"],
+          "engineTestIds": ["cards/quickling.test.ts::quickling-returns-another-creature"],
+          "viewerScenarioIds": ["quickling-returns-another-creature"]
+        },
+        {
+          "oracleText": "When this creature enters, sacrifice it unless you return another creature you control to its owner's hand.",
+          "implementation": [
+            "enters trigger; Effect.sacrificeSelfUnless (return) over other creatures you control, chosen on resolution"
+          ],
+          "engineTestIds": [
+            "cards/quickling.test.ts::quickling-returns-another-creature",
+            "cards/quickling.test.ts::quickling-alone-is-sacrificed",
+            "sacrifice-unless.test.ts::quickling-returns-another-creature"
+          ],
+          "viewerScenarioIds": [
+            "quickling-returns-another-creature",
+            "quickling-alone-is-sacrificed"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "318f7f70-e374-40ef-8afb-3389c10461d8": {
+      "name": "Syncopate",
+      "oracleSha256": "3705b52e55725fe6d6d66396e8c4eb2513bc56e50b122ca75d1ea6b331f9c693",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+          "implementation": [
+            "Effect.counterUnlessControllerPays with genericValue X and exileIfCountered"
+          ],
+          "engineTestIds": [
+            "cards/syncopate.test.ts::syncopate-unpaid-spell-is-exiled",
+            "cards/syncopate.test.ts::syncopate-paid-spell-resolves",
+            "counter-tax.test.ts::syncopate-x-exiles"
+          ],
+          "viewerScenarioIds": ["syncopate-unpaid-spell-is-exiled", "syncopate-paid-spell-resolves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68a58e0b-1506-492e-8ca3-016e520c10ba": {
+      "name": "Cornered by Black Mages",
+      "oracleSha256": "542f04d2c899fc88f3f65708929b21e648ecb2536c0a57afb7725a2bbec5d258",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent sacrifices a creature of their choice.",
+          "implementation": [
+            "target opponent; Effect.sacrificeTargetPlayerCreature (the target chooses)"
+          ],
+          "engineTestIds": [
+            "cards/cornered-by-black-mages.test.ts::cornered-opponent-chooses-sacrifice",
+            "cards/cornered-by-black-mages.test.ts::cornered-spares-your-own-creature",
+            "edict.test.ts::cornered-by-black-mages-opponent-only"
+          ],
+          "viewerScenarioIds": [
+            "cornered-opponent-chooses-sacrifice",
+            "cornered-spares-your-own-creature"
+          ]
+        },
+        {
+          "oracleText": "Create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"",
+          "implementation": [
+            "Effect.createToken: 0/1 black Wizard with a castsSpell (noncreature) trigger dealing 1 to each opponent"
+          ],
+          "engineTestIds": [
+            "cards/cornered-by-black-mages.test.ts::cornered-opponent-chooses-sacrifice",
+            "cards/cornered-by-black-mages.test.ts::cornered-wizard-pings-on-noncreature-spell"
+          ],
+          "viewerScenarioIds": [
+            "cornered-opponent-chooses-sacrifice",
+            "cornered-wizard-pings-on-noncreature-spell"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c178953c-3888-4edd-9d0c-265bd82b1d24": {
+      "name": "Glasspool Mimic // Glasspool Shore",
+      "oracleSha256": "cc656ef572413ab6d98ec08d0bcf551907de9da1ec00c9038e3b7b703eb295d7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.",
+          "implementation": [
+            "entersAsCopy (optional) of a creature you control, addSubtypes Shapeshifter Rogue as a layer-1 copiable value"
+          ],
+          "engineTestIds": [
+            "cards/glasspool-mimic.test.ts::glasspool-mimic-copies-your-creature",
+            "cards/glasspool-mimic.test.ts::glasspool-mimic-cannot-copy-opponents-creature",
+            "clone-subtypes.test.ts::glasspool-mimic-adds-shapeshifter-rogue",
+            "clone-subtypes.test.ts::glasspool-mimic-declined",
+            "clone-subtypes.test.ts::clone-subtypes-copiable"
+          ],
+          "viewerScenarioIds": [
+            "glasspool-mimic-copies-your-creature",
+            "glasspool-mimic-cannot-copy-opponents-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

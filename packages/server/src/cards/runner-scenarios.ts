@@ -587,6 +587,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cornered-by-black-mages.json',
+    file: scenarioFile(
+      'cornered-by-black-mages.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cornered-by-black-mages.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'coruscation-mage.json',
     file: scenarioFile(
       'coruscation-mage.json',
@@ -1056,6 +1069,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'glasspool-mimic.json',
+    file: scenarioFile(
+      'glasspool-mimic.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/glasspool-mimic.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'glimpse-the-unthinkable.json',
     file: scenarioFile(
       'glimpse-the-unthinkable.json',
@@ -1291,6 +1317,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'junk-diver.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/junk-diver.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'karoo.json',
+    file: scenarioFile(
+      'karoo.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/karoo.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1853,6 +1889,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'prowlers-helm.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/prowlers-helm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'quickling.json',
+    file: scenarioFile(
+      'quickling.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/quickling.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2424,6 +2470,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'sylvan-library.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/sylvan-library.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'syncopate.json',
+    file: scenarioFile(
+      'syncopate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/syncopate.json', import.meta.url),
         'utf8',
       ),
     ),
