@@ -29,6 +29,7 @@ import type { AbilityCost } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
 import { payAbilityCosts, payManaCost, placeCountersOn } from '../effects/resolve';
 import { computeCharacteristics } from '../effects/continuous';
+import { chooseCard } from '../effects/choose';
 
 import { emit, debug } from '../log/log';
 
@@ -46,10 +47,10 @@ import {
 import {
   activatingAbilitiesBlockedFor,
   colorsOf,
-  gatherRuleStatics,
   getDefByOracleId,
   abilityOfPermanent,
   targetingFromDefinition,
+  unblockedAttackersOf,
 } from '../state/queries';
 import type {
   EngineCardObject,
@@ -57,10 +58,12 @@ import type {
   EnginePlayerState,
   EngineStackObject,
   GameContext,
+  NinjutsuEntry,
 } from '../state/types';
 import type { PriorityActionPayload } from './legal';
 import {
   activationCostReductionFor,
+  foretellCostOf,
   computeTargetOptions,
   handActivationCost,
   manaPortionOf,
@@ -308,6 +311,7 @@ function* applyPriorityActionBody(
         // `activationCostReductionFor` cannot see. Read BEFORE the discard, because the card
         // leaving hand must not change what it costs.
         const manaCost = handActivationCost(ctx, def, activated.costs, player.id, card.cardId);
+        let ninjutsu: NinjutsuEntry | undefined;
 
         const [, lifePaid] = yield* withLifePaidTally(
           ctx,
@@ -321,6 +325,25 @@ function* applyPriorityActionBody(
                 sourceOracleId: card.oracleId,
               });
             }
+            if (activated.costs.some((c) => c.kind === 'returnUnblockedAttacker')) {
+              // Ninjutsu (CR 702.49a): return an unblocked attacker you control. What it was
+              // attacking is recorded first, for the card entering attacking (CR 702.49c).
+              const returned = yield* chooseCard(ctx, {
+                player: player.id,
+                cards: unblockedAttackersOf(ctx, player.id),
+                type: 'returnNinjutsuCost',
+                verb: 'Return to hand',
+                prompt: `Return an unblocked attacker you control to its owner's hand for ${card.name}'s ninjutsu.`,
+              });
+              if (returned === null || returned.attacking === null)
+                throw new Error('engine bug: ninjutsu return cost is not payable');
+              ninjutsu = {
+                cardObjectId: card.id,
+                defenderId: returned.attacking,
+                planeswalkerId: returned.attackingPlaneswalker,
+              };
+              yield* moveObject(ctx, returned, { zone: 'hand' });
+            }
           })(),
         );
 
@@ -329,6 +352,7 @@ function* applyPriorityActionBody(
         const stackEntry: EngineStackObject = {
           id,
           sourceId: id,
+          ...(ninjutsu === undefined ? {} : { ninjutsu }),
           controllerId: player.id,
           kind: 'activatedAbility' as const,
           description: `${card.name} — ${description}`,
@@ -634,22 +658,11 @@ function* applyPriorityActionBody(
       // face down. It keeps the foretell cost it had in hand (Dream Devourer's mana cost
       // reduced by {2}) and may be cast after this turn.
       const card = player.hand.find((candidate) => candidate.id === payload.objectId);
-      const grant = gatherRuleStatics(ctx).find(
-        (entry) => entry.static.kind === 'grantForetell' && entry.controllerId === player.id,
-      );
       const def = card === undefined ? undefined : getDefByOracleId(ctx, card.oracleId, card.name);
-      if (
-        card === undefined ||
-        grant === undefined ||
-        grant.static.kind !== 'grantForetell' ||
-        s.currentTurnPlayer !== player.id ||
-        def === undefined ||
-        def.types.includes('Land') ||
-        def.manaCost === null
-      ) {
+      const foretellCost = def === undefined ? undefined : foretellCostOf(ctx, player.id, def);
+      if (card === undefined || s.currentTurnPlayer !== player.id || foretellCost === undefined) {
         throw new Error('illegal action: this card cannot be foretold');
       }
-      const foretellCost = subtractGeneric(def.manaCost, grant.static.reduction);
       yield* payManaCost(ctx, player, { ...emptyCost(), generic: 2 });
       const exiled = yield* moveObject(ctx, card, { zone: 'exile', faceDown: true });
       if (exiled !== null && exiled.zone === 'exile') {
@@ -657,6 +670,29 @@ function* applyPriorityActionBody(
       }
       emit(ctx, 'foretold', { player: player.id }, player.id);
       queuePlayerTriggersForEvent(ctx, 'foretells', player.id);
+      return;
+    }
+
+    case 'suspend': {
+      // Suspend (CR 702.62a, 116.2f): a special action — pay the suspend cost and exile the card
+      // from your hand face up with its time counters. From then on it is suspended (702.62b).
+      const card = player.hand.find((candidate) => candidate.id === payload.objectId);
+      const def = card === undefined ? undefined : getDefByOracleId(ctx, card.oracleId, card.name);
+      const suspend = def?.suspend;
+      if (card === undefined || suspend === undefined) {
+        throw new Error('illegal action: this card cannot be suspended');
+      }
+      yield* payManaCost(ctx, player, suspend.cost);
+      const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+      if (exiled !== null && exiled.zone === 'exile') {
+        (exiled as EngineCardObject).timeCounters = suspend.timeCounters;
+      }
+      emit(
+        ctx,
+        'suspended',
+        { player: player.id, name: card.name, counters: suspend.timeCounters },
+        player.id,
+      );
       return;
     }
 

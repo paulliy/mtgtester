@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "68a8075049b6516d9c75b54d399bd12215d67eba53ea8961e8bfbf25ae9580b0",
+      "card": {
+        "oracleId": "9cdc9f99-c6fa-40cd-90b0-e47d43a8cc3c",
+        "scryfallId": "4a0c73a9-38a2-4a3d-938e-b81ba166f0ff",
+        "name": "Search for Tomorrow",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for a basic land card, put it onto the battlefield, then shuffle.\nSuspend 2—{G} (Rather than cast this card from your hand, you may pay {G} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "823dd264463d7fdc17734c1094aa5329b727922016e958b4a41f92f2fdb4616d",
+      "card": {
+        "oracleId": "27a1f42c-0b86-4609-9609-1fa9cab7e7c9",
+        "scryfallId": "2afc6f7d-ab59-4d64-bd11-6bd0fd4bfcd2",
+        "name": "Profane Tutor",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 2—{1}{B} (Rather than cast this card from your hand, pay {1}{B} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nSearch your library for a card, put that card into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b43d92a2a3be250ad559e94493f96b20e19b0237cee55dde6200a06dfa10d66a",
+      "card": {
+        "oracleId": "867f0cdf-cf75-40f0-bf1e-ccb92e55e9a3",
+        "scryfallId": "a51fb64d-cc0c-400d-971f-78c28d42043b",
+        "name": "Sol Talisman",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 3—{1} (Rather than cast this card from your hand, pay {1} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}: Add {C}{C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9a9b0466bd4b09d3fdcc1e9534d37a73e6dab86273222b2ca6aec8dc64f80d63",
+      "card": {
+        "oracleId": "0fcfef04-a954-4423-82b0-c70dc64a8fbc",
+        "scryfallId": "01880c6f-be00-48b5-913f-ec6c80ced184",
+        "name": "Resurgent Belief",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 2—{1}{W} (Rather than cast this card from your hand, pay {1}{W} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nReturn all enchantment cards from your graveyard to the battlefield. (Auras with nothing to enchant remain in your graveyard.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f4d5b2943cd3b70c38c60e99ee567a58936ee57f26ba6fe229283d2003ec00a8",
+      "card": {
+        "oracleId": "9728dec9-d482-4c7a-8cdc-44d010dc878d",
+        "scryfallId": "9ec075ba-db56-4dcf-b1dc-fe6270b7ab36",
+        "name": "Ancestral Vision",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 4—{U} (Rather than cast this card from your hand, pay {U} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nTarget player draws three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45236ba58b95a421e30a949e83c8e501c7d3287259b48b49c9a9581b769d0978",
+      "card": {
+        "oracleId": "15e4938d-1cd3-4670-9de5-2dc10abe4c19",
+        "scryfallId": "c7937e12-76d9-4030-a68c-7a93a3c852cb",
+        "name": "Wheel of Fate",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 4—{1}{R} (Rather than cast this card from your hand, pay {1}{R} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nEach player discards their hand, then draws seven cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cb27caa4671fbc585395cfbd869fe35a2af5cd4a2d32e91e08f6b4f63d58e75",
+      "card": {
+        "oracleId": "04cf02dc-f053-414e-87d8-1537f25bcbf4",
+        "scryfallId": "db89ae4d-1cc2-41d8-a4de-a54b958c4429",
+        "name": "Lotus Bloom",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}, Sacrifice this artifact: Add three mana of any one color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e04db0a3574e82415adbeb1092273c33432f284af256ca62b24c408485a19ecd",
+      "card": {
+        "oracleId": "cc319819-68f9-4c1e-8d60-25a5e3e50669",
+        "scryfallId": "dcd05b01-dc73-4dd2-970a-32ec6e153c86",
+        "name": "Mox Tantalite",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c5bb88eed1c3b0346369500f01b03e089873431c3b59f223e87373dcb769348f",
+      "card": {
+        "oracleId": "3e84d719-bb76-43a4-b61a-fee30c3aac68",
+        "scryfallId": "82dca4c3-efd6-4b6b-ac49-5a916135a592",
+        "name": "Star Whale",
+        "manaCost": "{6}{U}{U}",
+        "cmc": 8,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Alien Whale",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Alien",
+          "Whale"
+        ],
+        "oracleText": "Flying, vigilance\nOther creatures you control have ward {2}.\nSuspend 6—{1}{U} (Rather than cast this card from your hand, you may pay {1}{U} and exile it with six time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance",
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "93c8c4b3fd975cd624afe6045f2e3601257ebd61ecf513de45c6b11da7b89256",
+      "card": {
+        "oracleId": "6cf5edd6-1ca2-46a5-83b4-7ddff590ef96",
+        "scryfallId": "cb5a98f0-ceb4-4e23-b2ec-1c4f4e4e22aa",
+        "name": "Shivan Meteor",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Shivan Meteor deals 13 damage to target creature.\nSuspend 2—{1}{R}{R} (Rather than cast this card from your hand, you may pay {1}{R}{R} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Suspend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

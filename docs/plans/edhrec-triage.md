@@ -6,8 +6,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2390 | 10.82% |
-| line | 1223 | 6.91% |
+| effect | 2375 | 10.74% |
+| line | 1238 | 6.99% |
 | subject | 1163 | 5.73% |
 | trigger event | 391 | 1.55% |
 | cost | 299 | 1.26% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2390)
+## effect (2375)
 
 - 39 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 8 × `populate` (Nesting Dovehawk, Determined Iteration, Growing Ranks)
 
-## line (1223)
+## line (1238)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -50,10 +50,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `when this creature enters, each opponent discards a card` (Burglar Rat, Virus Beetle, Elderfang Disciple)
 - 6 × `prevent all combat damage that would be dealt this turn` (Fog, Moment's Peace, Holy Day)
 - 6 × `squad {m}` (Ultramarines Honour Guard, Sicarian Infiltrator, Space Marine Devastator)
+- 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
 - 5 × `buyback {m}` (Capsize, Sprout Swarm, Mystic Speculation)
-- 4 × `~ doesn't untap during your untap step` (Basalt Monolith, Grim Monolith, Goblin Sharpshooter)
 
 ## subject (1163)
 

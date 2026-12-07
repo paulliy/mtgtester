@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "b5c462853aaca35df30ae1dcdad93ecb3534389bbd467eec6c4167379b72b4a3",
+      "card": {
+        "oracleId": "1f3c2b00-0000-4ae1-9650-9553accac52e",
+        "scryfallId": "5fea7980-55e1-47c1-ab18-a89c976b55fc",
+        "name": "Ninja of the Deep Hours",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Ninja",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "02cdbd3bcdd550de2138e5610693c6f4517c95a24803b173012f6da6b2e472dd",
+      "card": {
+        "oracleId": "354defd2-f63f-4a48-9fd4-2526b3878a84",
+        "scryfallId": "919cd266-b796-4a1c-937f-76b565c82495",
+        "name": "Ingenious Infiltrator",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Vedalken Ninja",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vedalken",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever a Ninja you control deals combat damage to a player, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "48d0c5c98b0585332e95df747e7e73cacf1b673e116d1e9196ddde7aa025f067",
+      "card": {
+        "oracleId": "ba858b68-ae93-4e1c-8a3a-3e4ac97282e8",
+        "scryfallId": "1e8b209f-f577-45cc-9d18-03c1d67d391e",
+        "name": "Moonsnare Specialist",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Ninja",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhen this creature enters, return up to one target creature to its owner's hand.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0c4ba6c0f13e1c4cacd57bf4727bb1b7ef9702be72bb5ddb38f5dd1eea2c659b",
+      "card": {
+        "oracleId": "19797dd6-6f48-47bc-a9ac-84d4acad3fa5",
+        "scryfallId": "74b1ba9c-ee62-461f-8422-f791274e2f1c",
+        "name": "Spring-Leaf Avenger",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Insect Ninja",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Insect",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {3}{G} ({3}{G}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, return target permanent card from your graveyard to your hand.",
+        "power": "6",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6e42ef60103b1d9010abc75ec5e5a541da08ecd807f5b931bc7899e590be8cc2",
+      "card": {
+        "oracleId": "046e25ee-c96d-4cff-93be-f7e3379d713c",
+        "scryfallId": "f4ab7f30-ca75-4656-9738-1d965f18a22d",
+        "name": "Moonblade Shinobi",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Ninja",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, create a 1/1 blue Illusion creature token with flying.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8c4e9379208d7e7f3e0d3a03a673e02f273e3dcd5e0323aa02eba77e7b28c0b4",
+      "card": {
+        "oracleId": "b713ee3a-b6cd-4cd7-b403-f0bbc683ea99",
+        "scryfallId": "dbae9991-43a2-4afb-a882-fff6b0d89d12",
+        "name": "Covert Technician",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Human Ninja",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may put an artifact card with mana value less than or equal to that damage from your hand onto the battlefield.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "06f5429684596fcfcce3b447fcaa44c15f9bf0b5c82d929c81e70ecea2856009",
+      "card": {
+        "oracleId": "3a3f0bf4-7a02-4a57-8a18-ff22f012e0ef",
+        "scryfallId": "0adf3293-c1e0-447c-8231-26fa9476a262",
+        "name": "Mukotai Ambusher",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact Creature — Rat Ninja",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Rat",
+          "Ninja"
+        ],
+        "oracleText": "Ninjutsu {1}{B} ({1}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nLifelink",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Ninjutsu"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

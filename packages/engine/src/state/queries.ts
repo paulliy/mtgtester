@@ -2038,3 +2038,28 @@ export function counterAmountAfterReplacementsForCandidate(
     ctx.enteringTogether,
   );
 }
+
+/**
+ * The unblocked attacking creatures `playerId` controls (CR 509.1h): only the active player has
+ * attackers, and a creature is blocked or unblocked only once blockers have been declared, from
+ * the declare blockers step to the end of combat. A creature whose blocker left combat stays
+ * blocked (its `blockedByOrdered` keeps the id). Ninjutsu's return cost reads this.
+ */
+export function unblockedAttackersOf(ctx: GameContext, playerId: PlayerId): EnginePermanent[] {
+  const step = ctx.state.step;
+  if (ctx.state.currentTurnPlayer !== playerId) return [];
+  if (
+    step !== 'declareBlockers' &&
+    step !== 'firstStrikeCombatDamage' &&
+    step !== 'combatDamage' &&
+    step !== 'endCombat'
+  )
+    return [];
+  return ctx.state.battlefield.filter(
+    (permanent) =>
+      permanent.controllerId === playerId &&
+      permanent.attacking !== null &&
+      permanent.blockedByOrdered.length === 0 &&
+      computeCharacteristics(ctx, permanent).types.includes('Creature'),
+  );
+}

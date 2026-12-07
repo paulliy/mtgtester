@@ -99,6 +99,7 @@ import {
   abilityOfPermanent,
   targetingFromDefinition,
   preparedCopyHolder,
+  unblockedAttackersOf,
 } from '../state/queries';
 import { faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -181,6 +182,8 @@ export type PriorityActionPayload =
   | ActivateManaAbilityPayload
   /** Foretell (CR 702.143a): pay {2} and exile this hand card face down. */
   | { kind: 'foretell'; objectId: ObjectId }
+  /** Suspend (CR 702.62a): pay the suspend cost and exile this hand card with time counters. */
+  | { kind: 'suspend'; objectId: ObjectId }
   /**
    * Turning a face-down permanent face up (CR 116.2b): for its morph cost (CR 702.37e), or, when
    * it was manifested and is a creature card, for its mana cost (`via: 'manaCost'`, CR 701.40b).
@@ -317,6 +320,25 @@ export function modalSelections(
 const COMPANION_COST: ParsedManaCost = { ...emptyCost(), generic: 3 };
 /** The foretell special action's cost (CR 702.143a). */
 const FORETELL_COST: ParsedManaCost = { ...emptyCost(), generic: 2 };
+
+/**
+ * The foretell cost a hand card would be exiled with (CR 702.143a): its printed foretell cost,
+ * or, for a nonland card without foretell, its mana cost reduced by a Dream Devourer that
+ * `playerId` controls. Undefined when the card cannot be foretold.
+ */
+export function foretellCostOf(
+  ctx: GameContext,
+  playerId: PlayerId,
+  def: CardDefinition,
+): ParsedManaCost | undefined {
+  if (def.foretellCost !== undefined) return def.foretellCost;
+  if (def.types.includes('Land') || def.manaCost === null) return undefined;
+  const grant = gatherRuleStatics(ctx).find(
+    (entry) => entry.static.kind === 'grantForetell' && entry.controllerId === playerId,
+  );
+  if (grant === undefined || grant.static.kind !== 'grantForetell') return undefined;
+  return subtractGeneric(def.manaCost, grant.static.reduction);
+}
 /** The face-down cast cost of a morph card (CR 702.37c). */
 const FACE_DOWN_COST: ParsedManaCost = { ...emptyCost(), generic: 3 };
 
@@ -2185,10 +2207,21 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         kind: 'activateAbility',
         sourceOracleId: card.oracleId,
       });
-      // `discardSelf` is the only non-mana cost any hand ability in this pool has, and a card
-      // being enumerated is by definition still in hand, so it is always payable. Anything else
+      // A card being enumerated is by definition still in hand, so `discardSelf` is always
+      // payable; ninjutsu's return cost needs an unblocked attacker you control. Anything else
       // has no payment branch in `apply.ts` and must not be offered.
-      if (activated.costs.some((c) => c.kind !== 'mana' && c.kind !== 'discardSelf')) continue;
+      if (
+        activated.costs.some(
+          (c) =>
+            c.kind !== 'mana' && c.kind !== 'discardSelf' && c.kind !== 'returnUnblockedAttacker',
+        )
+      )
+        continue;
+      if (
+        activated.costs.some((c) => c.kind === 'returnUnblockedAttacker') &&
+        unblockedAttackersOf(ctx, player.id).length === 0
+      )
+        continue;
       const manaCost = handActivationCost(ctx, def, activated.costs, player.id, card.cardId);
       if (
         !canPay(
@@ -2317,10 +2350,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   // Foretell (CR 702.143a, 702.143b): during your turn, any time you have priority, pay {2} and
   // exile a card with foretell from your hand face down — a special action. Dream Devourer gives
   // nonland cards in hand foretell for their mana cost reduced by {2}.
-  const foretellGrant = gatherRuleStatics(ctx).find(
-    (entry) => entry.static.kind === 'grantForetell' && entry.controllerId === player.id,
-  );
-  if (foretellGrant !== undefined && ctx.state.currentTurnPlayer === player.id) {
+  if (ctx.state.currentTurnPlayer === player.id && player.hand.length > 0) {
     const allows = allowanceFor(ctx, player.id, { kind: 'other' });
     if (
       canPay(
@@ -2333,7 +2363,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     ) {
       for (const card of player.hand) {
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
-        if (def.types.includes('Land') || def.manaCost === null) continue;
+        if (foretellCostOf(ctx, player.id, def) === undefined) continue;
         options.push({
           type: 'activateAbility',
           description: `Foretell ${card.name} ({2})`,
@@ -2350,6 +2380,46 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
         });
       }
+    }
+  }
+
+  // Suspend (CR 702.62a, 116.2f): any time you have priority and could begin to cast a card with
+  // suspend, pay its suspend cost and exile it from your hand with its time counters — a special
+  // action, so it uses no stack. Casting timing applies; affording the mana cost does not.
+  if (player.hand.length > 0 && !castingSpellsBlockedFor(ctx, player.id)) {
+    const allows = allowanceFor(ctx, player.id, { kind: 'other' });
+    for (const card of player.hand) {
+      const def = getDefByOracleId(ctx, card.oracleId, card.name);
+      if (def.suspend === undefined) continue;
+      if (
+        !sorcerySpeed &&
+        !hasInstantTiming(ctx, player.id, { def, cardId: card.cardId }, flashPermissions)
+      )
+        continue;
+      const cost = def.suspend.cost;
+      if (
+        !canPay(
+          cost,
+          player.manaEntries,
+          baseCastSources,
+          allows,
+          playerLifeLocked(ctx, player.id) ? 0 : player.life,
+        )
+      )
+        continue;
+      options.push({
+        type: 'activateAbility',
+        description: `Suspend ${card.name} (${describeManaCost(cost)}, ${def.suspend.timeCounters} time counters)`,
+        payload: { kind: 'suspend', objectId: card.id },
+        data: {
+          sourceName: card.name,
+          sourceZone: 'hand',
+          abilityDescription: 'Suspend',
+          manaCost: describeManaCost(cost),
+          ...paymentPreview(ctx, player, cost, baseCastSources, allows),
+        },
+        interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
+      });
     }
   }
 
