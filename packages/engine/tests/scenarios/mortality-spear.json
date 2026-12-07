@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Mortality Spear",
+  "supportCards": [
+    {
+      "name": "Scenario Sip",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 1 life."
+    },
+    { "name": "Scenario Relic", "typeLine": "Artifact", "manaCost": "{1}" }
+  ],
+  "scenarios": [
+    {
+      "id": "mortality-spear-cheaper-after-life-gain",
+      "title": "Mortality Spear: after you gain life it costs {B}{G} and destroys a nonland permanent",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Sip with your Plains, then cast Mortality Spear with a Swamp and a Forest at P2's Scenario Relic."
+      ],
+      "expectedOutcome": "Mortality Spear costs {2} less, so the Swamp and Forest pay for it, and Scenario Relic is destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sip", "Mortality Spear"],
+          "battlefield": ["Plains", "Swamp", "Forest"]
+        },
+        "P2": { "battlefield": ["Scenario Relic"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Sip/" },
+        { "player": "P1", "choose": "/^Cast Mortality Spear/", "targets": ["Scenario Relic"] }
+      ],
+      "expect": [
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Relic"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Mortality Spear"] } }
+      ]
+    },
+    {
+      "id": "mortality-spear-full-price-without-life-gain",
+      "title": "Mortality Spear: without life gained this turn, two lands cannot cast it",
+      "clauses": [1],
+      "instructions": [
+        "With only a Swamp and a Forest and no life gained, try to cast Mortality Spear."
+      ],
+      "expectedOutcome": "It costs the full {2}{B}{G}: it is not castable and stays in hand, and Scenario Relic stays.",
+      "seats": {
+        "P1": { "hand": ["Mortality Spear"], "battlefield": ["Swamp", "Forest"] },
+        "P2": { "battlefield": ["Scenario Relic"] }
+      },
+      "script": [],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Mortality Spear"] } },
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Relic"] } }
+      ]
+    }
+  ]
+}

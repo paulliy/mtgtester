@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "card": "The Gaffer",
+  "supportCards": [
+    {
+      "name": "Scenario Tonic",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Sip",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Page",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Note",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-gaffer-three-life-draws",
+      "title": "The Gaffer: having gained 3 life this turn, you draw at the end step",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Tonic (gain 3 life), attack with nothing, and go to the end step."
+      ],
+      "expectedOutcome": "P1 is at 43, and The Gaffer's end-step trigger draws Scenario Page.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tonic"],
+          "battlefield": ["The Gaffer", "Plains"],
+          "libraryTop": ["Scenario Page"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tonic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Page"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-gaffer-one-life-no-draw",
+      "title": "The Gaffer: gaining only 1 life this turn does not reach the threshold",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Sip (gain 1 life) only, attack with nothing, and go to the end step."
+      ],
+      "expectedOutcome": "P1 gained only 1 life, below 3, so The Gaffer does not trigger and Scenario Page stays in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sip"],
+          "battlefield": ["The Gaffer", "Plains"],
+          "libraryTop": ["Scenario Page"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sip/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Page"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-gaffer-resets-next-turn",
+      "title": "The Gaffer: life gained on your turn does not count at the next player's end step",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Tonic (gain 3 life), attack with nothing, and play through P2's whole turn."
+      ],
+      "expectedOutcome": "The Gaffer draws Scenario Page at P1's end step; at P2's end step nobody gained life that turn, so Scenario Note stays in P1's library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tonic"],
+          "battlefield": ["The Gaffer", "Plains"],
+          "libraryTop": ["Scenario Page", "Scenario Note"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tonic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Page"],
+            "lacks": ["Scenario Note"]
+          }
+        }
+      ]
+    }
+  ]
+}

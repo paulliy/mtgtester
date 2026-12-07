@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Starlit Soothsayer",
+  "supportCards": [
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "You lose 2 life."
+    },
+    {
+      "name": "Scenario Page",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "starlit-soothsayer-lost-life-surveils",
+      "title": "Starlit Soothsayer: having lost life this turn, you surveil 1 at your end step",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Pact (lose 2 life), attack with nothing, and at the end step put the surveilled card into your graveyard."
+      ],
+      "expectedOutcome": "P1 is at 38, and Scenario Page is surveilled into the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Pact"],
+          "battlefield": ["Starlit Soothsayer", "Swamp"],
+          "libraryTop": ["Scenario Page"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "Put Scenario Page into your graveyard"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Page"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "starlit-soothsayer-no-life-change-no-surveil",
+      "title": "Starlit Soothsayer: with no life gained or lost this turn, it does not trigger",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack with nothing and go to the end step without gaining or losing life."
+      ],
+      "expectedOutcome": "No surveil happens: Scenario Page stays on top of the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Starlit Soothsayer"],
+          "libraryTop": ["Scenario Page"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Page"]
+          }
+        },
+        {
+          "event": {
+            "type": "surveil",
+            "count": 0
+          }
+        },
+        {
+          "keywords": {
+            "card": "Starlit Soothsayer",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

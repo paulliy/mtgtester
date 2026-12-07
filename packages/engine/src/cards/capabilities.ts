@@ -1519,6 +1519,8 @@ const families = {
       toughnessOfSource: true,
       powerOfTarget: true,
       opponentsLostLifeThisTurn: true,
+      lifeGainedThisTurn: true,
+      youLostLifeThisTurn: true,
       powerOfTriggerObject: true,
       cardsInTargetHand: true,
       tappedCreaturesControlledByTarget: true,

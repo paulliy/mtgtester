@@ -207,6 +207,8 @@ const valueShapes = {
   toughnessOfSource: {},
   powerOfTarget: { target: reference },
   opponentsLostLifeThisTurn: {},
+  lifeGainedThisTurn: {},
+  youLostLifeThisTurn: {},
   powerOfTriggerObject: {},
   cardsInTargetHand: { target: reference },
   tappedCreaturesControlledByTarget: { target: reference },

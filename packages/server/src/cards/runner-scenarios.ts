@@ -613,6 +613,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'courier-bat.json',
+    file: scenarioFile(
+      'courier-bat.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/courier-bat.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cover-of-darkness.json',
     file: scenarioFile(
       'cover-of-darkness.json',
@@ -690,6 +700,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'deaths-shadow.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/deaths-shadow.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'defiling-daemogoth.json',
+    file: scenarioFile(
+      'defiling-daemogoth.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/defiling-daemogoth.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -1598,6 +1621,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mortality-spear.json',
+    file: scenarioFile(
+      'mortality-spear.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mortality-spear.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'mox-diamond.json',
     file: scenarioFile(
       'mox-diamond.json',
@@ -2386,6 +2422,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'starlit-soothsayer.json',
+    file: scenarioFile(
+      'starlit-soothsayer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/starlit-soothsayer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'steel-leaf-champion.json',
     file: scenarioFile(
       'steel-leaf-champion.json',
@@ -2539,6 +2588,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/thalia-heretic-cathar.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'the-gaffer.json',
+    file: scenarioFile(
+      'the-gaffer.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/the-gaffer.json', import.meta.url),
         'utf8',
       ),
     ),

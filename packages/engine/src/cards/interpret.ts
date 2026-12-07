@@ -2436,10 +2436,11 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         return [{ kind: 'costReduction', amount, selfOnly: true }];
       }
     }
-    // "This spell costs {1} less to cast if you control a Wizard." (Wizard's Retort): checked as
+    // "This spell costs {1} less to cast if you control a Wizard." (Wizard's Retort), or "if you
+    // gained life this turn" (Mortality Spear): checked as
     // the total cost is determined (CR 601.2f), like Bolt Bend's override.
     const ifControl = lower.match(
-      /^(?:this spell|~) costs \{(\d+)\} less to cast if (you control .+)$/,
+      /^(?:this spell|~) costs \{(\d+)\} less to cast if (you control .+|you(?:'ve)? gained (?:\w+ or more )?life this turn)$/,
     );
     if (ifControl !== null) {
       const condition = parseConditionClause(ifControl[2] as string, card);

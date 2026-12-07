@@ -96,6 +96,7 @@ function untapStep(ctx: GameContext): void {
   ctx.state.excessDamageControllerIds = [];
   ctx.state.damageDealtToPlayersThisTurn = {};
   ctx.state.lifeLostThisTurn = {};
+  ctx.state.lifeGainedThisTurn = {};
   ctx.state.combatDamagePlayersBySource = {};
   ctx.state.creaturesDiedThisTurn = 0;
   delete ctx.state.modifiedCreatureDiedThisTurn;

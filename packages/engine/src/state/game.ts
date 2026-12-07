@@ -195,6 +195,7 @@ export function createGame(config: GameConfig): GameContext {
     excessDamageControllerIds: [],
     damageDealtToPlayersThisTurn: {},
     lifeLostThisTurn: {},
+    lifeGainedThisTurn: {},
     combatDamagePlayersBySource: {},
     extraCombats: [],
     monarchPlayerId: null,

@@ -972,6 +972,8 @@ export interface EngineState extends GameState {
   damageDealtToPlayersThisTurn: Record<PlayerId, number>;
   /** Whether each player has lost life THIS TURN. */
   lifeLostThisTurn: Record<PlayerId, boolean>;
+  /** Life each player gained this turn, summed over every gain event (CR 119.10). */
+  lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
   createdTokenThisTurn: Record<PlayerId, boolean>;
   /** Number of creatures put into graveyards this turn. */

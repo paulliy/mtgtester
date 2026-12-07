@@ -23633,6 +23633,156 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a177295e-3b58-4e46-a1cb-fc003a7a0848": {
+      "name": "The Gaffer",
+      "oracleSha256": "4f7b7be47be6300621eee0434481a6ae79db43492e07a6210ce865ab07ed02f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each end step, if you gained 3 or more life this turn, draw a card.",
+          "implementation": [
+            "endStep trigger (each end step) with intervening-if compareValues lifeGainedThisTurn >= 3; draw 1"
+          ],
+          "engineTestIds": [
+            "cards/the-gaffer.test.ts::the-gaffer-three-life-draws",
+            "cards/the-gaffer.test.ts::the-gaffer-one-life-no-draw",
+            "cards/the-gaffer.test.ts::the-gaffer-resets-next-turn",
+            "life-gained-this-turn.test.ts::life-gained-sums-events"
+          ],
+          "viewerScenarioIds": [
+            "the-gaffer-three-life-draws",
+            "the-gaffer-one-life-no-draw",
+            "the-gaffer-resets-next-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "544acde0-850d-4c4f-8389-e22930d87345": {
+      "name": "Mortality Spear",
+      "oracleSha256": "c0920e4fef7145b41a7caacecccf3822f2862bed9c14b4fcd5c2688644e3f369",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {2} less to cast if you gained life this turn.",
+          "implementation": ["self costReduction {2} with condition lifeGainedThisTurn >= 1"],
+          "engineTestIds": [
+            "cards/mortality-spear.test.ts::mortality-spear-cheaper-after-life-gain",
+            "cards/mortality-spear.test.ts::mortality-spear-full-price-without-life-gain"
+          ],
+          "viewerScenarioIds": [
+            "mortality-spear-cheaper-after-life-gain",
+            "mortality-spear-full-price-without-life-gain"
+          ]
+        },
+        {
+          "oracleText": "Destroy target nonland permanent.",
+          "implementation": ["destroy target nonland permanent"],
+          "engineTestIds": [
+            "cards/mortality-spear.test.ts::mortality-spear-cheaper-after-life-gain"
+          ],
+          "viewerScenarioIds": ["mortality-spear-cheaper-after-life-gain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0c0940c6-8126-4d58-809e-871cf8588ef9": {
+      "name": "Starlit Soothsayer",
+      "oracleSha256": "24d8ca09ba6d8f8aeea8e65880c4008060d966e20364286495a6093cfdccd3bb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["Flying keyword"],
+          "engineTestIds": [
+            "cards/starlit-soothsayer.test.ts::starlit-soothsayer-no-life-change-no-surveil"
+          ],
+          "viewerScenarioIds": ["starlit-soothsayer-no-life-change-no-surveil"]
+        },
+        {
+          "oracleText": "At the beginning of your end step, if you gained or lost life this turn, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+          "implementation": [
+            "your endStep trigger with intervening-if anyOf(lifeGainedThisTurn >= 1, youLostLifeThisTurn >= 1); surveil 1"
+          ],
+          "engineTestIds": [
+            "cards/starlit-soothsayer.test.ts::starlit-soothsayer-lost-life-surveils",
+            "cards/starlit-soothsayer.test.ts::starlit-soothsayer-no-life-change-no-surveil",
+            "life-gained-this-turn.test.ts::life-gained-ignores-loss"
+          ],
+          "viewerScenarioIds": [
+            "starlit-soothsayer-lost-life-surveils",
+            "starlit-soothsayer-no-life-change-no-surveil"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d3f7095a-b287-4858-9d08-242cf18e87cb": {
+      "name": "Defiling Daemogoth",
+      "oracleSha256": "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["Menace keyword"],
+          "engineTestIds": [
+            "cards/defiling-daemogoth.test.ts::defiling-daemogoth-combat-gain-then-drain"
+          ],
+          "viewerScenarioIds": ["defiling-daemogoth-combat-gain-then-drain"]
+        },
+        {
+          "oracleText": "Whenever a creature you control deals combat damage to a player, you gain 1 life.",
+          "implementation": [
+            "dealsCombatDamageToPlayer trigger over creatures you control; gain 1 life"
+          ],
+          "engineTestIds": [
+            "cards/defiling-daemogoth.test.ts::defiling-daemogoth-combat-gain-then-drain"
+          ],
+          "viewerScenarioIds": ["defiling-daemogoth-combat-gain-then-drain"]
+        },
+        {
+          "oracleText": "At the beginning of your end step, each opponent loses X life, where X is the amount of life you gained this turn.",
+          "implementation": ["your endStep trigger; eachOpponentLosesLife lifeGainedThisTurn"],
+          "engineTestIds": [
+            "cards/defiling-daemogoth.test.ts::defiling-daemogoth-drains-total-gained",
+            "cards/defiling-daemogoth.test.ts::defiling-daemogoth-combat-gain-then-drain"
+          ],
+          "viewerScenarioIds": [
+            "defiling-daemogoth-drains-total-gained",
+            "defiling-daemogoth-combat-gain-then-drain"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d8ff239c-cd71-4cd2-9e96-792a116989ca": {
+      "name": "Courier Bat",
+      "oracleSha256": "fc6f80ab7d0ae3f947e7d8395b958c8cfd3a2bb5097c8a97e203c8dc7f4dd355",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["Flying keyword"],
+          "engineTestIds": ["cards/courier-bat.test.ts::courier-bat-returns-after-life-gain"],
+          "viewerScenarioIds": ["courier-bat-returns-after-life-gain"]
+        },
+        {
+          "oracleText": "When this creature enters, if you gained life this turn, return up to one target creature card from your graveyard to your hand.",
+          "implementation": [
+            "enters trigger with intervening-if lifeGainedThisTurn >= 1; graveyardToHand target creature card in your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/courier-bat.test.ts::courier-bat-returns-after-life-gain",
+            "cards/courier-bat.test.ts::courier-bat-no-life-gain-no-trigger"
+          ],
+          "viewerScenarioIds": [
+            "courier-bat-returns-after-life-gain",
+            "courier-bat-no-life-gain-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

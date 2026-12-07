@@ -339,6 +339,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       if (value.target === 'triggerObject') return eventObjectFacts(ctx, scope)?.power ?? 0;
       return targetObjectFacts(ctx, scope, value.target)?.power ?? 0;
     }
+    case 'lifeGainedThisTurn':
+      return ctx.state.lifeGainedThisTurn[scope.controllerId] ?? 0;
+    case 'youLostLifeThisTurn':
+      return ctx.state.lifeLostThisTurn[scope.controllerId] === true ? 1 : 0;
     case 'opponentsLostLifeThisTurn':
       return opponentsOf(ctx, scope.controllerId).filter(
         (player) => ctx.state.lifeLostThisTurn[player.id] === true,

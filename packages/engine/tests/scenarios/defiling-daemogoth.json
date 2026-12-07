@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "card": "Defiling Daemogoth",
+  "supportCards": [
+    {
+      "name": "Scenario Tonic",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Sip",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "defiling-daemogoth-drains-total-gained",
+      "title": "Defiling Daemogoth: at your end step each opponent loses the total life you gained this turn",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Tonic and Scenario Sip (gain 3, then 1), attack with nothing, and go to the end step."
+      ],
+      "expectedOutcome": "P1 gained 4 life over two events, so each opponent (P2, P3 and P4) loses 4 and goes to 36.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tonic", "Scenario Sip"],
+          "battlefield": ["Defiling Daemogoth", "Plains", "Plains"]
+        },
+        "P2": {},
+        "P3": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tonic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sip/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "defiling-daemogoth-combat-gain-then-drain",
+      "title": "Defiling Daemogoth: its combat-damage life gain counts toward the end-step drain",
+      "clauses": [1, 2, 3],
+      "instructions": ["Attack P2 with Defiling Daemogoth and go to the end step."],
+      "expectedOutcome": "Combat damage to P2 gains P1 1 life; at the end step P2 loses 1 more (40 - 5 - 1 = 34).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Defiling Daemogoth"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "keywords": {
+            "card": "Defiling Daemogoth",
+            "has": ["menace"]
+          }
+        }
+      ]
+    }
+  ]
+}

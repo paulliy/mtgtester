@@ -885,7 +885,11 @@ function* gainLifeForPlayers(
     const replaced = yield* replaceLifeGain(ctx, player, amount);
     if (replaced > 0) gains.push({ player, amount: replaced });
   }
-  for (const { player, amount } of gains) player.life += amount;
+  for (const { player, amount } of gains) {
+    player.life += amount;
+    ctx.state.lifeGainedThisTurn[player.id] =
+      (ctx.state.lifeGainedThisTurn[player.id] ?? 0) + amount;
+  }
   for (const { player, amount } of gains) {
     emit(ctx, 'lifeGain', { player: player.id, amount, life: player.life });
     queuePlayerTriggersForEvent(ctx, 'gainsLife', player.id, amount);

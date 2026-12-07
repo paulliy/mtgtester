@@ -151,6 +151,11 @@ function parseDynamicCountValueUntraced(
       ? { kind: 'countersOnTriggerObject', counter: counters[1] as string }
       : { kind: 'countersOnSelf', counter: counters[1] as string };
   }
+  if (
+    text === 'the amount of life you gained this turn' ||
+    text === 'the life you gained this turn'
+  )
+    return { kind: 'lifeGainedThisTurn' };
   if (text === 'the number of opponents who lost life this turn')
     return { kind: 'opponentsLostLifeThisTurn' };
   // EDHREC plan Phase 4 batch 5: value phrases the amount forms reach most often.
