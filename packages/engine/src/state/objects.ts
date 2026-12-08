@@ -4063,8 +4063,12 @@ function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
   ((ctx.state.turnHistory ??= {}).permanentLeftBattlefield ??= {})[perm.controllerId] = true;
 }
 
-/** "If an artifact entered the battlefield under your control this turn": as it entered. */
-function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): void {
+/**
+ * "If an artifact entered the battlefield under your control this turn": as it entered. Every way
+ * onto the battlefield calls it: `moveObject`, `createToken`, and a resolving copy of a permanent
+ * spell (CR 608.3f). Phasing in is not entering (CR 702.26d).
+ */
+export function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): void {
   if (!gameReadsTurnHistoryRecords(ctx)) return;
   const candidate = captureObjectFacts(ctx, perm).candidate;
   ((ctx.state.turnHistory ??= {}).entered ??= []).push({

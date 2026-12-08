@@ -64,6 +64,26 @@ describe('a resolving copy of a permanent spell enters as a permanent', () => {
     ).toEqual(['Forest', 'Mox Diamond']);
   });
 
+  it('permanent-spell-copy-entered-history — the copy counts as an artifact that entered under its controller', () => {
+    const ctx = pod('copy-diamond-history');
+    spawn(ctx, 'P1', pinned('Cosmic Crucible'));
+    // Malcator reads the entered records ("three or more artifacts entered … this turn").
+    spawn(ctx, 'P2', pinStore.get('Malcator, Purity Overseer'));
+    conjure(ctx, 'P1', forest(), 'hand');
+    castFromHand(ctx, 'P1', pinStore.get('Mox Diamond'));
+    resolveAll(ctx, (decision) => {
+      const options = decision.options.map((option) => option.description).join('|');
+      if (/Copy/.test(options)) return choose('Copy Mox Diamond')(decision);
+      return choose(/Forest/.test(options) ? 'Forest' : 'Discard nothing')(decision);
+    });
+    // Only the copy entered: the original had no land left to discard.
+    expect(named(ctx, 'Mox Diamond').map((perm) => perm.isToken)).toEqual([true]);
+    const entered = ctx.state.turnHistory?.entered ?? [];
+    expect(entered.map((record) => [record.name, record.controllerId, record.isToken])).toEqual([
+      ['Mox Diamond', 'P1', true],
+    ]);
+  });
+
   it('permanent-spell-copy-kicked-chalice — a copy of a twice-kicked Chalice enters with two counters', () => {
     const ctx = pod('copy-chalice');
     spawn(ctx, 'P1', pinned('Cosmic Crucible'));
