@@ -4021,11 +4021,41 @@ function recordCreatureDeath(ctx: GameContext, perm: EnginePermanent): void {
   if (isModified(ctx, perm))
     (ctx.state.modifiedCreatureDiedThisTurn ??= {})[perm.controllerId] = true;
   // "If a creature died under your control this turn": as it last existed (CR 603.10a).
+  if (!gameReadsTurnHistoryRecords(ctx)) return;
   const candidate = (perm.lastKnownFacts ?? captureObjectFacts(ctx, perm)).candidate;
   ((ctx.state.turnHistory ??= {}).died ??= []).push({
     ...candidate,
     controllerId: perm.controllerId,
   });
+}
+
+/**
+ * Whether any definition in this game counts the turn's entered or died records
+ * (`turnHistoryCount`). Capturing a permanent's characteristics as it enters or dies runs the
+ * layer system, so a game none of whose cards can read the records skips them. Every definition
+ * a game can come to use is derived from one already registered (a copy of a card copies its
+ * definition), so a game whose definitions read none never needs them. Checked per definition
+ * object once, again only as definitions are added.
+ */
+const TURN_HISTORY_SCAN = new WeakMap<object, { size: number; reads: boolean }>();
+const READS_TURN_HISTORY = new WeakMap<object, boolean>();
+function gameReadsTurnHistoryRecords(ctx: GameContext): boolean {
+  const cached = TURN_HISTORY_SCAN.get(ctx.defs);
+  if (cached !== undefined && (cached.reads || cached.size === ctx.defs.size)) return cached.reads;
+  let reads = false;
+  for (const def of ctx.defs.values()) {
+    let readsHere = READS_TURN_HISTORY.get(def);
+    if (readsHere === undefined) {
+      readsHere = JSON.stringify(def).includes('"turnHistoryCount"');
+      READS_TURN_HISTORY.set(def, readsHere);
+    }
+    if (readsHere) {
+      reads = true;
+      break;
+    }
+  }
+  TURN_HISTORY_SCAN.set(ctx.defs, { size: ctx.defs.size, reads });
+  return reads;
 }
 
 /** Revolt: "if a permanent left the battlefield under your control this turn". */
@@ -4035,6 +4065,7 @@ function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
 
 /** "If an artifact entered the battlefield under your control this turn": as it entered. */
 function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): void {
+  if (!gameReadsTurnHistoryRecords(ctx)) return;
   const candidate = captureObjectFacts(ctx, perm).candidate;
   ((ctx.state.turnHistory ??= {}).entered ??= []).push({
     ...candidate,
@@ -4052,8 +4083,12 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
   if (from === 'graveyard')
     ((ctx.state.turnHistory ??= {}).cardLeftGraveyard ??= {})[card.ownerId] = true;
   if (to !== 'graveyard') return;
-  const printed = getDefByOracleId(ctx, card.oracleId, card.name);
-  if (PERMANENT_CARD_TYPES.some((type) => printed.types.includes(type)))
+  // The printed card types; a card a test registers no definition for falls back to its own
+  // front-face type line.
+  const types =
+    ctx.defs.get(card.oracleId)?.types ??
+    (card.typeLine.split(' // ')[0] ?? '').split(' — ')[0]!.split(' ');
+  if (PERMANENT_CARD_TYPES.some((type) => types.includes(type)))
     ((ctx.state.turnHistory ??= {}).descended ??= {})[card.ownerId] = true;
 }
 

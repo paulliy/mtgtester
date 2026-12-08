@@ -44,6 +44,8 @@ function pod(seed: string): GameContext {
   ctx.state.turnNumber = 3;
   ctx.state.phase = 'precombatMain';
   ctx.state.step = null;
+  // A card that counts the entered and died records: a game with none skips them.
+  spawn(ctx, 'P2', pinned('Oath of Liliana'));
   return ctx;
 }
 
@@ -146,6 +148,22 @@ describe('turn history conditions', () => {
     const inHand = playerById(ctx, 'P1').hand.find((entry) => entry.name === 'History Relic')!;
     pumpStrict(moveObject(ctx, inHand, { zone: 'battlefield', controllerId: 'P1' }));
     expect(holds(ctx, artifactsEntered(2), 'P1')).toBe(true);
+  });
+
+  it('turn-history-unread-records-skipped — a game whose cards count no records does not keep them', () => {
+    const ctx = createGame(
+      gameConfig(
+        [0, 1].map(() => ({ cards: copies(8, forest) })),
+        { seed: 'history-unread' },
+      ),
+    );
+    createToken(ctx, TREASURE, 'P1');
+    expect(ctx.state.turnHistory?.entered).toBeUndefined();
+    // Once a card that reads them is in the game, they are kept.
+    spawn(ctx, 'P2', pinned('Malcator, Purity Overseer'));
+    createToken(ctx, TREASURE, 'P1');
+    expect(holds(ctx, artifactsEntered(1), 'P1')).toBe(true);
+    expect(holds(ctx, artifactsEntered(2), 'P1')).toBe(false);
   });
 
   it('turn-history-died-and-revolt — a mass destruction records each creature for its own controller', () => {
