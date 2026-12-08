@@ -4084,8 +4084,7 @@ export function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): v
  */
 function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone, to: Zone): void {
   if (from === to) return;
-  if (from === 'graveyard')
-    ((ctx.state.turnHistory ??= {}).cardLeftGraveyard ??= {})[card.ownerId] = true;
+  if (from === 'graveyard') recordCardLeftGraveyard(ctx, card.ownerId);
   if (to !== 'graveyard') return;
   // The printed card types; a card a test registers no definition for falls back to its own
   // front-face type line.
@@ -4094,6 +4093,14 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
     (card.typeLine.split(' // ')[0] ?? '').split(' — ')[0]!.split(' ');
   if (PERMANENT_CARD_TYPES.some((type) => types.includes(type)))
     ((ctx.state.turnHistory ??= {}).descended ??= {})[card.ownerId] = true;
+}
+
+/**
+ * "A card left your graveyard this turn", for its owner. `moveObject` records it, and so does a
+ * cast from a graveyard (flashback, escape), which takes the card straight to the stack.
+ */
+export function recordCardLeftGraveyard(ctx: GameContext, ownerId: PlayerId): void {
+  ((ctx.state.turnHistory ??= {}).cardLeftGraveyard ??= {})[ownerId] = true;
 }
 
 const PERMANENT_CARD_TYPES = [

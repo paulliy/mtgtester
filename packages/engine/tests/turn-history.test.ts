@@ -18,10 +18,12 @@ import { evaluateCondition } from '../src/cards/condition';
 import { interpretCard } from '../src/cards/interpret';
 import { TREASURE } from '../src/cards/tokens';
 import { executeAbility } from '../src/effects/resolve';
+import { applyPriorityAction } from '../src/actions/apply';
+import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
 import { createGame } from '../src/state/game';
 import { createToken, moveObject, playerById } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
-import { copies, forest, gameConfig, oracle, pumpStrict, spawn } from './fixtures';
+import { conjure, copies, forest, gameConfig, oracle, pumpStrict, spawn } from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/turn-history-oracle.json', import.meta.url), 'utf8'),
@@ -211,5 +213,43 @@ describe('turn history conditions', () => {
     pumpStrict(moveObject(ctx, card, { zone: 'exile' }));
     expect(holds(ctx, LEFT_GRAVEYARD, 'P2')).toBe(true);
     expect(holds(ctx, LEFT_GRAVEYARD, 'P1')).toBe(false);
+  });
+
+  it('turn-history-cast-from-graveyard — casting a card from your graveyard is a card leaving it', () => {
+    const ctx = pod('history-flashback');
+    const spell = conjure(
+      ctx,
+      'P1',
+      oracle({
+        name: 'History Flashback',
+        typeLine: 'Sorcery',
+        manaCost: '{W}',
+        oracleText: 'You gain 1 life.\nFlashback {W}',
+      }),
+      'graveyard',
+    );
+    spawn(
+      ctx,
+      'P1',
+      oracle({ name: 'History Plains', typeLine: 'Land', oracleText: '{T}: Add {W}.' }),
+    );
+    const player = playerById(ctx, 'P1');
+    const option = computePriorityOptions(ctx, player).find((candidate) => {
+      const payload = candidate.payload as PriorityActionPayload;
+      return payload.kind === 'castSpell' && payload.objectId === spell.id;
+    });
+    expect(option).toBeDefined();
+    expect(holds(ctx, LEFT_GRAVEYARD, 'P1')).toBe(false);
+    pumpStrict(
+      applyPriorityAction(ctx, player, option!.payload as PriorityActionPayload, {
+        index: 0,
+        targets: new Map(),
+      }),
+    );
+    expect(ctx.state.stack.map((entry) => entry.description)).toEqual([
+      expect.stringContaining('History Flashback'),
+    ]);
+    expect(holds(ctx, LEFT_GRAVEYARD, 'P1')).toBe(true);
+    expect(holds(ctx, LEFT_GRAVEYARD, 'P2')).toBe(false);
   });
 });
