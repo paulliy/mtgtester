@@ -23883,6 +23883,108 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "7dcb95a9-c114-4333-8b45-4380f92d9695": {
+      "name": "Reiver Demon",
+      "oracleSha256": "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["Flying keyword"],
+          "engineTestIds": [
+            "cards/reiver-demon.test.ts::reiver-demon-cast-destroys-nonartifact-nonblack"
+          ],
+          "viewerScenarioIds": ["reiver-demon-cast-destroys-nonartifact-nonblack"]
+        },
+        {
+          "oracleText": "When this creature enters, if you cast it from your hand, destroy all nonartifact, nonblack creatures. They can't be regenerated.",
+          "implementation": [
+            "enters trigger with intervening-if sourceWasCast fromZone hand; destroyEach over not Artifact, not black, Creature, cantRegenerate"
+          ],
+          "engineTestIds": [
+            "cards/reiver-demon.test.ts::reiver-demon-cast-destroys-nonartifact-nonblack",
+            "cards/reiver-demon.test.ts::reiver-demon-not-cast-no-destruction",
+            "mass-subjects.test.ts::cast-from-hand-and-raid-conditions"
+          ],
+          "viewerScenarioIds": [
+            "reiver-demon-cast-destroys-nonartifact-nonblack",
+            "reiver-demon-not-cast-no-destruction"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "86ec0b56-497f-481c-a03a-c4e64e8e7404": {
+      "name": "Searslicer Goblin",
+      "oracleSha256": "de0036f162c11dff384201ca8c63b1ce54004648770ce7b554919d4cb572c70a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, create a 1/1 red Goblin creature token.",
+          "implementation": [
+            "your end-step trigger with intervening-if youAttackedThisTurn; creates a 1/1 red Goblin creature token"
+          ],
+          "engineTestIds": [
+            "cards/searslicer-goblin.test.ts::searslicer-goblin-raid-makes-goblin",
+            "cards/searslicer-goblin.test.ts::searslicer-goblin-no-attack-no-token",
+            "mass-subjects.test.ts::cast-from-hand-and-raid-conditions"
+          ],
+          "viewerScenarioIds": [
+            "searslicer-goblin-raid-makes-goblin",
+            "searslicer-goblin-no-attack-no-token"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "96230edf-568a-47dd-b877-9d92aa58fac8": {
+      "name": "Nevinyrral's Disk",
+      "oracleSha256": "0f36f1edfdee86ac56cc523b839fe5cbe3fccb2431596e5461db7f0c328d1027",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters tapped.",
+          "implementation": ["entersTapped"],
+          "engineTestIds": ["cards/nevinyrrals-disk.test.ts::nevinyrrals-disk-enters-tapped"],
+          "viewerScenarioIds": ["nevinyrrals-disk-enters-tapped"]
+        },
+        {
+          "oracleText": "{1}, {T}: Destroy all artifacts, creatures, and enchantments.",
+          "implementation": [
+            "activated {1}, {T}: destroyEach over anyOf Artifact, Creature, Enchantment"
+          ],
+          "engineTestIds": [
+            "cards/nevinyrrals-disk.test.ts::nevinyrrals-disk-destroys-artifacts-creatures-enchantments",
+            "mass-subjects.test.ts::mass-subject-comma-type-list"
+          ],
+          "viewerScenarioIds": ["nevinyrrals-disk-destroys-artifacts-creatures-enchantments"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bedf1dd5-b133-455b-bc3d-c7b1f469d91f": {
+      "name": "Imperial Subduer",
+      "oracleSha256": "e19bcf937ebaecc3d3d3e01cc953240f71fbfcfe08d2e381ac6f5cfb67066248",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control.",
+          "implementation": [
+            "attacks-alone trigger on a Samurai or Warrior you control (anyOf subtypes); tapTarget a creature you don't control"
+          ],
+          "engineTestIds": [
+            "cards/imperial-subduer.test.ts::imperial-subduer-warrior-alone-taps",
+            "cards/imperial-subduer.test.ts::imperial-subduer-two-attackers-no-trigger",
+            "mass-subjects.test.ts::two-tribe-subject"
+          ],
+          "viewerScenarioIds": [
+            "imperial-subduer-warrior-alone-taps",
+            "imperial-subduer-two-attackers-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

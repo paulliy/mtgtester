@@ -51,6 +51,13 @@
       "reason": "the grammar now reads variable-count target slots on spells, triggers and activated abilities (\"up to N target …\")"
     },
     {
+      "name": "Akroma's Vengeance",
+      "oracleId": "ae19dce5-c9fc-4fbe-99b5-dc6a12124a68",
+      "patchSha256": "16992e3adb3c14afdfd91095c6a96fe6894a05abf0c098a9ab95610f4852b2e6",
+      "batch": "chunk-008",
+      "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
+    },
+    {
       "name": "Andúril, Flame of the West",
       "oracleId": "e6521404-8474-4727-b2d0-537d15d8a63f",
       "patchSha256": "1610d6f72276ef9819aa15fa93826126f4b63b3635790dabd3fd547aa7bd9227",
@@ -191,6 +198,13 @@
       "reason": "Codex review on PR #72, 2026-11-17: 'If no counters were removed this way' branches on sourceHasCounters, not on counters actually removed; if it leaves in response it adds {C}{G}{U} instead of drawing (the Coalition Relic gap). A scan found only Replicating Ring with a removal shape, whose tokens do not depend on the removal."
     },
     {
+      "name": "Breath Weapon",
+      "oracleId": "f3dd1f6d-f7d7-4358-8139-7495404f29c7",
+      "patchSha256": "2c0087cef0caabd48ccdd0d506a3dbb9c2c3365dd68a07da9d68a2f5c0ab8b67",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
+    },
+    {
       "name": "Calamity Bearer",
       "oracleId": "b3f7c4ac-b788-4307-9bc3-d99ce310e07c",
       "patchSha256": "5607d8e0949d908f144cb6060a15faa4d38f147f92f1d99f3113ad143c99a454",
@@ -294,6 +308,13 @@
       "patchSha256": "8ea89e458a2dc26898619a6e8730665c93143b11664954fdd5dfad567d3f5988",
       "batch": "chunk-011",
       "reason": "Sweep 2026-11-19 (#95): a land's tapped-for-mana rider also augments its non-tap mana abilities, and attachedToSource never matches in a mana rider (same as Fertile Ground)."
+    },
+    {
+      "name": "Delete",
+      "oracleId": "01d0156f-c26a-4668-a3a4-15ee0790d1b6",
+      "patchSha256": "cd60480aabce12bcde38329c673f2c7eac0edec2a607ddde6baa2e999e141533",
+      "batch": "chunk-006",
+      "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
       "name": "Devastating Onslaught",
@@ -443,6 +464,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
     },
     {
+      "name": "Fiery Cannonade",
+      "oracleId": "7e108b31-2ea3-4129-b324-a2d31c78bbe6",
+      "patchSha256": "0838e0643785715703399cde1e07a1cb325acfe2e3d8495a3d81d513aecfc03c",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
+    },
+    {
       "name": "Flamehold Grappler",
       "oracleId": "e2d21635-182f-4ebf-a6f5-d4c1fd7f9705",
       "patchSha256": "1b747d244e4b6f4f4d14f386150a653501284db1b863c0e3ad3c2cacb76417df",
@@ -588,6 +616,13 @@
       "patchSha256": "1f3d68068140bfe3484f4af33482d06e36f8802a0d3b64d99ae8369b24bf8a47",
       "batch": "chunk-005",
       "reason": "Owner review on PR #72, 2026-11-17: combines attackers sent at different players into one trigger."
+    },
+    {
+      "name": "Hour of Revelation",
+      "oracleId": "920c1dd4-c3f6-4020-a6f0-2e8acad2c212",
+      "patchSha256": "31937163fba74ee2809846ae4ff4e0d96a6a86ddf8ac409d5602451d52b428de",
+      "batch": "chunk-004",
+      "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
       "name": "Illusionist's Stratagem",
@@ -980,6 +1015,13 @@
       "patchSha256": "f2a04eaaba2ebb6003e3df6553a649166ba5e40583629878a78e53d3037bdcf5",
       "batch": "chunk-010",
       "reason": "Owner review on PR #72, 2026-11-17: 'flash if you pay {2} more' is modelled as an alternative cost, which is skipped outside the hand and cannot combine with other alternative costs."
+    },
+    {
+      "name": "Ruination",
+      "oracleId": "59dbc873-72d9-4e7b-9442-2c7b8e8523e1",
+      "patchSha256": "f336507a68beee567a19137aa4a6dd19b3d98a9599fbdf1b7dfb55ad0b6a09be",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
       "name": "Saheeli, the Sun's Brilliance",

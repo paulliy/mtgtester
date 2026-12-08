@@ -338,6 +338,7 @@
     "Imodane's Recruiter // Train Troops": "ab0ee450b6d1eff6d00fa4c688cb9c5f2b92d9c062062eda4647825866b5c35c",
     "Imotekh the Stormlord": "389742a3862725250d3388b5fa5f0200082ca1cf88295b1f2472ff1e31a9c14c",
     "Imp's Mischief": "ff07c155d9e445bf1175adebbfa3860a5c1efa0b21f705535e777b680797f890",
+    "Imperial Subduer": "e19bcf937ebaecc3d3d3e01cc953240f71fbfcfe08d2e381ac6f5cfb67066248",
     "Imposing Sovereign": "adcbacd49fd89bb012b74e6f7bfcfd2ebf9a3b832f07eb6bf8f444f032a1932b",
     "Improvisation Capstone": "ed0c8fbc3615cff301866d51874c3a7c0c12fe681f0fc5ef55ed72b419609c62",
     "Inkwell Leviathan": "792b86d26e4d318d7e33d3b939958d1623c525a6f1210fc96820e50306572e8e",
@@ -458,6 +459,7 @@
     "Necron Deathmark": "9ea0d5feb506abd7f1b877e3898f5a1aa655060699a83b69ca1753ef2eb20ae6",
     "Negate": "95d0b259f772498940d17e63d82acb30a3774388579245c6b672d6c38572fc6e",
     "Negative Zone Portal": "d015ea8e449d67e43f8df5cb1aed6c4f87a53890174921279ea2c2aed8d0f5d3",
+    "Nevinyrral's Disk": "0f36f1edfdee86ac56cc523b839fe5cbe3fccb2431596e5461db7f0c328d1027",
     "New Generation's Technique": "32d98b4752c502f2ee74f386e387f64891b5776fdf80e3a924b17fc19a2dacde",
     "Nexus of Fate": "2c9116544de1212b24c3adbe818b9330ef5f83c1b3191573e2f8a41a1766dc9c",
     "Nighthawk Scavenger": "af4df6fbccce06bf9da975bca1e3521d9e6ddf3ebdd8fe8dbd2d1d9698d90704",
@@ -526,6 +528,7 @@
     "Rebuff the Wicked": "e071417dfbbacce2cd007719b51c66433b5cb3fbf85cd829a9f3cc366e9a237e",
     "Redemption Arc": "c7576127ac9961bc64db1cf2b1cb4072c6d6e9944b6fa4c88f77c01e96d67638",
     "Reins of Power": "d83ab9041af563dfad9ec6940c985c7a25de35b0ecfc955793da7577e2c591c2",
+    "Reiver Demon": "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c",
     "Reluctant Role Model": "caa828b6f32adc5fd8882f6eac989c02e9a14c5b7d69d5e5946abe279ba88ac2",
     "Remorseful Cleric": "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea",
     "Reprieve": "619a7ea2fb69f1f2c07d5a2e0e1bffc1f5ef08ac77361f57e6483eccf439c443",
@@ -572,6 +575,7 @@
     "Scriv, the Obligator": "0f73edd799205dbccd4459517e9a0e8c25f4e57a8c3767fb49a14742b4043129",
     "Scute Swarm": "dd1103eff5ecbf92809aa5e26608cd346bdb97c2e89103a538717fe66668ff4e",
     "Sea Hag // Aquatic Ingress": "8aaeed4c8480ac8d07de92a833494b6a12f561a713bd9c9717d1d01c6ce79ebc",
+    "Searslicer Goblin": "de0036f162c11dff384201ca8c63b1ce54004648770ce7b554919d4cb572c70a",
     "Secluded Courtyard": "a3fd538bad9823de3269c43d5faf906abeebfada84e68558ea9d28ac86d512f2",
     "Securitron Squadron": "3db94733b1abcfae54bce169a795378f4e2edacbc9cbdfab1258d3983cd83a90",
     "Seedborn Muse": "935a4f4894058f7e912b131fe97931e288fe276c4766cb0d4cb320604a14a6aa",
@@ -2523,6 +2527,30 @@
         "Background"
       ],
       "oracleText": "Commander creatures you own have \"When this creature enters or leaves the battlefield, draw a card.\"",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0f36f1edfdee86ac56cc523b839fe5cbe3fccb2431596e5461db7f0c328d1027": {
+      "oracleId": "96230edf-568a-47dd-b877-9d92aa58fac8",
+      "scryfallId": "36fb6ee3-bd54-4e5b-b055-c2c42515c162",
+      "name": "Nevinyrral's Disk",
+      "manaCost": "{4}",
+      "cmc": 4,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "This artifact enters tapped.\n{1}, {T}: Destroy all artifacts, creatures, and enchantments.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -21707,6 +21735,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "de0036f162c11dff384201ca8c63b1ce54004648770ce7b554919d4cb572c70a": {
+      "oracleId": "86ec0b56-497f-481c-a03a-c4e64e8e7404",
+      "scryfallId": "94ad0b97-a318-4e76-ac79-b3e83417c333",
+      "name": "Searslicer Goblin",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Goblin Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin",
+        "Warrior"
+      ],
+      "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, create a 1/1 red Goblin creature token.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Raid"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "de4f17badb925d38ca51f865367b9e38de2c9c2d4b47303e9a211d905b293729": {
       "oracleId": "66810ef7-ea3a-4afa-92f0-b21ec52cc8d0",
       "scryfallId": "06f6d0bd-19b9-45d0-8768-691a6a593d81",
@@ -22461,6 +22522,37 @@
       "oracleText": "If a creature an opponent controls would die, exile it instead.\n{2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e19bcf937ebaecc3d3d3e01cc953240f71fbfcfe08d2e381ac6f5cfb67066248": {
+      "oracleId": "bedf1dd5-b133-455b-bc3d-c7b1f469d91f",
+      "scryfallId": "13246172-7554-4edc-b6db-23dc91e4290a",
+      "name": "Imperial Subduer",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Samurai",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "oracleText": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control.",
+      "power": "3",
+      "toughness": "2",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -24301,6 +24393,38 @@
       "loyalty": "4",
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c": {
+      "oracleId": "7dcb95a9-c114-4333-8b45-4380f92d9695",
+      "scryfallId": "3e0de032-a107-4095-b475-28f3f13b2c6e",
+      "name": "Reiver Demon",
+      "manaCost": "{4}{B}{B}{B}{B}",
+      "cmc": 8,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Demon",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Demon"
+      ],
+      "oracleText": "Flying\nWhen this creature enters, if you cast it from your hand, destroy all nonartifact, nonblack creatures. They can't be regenerated.",
+      "power": "6",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

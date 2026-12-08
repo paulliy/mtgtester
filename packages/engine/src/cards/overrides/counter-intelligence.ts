@@ -9,7 +9,7 @@
 import { constant } from '../value';
 import { SAC_SELF, TAP } from '../templates';
 import { defineCard } from './index';
-import { allOf, CHOSEN_TYPE, not, ofType } from '../selector';
+import { CHOSEN_TYPE, ofType } from '../selector';
 
 export function registerCOUNTER_INTELLIGENCEOverrides(): void {
   defineCard(
@@ -94,20 +94,5 @@ export function registerCOUNTER_INTELLIGENCEOverrides(): void {
       },
     },
   );
-
-  defineCard(
-    'd9e24d7c-0907-45c1-b5d3-9fb16a929868',
-    'Organic Extinction',
-    ['Destroy all nonartifact creatures.'],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          { op: 'destroyEach', selector: allOf(ofType('Creature'), not(ofType('Artifact'))) },
-        ],
-        description: 'Destroy all nonartifact creatures',
-      },
-    },
-  );
+  // Organic Extinction: restored to the interpreter, which reads "nonartifact creatures".
 }

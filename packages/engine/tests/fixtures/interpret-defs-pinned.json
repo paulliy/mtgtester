@@ -53204,7 +53204,6 @@
     "ruleStatics": [],
     "scryfallId": "ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef",
     "spellAbility": {
-      "description": "Destroy all nonartifact creatures",
       "effects": [
         {
           "op": "destroyEach",

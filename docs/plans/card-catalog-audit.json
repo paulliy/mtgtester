@@ -5559,9 +5559,9 @@
   "remainingOverrideFiles": [
     {
       "sourceFile": "packages/engine/src/cards/overrides/counter-intelligence.ts",
-      "uniqueOracleIds": 4,
+      "uniqueOracleIds": 3,
       "status": "out-of-scope",
-      "note": "Counter-intelligence precon is out of coverage and catalog-audit scope. Implemented cards remain registered (Cloud Key, Coretapper, Dispatch, Organic Extinction). Leftover unreviewed cards are not required work."
+      "note": "Counter-intelligence precon is out of coverage and catalog-audit scope. Implemented cards remain registered (Cloud Key, Coretapper, Dispatch; Organic Extinction is now interpreted). Leftover unreviewed cards are not required work."
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
@@ -5579,14 +5579,14 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
-      "uniqueOracleIds": 20,
+      "uniqueOracleIds": 19,
       "reviewedOracleIds": 42,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties.ts",
-      "uniqueOracleIds": 31,
+      "uniqueOracleIds": 30,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 1,
       "status": "reviewed"
@@ -7054,6 +7054,27 @@
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
       "restoredIn": "coverage-variable-count-targets",
       "note": "Registration deleted: the interpreter models all three loyalty lines, the +1 as a 0-to-1 creature count slot (choosing none is legal, which the override's forced target was not); evidence in packages/engine/tests/planeswalkers.test.ts."
+    },
+    {
+      "oracleId": "d9e24d7c-0907-45c1-b5d3-9fb16a929868",
+      "name": "Organic Extinction",
+      "sourceFile": "packages/engine/src/cards/overrides/counter-intelligence.ts",
+      "restoredIn": "coverage-mass-subjects",
+      "note": "Registration deleted: the interpreter now reads \"nonartifact creatures\" through the negated mass-subject qualifiers; evidence in packages/engine/tests/mass-subjects.test.ts."
+    },
+    {
+      "oracleId": "97f9aa5e-e34d-4029-9213-b32ebaf9859c",
+      "name": "Their Name Is Death",
+      "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
+      "restoredIn": "coverage-mass-subjects",
+      "note": "Registration deleted (and the shadowed unimplemented() in necron-dynasties.ts): the interpreter reads \"Destroy all nonartifact creatures\"; the existing Card Test Lab scenario and packages/engine/tests/mass-subjects.test.ts cover it."
+    },
+    {
+      "oracleId": "97f9aa5e-e34d-4029-9213-b32ebaf9859c",
+      "name": "Their Name Is Death",
+      "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties.ts",
+      "restoredIn": "coverage-mass-subjects",
+      "note": "The shadowed unimplemented() registration was deleted along with the defineCard in necron-dynasties-remaining.ts; the interpreter now models the card."
     }
   ]
 }

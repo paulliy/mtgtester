@@ -12,7 +12,7 @@ import {
 } from '../templates';
 import { constant } from '../value';
 import type { TokenSpec } from '../ability';
-import { allOf, anyOf, ofType, not, SELF, YOURS } from '../selector';
+import { allOf, anyOf, ofType, SELF, YOURS } from '../selector';
 import { defineCard, unsupportedCard } from './index';
 import { INSECT_1_1_FLYING, NECRON_WARRIOR_2_2 as NECRON_WARRIOR_TOKEN } from '../tokens';
 
@@ -306,21 +306,7 @@ export function registerNECRON_DYNASTIES_REMAININGOverrides(): void {
     'The War in Heaven',
     'Saga chapters are implemented as enter, upkeep, and end-step triggers.',
   );
-  defineCard(
-    '97f9aa5e-e34d-4029-9213-b32ebaf9859c',
-    'Their Name Is Death',
-    ['Destroy all nonartifact creatures.'],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          { op: 'destroyEach', selector: allOf(ofType('Creature'), not(ofType('Artifact'))) },
-        ],
-        description: 'Destroy all nonartifact creatures',
-      },
-    },
-  );
+  // Their Name Is Death: restored to the interpreter, which reads "nonartifact creatures".
   // Their Number Is Legion: restored in coverage PR02. The interpreter reads the tapped tokens,
   // the artifact-count life gain, the self-exile and the graveyard cast permission.
   // Tomb Blade: "that player" is the player this creature dealt combat damage to (the event

@@ -126,7 +126,7 @@ export type Condition =
    * controller cast (CR 601.2), read from its cast record or, once it has left, its last-known
    * facts. A permanent put onto the battlefield without being cast, or a copy, has no record.
    */
-  | { kind: 'sourceWasCast' }
+  | { kind: 'sourceWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
   | { kind: 'announcedXAtLeast'; n: number }
   | { kind: 'escaped' }
   /** Addendum: "if you cast this spell during your main phase" (Unbreakable Formation). */
@@ -671,7 +671,9 @@ export function evaluateCondition(
     case 'sourceWasCast': {
       const self = sourceState();
       if (self === undefined) return false;
-      return self.castByPlayerId !== undefined && self.castByPlayerId === source.controllerId;
+      if (self.castByPlayerId === undefined || self.castByPlayerId !== source.controllerId)
+        return false;
+      return condition.fromZone === undefined || self.castFromZone === condition.fromZone;
     }
     case 'wasKicked': {
       if (source?.cardId === undefined) return false;

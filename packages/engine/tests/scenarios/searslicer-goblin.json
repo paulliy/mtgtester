@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Searslicer Goblin",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "searslicer-goblin-raid-makes-goblin",
+      "title": "Searslicer Goblin: having attacked this turn, your end step makes a 1/1 red Goblin",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Searslicer Goblin, then go to your end step."],
+      "expectedOutcome": "At the beginning of your end step you create a 1/1 red Goblin creature token.",
+      "seats": {
+        "P1": { "battlefield": ["Searslicer Goblin"] },
+        "P2": {}
+      },
+      "script": [{ "player": "P1", "choose": "Declare attackers", "targets": ["P2"] }],
+      "continue": { "throughCombat": true, "toPostcombatMain": true, "toEndStep": true },
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Goblin"] } },
+        { "stats": { "card": "Goblin", "power": 1, "toughness": 1 } }
+      ]
+    },
+    {
+      "id": "searslicer-goblin-no-attack-no-token",
+      "title": "Searslicer Goblin: without an attack this turn, no Goblin is made",
+      "clauses": [1],
+      "instructions": ["Declare no attackers, then go to your end step."],
+      "expectedOutcome": "No Goblin token is created.",
+      "seats": {
+        "P1": { "battlefield": ["Searslicer Goblin"] },
+        "P2": {}
+      },
+      "script": [{ "player": "P1", "choose": "Declare attackers", "targets": ["__no_attack__"] }],
+      "continue": { "throughCombat": true, "toPostcombatMain": true, "toEndStep": true },
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "lacks": ["Goblin"] } },
+        { "event": { "type": "tokenCreated", "count": 0 } }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,8 @@ type Helpers = {
 /**
  * Viewer flows for the coverage hill-climb PRs: one representative card per new engine feature
  * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts,
- * life gained this turn, variable-count "up to N target" spells and abilities, shield counters).
+ * life gained this turn, variable-count "up to N target" spells and abilities, shield counters,
+ * mass subjects, two-tribe subjects, cast-from-hand and raid conditions).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -480,6 +481,65 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toHaveCount(0);
       await expect(inZone(page, 'P1', 'Graveyard', 'Cryogen Relic')).toHaveCount(1);
+    },
+    'reiver-demon-cast-destroys-nonartifact-nonblack': async (page) => {
+      await cast(page, 'Reiver Demon', /Reiver Demon[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Wolf')).toHaveCount(1);
+      for (const name of ['Reiver Demon', 'Scenario Golem', 'Scenario Shade'])
+        await expect(permanent(page, 'P1', name)).toHaveCount(1);
+    },
+    'reiver-demon-not-cast-no-destruction': async (page) => {
+      await startCast(page, 'Scenario Unearth');
+      // The graveyard target is chosen by clicking its highlighted thumbnail.
+      await inZone(page, 'P1', 'Graveyard', 'Reiver Demon').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Reiver Demon'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Wolf')).toHaveCount(1);
+    },
+    'searslicer-goblin-raid-makes-goblin': async (page) => {
+      await attack(page, [['Searslicer Goblin', 'P2']]);
+      await passUntil(page, permanent(page, 'P1', 'Goblin'));
+      await expect(permanent(page, 'P1', 'Goblin')).toHaveCount(1);
+    },
+    'searslicer-goblin-no-attack-no-token': async (page) => {
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Goblin')).toHaveCount(0);
+    },
+    'nevinyrrals-disk-destroys-artifacts-creatures-enchantments': async (page) => {
+      const disk = permanent(page, 'P1', "Nevinyrral's Disk").first();
+      await passUntil(page, disk.and(actionable(page)));
+      await disk.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', "Nevinyrral's Disk"));
+      for (const name of ['Scenario Bear', 'Scenario Idol', 'Scenario Glyph'])
+        await expect(inZone(page, 'P1', 'Graveyard', name)).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Walker')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Forest')).toHaveCount(1);
+    },
+    'nevinyrrals-disk-enters-tapped': async (page) => {
+      await cast(page, "Nevinyrral's Disk", /Nevinyrral's Disk[^]*resolves/);
+      await expect(tapBadge(page, 'P1', "Nevinyrral's Disk")).toHaveCount(1);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'imperial-subduer-warrior-alone-taps': async (page) => {
+      await attack(page, [['Scenario Warrior', 'P2']]);
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Wolf'));
+      await expect(tapBadge(page, 'P2', 'Scenario Wolf')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Imperial Subduer')).toHaveCount(0);
+    },
+    'imperial-subduer-two-attackers-no-trigger': async (page) => {
+      await attack(page, [
+        ['Imperial Subduer', 'P2'],
+        ['Scenario Warrior', 'P2'],
+      ]);
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Wolf')).toHaveCount(0);
     },
   };
 }

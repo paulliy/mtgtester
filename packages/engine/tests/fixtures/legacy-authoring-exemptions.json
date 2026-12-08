@@ -12,11 +12,6 @@
       "description": "Dispatch"
     },
     {
-      "file": "packages/engine/src/cards/overrides/counter-intelligence.ts",
-      "sha256": "fbda4f1ee4e6051c601e2447aed89c6123f13ffd2fa1ac1d189868bd2e0ba8a7",
-      "description": "Organic Extinction"
-    },
-    {
       "file": "packages/engine/src/cards/overrides/coverage-pr01.ts",
       "sha256": "f042506421b5514abcbfcace81e5b1c64094ae298a4f5fae30b0eaffd2f8519e",
       "description": "Mystic Sanctuary"
@@ -527,11 +522,6 @@
       "description": "Skorpekh Destroyer"
     },
     {
-      "file": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
-      "sha256": "02000a52dd130652087e08b9355c756a7990be8e782267d63170045ff92de2ff",
-      "description": "Their Name Is Death"
-    },
-    {
       "file": "packages/engine/src/cards/overrides/necron-dynasties.ts",
       "sha256": "462fb5107a19d0adc5dd4982487a08bbb9bd7a4e7bb1d0704bb9101644812766",
       "description": "MYRIAD_LANDSCAPE_CANDIDATE"
@@ -573,7 +563,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/necron-dynasties.ts",
-      "sha256": "32cebad51193134d7f46a8062113c76e6421e65c7dd3758b85eb1a778d4dda7f",
+      "sha256": "e6371d8f9fff2d674daf0b86f7853a0420f842bfe82d21fcabb7ca0bab9f5294",
       "description": "registerNECRON_DYNASTIESOverrides"
     },
     {

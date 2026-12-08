@@ -12454,43 +12454,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '920c1dd4-c3f6-4020-a6f0-2e8acad2c212',
-    name: 'Hour of Revelation',
-    handledLines: [
-      'This spell costs {3} less to cast if there are ten or more nonland permanents on the battlefield.',
-    ],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'const',
-            n: 3,
-          },
-          selfOnly: true,
-          condition: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'not',
-              of: {
-                kind: 'type',
-                value: 'Land',
-              },
-            },
-            scope: 'all',
-            cmp: '>=',
-            n: 10,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '31937163fba74ee2809846ae4ff4e0d96a6a86ddf8ac409d5602451d52b428de',
-    behaviorSha256: 'd00d53d71cfba12613a3097cd910e6b3e8071dbd422e972fcb5c08172a58eb4b',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '8cbf0173-2349-4205-b720-378643c347a4',
     name: 'Idolized',
     handledLines: [
@@ -18607,53 +18570,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: 'b0c7ab2a0f3504e45b78ea8402f67fd710870f9ce6ae2ea9b57953b597b7a36a',
     behaviorSha256: 'f7beb97c71d3f1c8a15c2cd12a0ce1d28c0afa8cf4ed4a274913455617c5c38e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '01d0156f-c26a-4668-a3a4-15ee0790d1b6',
-    name: 'Delete',
-    handledLines: ['~ deals X damage to each nonartifact creature and each player.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'damageEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                },
-              ],
-            },
-            amount: {
-              kind: 'xValue',
-            },
-          },
-          {
-            op: 'damageEachPlayer',
-            amount: {
-              kind: 'xValue',
-            },
-          },
-        ],
-        description: 'Delete deals X damage to each nonartifact creature and each player.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'cd60480aabce12bcde38329c673f2c7eac0edec2a607ddde6baa2e999e141533',
-    behaviorSha256: '8475a8fc57c54fc306e209b8e2289fd8e15d5bde0c428d2877dc21cc8dd13b72',
     acceptedBy: 'main-thread',
   },
   {
@@ -25904,45 +25820,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
 ];
 
 const BATCH_CHUNK_008: readonly CompiledCard[] = [
-  {
-    oracleId: 'ae19dce5-c9fc-4fbe-99b5-dc6a12124a68',
-    name: "Akroma's Vengeance",
-    handledLines: ['Destroy all artifacts, creatures, and enchantments.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'destroyEach',
-            selector: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'type',
-                  value: 'Enchantment',
-                },
-              ],
-            },
-          },
-        ],
-        description: 'Destroy all artifacts, creatures, and enchantments.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '16992e3adb3c14afdfd91095c6a96fe6894a05abf0c098a9ab95610f4852b2e6',
-    behaviorSha256: '2b88caf2d6f7d0dc2b43cdfa37ea9891000bffff67698338f6f7fab9b59034ed',
-    acceptedBy: 'main-thread',
-  },
   {
     oracleId: '23be5c68-6530-474d-b677-551da4745b3c',
     name: 'Assassin Initiate',
@@ -35868,44 +35745,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: '38c3b5e2249ef78c14ea4f121d068dc7c9dc0f8d65a7494fd6eda2092e8bc824',
     behaviorSha256: 'a484737ced737c79f2eb7da00de4777a0d1b75202b398d986ac5a4e85b4e0017',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '59dbc873-72d9-4e7b-9442-2c7b8e8523e1',
-    name: 'Ruination',
-    handledLines: ['Destroy all nonbasic lands.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'destroyEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Land',
-                },
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'supertype',
-                    value: 'Basic',
-                  },
-                },
-              ],
-            },
-          },
-        ],
-        description: 'Destroy all nonbasic lands.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'f336507a68beee567a19137aa4a6dd19b3d98a9599fbdf1b7dfb55ad0b6a09be',
-    behaviorSha256: '8083547731951b753f8f300c4925045c6ee325fa23ecec8edfb8addd28663f0e',
     acceptedBy: 'main-thread',
   },
   {
@@ -49851,48 +49690,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7e108b31-2ea3-4129-b324-a2d31c78bbe6',
-    name: 'Fiery Cannonade',
-    handledLines: ['~ deals 2 damage to each non-Pirate creature.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'damageEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'subtype',
-                    value: 'Pirate',
-                  },
-                },
-              ],
-            },
-            amount: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-        ],
-        description: 'Fiery Cannonade deals 2 damage to each non-Pirate creature.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '0838e0643785715703399cde1e07a1cb325acfe2e3d8495a3d81d513aecfc03c',
-    behaviorSha256: '851c2eeb2c312b3efa32c5305daa813a87d1fa7ec5966d2dc7cccfc6c285c2e3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'cabf7953-0fac-4dbb-b3ae-05e85e02b3fc',
     name: 'Forbidding Watchtower',
     handledLines: [
@@ -57090,48 +56887,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'c87e9ecfb9b8f6318c2efc5acaf1fab824e0de890218d5f9571e4294cb104f07',
     behaviorSha256: '9d66bb2b441dc9927c38f5d53208fa62df5c389b7346801cfc44efc0f343fa4d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f3dd1f6d-f7d7-4358-8139-7495404f29c7',
-    name: 'Breath Weapon',
-    handledLines: ['~ deals 2 damage to each non-Dragon creature.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'damageEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'subtype',
-                    value: 'Dragon',
-                  },
-                },
-              ],
-            },
-            amount: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-        ],
-        description: 'Breath Weapon deals 2 damage to each non-Dragon creature.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '2c0087cef0caabd48ccdd0d506a3dbb9c2c3365dd68a07da9d68a2f5c0ab8b67',
-    behaviorSha256: '29ab4a4b8f407bead01ee6f7f036322892469e2eb9222fdb684d797e785c573b',
     acceptedBy: 'main-thread',
   },
   {
