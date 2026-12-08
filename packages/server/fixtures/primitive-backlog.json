@@ -364,74 +364,6 @@
     },
     {
       "rank": 6,
-      "feature": "Turn-history conditions",
-      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 7,
-      "weightedCards": 7,
-      "weightedDecks": 216850,
-      "slotShare": 0.00025793,
-      "xmageKnown": 4,
-      "members": [
-        {
-          "name": "Chart a Course",
-          "rank": 1958,
-          "decks": 84604,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether you attacked this turn, so the discard cannot be made conditional on it exactly."
-        },
-        {
-          "name": "Knight of the Ebon Legion",
-          "rank": 4819,
-          "decks": 32991,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "opponentsLostLifeThisTurn counts only opponents, so 'if a player lost 4 or more life this turn' including you cannot be expressed."
-        },
-        {
-          "name": "Enterprising Scallywag",
-          "rank": 5282,
-          "decks": 29801,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no condition for 'you descended this turn' (a permanent card was put into your graveyard from anywhere this turn), and no proxy condition reads that fact exactly."
-        },
-        {
-          "name": "Needle Drop",
-          "rank": 6572,
-          "decks": 22845,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
-        },
-        {
-          "name": "Admiral Beckett Brass",
-          "rank": 7181,
-          "decks": 20226,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
-        },
-        {
-          "name": "Gorma, the Gullet",
-          "rank": 7598,
-          "decks": 18660,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
-        },
-        {
-          "name": "Tragic Trajectory",
-          "rank": 12808,
-          "decks": 7723,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
-        }
-      ]
-    },
-    {
-      "rank": 7,
       "feature": "Win/lose-game effects and static",
       "description": "Add 'you win the game' effect and can't-lose/can't-win static.",
       "cards": 2,
@@ -459,7 +391,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 5,
@@ -507,6 +439,66 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "feature": "Turn-history conditions",
+      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
+      "cards": 6,
+      "weightedCards": 6,
+      "weightedDecks": 187049,
+      "slotShare": 0.00022248,
+      "xmageKnown": 3,
+      "members": [
+        {
+          "name": "Chart a Course",
+          "rank": 1958,
+          "decks": 84604,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition checks whether you attacked this turn, so the discard cannot be made conditional on it exactly."
+        },
+        {
+          "name": "Knight of the Ebon Legion",
+          "rank": 4819,
+          "decks": 32991,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "opponentsLostLifeThisTurn counts only opponents, so 'if a player lost 4 or more life this turn' including you cannot be expressed."
+        },
+        {
+          "name": "Needle Drop",
+          "rank": 6572,
+          "decks": 22845,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
+        },
+        {
+          "name": "Admiral Beckett Brass",
+          "rank": 7181,
+          "decks": 20226,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
+        },
+        {
+          "name": "Gorma, the Gullet",
+          "rank": 7598,
+          "decks": 18660,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
+        },
+        {
+          "name": "Tragic Trajectory",
+          "rank": 12808,
+          "decks": 7723,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
         }
       ]
     },
@@ -2284,6 +2276,10 @@
     },
     {
       "name": "Elvish Champion",
+      "by": "modeled"
+    },
+    {
+      "name": "Enterprising Scallywag",
       "by": "modeled"
     },
     {

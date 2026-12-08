@@ -1662,6 +1662,7 @@ export function* moveObject(
     newObjectId: next.id,
   });
   debug(ctx, 'zoneChange', `${obj.name}: ${from} → ${target.zone}`, { cardId: obj.cardId });
+  recordGraveyardHistory(ctx, next, from, target.zone);
 
   // Syr Konrad's card-zone events are distinct from dies: the graveyard-entry event here
   // intentionally covers only non-battlefield origins so one battlefield death cannot fire twice.
@@ -1695,6 +1696,8 @@ export function* moveObject(
   }
 
   // Triggers: enters on arriving, dies on battlefield → graveyard.
+  if (target.zone === 'battlefield' && from !== 'battlefield')
+    recordEnteredHistory(ctx, next as EnginePermanent);
   if (
     target.zone === 'battlefield' &&
     from !== 'battlefield' &&
@@ -2117,6 +2120,7 @@ export function createToken(
   ctx.state.battlefield.push(perm);
   // "If you created a token this turn" — set by token creation, not by any permanent entering.
   if (ctx.state.createdTokenThisTurn) ctx.state.createdTokenThisTurn[controllerId] = true;
+  recordEnteredHistory(ctx, perm);
   if (spec.grantHasteUntilEot === true) {
     ctx.state.effects.push({
       id: `eff-${ctx.state.nextObjectNum++}`,
@@ -3939,6 +3943,8 @@ export function* movePermanentsTogether(
   // Only what really reaches the graveyard dies.
   const dying = permanents.filter((perm) => destinations.get(perm.id) === 'graveyard');
   for (const perm of dying) recordCreatureDeath(ctx, perm);
+  // Revolt, for each permanent of the event (`queueLeaveBattlefieldTriggers` does the single moves).
+  for (const perm of permanents) recordLeftBattlefield(ctx, perm);
   const pendingStart = ctx.state.pendingTriggers.length;
   if (reason === 'sacrifice')
     queueTriggersForEvent(
@@ -3997,6 +4003,8 @@ export function* movePermanentsTogether(
 function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: Zone): void {
   const perm = obj as EnginePermanent;
   if (perm.controllerId === undefined) return;
+  // Revolt: "if a permanent left the battlefield under your control this turn".
+  recordLeftBattlefield(ctx, perm);
   // "leaves the battlefield" — for any destination, read with last-known information.
   queueTriggersForEvent(ctx, 'leavesBattlefield', [{ permanent: perm, toZone: to }]);
   // "dies" means battlefield → graveyard (CR 700.4). The pre-move battlefield object
@@ -4012,7 +4020,51 @@ function recordCreatureDeath(ctx: GameContext, perm: EnginePermanent): void {
   ctx.state.creaturesDiedThisTurn += 1;
   if (isModified(ctx, perm))
     (ctx.state.modifiedCreatureDiedThisTurn ??= {})[perm.controllerId] = true;
+  // "If a creature died under your control this turn": as it last existed (CR 603.10a).
+  const candidate = (perm.lastKnownFacts ?? captureObjectFacts(ctx, perm)).candidate;
+  ((ctx.state.turnHistory ??= {}).died ??= []).push({
+    ...candidate,
+    controllerId: perm.controllerId,
+  });
 }
+
+/** Revolt: "if a permanent left the battlefield under your control this turn". */
+function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
+  ((ctx.state.turnHistory ??= {}).permanentLeftBattlefield ??= {})[perm.controllerId] = true;
+}
+
+/** "If an artifact entered the battlefield under your control this turn": as it entered. */
+function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): void {
+  const candidate = captureObjectFacts(ctx, perm).candidate;
+  ((ctx.state.turnHistory ??= {}).entered ??= []).push({
+    ...candidate,
+    controllerId: perm.controllerId,
+  });
+}
+
+/**
+ * Descend (CR 700.11: a permanent card was put into its owner's graveyard from anywhere) and "a
+ * card left your graveyard this turn". Tokens never get here: they cease to exist on leaving the
+ * battlefield (CR 704.5d), and a token card is not a card in a graveyard.
+ */
+function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone, to: Zone): void {
+  if (from === to) return;
+  if (from === 'graveyard')
+    ((ctx.state.turnHistory ??= {}).cardLeftGraveyard ??= {})[card.ownerId] = true;
+  if (to !== 'graveyard') return;
+  const printed = getDefByOracleId(ctx, card.oracleId, card.name);
+  if (PERMANENT_CARD_TYPES.some((type) => printed.types.includes(type)))
+    ((ctx.state.turnHistory ??= {}).descended ??= {})[card.ownerId] = true;
+}
+
+const PERMANENT_CARD_TYPES = [
+  'Artifact',
+  'Battle',
+  'Creature',
+  'Enchantment',
+  'Land',
+  'Planeswalker',
+] as const;
 
 /**
  * Queue the `attackDeclared` triggers (CR 508.2a) for one declaration: `declared` is every creature

@@ -11,7 +11,8 @@ type Helpers = {
  * Viewer flows for the coverage hill-climb PRs: one representative card per new engine feature
  * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts,
  * life gained this turn, variable-count "up to N target" spells and abilities, shield counters,
- * mass subjects, two-tribe subjects, cast-from-hand and raid conditions).
+ * mass subjects, two-tribe subjects, cast-from-hand and raid conditions, and the turn-history
+ * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -127,6 +128,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await passUntil(page, source.and(actionable(page)));
     await source.click();
     await chooseUpTo(page, targets, stopEarly);
+  }
+
+  /** Activate the only ability of the P1 permanent `name`, confirming when the viewer asks. */
+  async function activateOnly(page: Page, name: string): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
   }
 
   /** Cast a hand card with no targets and wait for the spell to resolve. */
@@ -481,6 +491,64 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toHaveCount(0);
       await expect(inZone(page, 'P1', 'Graveyard', 'Cryogen Relic')).toHaveCount(1);
+    },
+    'hidden-stockpile-revolt-makes-servo': async (page) => {
+      await activateOnly(page, 'Hidden Stockpile');
+      const keep = page.getByRole('button', { name: /Keep Plains on top/ });
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passUntil(page, permanent(page, 'P1', 'Servo'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'hidden-stockpile-no-revolt-no-servo': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Servo')).toHaveCount(0);
+    },
+    'enterprising-scallywag-descended-makes-treasure': async (page) => {
+      await castAt(page, 'Scenario Doom', ['P1', 'Scenario Bear'], /Scenario Doom[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Treasure'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'enterprising-scallywag-instant-card-is-not-descending': async (page) => {
+      await cast(page, 'Scenario Balm', /Scenario Balm[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+    },
+    'malcator-three-artifacts-make-golem': async (page) => {
+      for (const name of ['Scenario Trinket', 'Scenario Bauble', 'Scenario Idol'])
+        await cast(page, name, new RegExp(`${name}[^]*resolves`));
+      await passUntil(page, permanent(page, 'P1', 'Phyrexian Golem'));
+      await expect(permanent(page, 'P1', 'Phyrexian Golem')).toHaveCount(1);
+    },
+    'malcator-two-artifacts-no-golem': async (page) => {
+      for (const name of ['Scenario Trinket', 'Scenario Bauble'])
+        await cast(page, name, new RegExp(`${name}[^]*resolves`));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Phyrexian Golem')).toHaveCount(0);
+    },
+    'relic-retriever-card-left-graveyard-makes-treasure': async (page) => {
+      await startCast(page, 'Scenario Unearth');
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Bear').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await passUntil(page, permanent(page, 'P1', 'Treasure'));
+    },
+    'relic-retriever-graveyard-untouched-no-treasure': async (page) => {
+      await cast(page, 'Scenario Balm', /Scenario Balm[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'denethor-creature-died-makes-soldier': async (page) => {
+      await activateOnly(page, 'Denethor, Ruling Steward');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passUntil(page, permanent(page, 'P1', 'Human Soldier'));
+      await expect(life(page, 'P1')).toContainText('41');
+    },
+    'denethor-opponent-creature-died-no-soldier': async (page) => {
+      await castAt(page, 'Scenario Doom', ['P2', 'Scenario Wolf'], /Scenario Doom[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Human Soldier')).toHaveCount(0);
     },
     'reiver-demon-cast-destroys-nonartifact-nonblack': async (page) => {
       await cast(page, 'Reiver Demon', /Reiver Demon[^]*resolves/);

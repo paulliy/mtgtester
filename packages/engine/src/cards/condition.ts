@@ -260,6 +260,28 @@ export type Condition =
    * attacking were never declared and do not count. Reset at the start of each turn.
    */
   | { kind: 'youAttackedThisTurn' }
+  /**
+   * "If a creature died under your control this turn" (Denethor), "if three or more artifacts
+   * entered the battlefield under your control this turn" (Malcator): how many permanents of the
+   * turn's history entered (as they entered) or creatures died (by last-known information) under
+   * the source's controller, matching `selector`. Ones that since left or changed still count.
+   */
+  | {
+      kind: 'turnHistoryCount';
+      event: 'entered' | 'died';
+      selector: Selector;
+      cmp: Comparison;
+      n: number;
+    }
+  /**
+   * Revolt ("if a permanent left the battlefield under your control this turn"), descend ("if
+   * you descended this turn": a permanent card was put into your graveyard from anywhere this
+   * turn, CR 700.11), and "if a card left your graveyard this turn". See `TurnHistory`.
+   */
+  | {
+      kind: 'turnHistoryHappened';
+      event: 'permanentLeftBattlefield' | 'descended' | 'cardLeftGraveyard';
+    }
   | { kind: 'not'; of: Condition };
 
 export const countPermanents = (
@@ -334,6 +356,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'castSpellThisTurn':
     case 'modifiedCreatureDiedUnderYourControlThisTurn':
     case 'youAttackedThisTurn':
+    case 'turnHistoryCount':
+    case 'turnHistoryHappened':
     case 'controlsLandsWithSameName':
       return false;
     default:
@@ -387,6 +411,17 @@ export function evaluateCondition(
       return ctx.state.modifiedCreatureDiedThisTurn?.[source.controllerId] === true;
     case 'youAttackedThisTurn':
       return ctx.state.attackedThisTurnPlayers?.[source.controllerId] === true;
+    case 'turnHistoryCount': {
+      const records = ctx.state.turnHistory?.[condition.event] ?? [];
+      const count = records.filter(
+        (record) =>
+          record.controllerId === source.controllerId &&
+          selectMatches(record, condition.selector, source),
+      ).length;
+      return compare(count, condition.cmp, condition.n);
+    }
+    case 'turnHistoryHappened':
+      return ctx.state.turnHistory?.[condition.event]?.[source.controllerId] === true;
     case 'castSpellThisTurn': {
       const player = ctx.state.players.find((candidate) => candidate.id === source.controllerId);
       if (player === undefined) return false;

@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-08",
+  "cards": [
+    {
+      "sha256": "5f957879fb554ab1b2e8d0754d66ef477be318b6a5999440f4b22e8dee4b1fa8",
+      "card": {
+        "oracleId": "97607bf5-ca7b-4b1b-963e-390faf6e413e",
+        "scryfallId": "44420f52-2ed8-4f81-93e4-5decc77bed01",
+        "name": "Enterprising Scallywag",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Pirate",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Pirate"
+        ],
+        "oracleText": "At the beginning of your end step, if you descended this turn, create a Treasure token. (You descended if a permanent card was put into your graveyard from anywhere.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7bf5b8c0401d28ea29c92c036decde9394813d7baf6e17778caeea6c925d87e8",
+      "card": {
+        "oracleId": "1b82312c-f748-4c36-8934-ecbcfc10cc7d",
+        "scryfallId": "fa8654cf-431c-427b-b78f-0e48f6007e9e",
+        "name": "Denethor, Ruling Steward",
+        "manaCost": "{1}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Noble"
+        ],
+        "oracleText": "At the beginning of your end step, if a creature died under your control this turn, create a 1/1 white Human Soldier creature token.\n{2}, Sacrifice another creature: Each opponent loses 1 life and you gain 1 life.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
+      "card": {
+        "oracleId": "f5ded323-75c8-471e-a516-238b9d6b06d3",
+        "scryfallId": "a9119c90-716b-4884-9b1e-471f262c2639",
+        "name": "Hidden Stockpile",
+        "manaCost": "{W}{B}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo artifact creature token.\n{1}, Sacrifice a creature: Scry 1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Revolt",
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aaaf0eda369671859384b4b7ec45bf8fc060daf98cd2a89e2273f8f69ce210e4",
+      "card": {
+        "oracleId": "288d5415-ef44-400f-ab88-7c8a4deaaf4b",
+        "scryfallId": "eeca4557-98aa-433b-a3ee-050e4a3e6d88",
+        "name": "Call for Unity",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a unity counter on this enchantment.\nCreatures you control get +1/+1 for each unity counter on this enchantment.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Revolt"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3f20a78f6e0962460de021ece538ffa6552f45967c7f956ddb02af035dd86579",
+      "card": {
+        "oracleId": "e6f379ad-96b1-46c3-bbc6-a8cb57156a7f",
+        "scryfallId": "d6bedf13-c2bc-4e5d-aba3-3c0d5495a9bb",
+        "name": "Ruin-Lurker Bat",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Bat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bat"
+        ],
+        "oracleText": "Flying, lifelink\nAt the beginning of your end step, if you descended this turn, scry 1. (You descended if a permanent card was put into your graveyard from anywhere.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry",
+          "Flying",
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "27b3553e08dd029cc2acfa97369fdda58fbd016b47e515f6c358c913d639fb56",
+      "card": {
+        "oracleId": "dd757328-0593-4fc7-a099-e82f5c0677ff",
+        "scryfallId": "2a3cba55-3fae-4d45-ae03-4d662ec13718",
+        "name": "Essenceknit Scholar",
+        "manaCost": "{B}{B/G}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Creature — Dryad Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dryad",
+          "Warlock"
+        ],
+        "oracleText": "When this creature enters, create a 1/1 black and green Pest creature token with \"Whenever this token attacks, you gain 1 life.\"\nAt the beginning of your end step, if a creature died under your control this turn, draw a card.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e695ab08f263cdb682798bbb4d42869c2617eb8af0cef9b6ed62001b5c0dcdd5",
+      "card": {
+        "oracleId": "689c41e9-800a-4998-bb04-74bf90141035",
+        "scryfallId": "a016463d-a0aa-44a5-97ca-17ff70c4eb95",
+        "name": "Relic Retriever",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Spirit Monkey",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit",
+          "Monkey"
+        ],
+        "oracleText": "First strike\nAt the beginning of each end step, if a card left your graveyard this turn, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike",
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f780fde41bd777cc50949aa66db13f73a74e0612b5f685451e59f0228b25aaa4",
+      "card": {
+        "oracleId": "0d1c6a82-943a-46bd-97ed-6055226ef2ab",
+        "scryfallId": "36bda977-e5d1-4813-a5f5-265023965142",
+        "name": "Malcator, Purity Overseer",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Phyrexian Elephant Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Elephant",
+          "Wizard"
+        ],
+        "oracleText": "When Malcator enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nAt the beginning of your end step, if three or more artifacts entered the battlefield under your control this turn, create a 3/3 colorless Phyrexian Golem artifact creature token.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4018a81617058ab3bd291c2476e6283a8bc9aa22ac17bc57814077c7505b8833",
+      "card": {
+        "oracleId": "0bd7fd12-a0b7-4b4e-8a33-cace6e6bd6d1",
+        "scryfallId": "2028f577-e0fb-48dd-89c6-f4a000b0a881",
+        "name": "Oath of Liliana",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Enchantment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When Oath of Liliana enters, each opponent sacrifices a creature of their choice.\nAt the beginning of each end step, if a planeswalker entered the battlefield under your control this turn, create a 2/2 black Zombie creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c491074a5a1423ee8d9094c1103632a7d26365a01f45a3db1d2035033d900045",
+      "card": {
+        "oracleId": "e71863a7-0de1-4ab5-95e8-c39e6810d899",
+        "scryfallId": "1d958ec3-1ddc-4622-9089-cbe5b3b47c90",
+        "name": "Pegasus Guardian // Rescue the Foal",
+        "manaCost": "{5}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Pegasus",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Pegasus"
+        ],
+        "oracleText": "Flying\nAt the beginning of your end step, if a permanent you controlled left the battlefield this turn, create a 1/1 white Pegasus creature token with flying.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Rescue the Foal",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{1}{W}",
+          "colors": [
+            "W"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "be222d47270100b7eec86acff8ee9bc3a4dbf01edcf319c3b2982c3635aff2ee",
+      "card": {
+        "oracleId": "94bc796d-8c04-4835-8a99-7e5dce9540ee",
+        "scryfallId": "8f84ab0a-bf6e-4f28-9da8-998512a224ed",
+        "name": "Iron Man, Master of Machines",
+        "manaCost": "{2}{U}{R}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Artifact Creature — Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Flying, vigilance\nIron Man gets +1/+0 for each other artifact you control.\nWhenever Iron Man attacks, if an artifact entered the battlefield under your control this turn, draw a card.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "78cfc5c39d2979609ef639752e017c632997e29ecdf379b6f016c3bdc25785ad",
+      "card": {
+        "oracleId": "78bac92f-333f-4c43-bccf-03c3772ee99b",
+        "scryfallId": "5f661095-3645-4e44-ac39-752e417c2174",
+        "name": "Corpses of the Lost",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Skeletons you control get +1/+0 and have haste.\nWhen this enchantment enters, create a 2/2 black Skeleton Pirate creature token.\nAt the beginning of your end step, if you descended this turn, you may pay 1 life. If you do, return this enchantment to its owner's hand. (You descended if a permanent card was put into your graveyard from anywhere.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7339b647c43306f4f47f01b4a43800a5e996b3fb0ac5f02154b6b17df26ba675",
+      "card": {
+        "oracleId": "53bfe54e-9b97-4113-97d9-3c5dbc85e7cf",
+        "scryfallId": "ab9f6a1b-8467-4584-affd-8c71d3e34d2f",
+        "name": "Akal Pakal, First Among Equals",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "At the beginning of each player's end step, if an artifact entered the battlefield under your control this turn, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.",
+        "power": "1",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "faad94b0e15b8efc94f8f0857a622dee358278d04fae8d978b4f84ca2906c18a",
+      "card": {
+        "oracleId": "98a2a642-a30a-43e7-b47f-4776c22d1cb0",
+        "scryfallId": "dd4a00ff-2206-4e12-a0ab-61ed82c9e6c5",
+        "name": "Éowyn, Shieldmaiden",
+        "manaCost": "{2}{U}{R}{W}",
+        "cmc": 5,
+        "colors": [
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Knight",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "First strike\nAt the beginning of combat on your turn, if another Human entered the battlefield under your control this turn, create two 2/2 red Human Knight creature tokens with trample and haste. Then if you control six or more Humans, draw a card.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

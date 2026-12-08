@@ -6,27 +6,27 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2288 | 10.43% |
-| line | 1343 | 7.35% |
-| subject | 1142 | 5.67% |
+| effect | 2291 | 10.44% |
+| line | 1356 | 7.37% |
+| subject | 1144 | 5.68% |
 | trigger event | 391 | 1.55% |
 | cost | 302 | 1.28% |
-| amount | 144 | 0.69% |
+| amount | 145 | 0.69% |
 | target | 140 | 0.60% |
-| condition | 131 | 0.56% |
+| condition | 112 | 0.52% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2288)
+## effect (2291)
 
 - 40 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
 - 14 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
 - 13 × `choose a creature type` (Distant Melody, Kindred Dominance, Raise the Palisade)
 - 12 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Reckless Impulse)
-- 11 × `reveal the top card of your library` (Ad Nauseam, Coiling Oracle, Descendants' Path)
+- 12 × `reveal the top card of your library` (Ad Nauseam, Coiling Oracle, Descendants' Path)
 - 11 × `look at the top card of your library` (Risen Reef, Explorer's Scope, Sarinth Steelseeker)
 - 9 × `exile it` (Patron of the Vein, Greenwarden of Murasa, Undead Butler)
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 
-## line (1343)
+## line (1356)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
 - 5 × `encore {m}{m}{m}` (Mist Dancer, Jubilation, Lamentation)
 
-## subject (1142)
+## subject (1144)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
@@ -109,9 +109,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `tap an untapped wizard you control` (Azami, Lady of Scrolls, Patron Wizard, Galecaster Colossus)
 - 3 × `{m}, sacrifice another creature or artifact` (Ahriman, Acolyte of Aclazotz, Stormclaw Rager)
 
-## amount (144)
+## amount (145)
 
-- 23 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
+- 24 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
 - 8 × `that creature's toughness` (Verdant Sun's Avatar, Canopy Gargantuan, Pantlaza, Sun-Favored)
 - 7 × `the sacrificed creature's power` (Greater Good, Altar of Dementia, Kazuul's Fury)
@@ -145,23 +145,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
-## condition (131)
+## condition (112)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
-- 4 × `you descended this turn` (Enterprising Scallywag, Ruin-Lurker Bat, Zoyowa Lava-Tongue)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
-- 3 × `a permanent left the battlefield under your control this turn` (Hidden Stockpile, Call for Unity, Aid from the Cowl)
 - 2 × `you control a basic land` (Abandoned Air Temple, Agna Qel'a)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
 - 2 × `an opponent has n or more poison counters` (The Seedcore, Distorted Curiosity)
-- 2 × `a creature died under your control this turn` (Denethor, Ruling Steward, Essenceknit Scholar)
 - 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
-- 2 × `a card left your graveyard this turn` (Gau, Feral Youth, Relic Retriever)
 - 2 × `this card is in your graveyard` (Master of Death, Glory)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
 - 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
+- 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
+- 1 × `there are n or more card types among cards in your graveyard` (Shifting Woodland)
+- 1 × `it's your first, second, or third turn of the game` (Starting Town)
+- 1 × `it's the first combat phase of the turn` (Genji Glove)
 
 ## card filter (25)
 

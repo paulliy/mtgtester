@@ -308,6 +308,15 @@ const conditionShapes = {
   castSpellThisTurn: { category: oneOf('any', 'noncreature'), cmp: oneOf('>=', '<='), n: finite },
   modifiedCreatureDiedUnderYourControlThisTurn: {},
   youAttackedThisTurn: {},
+  turnHistoryCount: {
+    event: oneOf('entered', 'died'),
+    selector: selector,
+    cmp: oneOf('>=', '<=', '=='),
+    n: finite,
+  },
+  turnHistoryHappened: {
+    event: oneOf('permanentLeftBattlefield', 'descended', 'cardLeftGraveyard'),
+  },
   not: { of: condition },
 } satisfies Shapes<Condition>;
 

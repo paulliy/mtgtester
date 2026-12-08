@@ -989,6 +989,8 @@ export interface EngineState extends GameState {
    * effect, so the layer cache does not digest it. Reset at the start of each turn.
    */
   attackedThisTurnPlayers?: Record<PlayerId, true>;
+  /** What happened this turn for the "this turn" conditions (`turnHistory*`). Cleared at the start of each turn. */
+  turnHistory?: TurnHistory;
   /**
    * "If this is the second time this ability has resolved this turn" (Rumor Gatherer): how many
    * times each counted ability has resolved this turn, keyed by the source's battlefield object
@@ -1240,3 +1242,22 @@ export interface GameConfig {
 }
 
 export type { GameEvent };
+
+/**
+ * The turn's record for "if a creature died under your control this turn", "if an artifact
+ * entered the battlefield under your control this turn", revolt, descend (CR 700.11) and "if a
+ * card left your graveyard this turn". Each record is written as the event happens, so a
+ * permanent that later leaves, or a card that later leaves the graveyard, still counts.
+ */
+export interface TurnHistory {
+  /** Each permanent that entered the battlefield, as it entered; `controllerId` is its controller then. */
+  entered?: SelectorCandidate[];
+  /** Each creature that died, by last-known information (CR 603.10a); `controllerId` is its controller as it died. */
+  died?: SelectorCandidate[];
+  /** Players under whose control a permanent left the battlefield (revolt). */
+  permanentLeftBattlefield?: Record<PlayerId, true>;
+  /** Players who descended: a permanent card was put into their graveyard from anywhere (CR 700.11). */
+  descended?: Record<PlayerId, true>;
+  /** Players a card left the graveyard of. */
+  cardLeftGraveyard?: Record<PlayerId, true>;
+}

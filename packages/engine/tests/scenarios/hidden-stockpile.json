@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Hidden Stockpile",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hidden-stockpile-revolt-makes-servo",
+      "title": "Hidden Stockpile: after a permanent you control leaves the battlefield, your end step makes a Servo",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Hidden Stockpile, sacrificing Scenario Bear, then go to your end step."
+      ],
+      "expectedOutcome": "Scenario Bear goes to the graveyard; at the beginning of your end step you create a 1/1 colorless Servo artifact creature token.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Hidden Stockpile", "Plains", "Scenario Bear"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Hidden Stockpile: /"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep Plains on top"
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Servo"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Servo",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hidden-stockpile-no-revolt-no-servo",
+      "title": "Hidden Stockpile: if no permanent you control left the battlefield this turn, no Servo is made",
+      "clauses": [1],
+      "instructions": ["Pass to your end step without anything leaving the battlefield."],
+      "expectedOutcome": "No Servo token is created.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Hidden Stockpile", "Scenario Bear"]
+        },
+        "P2": {}
+      },
+      "script": [],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Servo"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}
