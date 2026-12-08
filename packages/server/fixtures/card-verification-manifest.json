@@ -23769,14 +23769,17 @@
         {
           "oracleText": "When this creature enters, if you gained life this turn, return up to one target creature card from your graveyard to your hand.",
           "implementation": [
-            "enters trigger with intervening-if lifeGainedThisTurn >= 1; graveyardToHand target creature card in your graveyard"
+            "enters trigger with intervening-if lifeGainedThisTurn >= 1; graveyardToHandEachChosen over a 0-to-1 cardInGraveyard creature slot (choosing none is legal)"
           ],
           "engineTestIds": [
             "cards/courier-bat.test.ts::courier-bat-returns-after-life-gain",
-            "cards/courier-bat.test.ts::courier-bat-no-life-gain-no-trigger"
+            "cards/courier-bat.test.ts::courier-bat-up-to-one-chooses-none",
+            "cards/courier-bat.test.ts::courier-bat-no-life-gain-no-trigger",
+            "graveyard-up-to.test.ts::graveyard-up-to-trigger-slot"
           ],
           "viewerScenarioIds": [
             "courier-bat-returns-after-life-gain",
+            "courier-bat-up-to-one-chooses-none",
             "courier-bat-no-life-gain-no-trigger"
           ]
         }

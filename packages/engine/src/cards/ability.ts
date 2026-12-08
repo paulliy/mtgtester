@@ -2353,6 +2353,8 @@ export type Effect =
    * `addTypes` in addition to its other types (The War in Heaven).
    */
   | { op: 'reanimateEachChosen'; targetSlot: number; counter?: string; addTypes?: string[] }
+  /** "Return up to N target … cards from your graveyard to your hand": each chosen card still there. */
+  | { op: 'graveyardToHandEachChosen'; targetSlot: number }
   /**
    * "Exile that many cards from the top of your library. Until end of turn, you may cast
    * spells from among those exiled cards" (Dream Pillager) — an impulse-draw of a DYNAMIC

@@ -774,6 +774,7 @@ const effectExpressions = {
   returnChosenCardsAttachedTo: {},
   reanimateEachChosenTapped: {},
   reanimateEachChosen: { counter: optional(text), addTypes: optional(arrayOf(text)) },
+  graveyardToHandEachChosen: {},
   connive: {},
   exileTopNPlayableUntilEot: { count: numberValue },
   noOp: {},

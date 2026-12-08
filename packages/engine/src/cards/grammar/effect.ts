@@ -3069,6 +3069,25 @@ function parseEffectSentenceUntraced(
         // "another target artifact card" (Myr Retriever): any but the source, which a dies
         // trigger finds in the same graveyard (CR 109.2, the Body Launderer reading below).
         const filter = m[2] === undefined ? typed : typed === null ? OTHER : allOf(OTHER, typed);
+        // "up to one target … card" is a variable-count slot: choosing none is legal even with
+        // a legal card there (CR 115.1d). Only a trigger can announce one, and only from your
+        // own graveyard; elsewhere it fails closed rather than force a target.
+        if (m[1] !== undefined) {
+          const max = parseAmount(m[1]);
+          if (max === null || max < 1 || opts.allocCount === undefined || m[6] !== 'your')
+            return null;
+          const targetSlot = opts.allocCount(
+            'cardInGraveyard',
+            { min: 0, max },
+            undefined,
+            filter ?? undefined,
+          );
+          return [
+            m[7] === 'the battlefield'
+              ? { op: 'reanimateEachChosen', targetSlot }
+              : { op: 'graveyardToHandEachChosen', targetSlot },
+          ];
+        }
         const target = alloc(
           'cardInGraveyard',
           filter ?? undefined,

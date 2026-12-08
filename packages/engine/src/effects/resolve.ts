@@ -9544,6 +9544,18 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'graveyardToHandEachChosen': {
+        // "Return up to N target … cards from your graveyard to your hand" (Courier Bat): each
+        // chosen card still in its graveyard (CR 608.2b); choosing none is legal (CR 115.1d).
+        const cards = chosenReferents(effect.targetSlot).flatMap((cardId) => {
+          const card = ctx.state.players
+            .flatMap((player) => player.graveyard)
+            .find((candidate) => candidate.id === cardId);
+          return card === undefined ? [] : [card];
+        });
+        yield* moveObjects(ctx, cards, { zone: 'hand' });
+        break;
+      }
       case 'reanimateEachChosenTapped': {
         // The legal chosen cards still in a graveyard (CR 608.2b), entering together (CR 603.6a).
         const cards = chosenReferents(effect.targetSlot).flatMap((cardId) => {

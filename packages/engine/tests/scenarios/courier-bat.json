@@ -22,7 +22,7 @@
       "title": "Courier Bat: having gained life this turn, it returns a creature card from your graveyard",
       "clauses": [2],
       "instructions": [
-        "Cast Scenario Sip, then cast Courier Bat and target Scenario Bear in your graveyard."
+        "Cast Scenario Sip, then cast Courier Bat; when its trigger asks for up to one target, choose Scenario Bear in your graveyard."
       ],
       "expectedOutcome": "Scenario Bear returns to your hand.",
       "seats": {
@@ -41,6 +41,10 @@
         {
           "player": "P1",
           "choose": "/^Cast Courier Bat/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
         }
       ],
       "expect": [
@@ -55,6 +59,53 @@
           "keywords": {
             "card": "Courier Bat",
             "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "courier-bat-up-to-one-chooses-none",
+      "title": "Courier Bat: \"up to one\" lets you choose no target even with a creature card in your graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Sip, then cast Courier Bat; when its trigger asks for up to one target, choose no target."
+      ],
+      "expectedOutcome": "Nothing returns: Scenario Bear stays in your graveyard and your hand stays empty.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sip", "Courier Bat"],
+          "battlefield": ["Plains", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sip/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Courier Bat/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear"]
           }
         }
       ]

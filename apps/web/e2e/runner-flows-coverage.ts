@@ -322,8 +322,24 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'courier-bat-returns-after-life-gain': async (page) => {
       await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
       await cast(page, 'Courier Bat', /Courier Bat[^]*resolves/);
-      // The Bear is the only legal target, so the trigger takes it without a prompt.
+      // "Up to one target": the Bear is offered, and so is choosing none.
+      const stop = page.getByRole('button', { name: /Choose no more targets/ });
+      await passStackUntil(page, stop);
+      const bear = page.getByRole('button', { name: /Target Scenario Bear/ }).first();
+      await bear.click();
+      const confirm = confirmButton(page);
+      if ((await confirm.isVisible()) && (await confirm.isEnabled())) await confirm.click();
       await passStackUntil(page, hand(page, 'Scenario Bear'));
+    },
+    'courier-bat-up-to-one-chooses-none': async (page) => {
+      await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
+      await cast(page, 'Courier Bat', /Courier Bat[^]*resolves/);
+      const stop = page.getByRole('button', { name: /Choose no more targets/ });
+      await passStackUntil(page, stop);
+      await stop.click();
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
     },
     'courier-bat-no-life-gain-no-trigger': async (page) => {
       await cast(page, 'Courier Bat', /Courier Bat[^]*resolves/);

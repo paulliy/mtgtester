@@ -1341,6 +1341,7 @@ const families = {
       returnChosenCardsAttachedTo: true,
       reanimateEachChosenTapped: true,
       reanimateEachChosen: true,
+      graveyardToHandEachChosen: true,
       connive: true,
       exileTopNPlayableUntilEot: true,
       noOp: true,
