@@ -18229,54 +18229,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2a483d95-ff99-40b4-9071-6e78585090d5',
-    name: 'Combat Tutorial',
-    handledLines: [
-      'Target player draws two cards. Put a +1/+1 counter on up to one target creature you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'player',
-          },
-          {
-            kind: 'creature',
-            controller: 'you',
-            count: {
-              min: 0,
-              max: 1,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'drawTarget',
-            target: 0,
-            count: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-          {
-            op: 'putCountersEachChosen',
-            targetSlot: 1,
-            counter: '+1/+1',
-            count: 1,
-          },
-        ],
-        description:
-          'Target player draws two cards. Put a +1/+1 counter on up to one target creature you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '5019b3c97909669f1ee3dfae976bc647147ec90cbc7ec20e62e3ca7b40b0e882',
-    behaviorSha256: '349063982692a4ebde2a23da7d1f949facc4ddd095d095d4feb762f032f4326c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd139294c-36bb-4a1e-800d-50c4a4ae9877',
     name: 'Congregate',
     handledLines: ['Target player gains 2 life for each creature on the battlefield.'],
@@ -20382,66 +20334,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '32d13f7c002e64d439cf292c44daf3fd24cf549fc1a7432285aaac2ae7dbd876',
     behaviorSha256: '04e920e7bae0d49df5fcf37a5ad7285692b4b26096b922e2da71ae686bf43ec3',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9f762b9f-7525-4ff8-bc1d-fbab66fd4013',
-    name: 'Scrollshift',
-    handledLines: [
-      "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        description:
-          "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.",
-        targets: [
-          {
-            kind: 'permanent',
-            count: {
-              min: 0,
-              max: 1,
-            },
-            controller: 'you',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'type',
-                  value: 'Enchantment',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'blinkEachChosen',
-            targetSlot: 0,
-            returnUnder: 'owner',
-          },
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '5fbea2ec360202b278d6ffaedaededb210fb48bfbce248ceb4ea4e0d50b07b2a',
-    behaviorSha256: '50ff50a1da91581c1f18ba6bc607e5860869a0d3b0ff2375a023f0414b2b7716',
     acceptedBy: 'main-thread',
   },
   {
@@ -23090,54 +22982,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '99d1c03ea97240a03d3ee6ef793de4390dbba290f46e5550df83083494cfadb9',
     behaviorSha256: 'fe3810110f1681b3e8058aafc4524937c7dd2516a24e21cd5fbdc710124fd29f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '0f730bd9-2060-46b1-9208-0ac6562e8b2a',
-    name: 'Essence Capture',
-    handledLines: [
-      'Counter target creature spell. Put a +1/+1 counter on up to one target creature you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'spell',
-            filter: {
-              kind: 'type',
-              value: 'Creature',
-            },
-          },
-          {
-            kind: 'creature',
-            controller: 'you',
-            count: {
-              min: 0,
-              max: 1,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'counter',
-            target: 0,
-          },
-          {
-            op: 'putCountersEachChosen',
-            targetSlot: 1,
-            counter: '+1/+1',
-            count: 1,
-          },
-        ],
-        description:
-          'Counter target creature spell. Put a +1/+1 counter on up to one target creature you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '5da6601536f04e8eac1c1518cced881eb71718b6af9e8dc539bcb1af5892b9f9',
-    behaviorSha256: '578eec7f03d7dff920ea6441a903877e69e7f82beb0b5c3ec44c83478491e3b8',
     acceptedBy: 'main-thread',
   },
   {
@@ -32840,123 +32684,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '38eabfea-5ea5-4baa-8ad6-7a7cb00e1fed',
-    name: 'Spider Food',
-    handledLines: [
-      'Destroy up to one target artifact, enchantment, or creature with flying. Create a Food token.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'permanent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Enchantment',
-                },
-                {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'hasKeyword',
-                      keyword: 'flying',
-                    },
-                  ],
-                },
-              ],
-            },
-            count: {
-              min: 0,
-              max: 1,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'destroyEachChosen',
-            targetSlot: 0,
-          },
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Food',
-              typeLine: 'Artifact — Food',
-              types: ['Artifact'],
-              subtypes: ['Food'],
-              colors: [],
-              power: null,
-              toughness: null,
-              activatedAbilities: [
-                {
-                  costs: [
-                    {
-                      kind: 'mana',
-                      cost: {
-                        generic: 2,
-                        colored: {
-                          W: 0,
-                          U: 0,
-                          B: 0,
-                          R: 0,
-                          G: 0,
-                        },
-                        colorless: 0,
-                      },
-                    },
-                    {
-                      kind: 'tap',
-                    },
-                    {
-                      kind: 'sacrificeSelf',
-                    },
-                  ],
-                  timing: 'any',
-                  ability: {
-                    kind: 'activated',
-                    targets: [],
-                    effects: [
-                      {
-                        op: 'gainLife',
-                        amount: {
-                          kind: 'const',
-                          n: 3,
-                        },
-                      },
-                    ],
-                    description: '{2}, {T}, Sacrifice this token: You gain 3 life.',
-                  },
-                },
-              ],
-            },
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          'Destroy up to one target artifact, enchantment, or creature with flying. Create a Food token.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'e5b28f9a6617843cc6253168d91aac82c78261d249fdaac90bfeabc4fa4eb1f0',
-    behaviorSha256: '88a74158ccf8fa7104332624c71631b829b6f961cdc9006fefd9927d6b21715c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5f725d51-e133-488c-9ca9-1c7b0523b5bd',
     name: 'Split Decision',
     handledLines: [
@@ -33791,51 +33518,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
 ];
 
 const BATCH_CHUNK_010: readonly CompiledCard[] = [
-  {
-    oracleId: 'b25bea73-7444-4ee2-8022-611461506117',
-    name: 'Ajani, Adversary of Tyrants',
-    handledLines: ['+1: Put a +1/+1 counter on each of up to two target creatures.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'loyalty',
-              delta: 1,
-            },
-          ],
-          timing: 'sorcery',
-          oncePerTurn: true,
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                count: {
-                  min: 0,
-                  max: 2,
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'putCountersEachChosen',
-                targetSlot: 0,
-                counter: '+1/+1',
-                count: 1,
-              },
-            ],
-            description: '+1: Put a +1/+1 counter on each of up to two target creatures.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '70a3118b97f6cc3f5235dba0812791a22345d53418ff57f912c0a6a3c4181fe3',
-    behaviorSha256: '118286d83e21a8840fa326e5129b81c391a3ad952efe8a3577f171d299b543a6',
-    acceptedBy: 'main-thread',
-  },
   {
     oracleId: 'c1a7d108-8073-42a5-ade0-a0643d078268',
     name: "Ashnod's Intervention",
@@ -38601,64 +38283,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'bd5563e638aa61c6fedae80ec1199b87f4625b572558c37cb5662a13f52361e2',
     behaviorSha256: 'd109f69d4f1e6503d1f52e35f191ac5335d03c88d5f65a4144dff69a5ba79283',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e451b5aa-5832-42b3-8d72-f67e126a529f',
-    name: 'Curious Farm Animals',
-    handledLines: [
-      '{2}, Sacrifice this creature: Destroy up to one target artifact or enchantment.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'artifactOrEnchantment',
-                count: {
-                  min: 0,
-                  max: 1,
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'destroyEachChosen',
-                targetSlot: 0,
-              },
-            ],
-            description:
-              '{2}, Sacrifice this creature: Destroy up to one target artifact or enchantment.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '332193893c32e84a75ec6c5bebaa743978377d2312876a5263c5ccee7cf115e3',
-    behaviorSha256: '2914b3bc66a91d2f43f0ab1b7af30e4702f2e180ddc3426ca976c019a0224910',
     acceptedBy: 'main-thread',
   },
   {
@@ -49009,49 +48633,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
 
 const BATCH_CHUNK_014: readonly CompiledCard[] = [
   {
-    oracleId: 'f33217cc-175f-45e8-bc69-801f41cb4495',
-    name: 'Agent Bishop, Man in Black',
-    handledLines: [
-      'At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'beginningOfCombat',
-            player: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              count: {
-                min: 0,
-                max: 2,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'putCountersEachChosen',
-              targetSlot: 0,
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '6ff5ddfd3b29483d81e5ba5ad35001a4a255548418a5a2b97eee56959ee29a3a',
-    behaviorSha256: 'f4a7fa0c508cb964239c4979b4a04bd4e205b74b8685873f9b24fa366c3c7994',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '19504e19-2886-4d28-a813-b798a9a446a2',
     name: 'Alien Symbiosis',
     handledLines: [
@@ -50172,53 +49753,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '6707baa810539bcc9b8daed0b5c93f4e1c86d2140eca91df10eebcd7773b5e25',
     behaviorSha256: 'e2739b7c31829188e42273624d81f8b59d2559b04d15668a4b9a7c5688a3165d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '57544b37-fd5d-4da5-bbb6-7b4a09501dd1',
-    name: 'Explosive Entry',
-    handledLines: [
-      'Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'artifact',
-            count: {
-              min: 0,
-              max: 1,
-            },
-          },
-          {
-            kind: 'creature',
-            count: {
-              min: 0,
-              max: 1,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'destroyEachChosen',
-            targetSlot: 0,
-          },
-          {
-            op: 'putCountersEachChosen',
-            targetSlot: 1,
-            counter: '+1/+1',
-            count: 1,
-          },
-        ],
-        description:
-          'Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '3799390536cacd81f1648bffdf1f159b8cc61554d4498ef714bcd33c9d0649db',
-    behaviorSha256: '8b2358f7bef6d9fce4c1873da3ebc038b8f09a8e17ec5998f8c4b536583625af',
     acceptedBy: 'main-thread',
   },
   {
@@ -54218,61 +53752,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b45afde2-eaaf-4174-8082-d344efa54c44',
-    name: 'Cost of Brilliance',
-    handledLines: [
-      'Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'player',
-          },
-          {
-            kind: 'creature',
-            count: {
-              min: 0,
-              max: 1,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'drawTarget',
-            target: 0,
-            count: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-          {
-            op: 'loseLifeTarget',
-            target: 0,
-            amount: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-          {
-            op: 'putCountersEachChosen',
-            targetSlot: 1,
-            counter: '+1/+1',
-            count: 1,
-          },
-        ],
-        description:
-          'Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '4f7aae59fe561b086c124278ee31de1c06b6f76523ad8b6acfe5386472462432',
-    behaviorSha256: '6eb0ef403102c65c2cb92f52b55b4e3aee53766b22df527b2f99e3f3cf2449c6',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '52fe8101-82af-4aed-a395-54e7b7639bd2',
     name: 'Curious Inquiry',
     handledLines: [
@@ -57575,48 +57054,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '3e91aa5d932d1ab274da3df3c3fa2601285e76ac8f10ab4da2e46e3d2d788bf7',
     behaviorSha256: 'f0f8f22e53bfa4c1e15a4b69c5b059df78f701be8393cfc1bcccb4280100fd04',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5a651557-ce08-46ba-aecd-0e4fbfdef3c0',
-    name: 'Bile-Vial Boggart',
-    handledLines: ['When this creature dies, put a -1/-1 counter on up to one target creature.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              count: {
-                min: 0,
-                max: 1,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'putCountersEachChosen',
-              targetSlot: 0,
-              counter: '-1/-1',
-              count: 1,
-            },
-          ],
-          description: 'When this creature dies, put a -1/-1 counter on up to one target creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '4999cc3e74a7c07cb364f6b0572b30e19897f9c8270b9eec29a42f888998c4d6',
-    behaviorSha256: '4793d5415bd41d21dcb5ac5c03e07c4cf4c36b6ef4dd5d9c6232b68b8c7c4af3',
     acceptedBy: 'main-thread',
   },
   {

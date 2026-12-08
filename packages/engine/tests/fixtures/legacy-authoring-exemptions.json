@@ -758,16 +758,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "0ebd803021d39731b8e6b4efa1e9b30561b56948e05f81120f83eda0fc3d3a81",
-      "description": "Rishkar, Peema Renegade"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "694c5bc7abd2296bce21eb04e4f23630d980abf9ea048d1115203c23156a4c56",
-      "description": "Ajani, Caller of the Pride"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "c5d067322d931742c6298ca10be4afae275e1bb29ee0246892097ddc885e1f98",
       "description": "Mentor of the Meek"
     },

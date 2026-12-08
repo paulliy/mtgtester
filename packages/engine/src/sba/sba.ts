@@ -481,7 +481,9 @@ function scanLethal(ctx: GameContext, start: number): LethalScan {
         (perm.damageMarked >= chars.toughness || perm.damagedByDeathtouch) &&
         !chars.keywords.includes('indestructible')
       ) {
-        // `consumeRegenerationShield` replaces the destruction exactly when a shield is left.
+        // `consumeRegenerationShield` replaces the destruction exactly when a shield is left. A
+        // shield counter does not: it replaces only destruction "as the result of an effect"
+        // (CR 122.1c), and this is a state-based action.
         if (perm.regenerationShields > 0) return { dying, regenerate: index };
         dying.push({ kind: 'creature', perm, reason: 'lethalDamage' });
         continue;

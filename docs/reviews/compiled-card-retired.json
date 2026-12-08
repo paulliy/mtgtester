@@ -30,11 +30,25 @@
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
     },
     {
+      "name": "Agent Bishop, Man in Black",
+      "oracleId": "f33217cc-175f-45e8-bc69-801f41cb4495",
+      "patchSha256": "6ff5ddfd3b29483d81e5ba5ad35001a4a255548418a5a2b97eee56959ee29a3a",
+      "batch": "chunk-014",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
       "name": "Agent of Erebos",
       "oracleId": "3fa5e109-4a67-4523-8183-90e48a906400",
       "patchSha256": "35133aa222081b7b702ea82dff1b214fc64aa5c10c78c8128253714c148a92ef",
       "batch": "chunk-013",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Ajani, Adversary of Tyrants",
+      "oracleId": "b25bea73-7444-4ee2-8022-611461506117",
+      "patchSha256": "70a3118b97f6cc3f5235dba0812791a22345d53418ff57f912c0a6a3c4181fe3",
+      "batch": "chunk-010",
+      "reason": "the grammar now reads variable-count target slots on spells, triggers and activated abilities (\"up to N target …\")"
     },
     {
       "name": "Andúril, Flame of the West",
@@ -126,6 +140,13 @@
       "patchSha256": "b1966de5d0693fa6fe2e8e26bad31d63a68b029ab89addee79eceb8e247d5657",
       "batch": "chunk-007",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Bile-Vial Boggart",
+      "oracleId": "5a651557-ce08-46ba-aecd-0e4fbfdef3c0",
+      "patchSha256": "4999cc3e74a7c07cb364f6b0572b30e19897f9c8270b9eec29a42f888998c4d6",
+      "batch": "chunk-016",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
       "name": "Biosynthic Burst",
@@ -226,11 +247,32 @@
       "reason": "Owner review on PR #72, 2026-11-17: the reward follows even when the counter removal fails (source destroyed in response)."
     },
     {
+      "name": "Combat Tutorial",
+      "oracleId": "2a483d95-ff99-40b4-9071-6e78585090d5",
+      "patchSha256": "5019b3c97909669f1ee3dfae976bc647147ec90cbc7ec20e62e3ca7b40b0e882",
+      "batch": "chunk-006",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
       "name": "Coruscation Mage",
       "oracleId": "88bb91b5-2ccd-4ce9-8cd4-e54d63c12abf",
       "patchSha256": "9a0520618aecf202015f8b92d9e73ec328e677ae4f1fd1e6aa402276da1c8032",
       "batch": "chunk-001",
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
+    },
+    {
+      "name": "Cost of Brilliance",
+      "oracleId": "b45afde2-eaaf-4174-8082-d344efa54c44",
+      "patchSha256": "4f7aae59fe561b086c124278ee31de1c06b6f76523ad8b6acfe5386472462432",
+      "batch": "chunk-015",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
+      "name": "Curious Farm Animals",
+      "oracleId": "e451b5aa-5832-42b3-8d72-f67e126a529f",
+      "patchSha256": "332193893c32e84a75ec6c5bebaa743978377d2312876a5263c5ccee7cf115e3",
+      "batch": "chunk-011",
+      "reason": "the grammar now reads variable-count target slots on spells, triggers and activated abilities (\"up to N target …\")"
     },
     {
       "name": "Cyan, Vengeful Samurai",
@@ -357,6 +399,20 @@
       "patchSha256": "58359a9a419d44b4d1207d8f36edc69b9eca0488bd7db32e8a4bae5f66cade0a",
       "batch": "chunk-010",
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
+      "name": "Essence Capture",
+      "oracleId": "0f730bd9-2060-46b1-9208-0ac6562e8b2a",
+      "patchSha256": "5da6601536f04e8eac1c1518cced881eb71718b6af9e8dc539bcb1af5892b9f9",
+      "batch": "chunk-007",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
+      "name": "Explosive Entry",
+      "oracleId": "57544b37-fd5d-4da5-bbb6-7b4a09501dd1",
+      "patchSha256": "3799390536cacd81f1648bffdf1f159b8cc61554d4498ef714bcd33c9d0649db",
+      "batch": "chunk-014",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
       "name": "Fear of Missing Out",
@@ -982,6 +1038,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Scrollshift",
+      "oracleId": "9f762b9f-7525-4ff8-bc1d-fbab66fd4013",
+      "patchSha256": "5fbea2ec360202b278d6ffaedaededb210fb48bfbce248ceb4ea4e0d50b07b2a",
+      "batch": "chunk-006",
+      "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
       "name": "Self-Destruct",
       "oracleId": "98bf6311-bc9b-4bf8-ac83-c041973b86d0",
       "patchSha256": "2a90a06fe9f16c1521b928a8da8defad838669d84f2c84dc0220bc6efb559b53",
@@ -1057,6 +1120,13 @@
       "patchSha256": "13af96a25a640b9fdde1ffb48a37026b085df5c98e3ab57ce0f29b68134d971a",
       "batch": "chunk-009",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Spider Food",
+      "oracleId": "38eabfea-5ea5-4baa-8ad6-7a7cb00e1fed",
+      "patchSha256": "e5b28f9a6617843cc6253168d91aac82c78261d249fdaac90bfeabc4fa4eb1f0",
+      "batch": "chunk-009",
+      "reason": "the grammar now reads spell variable-count target slots (\"destroy up to one target …\")"
     },
     {
       "name": "Spider-Man, Peter Parker",

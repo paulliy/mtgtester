@@ -1,5 +1,4 @@
 import {
-  CAT_2_2_WHITE,
   CAT_BEAST_2_2_WHITE,
   INSECT_1_1_FLYING_DEATHTOUCH_GREEN,
   SAPROLING_1_1_GREEN,
@@ -76,20 +75,10 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
   defineCard(
     '761021ce-4559-464e-aa03-85c2fe78e267',
     'Rishkar, Peema Renegade',
-    [
-      'When ~ enters, put a +1/+1 counter on each of up to two target creatures.',
-      'Each creature you control with a counter on it has "{T}: Add {G}."',
-    ],
+    // The enters trigger ("put a +1/+1 counter on each of up to two target creatures") is read
+    // by the grammar's variable-count slot; only the mana grant is hand-written.
+    ['Each creature you control with a counter on it has "{T}: Add {G}."'],
     {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: { when: 'enters', subject: { kind: 'self' } },
-          targets: [{ kind: 'creature', count: { min: 0, max: 2 } }],
-          effects: [{ op: 'putCountersEachChosen', targetSlot: 0, counter: '+1/+1', count: 1 }],
-          description: 'Put a +1/+1 counter on each of up to two target creatures',
-        },
-      ],
       staticEffects: [
         {
           affects: allOf(ofType('Creature'), YOURS, HAS_ANY_COUNTER),
@@ -198,55 +187,6 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
             description: 'Draw a card',
           },
         ),
-      ],
-    },
-  );
-  // Ajani, Caller of the Pride
-  defineCard(
-    '1d5ff280-7f4d-4801-aefd-9b6e6b1f2818',
-    'Ajani, Caller of the Pride',
-    ['+1: Put a +1/+1 counter on up to one target creature.'],
-    {
-      activatedAbilities: [
-        {
-          costs: [{ kind: 'loyalty', delta: 1 }],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [{ kind: 'creature', count: { min: 0, max: 1 } }],
-            effects: [{ op: 'putCountersEachChosen', targetSlot: 0, counter: '+1/+1', count: 1 }],
-            description: '+1: Put a +1/+1 counter on up to one target creature.',
-          },
-        },
-        {
-          costs: [{ kind: 'loyalty', delta: -3 }],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [{ kind: 'creature' }],
-            effects: [
-              { op: 'grantKeywordUntilEot', target: 0, keyword: 'flying' },
-              { op: 'grantKeywordUntilEot', target: 0, keyword: 'double strike' },
-            ],
-            description: '-3: Target creature gains flying and double strike until end of turn.',
-          },
-        },
-        {
-          costs: [{ kind: 'loyalty', delta: -8 }],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'createToken',
-                spec: CAT_2_2_WHITE,
-                count: { kind: 'lifeTotal', scope: 'you' },
-              },
-            ],
-            description: '-8: Create X 2/2 white Cat creature tokens, where X is your life total.',
-          },
-        },
       ],
     },
   );

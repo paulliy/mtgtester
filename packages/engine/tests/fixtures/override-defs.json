@@ -4872,49 +4872,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0f730bd9-2060-46b1-9208-0ac6562e8b2a",
-    "name": "Essence Capture",
-    "handledLines": [
-      "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control.",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "kind": "spell"
-          },
-          {
-            "controller": "you",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0f7c7035-e395-4da5-8536-9f192d03e3ba",
     "name": "Falcon and Redwing",
     "handledLines": [
@@ -9812,115 +9769,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1d5ff280-7f4d-4801-aefd-9b6e6b1f2818",
-    "name": "Ajani, Caller of the Pride",
-    "handledLines": [
-      "+1: Put a +1/+1 counter on up to one target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "+1: Put a +1/+1 counter on up to one target creature.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "count": {
-                  "max": 1,
-                  "min": 0
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "delta": 1,
-              "kind": "loyalty"
-            }
-          ],
-          "timing": "sorcery"
-        },
-        {
-          "ability": {
-            "description": "-3: Target creature gains flying and double strike until end of turn.",
-            "effects": [
-              {
-                "keyword": "flying",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              },
-              {
-                "keyword": "double strike",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "delta": -3,
-              "kind": "loyalty"
-            }
-          ],
-          "timing": "sorcery"
-        },
-        {
-          "ability": {
-            "description": "-8: Create X 2/2 white Cat creature tokens, where X is your life total.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "lifeTotal",
-                  "scope": "you"
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "W"
-                  ],
-                  "name": "Cat",
-                  "power": 2,
-                  "subtypes": [
-                    "Cat"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Creature — Cat",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "delta": -8,
-              "kind": "loyalty"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "1d9d8028-d946-4245-ae0c-7508023f619a",
     "name": "The Odd Acorn Gang",
     "handledLines": [
@@ -13416,49 +13264,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2a483d95-ff99-40b4-9071-6e78585090d5",
-    "name": "Combat Tutorial",
-    "handledLines": [
-      "Target player draws two cards. Put a +1/+1 counter on up to one target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player draws two cards. Put a +1/+1 counter on up to one target creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "drawTarget",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          },
-          {
-            "controller": "you",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -18440,122 +18245,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "38eabfea-5ea5-4baa-8ad6-7a7cb00e1fed",
-    "name": "Spider Food",
-    "handledLines": [
-      "Destroy up to one target artifact, enchantment, or creature with flying. Create a Food token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to one target artifact, enchantment, or creature with flying. Create a Food token.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                    "effects": [
-                      {
-                        "amount": {
-                          "kind": "const",
-                          "n": 3
-                        },
-                        "op": "gainLife"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Food",
-              "power": null,
-              "subtypes": [
-                "Food"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Food",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                },
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "keyword": "flying",
-                      "kind": "hasKeyword"
-                    }
-                  ]
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -27743,48 +27432,6 @@
     }
   },
   {
-    "oracleId": "57544b37-fd5d-4da5-bbb6-7b4a09501dd1",
-    "name": "Explosive Entry",
-    "handledLines": [
-      "Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "artifact"
-          },
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "57b3f7fc-1812-4134-a645-6cef48a8aa71",
     "name": "Nighthowler",
     "handledLines": [
@@ -28758,46 +28405,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5a651557-ce08-46ba-aecd-0e4fbfdef3c0",
-    "name": "Bile-Vial Boggart",
-    "handledLines": [
-      "When this creature dies, put a -1/-1 counter on up to one target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, put a -1/-1 counter on up to one target creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "-1/-1",
-              "op": "putCountersEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
           }
         }
       ]
@@ -36947,8 +36554,7 @@
     "oracleId": "761021ce-4559-464e-aa03-85c2fe78e267",
     "name": "Rishkar, Peema Renegade",
     "handledLines": [
-      "Each creature you control with a counter on it has \"{T}: Add {G}.\"",
-      "When ~ enters, put a +1/+1 counter on each of up to two target creatures."
+      "Each creature you control with a counter on it has \"{T}: Add {G}.\""
     ],
     "def": {
       "staticEffects": [
@@ -36983,35 +36589,6 @@
               ]
             },
             "layer": 6
-          }
-        }
-      ],
-      "triggers": [
-        {
-          "description": "Put a +1/+1 counter on each of up to two target creatures",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -48619,61 +48196,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9f762b9f-7525-4ff8-bc1d-fbab66fd4013",
-    "name": "Scrollshift",
-    "handledLines": [
-      "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.",
-        "effects": [
-          {
-            "op": "blinkEachChosen",
-            "returnUnder": "owner",
-            "targetSlot": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9f970385-e7c6-40bf-999e-7015693c2250",
     "name": "Necklace of Girion",
     "handledLines": [
@@ -54593,49 +54115,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b25bea73-7444-4ee2-8022-611461506117",
-    "name": "Ajani, Adversary of Tyrants",
-    "handledLines": [
-      "+1: Put a +1/+1 counter on each of up to two target creatures."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "+1: Put a +1/+1 counter on each of up to two target creatures.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "count": {
-                  "max": 2,
-                  "min": 0
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "delta": 1,
-              "kind": "loyalty"
-            }
-          ],
-          "oncePerTurn": true,
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b26c91d9-87de-45f7-a24c-bbe0cef3a35c",
     "name": "Silumgar, the Drifting Death",
     "handledLines": [
@@ -55554,56 +55033,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "b45afde2-eaaf-4174-8082-d344efa54c44",
-    "name": "Cost of Brilliance",
-    "handledLines": [
-      "Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "drawTarget",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "loseLifeTarget",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          },
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -71310,59 +70739,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e451b5aa-5832-42b3-8d72-f67e126a529f",
-    "name": "Curious Farm Animals",
-    "handledLines": [
-      "{2}, Sacrifice this creature: Destroy up to one target artifact or enchantment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, Sacrifice this creature: Destroy up to one target artifact or enchantment.",
-            "effects": [
-              {
-                "op": "destroyEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "count": {
-                  "max": 1,
-                  "min": 0
-                },
-                "kind": "artifactOrEnchantment"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e47e3a40-f51f-41ed-8e7c-06200a2abc22",
     "name": "Polyraptor",
     "handledLines": [
@@ -76839,44 +76215,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f33217cc-175f-45e8-bc69-801f41cb4495",
-    "name": "Agent Bishop, Man in Black",
-    "handledLines": [
-      "At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "beginningOfCombat"
           }
         }
       ]
@@ -82532,44 +81870,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-agent-bishop-man-in-black",
-    "name": "Agent Bishop, Man in Black",
-    "handledLines": [
-      "At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-agitator-ant",
     "name": "Agitator Ant",
     "handledLines": [
@@ -82626,158 +81926,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ajani-adversary-of-tyrants",
-    "name": "Ajani, Adversary of Tyrants",
-    "handledLines": [
-      "+1: Put a +1/+1 counter on each of up to two target creatures."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "+1: Put a +1/+1 counter on each of up to two target creatures.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "count": {
-                  "max": 2,
-                  "min": 0
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "delta": 1,
-              "kind": "loyalty"
-            }
-          ],
-          "oncePerTurn": true,
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ajani-caller-of-the-pride",
-    "name": "Ajani, Caller of the Pride",
-    "handledLines": [
-      "+1: Put a +1/+1 counter on up to one target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "+1: Put a +1/+1 counter on up to one target creature.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "count": {
-                  "max": 1,
-                  "min": 0
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "delta": 1,
-              "kind": "loyalty"
-            }
-          ],
-          "timing": "sorcery"
-        },
-        {
-          "ability": {
-            "description": "-3: Target creature gains flying and double strike until end of turn.",
-            "effects": [
-              {
-                "keyword": "flying",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              },
-              {
-                "keyword": "double strike",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "delta": -3,
-              "kind": "loyalty"
-            }
-          ],
-          "timing": "sorcery"
-        },
-        {
-          "ability": {
-            "description": "-8: Create X 2/2 white Cat creature tokens, where X is your life total.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "lifeTotal",
-                  "scope": "you"
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "W"
-                  ],
-                  "name": "Cat",
-                  "power": 2,
-                  "subtypes": [
-                    "Cat"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Creature — Cat",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "delta": -8,
-              "kind": "loyalty"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-ajani-s-anguish",
@@ -88025,46 +87173,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-bile-vial-boggart",
-    "name": "Bile-Vial Boggart",
-    "handledLines": [
-      "When this creature dies, put a -1/-1 counter on up to one target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, put a -1/-1 counter on up to one target creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "-1/-1",
-              "op": "putCountersEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-biotransference",
@@ -94132,49 +93240,6 @@
     }
   },
   {
-    "oracleId": "oracle-combat-tutorial",
-    "name": "Combat Tutorial",
-    "handledLines": [
-      "Target player draws two cards. Put a +1/+1 counter on up to one target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player draws two cards. Put a +1/+1 counter on up to one target creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "drawTarget",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          },
-          {
-            "controller": "you",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-combustible-gearhulk",
     "name": "Combustible Gearhulk",
     "handledLines": [
@@ -95273,56 +94338,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-cost-of-brilliance",
-    "name": "Cost of Brilliance",
-    "handledLines": [
-      "Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target player draws two cards and loses 2 life. Put a +1/+1 counter on up to one target creature.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "drawTarget",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "loseLifeTarget",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "player"
-          },
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-council-of-reeds",
     "name": "Council of Reeds",
     "handledLines": [
@@ -96290,59 +95305,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-curious-farm-animals",
-    "name": "Curious Farm Animals",
-    "handledLines": [
-      "{2}, Sacrifice this creature: Destroy up to one target artifact or enchantment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, Sacrifice this creature: Destroy up to one target artifact or enchantment.",
-            "effects": [
-              {
-                "op": "destroyEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "count": {
-                  "max": 1,
-                  "min": 0
-                },
-                "kind": "artifactOrEnchantment"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -103160,49 +102122,6 @@
     }
   },
   {
-    "oracleId": "oracle-essence-capture",
-    "name": "Essence Capture",
-    "handledLines": [
-      "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control.",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "kind": "spell"
-          },
-          {
-            "controller": "you",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-etali-primal-conqueror-etali-primal-sickness",
     "name": "Etali, Primal Conqueror // Etali, Primal Sickness",
     "handledLines": [
@@ -103868,48 +102787,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-explosive-entry",
-    "name": "Explosive Entry",
-    "handledLines": [
-      "Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to one target artifact. Put a +1/+1 counter on up to one target creature.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEachChosen",
-            "targetSlot": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "artifact"
-          },
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -137597,8 +136474,7 @@
     "oracleId": "oracle-rishkar-peema-renegade",
     "name": "Rishkar, Peema Renegade",
     "handledLines": [
-      "Each creature you control with a counter on it has \"{T}: Add {G}.\"",
-      "When ~ enters, put a +1/+1 counter on each of up to two target creatures."
+      "Each creature you control with a counter on it has \"{T}: Add {G}.\""
     ],
     "def": {
       "staticEffects": [
@@ -137633,35 +136509,6 @@
               ]
             },
             "layer": 6
-          }
-        }
-      ],
-      "triggers": [
-        {
-          "description": "Put a +1/+1 counter on each of up to two target creatures",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -140255,61 +139102,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-scrollshift",
-    "name": "Scrollshift",
-    "handledLines": [
-      "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.",
-        "effects": [
-          {
-            "op": "blinkEachChosen",
-            "returnUnder": "owner",
-            "targetSlot": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-scrounge-for-eternity",
@@ -145510,122 +144302,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spider-food",
-    "name": "Spider Food",
-    "handledLines": [
-      "Destroy up to one target artifact, enchantment, or creature with flying. Create a Food token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to one target artifact, enchantment, or creature with flying. Create a Food token.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                    "effects": [
-                      {
-                        "amount": {
-                          "kind": "const",
-                          "n": 3
-                        },
-                        "op": "gainLife"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Food",
-              "power": null,
-              "subtypes": [
-                "Food"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Food",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                },
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "keyword": "flying",
-                      "kind": "hasKeyword"
-                    }
-                  ]
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     },
     "compose": "append"
   },

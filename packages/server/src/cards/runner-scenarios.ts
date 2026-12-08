@@ -649,6 +649,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cryogen-relic.json',
+    file: scenarioFile(
+      'cryogen-relic.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cryogen-relic.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cursed-totem.json',
     file: scenarioFile(
       'cursed-totem.json',
@@ -726,6 +736,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/dimir-infiltrator.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'displace.json',
+    file: scenarioFile(
+      'displace.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/displace.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -959,6 +979,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'fervent-charge.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/fervent-charge.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'fight-on.json',
+    file: scenarioFile(
+      'fight-on.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/fight-on.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1913,6 +1943,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/prosperous-bandit.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'protection-magic.json',
+    file: scenarioFile(
+      'protection-magic.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/protection-magic.json',
           import.meta.url,
         ),
         'utf8',

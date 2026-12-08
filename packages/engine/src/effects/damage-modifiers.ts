@@ -14,7 +14,8 @@ import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { emit } from '../log/log';
 import { cardOption, plainOption, presentedSource } from '../present';
-import { createToken, queuePlayerTriggersForEvent } from '../state/objects';
+import { createToken, queuePlayerTriggersForEvent, removeShieldCounter } from '../state/objects';
+import { counterCount } from '../state/counters';
 import { playerProtectedFromEverything } from '../state/phasing';
 import { gatherRuleStatics, hasProtectionFrom, sourceTraitsOf, triggersOf } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
@@ -178,6 +179,23 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
           amount: prevented,
           chain: [...ctx.state.damageChain, step],
         });
+      },
+    });
+  }
+
+  // Shield counters (CR 122.1c): one prevention effect, "if damage would be dealt to this
+  // permanent, prevent that damage and remove a shield counter from it". It applies once to one
+  // damage event (CR 616.1f), and removing the counter is the outcome that makes its order matter.
+  if (recipient.kind === 'permanent' && counterCount(recipient.permanent.counters, 'shield') > 0) {
+    const shielded = recipient.permanent;
+    modifiers.push({
+      kind: 'prevention',
+      id: `shieldCounter:${shielded.id}`,
+      label: `Prevent the damage to ${shielded.name} and remove a shield counter from it`,
+      reason: 'shieldCounter',
+      outcomeBearing: true,
+      onPrevented: () => {
+        removeShieldCounter(ctx, shielded, 'damage');
       },
     });
   }

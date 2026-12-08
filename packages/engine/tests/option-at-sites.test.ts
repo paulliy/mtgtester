@@ -404,4 +404,29 @@ describe('an out-of-range answer at an optionAt site throws EngineInvariantError
     );
     expect(site).toBe('sba.pushTriggerOnStack.division');
   });
+  it('objects.replaceDestruction', () => {
+    const ctx = pod(2, 'option-at-destroy-replacement');
+    const target = spawn(ctx, 'P2', named('Shielded Regenerator'));
+    target.counters['shield'] = 1;
+    target.regenerationShields = 1;
+    const holder = spawn(ctx, 'P1', named('Destroyer'));
+    const site = invariantSite(() =>
+      pump(
+        executeAbility(
+          ctx,
+          permanentSource(holder),
+          {
+            kind: 'triggered',
+            targets: [{ kind: 'creature' }],
+            effects: [{ op: 'destroy', target: 0 }],
+            description: 'Test ability',
+          },
+          [target.id],
+        ),
+        outOfRangeOn(/would be destroyed: choose which effect replaces it/),
+        { strict: true },
+      ),
+    );
+    expect(site).toBe('objects.replaceDestruction');
+  });
 });

@@ -3523,9 +3523,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
       }
     },
     {

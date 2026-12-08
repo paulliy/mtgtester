@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "card": "Displace",
+  "supportCards": [
+    {
+      "name": "Scenario Cleric",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{1}{W}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    },
+    {
+      "name": "Scenario Monk",
+      "typeLine": "Creature — Human Monk",
+      "manaCost": "{1}{W}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 2 life."
+    },
+    {
+      "name": "Scenario Herald",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}{W}",
+      "oracleText": "Whenever one or more creatures you control enter, you gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "displace-blinks-two",
+      "title": "Displace: both chosen creatures leave and return, so their enter abilities trigger again",
+      "clauses": [1],
+      "instructions": [
+        "Cast Displace choosing Scenario Cleric and Scenario Monk, both carrying a +1/+1 counter."
+      ],
+      "expectedOutcome": "Both return as new objects without counters, and you gain 1 + 2 life from their enter abilities.",
+      "seats": {
+        "P1": {
+          "hand": ["Displace"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            {
+              "card": "Scenario Cleric",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            {
+              "card": "Scenario Monk",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Displace/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Cleric"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Monk"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Cleric/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cleric", "Scenario Monk"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Cleric",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Monk",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    },
+    {
+      "id": "displace-only-chosen-creature",
+      "title": "Displace: choosing one creature leaves the other untouched",
+      "clauses": [1],
+      "instructions": ["Cast Displace choosing only Scenario Monk, then choose no more targets."],
+      "expectedOutcome": "Scenario Monk returns without its counter and you gain 2 life; Scenario Cleric keeps its counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Displace"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            {
+              "card": "Scenario Cleric",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            {
+              "card": "Scenario Monk",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Displace/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Monk"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Cleric",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Monk",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "displace-returns-together",
+      "title": "Displace: the chosen creatures return at the same time, so a \"one or more creatures enter\" ability triggers once",
+      "clauses": [1],
+      "instructions": [
+        "With Scenario Herald on the battlefield, cast Displace choosing Scenario Bear and Scenario Wolf."
+      ],
+      "expectedOutcome": "Both creatures return together: Scenario Herald triggers once and you gain exactly 1 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Displace"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Scenario Herald",
+            "Scenario Bear",
+            "Scenario Wolf"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Displace/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Wolf"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Wolf"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "event": {
+            "type": "triggerOnStack",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

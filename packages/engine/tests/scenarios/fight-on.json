@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Fight On!",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fight-on-returns-two",
+      "title": "Fight On!: \"up to two\" returns both chosen creature cards from your graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fight On! choosing Scenario Bear and Scenario Wolf in your graveyard."
+      ],
+      "expectedOutcome": "Both creature cards return to your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Fight On!"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Wolf"]
+        },
+        "P2": {}
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Fight On!/" },
+        { "player": "P1", "choose": "Target Scenario Bear" },
+        { "player": "P1", "choose": "Target Scenario Wolf" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Scenario Bear", "Scenario Wolf"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Fight On!"] } }
+      ]
+    },
+    {
+      "id": "fight-on-chooses-none",
+      "title": "Fight On!: \"up to two\" lets you choose no targets even with creature cards in your graveyard",
+      "clauses": [1],
+      "instructions": ["Cast Fight On! and choose no targets."],
+      "expectedOutcome": "Nothing returns: both creature cards stay in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Fight On!"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Wolf"]
+        },
+        "P2": {}
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Fight On!/" },
+        { "player": "P1", "choose": "Choose no more targets" }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Wolf", "Fight On!"]
+          }
+        },
+        { "zone": { "player": "P1", "zone": "hand", "lacks": ["Scenario Bear", "Scenario Wolf"] } }
+      ]
+    }
+  ]
+}

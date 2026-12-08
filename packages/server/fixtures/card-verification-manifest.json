@@ -23785,6 +23785,104 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "106e9c0d-67a2-4db7-97d9-03e1ea1b40b5": {
+      "name": "Cryogen Relic",
+      "oracleSha256": "14d547132482837c35374fb7cc6857806c9b9c2ddeff20afd7dbbfba2db54dba",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this artifact enters or leaves the battlefield, draw a card.",
+          "implementation": ["enters and leaves-the-battlefield triggers, each draw 1"],
+          "engineTestIds": [
+            "cards/cryogen-relic.test.ts::cryogen-relic-stuns-tapped-creature",
+            "cards/cryogen-relic.test.ts::cryogen-relic-chooses-none"
+          ],
+          "viewerScenarioIds": ["cryogen-relic-stuns-tapped-creature", "cryogen-relic-chooses-none"]
+        },
+        {
+          "oracleText": "{1}{U}, Sacrifice this artifact: Put a stun counter on up to one target tapped creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": [
+            "activated: {1}{U} and sacrifice this; a 0-to-1 tapped-creature slot; putCountersEachChosen puts one stun counter on the chosen creature"
+          ],
+          "engineTestIds": [
+            "cards/cryogen-relic.test.ts::cryogen-relic-stuns-tapped-creature",
+            "cards/cryogen-relic.test.ts::cryogen-relic-chooses-none",
+            "graveyard-up-to.test.ts::variable-count-blink-and-counters"
+          ],
+          "viewerScenarioIds": ["cryogen-relic-stuns-tapped-creature", "cryogen-relic-chooses-none"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1380f0cc-e875-46ec-a802-c6684bf3965c": {
+      "name": "Protection Magic",
+      "oracleSha256": "71f10eb866153467dc7cd315c01c294293c964206f3ebda330868714d862b8f2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a shield counter on each of up to three target creatures. (If a creature with a shield counter would be dealt damage or destroyed, remove a shield counter from it instead.)",
+          "implementation": [
+            "spell with a 0-to-3 creature slot; putCountersEachChosen puts one shield counter on each chosen creature; a shield counter prevents damage, or replaces destruction by an effect, and is removed (CR 122.1c)"
+          ],
+          "engineTestIds": [
+            "cards/protection-magic.test.ts::protection-magic-shields-three",
+            "cards/protection-magic.test.ts::protection-magic-shield-saves-only-chosen",
+            "graveyard-up-to.test.ts::variable-count-blink-and-counters",
+            "shield-counters.test.ts::shield-counter-cards-model"
+          ],
+          "viewerScenarioIds": [
+            "protection-magic-shields-three",
+            "protection-magic-shield-saves-only-chosen"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "334e2147-5944-4558-b2bc-2f2bfb96dfa5": {
+      "name": "Displace",
+      "oracleSha256": "e14c7df36be12e6b3d9302ea5eb9cd9902a04cb3f73d71e1f6f101286606ac1f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile up to two target creatures you control, then return those cards to the battlefield under their owner's control.",
+          "implementation": [
+            "spell with a 0-to-2 creature-you-control slot; blinkEachChosen exiles the chosen creatures together, then returns those cards together under their owner's control as new objects"
+          ],
+          "engineTestIds": [
+            "cards/displace.test.ts::displace-blinks-two",
+            "cards/displace.test.ts::displace-only-chosen-creature",
+            "cards/displace.test.ts::displace-returns-together",
+            "graveyard-up-to.test.ts::variable-count-blink-and-counters"
+          ],
+          "viewerScenarioIds": [
+            "displace-blinks-two",
+            "displace-only-chosen-creature",
+            "displace-returns-together"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ab42daa-8726-4973-947d-1d6c32f0ba61": {
+      "name": "Fight On!",
+      "oracleSha256": "fc40fd2ce75c0dff89f7d2ec613432766635a19d2e45b3b7a3310cb555fc3d94",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return up to two target creature cards from your graveyard to your hand.",
+          "implementation": [
+            "spell with a 0-to-2 cardInGraveyard creature slot in its controller's graveyard; graveyardToHandEachChosen returns each chosen card (choosing none is legal)"
+          ],
+          "engineTestIds": [
+            "cards/fight-on.test.ts::fight-on-returns-two",
+            "cards/fight-on.test.ts::fight-on-chooses-none",
+            "graveyard-up-to.test.ts::graveyard-up-to-spell-and-activated-slot"
+          ],
+          "viewerScenarioIds": ["fight-on-returns-two", "fight-on-chooses-none"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

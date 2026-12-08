@@ -78,12 +78,12 @@ describe('known engine gap detectors', () => {
   );
 
   it('make the compiler refuse a patch that uses an open gap, and pass a clean one', () => {
-    // Displace was retired for its one-at-a-time blink, an open gap; it is unmodeled, so it is a
-    // compile target.
-    const displace = compileTarget(pinned.get('Displace')!)!;
-    const issues = knownGapIssues(displace, patches.get('Displace')!.def);
+    // Lotus Field was retired for its one-at-a-time "sacrifice two", an open gap; it is
+    // unmodeled, so it is a compile target.
+    const field = compileTarget(pinned.get('Lotus Field')!)!;
+    const issues = knownGapIssues(field, patches.get('Lotus Field')!.def);
     expect(issues).toHaveLength(1);
-    expect(issues[0]).toMatch(/^known engine gap sequential-group-move: .*inexpressible/);
+    expect(issues[0]).toMatch(/^known engine gap sequential-group-move: /);
 
     // A patch that uses no gap shape passes the gate (the gate judges shape, not meaning).
     const clean: Partial<CardDefinition> = {
@@ -97,7 +97,7 @@ describe('known engine gap detectors', () => {
         },
       ],
     } as Partial<CardDefinition>;
-    expect(knownGapIssues(displace, clean)).toEqual([]);
+    expect(knownGapIssues(field, clean)).toEqual([]);
   });
 
   it('stop refusing a shape once its gap is closed', () => {
@@ -107,6 +107,9 @@ describe('known engine gap detectors', () => {
     expect(closed.open).toBe(false);
     const warleader = compileTarget(pinned.get('Leonin Warleader')!)!;
     expect(knownGapIssues(warleader, patches.get('Leonin Warleader')!.def)).toEqual([]);
+
+    // Displace's group blink: the sequential-blink gap is closed (blinkEachChosen moves together).
+    expect(DETECTORS.find((d) => d.id === 'sequential-blink')!.open).toBe(false);
 
     // Mana Flare's tapped-for-mana rider: the mana-activation-rider gap is closed too.
     expect(DETECTORS.find((d) => d.id === 'mana-activation-rider')!.open).toBe(false);

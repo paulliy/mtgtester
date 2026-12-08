@@ -11096,11 +11096,12 @@
             "kind": "loyalty"
           }
         ],
+        "oncePerTurn": true,
         "timing": "sorcery"
       },
       {
         "ability": {
-          "description": "-3: Target creature gains flying and double strike until end of turn.",
+          "description": "−3: Target creature gains flying and double strike until end of turn.",
           "effects": [
             {
               "keyword": "flying",
@@ -11126,11 +11127,12 @@
             "kind": "loyalty"
           }
         ],
+        "oncePerTurn": true,
         "timing": "sorcery"
       },
       {
         "ability": {
-          "description": "-8: Create X 2/2 white Cat creature tokens, where X is your life total.",
+          "description": "−8: Create X 2/2 white Cat creature tokens, where X is your life total.",
           "effects": [
             {
               "count": {
@@ -11164,6 +11166,7 @@
             "kind": "loyalty"
           }
         ],
+        "oncePerTurn": true,
         "timing": "sorcery"
       }
     ],
@@ -42343,7 +42346,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Put a +1/+1 counter on each of up to two target creatures",
+        "description": "When ~ enters, put a +1/+1 counter on each of up to two target creatures.",
         "effects": [
           {
             "count": 1,
@@ -42353,6 +42356,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [
           {
             "count": {
