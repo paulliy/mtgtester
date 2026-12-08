@@ -2,7 +2,7 @@ import { withReadScope } from '../effects/layer-cache';
 import { copyData } from './copy-data';
 import { EngineBudgetError } from '../errors';
 import { CLUE, FOOD, THOPTER_1_1_FLYING, TREASURE } from '../cards/tokens';
-import { counterCount, setCounterCount } from './counters';
+import { counterCount, expireCounterBoundAttackRestrictions, setCounterCount } from './counters';
 import { offBattlefieldTypes } from './off-battlefield-types';
 import { playerProtectedFromEverything } from './phasing';
 import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
@@ -41,6 +41,8 @@ import { selectMatches } from '../cards/selector';
 import type { TriggerScope } from '../cards/value';
 import { evaluateValue } from '../cards/value';
 import type { GameGen } from '../decisions';
+import { optionAt } from '../decisions';
+import { plainOption } from '../present';
 import { chooseCard } from '../effects/choose';
 import { evaluateValueIn } from '../effects/values';
 import {
@@ -826,6 +828,68 @@ export function consumeRegenerationShield(
     perm.controllerId,
   );
   return true;
+}
+
+/**
+ * A shield counter's replacement (CR 122.1c): a permanent with a shield counter on it that would be
+ * dealt damage or destroyed has one shield counter removed from it instead. Returns false when it
+ * has none.
+ */
+export function removeShieldCounter(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  replaced: 'damage' | 'destroy',
+): boolean {
+  const present = counterCount(perm.counters, 'shield');
+  if (present <= 0) return false;
+  if (present === 1) delete perm.counters['shield'];
+  else setCounterCount(perm.counters, 'shield', present - 1);
+  expireCounterBoundAttackRestrictions(perm);
+  emit(ctx, 'removeCounter', { target: perm.name, counter: 'shield', count: 1 });
+  emit(ctx, 'shieldCounterReplaced', { permanent: perm.name, replaced }, perm.controllerId);
+  return true;
+}
+
+/**
+ * Replace a destruction of `perm` (CR 614.8, 122.1c): a regeneration shield or a shield counter.
+ * When both apply, the permanent's controller chooses which one replaces it (CR 616.1); only that
+ * one is used. Returns true when the destruction was replaced. "Can't be regenerated" leaves the
+ * shield counter, which is not regeneration.
+ */
+export function* replaceDestruction(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  cantRegenerate = false,
+): GameGen<boolean> {
+  const regenerates = !cantRegenerate && perm.regenerationShields > 0;
+  const shielded = counterCount(perm.counters, 'shield') > 0;
+  if (regenerates && shielded) {
+    const choices = ['regenerate', 'shield'] as const;
+    const outcome = yield {
+      decisionType: 'general',
+      player: perm.controllerId,
+      prompt: `${perm.name} would be destroyed: choose which effect replaces it`,
+      options: [
+        plainOption({
+          type: 'destroyReplacement',
+          description: `Regenerate ${perm.name}`,
+          verb: 'Apply',
+        }),
+        plainOption({
+          type: 'destroyReplacement',
+          description: `Remove a shield counter from ${perm.name}`,
+          verb: 'Apply',
+        }),
+      ],
+    };
+    const choice = optionAt(choices, outcome, 'objects.replaceDestruction');
+    return choice === 'regenerate'
+      ? consumeRegenerationShield(ctx, perm)
+      : removeShieldCounter(ctx, perm, 'destroy');
+  }
+  if (regenerates) return consumeRegenerationShield(ctx, perm);
+  if (shielded) return removeShieldCounter(ctx, perm, 'destroy');
+  return false;
 }
 
 /** Regeneration shields last only through the current turn (CR 701.19a). */

@@ -12,6 +12,7 @@ import type { TargetingSource } from '../targets/context';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
 import type { LossReason, ObjectId, PlayerId } from '@mtg/shared';
 import { playerProtectedFromEverything } from '../state/phasing';
+import { counterCount } from '../state/counters';
 import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
 import {
   abilityForModes,
@@ -34,7 +35,7 @@ import { targetingSourceFields } from '../targets/context';
 import { expandPerPlayerTargets } from '../targets/per-player';
 import { breakYieldsForStop } from '../turn/stops';
 import {
-  consumeRegenerationShield,
+  replaceDestruction,
   controlledBy,
   enchantAllows,
   moveObject,
@@ -341,7 +342,7 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
       found = pass.found;
       break;
     }
-    consumeRegenerationShield(ctx, s.battlefield[regenerate]!);
+    yield* replaceDestruction(ctx, s.battlefield[regenerate]!);
     acted = true;
     start = regenerate + 1;
   }
@@ -481,8 +482,10 @@ function scanLethal(ctx: GameContext, start: number): LethalScan {
         (perm.damageMarked >= chars.toughness || perm.damagedByDeathtouch) &&
         !chars.keywords.includes('indestructible')
       ) {
-        // `consumeRegenerationShield` replaces the destruction exactly when a shield is left.
-        if (perm.regenerationShields > 0) return { dying, regenerate: index };
+        // `replaceDestruction` replaces the destruction exactly when a regeneration shield or a
+        // shield counter (CR 122.1c) is left.
+        if (perm.regenerationShields > 0 || counterCount(perm.counters, 'shield') > 0)
+          return { dying, regenerate: index };
         dying.push({ kind: 'creature', perm, reason: 'lethalDamage' });
         continue;
       }

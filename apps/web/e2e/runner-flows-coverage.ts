@@ -10,7 +10,7 @@ type Helpers = {
 /**
  * Viewer flows for the coverage hill-climb PRs: one representative card per new engine feature
  * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts,
- * life gained this turn).
+ * life gained this turn, variable-count "up to N target" spells and abilities, shield counters).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -78,6 +78,54 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         .filter({ has: page.locator('span', { hasText: /^Cast$/ }) })
         .first()
         .click();
+  }
+
+  const visibleSoon = (locator: Locator): Promise<boolean> =>
+    locator.waitFor({ state: 'visible', timeout: 1_500 }).then(
+      () => true,
+      () => false,
+    );
+
+  /**
+   * Answer an "up to N target" prompt: click each of `targets`, then "Choose no more targets" when
+   * `stopEarly`. The prompt comes once the cast or activation is confirmed, or straight away.
+   */
+  async function chooseUpTo(page: Page, targets: string[], stopEarly: boolean): Promise<void> {
+    const prompt = page.getByRole('button', { name: /^Target |Choose no more targets/ }).first();
+    const confirm = confirmButton(page);
+    if (!(await visibleSoon(prompt)) && (await visibleSoon(confirm))) await confirm.click();
+    for (const target of targets)
+      await page
+        .getByRole('button', { name: new RegExp(`Target ${target}`) })
+        .first()
+        .click();
+    // "Choose no more targets" ends the announcement itself; taking all N may still need Confirm.
+    if (stopEarly) await page.getByRole('button', { name: /Choose no more targets/ }).click();
+    else if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** Open a hand card's cast and answer its "up to N" target prompt. */
+  async function castChoosing(
+    page: Page,
+    name: string,
+    targets: string[],
+    stopEarly: boolean,
+  ): Promise<void> {
+    await startCast(page, name);
+    await chooseUpTo(page, targets, stopEarly);
+  }
+
+  /** Activate the only ability of the P1 permanent `name` and answer its "up to N" prompt. */
+  async function activateChoosing(
+    page: Page,
+    name: string,
+    targets: string[],
+    stopEarly: boolean,
+  ): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    await chooseUpTo(page, targets, stopEarly);
   }
 
   /** Cast a hand card with no targets and wait for the spell to resolve. */
@@ -346,6 +394,92 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
       await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'fight-on-returns-two': async (page) => {
+      await castChoosing(page, 'Fight On!', ['Scenario Bear', 'Scenario Wolf'], false);
+      await passStackUntil(page, logLine(page, /Fight On![^]*resolves/));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Wolf')).toHaveCount(1);
+    },
+    'fight-on-chooses-none': async (page) => {
+      await castChoosing(page, 'Fight On!', [], true);
+      await passStackUntil(page, logLine(page, /Fight On![^]*resolves/));
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Wolf')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'displace-blinks-two': async (page) => {
+      await castChoosing(page, 'Displace', ['Scenario Cleric', 'Scenario Monk'], false);
+      await passStackUntil(page, logLine(page, /Displace[^]*resolves/));
+      const order = page.getByRole('button', { name: /Scenario Cleric/ }).first();
+      await order.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(permanent(page, 'P1', 'Scenario Cleric').locator('.counters')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Monk').locator('.counters')).toHaveCount(0);
+    },
+    'displace-only-chosen-creature': async (page) => {
+      await castChoosing(page, 'Displace', ['Scenario Monk'], true);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(permanent(page, 'P1', 'Scenario Cleric').locator('.counters')).toContainText(
+        /\+1\/\+1/,
+      );
+      await expect(permanent(page, 'P1', 'Scenario Monk').locator('.counters')).toHaveCount(0);
+    },
+    'displace-returns-together': async (page) => {
+      await castChoosing(page, 'Displace', ['Scenario Bear', 'Scenario Wolf'], false);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toContainText('41');
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Wolf')).toHaveCount(1);
+    },
+    'protection-magic-shields-three': async (page) => {
+      await castChoosing(
+        page,
+        'Protection Magic',
+        ['Scenario Bear', 'Scenario Wolf', 'Scenario Elk'],
+        false,
+      );
+      await passStackUntil(page, logLine(page, /Protection Magic[^]*resolves/));
+      for (const name of ['Scenario Bear', 'Scenario Wolf', 'Scenario Elk'])
+        await expect(permanent(page, 'P1', name).locator('.counters')).toContainText(/shield/i);
+    },
+    'protection-magic-shield-saves-only-chosen': async (page) => {
+      await castChoosing(page, 'Protection Magic', ['Scenario Bear'], true);
+      await passStackUntil(page, logLine(page, /Protection Magic[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toContainText(
+        /shield/i,
+      );
+      for (const [spell, target] of [
+        ['Scenario Shock', 'Scenario Bear'],
+        ['Scenario Jolt', 'Scenario Wolf'],
+      ] as const) {
+        await startCast(page, spell);
+        await permanent(page, 'P1', target).first().click();
+        await confirmButton(page).click();
+        await passStackUntil(page, logLine(page, new RegExp(`${spell}[^]*resolves`)));
+      }
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Wolf')).toHaveCount(1);
+    },
+    'cryogen-relic-stuns-tapped-creature': async (page) => {
+      await activateChoosing(page, 'Cryogen Relic', ['Scenario Bear'], false);
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear').locator('.counters'));
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toContainText(
+        /stun/i,
+      );
+      await passUntil(page, hand(page, 'Island'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Cryogen Relic')).toHaveCount(1);
+    },
+    'cryogen-relic-chooses-none': async (page) => {
+      await activateChoosing(page, 'Cryogen Relic', [], true);
+      await passUntil(page, hand(page, 'Island'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Cryogen Relic')).toHaveCount(1);
     },
   };
 }

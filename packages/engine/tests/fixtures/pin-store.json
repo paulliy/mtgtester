@@ -150,6 +150,7 @@
     "Cover of Darkness": "ab138afd5d973b674ed4e8e5e39eadc2c12f7f0eb0904303743e25104282e29c",
     "Cranial Plating": "839a622b17160d32a4e55cddfabe41e707f6da95bdc5f96908679d28ae211580",
     "Craterhoof Behemoth": "99afcf161845fe00ebe197831a068d35c643b7a7c88608a22c6e65ec98130292",
+    "Cryogen Relic": "14d547132482837c35374fb7cc6857806c9b9c2ddeff20afd7dbbfba2db54dba",
     "Cryptek": "0e2e938f02e241942dfec466a4126d540bde0e05bf063a6dcfadfec206b85666",
     "Crystal Dragon // Rob the Hoard": "01325c8dd9bb53ff36a07f8d7adebb407a75f90fc3da63121683d0ba8f78fbab",
     "Crystal, Inhuman Princess": "8a355e5c6a459e628aff3fb7c22a648424b60a76abf57295153c83289528c385",
@@ -178,6 +179,7 @@
     "Dingus Staff": "fa26a662e0d1a4e2bdabcbb0164f9e7d8df110cd13333ee0af014c9e00c5a825",
     "Dirgur Island Dragon // Skimming Strike": "9e682154b339327c917e7c35f867307e9bd92a9ca55394fadce81e2479b87ad6",
     "Disciple of Bolas": "92ab227dd89d69ae9d3d94f70245c3c2db6cee90216cb6a39c10fdda47324338",
+    "Displace": "e14c7df36be12e6b3d9302ea5eb9cd9902a04cb3f73d71e1f6f101286606ac1f",
     "Display of Power": "04e7139139882df20b82d5db6199236f5ea8cbae1917249f20ad24269127625c",
     "Dissipate": "6de4311fd6dcb40d08caf75daef32a90264a59d68db612c0237c869b5fa49812",
     "Dizzy Spell": "367867c5978ac2139dbd115ad62fe60e3685f2fa0db6f198fe0ec3f3d183e816",
@@ -236,6 +238,7 @@
     "Ferocious Werefox // Guard Change": "8ae13a55d7a76704207c7cb4f9b4e671599232e33e7124604003d2d6e32a5a96",
     "Fervent Charge": "2b795360d43fd14f1955f9c4e046f78b2279c708f399f2c920f8071189cc9ff1",
     "Fierce Guardianship": "bed73877ab5abe9f0e996cfb5dcd30da8730631557ce1d42b9238e6660be1a7c",
+    "Fight On!": "fc40fd2ce75c0dff89f7d2ec613432766635a19d2e45b3b7a3310cb555fc3d94",
     "Fight or Flight": "87361a2f2f9561600e683449cee33346035b87c01ba17471e690dbeb90c4a1b7",
     "Finale of Devastation": "678ba2349c8f28cd8bec04ff652ca826b51c994534a6e82fbf8e8691fcbaf66a",
     "Finneas, Ace Archer": "00e1495e7bebbf263cf6809022878d58016492044ae18a32f092274897ded028",
@@ -500,6 +503,7 @@
     "Professional Face-Breaker": "7ff1be0d60a259e5c662c128d0e177fda06a929189549c760de547ff27ae3658",
     "Promise of Loyalty": "2c168d95b98fc29bee9fb1d7a562d50070400c32fe9b4476196eb820d301b472",
     "Prosperous Bandit": "e41dc99570a842fff595446fa83f09178c9e2a9e098f24c65870af19d98d11bd",
+    "Protection Magic": "71f10eb866153467dc7cd315c01c294293c964206f3ebda330868714d862b8f2",
     "Prowler's Helm": "f0a86d016cd6a35bc8d29ec699b91342fb31c5077126601f62873fc9eca8ec9e",
     "Psychomancer": "a9688ee818cfe44f6d23dd346d4e998a40205b0c24397080ecd37f21f26c481c",
     "Puppeteer Clique": "6cc92266c44c063db23abbdaf1b36dd0d9059367a482a19352ffa09749abb939",
@@ -2908,6 +2912,34 @@
       ],
       "subtypes": [],
       "oracleText": "Whenever another card is put into a graveyard from anywhere, exile that card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "14d547132482837c35374fb7cc6857806c9b9c2ddeff20afd7dbbfba2db54dba": {
+      "oracleId": "106e9c0d-67a2-4db7-97d9-03e1ea1b40b5",
+      "scryfallId": "7bfb33b6-e2bf-498f-8c58-ae21a840cf75",
+      "name": "Cryogen Relic",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "When this artifact enters or leaves the battlefield, draw a card.\n{1}{U}, Sacrifice this artifact: Put a stun counter on up to one target tapped creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -11160,6 +11192,34 @@
       ],
       "subtypes": [],
       "oracleText": "Cast this spell only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able.\nAt the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "71f10eb866153467dc7cd315c01c294293c964206f3ebda330868714d862b8f2": {
+      "oracleId": "1380f0cc-e875-46ec-a802-c6684bf3965c",
+      "scryfallId": "917e9267-010d-450c-ab98-6f861250c437",
+      "name": "Protection Magic",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Put a shield counter on each of up to three target creatures. (If a creature with a shield counter would be dealt damage or destroyed, remove a shield counter from it instead.)",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -22354,6 +22414,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "e14c7df36be12e6b3d9302ea5eb9cd9902a04cb3f73d71e1f6f101286606ac1f": {
+      "oracleId": "334e2147-5944-4558-b2bc-2f2bfb96dfa5",
+      "scryfallId": "8ab850c5-6f5e-41b7-ab52-094579caca12",
+      "name": "Displace",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Exile up to two target creatures you control, then return those cards to the battlefield under their owner's control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "e15fa33bcd6283f55ec175f1ea4d8b2bb245aea1eecebaafd8cabe51bded8f84": {
       "oracleId": "73dad679-1edb-41c9-9d43-56dc93c3e9fe",
       "scryfallId": "bc02e193-df33-4eb1-adc1-b51ee931218a",
@@ -24949,6 +25037,34 @@
       "keywords": [
         "Convoke"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "fc40fd2ce75c0dff89f7d2ec613432766635a19d2e45b3b7a3310cb555fc3d94": {
+      "oracleId": "4ab42daa-8726-4973-947d-1d6c32f0ba61",
+      "scryfallId": "e1b0739a-dcc4-4034-96d7-69e551b2f36b",
+      "name": "Fight On!",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Return up to two target creature cards from your graveyard to your hand.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

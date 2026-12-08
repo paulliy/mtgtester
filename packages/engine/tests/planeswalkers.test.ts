@@ -194,7 +194,7 @@ describe('CR 606.3: loyalty ability activation is once per PERMANENT per turn', 
   // once-per-turn restriction on loyalty abilities comes from CR 606.3 itself (any ability
   // costing loyalty), not from that flag, so legality no longer depends on every override
   // remembering to set it.
-  it("Ajani, Caller of the Pride's +1 can only be activated once per turn even though the override never set oncePerTurn", () => {
+  it("Ajani, Caller of the Pride's +1 can only be activated once per turn even though no ability sets oncePerTurn", () => {
     const ctx = pod();
     const ajaniPerm = spawn(
       ctx,
@@ -208,6 +208,8 @@ describe('CR 606.3: loyalty ability activation is once per PERMANENT per turn', 
         colorIdentity: ['W'],
         typeLine: 'Legendary Planeswalker — Ajani',
         loyalty: '3',
+        oracleText:
+          '+1: Put a +1/+1 counter on up to one target creature.\n−3: Target creature gains flying and double strike until end of turn.\n−8: Create X 2/2 white Cat creature tokens, where X is your life total.',
       }),
     );
     const creature = spawn(
@@ -232,6 +234,7 @@ describe('CR 606.3: loyalty ability activation is once per PERMANENT per turn', 
     });
 
     expect(ajaniPerm.counters['loyalty']).toBe(4);
+    expect(creature.counters['+1/+1']).toBe(1);
     const after = computePriorityOptions(ctx, p1Of(ctx));
     expect(after.some((o) => o.description.includes('+1/+1 counter'))).toBe(false);
   });

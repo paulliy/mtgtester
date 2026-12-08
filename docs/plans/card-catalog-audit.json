@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 23,
+      "uniqueOracleIds": 22,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7047,6 +7047,13 @@
       "sourceFile": "packages/engine/src/cards/overrides/coverage-pr09.ts",
       "restoredIn": "engine-features-pr2",
       "note": "Registration deleted: the sneak parse rule reproduces the override exactly; behavior evidence in packages/engine/tests/pr09-sneak.test.ts and packages/engine/tests/evasion-blocking.test.ts."
+    },
+    {
+      "oracleId": "1d5ff280-7f4d-4801-aefd-9b6e6b1f2818",
+      "name": "Ajani, Caller of the Pride",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-variable-count-targets",
+      "note": "Registration deleted: the interpreter models all three loyalty lines, the +1 as a 0-to-1 creature count slot (choosing none is legal, which the override's forced target was not); evidence in packages/engine/tests/planeswalkers.test.ts."
     }
   ]
 }

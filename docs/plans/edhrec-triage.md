@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2307 | 10.52% |
-| line | 1320 | 7.28% |
+| effect | 2287 | 10.43% |
+| line | 1331 | 7.31% |
 | subject | 1156 | 5.70% |
 | trigger event | 391 | 1.55% |
 | cost | 302 | 1.28% |
 | amount | 144 | 0.69% |
-| target | 131 | 0.55% |
+| target | 140 | 0.60% |
 | condition | 130 | 0.57% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2307)
+## effect (2287)
 
 - 39 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -32,12 +32,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 8 × `sacrifice it` (Riveteers Overlook, Cabaretti Courtyard, Maestros Theater)
 - 8 × `create a token that's a copy of this creature` (Homunculus Horde, Giant Adephage, Polyraptor)
+- 8 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 8 × `populate` (Nesting Dovehawk, Determined Iteration, Growing Ranks)
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
-- 7 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 
-## line (1320)
+## line (1331)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -127,12 +127,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `the sacrificed creature's toughness` (Geralf, Visionary Stitcher, Miren, the Moaning Well, Disciple of Griselbrand)
 - 2 × `n plus the sacrificed creature's mana value` (Eldritch Evolution, Metamorphosis)
 
-## target (131)
+## target (140)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
+- 3 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor, Pest Infestation)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
+- 3 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `creature for as long as you control this creature` (Roil Elemental, Mind Flayer)
@@ -142,8 +144,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
-- 2 × `creature or vehicle` (Kari Zev's Expertise, Bounce Off)
-- 2 × `creature that was dealt damage this turn` (You Are Already Dead, Mirrodin Avenged)
 
 ## condition (130)
 

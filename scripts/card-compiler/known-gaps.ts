@@ -109,16 +109,26 @@ export const DETECTORS: readonly Detector[] = [
   {
     id: 'sequential-group-move',
     open: true,
-    gap: 'Multi-card blink and "sacrifice two" happen one at a time, not simultaneously.',
-    examples: ['Displace', "Illusionist's Stratagem", 'Lotus Field', 'Planar Engineering'],
-    matches: (def, text) =>
+    gap: '"Sacrifice two" happens one at a time, not simultaneously.',
+    examples: ['Lotus Field', 'Planar Engineering'],
+    matches: (def) =>
       nodes(def).some(
         (n) =>
-          (op(n.value) === 'blinkEachChosen' && !/up to one (other )?target/i.test(text)) ||
-          (op(n.value) === 'sacrificeOneThen' &&
-            has({ x: (n.value['then'] as never) ?? null }, (c) => op(c) === 'sacrificeOneThen')),
+          op(n.value) === 'sacrificeOneThen' &&
+          has({ x: (n.value['then'] as never) ?? null }, (c) => op(c) === 'sacrificeOneThen'),
       ) ||
       effectLists(def).some((list) => list.filter((e) => op(e) === 'sacrificeOneThen').length >= 2),
+  },
+  {
+    // Closed: blinkEachChosen exiles the chosen permanents together and returns them together.
+    id: 'sequential-blink',
+    open: false,
+    gap: 'Multi-card blink happened one at a time, not simultaneously.',
+    examples: ['Displace', "Illusionist's Stratagem"],
+    matches: (def, text) =>
+      nodes(def).some(
+        (n) => op(n.value) === 'blinkEachChosen' && !/up to one (other )?target/i.test(text),
+      ),
   },
   {
     id: 'reward-after-unpaid-removal',

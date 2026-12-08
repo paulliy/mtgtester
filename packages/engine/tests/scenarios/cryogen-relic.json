@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Cryogen Relic",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cryogen-relic-stuns-tapped-creature",
+      "title": "Cryogen Relic: sacrificing it stuns up to one target tapped creature and draws a card",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Cryogen Relic's ability choosing the opponent's tapped Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear gets a stun counter, Cryogen Relic goes to your graveyard and its leaves trigger draws a card.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Cryogen Relic"],
+          "libraryTop": ["Island"]
+        },
+        "P2": { "battlefield": [{ "card": "Scenario Bear", "tapped": true }] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cryogen Relic: /" },
+        { "player": "P1", "choose": "Target Scenario Bear" }
+      ],
+      "expect": [
+        { "counters": { "card": "Scenario Bear", "player": "P2", "counter": "stun", "equals": 1 } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Cryogen Relic"] } },
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Island"] } }
+      ]
+    },
+    {
+      "id": "cryogen-relic-chooses-none",
+      "title": "Cryogen Relic: \"up to one\" lets you choose no target, and the card is still drawn",
+      "clauses": [1, 2],
+      "instructions": ["Activate Cryogen Relic's ability and choose no target."],
+      "expectedOutcome": "Scenario Bear has no stun counter; Cryogen Relic is in your graveyard and you drew a card.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Cryogen Relic"],
+          "libraryTop": ["Island"]
+        },
+        "P2": { "battlefield": [{ "card": "Scenario Bear", "tapped": true }] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cryogen Relic: /" },
+        { "player": "P1", "choose": "Choose no more targets" }
+      ],
+      "expect": [
+        { "counters": { "card": "Scenario Bear", "player": "P2", "counter": "stun", "equals": 0 } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Cryogen Relic"] } },
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Island"] } }
+      ]
+    }
+  ]
+}

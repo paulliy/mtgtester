@@ -40,7 +40,7 @@ import {
   parseTargetClause,
   parseTriggerSubject,
 } from './grammar/subject';
-import type { SlotAllocator } from './grammar/subject';
+import type { CountSlotAllocator, SlotAllocator } from './grammar/subject';
 import { parseCountPhrase, parseDynamicCountValue } from './grammar/amount';
 import {
   parseActivationCondition,
@@ -1403,6 +1403,28 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     );
     return targets.length - 1;
   };
+  // "up to two target …" (Blood Fountain): a variable-count slot chosen as the ability is
+  // activated (CR 115.1d, 602.2b), after every ordinary slot, or the line fails closed.
+  let countSlotSeen = false;
+  let ordinaryAfterCount = false;
+  const ordinaryAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+    if (countSlotSeen) ordinaryAfterCount = true;
+    return alloc(kind, filter, controller, graveyardOwnerScope);
+  };
+  const allocCount: CountSlotAllocator = (kind, count, controller, filter) => {
+    countSlotSeen = true;
+    targets.push(
+      kind === 'cardInGraveyard'
+        ? graveyardCardTarget('controller', { count, ...(filter === undefined ? {} : { filter }) })
+        : {
+            kind,
+            count,
+            ...(controller !== undefined ? { controller } : {}),
+            ...(filter !== undefined ? { filter } : {}),
+          },
+    );
+    return targets.length - 1;
+  };
   const effects: Effect[] =
     parseHerdHeirloomEffect(split.effectText, alloc, card) ??
     parseGraveyardExileCreatureRider(split.effectText, alloc) ??
@@ -1418,13 +1440,14 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     let lastPlayerTarget: number | undefined;
     for (const sentence of splitSentences(split.effectText)) {
       const slotsBefore = targets.length;
-      const parsed = parseEffectSentence(sentence, alloc, card, {
+      const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
+        allocCount,
         ...(lastTarget === undefined
           ? {}
           : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
         ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
       });
-      if (parsed === null) return null;
+      if (parsed === null || ordinaryAfterCount) return null;
       appendSentenceEffects(effects, sentence, parsed);
       lastTarget = carriedTargetAfter(lastTarget, targets, slotsBefore, parsed);
       lastPlayerTarget = solePlayerTargetSince(targets, slotsBefore);
@@ -5213,12 +5236,39 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         );
         return base + lineTargets.length - 1;
       };
+      // "up to two target …": a variable-count slot (CR 115.1d, 601.2c), chosen as the spell is
+      // cast. It must come after every ordinary slot of the spell, so an ordinary slot after
+      // one fails the line closed rather than renumber.
+      let countSlotSeen = false;
+      let ordinaryAfterCount = false;
+      const ordinaryAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+        if (countSlotSeen) ordinaryAfterCount = true;
+        return lineAlloc(kind, filter, controller, graveyardOwnerScope);
+      };
+      const lineAllocCount: CountSlotAllocator = (kind, count, controller, filter) => {
+        countSlotSeen = true;
+        lineTargets.push(
+          kind === 'cardInGraveyard'
+            ? graveyardCardTarget('controller', {
+                count,
+                ...(filter === undefined ? {} : { filter }),
+              })
+            : {
+                kind,
+                count,
+                ...(controller !== undefined ? { controller } : {}),
+                ...(filter !== undefined ? { filter } : {}),
+              },
+        );
+        return base + lineTargets.length - 1;
+      };
       let allParsed = sentences.length > 0;
       let lastTarget: number | undefined;
       let lastPlayerTarget: number | undefined;
       for (const sentence of sentences) {
         const slotsBefore = lineTargets.length;
-        const parsed = parseEffectSentence(sentence, lineAlloc, card, {
+        const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
+          allocCount: lineAllocCount,
           ...(lastTarget === undefined
             ? {}
             : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),
@@ -5239,6 +5289,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const localPlayer = solePlayerTargetSince(lineTargets, slotsBefore);
         lastPlayerTarget = localPlayer === undefined ? undefined : base + localPlayer;
       }
+      if (allParsed && ordinaryAfterCount) allParsed = false;
       if (allParsed) {
         spellTargets.push(...lineTargets);
         spellEffects.push(...lineEffects);

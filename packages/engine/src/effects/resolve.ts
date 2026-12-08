@@ -127,7 +127,7 @@ import {
   applyCopyOfCard,
   applyTokenCreationReplacements,
   attachPermanent,
-  consumeRegenerationShield,
+  replaceDestruction,
   removeFromCombat,
   createToken,
   changeController,
@@ -296,8 +296,8 @@ function* destroyPermanent(
     emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
     return false;
   }
-  if (consumeRegenerationShield(ctx, perm, cantRegenerate)) {
-    debug(ctx, 'effect', `${perm.name} regenerates instead of being destroyed`);
+  if (yield* replaceDestruction(ctx, perm, cantRegenerate)) {
+    debug(ctx, 'effect', `${perm.name} is not destroyed: a replacement applied instead`);
     return false;
   }
   emit(ctx, 'destroy', { target: perm.name, source: source.name });
@@ -3028,19 +3028,25 @@ function* executeAbilityEffects(
         break;
       }
       case 'blinkEachChosen': {
-        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
-          const cardId = permanent.cardId;
-          const returnControllerId =
-            effect.returnUnder === 'owner' ? permanent.ownerId : source.controllerId;
-          yield* moveObject(ctx, permanent, { zone: 'exile' });
-          const exiled = ctx.state.exile.find((card) => card.cardId === cardId);
-          if (exiled !== undefined) {
-            yield* moveObject(ctx, exiled, {
-              zone: 'battlefield',
-              controllerId: returnControllerId,
-            });
-          }
-        }
+        // The chosen permanents leave together, then the exiled cards return together (Displace,
+        // Illusionist's Stratagem): one departure event (CR 603.10a) and one enters event, so each
+        // returning permanent sees the others enter with it. A token ceases to exist in exile.
+        const chosen = legalChosenPermanents(effect.targetSlot);
+        if (chosen.length === 0) break;
+        const cardIds = chosen.map((permanent) => permanent.cardId);
+        yield* moveObjects(ctx, chosen, { zone: 'exile' });
+        const exiled = cardIds.flatMap((cardId) => {
+          const card = ctx.state.exile.find((candidate) => candidate.cardId === cardId);
+          return card === undefined ? [] : [card];
+        });
+        if (exiled.length > 0)
+          yield* moveObjects(
+            ctx,
+            exiled,
+            effect.returnUnder === 'owner'
+              ? { zone: 'battlefield' }
+              : { zone: 'battlefield', controllerId: source.controllerId },
+          );
         break;
       }
       case 'exileTargetGraveyardAndBuffIfCreature': {
@@ -3496,7 +3502,7 @@ function* executeAbilityEffects(
         for (const perm of affected) {
           if (protectedIds.has(perm.id)) {
             emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
-          } else if (!consumeRegenerationShield(ctx, perm, effect.cantRegenerate === true)) {
+          } else if (!(yield* replaceDestruction(ctx, perm, effect.cantRegenerate === true))) {
             emit(ctx, 'destroy', { target: perm.name, source: source.name });
             destroyed.push(perm);
           }
@@ -8728,7 +8734,7 @@ function* executeAbilityEffects(
         for (const perm of uniqueChosen) {
           if (protectedIds.has(perm.id)) {
             emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
-          } else if (!consumeRegenerationShield(ctx, perm, false)) {
+          } else if (!(yield* replaceDestruction(ctx, perm, false))) {
             emit(ctx, 'destroy', { target: perm.name, source: source.name });
             destroyed.push(perm);
           }

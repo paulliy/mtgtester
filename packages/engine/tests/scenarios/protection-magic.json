@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "card": "Protection Magic",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elk",
+      "typeLine": "Creature — Elk",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to target creature."
+    },
+    {
+      "name": "Scenario Jolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Jolt deals 2 damage to target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "protection-magic-shields-three",
+      "title": "Protection Magic: each of up to three chosen creatures gets a shield counter",
+      "clauses": [1],
+      "instructions": [
+        "Cast Protection Magic choosing Scenario Bear, Scenario Wolf and Scenario Elk."
+      ],
+      "expectedOutcome": "Each of the three creatures has one shield counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Protection Magic"],
+          "battlefield": ["Plains", "Plains", "Scenario Bear", "Scenario Wolf", "Scenario Elk"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Protection Magic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Wolf"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Elk"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "shield",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Wolf",
+            "counter": "shield",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Elk",
+            "counter": "shield",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "protection-magic-shield-saves-only-chosen",
+      "title": "Protection Magic: the shield counter stops damage to the chosen creature only",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Protection Magic choosing only Scenario Bear, then choose no more targets.",
+        "Cast Scenario Shock on Scenario Bear, then Scenario Jolt on Scenario Wolf."
+      ],
+      "expectedOutcome": "Scenario Bear loses its shield counter instead of taking damage and survives; Scenario Wolf, never chosen, dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Protection Magic", "Scenario Shock", "Scenario Jolt"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear",
+            "Scenario Wolf"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Protection Magic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Jolt/",
+          "targets": ["Scenario Wolf"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "shield",
+            "equals": 0
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Wolf"]
+          }
+        }
+      ]
+    }
+  ]
+}

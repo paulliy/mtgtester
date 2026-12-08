@@ -2963,6 +2963,50 @@ function parseEffectSentenceUntraced(
     const targetSlot = opts.allocCount('creature', { min: 0, max: 1 });
     return [{ op: 'tapAndGoadEachChosen', targetSlot }];
   }
+  // "Exile up to two target creatures you control, then return those cards to the battlefield
+  // under their owner's control" (Displace, Illusionist's Stratagem): a variable-count blink.
+  {
+    const m = s.match(
+      /^exile up to (\w+) target (.+?) you control, then return (?:it|that card|them|those cards) to the battlefield under (?:its|their) owners?'s? control$/,
+    );
+    if (m !== null && opts.allocCount !== undefined) {
+      const max = parseAmount(m[1] as string);
+      const singular = (m[2] as string).replace(/s$/, '');
+      const clause = parseTargetClause(`${singular} you control`);
+      if (max !== null && max > 0 && clause !== null) {
+        const targetSlot = opts.allocCount(
+          clause.kind,
+          { min: 0, max },
+          clause.controller,
+          clause.filter,
+        );
+        return [{ op: 'blinkEachChosen', targetSlot, returnUnder: 'owner' }];
+      }
+    }
+  }
+  // "Put a +1/+1 counter on up to one target creature" (Scale the Heights) / "Put a shield
+  // counter on each of up to three target creatures" (Protection Magic): a variable-count slot,
+  // the same counters on each chosen permanent.
+  {
+    const m = s.match(
+      /^put (a|an|\w+) ([+-]?\d+\/[+-]?\d+|[a-z]+) counters? on (?:each of )?up to (\w+) target (.+)$/,
+    );
+    if (m !== null && opts.allocCount !== undefined) {
+      const count = m[1] === 'a' || m[1] === 'an' ? 1 : parseAmount(m[1] as string);
+      const max = parseAmount(m[3] as string);
+      const plural = m[4] as string;
+      const parsed = parseTargetClause(plural) ?? parseTargetClause(plural.replace(/s\b/, ''));
+      if (count !== null && count > 0 && max !== null && max > 0 && parsed !== null) {
+        const targetSlot = opts.allocCount(
+          parsed.kind,
+          { min: 0, max },
+          parsed.controller,
+          parsed.filter,
+        );
+        return [{ op: 'putCountersEachChosen', targetSlot, counter: m[2] as string, count }];
+      }
+    }
+  }
   // "exile up to one target nonland permanent" (Canoptek Tomb Sentinel) — a variable-count slot:
   // choosing no target is legal, and the ability still resolves (CR 115.1d, 601.2c).
   {
