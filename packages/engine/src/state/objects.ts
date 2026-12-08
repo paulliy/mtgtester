@@ -831,9 +831,8 @@ export function consumeRegenerationShield(
 }
 
 /**
- * A shield counter's replacement (CR 122.1c): a permanent with a shield counter on it that would be
- * dealt damage or destroyed has one shield counter removed from it instead. Returns false when it
- * has none.
+ * Remove one shield counter for its prevention or replacement effect (CR 122.1c). Returns false
+ * when the permanent has none.
  */
 export function removeShieldCounter(
   ctx: GameContext,
@@ -851,7 +850,9 @@ export function removeShieldCounter(
 }
 
 /**
- * Replace a destruction of `perm` (CR 614.8, 122.1c): a regeneration shield or a shield counter.
+ * Replace a destruction of `perm` by an effect (CR 614.8, 122.1c): a regeneration shield or a
+ * shield counter. Not for a state-based action's destruction, which a shield counter does not
+ * replace.
  * When both apply, the permanent's controller chooses which one replaces it (CR 616.1); only that
  * one is used. Returns true when the destruction was replaced. "Can't be regenerated" leaves the
  * shield counter, which is not regeneration.

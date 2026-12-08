@@ -44,10 +44,6 @@ export type DamageModifier =
       id: string;
       label: string;
       apply(amount: number): number;
-      /** Runs once when this replacement is applied (a shield counter is removed). */
-      onApplied?: () => void;
-      /** Whether it applies at all changes the outcome, not only the amount (a shield counter). */
-      outcomeBearing?: boolean;
     }
   | {
       kind: 'prevention';
@@ -187,18 +183,20 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     });
   }
 
-  // A shield counter (CR 122.1c): damage that would be dealt to a permanent with one is replaced by
-  // removing a shield counter. A replacement, not a prevention, so "can't be prevented" damage is
-  // still replaced; it applies at most once to one damage event (CR 616.1f).
+  // Shield counters (CR 122.1c): one prevention effect, "if damage would be dealt to this
+  // permanent, prevent that damage and remove a shield counter from it". It applies once to one
+  // damage event (CR 616.1f), and removing the counter is the outcome that makes its order matter.
   if (recipient.kind === 'permanent' && counterCount(recipient.permanent.counters, 'shield') > 0) {
     const shielded = recipient.permanent;
     modifiers.push({
-      kind: 'replacement',
+      kind: 'prevention',
       id: `shieldCounter:${shielded.id}`,
-      label: `Remove a shield counter from ${shielded.name} instead`,
-      apply: () => 0,
-      onApplied: () => removeShieldCounter(ctx, shielded, 'damage'),
+      label: `Prevent the damage to ${shielded.name} and remove a shield counter from it`,
+      reason: 'shieldCounter',
       outcomeBearing: true,
+      onPrevented: () => {
+        removeShieldCounter(ctx, shielded, 'damage');
+      },
     });
   }
 
@@ -490,17 +488,14 @@ function hasPreventionListener(ctx: GameContext, playerId: PlayerId): boolean {
 
 /**
  * What the event comes to if `first` applies first and the rest follow in list order: the final
- * amount, plus the amount each outcome-bearing prevention prevents (or an outcome-bearing
- * replacement replaces). Pure — no state writes.
+ * amount, plus the amount each outcome-bearing prevention prevents. Pure — no state writes.
  */
 function signature(amount: number, order: readonly DamageModifier[]): string {
   const preventions: [string, number][] = [];
   for (const modifier of order) {
     if (amount <= 0) break;
-    if (modifier.kind === 'replacement') {
-      if (modifier.outcomeBearing === true) preventions.push([modifier.id, amount]);
-      amount = modifier.apply(amount);
-    } else {
+    if (modifier.kind === 'replacement') amount = modifier.apply(amount);
+    else {
       const prevented = preventedBy(modifier, amount);
       if (modifier.outcomeBearing) preventions.push([modifier.id, prevented]);
       amount -= prevented;
@@ -555,7 +550,6 @@ export function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): Gam
     applied.add(next.id);
     if (next.kind === 'replacement') {
       amount = next.apply(amount);
-      next.onApplied?.();
       continue;
     }
     const preventedAmount = preventedBy(next, amount);

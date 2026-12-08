@@ -23823,7 +23823,7 @@
         {
           "oracleText": "Put a shield counter on each of up to three target creatures. (If a creature with a shield counter would be dealt damage or destroyed, remove a shield counter from it instead.)",
           "implementation": [
-            "spell with a 0-to-3 creature slot; putCountersEachChosen puts one shield counter on each chosen creature; a shield counter replaces damage or destruction by removing itself (CR 122.1c)"
+            "spell with a 0-to-3 creature slot; putCountersEachChosen puts one shield counter on each chosen creature; a shield counter prevents damage, or replaces destruction by an effect, and is removed (CR 122.1c)"
           ],
           "engineTestIds": [
             "cards/protection-magic.test.ts::protection-magic-shields-three",

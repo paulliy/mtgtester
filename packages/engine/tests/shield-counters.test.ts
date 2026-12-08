@@ -1,9 +1,10 @@
 /**
- * Shield counters (CR 122.1c): "If a permanent with a shield counter on it would be dealt damage or
- * destroyed, instead remove a shield counter from it." Each damage event or destruction removes one
- * counter; the replacement is not prevention; a regeneration shield and a shield counter on the
- * same permanent are both destruction replacements, so its controller chooses which one applies
- * (CR 616.1). Boon of Safety and Protection Magic are pinned; their full cast path is in the Card
+ * Shield counters (CR 122.1c): a prevention effect, "if damage would be dealt to this permanent,
+ * prevent that damage and remove a shield counter from it", and a replacement effect, "if this
+ * permanent would be destroyed as the result of an effect, instead remove a shield counter from
+ * it". Each damage event or destruction removes one counter. A state-based action's destruction
+ * (lethal damage) is not replaced. A regeneration shield and a shield counter are both replacements
+ * for an effect's destruction, so the controller chooses which one applies (CR 616.1). Boon of Safety and Protection Magic are pinned; their full cast path is in the Card
  * Test Lab scenario files.
  */
 import { readFileSync } from 'node:fs';
@@ -72,7 +73,7 @@ describe('shield counters (CR 122.1c)', () => {
     expect(interpretCard(pinned('Protection Magic')).modeled).toBe(true);
   });
 
-  it('shield-counter-replaces-damage — the damage is not dealt and one counter is removed', () => {
+  it('shield-counter-prevents-damage — the damage is prevented and one counter is removed', () => {
     const ctx = pod('shield-damage');
     const creature = spawn(ctx, 'P1', bear());
     creature.counters['shield'] = 2;
@@ -80,6 +81,11 @@ describe('shield counters (CR 122.1c)', () => {
     expect(creature.damageMarked).toBe(0);
     expect(creature.counters['shield']).toBe(1);
     expect(ctx.state.eventLog.some((event) => event.type === 'damage')).toBe(false);
+    expect(
+      ctx.state.eventLog.filter(
+        (event) => event.type === 'damagePrevented' && event.payload['reason'] === 'shieldCounter',
+      ),
+    ).toHaveLength(1);
     hit(ctx, creature, damage(5));
     expect(creature.counters['shield']).toBeUndefined();
     hit(ctx, creature, damage(1));
@@ -111,15 +117,25 @@ describe('shield counters (CR 122.1c)', () => {
     expect(walker.counters['shield']).toBeUndefined();
   });
 
-  it('shield-counter-lethal-damage-sba — lethal damage already marked is a destruction it replaces once', () => {
+  it('shield-counter-lethal-damage-sba — lethal damage already marked is a state-based action, not replaced', () => {
     const ctx = pod('shield-sba');
     const creature = spawn(ctx, 'P1', bear());
     creature.damageMarked = 2;
     creature.counters['shield'] = 1;
-    pump(priorityCheckpoint(ctx), undefined, { strict: true });
-    // The state-based action is checked again with the damage still marked and no counter left.
-    expect(ctx.state.eventLog.some((event) => event.type === 'shieldCounterReplaced')).toBe(true);
+    pumpStrict(priorityCheckpoint(ctx));
+    expect(ctx.state.eventLog.some((event) => event.type === 'shieldCounterReplaced')).toBe(false);
     expect(ctx.state.battlefield).not.toContain(creature);
+
+    // With a regeneration shield too, the state-based action regenerates it with no choice offered.
+    const other = pod('shield-sba-regen');
+    const regenerator = spawn(other, 'P1', bear());
+    regenerator.damageMarked = 2;
+    regenerator.counters['shield'] = 1;
+    regenerator.regenerationShields = 1;
+    pumpStrict(priorityCheckpoint(other));
+    expect(other.state.battlefield).toContain(regenerator);
+    expect(regenerator.regenerationShields).toBe(0);
+    expect(regenerator.counters['shield']).toBe(1);
   });
 
   it('shield-counter-or-regeneration — the controller chooses which destruction replacement applies', () => {
