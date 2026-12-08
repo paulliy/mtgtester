@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-07",
+  "cards": [
+    {
+      "sha256": "4f7b7be47be6300621eee0434481a6ae79db43492e07a6210ce865ab07ed02f4",
+      "card": {
+        "oracleId": "a177295e-3b58-4e46-a1cb-fc003a7a0848",
+        "scryfallId": "863ed552-dc6d-4910-b188-3cefc3ebf0ed",
+        "name": "The Gaffer",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Halfling Peasant",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Peasant"
+        ],
+        "oracleText": "At the beginning of each end step, if you gained 3 or more life this turn, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0260e40c87a2210412f80cf998751bb51a883b581feb5e0320202b0ee53bd2f9",
+      "card": {
+        "oracleId": "18a5e71e-eb75-4ac7-bedd-2220aaa24f78",
+        "scryfallId": "edab83a9-35b5-4312-b8ee-1c042c02aa31",
+        "name": "Valkyrie Harbinger",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel",
+          "Cleric"
+        ],
+        "oracleText": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nAt the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.",
+        "power": "4",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "69de42304ae6187df8fb3419cd143f176d63cf1d4d0f204eabc225b7f528af0a",
+      "card": {
+        "oracleId": "aa95501f-bb59-494a-bcae-b74ca10ad57e",
+        "scryfallId": "349e8190-15fd-44ed-a821-9a5f3615d2d9",
+        "name": "Angelic Accord",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c0920e4fef7145b41a7caacecccf3822f2862bed9c14b4fcd5c2688644e3f369",
+      "card": {
+        "oracleId": "544acde0-850d-4c4f-8389-e22930d87345",
+        "scryfallId": "f6cdff9b-bb09-45b9-aa3c-16a3136d183c",
+        "name": "Mortality Spear",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {2} less to cast if you gained life this turn.\nDestroy target nonland permanent.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8bc7992fc250c25069ed61cd414ee8b21799fa0080f32a6ec0bee0c52dd831ab",
+      "card": {
+        "oracleId": "054fedbb-062e-491e-9a94-594fda33094f",
+        "scryfallId": "732fa4c9-11da-4bdb-96af-aa37c74be25f",
+        "name": "Crested Sunmare",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Horse",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Horse"
+        ],
+        "oracleText": "Other Horses you control have indestructible.\nAt the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d635875a3459c4777c4061b5f041a186936baa26d921ee41f69bfb993a02d42",
+      "card": {
+        "oracleId": "189131b7-ed59-4750-a4ed-453e4497a5c8",
+        "scryfallId": "a2c1765c-0054-4c9f-a6b3-5e54189b44c3",
+        "name": "Indulging Patrician",
+        "manaCost": "{1}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Creature — Vampire Noble",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Noble"
+        ],
+        "oracleText": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nAt the beginning of your end step, if you gained 3 or more life this turn, each opponent loses 3 life.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "113ad82e63dc01e8df947b95e10b643b140fc0abb0dc64559236edc29f02bba9",
+      "card": {
+        "oracleId": "7cab62dc-a256-4da8-a3ea-b3903ec37077",
+        "scryfallId": "6ea1ee60-5644-4f78-913d-32c36065957f",
+        "name": "Griffin Aerie",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your end step, if you gained 3 or more life this turn, create a 2/2 white Griffin creature token with flying.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2",
+      "card": {
+        "oracleId": "d3f7095a-b287-4858-9d08-242cf18e87cb",
+        "scryfallId": "2cde79eb-91c3-4a42-a2d3-e733e3b56846",
+        "name": "Defiling Daemogoth",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Menace\nWhenever a creature you control deals combat damage to a player, you gain 1 life.\nAt the beginning of your end step, each opponent loses X life, where X is the amount of life you gained this turn.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "add718ed768b6a73c5cd8ce4bace9eb4d87710c67483b59144b4ad8a66ff49b0",
+      "card": {
+        "oracleId": "d28eac97-f38a-4d2a-aeae-e758bd3ecf4e",
+        "scryfallId": "bb95d34a-0b13-4533-9efc-08381c81e6cd",
+        "name": "Markov Purifier",
+        "manaCost": "{1}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Creature — Vampire Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Cleric"
+        ],
+        "oracleText": "Lifelink\nAt the beginning of your end step, if you gained life this turn, you may pay {2}. If you do, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "24d8ca09ba6d8f8aeea8e65880c4008060d966e20364286495a6093cfdccd3bb",
+      "card": {
+        "oracleId": "0c0940c6-8126-4d58-809e-871cf8588ef9",
+        "scryfallId": "184c1eca-2991-438f-b5d2-cd2529b9c9b4",
+        "name": "Starlit Soothsayer",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Bat Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bat",
+          "Cleric"
+        ],
+        "oracleText": "Flying\nAt the beginning of your end step, if you gained or lost life this turn, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fc6f80ab7d0ae3f947e7d8395b958c8cfd3a2bb5097c8a97e203c8dc7f4dd355",
+      "card": {
+        "oracleId": "d8ff239c-cd71-4cd2-9e96-792a116989ca",
+        "scryfallId": "4d9a8dc7-1ee9-4731-bd72-3d02f4e7c6c4",
+        "name": "Courier Bat",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Bat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bat"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, if you gained life this turn, return up to one target creature card from your graveyard to your hand.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "47558ea90ebfc6f5c084d0d1d4f8c71921938a2a1c8049d34f9d8f1376c00ee2",
+      "card": {
+        "oracleId": "187a110c-032a-42e1-be2d-3cfaaa9495f8",
+        "scryfallId": "fbdb68cc-5516-481a-94c5-59f6c69b8a17",
+        "name": "Hope Estheim",
+        "manaCost": "{W}{U}",
+        "cmc": 2,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Lifelink\nAt the beginning of your end step, each opponent mills X cards, where X is the amount of life you gained this turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

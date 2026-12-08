@@ -9,7 +9,8 @@ type Helpers = {
 
 /**
  * Viewer flows for the coverage hill-climb PRs: one representative card per new engine feature
- * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts).
+ * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts,
+ * life gained this turn).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -121,6 +122,37 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await expect(inZone(page, 'P1', 'Graveyard', 'Syncopate')).toHaveCount(1);
   }
 
+  /** Declare each [creature, defender] attack in the attack panel, the rest not attacking. */
+  async function attack(page: Page, attacks: Array<[string, string]>): Promise<void> {
+    const declare = page.getByRole('button', { name: /Declare attackers/ });
+    await passUntil(page, declare);
+    await declare.click();
+    for (const [creature, defender] of attacks)
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: creature })
+        .getByRole('button', { name: defender })
+        .click();
+    await page.getByRole('button', { name: 'Confirm attacks' }).click();
+  }
+
+  /** Cast a hand card at one [seat, name] permanent target and wait for it to resolve. */
+  async function castAt(page: Page, name: string, target: [string, string], resolves: RegExp) {
+    await startCast(page, name);
+    const chosen = permanent(page, target[0], target[1]).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    await confirmButton(page).click();
+    await passStackUntil(page, logLine(page, resolves));
+  }
+
+  /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
+  async function settled(page: Page): Promise<void> {
+    await expect(
+      page.getByRole('button', { name: 'Pass priority', exact: true }).or(gameOver(page)),
+    ).toBeVisible();
+  }
+
   return {
     'karoo-returns-untapped-plains': async (page) => {
       await playLand(page, 'Karoo');
@@ -214,6 +246,106 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', /Glasspool Mimic/));
       await expect(permanent(page, 'P2', 'Scenario Giant')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Scenario Giant')).toHaveCount(0);
+    },
+
+    'the-gaffer-three-life-draws': async (page) => {
+      await cast(page, 'Scenario Tonic', /Scenario Tonic[^]*resolves/);
+      await expect(life(page, 'P1')).toHaveText('43');
+      await attack(page, []);
+      await passUntil(page, hand(page, 'Scenario Page'));
+    },
+    'the-gaffer-one-life-no-draw': async (page) => {
+      await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('41');
+      await expect(hand(page, 'Scenario Page')).toHaveCount(0);
+    },
+    'the-gaffer-resets-next-turn': async (page) => {
+      await cast(page, 'Scenario Tonic', /Scenario Tonic[^]*resolves/);
+      await attack(page, []);
+      await passUntil(page, hand(page, 'Scenario Page'));
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Note')).toHaveCount(0);
+    },
+
+    'mortality-spear-cheaper-after-life-gain': async (page) => {
+      await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
+      await castAt(
+        page,
+        'Mortality Spear',
+        ['P2', 'Scenario Relic'],
+        /Mortality Spear[^]*resolves/,
+      );
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Relic')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Swamp')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(1);
+    },
+    'mortality-spear-full-price-without-life-gain': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Mortality Spear')).toBeVisible();
+      await expect(hand(page, 'Mortality Spear')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Relic')).toHaveCount(1);
+    },
+
+    'starlit-soothsayer-lost-life-surveils': async (page) => {
+      await cast(page, 'Scenario Pact', /Scenario Pact[^]*resolves/);
+      await expect(life(page, 'P1')).toHaveText('38');
+      await attack(page, []);
+      const toGraveyard = cardChoice(page, 'Scenario Page', 'Put into graveyard');
+      await passStackUntil(page, toGraveyard);
+      await expect(cardChoice(page, 'Scenario Page', 'Keep on top')).toBeVisible();
+      await toGraveyard.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Page'));
+    },
+    'starlit-soothsayer-no-life-change-no-surveil': async (page) => {
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Page')).toHaveCount(0);
+    },
+
+    'defiling-daemogoth-drains-total-gained': async (page) => {
+      await cast(page, 'Scenario Tonic', /Scenario Tonic[^]*resolves/);
+      await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
+      await attack(page, []);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(life(page, 'P1')).toHaveText('44');
+      await expect(life(page, 'P3')).toHaveText('36');
+    },
+    'defiling-daemogoth-combat-gain-then-drain': async (page) => {
+      await attack(page, [['Defiling Daemogoth', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await expect(life(page, 'P1')).toHaveText('41');
+    },
+
+    'courier-bat-returns-after-life-gain': async (page) => {
+      await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
+      await cast(page, 'Courier Bat', /Courier Bat[^]*resolves/);
+      // "Up to one target": the Bear is offered, and so is choosing none.
+      const stop = page.getByRole('button', { name: /Choose no more targets/ });
+      await passStackUntil(page, stop);
+      const bear = page.getByRole('button', { name: /Target Scenario Bear/ }).first();
+      await bear.click();
+      const confirm = confirmButton(page);
+      if ((await confirm.isVisible()) && (await confirm.isEnabled())) await confirm.click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+    },
+    'courier-bat-up-to-one-chooses-none': async (page) => {
+      await cast(page, 'Scenario Sip', /Scenario Sip[^]*resolves/);
+      await cast(page, 'Courier Bat', /Courier Bat[^]*resolves/);
+      const stop = page.getByRole('button', { name: /Choose no more targets/ });
+      await passStackUntil(page, stop);
+      await stop.click();
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'courier-bat-no-life-gain-no-trigger': async (page) => {
+      await cast(page, 'Courier Bat', /Courier Bat[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
     },
   };
 }

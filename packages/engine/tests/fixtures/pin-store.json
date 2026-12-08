@@ -146,6 +146,7 @@
     "Council of Reeds": "577296054aa293bdd2a53ec72c948a29dcbf2c6c698ec8faf8b5a157d8e64267",
     "Council's Judgment": "fc8ad609d7a659cefbc858742af30f585db3edc89eca1de03dec248a1e8eb0a1",
     "Counterspell": "6a3c9be444a6680f94cee9f52ce8059456a80b77f407c19a6c004105138b1eec",
+    "Courier Bat": "fc6f80ab7d0ae3f947e7d8395b958c8cfd3a2bb5097c8a97e203c8dc7f4dd355",
     "Cover of Darkness": "ab138afd5d973b674ed4e8e5e39eadc2c12f7f0eb0904303743e25104282e29c",
     "Cranial Plating": "839a622b17160d32a4e55cddfabe41e707f6da95bdc5f96908679d28ae211580",
     "Craterhoof Behemoth": "99afcf161845fe00ebe197831a068d35c643b7a7c88608a22c6e65ec98130292",
@@ -169,6 +170,7 @@
     "Death's Shadow": "405025177941e44e7b90dd0c6c3ba4ef90c7c353ad51aa94b7b40e158fd3b84c",
     "Decadent Dragon // Expensive Taste": "f526863c10d25ef90de79016ff4dfe96da4730d89ba31714f6ac42760b8dfc27",
     "Defacing Duskmage // Vandal's Edit": "893dd89057bd4227854f34bd35cd06a3c453a6cdce3ea8dd377ee6d7f844f2db",
+    "Defiling Daemogoth": "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2",
     "Deflecting Palm": "3993eb90435f19d48756dd73a5c98c1f311389efee795e82a5f8aa58277b936a",
     "Deflecting Swat": "86d8f5d8bf34253fc713b8bf935e1c6e32f8ea805d57df0a112f54344f26f9fe",
     "Delirium": "7f67096386be6374ad6079171689a2ceec128353a3e0e2abe544784ad5181573",
@@ -435,6 +437,7 @@
     "Morbid Opportunist": "52b40b5cc1baa57d9e37eb5ab165546a80470be365e384b94bd17e2f88704905",
     "Morcant's Loyalist": "0c848b70751346c7e5f1a366ffdef12be6f44fd3513dd4b99aae6680663ee904",
     "Mordant Dragon": "5f4a39ae0545bf5d50bac488bb58ac3101bb6ac10eeb19f289e2159a39d40552",
+    "Mortality Spear": "c0920e4fef7145b41a7caacecccf3822f2862bed9c14b4fcd5c2688644e3f369",
     "Mother of Runes": "9a9f376d70f688a3c9319ffc71697a0a397d659b9e681f89327d93112211dbe1",
     "Mox Diamond": "d992ed712f925955e57609fb1112798f56a60155c3020de23df503a080759465",
     "Muddle the Mixture": "2656872149eeefa48ba24c6d484750799d70fd05fc69634da01ad73e816d5025",
@@ -613,6 +616,7 @@
     "Spider-Woman, Stunning Savior": "5fdf45464730bace4fbc3f9301f5dce5b0eb6b09b158c2a04af8f2782d6b29d8",
     "Spirit Mantle": "79c2fc57e55befcba9e2dd8eb331e2c5345be9dfbfdd5d40915c0a3b23f1d543",
     "Splinter's Technique": "b2fee5793dc43be746bd70fab85bd960c1b054fd8fff8ad18415a15daeede07e",
+    "Starlit Soothsayer": "24d8ca09ba6d8f8aeea8e65880c4008060d966e20364286495a6093cfdccd3bb",
     "Steel Leaf Champion": "fbaade31376c33abb7ff3acfd66a1fac799fa1db5d7fb25b92b035008179ee90",
     "Steelburr Champion": "230f7938638108bd0724e3eedc44dc33d5e33cc951fe81a548ef0636e4925091",
     "Stoic Rebuttal": "890ed1505dda34bd2b3dd0f6dbbcdd0a7462cbb6365a93b49ab4530e7d24409e",
@@ -650,6 +654,7 @@
     "Thalia, Heretic Cathar": "aabd854909cb6050bae7ef08b311b71829d7c541c343d86cac1f8fc6e0ff947a",
     "The Arkenstone // Seek the Heart": "e0502f8d5121134d8f7045ff4780abfe7fe98efaba83cf9db6b984784d16d68f",
     "The Fantasticar": "182d86221fe07659b0bee9b3ec6363bd9666aeaefa4ddb31c86ac781cc32e606",
+    "The Gaffer": "4f7b7be47be6300621eee0434481a6ae79db43492e07a6210ce865ab07ed02f4",
     "The Great Henge": "e4169f26d10da93f3a60339b4ce3032f8f434e6b7566a921e298f2ae5f3f93b7",
     "The Haunt of Hightower": "85b6c7f3a24a701a82b107aa6b27a0a07cc0796d83f3dcc13d7bedfbd6870e31",
     "The One Ring": "76bff693c91a40628a95ba5fffe76c9a2a69394a1c0d7ac9fbf8d99cffd3a9ad",
@@ -4306,6 +4311,40 @@
       "defense": null,
       "keywords": [
         "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "24d8ca09ba6d8f8aeea8e65880c4008060d966e20364286495a6093cfdccd3bb": {
+      "oracleId": "0c0940c6-8126-4d58-809e-871cf8588ef9",
+      "scryfallId": "184c1eca-2991-438f-b5d2-cd2529b9c9b4",
+      "name": "Starlit Soothsayer",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Bat Cleric",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bat",
+        "Cleric"
+      ],
+      "oracleText": "Flying\nAt the beginning of your end step, if you gained or lost life this turn, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Surveil"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -8500,6 +8539,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4f7b7be47be6300621eee0434481a6ae79db43492e07a6210ce865ab07ed02f4": {
+      "oracleId": "a177295e-3b58-4e46-a1cb-fc003a7a0848",
+      "scryfallId": "863ed552-dc6d-4910-b188-3cefc3ebf0ed",
+      "name": "The Gaffer",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Halfling Peasant",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Halfling",
+        "Peasant"
+      ],
+      "oracleText": "At the beginning of each end step, if you gained 3 or more life this turn, draw a card.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "50b6f2fe62f9c9aa09d73975c9121171f1ab274b6700eede6181a025b4b3aaaf": {
       "oracleId": "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
       "scryfallId": "f340cbf7-5bbe-45b9-a4bf-d1caa500ff93",
@@ -8955,6 +9027,38 @@
       "keywords": [
         "Goad",
         "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2": {
+      "oracleId": "d3f7095a-b287-4858-9d08-242cf18e87cb",
+      "scryfallId": "2cde79eb-91c3-4a42-a2d3-e733e3b56846",
+      "name": "Defiling Daemogoth",
+      "manaCost": "{3}{B}{B}",
+      "cmc": 5,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Demon",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Demon"
+      ],
+      "oracleText": "Menace\nWhenever a creature you control deals combat damage to a player, you gain 1 life.\nAt the beginning of your end step, each opponent loses X life, where X is the amount of life you gained this turn.",
+      "power": "5",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Menace"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -18860,6 +18964,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "c0920e4fef7145b41a7caacecccf3822f2862bed9c14b4fcd5c2688644e3f369": {
+      "oracleId": "544acde0-850d-4c4f-8389-e22930d87345",
+      "scryfallId": "f6cdff9b-bb09-45b9-aa3c-16a3136d183c",
+      "name": "Mortality Spear",
+      "manaCost": "{2}{B}{G}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "G"
+      ],
+      "colorIdentity": [
+        "B",
+        "G"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "This spell costs {2} less to cast if you gained life this turn.\nDestroy target nonland permanent.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "c157c1c01986c4c86651ae7c3cb70dfd09daf80ea13f016e3b0b1a351a020bcf": {
       "oracleId": "85aa53e8-f062-4d02-bc69-1413f7f0dcf1",
       "scryfallId": "af7979d8-21f3-40ba-8a2e-7ebad210e48b",
@@ -24814,6 +24948,38 @@
       "defense": null,
       "keywords": [
         "Convoke"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "fc6f80ab7d0ae3f947e7d8395b958c8cfd3a2bb5097c8a97e203c8dc7f4dd355": {
+      "oracleId": "d8ff239c-cd71-4cd2-9e96-792a116989ca",
+      "scryfallId": "4d9a8dc7-1ee9-4731-bd72-3d02f4e7c6c4",
+      "name": "Courier Bat",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Bat",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bat"
+      ],
+      "oracleText": "Flying\nWhen this creature enters, if you gained life this turn, return up to one target creature card from your graveyard to your hand.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
       ],
       "layout": "normal",
       "commanderLegality": "legal",

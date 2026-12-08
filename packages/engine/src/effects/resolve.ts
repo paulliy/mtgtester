@@ -885,7 +885,11 @@ function* gainLifeForPlayers(
     const replaced = yield* replaceLifeGain(ctx, player, amount);
     if (replaced > 0) gains.push({ player, amount: replaced });
   }
-  for (const { player, amount } of gains) player.life += amount;
+  for (const { player, amount } of gains) {
+    player.life += amount;
+    ctx.state.lifeGainedThisTurn[player.id] =
+      (ctx.state.lifeGainedThisTurn[player.id] ?? 0) + amount;
+  }
   for (const { player, amount } of gains) {
     emit(ctx, 'lifeGain', { player: player.id, amount, life: player.life });
     queuePlayerTriggersForEvent(ctx, 'gainsLife', player.id, amount);
@@ -9538,6 +9542,18 @@ function* executeAbilityEffects(
           ...(effect.counter === undefined ? {} : { withCounters: { [effect.counter]: 1 } }),
           ...(effect.addTypes === undefined ? {} : { addTypes: effect.addTypes }),
         });
+        break;
+      }
+      case 'graveyardToHandEachChosen': {
+        // "Return up to N target … cards from your graveyard to your hand" (Courier Bat): each
+        // chosen card still in its graveyard (CR 608.2b); choosing none is legal (CR 115.1d).
+        const cards = chosenReferents(effect.targetSlot).flatMap((cardId) => {
+          const card = ctx.state.players
+            .flatMap((player) => player.graveyard)
+            .find((candidate) => candidate.id === cardId);
+          return card === undefined ? [] : [card];
+        });
+        yield* moveObjects(ctx, cards, { zone: 'hand' });
         break;
       }
       case 'reanimateEachChosenTapped': {

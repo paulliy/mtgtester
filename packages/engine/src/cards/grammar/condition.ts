@@ -8,7 +8,7 @@ import type { OracleCard } from '@mtg/shared';
 import { LAND_SUBTYPES, parseAmount } from './words';
 import { parseSubject, parseTriggerSubject } from './subject';
 import type { Condition } from '../condition';
-import { countPermanents } from '../condition';
+import { anyOfConditions, countPermanents } from '../condition';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
 import { OTHER, allOf, anyOf, ofSubtype, ofSupertype, ofType } from '../selector';
@@ -221,6 +221,19 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
   if (clause === 'a creature died this turn') return atLeast({ kind: 'creaturesDiedThisTurn' }, 1);
   if (clause === 'an opponent lost life this turn')
     return atLeast({ kind: 'opponentsLostLifeThisTurn' }, 1);
+  // Life gained this turn (CR 119.10): The Gaffer, Angelic Accord, Mortality Spear.
+  if (clause === 'you gained life this turn' || clause === "you've gained life this turn")
+    return atLeast({ kind: 'lifeGainedThisTurn' }, 1);
+  {
+    const m = clause.match(/^you(?:'ve)? gained (\w+) or more life this turn$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null && n > 0) return atLeast({ kind: 'lifeGainedThisTurn' }, n);
+  }
+  if (clause === 'you gained or lost life this turn')
+    return anyOfConditions(
+      atLeast({ kind: 'lifeGainedThisTurn' }, 1),
+      atLeast({ kind: 'youLostLifeThisTurn' }, 1),
+    );
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))

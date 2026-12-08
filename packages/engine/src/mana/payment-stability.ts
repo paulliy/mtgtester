@@ -125,6 +125,8 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'tappedCreaturesControlledByTarget',
   'lifeTotal',
   'opponentsLostLifeThisTurn',
+  'lifeGainedThisTurn',
+  'youLostLifeThisTurn',
   'damageDealt',
   'energyAvailable',
   'manaSpent',
