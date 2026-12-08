@@ -21,8 +21,9 @@ import { executeAbility } from '../src/effects/resolve';
 import { applyPriorityAction } from '../src/actions/apply';
 import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
 import { createGame } from '../src/state/game';
-import { createToken, moveObject, playerById } from '../src/state/objects';
+import { createToken, moveObject, moveObjects, playerById } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
+import { pinStore } from './scenario/pin-store';
 import { conjure, copies, forest, gameConfig, oracle, pumpStrict, spawn } from './fixtures';
 
 const fixture = JSON.parse(
@@ -166,6 +167,39 @@ describe('turn history conditions', () => {
     createToken(ctx, TREASURE, 'P1');
     expect(holds(ctx, artifactsEntered(1), 'P1')).toBe(true);
     expect(holds(ctx, artifactsEntered(2), 'P1')).toBe(false);
+  });
+
+  it('turn-history-entered-together — a batch is recorded as it is once every entrant is on the battlefield', () => {
+    const ctx = pod('history-entered-together');
+    // "Creatures you control are artifacts in addition to their other types."
+    const fabricate = pinStore.get('Biotransference');
+    expect(interpretCard(fabricate).modeled).toBe(true);
+    for (const card of [bear(), bear(), fabricate]) {
+      const permanent = spawn(ctx, 'P1', card);
+      pumpStrict(moveObject(ctx, permanent, { zone: 'graveyard' }));
+    }
+    // The enchantment is last, so each Bear is moved before it is on the battlefield.
+    const cards = playerById(ctx, 'P1').graveyard.filter((card) =>
+      ['History Bear', 'Biotransference'].includes(card.name),
+    );
+    expect(cards.map((card) => card.name)).toEqual([
+      'History Bear',
+      'History Bear',
+      'Biotransference',
+    ]);
+    pumpStrict(moveObjects(ctx, cards, { zone: 'battlefield', controllerId: 'P1' }));
+    expect(
+      (ctx.state.turnHistory?.entered ?? []).map((record) => [
+        record.name,
+        record.types.includes('Artifact'),
+      ]),
+    ).toEqual([
+      ['History Bear', true],
+      ['History Bear', true],
+      ['Biotransference', false],
+    ]);
+    expect(holds(ctx, artifactsEntered(2), 'P1')).toBe(true);
+    expect(holds(ctx, artifactsEntered(3), 'P1')).toBe(false);
   });
 
   it('turn-history-died-and-revolt — a mass destruction records each creature for its own controller', () => {

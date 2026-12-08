@@ -1696,7 +1696,12 @@ export function* moveObject(
   }
 
   // Triggers: enters on arriving, dies on battlefield → graveyard.
-  if (target.zone === 'battlefield' && from !== 'battlefield')
+  // A batch (`moveObjects`) records its entrants once all of them are on the battlefield.
+  if (
+    target.zone === 'battlefield' &&
+    from !== 'battlefield' &&
+    target.deferEntersTriggers !== true
+  )
     recordEnteredHistory(ctx, next as EnginePermanent);
   if (
     target.zone === 'battlefield' &&
@@ -1827,6 +1832,9 @@ export function* moveObjects(
     if (entering && next !== null && next.zone === 'battlefield')
       entered.push(next as EnginePermanent);
   }
+  // Permanents entering together are recorded as the whole batch has them, an entrant that makes
+  // the others artifacts (Biotransference) included. One that has already left is read as it left.
+  for (const permanent of entered) recordEnteredHistory(ctx, permanent);
   // One enters event for the whole batch: "one or more … enter" triggers once (CR 603.2c), and
   // an ordinary watcher still fires once for each permanent it matches.
   queueTriggersForEvent(
@@ -4070,7 +4078,10 @@ function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
  */
 export function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): void {
   if (!gameReadsTurnHistoryRecords(ctx)) return;
-  const candidate = captureObjectFacts(ctx, perm).candidate;
+  const candidate = ctx.state.battlefield.includes(perm)
+    ? captureObjectFacts(ctx, perm).candidate
+    : perm.lastKnownFacts?.candidate;
+  if (candidate === undefined) return;
   ((ctx.state.turnHistory ??= {}).entered ??= []).push({
     ...candidate,
     controllerId: perm.controllerId,
