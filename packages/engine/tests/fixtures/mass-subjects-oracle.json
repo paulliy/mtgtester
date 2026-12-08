@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-08",
+  "cards": [
+    {
+      "sha256": "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c",
+      "card": {
+        "oracleId": "7dcb95a9-c114-4333-8b45-4380f92d9695",
+        "scryfallId": "3e0de032-a107-4095-b475-28f3f13b2c6e",
+        "name": "Reiver Demon",
+        "manaCost": "{4}{B}{B}{B}{B}",
+        "cmc": 8,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, if you cast it from your hand, destroy all nonartifact, nonblack creatures. They can't be regenerated.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8280be968bb7bd79bc160179d9f0970f0d3d825d4d44ae4e5c873c6a6f6c0de7",
+      "card": {
+        "oracleId": "3c2aec69-ffd9-4a34-888c-58adbbb99bb5",
+        "scryfallId": "820b6327-2cbf-4054-bc33-4baf9c26dd70",
+        "name": "Wakening Sun's Avatar",
+        "manaCost": "{5}{W}{W}{W}",
+        "cmc": 8,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Dinosaur Avatar",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur",
+          "Avatar"
+        ],
+        "oracleText": "When this creature enters, if you cast it from your hand, destroy all non-Dinosaur creatures.",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb67a192df65721a2fc8cb7dc33856d46c210f08a636a9543df2af9700b55c7e",
+      "card": {
+        "oracleId": "8b1e6b7c-892d-4058-b183-9121cdd623f0",
+        "scryfallId": "b7ab81d4-aaf7-4c72-9651-5e1482126928",
+        "name": "Angel of the Dire Hour",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flash\nFlying\nWhen this creature enters, if you cast it from your hand, exile all attacking creatures.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "de0036f162c11dff384201ca8c63b1ce54004648770ce7b554919d4cb572c70a",
+      "card": {
+        "oracleId": "86ec0b56-497f-481c-a03a-c4e64e8e7404",
+        "scryfallId": "94ad0b97-a318-4e76-ac79-b3e83417c333",
+        "name": "Searslicer Goblin",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Warrior"
+        ],
+        "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, create a 1/1 red Goblin creature token.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Raid"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0f36f1edfdee86ac56cc523b839fe5cbe3fccb2431596e5461db7f0c328d1027",
+      "card": {
+        "oracleId": "96230edf-568a-47dd-b877-9d92aa58fac8",
+        "scryfallId": "36fb6ee3-bd54-4e5b-b055-c2c42515c162",
+        "name": "Nevinyrral's Disk",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "This artifact enters tapped.\n{1}, {T}: Destroy all artifacts, creatures, and enchantments.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "49a8c90f7b14a640748051fe3bca4070b5cae502ca589587489badbb1c45d333",
+      "card": {
+        "oracleId": "47496941-8007-45a0-a981-76c683cbddc1",
+        "scryfallId": "c85f9623-5900-473c-a3b1-f98473b9a545",
+        "name": "Obliterate",
+        "manaCost": "{6}{R}{R}",
+        "cmc": 8,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell can't be countered.\nDestroy all artifacts, creatures, and lands. They can't be regenerated.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fbeb342725365db93d4b73f0ec1164d4e2363fc8e87dbfe999d96a9f2f89ef1d",
+      "card": {
+        "oracleId": "7bdfe368-353c-4f8d-851f-05b7ea9f905d",
+        "scryfallId": "99d26ff7-afff-40a0-b515-7928c2428809",
+        "name": "Jokulhaups",
+        "manaCost": "{4}{R}{R}",
+        "cmc": 6,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all artifacts, creatures, and lands. They can't be regenerated.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5d1eeae6572f14f00ad05dd2561dfa85125200520beb9a67a528cf3ad825ec9c",
+      "card": {
+        "oracleId": "c7ca25f3-7a22-477b-8546-4c2597d5d1ff",
+        "scryfallId": "1888ac60-a885-43a7-8e95-9523a0213644",
+        "name": "Extinguish All Hope",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all nonenchantment creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9f1e8f66f5211ddce2e06c79bf05ad66472976d21a967532497ba66ed71121bf",
+      "card": {
+        "oracleId": "3ab3996f-aa3f-4041-8634-8e197d51f108",
+        "scryfallId": "316a2d2f-ca94-463f-ada4-2b12bce6312f",
+        "name": "Mass Calcify",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all nonwhite creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05e9698c640fe04e1d1dae8e3f8da95f8e13ad1a9a5368adea13e971ffb29834",
+      "card": {
+        "oracleId": "8c95d823-6bbd-4484-8f38-b1bb20403085",
+        "scryfallId": "a81a9eb1-240b-40fd-9282-0f5abec63449",
+        "name": "Filter Out",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return all noncreature, nonland permanents to their owners' hands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3eba37f02fd9417638e2940b0483d565754d1cdbbf9036c0243f27a12828f7f7",
+      "card": {
+        "oracleId": "0390a3dc-386c-402f-a89c-b94867bfb0a2",
+        "scryfallId": "d5047c92-2885-4a7b-b51f-f3e093dca5ad",
+        "name": "Inundate",
+        "manaCost": "{3}{U}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Return all nonblue creatures to their owners' hands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e19bcf937ebaecc3d3d3e01cc953240f71fbfcfe08d2e381ac6f5cfb67066248",
+      "card": {
+        "oracleId": "bedf1dd5-b133-455b-bc3d-c7b1f469d91f",
+        "scryfallId": "13246172-7554-4edc-b6db-23dc91e4290a",
+        "name": "Imperial Subduer",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Samurai",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Samurai"
+        ],
+        "oracleText": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9ef23d486b8959b4bb328ece34e2cd2c4bd330c6cd954c61aae47fbe7ab784c8",
+      "card": {
+        "oracleId": "df5c1f34-94e4-4f89-b1af-943c430862d0",
+        "scryfallId": "8f279602-024a-44b6-9a36-465c16363cb5",
+        "name": "Oyobi, Who Split the Heavens",
+        "manaCost": "{6}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Spirit",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "oracleText": "Flying\nWhenever you cast a Spirit or Arcane spell, create a 3/3 white Spirit creature token with flying.",
+        "power": "3",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c86717b93bfb37f6f600fe709051bfda9b083b38c173608ca2ab233d7fbae11",
+      "card": {
+        "oracleId": "d9e24d7c-0907-45c1-b5d3-9fb16a929868",
+        "scryfallId": "daaa7b7e-76fc-47a0-a58d-1169be1aa335",
+        "name": "Organic Extinction",
+        "manaCost": "{8}{W}{W}",
+        "cmc": 10,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nDestroy all nonartifact creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "49d7d2c0ec1363ac1de122c02c296543b72f634a11cde9cc753e0e0b5b42c24e",
+      "card": {
+        "oracleId": "97f9aa5e-e34d-4029-9213-b32ebaf9859c",
+        "scryfallId": "ea5ddc28-dfc1-4b96-b6e2-590fcb1f83ef",
+        "name": "Their Name Is Death",
+        "manaCost": "{3}{B}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all nonartifact creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Reiver Demon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{3}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Shade",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{1}{B}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Unearth",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Return target creature card from your graveyard to the battlefield."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reiver-demon-cast-destroys-nonartifact-nonblack",
+      "title": "Reiver Demon: cast from your hand, it destroys every nonartifact, nonblack creature",
+      "clauses": [1, 2],
+      "instructions": ["Cast Reiver Demon from your hand."],
+      "expectedOutcome": "Scenario Bear and Scenario Wolf are destroyed; the artifact Scenario Golem, the black Scenario Shade and Reiver Demon itself stay.",
+      "seats": {
+        "P1": {
+          "hand": ["Reiver Demon"],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Bear",
+            "Scenario Golem",
+            "Scenario Shade"
+          ]
+        },
+        "P2": { "battlefield": ["Scenario Wolf"] }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Reiver Demon/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Bear"] } },
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Wolf"] } },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Reiver Demon", "Scenario Golem", "Scenario Shade"]
+          }
+        },
+        { "keywords": { "card": "Reiver Demon", "has": ["flying"] } }
+      ]
+    },
+    {
+      "id": "reiver-demon-not-cast-no-destruction",
+      "title": "Reiver Demon: put onto the battlefield without being cast from your hand, it destroys nothing",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Unearth returning Reiver Demon from your graveyard to the battlefield."
+      ],
+      "expectedOutcome": "Reiver Demon enters but was not cast, so Scenario Bear and Scenario Wolf survive.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Unearth"],
+          "battlefield": ["Swamp", "Scenario Bear"],
+          "graveyard": ["Reiver Demon"]
+        },
+        "P2": { "battlefield": ["Scenario Wolf"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Unearth/", "targets": ["Reiver Demon"] }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Reiver Demon", "Scenario Bear"]
+          }
+        },
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Wolf"] } }
+      ]
+    }
+  ]
+}

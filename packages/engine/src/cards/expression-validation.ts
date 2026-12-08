@@ -242,7 +242,7 @@ const conditionShapes = {
   },
   isUntapped: {},
   wasKicked: {},
-  sourceWasCast: {},
+  sourceWasCast: { fromZone: optional(oneOf('hand')) },
   announcedXAtLeast: { n: finite },
   escaped: {},
   castDuringYourMainPhase: {},

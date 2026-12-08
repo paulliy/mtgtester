@@ -761,6 +761,7 @@ const shapes = {
     right: { node: 'Value' },
     step: leaf,
     cardType: leaf,
+    fromZone: leaf,
   } satisfies Fields<Objects<Condition>>,
   RuleStatic: {
     scope: leaf,

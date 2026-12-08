@@ -1306,6 +1306,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'imperial-subduer.json',
+    file: scenarioFile(
+      'imperial-subduer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/imperial-subduer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'imposing-sovereign.json',
     file: scenarioFile(
       'imposing-sovereign.json',
@@ -1740,6 +1753,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'nevinyrrals-disk.json',
+    file: scenarioFile(
+      'nevinyrrals-disk.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/nevinyrrals-disk.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'nexus-of-fate.json',
     file: scenarioFile(
       'nexus-of-fate.json',
@@ -2068,6 +2094,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'reiver-demon.json',
+    file: scenarioFile(
+      'reiver-demon.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/reiver-demon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'remorseful-cleric.json',
     file: scenarioFile(
       'remorseful-cleric.json',
@@ -2199,6 +2235,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/scion-of-the-ur-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'searslicer-goblin.json',
+    file: scenarioFile(
+      'searslicer-goblin.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/searslicer-goblin.json',
           import.meta.url,
         ),
         'utf8',

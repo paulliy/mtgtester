@@ -6,23 +6,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2287 | 10.43% |
-| line | 1331 | 7.31% |
-| subject | 1156 | 5.70% |
+| effect | 2288 | 10.43% |
+| line | 1343 | 7.35% |
+| subject | 1142 | 5.67% |
 | trigger event | 391 | 1.55% |
 | cost | 302 | 1.28% |
 | amount | 144 | 0.69% |
 | target | 140 | 0.60% |
-| condition | 130 | 0.57% |
+| condition | 131 | 0.56% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2287)
+## effect (2288)
 
-- 39 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
-- 16 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
+- 40 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
+- 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
 - 14 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
 - 13 × `choose a creature type` (Distant Melody, Kindred Dominance, Raise the Palisade)
 - 12 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Reckless Impulse)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 
-## line (1331)
+## line (1343)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
 - 5 × `encore {m}{m}{m}` (Mist Dancer, Jubilation, Lamentation)
 
-## subject (1156)
+## subject (1142)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
@@ -145,23 +145,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
-## condition (130)
+## condition (131)
 
-- 7 × `you cast it from your hand` (Wakening Sun's Avatar, Cyclone Summoner, Angel of the Dire Hour)
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
-- 4 × `you attacked this turn` (Alesha, Who Laughs at Fate, Searslicer Goblin, Perforating Artist)
 - 4 × `you descended this turn` (Enterprising Scallywag, Ruin-Lurker Bat, Zoyowa Lava-Tongue)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
 - 3 × `a permanent left the battlefield under your control this turn` (Hidden Stockpile, Call for Unity, Aid from the Cowl)
 - 2 × `you control a basic land` (Abandoned Air Temple, Agna Qel'a)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
+- 2 × `an opponent has n or more poison counters` (The Seedcore, Distorted Curiosity)
 - 2 × `a creature died under your control this turn` (Denethor, Ruling Steward, Essenceknit Scholar)
 - 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
 - 2 × `a card left your graveyard this turn` (Gau, Feral Youth, Relic Retriever)
 - 2 × `this card is in your graveyard` (Master of Death, Glory)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
+- 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
 
 ## card filter (25)
 

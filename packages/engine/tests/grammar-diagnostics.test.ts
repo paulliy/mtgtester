@@ -34,9 +34,9 @@ describe('slot diagnostics', () => {
 
   it('names the condition when only the intervening-if is unknown', () => {
     const { failures } = interpretCardWithDiagnostics(
-      creature('When this creature enters, if you attacked this turn, draw a card.'),
+      creature('When this creature enters, if you sacrificed a Clue this turn, draw a card.'),
     );
-    expect(failures).toContainEqual({ slot: 'condition', text: 'you attacked this turn' });
+    expect(failures).toContainEqual({ slot: 'condition', text: 'you sacrificed a clue this turn' });
     expect(failures.some((failure) => failure.slot === 'trigger event')).toBe(false);
   });
 

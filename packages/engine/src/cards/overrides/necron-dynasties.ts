@@ -351,9 +351,7 @@ export function registerNECRON_DYNASTIESOverrides(): void {
     "III — Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.",
   ]);
 
-  unimplemented('97f9aa5e-e34d-4029-9213-b32ebaf9859c', 'Their Name Is Death', [
-    'Destroy all nonartifact creatures.',
-  ]);
+  // Their Name Is Death: restored to the interpreter (see necron-dynasties-remaining.ts).
 
   // Their Number Is Legion: restored in coverage PR02 (see necron-dynasties-remaining.ts).
 

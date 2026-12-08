@@ -374,6 +374,21 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     noun = noun.replace(/^an? /, '');
   }
 
+  // "Whenever a Samurai or Warrior you control attacks alone" (Raiyuu): either of two tribes.
+  {
+    const m = noun.match(/^([a-z-]+) or ([a-z-]+)( you control| an opponent controls)?$/);
+    if (m !== null) {
+      const first = resolveSubtype(titleCase(m[1] as string), card);
+      const second = resolveSubtype(titleCase(m[2] as string), card);
+      if (first !== null && second !== null) {
+        parts.push(anyOf(ofSubtype(first), ofSubtype(second)));
+        if (m[3] === ' you control') parts.push(YOURS);
+        else if (m[3] !== undefined) parts.push(OPPONENTS);
+        return parts.length === 1 ? (parts[0] as Selector) : allOf(...parts);
+      }
+    }
+  }
+
   // "Whenever an enchanted creature dies" (Hateful Eidolon): any creature with an Aura attached,
   // read off the leaving creature's last-known facts.
   if (noun === 'enchanted creature') {
@@ -492,10 +507,26 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
     noun = nontoken[1] as string;
   }
 
+  // "destroy all nonartifact, nonblack creatures" (Reiver Demon): leading negated colors, card
+  // types, supertypes or tribes, possibly comma-separated, each narrowing the set. A bare
+  // "non<x> permanents" is left to `parseSubject`, which reads "permanents" only with it.
+  // They are appended after the noun's own selector, so a card that already read this way keeps
+  // its selector order.
+  const negations: Selector[] = [];
+  for (;;) {
+    const m = noun.match(/^(non-?[a-z]+),? (.+)$/);
+    if (m === null || /^permanents\b/.test(m[2] as string)) break;
+    const qualifier = parseTargetQualifier(m[1] as string);
+    if (qualifier === null) break;
+    negations.push(qualifier);
+    noun = m[2] as string;
+  }
+
   // "artifacts and enchantments" is one mass-removal subject, not two independent effects.
   // Keep the alternation inside the selector so modal bullets such as Cleansing Nova remain
   // single modes and the conservative sentence splitter never sees this conjunction.
-  const typeAlternation = noun.split(' and ');
+  // "artifacts, creatures, and enchantments" (Nevinyrral's Disk) is the same list with commas.
+  const typeAlternation = noun.split(/,? and |, /);
   const typeNames: Record<string, string> = {
     creatures: 'Creature',
     artifacts: 'Artifact',
@@ -516,6 +547,7 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   const subject = parseSubject(noun, card) ?? parseTriggerSubject(noun, card);
   if (subject === null && !compoundTypeSelected) return null;
   if (subject !== null) parts.push(subject);
+  parts.push(...negations);
   return parts.length === 1 ? (parts[0] as Selector) : allOf(...parts);
 }
 

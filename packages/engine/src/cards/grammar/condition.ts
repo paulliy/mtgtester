@@ -29,6 +29,12 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   // "When this creature enters, if you cast it, …" (Shard of the Nightbringer): read from the
   // permanent's cast record, so reanimating or flickering it does not count.
   if (clause === 'you cast it') return { kind: 'sourceWasCast' };
+  // "if you cast it from your hand" (Wakening Sun's Avatar): the cast record's zone too.
+  if (clause === 'you cast it from your hand' || clause === 'it was cast from your hand')
+    return { kind: 'sourceWasCast', fromZone: 'hand' };
+  // "if you attacked this turn" (Alesha, Searslicer Goblin): the same turn record the
+  // activation restriction reads (Bloodsoaked Champion).
+  if (clause === 'you attacked this turn') return { kind: 'youAttackedThisTurn' };
   if (clause === 'it escaped' || clause === '~ escaped') {
     return { kind: 'escaped' };
   }
