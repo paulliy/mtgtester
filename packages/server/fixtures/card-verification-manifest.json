@@ -23707,8 +23707,7 @@
           ],
           "engineTestIds": [
             "cards/starlit-soothsayer.test.ts::starlit-soothsayer-lost-life-surveils",
-            "cards/starlit-soothsayer.test.ts::starlit-soothsayer-no-life-change-no-surveil",
-            "life-gained-this-turn.test.ts::life-gained-ignores-loss"
+            "cards/starlit-soothsayer.test.ts::starlit-soothsayer-no-life-change-no-surveil"
           ],
           "viewerScenarioIds": [
             "starlit-soothsayer-lost-life-surveils",
