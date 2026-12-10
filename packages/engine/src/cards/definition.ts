@@ -290,6 +290,12 @@ export interface CardDefinition {
    */
   suspend?: { timeCounters: number; cost: ParsedManaCost };
   /**
+   * Printed "Dredge N" (CR 702.52a): while this card is in its owner's graveyard and they have at
+   * least N cards in their library, each draw may be replaced by milling N cards and returning
+   * this card to their hand. Applied in `drawCards`.
+   */
+  dredge?: number;
+  /**
    * Which face-down keyword `morphCost` belongs to: megamorph puts a +1/+1 counter on it as it
    * is turned face up for that cost (CR 702.37b); disguise gives the face-down permanent ward
    * {2} (CR 702.168a). Absent for plain morph.

@@ -205,6 +205,8 @@ export function planSpellPayment(
             return [];
           // A card discarded or exiled from hand for this cost cannot also make its mana.
           if (manaSource.fromHand === true && consumed.has(manaSource.cardId)) return [];
+          // A graveyard card exiled for another part of the cost cannot also be delved.
+          if (manaSource.delve === true && consumed.has(manaSource.cardId)) return [];
           if (
             reserved.has(manaSource.cardId) &&
             manaSource.costs.some(
@@ -249,9 +251,13 @@ export function planSpellPayment(
                 // The replay planner proves board activations only; a card in hand that makes
                 // mana (Spirit Guide) is not offered to it (fail closed).
                 ...manaSourcesFor(context, payer.id, true, 'payment', false),
+                // Delve's graveyard cards are not offered to the replay planner either (fail
+                // closed): it proves board activations only.
                 ...(request.spellDefinition !== undefined &&
                 spellHasConvoke(request.spellDefinition)
-                  ? convokeSourcesFor(context, payer.id)
+                  ? convokeSourcesFor(context, payer.id, request.spellDefinition).filter(
+                      (source) => source.delve !== true,
+                    )
                   : []),
               ]),
             reservedObjectIds,

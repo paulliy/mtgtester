@@ -1358,6 +1358,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hyena-umbra.json',
+    file: scenarioFile(
+      'hyena-umbra.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/hyena-umbra.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'imperial-subduer.json',
     file: scenarioFile(
       'imperial-subduer.json',
@@ -1514,6 +1524,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'languish.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/languish.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'life-from-the-loam.json',
+    file: scenarioFile(
+      'life-from-the-loam.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/life-from-the-loam.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -1760,6 +1783,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/muddle-the-mixture.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mulldrifter.json',
+    file: scenarioFile(
+      'mulldrifter.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mulldrifter.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2901,6 +2934,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/trailblazers-boots.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'treasure-cruise.json',
+    file: scenarioFile(
+      'treasure-cruise.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/treasure-cruise.json',
           import.meta.url,
         ),
         'utf8',

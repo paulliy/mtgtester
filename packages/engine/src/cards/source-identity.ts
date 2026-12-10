@@ -8,6 +8,8 @@ export interface SourceCastState {
   wasKicked: boolean;
   announcedX: number;
   escaped: boolean;
+  /** Evoke (CR 702.74a): the spell that became it was cast for its evoke cost. */
+  evoked?: boolean;
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
 }
@@ -204,6 +206,7 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     wasKicked: permanent.wasKicked === true || permanent.kicked === true,
     announcedX: permanent.announcedX ?? 0,
     escaped: permanent.escaped === true,
+    ...(permanent.evoked === true ? { evoked: true } : {}),
     ...(attachedAuraControllerIds.length === 0 ? {} : { attachedAuraControllerIds }),
     copiable: copiableStateOf(permanent),
   };
