@@ -189,6 +189,11 @@ export type Selector =
   | { kind: 'powerAtMost'; n: number }
   | { kind: 'toughnessAtLeast'; n: number }
   /**
+   * EVENT-ONLY: "with toughness 2 or less" (Recruiter of the Guard). A candidate whose toughness
+   * is unknown (a "*" card outside the battlefield) never matches.
+   */
+  | { kind: 'toughnessAtMost'; n: number }
+  /**
    * EVENT-ONLY: "with base power and toughness 1/1" (Bess, Soul Nourisher) — power and toughness
    * after characteristic-defining and setting effects (layers 7a-7b), before counters and
    * modifications (CR 208.1, 613.4).
@@ -398,6 +403,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerAtMost':
     case 'powerAtMostSource':
     case 'toughnessAtLeast':
+    case 'toughnessAtMost':
     case 'basePowerToughness':
     case 'powerGreaterThanBase':
     case 'hasKeyword':
@@ -507,7 +513,8 @@ export function selectMatches(
     case 'powerAtLeast':
       return candidate.power >= selector.n;
     case 'powerAtMost':
-      return candidate.power <= selector.n;
+      // A "*" power outside the battlefield is unknown, not 0 (CR 604.3): refuse it.
+      return candidate.powerUnknown !== true && candidate.power <= selector.n;
     case 'powerAtMostSource':
       return (
         source.sourcePower !== undefined &&
@@ -522,6 +529,8 @@ export function selectMatches(
       return (candidate.counters?.[selector.counter] ?? 0) > 0;
     case 'toughnessAtLeast':
       return candidate.toughness !== undefined && candidate.toughness >= selector.n;
+    case 'toughnessAtMost':
+      return candidate.toughness !== undefined && candidate.toughness <= selector.n;
     case 'basePowerToughness':
       return (
         candidate.basePower === selector.power && candidate.baseToughness === selector.toughness

@@ -253,6 +253,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'sacrificedPower');
     case 'sacrificedToughness':
       return scopeFact(scope, 'sacrificedToughness');
+    case 'sacrificedManaValue':
+      return scopeFact(scope, 'sacrificedManaValue');
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);
@@ -353,6 +355,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       ).length;
     case 'powerOfTriggerObject':
       return eventObjectFacts(ctx, scope)?.power ?? 0;
+    case 'toughnessOfTriggerObject':
+      return eventObjectFacts(ctx, scope)?.toughness ?? 0;
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;
@@ -409,12 +413,30 @@ export function offBattlefieldCdaPower(
   card: EngineCardObject,
   ownerId: string,
 ): number | undefined {
+  return offBattlefieldCdaStat(ctx, card, ownerId, 'power');
+}
+
+/** `offBattlefieldCdaPower` for toughness ("Tarmogoyf's power is … and its toughness is …"). */
+export function offBattlefieldCdaToughness(
+  ctx: GameContext,
+  card: EngineCardObject,
+  ownerId: string,
+): number | undefined {
+  return offBattlefieldCdaStat(ctx, card, ownerId, 'toughness');
+}
+
+function offBattlefieldCdaStat(
+  ctx: GameContext,
+  card: EngineCardObject,
+  ownerId: string,
+  stat: 'power' | 'toughness',
+): number | undefined {
   const def = getDefByOracleId(ctx, card.oracleId, card.name);
   for (const effect of def.staticEffects) {
     const { op } = effect;
     if (effect.affects.kind !== 'self' || effect.condition !== undefined) continue;
     if (!('layer' in op) || op.layer !== 7 || op.sublayer !== 'a') continue;
-    return evaluateValueIn(ctx, op.power, { controllerId: ownerId, sourceCardId: card.cardId });
+    return evaluateValueIn(ctx, op[stat], { controllerId: ownerId, sourceCardId: card.cardId });
   }
   return undefined;
 }

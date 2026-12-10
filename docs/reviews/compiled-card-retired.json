@@ -478,6 +478,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
     },
     {
+      "name": "Fierce Empath",
+      "oracleId": "5104053a-d394-4b00-82a4-60fd9f051a6e",
+      "patchSha256": "3364418c36bb41586e2a2be196f4329b1a09c2d8c47f0d71fd60e591b5e4771b",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
       "name": "Fiery Cannonade",
       "oracleId": "7e108b31-2ea3-4129-b324-a2d31c78bbe6",
       "patchSha256": "0838e0643785715703399cde1e07a1cb325acfe2e3d8495a3d81d513aecfc03c",
@@ -828,6 +835,13 @@
       "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
+      "name": "Merchant Scroll",
+      "oracleId": "86cebe2a-95e7-4f22-99cc-e805aeaf347e",
+      "patchSha256": "476c52dbd6b3198f300d87fbb8a0ee538d0aa235391182344f88f4a679507019",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
       "name": "Mercurial Spelldancer",
       "oracleId": "5b90f8ed-84b2-4306-9dfa-b5654ea0e4cd",
       "patchSha256": "665eb52100fe5cd15c5c45a1bda28d3c9c3316a0ecab7f8e8b9a69de73951ade",
@@ -875,6 +889,13 @@
       "patchSha256": "4d72f25a34683fb8740f05d4e11b19e372c96b73ca97580ea0293b78a3a519b3",
       "batch": "chunk-001",
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
+    },
+    {
+      "name": "Natural Order",
+      "oracleId": "8c1fe337-375a-4add-93b6-0ac39ed72b4f",
+      "patchSha256": "c9a8557143b74b4a0126054462cba21c918b1fe0638933ba50d145f53e5f43f6",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
     },
     {
       "name": "Necroduality",
@@ -933,6 +954,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: its animation overwrites base P/T and fails to add Artifact."
     },
     {
+      "name": "Planar Bridge",
+      "oracleId": "853c6cc0-ed2b-4d65-add1-2449ade8cf68",
+      "patchSha256": "1bd48a723152f95152815690fac25addc1f7ed46c25563dd753e9d078e08856a",
+      "batch": "chunk-005",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
       "name": "Planar Engineering",
       "oracleId": "dc48079a-b1c4-4c43-a989-418c78a264ec",
       "patchSha256": "f4c35966a185b0a465a10290b3be15d1cea8f8c149ad1210bdb520dab09123f1",
@@ -989,11 +1017,25 @@
       "reason": "PR #94's grammar now parses the claimed line (evasion/blocking batch); the interpreter models the card"
     },
     {
+      "name": "Ranger of Eos",
+      "oracleId": "b9c8b929-f3ee-457f-9cbc-9de18eb69dc5",
+      "patchSha256": "7feb9173a84f1f89335ffa204bb0bea10a6d2b901bbe9ac91ce8278c2fee66b7",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
       "name": "Reckless Rage",
       "oracleId": "d7e2b2ba-cb5e-41f1-ad33-baf56c0b72ed",
       "patchSha256": "37c6b6e6684fa9eb87273af5cd9562f38e29bb1dea0e7a3dab39342551cecd48",
       "batch": "chunk-015",
       "reason": "Sweep 2026-11-19 (#95): its two damage amounts are dealt in two events, not simultaneously (same as Self-Destruct)."
+    },
+    {
+      "name": "Recruitment Officer",
+      "oracleId": "97dfc025-afc2-42d8-a20a-f29d60754a2e",
+      "patchSha256": "5e80b87203c5d480a66a8d2eecffb2b9e0aa7bda3aecd80f76e01c2be01f943f",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
     },
     {
       "name": "Reject Imperfection",
@@ -1122,6 +1164,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: its damage is dealt in two events, not simultaneously."
     },
     {
+      "name": "Shadow-Rite Priest",
+      "oracleId": "cf42a7e3-71ee-40b8-a6ca-0368c746e128",
+      "patchSha256": "79fe18c53777c110ef29684691068e99d3e375aab98a922a090ced4979eba6af",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
       "name": "Shelter",
       "oracleId": "c1909d70-d8f4-4c54-8587-0a910f123238",
       "patchSha256": "61363c8f7fcdf0fa44fed860d28227ef10c33d9f2c69b33f089a857d3f4af90b",
@@ -1190,6 +1239,13 @@
       "patchSha256": "13af96a25a640b9fdde1ffb48a37026b085df5c98e3ab57ce0f29b68134d971a",
       "batch": "chunk-009",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Spellseeker",
+      "oracleId": "47a785ed-8095-4685-8daa-02c4e2b0ffcd",
+      "patchSha256": "8b1757430ed7551506c483de78938e065c0483362ef681b81e23099b9d7540c9",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
     },
     {
       "name": "Spider Food",
@@ -1316,6 +1372,13 @@
       "patchSha256": "46b834ce0653293da4b4028b04410720eaf6aa39b66ed4ca445953b82d8da144",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Trinket Mage",
+      "oracleId": "ffc95093-24a2-4616-a44a-24788e8df9c8",
+      "patchSha256": "9122103f3755566ba75fc6f70fd1cf2493232f9a815261d61458c6f07c0f5673",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
     },
     {
       "name": "Troll of Khazad-dûm",
@@ -1449,6 +1512,13 @@
       "patchSha256": "2156b5ad05c3431e21cc07c3de4943db5f2bef798907117ecd30b889dfcba1e2",
       "batch": "chunk-010",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Zur the Enchanter",
+      "oracleId": "d7950018-d744-48a8-81aa-0d8384703f48",
+      "patchSha256": "63ea481ce3d4d4a641b68a794de6c1e5ea50cd46fda5a7f2448e174f2132457d",
+      "batch": "chunk-005",
+      "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
     }
   ]
 }
