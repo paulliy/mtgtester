@@ -413,12 +413,30 @@ export function offBattlefieldCdaPower(
   card: EngineCardObject,
   ownerId: string,
 ): number | undefined {
+  return offBattlefieldCdaStat(ctx, card, ownerId, 'power');
+}
+
+/** `offBattlefieldCdaPower` for toughness ("Tarmogoyf's power is … and its toughness is …"). */
+export function offBattlefieldCdaToughness(
+  ctx: GameContext,
+  card: EngineCardObject,
+  ownerId: string,
+): number | undefined {
+  return offBattlefieldCdaStat(ctx, card, ownerId, 'toughness');
+}
+
+function offBattlefieldCdaStat(
+  ctx: GameContext,
+  card: EngineCardObject,
+  ownerId: string,
+  stat: 'power' | 'toughness',
+): number | undefined {
   const def = getDefByOracleId(ctx, card.oracleId, card.name);
   for (const effect of def.staticEffects) {
     const { op } = effect;
     if (effect.affects.kind !== 'self' || effect.condition !== undefined) continue;
     if (!('layer' in op) || op.layer !== 7 || op.sublayer !== 'a') continue;
-    return evaluateValueIn(ctx, op.power, { controllerId: ownerId, sourceCardId: card.cardId });
+    return evaluateValueIn(ctx, op[stat], { controllerId: ownerId, sourceCardId: card.cardId });
   }
   return undefined;
 }

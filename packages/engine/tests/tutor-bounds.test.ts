@@ -277,6 +277,42 @@ describe('resolution-time tutor bounds, sacrificed mana value, filters, toughnes
     expect(playerById(ctx, 'P1').hand.map((card) => card.name)).toEqual(['Recruit Knight']);
   });
 
+  it('tutor-bounds-filter-cda — a "*" creature card in the library is judged by its characteristic-defining power (CR 604.3)', () => {
+    const swarm = oracle({
+      name: 'Recruit Swarm',
+      typeLine: 'Creature — Insect',
+      subtypes: ['Insect'],
+      manaCost: '{2}{G}',
+      power: '*',
+      toughness: '*',
+      oracleText:
+        "Recruit Swarm's power and toughness are each equal to the number of creatures you control.",
+    });
+    expect(interpretCard(swarm).modeled).toBe(true);
+    const offered = (extraCreatures: number): string[] => {
+      const ctx = pod(`recruiter-cda-${extraCreatures}`);
+      lands(ctx, 'R', 3);
+      for (let i = 0; i < extraCreatures; i++)
+        spawn(ctx, 'P1', creature(`Recruit Guard ${i}`, '{W}', 1, 1));
+      const recruiter = conjure(ctx, 'P1', pinned('Imperial Recruiter'), 'hand');
+      conjure(ctx, 'P1', swarm, 'library');
+      conjure(ctx, 'P1', creature('Recruit Knight', '{1}{W}', 2, 2), 'library');
+      pumpStrict(priority(ctx, recruiter.id, 'castSpell'));
+      pumpStrict(resolveTopOfStack(ctx));
+      pumpStrict(priorityCheckpoint(ctx));
+      const seen: string[][] = [];
+      pump(resolveTopOfStack(ctx), script([searchFor('Recruit Knight', seen)]));
+      return (seen[0] ?? []).filter((option) => option.startsWith('Put')).sort();
+    };
+    // The Recruiter and one Guard: the Swarm is a 2/2 in the library, so it is offered.
+    expect(offered(1)).toEqual([
+      expect.stringContaining('Recruit Knight'),
+      expect.stringContaining('Recruit Swarm'),
+    ]);
+    // The Recruiter and two Guards: a 3/3, so it is not.
+    expect(offered(2)).toEqual([expect.stringContaining('Recruit Knight')]);
+  });
+
   it("tutor-bounds-toughness — Verdant Sun's Avatar gains life equal to the entering creature's toughness", () => {
     const ctx = pod('avatar');
     spawn(ctx, 'P1', pinned("Verdant Sun's Avatar"));
@@ -314,6 +350,47 @@ describe('resolution-time tutor bounds, sacrificed mana value, filters, toughnes
         .map((perm) => perm.name)
         .sort(),
     ).toEqual(['Dominance Elf', 'Enemy Elf']);
+  });
+
+  it('tutor-bounds-chosen-type-any — Kindred Dominance can name a type no creature has, destroying every creature but a changeling', () => {
+    const ctx = pod('dominance-any');
+    lands(ctx, 'B', 7);
+    const dominance = conjure(ctx, 'P1', pinned('Kindred Dominance'), 'hand');
+    const elf = (name: string, oracleText = '') =>
+      oracle({
+        name,
+        typeLine: 'Creature — Elf',
+        subtypes: ['Elf'],
+        manaCost: '{G}',
+        power: '1',
+        toughness: '1',
+        oracleText,
+      });
+    spawn(ctx, 'P1', elf('Lone Elf'));
+    spawn(ctx, 'P2', elf('Rival Elf'));
+    spawn(ctx, 'P2', elf('Rival Changeling', 'Changeling'));
+    pumpStrict(priority(ctx, dominance.id, 'castSpell'));
+    let options: string[] = [];
+    pump(
+      resolveTopOfStack(ctx),
+      script([
+        {
+          prompt: 'choose a creature type',
+          answer: (decision) => {
+            options = decision.options.map((option) => option.description);
+            const index = options.findIndex((option) => option.includes('no creature here has'));
+            return { index, targets: new Map() };
+          },
+        },
+      ]),
+    );
+    expect(options).toContain('Elf');
+    expect(options.filter((option) => option.includes('no creature here has'))).toHaveLength(1);
+    expect(
+      ctx.state.battlefield
+        .filter((perm) => perm.name.includes('Elf') || perm.name.includes('Changeling'))
+        .map((perm) => perm.name),
+    ).toEqual(['Rival Changeling']);
   });
 
   it('tutor-bounds-chosen-type-shrink — Crippling Fear spares the named type and the shrink lasts the turn', () => {

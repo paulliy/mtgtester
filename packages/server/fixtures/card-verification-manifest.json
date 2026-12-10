@@ -24241,12 +24241,13 @@
         {
           "oracleText": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
           "implementation": [
-            "enters trigger; searchLibrary creature card with powerAtMost 2 (known power only), revealed, into hand, then shuffle"
+            "enters trigger; searchLibrary creature card with powerAtMost 2: printed power, or a \"*\" card's characteristic-defining power evaluated in the library (CR 604.3); revealed, into hand, then shuffle"
           ],
           "engineTestIds": [
             "cards/imperial-recruiter.test.ts::imperial-recruiter-finds-small-power",
             "cards/imperial-recruiter.test.ts::imperial-recruiter-skips-big-power",
-            "tutor-bounds.test.ts::tutor-bounds-filter"
+            "tutor-bounds.test.ts::tutor-bounds-filter",
+            "tutor-bounds.test.ts::tutor-bounds-filter-cda"
           ],
           "viewerScenarioIds": [
             "imperial-recruiter-finds-small-power",
@@ -24287,13 +24288,14 @@
         {
           "oracleText": "Choose a creature type. Destroy all creatures that aren't of the chosen type.",
           "implementation": [
-            "chooseCreatureTypeThen: the type is named as the spell resolves (CR 608.2d), then destroyEach creature not of the chosen subtype"
+            "chooseCreatureTypeThen: the type is named as the spell resolves (CR 608.2d) from the types on the board and in the decklist plus one type no creature has, which stands for every other type (CR 205.3m); then destroyEach creature not of the chosen subtype"
           ],
           "engineTestIds": [
             "cards/kindred-dominance.test.ts::kindred-dominance-spares-chosen-type",
             "cards/kindred-dominance.test.ts::kindred-dominance-other-type-named",
             "tutor-bounds.test.ts::tutor-bounds-chosen-type",
-            "tutor-bounds.test.ts::tutor-bounds-chosen-type-shrink"
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-shrink",
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-any"
           ],
           "viewerScenarioIds": [
             "kindred-dominance-spares-chosen-type",

@@ -9,7 +9,7 @@ import { selectMatches, selectorReadsSourcePower } from '../cards/selector';
 import { candidateOf, computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
 import { spellTargetOccurrences } from '../stack/target-occurrences';
-import { offBattlefieldCdaPower } from '../effects/values';
+import { offBattlefieldCdaPower, offBattlefieldCdaToughness } from '../effects/values';
 import { spellManaValue } from '../state/objects';
 import {
   cardZoneCandidate,
@@ -85,22 +85,31 @@ function sourcePowerFor(ctx: GameContext, context: TargetContext): { sourcePower
 }
 
 /**
- * A graveyard card as a selector candidate. A "*" power is its characteristic-defining ability
- * evaluated in the graveyard (CR 604.3); with none, it stays unknown and a source-power
- * comparison refuses it.
+ * A card in a graveyard or library as a selector candidate. A "*" power or toughness is its
+ * characteristic-defining ability evaluated in that zone (CR 604.3); with none, it stays unknown
+ * and a power or toughness comparison refuses it.
  */
-function graveyardCandidate(
+export function offBattlefieldCandidate(
   ctx: GameContext,
   card: EngineCardObject,
   ownerId: PlayerId,
 ): SelectorCandidate {
-  const candidate = cardZoneCandidate(ctx, card, ownerId);
-  if (candidate.powerUnknown !== true) return candidate;
-  const power = offBattlefieldCdaPower(ctx, card, ownerId);
-  if (power === undefined) return candidate;
-  const { powerUnknown: _unknown, ...known } = candidate;
-  return { ...known, power };
+  let candidate = cardZoneCandidate(ctx, card, ownerId);
+  if (candidate.powerUnknown === true) {
+    const power = offBattlefieldCdaPower(ctx, card, ownerId);
+    if (power !== undefined) {
+      const { powerUnknown: _unknown, ...known } = candidate;
+      candidate = { ...known, power };
+    }
+  }
+  if (candidate.toughness === undefined) {
+    const toughness = offBattlefieldCdaToughness(ctx, card, ownerId);
+    if (toughness !== undefined) candidate = { ...candidate, toughness };
+  }
+  return candidate;
 }
+
+const graveyardCandidate = offBattlefieldCandidate;
 
 /** Authoritative domain/characteristic predicate at preview, announcement, and resolution. */
 export function targetIsLegal(
