@@ -24177,6 +24177,110 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "24d0f5e7-0d9e-4b76-900e-a7274e80312d": {
+      "name": "Mulldrifter",
+      "oracleSha256": "cea4ae4dcc82711da5c40323ee0c973e4af244d64b61625df5f4e3af66698c01",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, draw two cards.",
+          "implementation": ["enters trigger: draw 2"],
+          "engineTestIds": [
+            "cards/mulldrifter.test.ts::mulldrifter-evoked-draws-and-is-sacrificed",
+            "cards/mulldrifter.test.ts::mulldrifter-hard-cast-stays",
+            "evoke.test.ts::evoke-cast-sacrificed"
+          ],
+          "viewerScenarioIds": [
+            "mulldrifter-evoked-draws-and-is-sacrificed",
+            "mulldrifter-hard-cast-stays"
+          ]
+        },
+        {
+          "oracleText": "Evoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+          "implementation": [
+            "alternativeCasts nonMana {2}{U} evoked; enters trigger with intervening-if condition evoked: sacrifice source (CR 702.74a)"
+          ],
+          "engineTestIds": [
+            "cards/mulldrifter.test.ts::mulldrifter-evoked-draws-and-is-sacrificed",
+            "cards/mulldrifter.test.ts::mulldrifter-hard-cast-stays"
+          ],
+          "viewerScenarioIds": [
+            "mulldrifter-evoked-draws-and-is-sacrificed",
+            "mulldrifter-hard-cast-stays"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "354affb3-1be7-4a9e-91da-2989eb54f62d": {
+      "name": "Hyena Umbra",
+      "oracleSha256": "589124c78b7118e9b1383c48025b19da5a7c868b59b266a4e2e37dc190f93803",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+          "implementation": [
+            "keyword umbra armor: replaceDestruction offers destroying the Aura and removing the host's damage, for effects and the lethal-damage SBA (CR 702.89a)"
+          ],
+          "engineTestIds": [
+            "cards/hyena-umbra.test.ts::hyena-umbra-destroyed-instead",
+            "cards/hyena-umbra.test.ts::hyena-umbra-lethal-damage"
+          ],
+          "viewerScenarioIds": ["hyena-umbra-destroyed-instead", "hyena-umbra-lethal-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ac8fba34-512c-4f24-999a-ab72f1ce4acb": {
+      "name": "Life from the Loam",
+      "oracleSha256": "4eb8338e19689447e5b699835c10e5472fb90ca45a6a51a36b185a363d5ed789",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+          "implementation": [
+            "dredge 3: drawCards offers milling 3 and returning the card instead of each draw while the library has 3+ cards (CR 702.52)"
+          ],
+          "engineTestIds": [
+            "cards/life-from-the-loam.test.ts::life-from-the-loam-dredges-instead-of-drawing",
+            "cards/life-from-the-loam.test.ts::life-from-the-loam-decline-draws"
+          ],
+          "viewerScenarioIds": [
+            "life-from-the-loam-dredges-instead-of-drawing",
+            "life-from-the-loam-decline-draws"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5b6bdf5a-2742-4851-92cd-a857a3852836": {
+      "name": "Treasure Cruise",
+      "oracleSha256": "a5a1cc69a07046b06fcf18e62579971ffbd5e43be38b9614b5ff7111a89b355a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)",
+          "implementation": [
+            "ruleStatic delve: graveyard cards are convoke-style payment sources that pay one generic pip each and are exiled (CR 702.66)"
+          ],
+          "engineTestIds": [
+            "cards/treasure-cruise.test.ts::treasure-cruise-delves-seven",
+            "cards/treasure-cruise.test.ts::treasure-cruise-delves-only-your-graveyard"
+          ],
+          "viewerScenarioIds": [
+            "treasure-cruise-delves-seven",
+            "treasure-cruise-delves-only-your-graveyard"
+          ]
+        },
+        {
+          "oracleText": "Draw three cards.",
+          "implementation": ["spell: draw 3"],
+          "engineTestIds": ["cards/treasure-cruise.test.ts::treasure-cruise-delves-seven"],
+          "viewerScenarioIds": ["treasure-cruise-delves-seven"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

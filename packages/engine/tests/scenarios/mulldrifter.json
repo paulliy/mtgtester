@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Mulldrifter",
+  "scenarios": [
+    {
+      "id": "mulldrifter-evoked-draws-and-is-sacrificed",
+      "title": "Mulldrifter: cast for its evoke cost, it draws two cards and is sacrificed",
+      "clauses": [2, 3],
+      "instructions": [
+        "With only three Islands, cast Mulldrifter for its evoke cost {2}{U}.",
+        "Put the draw trigger on the stack first, so the sacrifice trigger resolves first."
+      ],
+      "expectedOutcome": "Mulldrifter enters, its evoke trigger sacrifices it, and its enters trigger still draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Mulldrifter"],
+          "battlefield": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Mulldrifter.*\\(evoke\\)/" },
+        { "player": "P1", "choose": "When this creature enters, draw two cards." }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Mulldrifter"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "lacks": ["Mulldrifter"] } },
+        { "event": { "type": "draw", "count": 2 } }
+      ]
+    },
+    {
+      "id": "mulldrifter-hard-cast-stays",
+      "title": "Mulldrifter: cast for its mana cost, it draws two cards and stays",
+      "clauses": [2, 3],
+      "instructions": ["With five Islands, cast Mulldrifter for its mana cost {4}{U}."],
+      "expectedOutcome": "Mulldrifter enters and stays on the battlefield; only its draw trigger happens.",
+      "seats": {
+        "P1": {
+          "hand": ["Mulldrifter"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Mulldrifter(?!.*\\(evoke\\))/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Mulldrifter"] } },
+        { "event": { "type": "draw", "count": 2 } }
+      ]
+    }
+  ]
+}

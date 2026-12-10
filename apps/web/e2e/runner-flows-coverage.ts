@@ -13,7 +13,8 @@ type Helpers = {
  * life gained this turn, variable-count "up to N target" spells and abilities, shield counters,
  * mass subjects, two-tribe subjects, cast-from-hand and raid conditions, and the turn-history
  * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying,
- * the sacrificed creature's power, and a creature dealing damage equal to its power).
+ * the sacrificed creature's power, and a creature dealing damage equal to its power, evoke, umbra
+ * armor, dredge and delve).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -233,6 +234,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await chosen.click();
     }
     await confirmButton(page).click();
+  }
+
+  /** Click a hand card and pick the Cast row whose text matches `mode`, when it offers several. */
+  async function startCastMode(page: Page, name: string, mode: RegExp): Promise<void> {
+    const source = hand(page, name);
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const rows = page.locator('.source-actions .source-action-row button');
+    if ((await rows.count()) > 1) await rows.filter({ hasText: mode }).first().click();
   }
 
   /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
@@ -594,6 +604,80 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Scenario Pup')).toHaveCount(1);
       await expect(permanent(page, 'P2', 'Scenario Giant')).toHaveCount(1);
+    },
+    'mulldrifter-evoked-draws-and-is-sacrificed': async (page) => {
+      await startCastMode(page, 'Mulldrifter', /evoke/i);
+      await confirmButton(page).click();
+      // Its draw trigger and its evoke trigger fire together: put the draw on the stack first.
+      const draw = page.getByRole('button', {
+        name: /Mulldrifter: When this creature enters, draw two cards/,
+      });
+      await passStackUntil(page, draw);
+      await draw.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mulldrifter'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Mulldrifter')).toHaveCount(0);
+      await expect(hand(page, 'Mulldrifter')).toHaveCount(0);
+    },
+    'mulldrifter-hard-cast-stays': async (page) => {
+      await startCastMode(page, 'Mulldrifter', /^(?!.*evoke)/i);
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Mulldrifter'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Mulldrifter')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Mulldrifter')).toHaveCount(0);
+    },
+    'hyena-umbra-destroyed-instead': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Hyena Umbra'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Hyena Umbra')).toHaveCount(0);
+    },
+    'hyena-umbra-lethal-damage': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Hyena Umbra'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
+    'life-from-the-loam-dredges-instead-of-drawing': async (page) => {
+      await startCast(page, 'Scenario Insight');
+      await confirmButton(page).click();
+      const dredge = cardChoice(page, 'Life from the Loam', 'Dredge');
+      await passStackUntil(page, dredge);
+      await dredge.click();
+      await passStackUntil(page, hand(page, 'Life from the Loam'));
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Life from the Loam')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Rock')).toHaveCount(3);
+    },
+    'life-from-the-loam-decline-draws': async (page) => {
+      await startCast(page, 'Scenario Insight');
+      await confirmButton(page).click();
+      const draw = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Draw', exact: true });
+      await passStackUntil(page, draw);
+      await draw.click();
+      await passStackUntil(page, hand(page, 'Scenario Rock'));
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Life from the Loam')).toHaveCount(1);
+      await expect(hand(page, 'Life from the Loam')).toHaveCount(0);
+    },
+    'treasure-cruise-delves-seven': async (page) => {
+      await startCast(page, 'Treasure Cruise');
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Treasure Cruise'));
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Rock')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Rock')).toHaveCount(7);
+    },
+    'treasure-cruise-delves-only-your-graveyard': async (page) => {
+      await startCast(page, 'Treasure Cruise');
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Treasure Cruise'));
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Rock')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rock')).toHaveCount(7);
     },
     'denethor-creature-died-makes-soldier': async (page) => {
       await activateOnly(page, 'Denethor, Ruling Steward');

@@ -414,6 +414,7 @@ function reincarnate(ctx: GameContext, obj: EngineObject, zone: Zone): EngineCar
       ? { unlockedDoors: [...obj.unlockedDoors] }
       : {}),
     ...(zone === 'battlefield' && obj.escaped === true ? { escaped: true } : {}),
+    ...(zone === 'battlefield' && obj.evoked === true ? { evoked: true } : {}),
     // How a spell was cast — its X and any kicker-style payments — describes the permanent that
     // spell becomes (CR 107.3m, 702.33d), and nothing after: a kicked creature that dies and is
     // reanimated was not kicked, and an X creature put onto the battlefield later has X = 0.
@@ -850,47 +851,94 @@ export function removeShieldCounter(
 }
 
 /**
- * Replace a destruction of `perm` by an effect (CR 614.8, 122.1c): a regeneration shield or a
- * shield counter. Not for a state-based action's destruction, which a shield counter does not
- * replace.
- * When both apply, the permanent's controller chooses which one replaces it (CR 616.1); only that
- * one is used. Returns true when the destruction was replaced. "Can't be regenerated" leaves the
- * shield counter, which is not regeneration.
+ * The Auras with umbra armor attached to `perm` (CR 702.89a): each one's "if enchanted permanent
+ * would be destroyed, instead remove all damage marked on it and destroy this Aura".
+ */
+export function umbraArmorAurasOf(ctx: GameContext, perm: EnginePermanent): EnginePermanent[] {
+  return ctx.state.battlefield.filter(
+    (aura) =>
+      aura.attachedTo === perm.id &&
+      aura.id !== perm.id &&
+      computeCharacteristics(ctx, aura).keywords.includes('umbra armor'),
+  );
+}
+
+/**
+ * Apply one umbra armor replacement (CR 702.89a): remove all damage marked on the enchanted
+ * permanent and destroy the Aura instead. The Aura's own destruction is an ordinary one, so it can
+ * be replaced in turn (it may be indestructible or regenerate); the permanent is saved either way.
+ */
+function* applyUmbraArmor(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  aura: EnginePermanent,
+): GameGen<true> {
+  perm.damageMarked = 0;
+  perm.damagedByDeathtouch = false;
+  emit(ctx, 'umbraArmorReplaced', { permanent: perm.name, aura: aura.name }, perm.controllerId);
+  if (computeCharacteristics(ctx, aura).keywords.includes('indestructible')) {
+    emit(ctx, 'destroyPrevented', { target: aura.name, source: aura.name });
+    return true;
+  }
+  if (yield* replaceDestruction(ctx, aura)) return true;
+  emit(ctx, 'destroy', { target: aura.name, source: aura.name });
+  yield* moveObject(ctx, aura, { zone: 'graveyard' });
+  return true;
+}
+
+/**
+ * Replace a destruction of `perm` (CR 614.8): a regeneration shield, a shield counter, or an Aura
+ * with umbra armor attached to it (CR 702.89a). A shield counter replaces only a destruction by an
+ * effect, not a state-based action's (CR 122.1c), so `cause` is `'sba'` for lethal damage.
+ * When several apply, the permanent's controller chooses which one replaces it (CR 616.1); only
+ * that one is used. Returns true when the destruction was replaced. "Can't be regenerated" leaves
+ * the shield counter and umbra armor, which are not regeneration.
  */
 export function* replaceDestruction(
   ctx: GameContext,
   perm: EnginePermanent,
   cantRegenerate = false,
+  cause: 'effect' | 'sba' = 'effect',
 ): GameGen<boolean> {
-  const regenerates = !cantRegenerate && perm.regenerationShields > 0;
-  const shielded = counterCount(perm.counters, 'shield') > 0;
-  if (regenerates && shielded) {
-    const choices = ['regenerate', 'shield'] as const;
+  type Replacement =
+    { kind: 'regenerate' } | { kind: 'shield' } | { kind: 'umbra'; aura: EnginePermanent };
+  const replacements: Replacement[] = [
+    ...(!cantRegenerate && perm.regenerationShields > 0 ? [{ kind: 'regenerate' as const }] : []),
+    ...(cause === 'effect' && counterCount(perm.counters, 'shield') > 0
+      ? [{ kind: 'shield' as const }]
+      : []),
+    ...umbraArmorAurasOf(ctx, perm).map((aura) => ({ kind: 'umbra' as const, aura })),
+  ];
+  if (replacements.length === 0) return false;
+  let choice = replacements[0]!;
+  if (replacements.length > 1) {
     const outcome = yield {
       decisionType: 'general',
       player: perm.controllerId,
       prompt: `${perm.name} would be destroyed: choose which effect replaces it`,
-      options: [
+      options: replacements.map((replacement) =>
         plainOption({
           type: 'destroyReplacement',
-          description: `Regenerate ${perm.name}`,
+          description:
+            replacement.kind === 'regenerate'
+              ? `Regenerate ${perm.name}`
+              : replacement.kind === 'shield'
+                ? `Remove a shield counter from ${perm.name}`
+                : `Destroy ${replacement.aura.name} instead (umbra armor)`,
           verb: 'Apply',
         }),
-        plainOption({
-          type: 'destroyReplacement',
-          description: `Remove a shield counter from ${perm.name}`,
-          verb: 'Apply',
-        }),
-      ],
+      ),
     };
-    const choice = optionAt(choices, outcome, 'objects.replaceDestruction');
-    return choice === 'regenerate'
-      ? consumeRegenerationShield(ctx, perm)
-      : removeShieldCounter(ctx, perm, 'destroy');
+    choice = optionAt(replacements, outcome, 'objects.replaceDestruction');
   }
-  if (regenerates) return consumeRegenerationShield(ctx, perm);
-  if (shielded) return removeShieldCounter(ctx, perm, 'destroy');
-  return false;
+  switch (choice.kind) {
+    case 'regenerate':
+      return consumeRegenerationShield(ctx, perm);
+    case 'shield':
+      return removeShieldCounter(ctx, perm, 'destroy');
+    case 'umbra':
+      return yield* applyUmbraArmor(ctx, perm, choice.aura);
+  }
 }
 
 /** Regeneration shields last only through the current turn (CR 701.19a). */

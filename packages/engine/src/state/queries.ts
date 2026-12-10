@@ -1896,17 +1896,45 @@ export function playFromZonePermission(
   return budgetTypes.length > 0 ? { budgetTypes: [...budgetTypes] } : null;
 }
 
-/** Does this spell have convoke (CR 702.51)? */
+/**
+ * Does this spell let something other than mana help pay for it: convoke (CR 702.51) or delve
+ * (CR 702.66)?
+ */
 export function spellHasConvoke(def: CardDefinition): boolean {
-  return def.ruleStatics.some((rule) => rule.kind === 'convoke');
+  return def.ruleStatics.some((rule) => rule.kind === 'convoke' || rule.kind === 'delve');
 }
 
 /**
- * The creatures a convoke spell's controller may tap to help pay for it (CR 702.51a): each
- * untapped creature they control pays for {1} or one mana of one of its colors. A colorless
- * creature pays generic mana only; its unit is {C}, which a spell's generic cost accepts.
+ * The non-mana payment sources a spell's controller may use (CR 601.2h), for `def`'s convoke
+ * and delve. Convoke (CR 702.51a): each untapped creature they control pays for {1} or one mana
+ * of one of its colors; a colorless creature pays generic mana only, as its {C} unit does.
+ * Delve (CR 702.66a): each card in their graveyard, exiled, pays for {1}; its convoked {C} unit
+ * pays a generic pip and never a {C} pip. `excludeCardId` is the spell's own card, which can't
+ * delve itself away while it is still being cast from a graveyard.
  */
-export function convokeSourcesFor(ctx: GameContext, playerId: PlayerId): ManaSource[] {
+export function convokeSourcesFor(
+  ctx: GameContext,
+  playerId: PlayerId,
+  def?: CardDefinition,
+  excludeCardId?: string,
+): ManaSource[] {
+  const delve =
+    def !== undefined && def.ruleStatics.some((rule) => rule.kind === 'delve')
+      ? (ctx.state.players.find((p) => p.id === playerId)?.graveyard ?? [])
+          .filter((card) => card.cardId !== excludeCardId)
+          .map((card): ManaSource => ({
+            cardId: card.cardId,
+            units: [['C']],
+            costs: [],
+            convoke: true,
+            delve: true,
+          }))
+      : [];
+  if (def !== undefined && !def.ruleStatics.some((rule) => rule.kind === 'convoke')) return delve;
+  return [...convokeCreatureSources(ctx, playerId), ...delve];
+}
+
+function convokeCreatureSources(ctx: GameContext, playerId: PlayerId): ManaSource[] {
   return ctx.state.battlefield.flatMap((perm) => {
     if (perm.controllerId !== playerId || perm.tapped) return [];
     const chars = computeCharacteristics(ctx, perm);

@@ -129,6 +129,8 @@ export type Condition =
   | { kind: 'sourceWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
   | { kind: 'announcedXAtLeast'; n: number }
   | { kind: 'escaped' }
+  /** Evoke (CR 702.74a): "if its evoke cost was paid" — the permanent's spell was evoked. */
+  | { kind: 'evoked' }
   /** Addendum: "if you cast this spell during your main phase" (Unbreakable Formation). */
   | { kind: 'castDuringYourMainPhase' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
@@ -322,6 +324,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'sourceWasCast':
     case 'announcedXAtLeast':
     case 'escaped':
+    case 'evoked':
     case 'castDuringYourMainPhase':
     case 'hasCounters':
     case 'enteredThisTurn':
@@ -754,6 +757,13 @@ export function evaluateCondition(
             ? candidate.sourceCardId === source.cardId || candidate.card?.cardId === source.cardId
             : candidate.id === source.objectId) && candidate.escaped === true,
       );
+    }
+    case 'evoked': {
+      if (source.cardId === undefined) return false;
+      const permanent = sourceState();
+      if (permanent !== undefined) return permanent.evoked === true;
+      if (source.sourceCastState !== undefined) return source.sourceCastState.evoked === true;
+      return false;
     }
     case 'hasCounters': {
       // SELF is used by Station's continuous threshold. Resolving it through selectPermanents

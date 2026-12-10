@@ -848,6 +848,7 @@ function* proposeCast(
   let exileOnResolution = false;
   let escaped = false;
   let dashed = false;
+  let evoked = false;
   let energyAlternativeCostToPay = 0;
   if (payload.alternativeCast === 'energy') {
     const energyAlternativeCost = s.battlefield
@@ -925,6 +926,7 @@ function* proposeCast(
     exileOnResolution = alt.exileOnResolution === true;
     escaped = alt.escaped === true;
     dashed = alt.dashed === true;
+    evoked = alt.evoked === true;
   } else if (payload.alternativeCast === 'overload') {
     const alt = selectedAlternative;
     if (alt?.kind !== 'overload') throw new Error('missing overload cost');
@@ -1047,7 +1049,12 @@ function* proposeCast(
   const beforeTargetReduction = applyRed(addManaCosts(cost, manaPortionOf(castingAdditionalCosts)));
   // Convoke (CR 702.51): untapped creatures may help pay for this spell.
   const convokeSources = spellHasConvoke(printedSpellDef)
-    ? { sources: [...manaSourcesFor(ctx, player.id), ...convokeSourcesFor(ctx, player.id)] }
+    ? {
+        sources: [
+          ...manaSourcesFor(ctx, player.id),
+          ...convokeSourcesFor(ctx, player.id, printedSpellDef, obj.cardId),
+        ],
+      }
     : {};
   const payableTargets = (chosen: CountedTargetChoices): boolean => {
     const all = [...targets, ...Object.values(chosen).flat()];
@@ -1111,7 +1118,12 @@ function* proposeCast(
   const targetLifeTax = targetLifeTaxFor(ctx, player.id, allTargets);
   const payment = yield* chooseSpellPayment(ctx, player, {
     ...(spellHasConvoke(printedSpellDef)
-      ? { sources: [...manaSourcesFor(ctx, player.id), ...convokeSourcesFor(ctx, player.id)] }
+      ? {
+          sources: [
+            ...manaSourcesFor(ctx, player.id),
+            ...convokeSourcesFor(ctx, player.id, printedSpellDef, obj.cardId),
+          ],
+        }
       : {}),
     mana: cost,
     costs: castingAdditionalCosts,
@@ -1184,6 +1196,7 @@ function* proposeCast(
       ? { treasureManaSpentToCast: manaPayment.treasureManaSpent }
       : {}),
     ...(escaped ? { escaped: true } : {}),
+    ...(evoked ? { evoked: true } : {}),
     manaSpentToCast: manaPayment.manaSpent,
   });
   Object.assign(spellEntry, {
@@ -1224,6 +1237,7 @@ function* proposeCast(
     ...(exileOnResolution ? { exileOnResolution: true } : {}),
     ...(escaped ? { escaped: true } : {}),
     ...(dashed ? { dashed: true } : {}),
+    ...(evoked ? { evoked: true } : {}),
     ...(resolutionPermission === undefined &&
     payload.fromExile !== true &&
     payload.fromLibraryTop !== true &&

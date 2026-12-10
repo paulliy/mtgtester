@@ -37,13 +37,16 @@ const ruleById = (id: string): ScreenRule => {
  * primitive keeps them green.
  */
 describe('compiler screen: replay of the committed trials', () => {
-  it('declines at least 31 of trial 02’s refusals and no card that compiled', () => {
+  // 30, not 31: umbra armor became an implemented keyword, so its rule (whose one refusal, Umbra
+  // Mystic, is still unmodeled for its "Auras attached to permanents you control" subject) is no
+  // longer a candidate at all and cannot settle.
+  it('declines at least 30 of trial 02’s refusals and no card that compiled', () => {
     const replay = replayScreen(loadTrialCards(TRIAL_02), loadRuleEvidence(), {
       history: loadScreenHistory(),
     });
     expect(replay.refused).toBe(191);
     expect(replay.acceptedLost).toEqual([]);
-    expect(replay.caught + replay.settled).toBeGreaterThanOrEqual(31);
+    expect(replay.caught + replay.settled).toBeGreaterThanOrEqual(30);
   });
 
   it('still loses no compiled card when each card is judged by a screen that never saw it', () => {
