@@ -295,6 +295,23 @@ describe('self cost reductions that depend on the target', () => {
     castAll(ctx, rebuke.id, new Map([[0, tapped.id]]));
   });
 
+  it("cost-reduction-conditions-partial-target — with Killian out, an untapped target still earns Killian's {2}", () => {
+    const ctx = pod('rebuke-killian');
+    spawn(
+      ctx,
+      'P1',
+      creature('Killian Stand-In', 'Legendary Creature — Human Warlock', {
+        oracleText: 'Spells you cast that target a creature cost {2} less to cast.',
+      }),
+    );
+    const rebuke = conjure(ctx, 'P1', pinned('Luminous Rebuke'), 'hand');
+    const untapped = spawn(ctx, 'P2', creature('Untapped Bear', 'Creature — Bear'));
+    // {4}{W} less Killian's {2} only: the untapped bear does not earn the Rebuke's own {3}.
+    pool(ctx, ['W', 'W', 'W']);
+    castAll(ctx, rebuke.id, new Map([[0, untapped.id]]));
+    expect(ctx.state.stack.some((entry) => entry.kind === 'spell')).toBe(true);
+  });
+
   it('cost-reduction-conditions-spell-target — Mystical Dispute is {U} against a blue spell, {2}{U} otherwise', () => {
     const blueSpell = oracle({
       name: 'Opposing Blue Spell',

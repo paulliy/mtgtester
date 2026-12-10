@@ -600,6 +600,18 @@ export function targetMatchesReduction(
   );
 }
 
+/**
+ * The distinct non-zero discounts a cast's targets could earn from `reductions`: every sum of a
+ * subset of them. Only a few target-dependent reductions are ever active at once.
+ */
+function achievableDiscounts(reductions: readonly TargetedCostReduction[]): number[] {
+  let sums = new Set<number>([0]);
+  for (const reduction of reductions)
+    sums = new Set([...sums, ...[...sums].map((sum) => sum + reduction.generic)]);
+  sums.delete(0);
+  return [...sums].sort((a, b) => b - a);
+}
+
 /** The generic mana the chosen targets take off a spell's cost (Killian). */
 export function targetedReductionAmount(
   ctx: GameContext,
@@ -1387,7 +1399,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                       ![ordinary[requiredSlot], ...(counted[requiredSlot] ?? [])].some(
                         (id) =>
                           id !== undefined &&
-                          targeted.every((entry) => targetMatchesReduction(castCtx, id, entry)),
+                          targeted.some((entry) => targetMatchesReduction(castCtx, id, entry)),
                       )
                     )
                       return false;
@@ -1411,9 +1423,15 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 payment: NonNullable<ReturnType<typeof jointPayment>>;
                 payableTargets: TargetMenu[];
               }[] = [];
-              const reducedCost = subtractGeneric(fullCost, bestTargeted);
               const activeSlots = selectedModeTargetSlots(castingDef, selectedModes);
-              const variants =
+              // Every discount the targets could earn, not just all-or-nothing: an untapped
+              // creature earns Killian's {2} but not Luminous Rebuke's own {3} (CR 601.2f).
+              const discounts = achievableDiscounts(targeted);
+              const variants: {
+                slot: number | undefined;
+                discount: number;
+                selectionCost: ParsedManaCost;
+              }[] =
                 targeted.length === 0
                   ? [{ slot: undefined, discount: 0, selectionCost: fullCost }]
                   : [
@@ -1421,7 +1439,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                       ...(castingDef.spellAbility?.targets ?? []).flatMap((_spec, slot) =>
                         activeSlots !== undefined && !activeSlots.includes(slot)
                           ? []
-                          : [{ slot, discount: bestTargeted, selectionCost: reducedCost }],
+                          : discounts.map((discount) => ({
+                              slot,
+                              discount,
+                              selectionCost: subtractGeneric(fullCost, discount),
+                            })),
                       ),
                     ];
               for (const { slot, discount, selectionCost } of variants) {

@@ -1016,7 +1016,8 @@ function* proposeCast(
   );
 
   // "Spells you cast that target a creature cost {2} less" (Killian): priced against the targets
-  // just chosen (CR 601.2c before 601.2f), as `computePriorityOptions` offered it.
+  // just chosen (CR 601.2c before 601.2f), as `computePriorityOptions` offered it. The slot's
+  // target earns at least one reduction; the exact amount is checked against the offer below.
   const targeted =
     (abilityDef.spellAbility?.targets.length ?? 0) > 0
       ? targetedCostReductionFor(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
@@ -1026,7 +1027,7 @@ function* proposeCast(
     const chosen = targets[slot];
     if (
       chosen === undefined ||
-      !targeted.every((entry) => targetMatchesReduction(ctx, chosen, entry))
+      !targeted.some((entry) => targetMatchesReduction(ctx, chosen, entry))
     ) {
       throw new Error('illegal action: the reduced cast needs a matching target');
     }
@@ -1059,7 +1060,7 @@ function* proposeCast(
       slot >= 0 &&
       ![targets[slot], ...(chosen[slot] ?? [])].some(
         (id) =>
-          id !== undefined && targeted.every((entry) => targetMatchesReduction(ctx, id, entry)),
+          id !== undefined && targeted.some((entry) => targetMatchesReduction(ctx, id, entry)),
       )
     )
       return false;
