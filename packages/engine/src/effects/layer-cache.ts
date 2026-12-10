@@ -507,6 +507,13 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(s.eliminatedPlayers.length);
     feed(s.creaturesDiedThisTurn + 0x10000);
     feed(Object.keys(s.modifiedCreatureDiedThisTurn ?? {}).length);
+    // "As long as an artifact entered the battlefield under your control this turn" (a static
+    // reading `turnHistoryCount`): the records only grow within a turn, so their sizes suffice.
+    feed(s.turnHistory?.entered?.length ?? 0);
+    feed(s.turnHistory?.died?.length ?? 0);
+    feed(Object.keys(s.turnHistory?.permanentLeftBattlefield ?? {}).length);
+    feed(Object.keys(s.turnHistory?.descended ?? {}).length);
+    feed(Object.keys(s.turnHistory?.cardLeftGraveyard ?? {}).length);
     feed(s.excessDamageControllerIds.length);
     for (const player of s.players) {
       // A player who has lost is no opponent (Nighthawk Scavenger's count), from the loss until

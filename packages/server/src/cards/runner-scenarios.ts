@@ -728,6 +728,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'denethor-ruling-steward.json',
+    file: scenarioFile(
+      'denethor-ruling-steward.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/denethor-ruling-steward.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dimir-infiltrator.json',
     file: scenarioFile(
       'dimir-infiltrator.json',
@@ -918,6 +931,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/emerge-unscathed.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'enterprising-scallywag.json',
+    file: scenarioFile(
+      'enterprising-scallywag.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/enterprising-scallywag.json',
           import.meta.url,
         ),
         'utf8',
@@ -1263,6 +1289,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hidden-stockpile.json',
+    file: scenarioFile(
+      'hidden-stockpile.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/hidden-stockpile.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hooded-hydra.json',
     file: scenarioFile(
       'hooded-hydra.json',
@@ -1509,6 +1548,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/loxodon-gatekeeper.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'malcator-purity-overseer.json',
+    file: scenarioFile(
+      'malcator-purity-overseer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/malcator-purity-overseer.json',
           import.meta.url,
         ),
         'utf8',
@@ -2099,6 +2151,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'reiver-demon.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/reiver-demon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'relic-retriever.json',
+    file: scenarioFile(
+      'relic-retriever.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/relic-retriever.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

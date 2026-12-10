@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Enterprising Scallywag",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enterprising-scallywag-descended-makes-treasure",
+      "title": "Enterprising Scallywag: after a permanent card goes to your graveyard, your end step makes a Treasure",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Doom destroying your Scenario Bear, then go to your end step."
+      ],
+      "expectedOutcome": "Scenario Bear, a permanent card, is put into your graveyard, so you descended; at the beginning of your end step you create a Treasure token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Enterprising Scallywag", "Swamp", "Scenario Bear"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enterprising-scallywag-instant-card-is-not-descending",
+      "title": "Enterprising Scallywag: a sorcery card put into your graveyard is not descending",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Balm, then go to your end step."],
+      "expectedOutcome": "Only a sorcery card went to your graveyard, so you did not descend and no Treasure is made.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Balm"],
+          "battlefield": ["Enterprising Scallywag", "Plains"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Balm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Treasure"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

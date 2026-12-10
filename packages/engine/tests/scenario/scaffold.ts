@@ -19,6 +19,7 @@
  */
 import type { OracleCard } from '@mtg/shared';
 import type { Ability, ActivatedAbility, Effect, TargetSpec } from '../../src/cards/ability';
+import type { Condition } from '../../src/cards/condition';
 import type { CardDefinition } from '../../src/cards/definition';
 import { interpretCard } from '../../src/cards/interpret';
 import type { Value } from '../../src/cards/value';
@@ -123,7 +124,8 @@ function oracleLines(card: OracleCard): string[] {
   return card.oracleText.split('\n').map((line) => line.replace(/\s*\([^)]*\)/g, '').trim());
 }
 
-const TRIGGER_LINE = /^(?:when|whenever|at)\b/i;
+/** "When …", "At …", or the same after an ability word ("Revolt — At the beginning of …"). */
+const TRIGGER_LINE = /^(?:[A-Z][\w' -]* — )?(?:when|whenever|at)\b/i;
 /** "{2}, {T}: …", "Equip {1}", "Boast — {1}{R}: …": a cost before a colon outside quotes. */
 const ACTIVATED_LINE = /^[^"“]*?:\s/;
 const MANA_LINE = /:\s*add\b/i;
@@ -735,7 +737,11 @@ function recordScript(
     const state = engine.getState();
     const map = new Map<string, string>();
     for (const permanent of state.battlefield) map.set(permanent.id, permanent.name);
-    for (const player of state.players) map.set(player.id, player.id);
+    for (const player of state.players) {
+      map.set(player.id, player.id);
+      // A graveyard card a primer returns ("return target creature card from your graveyard").
+      for (const card of player.graveyard) map.set(card.id, card.name);
+    }
     return map;
   };
   const steps: ScenarioStep[] = [];
@@ -916,6 +922,89 @@ interface PhaseStart {
   /** Words the trigger's line has, to pick it among the card's trigger lines. */
   line: RegExp;
   says: string;
+  /** An action before the turn gets there that makes the trigger's intervening-if true. */
+  primer?: Primer;
+}
+
+/**
+ * P1's action before an end-step trigger whose intervening-if reads the turn's history (revolt,
+ * descend, "a card left your graveyard", "a creature died / an artifact entered under your
+ * control this turn"): a support card cast in P1's main phase that makes the condition true.
+ */
+interface Primer {
+  /** The support card P1 casts, and the support cards the arrangement needs. */
+  cast: SupportCardSpec;
+  support: SupportCardSpec[];
+  lands: string[];
+  battlefield: string[];
+  graveyard: string[];
+  /** The cast's target, a support card name. */
+  target?: string;
+  says: string;
+  expect: ScenarioExpectation;
+}
+
+const PRIMER_RECRUIT: SupportCardSpec = {
+  name: 'Scaffold Recruit',
+  typeLine: 'Creature — Human Soldier',
+  manaCost: '{W}',
+  power: '1',
+  toughness: '1',
+};
+const PRIMER_TRINKET: SupportCardSpec = {
+  name: 'Scaffold Trinket',
+  typeLine: 'Artifact',
+  manaCost: '{0}',
+};
+const PRIMER_EXHUME: SupportCardSpec = {
+  name: 'Scaffold Exhume',
+  typeLine: 'Sorcery',
+  manaCost: '{B}',
+  oracleText: 'Return target creature card from your graveyard to your hand.',
+};
+
+/** The primer for a turn-history intervening-if, or null for any other condition. */
+function primerFor(condition: Condition | undefined): Primer | null {
+  if (condition === undefined) return null;
+  const kill: Primer = {
+    cast: SNUFF,
+    support: [SNUFF, PRIMER_RECRUIT],
+    lands: ['Swamp'],
+    battlefield: [PRIMER_RECRUIT.name],
+    graveyard: [],
+    target: PRIMER_RECRUIT.name,
+    says: `P1 casts ${SNUFF.name} on ${PRIMER_RECRUIT.name}, which dies`,
+    expect: { zone: { player: 'P1', zone: 'graveyard', has: [PRIMER_RECRUIT.name] } },
+  };
+  if (condition.kind === 'turnHistoryHappened') {
+    if (condition.event !== 'cardLeftGraveyard') return kill;
+    return {
+      cast: PRIMER_EXHUME,
+      support: [PRIMER_EXHUME, PRIMER_RECRUIT],
+      lands: ['Swamp'],
+      battlefield: [],
+      graveyard: [PRIMER_RECRUIT.name],
+      target: PRIMER_RECRUIT.name,
+      says: `P1 casts ${PRIMER_EXHUME.name}, returning ${PRIMER_RECRUIT.name} from the graveyard to the hand`,
+      expect: { zone: { player: 'P1', zone: 'hand', has: [PRIMER_RECRUIT.name] } },
+    };
+  }
+  if (condition.kind !== 'turnHistoryCount' || condition.cmp !== '>=' || condition.n !== 1)
+    return null;
+  const type = condition.selector.kind === 'type' ? condition.selector.value : null;
+  if (condition.event === 'died') return type === 'Creature' ? kill : null;
+  const entering =
+    type === 'Artifact' ? PRIMER_TRINKET : type === 'Creature' ? PRIMER_RECRUIT : null;
+  if (entering === null) return null;
+  return {
+    cast: entering,
+    support: [entering],
+    lands: entering === PRIMER_RECRUIT ? ['Plains'] : [],
+    battlefield: [],
+    graveyard: [],
+    says: `P1 casts ${entering.name}, which enters`,
+    expect: { zone: { player: 'P1', zone: 'battlefield', has: [entering.name] } },
+  };
 }
 
 /** Turn-structure triggers the generator drafts, by `trigger.when` and its player or subject. */
@@ -934,15 +1023,21 @@ function phaseStart(trigger: Record<string, unknown>): PhaseStart | null {
         line: /\bupkeep\b/i,
         says: "P1's next upkeep begins",
       };
-    case 'endStep':
-      if (keys !== 'player,when' || (trigger['player'] !== 'you' && trigger['player'] !== 'each'))
+    case 'endStep': {
+      // An intervening-if the draft can make true first ("if a creature died under your control
+      // this turn") is primed by a cast in P1's main phase.
+      const primer = primerFor(trigger['condition'] as Condition | undefined);
+      const plain = primer === null ? keys : keys.replace(/^condition,/, '');
+      if (plain !== 'player,when' || (trigger['player'] !== 'you' && trigger['player'] !== 'each'))
         return null;
       return {
         continue: { toEndStep: true },
         attack: false,
         line: /\bend step\b/i,
         says: "P1's end step begins",
+        ...(primer !== null && { primer }),
       };
+    }
     case 'beginningOfCombat':
       if (keys !== 'player,when' || trigger['player'] !== 'you') return null;
       return {
@@ -1066,13 +1161,16 @@ function emptyDraft(): Draft {
 }
 
 /** Why an ability's envelope is out of the generator's reach, or null. */
-function envelopeGap(ability: Ability): string | null {
+function envelopeGap(ability: Ability, primed = false): string | null {
   const a = ability as Ability & Record<string, unknown>;
   if (a['modes'] !== undefined) return 'a modal ability';
   if (ability.optional === true && ability.kind !== 'triggered') return 'an optional ability';
   if (a['condition'] !== undefined || a['interveningIf'] !== undefined) return 'a condition';
   const trigger = ability.trigger as Record<string, unknown> | undefined;
-  if (trigger?.['condition'] !== undefined || trigger?.['eventCondition'] !== undefined)
+  if (
+    (trigger?.['condition'] !== undefined && !primed) ||
+    trigger?.['eventCondition'] !== undefined
+  )
     return 'a trigger condition';
   if (
     ability.effects.some((effect) => (effect as Record<string, unknown>)['condition'] !== undefined)
@@ -1090,7 +1188,7 @@ function draftPart(
   part: Part,
   resolve: CardResolver,
 ): { scenario?: CardScenario; support?: SupportCardSpec[]; gap?: string; failure?: string } {
-  const gap = envelopeGap(part.ability);
+  const gap = envelopeGap(part.ability, part.phase?.primer !== undefined);
   if (gap !== null) return { gap };
   const draft = emptyDraft();
   draft.sourcePower = card.power;
@@ -1175,6 +1273,26 @@ function draftPart(
     const phase = part.phase!;
     p1.battlefield = [card.name, ...(p1.battlefield ?? [])];
     intent = { match: () => false, byTurn: true };
+    const primer = phase.primer;
+    if (primer !== undefined) {
+      if ((p1.hand ?? []).length > 0 || (p1.graveyard ?? []).length > 0)
+        return { gap: 'a primed condition with cards of its own in hand or graveyard' };
+      p1.battlefield = [...p1.battlefield, ...primer.lands, ...primer.battlefield];
+      p1.hand = [primer.cast.name];
+      if (primer.graveyard.length > 0) p1.graveyard = [...primer.graveyard];
+      for (const spec of primer.support) draft.support.set(spec.name, spec);
+      for (const land of primer.lands) draft.avoid.add(land);
+      intent = {
+        match: (description, type) =>
+          type === 'castSpell' && description.startsWith(`Cast ${primer.cast.name} (`),
+        ...(primer.target !== undefined && { targets: [primer.target] }),
+      };
+      draft.expect.unshift(primer.expect);
+      draft.outcome.unshift(primer.says);
+      instructions.push(
+        `Cast ${primer.cast.name}${primer.target === undefined ? '' : ` on ${primer.target}`}.`,
+      );
+    }
     if (phase.attack) {
       const power = Number(card.power);
       if (!definition.types.includes('Creature') || !Number.isInteger(power) || power <= 0)

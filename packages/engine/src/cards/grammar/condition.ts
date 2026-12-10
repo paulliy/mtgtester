@@ -22,7 +22,48 @@ export const INTERVENING_IF_RE = /^if (.+?), (.+)$/;
  * greater". Reuses `parseTriggerSubject`, so anything expressible as a trigger subject is
  * automatically countable here too.
  */
+/**
+ * "This turn" history clauses shared by intervening-ifs and activation restrictions: revolt
+ * ("a permanent left the battlefield under your control this turn"), descend (CR 700.11), "a
+ * card left your graveyard this turn", and "<a|N or more> <subject> entered the battlefield /
+ * died under your control this turn", which count the turn's records rather than the board.
+ */
+function parseTurnHistoryClause(text: string, card: OracleCard): Condition | null {
+  if (
+    text === 'a permanent left the battlefield under your control this turn' ||
+    text === 'a permanent you controlled left the battlefield this turn'
+  )
+    return { kind: 'turnHistoryHappened', event: 'permanentLeftBattlefield' };
+  if (text === 'you descended this turn')
+    return { kind: 'turnHistoryHappened', event: 'descended' };
+  if (text === 'a card left your graveyard this turn')
+    return { kind: 'turnHistoryHappened', event: 'cardLeftGraveyard' };
+  const m = text.match(
+    /^(an?|\w+ or more) (.+) (entered the battlefield|died) under your control this turn$/,
+  );
+  if (m === null) return null;
+  const quantity = m[1] as string;
+  const noun = m[2] as string;
+  // "another Human entered" excludes the source itself, which a record cannot tell apart.
+  if (/^(?:another|other)\b/.test(noun)) return null;
+  let n = 1;
+  let selector: Selector | null;
+  if (quantity === 'a' || quantity === 'an') {
+    selector = parseTriggerSubject(noun, card);
+  } else {
+    const parsed = parseAmount(quantity.replace(/ or more$/, ''));
+    if (parsed === null) return null;
+    n = parsed;
+    selector = parseSubject(noun, card);
+  }
+  if (selector === null) return null;
+  const event = m[3] === 'died' ? 'died' : 'entered';
+  return { kind: 'turnHistoryCount', event, selector, cmp: '>=', n };
+}
+
 function parseConditionClauseUntraced(clause: string, card: OracleCard): Condition | null {
+  const history = parseTurnHistoryClause(clause, card);
+  if (history !== null) return history;
   if (clause === 'it was kicked' || clause === 'this spell was kicked') {
     return { kind: 'wasKicked' };
   }
@@ -129,6 +170,8 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
   }
   if (text === 'you created a token this turn') return { kind: 'createdTokenThisTurn' };
   if (text === 'you attacked this turn') return { kind: 'youAttackedThisTurn' };
+  const history = parseTurnHistoryClause(text, card);
+  if (history !== null) return history;
   // "you control a legendary creature" (Haunt of the Dead Marshes): at least one such permanent.
   const controlsOne = text.match(/^you control an? (.+)$/);
   if (controlsOne !== null) {

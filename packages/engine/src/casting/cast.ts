@@ -39,6 +39,7 @@ import {
   queueCastTriggers,
   queueKeywordCastTriggers,
   queueTriggersForEvent,
+  recordCardLeftGraveyard,
   removeFromCurrentZone,
 } from '../state/objects';
 import {
@@ -780,6 +781,7 @@ function* proposeCast(
   // CR 601.2a: the proposed spell leaves its source zone before modes, targets, and cost
   // evaluation. No cast event or cast trigger exists until the complete payment succeeds.
   removeFromCurrentZone(ctx, obj);
+  if (obj.zone === 'graveyard') recordCardLeftGraveyard(ctx, obj.ownerId);
   const spellCard: EngineCardObject = {
     ...obj,
     id: `o-${s.nextObjectNum++}` as ObjectId,

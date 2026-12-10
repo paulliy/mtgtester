@@ -18,6 +18,7 @@ import {
   moveObject,
   paysEntersUnlessDiscard,
   queueTriggersForObject,
+  recordEnteredHistory,
   stackObjectDepth,
 } from '../state/objects';
 import { roomDoorOf } from '../cards/spell-faces';
@@ -412,6 +413,7 @@ function* putPermanentSpellCopyOntoBattlefield(
   }
   // zone-mutation: a resolving copy of a permanent spell becomes a token (CR 608.3f), created like createToken: makePermanent applies its entry replacements
   ctx.state.battlefield.push(perm);
+  recordEnteredHistory(ctx, perm);
   applyDash(ctx, spell, perm);
   emit(
     ctx,

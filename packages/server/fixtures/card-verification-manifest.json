@@ -23985,6 +23985,153 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "f5ded323-75c8-471e-a516-238b9d6b06d3": {
+      "name": "Hidden Stockpile",
+      "oracleSha256": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo artifact creature token.",
+          "implementation": [
+            "revolt end-step trigger; condition turnHistoryHappened permanentLeftBattlefield; createToken Servo"
+          ],
+          "engineTestIds": [
+            "cards/hidden-stockpile.test.ts::hidden-stockpile-revolt-makes-servo",
+            "cards/hidden-stockpile.test.ts::hidden-stockpile-no-revolt-no-servo",
+            "turn-history.test.ts::turn-history-conditions-parse",
+            "turn-history.test.ts::turn-history-died-and-revolt"
+          ],
+          "viewerScenarioIds": [
+            "hidden-stockpile-revolt-makes-servo",
+            "hidden-stockpile-no-revolt-no-servo"
+          ]
+        },
+        {
+          "oracleText": "{1}, Sacrifice a creature: Scry 1.",
+          "implementation": ["activated {1}, sacrifice a creature: scry 1"],
+          "engineTestIds": ["cards/hidden-stockpile.test.ts::hidden-stockpile-revolt-makes-servo"],
+          "viewerScenarioIds": ["hidden-stockpile-revolt-makes-servo"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "97607bf5-ca7b-4b1b-963e-390faf6e413e": {
+      "name": "Enterprising Scallywag",
+      "oracleSha256": "5f957879fb554ab1b2e8d0754d66ef477be318b6a5999440f4b22e8dee4b1fa8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, if you descended this turn, create a Treasure token. (You descended if a permanent card was put into your graveyard from anywhere.)",
+          "implementation": [
+            "end-step trigger; condition turnHistoryHappened descended (CR 700.11); createToken Treasure"
+          ],
+          "engineTestIds": [
+            "cards/enterprising-scallywag.test.ts::enterprising-scallywag-descended-makes-treasure",
+            "cards/enterprising-scallywag.test.ts::enterprising-scallywag-instant-card-is-not-descending",
+            "turn-history.test.ts::turn-history-conditions-parse",
+            "turn-history.test.ts::turn-history-descend"
+          ],
+          "viewerScenarioIds": [
+            "enterprising-scallywag-descended-makes-treasure",
+            "enterprising-scallywag-instant-card-is-not-descending"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0d1c6a82-943a-46bd-97ed-6055226ef2ab": {
+      "name": "Malcator, Purity Overseer",
+      "oracleSha256": "f780fde41bd777cc50949aa66db13f73a74e0612b5f685451e59f0228b25aaa4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Malcator enters, create a 3/3 colorless Phyrexian Golem artifact creature token.",
+          "implementation": ["ETB createToken Phyrexian Golem"],
+          "engineTestIds": ["turn-history.test.ts::turn-history-conditions-parse"],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, if three or more artifacts entered the battlefield under your control this turn, create a 3/3 colorless Phyrexian Golem artifact creature token.",
+          "implementation": [
+            "end-step trigger; condition turnHistoryCount entered Artifact >= 3; createToken Phyrexian Golem"
+          ],
+          "engineTestIds": [
+            "cards/malcator-purity-overseer.test.ts::malcator-three-artifacts-make-golem",
+            "cards/malcator-purity-overseer.test.ts::malcator-two-artifacts-no-golem",
+            "turn-history.test.ts::turn-history-entered"
+          ],
+          "viewerScenarioIds": [
+            "malcator-three-artifacts-make-golem",
+            "malcator-two-artifacts-no-golem"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "689c41e9-800a-4998-bb04-74bf90141035": {
+      "name": "Relic Retriever",
+      "oracleSha256": "e695ab08f263cdb682798bbb4d42869c2617eb8af0cef9b6ed62001b5c0dcdd5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["first strike"],
+          "engineTestIds": [
+            "cards/relic-retriever.test.ts::relic-retriever-card-left-graveyard-makes-treasure"
+          ],
+          "viewerScenarioIds": ["relic-retriever-card-left-graveyard-makes-treasure"]
+        },
+        {
+          "oracleText": "At the beginning of each end step, if a card left your graveyard this turn, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+          "implementation": [
+            "each end step trigger; condition turnHistoryHappened cardLeftGraveyard; createToken Treasure"
+          ],
+          "engineTestIds": [
+            "cards/relic-retriever.test.ts::relic-retriever-card-left-graveyard-makes-treasure",
+            "cards/relic-retriever.test.ts::relic-retriever-graveyard-untouched-no-treasure",
+            "turn-history.test.ts::turn-history-left-graveyard"
+          ],
+          "viewerScenarioIds": [
+            "relic-retriever-card-left-graveyard-makes-treasure",
+            "relic-retriever-graveyard-untouched-no-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b82312c-f748-4c36-8934-ecbcfc10cc7d": {
+      "name": "Denethor, Ruling Steward",
+      "oracleSha256": "7bf5b8c0401d28ea29c92c036decde9394813d7baf6e17778caeea6c925d87e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, if a creature died under your control this turn, create a 1/1 white Human Soldier creature token.",
+          "implementation": [
+            "end-step trigger; condition turnHistoryCount died Creature >= 1; createToken Human Soldier"
+          ],
+          "engineTestIds": [
+            "cards/denethor-ruling-steward.test.ts::denethor-creature-died-makes-soldier",
+            "cards/denethor-ruling-steward.test.ts::denethor-opponent-creature-died-no-soldier",
+            "turn-history.test.ts::turn-history-died-and-revolt"
+          ],
+          "viewerScenarioIds": [
+            "denethor-creature-died-makes-soldier",
+            "denethor-opponent-creature-died-no-soldier"
+          ]
+        },
+        {
+          "oracleText": "{2}, Sacrifice another creature: Each opponent loses 1 life and you gain 1 life.",
+          "implementation": [
+            "activated {2}, sacrifice another creature: each opponent loses 1, you gain 1"
+          ],
+          "engineTestIds": [
+            "cards/denethor-ruling-steward.test.ts::denethor-creature-died-makes-soldier"
+          ],
+          "viewerScenarioIds": ["denethor-creature-died-makes-soldier"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

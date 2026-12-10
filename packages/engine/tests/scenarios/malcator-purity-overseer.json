@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Malcator, Purity Overseer",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{0}"
+    },
+    {
+      "name": "Scenario Bauble",
+      "typeLine": "Artifact",
+      "manaCost": "{0}"
+    },
+    {
+      "name": "Scenario Idol",
+      "typeLine": "Artifact",
+      "manaCost": "{0}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "malcator-three-artifacts-make-golem",
+      "title": "Malcator: three artifacts entering under your control this turn make a Golem at your end step",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Trinket, Scenario Bauble and Scenario Idol, then go to your end step."
+      ],
+      "expectedOutcome": "At the beginning of your end step you create a 3/3 colorless Phyrexian Golem artifact creature token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket", "Scenario Bauble", "Scenario Idol"],
+          "battlefield": ["Malcator, Purity Overseer"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bauble/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Idol/"
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Golem"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Phyrexian Golem",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "malcator-two-artifacts-no-golem",
+      "title": "Malcator: only two artifacts entering is not enough",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Trinket and Scenario Bauble, then go to your end step."],
+      "expectedOutcome": "No Golem token is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket", "Scenario Bauble"],
+          "battlefield": ["Malcator, Purity Overseer"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bauble/"
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Phyrexian Golem"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

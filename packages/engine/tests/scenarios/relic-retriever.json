@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Relic Retriever",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Unearth",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Return target creature card from your graveyard to the battlefield."
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "relic-retriever-card-left-graveyard-makes-treasure",
+      "title": "Relic Retriever: a card leaving your graveyard this turn makes a Treasure at the end step",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Unearth returning Scenario Bear from your graveyard, then go to your end step."
+      ],
+      "expectedOutcome": "At the beginning of the end step you create a Treasure token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Unearth"],
+          "battlefield": ["Relic Retriever", "Swamp"],
+          "graveyard": ["Scenario Bear"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Unearth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Treasure"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Relic Retriever",
+            "has": ["first strike"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "relic-retriever-graveyard-untouched-no-treasure",
+      "title": "Relic Retriever: a card only entering your graveyard does not count",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Balm, then go to your end step."],
+      "expectedOutcome": "Scenario Balm goes to your graveyard but no card left it, so no Treasure is made.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Balm"],
+          "battlefield": ["Relic Retriever", "Plains"],
+          "graveyard": ["Scenario Bear"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Balm"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

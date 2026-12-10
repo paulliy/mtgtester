@@ -762,6 +762,7 @@ const shapes = {
     step: leaf,
     cardType: leaf,
     fromZone: leaf,
+    event: leaf,
   } satisfies Fields<Objects<Condition>>,
   RuleStatic: {
     scope: leaf,
@@ -1592,6 +1593,8 @@ const families = {
       castSpellThisTurn: true,
       modifiedCreatureDiedUnderYourControlThisTurn: true,
       youAttackedThisTurn: true,
+      turnHistoryCount: true,
+      turnHistoryHappened: true,
       not: true,
     } satisfies Record<Extract<Condition['kind'], string | number>, true>,
   },
