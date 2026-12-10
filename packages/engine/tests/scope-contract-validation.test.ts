@@ -118,6 +118,7 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       // `paySpellAdditionalCosts`).
       'sacrificedPower',
       'sacrificedToughness',
+      'sacrificedManaValue',
       // Written by the `rollDie` effect for the later effects of the same resolution.
       'dieRolled',
     ]);

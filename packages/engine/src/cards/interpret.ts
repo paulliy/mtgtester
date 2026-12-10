@@ -5338,7 +5338,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         spellEffects.push(...lineLibraryBlock);
         continue;
       }
-      const sentences = splitSentences(line);
+      // "Choose a creature type. Destroy all creatures that aren't of the chosen type." (Kindred
+      // Dominance): the type is chosen as the spell resolves, and the rest reads it.
+      const allSentences = splitSentences(line);
+      const choosesCreatureType =
+        allSentences.length > 1 &&
+        /^choose a creature type\.?$/i.test((allSentences[0] as string).trim());
+      const sentences = choosesCreatureType
+        ? allSentences
+            .slice(1)
+            .map((sentence) => sentence.replace(/\bof that type\b/gi, 'of the chosen type'))
+        : allSentences;
       const lineEffects: Effect[] = [];
       const lineTargets: TargetSpec[] = [];
       const base = spellTargets.length;
@@ -5411,9 +5421,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         lastPlayerTarget = localPlayer === undefined ? undefined : base + localPlayer;
       }
       if (allParsed && ordinaryAfterCount) allParsed = false;
+      // Without a "chosen type" for the choice to bind, the line does not say what it seemed to.
+      if (
+        allParsed &&
+        choosesCreatureType &&
+        !JSON.stringify(lineEffects).includes('"chosenSubtype"')
+      )
+        allParsed = false;
       if (allParsed) {
         spellTargets.push(...lineTargets);
-        spellEffects.push(...lineEffects);
+        if (choosesCreatureType)
+          spellEffects.push({ op: 'chooseCreatureTypeThen', then: [...lineEffects] });
+        else spellEffects.push(...lineEffects);
         continue;
       }
     }

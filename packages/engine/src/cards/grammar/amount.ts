@@ -145,11 +145,27 @@ function parseDynamicCountValueUntraced(
   // cost does not sacrifice exactly one permanent.
   if (text === "the sacrificed creature's power") return { kind: 'sacrificedPower' };
   if (text === "the sacrificed creature's toughness") return { kind: 'sacrificedToughness' };
+  {
+    const sacrificedMv = text.match(
+      /^(?:(\w+) plus )?the sacrificed (?:creature|artifact|permanent)'s mana value$/,
+    );
+    const plus = sacrificedMv?.[1] === undefined ? 0 : parseAmount(sacrificedMv[1]);
+    if (sacrificedMv !== null && plus !== null)
+      return plus === 0
+        ? { kind: 'sacrificedManaValue' }
+        : { kind: 'plus', of: { kind: 'sacrificedManaValue' }, n: plus };
+  }
   if (text === "~'s power" || text === "this creature's power") return { kind: 'powerOfSource' };
   if (text === "~'s toughness" || text === "this creature's toughness")
     return { kind: 'toughnessOfSource' };
   if (opts.triggerObject === true && (text === 'its power' || text === "that creature's power")) {
     return { kind: 'powerOfTriggerObject' };
+  }
+  if (
+    opts.triggerObject === true &&
+    (text === 'its toughness' || text === "that creature's toughness")
+  ) {
+    return { kind: 'toughnessOfTriggerObject' };
   }
   const counters = text.match(
     /^(?:the number of )?([+-][0-9]+[/][+-][0-9]+|[a-z]+) counters? on (?:~|this (?:creature|artifact|enchantment|land|permanent|equipment|aura)|it)$/,

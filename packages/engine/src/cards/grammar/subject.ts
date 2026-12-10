@@ -39,6 +39,8 @@ import {
   manaValueAtMost,
   ofType,
   powerAtLeast,
+  powerAtMost,
+  toughnessAtLeast,
   withKeyword,
 } from '../selector';
 import { PERMANENT_CARD_TYPES } from '../definition';
@@ -197,7 +199,12 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   // as the source entered (`entersChoosingOption`). Stripped before the "you control" suffix
   // below, because it is printed AFTER it.
   const chosenTypeClause = noun.match(/^(.+) of the chosen type$/);
-  if (chosenTypeClause !== null) {
+  // "Destroy all creatures that aren't of the chosen type" (Kindred Dominance).
+  const notChosenTypeClause = noun.match(/^(.+) that (?:aren't|are not) of the chosen type$/i);
+  if (notChosenTypeClause !== null) {
+    parts.push(not(CHOSEN_SUBTYPE));
+    noun = notChosenTypeClause[1] as string;
+  } else if (chosenTypeClause !== null) {
     parts.push(CHOSEN_SUBTYPE);
     noun = chosenTypeClause[1] as string;
   }
@@ -640,7 +647,53 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
     return rest === null ? null : allOf(rest, CHOSEN_SUBTYPE);
   }
 
+  // "a creature card with power 2 or less" (Imperial Recruiter), "… with toughness 2 or less"
+  // (Recruiter of the Guard), "an artifact card with mana value 6 or greater" (Treasure Mage):
+  // the printed number, read off the card in the library.
+  const stat = phrase.match(
+    /^(.+? cards?) with (power|toughness|mana value) (\d+) or (less|greater)$/,
+  );
+  if (stat !== null) {
+    const base = parseSearchFilter(stat[1] as string, card);
+    if (base === null) return null;
+    const n = Number(stat[3]);
+    const less = stat[4] === 'less';
+    const bound: Selector =
+      stat[2] === 'power'
+        ? less
+          ? powerAtMost(n)
+          : powerAtLeast(n)
+        : stat[2] === 'toughness'
+          ? less
+            ? { kind: 'toughnessAtMost', n }
+            : toughnessAtLeast(n)
+          : less
+            ? manaValueAtMost(n)
+            : manaValueAtLeast(n);
+    return allOf(base, bound);
+  }
+  // "a creature card with defender" (Shield-Wall Sentinel).
+  const keywordQualified = phrase.match(/^(.+? cards?) with ([a-z ]+)$/);
+  if (keywordQualified !== null && KEYWORD_SET.has(keywordQualified[2] as string)) {
+    const base = parseSearchFilter(keywordQualified[1] as string, card);
+    return base === null ? null : allOf(base, withKeyword(keywordQualified[2] as string));
+  }
+
   const noun = phrase.replace(/^(?:up to \w+|a|an) /, '').replace(/ cards?$/, '');
+  // "a legendary card" (Captain Sisay): any card with the legendary supertype.
+  if (noun === 'legendary') return ofSupertype('Legendary');
+  // "a permanent card" (Wargate): a card of any permanent type (CR 110.4).
+  if (noun === 'permanent') return anyOf(...PERMANENT_CARD_TYPES.map((type) => ofType(type)));
+  // "a green creature card" (Green Sun's Zenith), "a black card" (Mausoleum Secrets).
+  {
+    const colored = noun.match(/^(white|blue|black|red|green)(?: (.+))?$/);
+    if (colored !== null) {
+      const color = ofColor(COLOR_WORDS[colored[1] as string] as Color);
+      if (colored[2] === undefined) return color;
+      const rest = parseSearchFilter(colored[2] as string, card);
+      return rest === null ? null : allOf(color, rest);
+    }
+  }
 
   // "basic land cards and/or Gate cards" is one search filter accepting either branch.
   if (noun.includes(' and/or ')) {

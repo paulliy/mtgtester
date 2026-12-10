@@ -1393,6 +1393,16 @@ export type Effect =
        * destination is a hidden zone such as the hand.
        */
       reveal?: boolean;
+      /**
+       * "with mana value X or less" (Green Sun's Zenith): a bound read as the spell resolves
+       * (CR 608.2h), added to `filter` then.
+       */
+      maxManaValue?: Value;
+      /**
+       * "with mana value equal to 1 plus the sacrificed creature's mana value" (Birthing Pod):
+       * an exact mana value read as the ability resolves.
+       */
+      exactManaValue?: Value;
     }
   /**
    * "You may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each
@@ -1812,6 +1822,11 @@ export type Effect =
       entersTapped: boolean;
     }
   | { op: 'populate' }
+  /**
+   * "Choose a creature type. <effects>" (Kindred Dominance): the controller names a creature type
+   * as the spell resolves, then `then` runs with every "of the chosen type" bound to it.
+   */
+  | { op: 'chooseCreatureTypeThen'; then: Effect[] }
   | { op: 'untapAttackingPlayerNonlandPermanents' }
   /**
    * "X damage divided as you choose among any number of target creatures…" (Ureni, the Song

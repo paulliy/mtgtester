@@ -2784,71 +2784,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '47a785ed-8095-4685-8daa-02c4e2b0ffcd',
-    name: 'Spellseeker',
-    handledLines: [
-      'When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Instant',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Sorcery',
-                      },
-                    ],
-                  },
-                  {
-                    kind: 'manaValueAtMost',
-                    n: 2,
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '8b1757430ed7551506c483de78938e065c0483362ef681b81e23099b9d7540c9',
-    behaviorSha256: '75c1f1de5d46b49699a05e1a0ef3bf4e2a29c25eb53be8a63176bc200e48075f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '11c7662f-e688-40a6-98fd-6ae89d231b44',
     name: 'Staff of Compleation',
     handledLines: ['{T}, Pay 1 life: Destroy target permanent you own.'],
@@ -5089,62 +5024,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5104053a-d394-4b00-82a4-60fd9f051a6e',
-    name: 'Fierce Empath',
-    handledLines: [
-      'When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'manaValueAtLeast',
-                    n: 6,
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '3364418c36bb41586e2a2be196f4329b1a09c2d8c47f0d71fd60e591b5e4771b',
-    behaviorSha256: 'bc264392a3756afa674be06100d78bfcc7ed28cd42d1170ded677cec1391fe54',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7194a262-5e7a-4c12-b271-2bc5e0799477',
     name: 'Font of Mythos',
     handledLines: [
@@ -5984,52 +5863,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '7b2266896d46039e01d103c60bc7e376344e87ce66210645a039630726d627ca',
     behaviorSha256: 'cea1cfbd967cb8221a6df1702634a5ea0b3015944d2eb7b111697f2a9a4efdea',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8c1fe337-375a-4add-93b6-0ac39ed72b4f',
-    name: 'Natural Order',
-    handledLines: [
-      'Search your library for a green creature card, put it onto the battlefield, then shuffle.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'searchLibrary',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'color',
-                  value: 'G',
-                },
-              ],
-            },
-            destinations: [
-              {
-                zone: 'battlefield',
-              },
-            ],
-          },
-          {
-            op: 'shuffle',
-          },
-        ],
-        description:
-          'Search your library for a green creature card, put it onto the battlefield, then shuffle.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'c9a8557143b74b4a0126054462cba21c918b1fe0638933ba50d145f53e5f43f6',
-    behaviorSha256: '5b32364841ef088990c1bd081646ab11a8ed51d8e3d0879d28eac7dbc22e9f77',
     acceptedBy: 'main-thread',
   },
   {
@@ -7319,62 +7152,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: 'fa0201f884d77f82bb1c41c71d6b9d2e1e97c1985bfbca6242d5c36d61413544',
     behaviorSha256: '12a1a6976bce00b001f16e0cc5eb2e5441367d04dbba9fd0d95ed4c6c40cd251',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ffc95093-24a2-4616-a44a-24788e8df9c8',
-    name: 'Trinket Mage',
-    handledLines: [
-      'When this creature enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'manaValueAtMost',
-                    n: 1,
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '9122103f3755566ba75fc6f70fd1cf2493232f9a815261d61458c6f07c0f5673',
-    behaviorSha256: 'ae7fe32619e8ce26c343f5efc585b64902671ce56f349772884294cd26d869d6',
     acceptedBy: 'main-thread',
   },
   {
@@ -9415,53 +9192,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '50a21bc903d6610460f0cde04cf765f2f81c6fd6ecce9a64a03039e4a90d8c28',
     behaviorSha256: '65876738f4cdada18c275fe9a1fd1076e01d1c2bf0830b19c6263072673bfc7a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '86cebe2a-95e7-4f22-99cc-e805aeaf347e',
-    name: 'Merchant Scroll',
-    handledLines: [
-      'Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'searchLibrary',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'color',
-                  value: 'U',
-                },
-                {
-                  kind: 'type',
-                  value: 'Instant',
-                },
-              ],
-            },
-            destinations: [
-              {
-                zone: 'hand',
-              },
-            ],
-            reveal: true,
-          },
-          {
-            op: 'shuffle',
-          },
-        ],
-        description:
-          'Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '476c52dbd6b3198f300d87fbb8a0ee538d0aa235391182344f88f4a679507019',
-    behaviorSha256: '142c822b48f4a01e1893278827640b78cd5953db1b913c6a1a8fbfe4d0bb2104',
     acceptedBy: 'main-thread',
   },
   {
@@ -16062,79 +15792,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '853c6cc0-ed2b-4d65-add1-2449ade8cf68',
-    name: 'Planar Bridge',
-    handledLines: [
-      '{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 8,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'searchLibrary',
-                filter: {
-                  kind: 'not',
-                  of: {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Instant',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Sorcery',
-                      },
-                    ],
-                  },
-                },
-                destinations: [
-                  {
-                    zone: 'battlefield',
-                  },
-                ],
-              },
-              {
-                op: 'shuffle',
-              },
-            ],
-            description:
-              '{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '1bd48a723152f95152815690fac25addc1f7ed46c25563dd753e9d078e08856a',
-    behaviorSha256: '602be91b48d26799c5f751377974ec6590e8bc3dbf7d2b5c45cbc702ed8fb432',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1bf982e9-5868-46bf-81e3-f29ada33d169',
     name: 'Psychotic Fury',
     handledLines: ['Target multicolored creature gains double strike until end of turn.'],
@@ -17183,61 +16840,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '9b6819e3bc48a04e0c23dba20e178da859a2f7de01a388bdf2eed97aaa95c112',
     behaviorSha256: 'eece67efab10b15f9bb075ea038bd0ceadb1d679c6bc878d189a447ba64b4126',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd7950018-d744-48a8-81aa-0d8384703f48',
-    name: 'Zur the Enchanter',
-    handledLines: [
-      'Whenever ~ attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Enchantment',
-                  },
-                  {
-                    kind: 'manaValueAtMost',
-                    n: 3,
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'battlefield',
-                },
-              ],
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '63ea481ce3d4d4a641b68a794de6c1e5ea50cd46fda5a7f2448e174f2132457d',
-    behaviorSha256: '3354dd5a7a264e3408a72ba3b6fafaf1d739bcef5e628f987c5f28af18beebaa',
     acceptedBy: 'main-thread',
   },
 ];
@@ -39488,66 +39090,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b9c8b929-f3ee-457f-9cbc-9de18eb69dc5',
-    name: 'Ranger of Eos',
-    handledLines: [
-      'When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'manaValueAtMost',
-                    n: 1,
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              count: {
-                kind: 'const',
-                n: 2,
-              },
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '7feb9173a84f1f89335ffa204bb0bea10a6d2b901bbe9ac91ce8278c2fee66b7',
-    behaviorSha256: 'd277c3430b89d29afc9a4ac7be938ddbfe9fb8db578c35f4c4008c2f4f18eb52',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '74a7d880-5a49-412b-af4d-0b4cdb8453ee',
     name: 'Redirect',
     handledLines: ['You may choose new targets for target spell.'],
@@ -51414,92 +50956,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'cf42a7e3-71ee-40b8-a6ca-0368c746e128',
-    name: 'Shadow-Rite Priest',
-    handledLines: [
-      '{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 2,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Cleric',
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'searchLibrary',
-                filter: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'color',
-                      value: 'B',
-                    },
-                  ],
-                },
-                destinations: [
-                  {
-                    zone: 'battlefield',
-                  },
-                ],
-              },
-              {
-                op: 'shuffle',
-              },
-            ],
-            description:
-              '{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '79fe18c53777c110ef29684691068e99d3e375aab98a922a090ced4979eba6af',
-    behaviorSha256: 'd16ad96f2f5780ed277c837611ae1a515fa69c0f4b8d382c53e254d229817d5f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4fdd570f-dbe0-486f-9843-f77f80956307',
     name: 'Shield of Kaldra',
     handledLines: ['Equipment named Sword of Kaldra, ~, and Helm of Kaldra have indestructible.'],
@@ -58714,73 +58170,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '07f04442949cc418a3bb82a1703349ebbcb8040ca6dc64e646f9e010aa587fad',
     behaviorSha256: '3f949afb515b6d60aa97c8a21f3f77dbf0043825adbd1f6449f8b15c643f602a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '97dfc025-afc2-42d8-a20a-f29d60754a2e',
-    name: 'Recruitment Officer',
-    handledLines: [
-      '{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'lookAtTopN',
-                count: 4,
-                mayPut: {
-                  filter: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                      {
-                        kind: 'manaValueAtMost',
-                        n: 3,
-                      },
-                    ],
-                  },
-                  destination: {
-                    zone: 'hand',
-                  },
-                  reveal: true,
-                },
-                rest: 'bottomRandom',
-              },
-            ],
-            description:
-              '{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '5e80b87203c5d480a66a8d2eecffb2b9e0aa7bda3aecd80f76e01c2be01f943f',
-    behaviorSha256: '1596734914dbd005bebf0fd27b43b21b3874473a2b136ea474d4736415a8437b',
     acceptedBy: 'main-thread',
   },
   {

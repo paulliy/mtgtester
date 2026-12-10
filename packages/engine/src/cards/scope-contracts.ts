@@ -20,7 +20,8 @@ export type ScopeField =
   | 'dieRolled'
   | 'stationPower'
   | 'sacrificedPower'
-  | 'sacrificedToughness';
+  | 'sacrificedToughness'
+  | 'sacrificedManaValue';
 
 /** The scope field each `Value` kind reads, or null for a kind that reads only the board. */
 export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
@@ -64,6 +65,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   stationPower: 'stationPower',
   sacrificedPower: 'sacrificedPower',
   sacrificedToughness: 'sacrificedToughness',
+  sacrificedManaValue: 'sacrificedManaValue',
   countersOnSelf: null,
   allCountersOnSelf: null,
   countersOnTarget: null,
@@ -81,6 +83,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   lifeGainedThisTurn: null,
   youLostLifeThisTurn: null,
   powerOfTriggerObject: null,
+  toughnessOfTriggerObject: null,
   cardsInTargetHand: null,
   tappedCreaturesControlledByTarget: null,
   attackingCreatures: null,

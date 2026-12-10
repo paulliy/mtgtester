@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "card": "Green Sun's Zenith",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Troll",
+      "typeLine": "Creature — Troll",
+      "manaCost": "{2}{G}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "green-suns-zenith-x-bounds-the-search",
+      "title": "Green Sun's Zenith: with X=2 the search offers green creature cards of mana value 2 or less only",
+      "clauses": [1],
+      "instructions": [
+        "Cast Green Sun's Zenith with X=2.",
+        "Search your library and put Scenario Bear onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear (mana value 2) is put onto the battlefield. Scenario Troll (mana value 3) and Scenario Rat (black) were not offered and stay in the library, and Green Sun's Zenith is shuffled into the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Green Sun's Zenith"],
+          "battlefield": ["Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Troll", "Scenario Rat", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Green Sun's Zenith .* with X=2$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Troll", "Scenario Rat", "Green Sun's Zenith"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Green Sun's Zenith"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-suns-zenith-x-too-small",
+      "title": "Green Sun's Zenith: with X=1 a two-drop is out of reach",
+      "clauses": [1],
+      "instructions": ["Cast Green Sun's Zenith with X=1."],
+      "expectedOutcome": "No green creature card in the library has mana value 1 or less, so the search finds nothing: Scenario Bear and Scenario Troll stay in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Green Sun's Zenith"],
+          "battlefield": ["Forest", "Forest"],
+          "libraryTop": ["Scenario Troll", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Green Sun's Zenith .* with X=1$/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Troll", "Scenario Bear", "Green Sun's Zenith"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear", "Scenario Troll"]
+          }
+        }
+      ]
+    }
+  ]
+}

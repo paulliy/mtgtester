@@ -92,6 +92,7 @@ export interface ValueScope {
    */
   sacrificedPower?: number;
   sacrificedToughness?: number;
+  sacrificedManaValue?: number;
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
   /**
@@ -171,6 +172,7 @@ export type TriggerScope = Pick<
   | 'stationPower'
   | 'sacrificedPower'
   | 'sacrificedToughness'
+  | 'sacrificedManaValue'
   | 'sourceCountersTotal'
   | 'triggerObjectId'
   | 'eventObjectId'
@@ -285,6 +287,7 @@ export type Value =
   /** "the sacrificed creature's power": read from the scope, set when the cost was paid. */
   | { kind: 'sacrificedPower' }
   | { kind: 'sacrificedToughness' }
+  | { kind: 'sacrificedManaValue' }
   | { kind: 'countersOnSelf'; counter: string }
   /** Total number of counters of every kind on the source permanent. */
   | { kind: 'allCountersOnSelf' }
@@ -312,6 +315,8 @@ export type Value =
   /** 1 if the controller lost life this turn, else 0 (Starlit Soothsayer's "gained or lost"). */
   | { kind: 'youLostLifeThisTurn' }
   | { kind: 'powerOfTriggerObject' }
+  /** "that creature's toughness" in a trigger watching another object, as it last existed. */
+  | { kind: 'toughnessOfTriggerObject' }
   | { kind: 'cardsInTargetHand'; target: EffectRef }
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
   | { kind: 'attackingCreatures' }
@@ -389,6 +394,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'stationPower':
     case 'sacrificedPower':
     case 'sacrificedToughness':
+    case 'sacrificedManaValue':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -406,6 +412,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'lifeGainedThisTurn':
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
+    case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
@@ -525,6 +532,7 @@ export function needsScope(value: Value): boolean {
     case 'stationPower':
     case 'sacrificedPower':
     case 'sacrificedToughness':
+    case 'sacrificedManaValue':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -542,6 +550,7 @@ export function needsScope(value: Value): boolean {
     case 'lifeGainedThisTurn':
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
+    case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
@@ -757,6 +766,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'stationPower':
     case 'sacrificedPower':
     case 'sacrificedToughness':
+    case 'sacrificedManaValue':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
     case 'manaValueOfTarget':
@@ -769,6 +779,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'lifeGainedThisTurn':
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
+    case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':

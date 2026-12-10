@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Verdant Sun's Avatar",
+  "supportCards": [
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}{G}",
+      "power": "0",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verdant-suns-avatar-gains-toughness",
+      "title": "Verdant Sun's Avatar: another creature entering gains life equal to its toughness",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Wall, a 0/4."],
+      "expectedOutcome": "Scenario Wall enters and the Avatar's trigger gains you 4 life, its toughness (not its power of 0).",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wall"],
+          "battlefield": ["Verdant Sun's Avatar", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wall/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Wall"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        }
+      ]
+    },
+    {
+      "id": "verdant-suns-avatar-ignores-noncreatures",
+      "title": "Verdant Sun's Avatar: a noncreature permanent entering gains nothing",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket, an artifact."],
+      "expectedOutcome": "Scenario Trinket is not a creature, so the Avatar does not trigger and your life stays at 40.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Verdant Sun's Avatar", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
