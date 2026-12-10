@@ -393,6 +393,35 @@ describe('resolution-time tutor bounds, sacrificed mana value, filters, toughnes
     ).toEqual(['Rival Changeling']);
   });
 
+  it('tutor-bounds-chosen-type-computed — a type a creature has only from an effect can be named', () => {
+    const ctx = pod('dominance-frog');
+    lands(ctx, 'B', 7);
+    const dominance = conjure(ctx, 'P1', pinned('Kindred Dominance'), 'hand');
+    const frogged = spawn(ctx, 'P2', creature('Frogged Bear', '{1}{G}', 2, 2));
+    spawn(ctx, 'P2', creature('Plain Bear', '{1}{G}', 2, 2));
+    ctx.state.effects.push({
+      id: 'eff-test-frog',
+      sourceId: 'test-frogify',
+      description: 'Frogged Bear is a 1/1 Frog',
+      targetCardIds: [frogged.cardId],
+      kind: 'becomeCreature',
+      duration: 'permanent',
+      becomeCreature: {
+        addSubtypes: ['Frog'],
+        replaceTypes: ['Creature'],
+        power: 1,
+        toughness: 1,
+        addKeywords: [],
+      },
+      timestamp: ctx.state.nextTimestamp++,
+    });
+    pumpStrict(priority(ctx, dominance.id, 'castSpell'));
+    pump(resolveTopOfStack(ctx), script([{ prompt: 'choose a creature type', choose: /^Frog$/ }]));
+    expect(
+      ctx.state.battlefield.filter((perm) => perm.name.includes('Bear')).map((perm) => perm.name),
+    ).toEqual(['Frogged Bear']);
+  });
+
   it('tutor-bounds-chosen-type-shrink — Crippling Fear spares the named type and the shrink lasts the turn', () => {
     const ctx = pod('fear');
     lands(ctx, 'B', 4);

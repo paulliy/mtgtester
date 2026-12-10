@@ -24288,14 +24288,15 @@
         {
           "oracleText": "Choose a creature type. Destroy all creatures that aren't of the chosen type.",
           "implementation": [
-            "chooseCreatureTypeThen: the type is named as the spell resolves (CR 608.2d) from the types on the board and in the decklist plus one type no creature has, which stands for every other type (CR 205.3m); then destroyEach creature not of the chosen subtype"
+            "chooseCreatureTypeThen: the type is named as the spell resolves (CR 608.2d) from the decklist's and board's printed types, every creature type a permanent has now (layer 4 included), and one type no creature has, which stands for every other type (CR 205.3m); then destroyEach creature not of the chosen subtype"
           ],
           "engineTestIds": [
             "cards/kindred-dominance.test.ts::kindred-dominance-spares-chosen-type",
             "cards/kindred-dominance.test.ts::kindred-dominance-other-type-named",
             "tutor-bounds.test.ts::tutor-bounds-chosen-type",
             "tutor-bounds.test.ts::tutor-bounds-chosen-type-shrink",
-            "tutor-bounds.test.ts::tutor-bounds-chosen-type-any"
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-any",
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-computed"
           ],
           "viewerScenarioIds": [
             "kindred-dominance-spares-chosen-type",

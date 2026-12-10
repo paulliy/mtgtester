@@ -5277,19 +5277,25 @@ function* executeAbilityEffects(
       case 'chooseCreatureTypeThen': {
         // "Choose a creature type." on a spell (Kindred Dominance): the controller names it as
         // the spell resolves (CR 608.2d), and every "of the chosen type" after it reads that name.
-        // Any creature type is legal (CR 205.3m). Past the types the board and decklist name, every
-        // other type matches the same creatures (none, but a changeling, which every type hits),
-        // so one type no creature here prints stands for all of them.
+        // Any creature type is legal (CR 205.3m). Offered: the decklist's and board's printed types,
+        // every creature type a permanent has right now (a Bear turned Frog offers Frog), and one
+        // type nothing here has, which stands for every other type: they all match the same
+        // creatures (none, but a changeling, which every type hits).
         const options = creatureTypeChoicesFor(ctx, controller.id);
-        const printed = new Set(options.map((option) => option.key));
+        const offered = new Set(options.map((option) => option.key));
+        const computed = new Set<string>();
         for (const perm of ctx.state.battlefield) {
           const subtypes = computeCharacteristics(ctx, perm).subtypes;
           // An every-type creature (changeling, CR 702.73a) is hit whichever type is named, so
-          // its types do not make a type "used".
+          // its types neither need offering nor make a type "used".
           if (CREATURE_TYPES.every((type) => subtypes.includes(type))) continue;
-          for (const subtype of subtypes) printed.add(subtype);
+          for (const subtype of subtypes)
+            if (CREATURE_TYPES.includes(subtype) && !offered.has(subtype)) computed.add(subtype);
         }
-        const unused = CREATURE_TYPES.find((type) => !printed.has(type));
+        for (const subtype of computed) offered.add(subtype);
+        options.push(...[...computed].sort().map((type) => ({ key: type, label: type })));
+        options.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+        const unused = CREATURE_TYPES.find((type) => !offered.has(type));
         if (unused !== undefined)
           options.push({ key: unused, label: `${unused} (a type no creature here has)` });
         let chosen: string | undefined;
