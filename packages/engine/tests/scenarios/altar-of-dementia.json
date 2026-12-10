@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Altar of Dementia",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Squirrel",
+      "typeLine": "Creature — Squirrel",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "altar-of-dementia-mills-sacrificed-power",
+      "title": "Altar of Dementia: the target player mills cards equal to the sacrificed creature's power, counters included",
+      "clauses": [1],
+      "instructions": [
+        "Activate Altar of Dementia targeting the opponent and sacrifice Scenario Bear, which has two +1/+1 counters."
+      ],
+      "expectedOutcome": "Scenario Bear was a 4/4 when it was sacrificed, so the opponent mills four cards.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Altar of Dementia",
+            { "card": "Scenario Bear", "counters": { "+1/+1": 2 } },
+            "Scenario Squirrel"
+          ]
+        },
+        "P2": { "libraryTop": ["Island", "Island", "Island", "Island", "Island", "Island"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Altar of Dementia: /", "targets": ["P2"] },
+        { "player": "P1", "choose": "/Sacrifice Scenario Bear/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Bear"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Squirrel"] } },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island", "Island", "Island", "Island"]
+          }
+        },
+        { "event": { "type": "mill", "count": 4 } }
+      ]
+    },
+    {
+      "id": "altar-of-dementia-mills-only-the-chosen-creatures-power",
+      "title": "Altar of Dementia: the amount follows the creature actually sacrificed, not a bigger one left behind",
+      "clauses": [1],
+      "instructions": [
+        "Activate Altar of Dementia targeting the opponent and sacrifice Scenario Squirrel, keeping Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Squirrel had power 1, so the opponent mills exactly one card.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Altar of Dementia",
+            { "card": "Scenario Bear", "counters": { "+1/+1": 2 } },
+            "Scenario Squirrel"
+          ]
+        },
+        "P2": { "libraryTop": ["Island", "Island", "Island", "Island", "Island", "Island"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Altar of Dementia: /", "targets": ["P2"] },
+        { "player": "P1", "choose": "/Sacrifice Scenario Squirrel/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Squirrel"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Bear"] } },
+        { "event": { "type": "mill", "count": 1 } }
+      ]
+    }
+  ]
+}

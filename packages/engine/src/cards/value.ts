@@ -86,6 +86,12 @@ export interface ValueScope {
   /** The result of a `rollDie` earlier in this same resolution (CR 706). */
   dieRolled?: number;
   stationPower?: number;
+  /**
+   * The power and toughness the permanent sacrificed to pay this spell's or ability's one
+   * sacrifice cost last had on the battlefield (CR 608.2h, 113.7a). A copy keeps them (CR 707.10).
+   */
+  sacrificedPower?: number;
+  sacrificedToughness?: number;
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
   /**
@@ -163,6 +169,8 @@ export type TriggerScope = Pick<
   | 'attackedPlayerId'
   | 'attackedWatcher'
   | 'stationPower'
+  | 'sacrificedPower'
+  | 'sacrificedToughness'
   | 'sourceCountersTotal'
   | 'triggerObjectId'
   | 'eventObjectId'
@@ -274,6 +282,9 @@ export type Value =
   | { kind: 'energyAvailable' }
   /** Power of the creature tapped to pay a Station activation cost, captured at announcement. */
   | { kind: 'stationPower' }
+  /** "the sacrificed creature's power": read from the scope, set when the cost was paid. */
+  | { kind: 'sacrificedPower' }
+  | { kind: 'sacrificedToughness' }
   | { kind: 'countersOnSelf'; counter: string }
   /** Total number of counters of every kind on the source permanent. */
   | { kind: 'allCountersOnSelf' }
@@ -371,6 +382,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
+    case 'sacrificedPower':
+    case 'sacrificedToughness':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -504,6 +517,8 @@ export function needsScope(value: Value): boolean {
     case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
+    case 'sacrificedPower':
+    case 'sacrificedToughness':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -733,6 +748,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'dieRolled':
     case 'energyAvailable':
     case 'stationPower':
+    case 'sacrificedPower':
+    case 'sacrificedToughness':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
     case 'manaValueOfTarget':

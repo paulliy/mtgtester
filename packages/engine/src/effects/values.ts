@@ -249,6 +249,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return ctx.state.players.find((p) => p.id === scope.controllerId)?.energy ?? 0;
     case 'stationPower':
       return scopeFact(scope, 'stationPower');
+    case 'sacrificedPower':
+      return scopeFact(scope, 'sacrificedPower');
+    case 'sacrificedToughness':
+      return scopeFact(scope, 'sacrificedToughness');
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);

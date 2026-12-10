@@ -4780,9 +4780,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
       }
     },
     {

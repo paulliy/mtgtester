@@ -1508,6 +1508,8 @@ const families = {
       dieRolled: true,
       energyAvailable: true,
       stationPower: true,
+      sacrificedPower: true,
+      sacrificedToughness: true,
       countersOnSelf: true,
       allCountersOnSelf: true,
       countersOnTarget: true,

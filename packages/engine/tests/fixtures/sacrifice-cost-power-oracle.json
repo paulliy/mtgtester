@@ -1,0 +1,775 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "3593a0d09b4cf0020f267474445c9247e4c94d890fd460909eaac8b754c40031",
+      "card": {
+        "oracleId": "dc0593c2-ccb4-4648-a592-c5bcd121dc72",
+        "scryfallId": "9dd8b16f-3dfd-4e04-a2e9-ec87d0e007c9",
+        "name": "Greater Good",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9e703cce8a4e88dc5aebd7de1c8ddfdaa783b5b7f969e1e9d18b86f0221dc441",
+      "card": {
+        "oracleId": "d64e9152-ef24-4394-aeb0-9c3befc56549",
+        "scryfallId": "169356e0-46dc-4096-8e66-36726454f104",
+        "name": "Altar of Dementia",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "35a7bceaa4b93b2e6847b1680bd1f0ff2c2fa9e2756b68dbe9828ad416509f87",
+      "card": {
+        "oracleId": "24227761-b50e-4b9e-93a2-e82d053b3e3d",
+        "scryfallId": "8f42d773-c742-4465-b6d5-31feaba49146",
+        "name": "Fling",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nFling deals damage equal to the sacrificed creature's power to any target.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1224c0aac3512dd870b03d56816e4a894416a33cb9297de71cd29656f4b30be2",
+      "card": {
+        "oracleId": "5d2a9859-1353-4431-9343-f5999450acd1",
+        "scryfallId": "11bed78a-c579-424a-8fcc-322ce2630dbc",
+        "name": "Thud",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nThud deals damage equal to the sacrificed creature's power to any target.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "30726bc839b3fbdcaad902816f42f5b14788a470ad656b77593a59e3386dbd6a",
+      "card": {
+        "oracleId": "f8410804-632b-4f18-9a73-6dccc7e4582d",
+        "scryfallId": "75240bbc-adc7-48ff-9523-c79776d710d3",
+        "name": "Kazuul's Fury // Kazuul's Cliffs",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nKazuul's Fury deals damage equal to the sacrificed creature's power to any target.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Kazuul's Cliffs",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {R}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "b00a2ae98efbd02907f741716a7614bf6381fbe99583620c737ce57b4ea614eb",
+      "card": {
+        "oracleId": "cb7baa46-7963-4d45-9a6e-e3c34db3c0e6",
+        "scryfallId": "bf0e70d2-5f1a-441b-99b9-d003fa15b999",
+        "name": "Life's Legacy",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nDraw cards equal to the sacrificed creature's power.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "791eb9ea2a74b1771ad1e2d0570adf3e3c91a553874e533c32e6141f7751bad6",
+      "card": {
+        "oracleId": "0dd894cb-1968-471c-af08-ea7ec5ce8428",
+        "scryfallId": "44d7906e-8a89-4644-acb5-46fbe97ab39f",
+        "name": "Ghoulcaller Gisa",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature tokens, where X is the sacrificed creature's power.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cc8e8680e7f2314e580738ab410f860afdfc546462df1a3ed33e8b3971bcda32",
+      "card": {
+        "oracleId": "b816b3cc-ae4b-4fb7-8b1a-e01ab83459a3",
+        "scryfallId": "b097c70a-d1d6-4972-b94d-d7d8a6f443e2",
+        "name": "Brion Stoutarm",
+        "manaCost": "{2}{R}{W}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Giant Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Giant",
+          "Warrior"
+        ],
+        "oracleText": "Lifelink\n{R}, {T}, Sacrifice another creature: Brion Stoutarm deals damage equal to the sacrificed creature's power to target player or planeswalker.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2347dbcfa18dc48453ecf617a43eedb94d8195870e985bace6a37e9ef9d50de0",
+      "card": {
+        "oracleId": "03fe19bb-8e22-4030-8299-2ddd2d5a7eb2",
+        "scryfallId": "53d414f0-15ae-446b-a8d7-56c1b502740c",
+        "name": "Miren, the Moaning Well",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{3}, {T}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "177a67b1bfc67711c34ed6f0f869cbd2a79461e117042d225aeddc65cd046e98",
+      "card": {
+        "oracleId": "2d92a035-dd7a-4426-a8c0-f04e0b836dad",
+        "scryfallId": "30c9c0f0-2668-4163-8158-fada2d953cb3",
+        "name": "Disciple of Griselbrand",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "{1}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
+      "card": {
+        "oracleId": "6d5dc34b-3eea-4b77-8db7-94bc30b14c4c",
+        "scryfallId": "53a73200-b798-4bfd-a431-8b94e17b70be",
+        "name": "Rabid Bite",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "61246d3b2241e9f95d4973db3c0d75e75c54d897ca3b5248529f0230e5bd5e85",
+      "card": {
+        "oracleId": "eb7b1284-0b2c-4b6a-a389-b2b932838083",
+        "scryfallId": "49974246-0a3b-4ec9-b5ea-2a89df9bb0b5",
+        "name": "Stump Stomp // Burnwillow Clearing",
+        "manaCost": "{1}{R/G}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Burnwillow Clearing",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {R} or {G}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "38102ae3f0e7d88de30200f1fe8895e01890b9935a45a7e4c3c7e002defdbb0c",
+      "card": {
+        "oracleId": "05fdefb4-2be7-4d9a-9ab9-14bbbe72aef7",
+        "scryfallId": "8ad807c2-14a7-4464-bf57-c323fb3c0bd0",
+        "name": "Hard-Hitting Question",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a59d1530c7183ad4ecbac140c6b724ebd6c7fc2ef6e16e4b6e7d37351c544d20",
+      "card": {
+        "oracleId": "f7139c70-dfcc-41ae-9d0d-b6e8c07a063d",
+        "scryfallId": "71c4346a-a330-49ca-909e-08fd8aec7b3f",
+        "name": "Jagged-Scar Archers",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Archer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Archer"
+        ],
+        "oracleText": "Jagged-Scar Archers's power and toughness are each equal to the number of Elves you control.\n{T}: This creature deals damage equal to its power to target creature with flying.",
+        "power": "*",
+        "toughness": "*",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eefbb7bbf3a8aed782b68851fc49587d4a5323093330a901cee663a721955ace",
+      "card": {
+        "oracleId": "c73c1d91-0163-49c6-832a-b9327e7a2c9b",
+        "scryfallId": "8858a941-8175-476d-8177-2db4ffdcb3ad",
+        "name": "Mindcrank",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever an opponent loses life, that player mills that many cards. (Damage causes loss of life.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "01d1d4e5317a8d5a61513fc8882c956ff4e456e043be878e5da0c2ffeaca7327",
+      "card": {
+        "oracleId": "241117a0-8305-48bb-9cb9-9b01e86e08f7",
+        "scryfallId": "edb8dc2a-ddce-48fa-b57e-0e57c87c6671",
+        "name": "Space-Time Anomaly",
+        "manaCost": "{2}{W}{U}",
+        "cmc": 4,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player mills cards equal to your life total.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed28ce98374cf74be1aefba005f7c2755fe23ba5130fa301c6b10170629bfc88",
+      "card": {
+        "oracleId": "6643fc8e-548e-48db-9f67-ffbca9e57016",
+        "scryfallId": "df38c422-7830-4f25-b74b-ed90b7047f53",
+        "name": "Lich Lord of Unx",
+        "manaCost": "{1}{U}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Zombie Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Wizard"
+        ],
+        "oracleText": "{U}{B}, {T}: Create a 1/1 blue and black Zombie Wizard creature token.\n{U}{U}{B}{B}: Target player loses X life and mills X cards, where X is the number of Zombies you control.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "25a7a9d066f5626dcda1176d4083dc7763cf60ab3add28011ec31eb26695bad5",
+      "card": {
+        "oracleId": "f6a2092a-093e-4cd6-9eb0-d8ed32da896c",
+        "scryfallId": "7ec1192c-25b8-4975-ae6c-86be28ac1840",
+        "name": "Go-Shintai of Lost Wisdom",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment Creature — Shrine",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Shrine"
+        ],
+        "oracleText": "Flying\nAt the beginning of your end step, you may pay {1}. When you do, target player mills X cards, where X is the number of Shrines you control. (To mill a card, a player puts the top card of their library into their graveyard.)",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f1a1acbebc8cd0f7294c2056b48e59d0e8819f500fed1d05f78adaa5435745e2",
+      "card": {
+        "oracleId": "5da954fa-9001-4557-825c-1462035d21ed",
+        "scryfallId": "57065dca-f90e-4184-bbc4-95d726a4160b",
+        "name": "Razorgrass Ambush // Razorgrass Field",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Razorgrass Ambush deals 3 damage to target attacking or blocking creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Razorgrass Field",
+          "typeLine": "Land",
+          "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {W}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "93adeb26cfaf8cda730c71fadf71b08556ea4d557472302674cb0186e77c0208",
+      "card": {
+        "oracleId": "0bb73c07-0220-4ba9-8d85-3c357c223833",
+        "scryfallId": "366e9845-019d-47cc-adb8-8fbbaad35b6d",
+        "name": "Kabira Takedown // Kabira Plateau",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Kabira Takedown deals damage equal to the number of creatures you control to target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Kabira Plateau",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {W}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "380bb33fb4d622da179aa10b59782d875950bfb1bc63d8a3321e4b05aaef09bd",
+      "card": {
+        "oracleId": "6a5ce1b0-ac78-4a74-9eb7-4064e1687bf1",
+        "scryfallId": "91a6f558-a754-4437-8328-00a6ca47f9b5",
+        "name": "Momentous Fall",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nYou draw cards equal to the sacrificed creature's power, then you gain life equal to its toughness.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b31b960ca7884b8521d506a3f86a2c34392ffe68b91c265ea780d4b3871b9b95",
+      "card": {
+        "oracleId": "f61c1dc4-2f09-4b50-957f-ee656c659072",
+        "scryfallId": "9fe237b8-c02c-41ea-9fc4-b771b91d2157",
+        "name": "Dina, Essence Brewer",
+        "manaCost": "{1}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Dryad Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dryad",
+          "Druid"
+        ],
+        "oracleText": "Whenever you sacrifice a creature, draw a card. This ability triggers only once each turn.\n{2}, {T}, Sacrifice another creature: You gain X life and put X +1/+1 counters on target creature you control, where X is the sacrificed creature's power.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

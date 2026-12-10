@@ -140,10 +140,8 @@ function parseVerb(
     }
     case 'mill': {
       if (scope.kind === 'you') return [{ op: 'mill', count: amount }];
-      if (scope.kind === 'one') {
-        const n = constantOf(amount);
-        return n === null ? null : [{ op: 'millTargetPlayer', target: scope.ref, count: n }];
-      }
+      if (scope.kind === 'one')
+        return [{ op: 'millTargetPlayer', target: scope.ref, count: constantOf(amount) ?? amount }];
       return [{ op: 'millEachPlayer', scope: scope.scope, count: amount }];
     }
     default:

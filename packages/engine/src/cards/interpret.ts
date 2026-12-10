@@ -3580,9 +3580,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const isSpell = card.types.includes('Instant') || card.types.includes('Sorcery');
   const frontName =
     card.layout === 'transform' ? (card.name.split(' // ')[0] ?? card.name) : card.name;
+  // A modal double-faced card's front face names itself by its face name ("Kazuul's Fury deals
+  // …"), though the card keeps its full name.
+  const selfName =
+    card.layout === 'modal_dfc' ? (card.name.split(' // ')[0] ?? card.name) : frontName;
   const text = substituteSelfName(
     stripReminderText(card.oracleText),
-    frontName,
+    selfName,
     /\bLegendary\b/.test(card.typeLine),
   );
 

@@ -864,7 +864,7 @@ export type Effect =
   | { op: 'tombBladeHit'; target: EffectRef }
   | { op: 'emptyLibraryCreatureOrLose' }
   | { op: 'exileResolvingSpell' }
-  | { op: 'millTargetPlayer'; target: EffectRef; count: number }
+  | { op: 'millTargetPlayer'; target: EffectRef; count: number | Value }
   | { op: 'millAndChooseArtifact' }
   | { op: 'dealDamageNonbasicLands'; target: EffectRef }
   | { op: 'sacrificeOneEachOpponent'; filter: 'creature' | 'nonland' | Selector }

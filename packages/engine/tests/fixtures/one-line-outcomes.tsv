@@ -116,12 +116,12 @@ rank	outcome	definition
 619	modeled	8710a9051dd47ef8
 620	blocked	56d0c6261f6b22fa
 621	blocked	2d7a18e6611482ed
-625	blocked	7ea2f472e8069d3f
+625	modeled	2939e1e9811cc57b
 627	blocked	4261b2fe3d876c18
 633	blocked	d8aa883799ed4c92
 634	blocked	fbb47770d92cde66
 636	blocked	faa34f21efa97b22
-637	blocked	cd31d2ce9bad7c3a
+637	modeled	4bda08ae605004cf
 640	modeled	28c725b5698865e7
 641	blocked	97ebcc1fc1f6b4d6
 642	blocked	0dbcc3e02c9b36b2
@@ -272,7 +272,7 @@ rank	outcome	definition
 971	blocked	f537108a361e80f4
 972	blocked	47a8551601e11747
 974	blocked	2d1100d83b55fc26
-977	blocked	7257cf41daf910fa
+977	modeled	d2e058c38ac85c1b
 981	blocked	a5058b3847f88e99
 984	blocked	30c9190f8217b7de
 985	blocked	ceee0651cb74f906
@@ -505,7 +505,7 @@ rank	outcome	definition
 1598	modeled	007ebc7b078ec9f7
 1599	blocked	5c044bf17934e64a
 1601	modeled	7e6b59725bcf2f24
-1605	["unrecognized rules text: \"~ deals damage equal to the sacrificed creature's power to any target.\""]	f1e9520db4815718
+1605	["Invalid ability IR at definition.spellAbility.effects[0].amount: sacrificedPower reads sacrificedPower, which this ability's trigger, cast or cost does not provide"]	b304de7809afb2d9
 1609	modeled	cc3916739ba97697
 1611	blocked	61b627e4f973cf1b
 1612	blocked	dd8f1498084f1cab
@@ -885,7 +885,7 @@ rank	outcome	definition
 2498	["instant/sorcery with no interpretable effect"]	bb558ae7ddc52791
 2499	blocked	47c6075917252048
 2500	blocked	816925d914ff2cec
-2511	blocked	9236cd4f63c7dc07
+2511	["Invalid ability IR at definition.spellAbility.effects[0].count: sacrificedPower reads sacrificedPower, which this ability's trigger, cast or cost does not provide"]	a174c66b8f8c248b
 2512	blocked	505174140aa50fad
 2516	blocked	8455664127aa8892
 2517	blocked	91a2e08d52dfe466
@@ -918,7 +918,7 @@ rank	outcome	definition
 2580	["instant/sorcery with no interpretable effect"]	373c4eddfc98b997
 2581	blocked	692cf164100cca6b
 2582	blocked	45a464f5fd36d71d
-2584	blocked	d092e39dfdff030f
+2584	modeled	0f24229a6ef2e2c0
 2588	["unrecognized rules text: \"~ deals damage equal to the number of creatures you control to target creature or planeswalker.\""]	77188fc5b655e744
 2589	modeled	559e9d87cc69e5ee
 2592	blocked	d1051de18c66a9fe
@@ -2892,7 +2892,7 @@ rank	outcome	definition
 6752	blocked	c9c88cf60e5a8318
 6753	blocked	a64c0bc452cd9a2a
 6754	blocked	328db9d2843cd439
-6755	blocked	a990d7d4d431f5bc
+6755	modeled	be91ad47b3d6a9d2
 6760	blocked	bb1632dbd41eb627
 6761	blocked	a28c242aa1bfd6b3
 6764	blocked	e6031843a250d9e6
@@ -3460,7 +3460,7 @@ rank	outcome	definition
 7918	blocked	d35875b03002ed49
 7921	blocked	af9dfd1df2b0fcd6
 7923	blocked	d08deff845000c46
-7924	blocked	40eacd0d7b1bb2c4
+7924	modeled	65033420290d538e
 7926	blocked	6987865a19fc2b1f
 7927	blocked	9e9b4f081ad83942
 7928	blocked	a70c4cec5fd3a885
@@ -3472,7 +3472,7 @@ rank	outcome	definition
 7938	blocked	c715820b0917a6eb
 7940	blocked	8083a1b442929009
 7941	blocked	8528a26f4a54d799
-7943	blocked	7cf865e736b5932a
+7943	modeled	fafea9757f070617
 7944	blocked	970ebb57bb1d067d
 7945	blocked	841ab9c61d4ccd28
 7947	blocked	9caac18d03502947
@@ -4595,7 +4595,7 @@ rank	outcome	definition
 10217	blocked	893a01ce66cec8c4
 10220	blocked	5305df34af09a745
 10221	blocked	034ea27f5d35761a
-10224	blocked	e250dcc32db8d660
+10224	modeled	037f2a6f0914f2aa
 10225	modeled	2c28185588542979
 10226	modeled	4268bb3844c27f64
 10227	modeled	41ec4aa73f8cb53c
@@ -5537,7 +5537,7 @@ rank	outcome	definition
 12103	blocked	e1819aa2fba38fe6
 12105	blocked	90634cacc08013c4
 12106	blocked	e83e43ff5e6ed07b
-12107	blocked	e21deefb912c3042
+12107	modeled	a5670a6012fc81d2
 12109	blocked	d2cb9975a86454bb
 12111	blocked	1a4cadbae8238fa3
 12112	blocked	0c143b06aeaf1265
@@ -5570,7 +5570,7 @@ rank	outcome	definition
 12165	blocked	47510bccfa179e7f
 12166	modeled	79cc4c2657356670
 12167	blocked	2770581af3b1bc03
-12168	blocked	8307aa46f56a5852
+12168	modeled	3051199bd29c89b0
 12176	blocked	c6b17be7336b11de
 12177	blocked	3aaf48cb74d75763
 12179	modeled	84fbd4810e317cba
@@ -5707,7 +5707,7 @@ rank	outcome	definition
 12429	blocked	25cc9336e480ec34
 12431	blocked	f1f89cda9dc8dcf0
 12434	blocked	ae9d14824d89d1f7
-12437	blocked	7f95c91f183cc9bd
+12437	modeled	6a3222802c75091f
 12439	blocked	b9ecfe97fddc4274
 12441	modeled	63c1497bbbeb7dca
 12443	blocked	cc4dcd62ebeadf3e

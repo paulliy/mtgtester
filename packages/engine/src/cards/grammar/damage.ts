@@ -53,6 +53,25 @@ export function parseDamageSentence(
   card: OracleCard,
   opts: DamageOptions,
 ): Effect[] | null {
+  const bite = parseBiteSentence(s, alloc);
+  if (bite !== null) return bite;
+  // "{T}: This creature deals damage equal to its power to target creature with flying"
+  // (Jagged-Scar Archers): on a permanent, "its power" is the source's own, as the ability
+  // resolves or as the source last existed (CR 608.2h).
+  const ownPower = s.match(/^(~|this creature) deals damage equal to its power to (.+)$/);
+  if (ownPower !== null && !isSpell(card)) {
+    const parsed = parseDamageSentence(
+      `~ deals 1 damage to ${ownPower[2] as string}`,
+      alloc,
+      card,
+      {
+        ...opts,
+        triggerObject: false,
+      },
+    );
+    if (parsed === null || parsed.length !== 1 || parsed[0]?.op !== 'dealDamage') return null;
+    return [{ ...parsed[0], amount: { kind: 'powerOfSource' } }];
+  }
   const m = s.match(
     /^(~|it|this (?:creature|artifact|enchantment|land|permanent|vehicle)) deals (\S+|that much) damage to (.+)$/,
   );
@@ -92,4 +111,21 @@ export function parseDamageSentence(
       return one(alloc(clause.kind, clause.filter, clause.controller));
     }
   }
+}
+
+/**
+ * "Target creature you control deals damage equal to its power to target creature you don't
+ * control" (Rabid Bite): the first target is the source and its power the amount, both read as
+ * the spell resolves (CR 608.2h). If either target is illegal by then, no damage is dealt: the
+ * source reference and the recipient both come back empty (CR 608.2b).
+ */
+function parseBiteSentence(s: string, alloc: SlotAllocator): Effect[] | null {
+  const m = s.match(/^target (.+?) deals damage equal to its power to target (.+)$/);
+  if (m === null) return null;
+  const sourceClause = parseTargetClause(m[1] as string);
+  const recipientClause = parseTargetClause(m[2] as string);
+  if (sourceClause?.kind !== 'creature' || recipientClause === null) return null;
+  const source = alloc(sourceClause.kind, sourceClause.filter, sourceClause.controller);
+  const target = alloc(recipientClause.kind, recipientClause.filter, recipientClause.controller);
+  return [{ op: 'dealDamage', target, amount: { kind: 'powerOfTarget', target: source }, source }];
 }

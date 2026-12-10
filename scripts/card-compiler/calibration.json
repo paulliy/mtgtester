@@ -736,97 +736,6 @@
       }
     },
     {
-      "id": "hard-hitting-question",
-      "name": "Hard-Hitting Question",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "creature",
-              "controller": "you"
-            },
-            {
-              "kind": "permanent",
-              "controller": "opponent",
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Planeswalker"
-                  }
-                ]
-              }
-            }
-          ],
-          "effects": [
-            {
-              "op": "dealDamage",
-              "target": 1,
-              "amount": {
-                "kind": "powerOfTarget",
-                "target": 0
-              },
-              "source": 0
-            }
-          ],
-          "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
-        }
-      }
-    },
-    {
-      "id": "hard-hitting-question~widen-target-n-to-its-kind-drop-controller-",
-      "name": "Hard-Hitting Question",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: widen target 0 to its kind (drop controller)",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "creature"
-            },
-            {
-              "kind": "permanent",
-              "controller": "opponent",
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Planeswalker"
-                  }
-                ]
-              }
-            }
-          ],
-          "effects": [
-            {
-              "op": "dealDamage",
-              "target": 1,
-              "amount": {
-                "kind": "powerOfTarget",
-                "target": 0
-              },
-              "source": 0
-            }
-          ],
-          "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
-        }
-      }
-    },
-    {
       "id": "horobi-death-s-wail",
       "name": "Horobi, Death's Wail",
       "expected": "same",
@@ -960,20 +869,33 @@
       }
     },
     {
-      "id": "horrific-assault~widen-target-n-to-its-kind-drop-filter-controller-",
+      "id": "horrific-assault~widen-target-n-to-its-kind-drop-controller-",
       "name": "Horrific Assault",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: widen target 1 to its kind (drop filter, controller)",
+      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: widen target 0 to its kind (drop controller)",
       "def": {
         "spellAbility": {
           "kind": "spell",
           "targets": [
             {
-              "kind": "creature",
-              "controller": "you"
+              "kind": "creature"
             },
             {
-              "kind": "permanent"
+              "kind": "permanent",
+              "controller": "opponent",
+              "filter": {
+                "kind": "anyOf",
+                "of": [
+                  {
+                    "kind": "type",
+                    "value": "Creature"
+                  },
+                  {
+                    "kind": "type",
+                    "value": "Planeswalker"
+                  }
+                ]
+              }
             }
           ],
           "effects": [

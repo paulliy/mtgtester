@@ -23,6 +23,7 @@
     "Alexios, Deimos of Kosmos": "e32a494aba692a9dd95ad02e77a8f9a27744e1a0ed3bb7896c03f7691ca5c171",
     "Alicia Masters, Skilled Sculptor": "ec7af585cca0a36073614bba7446b7d7b2aaa339e874ced506af201a7f51c466",
     "Alpha Authority": "26d7a90e5b3321b0ec183941309a571ba9b5291e547ac398b5407fdaf0c848a4",
+    "Altar of Dementia": "9e703cce8a4e88dc5aebd7de1c8ddfdaa783b5b7f969e1e9d18b86f0221dc441",
     "Amethyst Dragon // Explosive Crystal": "f1e4440c61a9f4d5942c2589cda75f6a7ce50a02bf2cc4bb1e93c99481355a1b",
     "An Unexpected Party // At the Door": "185a996cf70329dfb715d86b95f8236ea44428f7633ff11979461e0019b679db",
     "Anathemancer": "a604568f3e0a07b568182481d569107549e6b1071631584e8f661e4eb616081f",
@@ -516,6 +517,7 @@
     "Queen Allenal of Ruadach": "0a196282a0213107fdbb59458d7334ed2fc84cc3a8e17a800d50333f8e708e0c",
     "Quickling": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
     "Rabble Rousing": "1f38ae0c31db3230f52fa616257d866895a1e898fa8d214fdbaa722b674b3872",
+    "Rabid Bite": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
     "Rakdos Charm": "9a0e59d80b1bbc7de43858d5ed720217e11ecd7c85afc8c65ac96fae7e1f24e2",
@@ -11166,6 +11168,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817": {
+      "oracleId": "6d5dc34b-3eea-4b77-8db7-94bc30b14c4c",
+      "scryfallId": "53a73200-b798-4bfd-a431-8b94e17b70be",
+      "name": "Rabid Bite",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "7042199aac64458d8a1613d741ff94a5cb545ca6b184502770943558e69ea338": {
       "oracleId": "1b3ae9c3-1940-4fb8-a47c-2d9e1790f4a3",
       "scryfallId": "fbe75aae-727b-4cb0-967c-477d5a08b8f7",
@@ -15526,6 +15556,32 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "9e703cce8a4e88dc5aebd7de1c8ddfdaa783b5b7f969e1e9d18b86f0221dc441": {
+      "oracleId": "d64e9152-ef24-4394-aeb0-9c3befc56549",
+      "scryfallId": "169356e0-46dc-4096-8e66-36726454f104",
+      "name": "Altar of Dementia",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mill"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "9e799e443627ee3054fa6cf4b389234fd499ffe819f291da1d3e566ba6ad4ed7": {
       "oracleId": "6dfb50d7-359b-4644-90e3-7ecdacee7c12",

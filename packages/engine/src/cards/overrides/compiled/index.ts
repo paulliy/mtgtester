@@ -7997,59 +7997,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '623903de-3c04-4745-9af3-d7ec9fb2574d',
-    name: 'Bite Down',
-    handledLines: [
-      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-          {
-            kind: 'permanent',
-            controller: 'opponent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'type',
-                  value: 'Planeswalker',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 1,
-            amount: {
-              kind: 'powerOfTarget',
-              target: 0,
-            },
-            source: 0,
-          },
-        ],
-        description:
-          "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '162190b3dff6ef8f79deb72031ca0cdcfbeace5d4628ff71082a69346ef40a18',
-    behaviorSha256: '5b26225174987c746b531b03763662c0a7480ccf67c8d76cade0329e0e72bc96',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '173e86f4-17f3-44f5-8073-78e7e2e12c4a',
     name: 'Bitter Reunion',
     handledLines: [
@@ -9125,51 +9072,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '62fff9da3023e84efa4053373f6e09c96a6707f76727b78c7b7a3b74c26d3c0a',
     behaviorSha256: '40d2d98849c17094c7fb53eb12b01cfc225e804bfbde3cb28a9b388dc288120d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '7b740cd6-e07d-4273-8a7f-e084bdaf0f1c',
-    name: 'Infectious Bite',
-    handledLines: [
-      "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-          {
-            kind: 'creature',
-            controller: 'opponent',
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 1,
-            amount: {
-              kind: 'powerOfTarget',
-              target: 0,
-            },
-            source: 0,
-          },
-          {
-            op: 'giveTargetPoisonCounters',
-            target: 'eachOpponent',
-            count: 1,
-          },
-        ],
-        description:
-          "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'd167d13fb51a215dce3a1aa40584ee5b666ab56e0583a9d155a69f62c7f32709',
-    behaviorSha256: 'bdf07dc27758b6360982a9c63a7c4815a85646fe79b7b924b2d5ecbec9d53556',
     acceptedBy: 'main-thread',
   },
   {
@@ -35062,59 +34964,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e68ff836-6e51-4c3a-91e5-f0d649297245',
-    name: "Master's Rebuke",
-    handledLines: [
-      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-          {
-            kind: 'permanent',
-            controller: 'opponent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'type',
-                  value: 'Planeswalker',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 1,
-            amount: {
-              kind: 'powerOfTarget',
-              target: 0,
-            },
-            source: 0,
-          },
-        ],
-        description:
-          "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '6e1a255b33f9cd6620b40ef6b2f70b8a14422ad161a82218cb7888e820512b9e',
-    behaviorSha256: '5b26225174987c746b531b03763662c0a7480ccf67c8d76cade0329e0e72bc96',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f823b122-94ac-42ba-b511-9e54d64db112',
     name: 'Mindwhisker',
     handledLines: [
@@ -36138,103 +35987,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: '6b83c5958d0797de06f697ae27824d3ef8a082ca7facfc78732722d14e6b447d',
     behaviorSha256: '2e70864c7e88709372c53e5d334e850e101e82bd631383d21de062748fa0d3a5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f6f1b8da-5e7c-4121-9b0f-fd6678b04991',
-    name: 'Stew the Coneys',
-    handledLines: [
-      "Target creature you control deals damage equal to its power to target creature you don't control. Create a Food token.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-          {
-            kind: 'creature',
-            controller: 'opponent',
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 1,
-            amount: {
-              kind: 'powerOfTarget',
-              target: 0,
-            },
-            source: 0,
-          },
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Food',
-              typeLine: 'Artifact — Food',
-              types: ['Artifact'],
-              subtypes: ['Food'],
-              colors: [],
-              power: null,
-              toughness: null,
-              activatedAbilities: [
-                {
-                  costs: [
-                    {
-                      kind: 'mana',
-                      cost: {
-                        generic: 2,
-                        colored: {
-                          W: 0,
-                          U: 0,
-                          B: 0,
-                          R: 0,
-                          G: 0,
-                        },
-                        colorless: 0,
-                      },
-                    },
-                    {
-                      kind: 'tap',
-                    },
-                    {
-                      kind: 'sacrificeSelf',
-                    },
-                  ],
-                  timing: 'any',
-                  ability: {
-                    kind: 'activated',
-                    targets: [],
-                    effects: [
-                      {
-                        op: 'gainLife',
-                        amount: {
-                          kind: 'const',
-                          n: 3,
-                        },
-                      },
-                    ],
-                    description: '{2}, {T}, Sacrifice this token: You gain 3 life.',
-                  },
-                },
-              ],
-            },
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          "Target creature you control deals damage equal to its power to target creature you don't control. Create a Food token.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '2779f086484e3f35e1449f91b33c6506b2e134b21b0594ccd5f8945adeddb7d8',
-    behaviorSha256: '9298bebbdef586f11f437a8d17e5d5607ceb17bb76c28845d7fabad3280194f5',
     acceptedBy: 'main-thread',
   },
   {
@@ -56887,56 +56639,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'c87e9ecfb9b8f6318c2efc5acaf1fab824e0de890218d5f9571e4294cb104f07',
     behaviorSha256: '9d66bb2b441dc9927c38f5d53208fa62df5c389b7346801cfc44efc0f343fa4d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a2c76ac2-5ab1-450c-b64e-e9a6c4dad1ca',
-    name: 'Burning Anger',
-    handledLines: [
-      'Enchanted creature has "{T}: ~ deals damage equal to its power to any target."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [
-                  {
-                    kind: 'anyTarget',
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'dealDamage',
-                    target: 0,
-                    amount: {
-                      kind: 'powerOfSource',
-                    },
-                  },
-                ],
-                description: '{T}: This creature deals damage equal to its power to any target.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '540667b48a079fdedbe4e41f5680405a0d7a8c163a1ef780bd54a3270f116f8a',
-    behaviorSha256: 'cb80374e9476017ff418ff2f6fe33640ba654d38cb553edf81b9dc705cc7099d',
     acceptedBy: 'main-thread',
   },
   {

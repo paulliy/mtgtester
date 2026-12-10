@@ -1591,6 +1591,24 @@ function checkTokenCharacteristics(
 }
 
 /**
+ * A cost list that sacrifices exactly one permanent, other than the source, whose last known
+ * power and toughness `payAbilityCosts` / `paySpellAdditionalCosts` record for "the sacrificed
+ * creature's power". Two sacrifices, or several in one, leave no single "sacrificed creature".
+ */
+function paysOneSacrifice(costs: unknown): boolean {
+  if (!Array.isArray(costs)) return false;
+  const sacrifices = costs.filter((cost) => {
+    const kind = (cost as { kind?: unknown } | null)?.kind;
+    return kind === 'sacrificeOther' || kind === 'sacrificeSelf';
+  });
+  return (
+    sacrifices.length === 1 &&
+    (sacrifices[0] as { kind: string; count?: unknown }).kind === 'sacrificeOther' &&
+    ((sacrifices[0] as { count?: unknown }).count ?? 1) === 1
+  );
+}
+
+/**
  * The scope a nested ability inherits from the construct around it: a station cost's tapped
  * power for its activated ability (`actions/apply.ts`), and the energy actually paid for the
  * body of an energy payment (`effects/resolve.ts`).
@@ -1600,6 +1618,17 @@ function nestedScope(
   key: string,
   owningScope: Scope | undefined,
 ): Scope | undefined {
+  const sacrificeCosts =
+    key === 'ability'
+      ? record['costs']
+      : key === 'spellAbility'
+        ? record['spellAdditionalCosts']
+        : [];
+  if (paysOneSacrifice(sacrificeCosts))
+    return {
+      ...(owningScope ?? { targets: [] }),
+      providedScopeFields: ['sacrificedPower', 'sacrificedToughness'],
+    };
   if (
     key === 'ability' &&
     Array.isArray(record['costs']) &&
