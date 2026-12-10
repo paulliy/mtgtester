@@ -390,23 +390,6 @@ export function registerCoveragePr09Overrides(): void {
     'PR09 composes exact library, casting, and keyword instructions through the production engine.',
   );
   replaceCard(
-    '15fbb7b1-c62d-4f82-9f35-2c10299779f4',
-    'Lurking Predators',
-    [
-      'unrecognized rules text: "Whenever an opponent casts a spell, reveal the top card of your library. If it\'s a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library."',
-    ],
-    {
-      triggers: [
-        triggered(onCast('opponent'), {
-          effects: [{ op: 'revealCreatureOrBottom' }],
-          description:
-            'Reveal top; put a creature onto the battlefield, otherwise optionally bottom it',
-        }),
-      ],
-    },
-    'PR09 composes exact library, casting, and keyword instructions through the production engine.',
-  );
-  replaceCard(
     'd4b5e09b-9ca2-4b51-a4f8-080741810df8',
     "Mind's Dilation",
     [

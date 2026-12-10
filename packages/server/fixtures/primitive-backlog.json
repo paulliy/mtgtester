@@ -230,10 +230,10 @@
       "rank": 4,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 10,
-      "weightedCards": 10,
-      "weightedDecks": 264513,
-      "slotShare": 0.00031462,
+      "cards": 9,
+      "weightedCards": 9,
+      "weightedDecks": 234443,
+      "slotShare": 0.00027886,
       "xmageKnown": 4,
       "members": [
         {
@@ -251,14 +251,6 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The opponent chooses and returns a card from their own graveyard, but returnCardFromGraveyardToHand is chosen by the ability's controller, and no effect lets a chosen opponent make that choice."
-        },
-        {
-          "name": "Cataclysmic Gearhulk",
-          "rank": 5234,
-          "decks": 30070,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The choosePermanentTypesThenSacrificeOthers effect has the controller choose for each player, but this card has each player choose for themselves."
         },
         {
           "name": "Smallpox",
@@ -2240,6 +2232,10 @@
   "unblocked": [
     {
       "name": "Behold the Multiverse",
+      "by": "modeled"
+    },
+    {
+      "name": "Cataclysmic Gearhulk",
       "by": "modeled"
     },
     {

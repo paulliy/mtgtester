@@ -121,7 +121,20 @@ export function boundedPr09Library(id: Pr09LibraryCompositionId): CardDefinition
     const definition = base(id, 'Enchantment', ['Enchantment'], ['G'], '{4}{G}{G}');
     definition.triggers = [
       triggered(onCast('opponent'), {
-        effects: [{ op: 'revealCreatureOrBottom' }],
+        effects: [
+          {
+            op: 'lookAtTopN',
+            count: 1,
+            mayPut: {
+              filter: { kind: 'type', value: 'Creature' },
+              destination: { zone: 'battlefield' },
+              required: true,
+            },
+            rest: 'mayBottom',
+            revealAll: true,
+          },
+        ],
+        optional: false,
       }),
     ];
     return definition;

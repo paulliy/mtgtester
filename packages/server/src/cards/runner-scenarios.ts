@@ -518,12 +518,35 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cataclysm.json',
+    file: scenarioFile(
+      'cataclysm.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cataclysm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'challenger-troll.json',
     file: scenarioFile(
       'challenger-troll.json',
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/challenger-troll.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'chandras-ignition.json',
+    file: scenarioFile(
+      'chandras-ignition.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/chandras-ignition.json',
           import.meta.url,
         ),
         'utf8',
@@ -579,6 +602,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'cloudshift.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/cloudshift.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'coiling-oracle.json',
+    file: scenarioFile(
+      'coiling-oracle.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/coiling-oracle.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1028,6 +1061,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'fervent-charge.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/fervent-charge.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'field-of-ruin.json',
+    file: scenarioFile(
+      'field-of-ruin.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/field-of-ruin.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2233,6 +2276,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/razortrap-gorge.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'realmwalker.json',
+    file: scenarioFile(
+      'realmwalker.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/realmwalker.json', import.meta.url),
         'utf8',
       ),
     ),

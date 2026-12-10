@@ -4786,55 +4786,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a563ede9-b92f-4285-88f8-abcbdd017742',
-    name: "Explorer's Scope",
-    handledLines: [
-      "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'attachedToSource',
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'lookAtTopN',
-              count: 1,
-              mayPut: {
-                filter: {
-                  kind: 'type',
-                  value: 'Land',
-                },
-                destination: {
-                  zone: 'battlefield',
-                  tapped: true,
-                },
-              },
-              rest: 'topAnyOrder',
-            },
-          ],
-          description:
-            "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'ea2b0730ef660d86bcdc9861ca29f92b9c918ea8e5caebb2796d25101c3d072b',
-    behaviorSha256: 'f80ef5dda96231ad3f4e59cd6d678cc6d61aa28d3485da94529ebdfa3748e858',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '3a646245-b8b7-4f91-a312-d5eea9a9e49a',
     name: 'Extravagant Replication',
     handledLines: [
@@ -43083,52 +43034,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: 'bd02d3d5f82f8573047473493f61d74e802ed0f2f60ad90dc0c0aba769b1f7a7',
     behaviorSha256: '1537a22d191acbfd029a1d073afc8edb2c511950ddc2c742c8a40d4db5d86b23',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1e9b3c9e-07ae-4de5-8607-93773825f655',
-    name: "Raiders' Karve",
-    handledLines: [
-      "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'lookAtTopN',
-              count: 1,
-              mayPut: {
-                filter: {
-                  kind: 'type',
-                  value: 'Land',
-                },
-                destination: {
-                  zone: 'battlefield',
-                  tapped: true,
-                },
-              },
-              rest: 'topAnyOrder',
-            },
-          ],
-          description:
-            "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '29324625a811a33b02082d7e4fa132c56822827956a3a80e22d982c0a6bb6fa7',
-    behaviorSha256: 'fe603114c5a30144e156dbc0fd580df06777da6576bc4854e0f55614f408c60a',
     acceptedBy: 'main-thread',
   },
   {

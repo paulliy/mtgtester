@@ -8762,13 +8762,27 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Reveal top; put a creature onto the battlefield, otherwise optionally bottom it",
+        "description": "Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.",
         "effects": [
           {
-            "op": "revealCreatureOrBottom"
+            "count": 1,
+            "mayPut": {
+              "destination": {
+                "zone": "battlefield"
+              },
+              "filter": {
+                "kind": "type",
+                "value": "Creature"
+              },
+              "required": true
+            },
+            "op": "lookAtTopN",
+            "rest": "mayBottom",
+            "revealAll": true
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "caster": "opponent",
@@ -15822,6 +15836,9 @@
     "oracleId": "2ceac1be-32ab-4a04-ade3-852926a5ca45",
     "power": 1,
     "ruleStatics": [
+      {
+        "kind": "lookTopLibrary"
+      },
       {
         "filter": {
           "kind": "subtype",
@@ -68485,7 +68502,8 @@
                     "kind": "chosenSubtype"
                   }
                 ]
-              }
+              },
+              "reveal": true
             },
             "op": "lookAtTopN",
             "rest": "topAnyOrder"

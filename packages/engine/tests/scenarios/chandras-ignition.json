@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Chandra's Ignition",
+  "supportCards": [
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{3}{R}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}{W}",
+      "power": "1",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Rival Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Rival Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{2}{W}",
+      "power": "0",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chandras-ignition-power-to-each",
+      "title": "Chandra's Ignition: the target deals its power to each other creature and each opponent",
+      "clauses": [1],
+      "instructions": ["Cast Chandra's Ignition targeting Scenario Giant (power 4)."],
+      "expectedOutcome": "Scenario Squire, the opponent's Ogre take 4 and the opponent loses 4 life; Scenario Giant itself takes none; the Squire (toughness 5) and the Wall (toughness 6) survive, the Ogre dies; you lose no life.",
+      "seats": {
+        "P1": {
+          "hand": ["Chandra's Ignition"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Giant",
+            "Scenario Squire"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rival Ogre", "Scenario Rival Wall"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Chandra's Ignition/", "targets": ["Scenario Giant"] }
+      ],
+      "expect": [
+        { "life": { "player": "P2", "equals": 36 } },
+        { "life": { "player": "P1", "equals": 40 } },
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Rival Ogre"] } },
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Rival Wall"] } },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant", "Scenario Squire"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chandras-ignition-damage-follows-power",
+      "title": "Chandra's Ignition: the amount is the target's power, so a 1-power source deals only 1",
+      "clauses": [1],
+      "instructions": ["Cast Chandra's Ignition targeting Scenario Squire (power 1)."],
+      "expectedOutcome": "The opponent loses only 1 life and the 3-toughness Ogre survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Chandra's Ignition"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Squire"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rival Ogre"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Chandra's Ignition/", "targets": ["Scenario Squire"] }
+      ],
+      "expect": [
+        { "life": { "player": "P2", "equals": 39 } },
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Rival Ogre"] } }
+      ]
+    }
+  ]
+}

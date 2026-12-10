@@ -261,6 +261,43 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await expect(page.locator('.log').getByText(`sacrifices ${victim}`).first()).toBeVisible();
   }
 
+  /** A pending keep/search choice: the decision-panel button for `card`, else the board permanent. */
+  async function keepChoosing(page: Page, seat: string, card: string): Promise<void> {
+    const button = searchChoice(page, card);
+    const onBoard = permanent(page, seat, card)
+      .first()
+      .and(page.locator('.actionable, .targetable'));
+    await passStackUntil(page, button.or(onBoard));
+    if (await button.isVisible()) await button.click();
+    else await onBoard.click();
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** The card named `name` in P1's "Top of library" strip. */
+  const libraryTop = (page: Page, name: string): Locator =>
+    page
+      .locator('.zone-card-thumb')
+      .filter({ has: page.getByRole('img', { name, exact: true }) })
+      .first();
+
+  /** Activate Field of Ruin's destroy ability at the P2 land `target`. */
+  async function fieldOfRuinAt(page: Page, target: string): Promise<void> {
+    const field = permanent(page, 'P1', 'Field of Ruin').first();
+    await passUntil(page, field.and(actionable(page)));
+    await field.click();
+    const rows = page.locator('.source-actions .source-action-row button');
+    if ((await rows.count()) > 1)
+      await rows
+        .filter({ hasText: /Destroy/ })
+        .first()
+        .click();
+    const chosen = permanent(page, 'P2', target).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    await confirmButton(page).click();
+  }
+
   /** Cast Kindred Dominance and name `type` as it resolves. */
   async function dominanceNaming(page: Page, type: string): Promise<void> {
     await startCast(page, 'Kindred Dominance');
@@ -701,6 +738,100 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Scenario Trinket')).toHaveCount(1);
       await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'cataclysm-keeps-one-of-each-type': async (page) => {
+      await cast(page, 'Cataclysm', /Cataclysm/);
+      await keepChoosing(page, 'P1', 'Scenario Bear');
+      await keepChoosing(page, 'P1', 'Plains');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ox'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Relic')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Charm')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Forest')).toHaveCount(1);
+    },
+    'cataclysm-other-creature-kept': async (page) => {
+      await cast(page, 'Cataclysm', /Cataclysm/);
+      await keepChoosing(page, 'P1', 'Scenario Ox');
+      await keepChoosing(page, 'P1', 'Plains');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Ox')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+    },
+    'coiling-oracle-land-onto-battlefield': async (page) => {
+      await cast(page, 'Coiling Oracle', /Coiling Oracle[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Plains'));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'coiling-oracle-nonland-to-hand': async (page) => {
+      await cast(page, 'Coiling Oracle', /Coiling Oracle[^]*resolves/);
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'chandras-ignition-power-to-each': async (page) => {
+      await castAt(
+        page,
+        "Chandra's Ignition",
+        ['P1', 'Scenario Giant'],
+        /Chandra's Ignition[^]*resolves/,
+      );
+      await expect(life(page, 'P2')).toHaveText('36');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Rival Wall')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Giant')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Squire')).toHaveCount(1);
+    },
+    'chandras-ignition-damage-follows-power': async (page) => {
+      await castAt(
+        page,
+        "Chandra's Ignition",
+        ['P1', 'Scenario Squire'],
+        /Chandra's Ignition[^]*resolves/,
+      );
+      await expect(life(page, 'P2')).toHaveText('39');
+      await expect(permanent(page, 'P2', 'Scenario Rival Ogre')).toHaveCount(1);
+    },
+    'field-of-ruin-each-player-fetches-basic': async (page) => {
+      await fieldOfRuinAt(page, 'Scenario Rival Vault');
+      await keepChoosing(page, 'P1', 'Plains');
+      await passStackUntil(page, permanent(page, 'P1', 'Plains'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Vault')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Field of Ruin')).toHaveCount(1);
+    },
+    'field-of-ruin-search-may-find-nothing': async (page) => {
+      await fieldOfRuinAt(page, 'Scenario Rival Vault');
+      const nothing = page.getByRole('button', { name: 'Find nothing', exact: true }).first();
+      await passStackUntil(page, nothing);
+      await nothing.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rival Vault'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
+    },
+    'realmwalker-casts-chosen-type-from-top': async (page) => {
+      await cast(page, 'Realmwalker', /Realmwalker/);
+      const elf = page.locator('.decision-panel').getByRole('button', { name: 'Elf', exact: true });
+      await passStackUntil(page, elf);
+      await elf.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Realmwalker'));
+      const top = libraryTop(page, 'Scenario Elf');
+      await passUntil(page, top.and(actionable(page)));
+      await top.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Elf'));
+    },
+    'realmwalker-other-type-stays': async (page) => {
+      await cast(page, 'Realmwalker', /Realmwalker/);
+      const named = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Shapeshifter', exact: true });
+      await passStackUntil(page, named);
+      await named.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Realmwalker'));
+      await expect(libraryTop(page, 'Scenario Bear')).toBeVisible();
+      await expect(libraryTop(page, 'Scenario Bear').and(actionable(page))).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
     },
     'kindred-dominance-spares-chosen-type': async (page) => {
       await dominanceNaming(page, 'Elf');
