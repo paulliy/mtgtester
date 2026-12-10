@@ -24281,6 +24281,86 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "116ee88e-9e13-4f21-bc6a-efa994b5bf75": {
+      "name": "Obsessive Search",
+      "oracleSha256": "0fc58c10b057f44bdeebd244aab6e1cf8d0264bc661536c09c8b84bcd6f22249",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["spell: draw 1"],
+          "engineTestIds": ["cards/obsessive-search.test.ts::obsessive-search-madness-cast"],
+          "viewerScenarioIds": ["obsessive-search-madness-cast"]
+        },
+        {
+          "oracleText": "Madness {U} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+          "implementation": [
+            "madness: discarding exiles the card and triggers; the trigger offers a cast that pays the madness cost {U} (as an additional mana cost on a without-mana-cost cast) or puts the card into the graveyard (CR 702.35)"
+          ],
+          "engineTestIds": [
+            "cards/obsessive-search.test.ts::obsessive-search-madness-cast",
+            "cards/obsessive-search.test.ts::obsessive-search-madness-declined"
+          ],
+          "viewerScenarioIds": [
+            "obsessive-search-madness-cast",
+            "obsessive-search-madness-declined"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fef9425d-82d5-470b-9cbc-8c03a001099e": {
+      "name": "Suspend",
+      "oracleSha256": "09929ddc35290c95e1e2b5a2aa29ad208b77900e7720d1fd632aa2978a8828a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature and put two time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+          "implementation": [
+            "exileWithTimeCounters 2 on target creature; a card without suspend gains suspend, so its owner's upkeep removes a time counter (CR 702.62)"
+          ],
+          "engineTestIds": [
+            "cards/suspend.test.ts::suspend-exiles-with-two-counters",
+            "cards/suspend.test.ts::suspend-only-owners-upkeep"
+          ],
+          "viewerScenarioIds": ["suspend-exiles-with-two-counters", "suspend-only-owners-upkeep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7fffbe7f-ad78-4bb6-a611-c37e495c6ee0": {
+      "name": "Kappa Cannoneer",
+      "oracleSha256": "ade061f99ae062ba6096e396f84bce6db0b9f7b79de99582eca146a261c5530a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)",
+          "implementation": [
+            "improvise: untapped artifacts are convoke-style payment sources that pay one generic pip each by tapping (CR 702.126)"
+          ],
+          "engineTestIds": [
+            "cards/kappa-cannoneer.test.ts::kappa-cannoneer-improvise",
+            "cards/kappa-cannoneer.test.ts::kappa-cannoneer-improvise-not-blue"
+          ],
+          "viewerScenarioIds": ["kappa-cannoneer-improvise", "kappa-cannoneer-improvise-not-blue"]
+        },
+        {
+          "oracleText": "Ward {4}",
+          "implementation": ["keyword ward {4}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.",
+          "implementation": [
+            "trigger: artifact enters (self included) -> +1/+1 counter on source, can't be blocked this turn"
+          ],
+          "engineTestIds": ["cards/kappa-cannoneer.test.ts::kappa-cannoneer-improvise"],
+          "viewerScenarioIds": ["kappa-cannoneer-improvise"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

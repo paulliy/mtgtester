@@ -14,7 +14,8 @@ import {
 } from '../actions/legal';
 import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
-import { addGeneric, subtractColored, subtractGeneric } from '../mana/cost';
+import { addGeneric, manaCostTextOf, subtractColored, subtractGeneric } from '../mana/cost';
+import type { ParsedManaCost } from '../mana/cost';
 import { planSpellPayment } from '../mana/spell-payment';
 import {
   getDefByOracleId,
@@ -49,6 +50,11 @@ function legalFreeCastSelections(
   lifeCost = 0,
   /** Additional restrictions apply to the chosen spell face, not only the underlying card. */
   spellAllowed: (definition: CardDefinition) => boolean = () => true,
+  /**
+   * A mana cost paid rather than the mana cost (madness, CR 702.35a), paid with the other costs
+   * as part of the total cost (CR 601.2f), so reductions and increases apply to it.
+   */
+  manaInstead?: ParsedManaCost,
 ): FreeCastSelection[] {
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId);
   const def = getDefByOracleId(ctx, card.oracleId, card.name);
@@ -149,6 +155,7 @@ function legalFreeCastSelections(
           ...(definition.spellAdditionalCosts ?? []),
           ...modeAdditionalCosts(definition, modes),
           ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
+          ...(manaInstead === undefined ? [] : [{ kind: 'mana' as const, cost: manaInstead }]),
         ];
         for (let i = 0; i < optionalCostCount; i++)
           costs.push({ kind: 'mana', cost: optional!.cost });
@@ -217,10 +224,18 @@ export function freeCardIsCastable(
   manaValueLessThan = Infinity,
   lifeCost = 0,
   spellAllowed?: (definition: CardDefinition) => boolean,
+  manaInstead?: ParsedManaCost,
 ): boolean {
   return (
-    legalFreeCastSelections(ctx, card, controllerId, manaValueLessThan, lifeCost, spellAllowed)
-      .length > 0
+    legalFreeCastSelections(
+      ctx,
+      card,
+      controllerId,
+      manaValueLessThan,
+      lifeCost,
+      spellAllowed,
+      manaInstead,
+    ).length > 0
   );
 }
 
@@ -272,6 +287,8 @@ export function* resolveFreeCard(
   lifeCost = 0,
   spellAllowed?: (definition: CardDefinition) => boolean,
   exileIfGraveyardFromStack?: true,
+  /** A mana cost paid rather than the mana cost (madness). */
+  manaInstead?: ParsedManaCost,
 ): GameGen<void> {
   const selections = legalFreeCastSelections(
     ctx,
@@ -280,12 +297,16 @@ export function* resolveFreeCard(
     manaValueLessThan,
     lifeCost,
     spellAllowed,
+    manaInstead,
   );
   if (selections.length === 0) return;
   const outcome = yield {
     decisionType: 'chooseTargets',
     player: controllerId,
-    prompt: `Configure free-cast ${card.name}.`,
+    prompt:
+      manaInstead === undefined
+        ? `Configure free-cast ${card.name}.`
+        : `Configure ${card.name}, cast for ${manaCostTextOf(manaInstead)}.`,
     options: selections.map((selection) => ({
       type: 'castFree',
       description:
@@ -360,6 +381,7 @@ export function* resolveFreeCard(
       card,
       withoutManaCost: true,
       ...(lifeCost > 0 ? { lifeCost } : {}),
+      ...(manaInstead === undefined ? {} : { manaInstead }),
       ...(exileIfGraveyardFromStack === true ? { exileIfGraveyardFromStack: true } : {}),
     },
   );

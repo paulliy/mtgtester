@@ -296,6 +296,11 @@ export interface CardDefinition {
    */
   dredge?: number;
   /**
+   * Printed "Madness [cost]" (CR 702.35a): discarded, the card is exiled instead, and its owner may
+   * cast it for this cost as the madness trigger resolves; otherwise it goes to the graveyard.
+   */
+  madness?: ParsedManaCost;
+  /**
    * Which face-down keyword `morphCost` belongs to: megamorph puts a +1/+1 counter on it as it
    * is turned face up for that cost (CR 702.37b); disguise gives the face-down permanent ward
    * {2} (CR 702.168a). Absent for plain morph.

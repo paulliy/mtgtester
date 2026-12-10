@@ -105,6 +105,7 @@ import {
   canPay,
   describeManaCost,
   entryIsUsable,
+  manaCostTextOf,
   planPayment,
   sacrificesArePayable,
   totalPips,
@@ -2028,6 +2029,57 @@ function* resolveSuspendPlay(
   if (spell !== undefined) spell.suspendHaste = true;
 }
 
+/**
+ * Put `count` time counters on an exiled card; "if it doesn't have suspend, it gains suspend"
+ * (CR 702.62b: it is then suspended, so its owner's upkeep removes the counters).
+ */
+function suspendExiledCard(ctx: GameContext, card: EngineCardObject, count: number): void {
+  card.timeCounters = (card.timeCounters ?? 0) + count;
+  if (ctx.defs.get(card.oracleId)?.suspend === undefined) card.gainedSuspend = true;
+  emit(ctx, 'suspended', { player: card.ownerId, name: card.name, counters: card.timeCounters });
+}
+
+/**
+ * Madness's trigger (CR 702.35a): the owner may cast the exiled card by paying its madness cost
+ * rather than its mana cost (an alternative cost, CR 702.35b), now, as the trigger resolves. If
+ * they don't, or can't, the card goes to their graveyard. A card that already left exile is a
+ * new object the trigger cannot find (CR 400.7), so nothing happens.
+ */
+function* resolveMadnessCast(
+  ctx: GameContext,
+  objectId: string | undefined,
+  controllerId: PlayerId,
+): GameGen<void> {
+  const card = ctx.state.exile.find((candidate) => candidate.id === objectId);
+  if (card === undefined) return;
+  const cost = ctx.defs.get(card.oracleId)?.madness;
+  const owner = card.ownerId;
+  if (
+    cost !== undefined &&
+    owner === controllerId &&
+    freeCardIsCastable(ctx, card, owner, Infinity, 0, undefined, cost)
+  ) {
+    const outcome = yield {
+      decisionType: 'general' as const,
+      player: owner,
+      prompt: `${card.name}: cast it for its madness cost ${manaCostTextOf(cost)}?`,
+      options: [
+        {
+          type: 'castMadness',
+          description: `Cast ${card.name} for its madness cost ${manaCostTextOf(cost)}`,
+        },
+        { type: 'decline', description: `Put ${card.name} into your graveyard` },
+      ],
+    };
+    if (outcome.index === 0) {
+      yield* resolveFreeCard(ctx, card, owner, Infinity, 0, undefined, undefined, cost);
+      if (!ctx.state.exile.includes(card)) return;
+    }
+  }
+  const stillExiled = ctx.state.exile.find((candidate) => candidate.id === objectId);
+  if (stillExiled !== undefined) yield* moveObject(ctx, stillExiled, { zone: 'graveyard' });
+}
+
 /** Resolve Rebound's one-shot cast permission when its next-upkeep trigger resolves. */
 function* resolveReboundCastFromExile(
   ctx: GameContext,
@@ -3632,6 +3684,19 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, perm, { zone: 'exile' });
         break;
       }
+      case 'exileWithTimeCounters': {
+        const t = ref(effect.target);
+        if (t === null) break;
+        const object = findPermanent(ctx, t) ?? findObjectById(ctx, t);
+        if (object === undefined || (object.zone !== 'battlefield' && object.zone !== 'graveyard'))
+          break;
+        emit(ctx, 'exile', { target: object.name, source: source.name });
+        const exiled = yield* moveObject(ctx, object, { zone: 'exile' });
+        // A token ceases to exist in exile (CR 111.7), so there is nothing to suspend.
+        if (exiled !== null && exiled.zone === 'exile')
+          suspendExiledCard(ctx, exiled as EngineCardObject, effect.count);
+        break;
+      }
       case 'exileCard': {
         const t = ref(effect.target);
         if (t === null) break;
@@ -3975,7 +4040,12 @@ function* executeAbilityEffects(
           }
           emit(ctx, 'counterSpell', { countered: countered.description, by: source.name });
           debug(ctx, 'stack', `${countered.description} countered by ${source.name}`);
-          if (countered.card !== null) {
+          if (countered.card !== null && effect.exileWithTimeCounters !== undefined) {
+            // Delay: exiled with time counters instead, and suspended (CR 702.62).
+            const exiled = yield* moveObject(ctx, countered.card, { zone: 'exile' });
+            if (exiled !== null && exiled.zone === 'exile')
+              suspendExiledCard(ctx, exiled as EngineCardObject, effect.exileWithTimeCounters);
+          } else if (countered.card !== null) {
             yield* moveObject(ctx, countered.card, {
               zone: effect.exileIfCountered === true ? 'exile' : counteredCardZone(countered),
             });
@@ -6676,6 +6746,9 @@ function* executeAbilityEffects(
       }
       case 'suspendPlay':
         yield* resolveSuspendPlay(ctx, scope.triggerObjectId, controller.id);
+        break;
+      case 'madnessCast':
+        yield* resolveMadnessCast(ctx, scope.triggerObjectId, controller.id);
         break;
       case 'searchLibrary': {
         const destinations =
