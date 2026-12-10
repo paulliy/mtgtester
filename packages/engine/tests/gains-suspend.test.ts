@@ -62,7 +62,9 @@ function upkeep(ctx: GameContext, playerId: string) {
     (decision) => {
       const pass = decision.options.findIndex((option) => option.type === 'pass');
       if (pass >= 0) return { index: pass, targets: new Map() };
-      const free = decision.options.findIndex((option) => option.type === 'castFree');
+      const free = decision.options.findIndex(
+        (option) => option.type === 'castFree' || option.type === 'playFree',
+      );
       return free >= 0 ? { index: free, targets: new Map() } : undefined;
     },
     { strict: true },
@@ -167,5 +169,46 @@ describe('gains suspend', () => {
     upkeep(ctx, 'P2');
     expect(exiled.timeCounters).toBe(1);
     expect(playerById(ctx, 'P2').graveyard).toHaveLength(0);
+  });
+  it('gains-suspend-land-played — a suspended land is played at its last counter, using the land play', () => {
+    const dryadArbor = () =>
+      oracle({
+        name: 'Suspend Test Arbor',
+        typeLine: 'Land Creature — Forest Dryad',
+        manaCost: null,
+        cmc: 0,
+        power: '1',
+        toughness: '1',
+        colors: ['G'],
+      });
+    for (const landPlayUsed of [false, true]) {
+      const ctx = pod(`gains-suspend-land-${landPlayUsed}`);
+      const arbor = spawn(ctx, 'P2', dryadArbor());
+      const caster = spawn(ctx, 'P1', keywordCreature('Suspend Test Caster', '', '{1}', '1/1'));
+      pump(
+        executeAbility(
+          ctx,
+          permanentSource(caster),
+          {
+            kind: 'spell',
+            targets: [{ kind: 'creature' }],
+            effects: [{ op: 'exileWithTimeCounters', target: 0, count: 1 }],
+          },
+          [arbor.id],
+        ),
+        undefined,
+        { strict: true },
+      );
+      playerById(ctx, 'P2').landsPlayedThisTurn = landPlayUsed ? 1 : 0;
+      upkeep(ctx, 'P2');
+      const played = ctx.state.battlefield.find((perm) => perm.cardId === arbor.cardId);
+      if (landPlayUsed) {
+        expect(played).toBeUndefined();
+        expect(ctx.state.exile.some((card) => card.cardId === arbor.cardId)).toBe(true);
+      } else {
+        expect(played?.controllerId).toBe('P2');
+        expect(playerById(ctx, 'P2').landsPlayedThisTurn).toBe(1);
+      }
+    }
   });
 });

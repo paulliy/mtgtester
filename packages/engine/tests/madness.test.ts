@@ -7,17 +7,20 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { OracleCard } from '@mtg/shared';
 import { interpretCard } from '../src/cards/interpret';
+import { registerWhiteBlackControlTergridOverrides } from '../src/cards/overrides/white-black-control-tergrid';
 import { parseManaCost } from '../src/mana/cost';
 import { addMana } from '../src/mana/pool';
 import { discardCard, playerById } from '../src/state/objects';
 import { createGame } from '../src/state/game';
 import type { EngineCardObject, GameContext } from '../src/state/types';
 import { runPrioritySequence } from '../src/turn/priority';
+import { priorityCheckpoint } from '../src/sba/sba';
+import { resolveTopOfStack } from '../src/stack/stack';
 import type { PendingDecision } from '../src/decisions';
-import { conjure, copies, gameConfig, oracle, pump } from './fixtures';
+import { conjure, copies, gameConfig, oracle, pump, spawn } from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/madness-oracle.json', import.meta.url), 'utf8'),
@@ -28,6 +31,12 @@ const pinned = (name: string): OracleCard => {
   return entry.card;
 };
 const fieryTemper = pinned('Fiery Temper');
+const tergrid = (
+  JSON.parse(
+    readFileSync(new URL('./fixtures/white-black-control-oracle.json', import.meta.url), 'utf8'),
+  ) as { cards: { card: OracleCard }[] }
+).cards.find((entry) => entry.card.name === "Tergrid, God of Fright // Tergrid's Lantern")!.card;
+beforeAll(() => registerWhiteBlackControlTergridOverrides());
 const bloodmadVampire = pinned('Bloodmad Vampire');
 
 function pod(seed: string): GameContext {
@@ -162,5 +171,31 @@ describe('madness', () => {
     discardAndResolve(ctx, vampire, true);
     expect(ctx.state.battlefield.some((perm) => perm.cardId === vampire.cardId)).toBe(true);
     expect(p(ctx, 'P1').manaEntries).toHaveLength(0);
+  });
+  it('madness-declined-card-still-found — Tergrid finds a declined madness card in the graveyard (CR 400.7k)', () => {
+    const ctx = pod('madness-tergrid');
+    spawn(ctx, 'P1', tergrid);
+    const vampire = conjure(ctx, 'P2', bloodmadVampire, 'hand');
+    addMana(p(ctx, 'P2'), [{ symbol: 'R' }, { symbol: 'C' }]);
+    pump(discardCard(ctx, vampire, 'P2'), undefined, { strict: true });
+    // Tergrid's trigger (active player) goes on the stack first; the madness trigger resolves
+    // first, and its owner declines the cast.
+    pump(priorityCheckpoint(ctx), undefined, { strict: true });
+    const prompts: string[] = [];
+    while (ctx.state.stack.length > 0)
+      pump(
+        resolveTopOfStack(ctx),
+        (decision) => {
+          prompts.push(decision.prompt);
+          const decline = decision.options.findIndex((option) => option.type === 'decline');
+          const madness = decision.options.some((option) => option.type === 'castMadness');
+          return { index: madness ? decline : 0, targets: new Map() };
+        },
+        { strict: true },
+      );
+    expect(prompts.some((prompt) => /madness cost/.test(prompt))).toBe(true);
+    const recovered = ctx.state.battlefield.find((perm) => perm.cardId === vampire.cardId);
+    expect(recovered?.controllerId).toBe('P1');
+    expect(inZone(p(ctx, 'P2').graveyard, vampire)).toBe(false);
   });
 });

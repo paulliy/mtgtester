@@ -2009,7 +2009,38 @@ function* resolveSuspendPlay(
   controllerId: PlayerId,
 ): GameGen<void> {
   const card = ctx.state.exile.find((candidate) => candidate.id === objectId);
-  if (card === undefined || !freeCardIsCastable(ctx, card, controllerId)) return;
+  if (card === undefined) return;
+  // A suspended land (one that gained suspend, Dryad Arbor) is played, not cast: only with a land
+  // play left this turn (CR 305.2a-b), like any land played during a resolution.
+  if (getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Land')) {
+    const player = ctx.state.players.find((candidate) => candidate.id === controllerId);
+    if (
+      player === undefined ||
+      ctx.state.currentTurnPlayer !== controllerId ||
+      player.landsPlayedThisTurn >= landPlayLimitFor(ctx, controllerId)
+    )
+      return;
+    const play = yield {
+      decisionType: 'general' as const,
+      player: controllerId,
+      prompt: `${card.name}: the last time counter is removed. Play it?`,
+      options: [
+        { type: 'playFree', description: `Play ${card.name}` },
+        { type: 'decline', description: `Leave ${card.name} in exile` },
+      ],
+    };
+    if (play.index !== 0) return;
+    player.landsPlayedThisTurn++;
+    emit(
+      ctx,
+      'playLand',
+      { player: controllerId, name: card.name, cardId: card.cardId },
+      controllerId,
+    );
+    yield* moveObject(ctx, card, { zone: 'battlefield', controllerId });
+    return;
+  }
+  if (!freeCardIsCastable(ctx, card, controllerId)) return;
   const outcome = yield {
     decisionType: 'general' as const,
     player: controllerId,
@@ -2077,7 +2108,17 @@ function* resolveMadnessCast(
     }
   }
   const stillExiled = ctx.state.exile.find((candidate) => candidate.id === objectId);
-  if (stillExiled !== undefined) yield* moveObject(ctx, stillExiled, { zone: 'graveyard' });
+  if (stillExiled === undefined) return;
+  const moved = yield* moveObject(ctx, stillExiled, { zone: 'graveyard' });
+  // CR 400.7k: effects referencing the discarded card (Tergrid's "that card") can still find it
+  // after the madness trigger moves it from exile to the graveyard.
+  if (moved === null || moved === undefined) return;
+  for (const trigger of ctx.state.pendingTriggers)
+    if (trigger.scope?.eventObjectDestinationId === stillExiled.id)
+      trigger.scope.eventObjectDestinationId = moved.id;
+  for (const item of ctx.state.stack)
+    if (item.triggerScope?.eventObjectDestinationId === stillExiled.id)
+      item.triggerScope.eventObjectDestinationId = moved.id;
 }
 
 /** Resolve Rebound's one-shot cast permission when its next-upkeep trigger resolves. */
