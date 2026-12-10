@@ -317,7 +317,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Indominus Rex, Alpha | blocked | 70/87 | Oversold Cemetery, Sire of Seven Deaths | Bontu the Glorified, Glissa Sunslayer, Indominus Rex, Alpha, Kefnet the Mindful, Luxior, Giada's Gift, Mirri the Cursed, +9 more |
 | Reaper King | blocked | 63/92 | Bloodline Pretender, Kindred Discovery, Metallic Mimic, Realmwalker, Reflections of Littjara, Scarecrone | Double Major, Dread Tiller, Eerie Interlude, Leyline of the Guildpact, Maskwood Nexus, Mirror Entity, +17 more |
 | Mirko, Obsessive Theorist | blocked | 53/84 | Candlestick, Dogged Detective, Master of Death | Body Double, Case of the Shifting Visage, Charnel Serenade, Connive // Concoct, Dimir Spybug, Discovery // Dispersal, +22 more |
-| Thorin, King of Durin's Folk | blocked | 43/82 | Bloodforged Battle-Axe, Giott, King of the Dwarves, Smaug the Magnificent | Balin, Loremaster, Bearded Axe, Bifur, Melodic Rider, Bofur, Reliable Guardian // Concerted Care, Bombur, Gentle Dreamer, Bruenor Battlehammer, +30 more |
+| Thorin, King of Durin's Folk | blocked | 42/82 | Bloodforged Battle-Axe, Giott, King of the Dwarves, Smaug the Magnificent | Balin, Loremaster, Bearded Axe, Bifur, Melodic Rider, Bofur, Reliable Guardian // Concerted Care, Bombur, Gentle Dreamer, Bruenor Battlehammer, +31 more |
 | Phenax, God of Deception | blocked | 43/82 |  | Archive Trap, Ashiok, Dream Render, Bonehoard, Bruvac the Grandiloquent, Charix, the Raging Isle, Consuming Aberration, +33 more |
 | Toxrill, the Corrosive | blocked | 65/81 |  | Clackbridge Troll, Crypt Ghast, Flatline, Gisa, Glorious Resurrector, Maha, Its Feathers Night, Mass Diminish, +10 more |
 | Hazezon, Shaper of Sand | blocked | 63/94 | Elvish Reclaimer | Ancient Greenwarden, Arid Archway, Baylen, the Haymaker, Cactus Preserve, Cataclysmic Prospecting, Colossal Rattlewurm, +24 more |
@@ -347,7 +347,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Neriv, Heart of the Storm | blocked | 62/85 | Aurelia, the Warleader | All-Out Assault, Anger, Anim Pakal, Thousandth Moon, Aurelia, the Law Above, Battle Angels of Tyr, Blade of Selves, +16 more |
 | Xenagos, God of Revels | blocked | 67/82 | Hydra Omnivore | Anzrag, the Quake-Mole, Bloodthirster, Chandra's Ignition, Combat Celebrant, Domri, Anarch of Bolas, Dragonborn Champion, +8 more |
 | Elas il-Kor, Sadistic Pilgrim | blocked | 73/82 |  | Bitterblossom, Elspeth, Sun's Champion, Jadar, Ghoulcaller of Nephalia, Lunar Convocation, Lurrus of the Dream-Den, Marionette Apprentice, +3 more |
-| Alexios, Deimos of Kosmos | blocked | 49/72 | Champion's Helm, Curse of Opulence | Arena of Glory, Blacksmith's Talent, Bladegraft Aspirant, Brass Squire, Brotherhood Regalia, Chandra's Ignition, +15 more |
+| Alexios, Deimos of Kosmos | blocked | 48/72 | Champion's Helm, Curse of Opulence | Arena of Glory, Beamtown Beatstick, Blacksmith's Talent, Bladegraft Aspirant, Brass Squire, Brotherhood Regalia, +16 more |
 | Adrix and Nev, Twincasters | blocked | 59/83 | Biowaste Blob | Adrix and Nev, Twincasters, Awakening Zone, Biovisionary, Coiling Oracle, Curse of the Swine, Doppelgang, +17 more |
 | Slimefoot and Squee | blocked | 77/89 |  | Anger, Artifact Mutation, Brightcap Badger // Fungus Frolic, Chainer, Nightmare Adept, Mycoloth, Nasty End, +6 more |
 | Kalamax, the Stormsire | blocked | 71/86 |  | Artifact Mutation, Chandra's Ignition, Comet Storm, Double Vision, Dualcaster Mage, Expansion // Explosion, +9 more |
@@ -583,4 +583,4 @@ Ranked by decks where the card is the only unmodeled card, then by decks where i
 | Culling Ritual | 0 | 0 | 14 |
 | Dauthi Voidwalker | 0 | 0 | 14 |
 
-5006 more cards in the JSON report.
+5008 more cards in the JSON report.
