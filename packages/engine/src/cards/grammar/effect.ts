@@ -931,6 +931,62 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
     ];
   }
 
+  // "When this creature enters, reveal the top card of your library. If it's a land card, put it
+  // onto the battlefield. Otherwise, put that card into your hand." (Coiling Oracle), "Look at
+  // the top card of your library. If it's a land card, you may put it onto the battlefield tapped.
+  // If you don't put the card onto the battlefield, you may put it into your hand." (Risen Reef).
+  const ifTop = normalized.match(
+    /^(look at|reveal) the top card of your library\. if it's (?:a|an) (.+?), (you may )?(reveal it and )?put (?:it|that card) (onto the battlefield( tapped)?|into your hand)(?:\. (?:if you don't put the card (onto the battlefield|into your hand), (you may )?put it|otherwise, (you may )?put (?:it|that card)) (into your hand|into your graveyard|on the bottom of your library))?$/,
+  );
+  if (ifTop !== null) {
+    const filter = parseSearchFilter(ifTop[2] as string, card);
+    if (filter === null) return null;
+    const into = ifTop[5] as string;
+    const destination: SearchDestination = into.startsWith('onto the battlefield')
+      ? ifTop[6] === undefined
+        ? { zone: 'battlefield' }
+        : { zone: 'battlefield', tapped: true }
+      : { zone: 'hand' };
+    // "If you don't put the card onto the battlefield" names the same place as the first put.
+    if (ifTop[7] !== undefined && !into.startsWith(ifTop[7] as string)) return null;
+    const elseTo = ifTop[10];
+    const elseMay = ifTop[8] !== undefined || ifTop[9] !== undefined;
+    // "If you don't put…" only follows an optional put; "otherwise" only a mandatory one.
+    if (ifTop[7] !== undefined && ifTop[3] === undefined) return null;
+    if (elseTo !== undefined && ifTop[7] === undefined && ifTop[3] !== undefined) return null;
+    if (elseTo !== undefined && destination.zone === 'hand' && elseTo === 'into your hand')
+      return null;
+    const rest =
+      elseTo === undefined
+        ? ('topAnyOrder' as const)
+        : elseTo === 'into your hand'
+          ? elseMay
+            ? ('mayHand' as const)
+            : ('hand' as const)
+          : elseTo === 'into your graveyard'
+            ? elseMay
+              ? ('mayGraveyard' as const)
+              : null
+            : elseMay
+              ? ('mayBottom' as const)
+              : ('bottom' as const);
+    if (rest === null) return null;
+    return [
+      {
+        op: 'lookAtTopN',
+        count: 1,
+        mayPut: {
+          filter,
+          destination,
+          ...(ifTop[4] !== undefined ? { reveal: true as const } : {}),
+          ...(ifTop[3] === undefined ? { required: true as const } : {}),
+        },
+        rest,
+        ...(ifTop[1] === 'reveal' ? { revealAll: true as const } : {}),
+      },
+    ];
+  }
+
   // "Look at the top card of your library. If it's a creature card of the chosen type, you may
   // reveal it and put it into your hand." (Herald's Horn) - the SINGULAR form, with the filter
   // in an if-clause instead of on the "you may put" and no "put the rest": a card not taken
@@ -1594,6 +1650,34 @@ function parseEffectSentenceUntraced(
             : ['hand', 'graveyard'];
       return [{ op: 'castForLifeFromZones', selector, zones }];
     }
+  }
+  // "Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among
+  // the nonland permanents they control, then sacrifices the rest" (Cataclysmic Gearhulk), "that
+  // player chooses up to two creatures they control, then sacrifices the rest" (Archfiend of
+  // Depravity), "each player chooses six lands they control, …" (Planetary Annihilation).
+  {
+    const keep = parseKeepSacrificeRest(s);
+    if (keep !== null) return [keep];
+  }
+  // "Each player searches their library for a basic land card, puts it onto the battlefield, then
+  // shuffles" (Field of Ruin), "Target player searches …, puts it onto the battlefield tapped,
+  // then shuffles" (Fertilid).
+  {
+    const searches = s.match(
+      /^(each player|target player) searches their library for (an? .+? card), puts it (onto the battlefield( tapped)?|into their hand), then shuffles$/,
+    );
+    const filter = searches === null ? null : parseSearchFilter(searches[2] as string, card);
+    if (searches !== null && filter !== null)
+      return [
+        {
+          op: 'playersSearchLibrary',
+          players: searches[1] === 'each player' ? 'each' : alloc('player'),
+          filter,
+          destination: (searches[3] as string).startsWith('onto')
+            ? { zone: 'battlefield', ...(searches[4] !== undefined ? { tapped: true } : {}) }
+            : { zone: 'hand' },
+        },
+      ];
   }
   // "Each player sacrifices thirteen creatures of their choice" (Blasphemous Edict).
   {
@@ -4402,3 +4486,80 @@ const TYPE_WORDS: Record<string, string> = {
 function titleCaseWord(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
+
+const KEEP_TYPES: Record<string, string> = {
+  artifact: 'Artifact',
+  creature: 'Creature',
+  enchantment: 'Enchantment',
+  land: 'Land',
+  planeswalker: 'Planeswalker',
+  battle: 'Battle',
+};
+
+/** "an artifact", "a creature or planeswalker", "six lands": the slot's types and its count. */
+function parseKeepItem(item: string): { types: string[]; count: number } | null {
+  const match = item.match(/^(a|an|one|two|three|four|five|six|seven) (.+)$/);
+  if (match === null) return null;
+  const count = parseAmount(match[1] === 'a' || match[1] === 'an' ? 'one' : (match[1] as string));
+  if (count === null || count < 1) return null;
+  const words = (match[2] as string).split(' or ');
+  const types: string[] = [];
+  for (const word of words) {
+    const singular = count > 1 ? word.replace(/s$/, '') : word;
+    const type = KEEP_TYPES[singular];
+    if (type === undefined) return null;
+    types.push(type);
+  }
+  return { types, count };
+}
+
+/** See the `keepChosenSacrificeRest` op; null for any other shape. */
+function parseKeepSacrificeRest(s: string): Effect | null {
+  const match = s.match(
+    /^(each player|that player) chooses (from among the (nonland )?permanents they control )?(up to )?(.+?)(?: from among the (nonland )?permanents they control| they control)?, then sacrifices the rest$/,
+  );
+  if (match === null) return null;
+  const leadingPool = match[2] !== undefined;
+  const trailingPool = /from among the (nonland )?permanents they control, then/.test(s);
+  if (leadingPool && trailingPool) return null;
+  const nonland = match[3] !== undefined || match[6] !== undefined;
+  const items = (match[5] as string).split(/, and |, | and /);
+  const keep: Selector[] = [];
+  const poolTypes = new Set<string>();
+  for (const item of items) {
+    const parsed = parseKeepItem(item);
+    if (parsed === null) return null;
+    const slot =
+      parsed.types.length === 1
+        ? ofType(parsed.types[0] as string)
+        : anyOf(...parsed.types.map(ofType));
+    for (let i = 0; i < parsed.count; i++) keep.push(slot);
+    for (const type of parsed.types) poolTypes.add(type);
+  }
+  // "From among the permanents they control": the rest is every permanent; otherwise it is the
+  // rest of the kinds named ("six lands" leaves the other lands, not every permanent).
+  const pool: Selector =
+    leadingPool || trailingPool
+      ? nonland
+        ? not(ofType('Land'))
+        : anyOf(...PERMANENT_TYPES_FOR_KEEP.map(ofType))
+      : poolTypes.size === 1
+        ? ofType([...poolTypes][0] as string)
+        : anyOf(...[...poolTypes].map(ofType));
+  return {
+    op: 'keepChosenSacrificeRest',
+    players: match[1] === 'each player' ? 'each' : 'eventPlayer',
+    pool,
+    keep,
+    ...(match[4] !== undefined ? { upTo: true } : {}),
+  };
+}
+
+const PERMANENT_TYPES_FOR_KEEP = [
+  'Artifact',
+  'Battle',
+  'Creature',
+  'Enchantment',
+  'Land',
+  'Planeswalker',
+];

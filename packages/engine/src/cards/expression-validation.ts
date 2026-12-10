@@ -450,6 +450,8 @@ const effectExpressions = {
   sacrificeOneEachOpponent: { filter: selectorOr('creature', 'nonland') },
   sacrificeEachPlayer: {},
   eventPlayerSacrificesPermanents: { count: numericExpression },
+  keepChosenSacrificeRest: { pool: selector },
+  playersSearchLibrary: { filter: selector },
   attackingOpponentUntapsNonland: {},
   reanimateEnchantedCardAndAttach: {},
   sacrificeRememberedPermanent: {},

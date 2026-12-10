@@ -2030,7 +2030,9 @@ const CANT_CAST_SPELLS_RE = /^your opponents can't cast spells during your turn$
 /** "You may cast Dragon spells from the top of your library" (Korlessa, Scale Singer). */
 const ADDITIONAL_LAND_DROP_RE =
   /^you may play (an additional land|(?:one|two|three|four) additional lands?) (?:on |during )?each of your turns$/;
-const CAST_FROM_LIBRARY_TOP_RE = /^you may cast (.+ spells?) from the top of your library$/;
+// "You may cast creature spells of the chosen type from the top of your library" (Realmwalker).
+const CAST_FROM_LIBRARY_TOP_RE =
+  /^you may cast (.+ spells?(?: of the chosen type)?) from the top of your library$/;
 const PLAY_FROM_ZONE_RE =
   /^you may play (lands?|permanent cards?) from (the top of your library|your graveyard)$/;
 const MULDROTHA_PLAY_RE =

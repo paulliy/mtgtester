@@ -4861,9 +4861,11 @@ function* executeAbilityEffects(
       case 'eachOpponentDamage': {
         // The source's own lifelink and infect apply, last-known if it has left (CR 702.15b,
         // 702.90b): the shared object path reads them, as for any other noncombat damage.
+        const damageSource = effect.source === undefined ? source : damageSourceOf(effect.source);
+        if (damageSource === undefined) break;
         const amount = amountOf(effect.amount);
         for (const opp of opponentsOf(ctx, controller.id))
-          yield* dealDamageToObject(ctx, source, opp.id, amount);
+          yield* dealDamageToObject(ctx, damageSource, opp.id, amount);
         break;
       }
       case 'damageEachCreatureController': {
@@ -5413,6 +5415,104 @@ function* executeAbilityEffects(
           selected.push(chosen);
         }
         yield* movePermanentsToGraveyard(ctx, selected, 'sacrifice');
+        break;
+      }
+      case 'playersSearchLibrary': {
+        let searchers: EnginePlayerState[];
+        if (effect.players === 'each') searchers = playersInApnapOrder(ctx);
+        else {
+          const id = ref(effect.players);
+          const player = id === null ? undefined : ctx.state.players.find((p) => p.id === id);
+          searchers = player === undefined ? [] : [player];
+        }
+        searchers = searchers.filter((player) => !player.hasLost);
+        const found: EngineCardObject[] = [];
+        for (const player of searchers) {
+          const selectorSource = { cardId: source.cardId, controllerId: player.id };
+          const candidates = player.library.filter((card) =>
+            selectMatches(
+              offBattlefieldCandidate(ctx, card, player.id),
+              effect.filter,
+              selectorSource,
+            ),
+          );
+          const card = yield* chooseCard(ctx, {
+            player: player.id,
+            prompt: `${source.name}: search your library for a card to put ${
+              effect.destination.zone === 'battlefield'
+                ? 'onto the battlefield'
+                : `into your ${effect.destination.zone}`
+            }`,
+            cards: candidates,
+            type: 'search',
+            verb: 'Find',
+            decline: { type: 'findNothing', description: 'Find nothing', verb: 'Find nothing' },
+          });
+          if (card !== null) {
+            found.push(card);
+            emit(ctx, 'searchFound', {
+              player: player.id,
+              name: card.name,
+              to: effect.destination.zone,
+            });
+          }
+        }
+        // All searches precede the move, so entry observers see every card at once.
+        if (effect.destination.zone === 'battlefield')
+          yield* moveObjects(ctx, found, {
+            zone: 'battlefield',
+            ...(effect.destination.tapped === true ? { entersTapped: true } : {}),
+          });
+        else {
+          const zone = effect.destination.zone;
+          // The grammar never asks for "on top of their library" here: that is a different shape.
+          if (zone === 'libraryTop')
+            throw new EngineInvariantError(
+              'playersSearchLibrary',
+              'a players search cannot put a card on top of a library',
+            );
+          for (const card of found) yield* moveObject(ctx, card, { zone });
+        }
+        for (const player of searchers) if (!player.hasLost) shuffleLibrary(ctx, player);
+        break;
+      }
+      case 'keepChosenSacrificeRest': {
+        const players =
+          effect.players === 'each'
+            ? playersInApnapOrder(ctx)
+            : scope.eventPlayerId === undefined
+              ? []
+              : [playerById(ctx, scope.eventPlayerId)];
+        const doomed: EnginePermanent[] = [];
+        // CR 101.4: choices in APNAP order, then everything unchosen is sacrificed at once.
+        for (const player of players) {
+          if (player === undefined || player.hasLost) continue;
+          const pool = ctx.state.battlefield.filter(
+            (perm) =>
+              perm.controllerId === player.id && matchesSelector(ctx, perm, effect.pool, source),
+          );
+          const kept = new Set<EnginePermanent>();
+          for (const [index, slot] of effect.keep.entries()) {
+            const candidates = pool.filter(
+              (perm) => !kept.has(perm) && matchesSelector(ctx, perm, slot, source),
+            );
+            if (candidates.length === 0) continue;
+            const chosen = yield* chooseCard(ctx, {
+              player: player.id,
+              prompt: `${source.name}: choose a permanent to keep (${index + 1} of ${effect.keep.length})`,
+              cards: candidates,
+              type: 'choose',
+              verb: 'Keep',
+              ...(effect.upTo === true
+                ? { decline: { type: 'decline', description: 'Keep no more', verb: 'Done' } }
+                : {}),
+            });
+            if (chosen === null) break;
+            kept.add(chosen);
+          }
+          doomed.push(...pool.filter((perm) => !kept.has(perm) && canBeSacrificed(ctx, perm)));
+        }
+        yield* movePermanentsToGraveyard(ctx, doomed, 'sacrifice');
         break;
       }
       case 'sacrificeAndDrawForPower': {
@@ -10835,6 +10935,14 @@ function* lookAtTopN(
   // destination replacement suspend resolution, so counts and zone queries remain accurate.
   const looked = player.library.slice(0, effect.count);
   if (looked.length === 0) return;
+  if (effect.revealAll === true)
+    for (const card of looked)
+      emit(ctx, 'revealCard', {
+        player: player.id,
+        cardId: card.cardId,
+        name: card.name,
+        revealed: true,
+      });
 
   const mayPut = effect.mayPut;
   let taken: EngineCardObject | undefined;
@@ -10981,6 +11089,64 @@ function* lookAtTopN(
   const rest = looked.filter(
     (card) => player.library.includes(card) && card !== taken && !alsoTaken.includes(card),
   );
+  if (
+    effect.rest === 'hand' ||
+    effect.rest === 'bottom' ||
+    effect.rest === 'mayHand' ||
+    effect.rest === 'mayGraveyard' ||
+    effect.rest === 'mayBottom'
+  ) {
+    for (const card of rest) {
+      const to =
+        effect.rest === 'hand' || effect.rest === 'mayHand'
+          ? 'hand'
+          : effect.rest === 'mayGraveyard'
+            ? 'graveyard'
+            : 'bottom';
+      const where =
+        to === 'hand'
+          ? 'into your hand'
+          : to === 'graveyard'
+            ? 'into your graveyard'
+            : 'on the bottom of your library';
+      let move = effect.rest === 'hand' || effect.rest === 'bottom';
+      if (!move) {
+        const outcome = yield {
+          decisionType: 'general',
+          player: player.id,
+          prompt: `${source.name}: you may put ${card.name} ${where}.`,
+          options: [
+            cardOption(ctx, card, {
+              viewerId: player.id,
+              type: 'putFromTop',
+              description: `Put ${card.name} ${where}`,
+              verb: `Put ${where}`,
+            }),
+            plainOption({
+              type: 'decline',
+              description: 'Leave it on top',
+              verb: 'Leave it on top',
+              role: 'decline',
+            }),
+          ],
+        };
+        move = outcome.index === 0;
+      }
+      if (!move) continue;
+      if (to === 'bottom') {
+        // zone-mutation: reorders the library: the card goes from the top to the bottom
+        player.library.splice(player.library.indexOf(card), 1);
+        player.library.push(card);
+      } else yield* moveObject(ctx, card, { zone: to });
+    }
+    emit(
+      ctx,
+      'lookAtTop',
+      { player: player.id, looked: looked.length, took: taken?.name ?? null },
+      player.id,
+    );
+    return;
+  }
   if (effect.rest === 'graveyard') {
     for (const card of rest) yield* moveObject(ctx, card, { zone: 'graveyard' });
     emit(
