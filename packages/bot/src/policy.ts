@@ -1015,6 +1015,10 @@ export function matchesSelector(
       return p.toughness == null || selector.n === undefined
         ? undefined
         : p.toughness >= selector.n;
+    case 'toughnessAtMost':
+      return p.toughness == null || selector.n === undefined
+        ? undefined
+        : p.toughness <= selector.n;
     case 'not': {
       const inner = matchesSelector(children()[0], p, seat);
       return inner === undefined ? undefined : !inner;

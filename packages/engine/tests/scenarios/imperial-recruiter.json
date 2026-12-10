@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Imperial Recruiter",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "imperial-recruiter-finds-small-power",
+      "title": "Imperial Recruiter: the search offers creature cards with power 2 or less",
+      "clauses": [1],
+      "instructions": [
+        "Cast Imperial Recruiter.",
+        "When its enters trigger resolves, take Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear (power 2) is revealed and put into your hand; Scenario Ogre (power 4) was not offered and stays in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Imperial Recruiter"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Imperial Recruiter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imperial-recruiter-skips-big-power",
+      "title": "Imperial Recruiter: a creature card with power 4 is never offered",
+      "clauses": [1],
+      "instructions": ["Cast Imperial Recruiter with only Scenario Ogre in reach."],
+      "expectedOutcome": "No creature card in the library has power 2 or less, so the search finds nothing and Scenario Ogre stays in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Imperial Recruiter"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Imperial Recruiter/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Imperial Recruiter"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

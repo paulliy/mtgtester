@@ -382,6 +382,8 @@ export function cardZoneCandidate(
     colors: def.colors,
     power: def.power ?? 0,
     ...(def.power === null ? { powerUnknown: true } : {}),
+    // A "*" toughness stays absent, so no toughness comparison matches it.
+    ...(def.toughness === null ? {} : { toughness: def.toughness }),
     keywords: def.keywords,
     manaValue: spellManaValue(def, undefined),
     // An unmodeled printed cost is unknown, not absent, so it matches no mana-cost filter.

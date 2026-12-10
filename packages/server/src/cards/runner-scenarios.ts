@@ -410,6 +410,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'birthing-pod.json',
+    file: scenarioFile(
+      'birthing-pod.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/birthing-pod.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'blaze.json',
     file: scenarioFile(
       'blaze.json',
@@ -1259,6 +1269,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'green-suns-zenith.json',
+    file: scenarioFile(
+      'green-suns-zenith.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/green-suns-zenith.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'grim-monolith.json',
     file: scenarioFile(
       'grim-monolith.json',
@@ -1368,6 +1391,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'imperial-recruiter.json',
+    file: scenarioFile(
+      'imperial-recruiter.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/imperial-recruiter.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'imperial-subduer.json',
     file: scenarioFile(
       'imperial-subduer.json',
@@ -1465,6 +1501,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'keep-safe.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/keep-safe.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'kindred-dominance.json',
+    file: scenarioFile(
+      'kindred-dominance.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kindred-dominance.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3041,6 +3090,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'venoms-hunger.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/venoms-hunger.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'verdant-suns-avatar.json',
+    file: scenarioFile(
+      'verdant-suns-avatar.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/verdant-suns-avatar.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

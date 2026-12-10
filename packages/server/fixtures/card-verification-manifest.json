@@ -24281,6 +24281,134 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "0d96b60b-a060-48ee-bb83-93f1c4a10669": {
+      "name": "Green Sun's Zenith",
+      "oracleSha256": "79d2e7e9822553afa5ececb040822e5d9b575f96291744c722fcd032b0d229e9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+          "implementation": [
+            "spell searchLibrary filter green creature card with maxManaValue xValue (fixed as the search resolves, CR 608.2h), then shuffle; shuffleSelfIntoLibrary"
+          ],
+          "engineTestIds": [
+            "cards/green-suns-zenith.test.ts::green-suns-zenith-x-bounds-the-search",
+            "cards/green-suns-zenith.test.ts::green-suns-zenith-x-too-small",
+            "tutor-bounds.test.ts::tutor-bounds-x",
+            "tutor-bounds.test.ts::tutor-bounds-x-needs-announcement"
+          ],
+          "viewerScenarioIds": [
+            "green-suns-zenith-x-bounds-the-search",
+            "green-suns-zenith-x-too-small"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f8b9dd54-0837-47f4-ad14-7a0322d46d5f": {
+      "name": "Birthing Pod",
+      "oracleSha256": "040e4d941b88424b08aef880bceb56b1e2d8c3cc9023b09a7ea08e21608cca3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "({G/P} can be paid with either {G} or 2 life.)",
+          "implementation": [
+            "Phyrexian mana in the activation cost, paid through the normal cost path"
+          ],
+          "engineTestIds": ["cards/birthing-pod.test.ts::birthing-pod-finds-one-more-mana-value"],
+          "viewerScenarioIds": ["birthing-pod-finds-one-more-mana-value"]
+        },
+        {
+          "oracleText": "{1}{G/P}, {T}, Sacrifice a creature: Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+          "implementation": [
+            "activated ability, sorcery timing; cost sacrificeOther creature (last known mana value recorded as the cost is paid); searchLibrary creature card with exactManaValue 1 plus sacrificedManaValue onto the battlefield, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/birthing-pod.test.ts::birthing-pod-finds-one-more-mana-value",
+            "cards/birthing-pod.test.ts::birthing-pod-no-exact-match",
+            "tutor-bounds.test.ts::tutor-bounds-sacrificed-mana-value"
+          ],
+          "viewerScenarioIds": [
+            "birthing-pod-finds-one-more-mana-value",
+            "birthing-pod-no-exact-match"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4d6a1391-817a-4ddc-840d-886b138eeb3f": {
+      "name": "Imperial Recruiter",
+      "oracleSha256": "f3624c38b84ba95cc801236d4a1485e37e062462cd9be5dafd60c1ea21202a95",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
+          "implementation": [
+            "enters trigger; searchLibrary creature card with powerAtMost 2: printed power, or a \"*\" card's characteristic-defining power evaluated in the library (CR 604.3); revealed, into hand, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/imperial-recruiter.test.ts::imperial-recruiter-finds-small-power",
+            "cards/imperial-recruiter.test.ts::imperial-recruiter-skips-big-power",
+            "tutor-bounds.test.ts::tutor-bounds-filter",
+            "tutor-bounds.test.ts::tutor-bounds-filter-cda"
+          ],
+          "viewerScenarioIds": [
+            "imperial-recruiter-finds-small-power",
+            "imperial-recruiter-skips-big-power"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6ee71432-a44d-495e-86ea-d495d891c331": {
+      "name": "Verdant Sun's Avatar",
+      "oracleSha256": "5495d133a8000373f907721f64c5255db877175bde0726668881d4caea9c3b68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature or another creature you control enters, you gain life equal to that creature's toughness.",
+          "implementation": [
+            "enters trigger for this or another creature you control; gainLife toughnessOfTriggerObject"
+          ],
+          "engineTestIds": [
+            "cards/verdant-suns-avatar.test.ts::verdant-suns-avatar-gains-toughness",
+            "cards/verdant-suns-avatar.test.ts::verdant-suns-avatar-ignores-noncreatures",
+            "tutor-bounds.test.ts::tutor-bounds-toughness"
+          ],
+          "viewerScenarioIds": [
+            "verdant-suns-avatar-gains-toughness",
+            "verdant-suns-avatar-ignores-noncreatures"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ccaa44f2-96be-44e2-884f-c31baa3908d5": {
+      "name": "Kindred Dominance",
+      "oracleSha256": "3285a6eb4d248d89a5dca0303e3511f29b97b41d132c7c5e3edef18f25fc81a1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a creature type. Destroy all creatures that aren't of the chosen type.",
+          "implementation": [
+            "chooseCreatureTypeThen: the type is named as the spell resolves (CR 608.2d) from the decklist's and board's printed types, every creature type a permanent has now (layer 4 included), and one type no creature has, which stands for every other type (CR 205.3m); then destroyEach creature not of the chosen subtype"
+          ],
+          "engineTestIds": [
+            "cards/kindred-dominance.test.ts::kindred-dominance-spares-chosen-type",
+            "cards/kindred-dominance.test.ts::kindred-dominance-other-type-named",
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type",
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-shrink",
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-any",
+            "tutor-bounds.test.ts::tutor-bounds-chosen-type-computed"
+          ],
+          "viewerScenarioIds": [
+            "kindred-dominance-spares-chosen-type",
+            "kindred-dominance-other-type-named"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -6,38 +6,38 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2284 | 10.40% |
-| line | 1374 | 7.50% |
-| subject | 1144 | 5.68% |
-| trigger event | 391 | 1.55% |
+| effect | 2289 | 10.45% |
+| line | 1409 | 7.76% |
+| subject | 1114 | 5.43% |
+| trigger event | 392 | 1.56% |
 | cost | 303 | 1.28% |
 | target | 140 | 0.60% |
-| amount | 133 | 0.60% |
+| amount | 122 | 0.54% |
 | condition | 112 | 0.52% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2284)
+## effect (2289)
 
-- 40 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
+- 41 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
 - 14 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
-- 13 × `choose a creature type` (Distant Melody, Kindred Dominance, Raise the Palisade)
 - 12 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Reckless Impulse)
 - 12 × `reveal the top card of your library` (Ad Nauseam, Coiling Oracle, Descendants' Path)
 - 11 × `look at the top card of your library` (Risen Reef, Explorer's Scope, Sarinth Steelseeker)
+- 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 9 × `exile it` (Patron of the Vein, Greenwarden of Murasa, Undead Butler)
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 8 × `sacrifice it` (Riveteers Overlook, Cabaretti Courtyard, Maestros Theater)
 - 8 × `create a token that's a copy of this creature` (Homunculus Horde, Giant Adephage, Polyraptor)
-- 8 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 8 × `populate` (Nesting Dovehawk, Determined Iteration, Growing Ranks)
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
+- 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 
-## line (1374)
+## line (1409)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
 
-## subject (1144)
+## subject (1114)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
@@ -69,11 +69,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `equipment` (Steelshaper's Gift, Masterwork of Ingenuity, Stonehewer Giant)
 - 7 × `shrine you control` (Honden of Seeing Winds, Go-Shintai of Shared Purpose, Honden of Cleansing Fire)
 - 7 × `it` (Idolized, Rampaging Brontodon, Goblin Piledriver)
-- 6 × `artifact card with mana value n` (Whir of Invention, Trinket Mage, Trophy Mage)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
+- 6 × `your commander` (Tome of Legends, Loyal Subordinate, Loyal Drake)
 
-## trigger event (391)
+## trigger event (392)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever enchanted creature deals damage, you gain that much life` (Spirit Link, Vampiric Link, Armadillo Cloak)
@@ -127,23 +127,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
-## amount (133)
+## amount (122)
 
 - 22 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
-- 8 × `that creature's toughness` (Verdant Sun's Avatar, Canopy Gargantuan, Pantlaza, Sun-Favored)
 - 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
 - 5 × `an additional` (Howling Mine, Dictate of Kruphix, Kami of the Crescent Moon)
-- 4 × `its toughness` (Momentous Fall, Wolverine Riders, Angelic Chorus)
+- 5 × `that creature's toughness` (Canopy Gargantuan, Dire Tactics, Sheltering Word)
 - 4 × `that much` (Screaming Nemesis, Foul-Tongue Shriek, Mogg Maniac)
 - 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
 - 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
 - 3 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Infested Thrinax)
-- 2 × `n plus the sacrificed creature's mana value` (Eldritch Evolution, Metamorphosis)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
+- 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
+- 2 × `all` (Coalition Relic, Bounty of the Luxa)
 
 ## condition (112)
 

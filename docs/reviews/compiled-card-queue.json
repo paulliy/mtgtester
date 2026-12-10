@@ -23210,9 +23210,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
       }
     },
     {

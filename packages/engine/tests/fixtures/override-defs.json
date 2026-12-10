@@ -22168,66 +22168,6 @@
     }
   },
   {
-    "oracleId": "47a785ed-8095-4685-8daa-02c4e2b0ffcd",
-    "name": "Spellseeker",
-    "handledLines": [
-      "When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 2
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "47c67df1-52f5-459f-b83e-6b971be9b294",
     "name": "Skemfar Avenger",
     "handledLines": [
@@ -25551,57 +25491,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5104053a-d394-4b00-82a4-60fd9f051a6e",
-    "name": "Fierce Empath",
-    "handledLines": [
-      "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "manaValueAtLeast",
-                    "n": 6
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -39994,74 +39883,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "853c6cc0-ed2b-4d65-add1-2449ade8cf68",
-    "name": "Planar Bridge",
-    "handledLines": [
-      "{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  }
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 8
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "85aa53e8-f062-4d02-bc69-1413f7f0dcf1",
     "name": "Kairi, the Swirling Sky",
     "handledLines": [
@@ -40406,48 +40227,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "86cebe2a-95e7-4f22-99cc-e805aeaf347e",
-    "name": "Merchant Scroll",
-    "handledLines": [
-      "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "color",
-                  "value": "U"
-                },
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -41957,47 +41736,6 @@
             "kind": "creature"
           }
         ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "8c1fe337-375a-4add-93b6-0ac39ed72b4f",
-    "name": "Natural Order",
-    "handledLines": [
-      "Search your library for a green creature card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a green creature card, put it onto the battlefield, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "battlefield"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "color",
-                  "value": "G"
-                }
-              ]
-            },
-            "op": "searchLibrary"
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
       }
     },
     "compose": "append"
@@ -45407,68 +45145,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "97dfc025-afc2-42d8-a20a-f29d60754a2e",
-    "name": "Recruitment Officer",
-    "handledLines": [
-      "{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
-            "effects": [
-              {
-                "count": 4,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "manaValueAtMost",
-                        "n": 3
-                      }
-                    ]
-                  },
-                  "reveal": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomRandom"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -55856,61 +55532,6 @@
     }
   },
   {
-    "oracleId": "b9c8b929-f3ee-457f-9cbc-9de18eb69dc5",
-    "name": "Ranger of Eos",
-    "handledLines": [
-      "When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 1
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b9d0f2e1-62c2-44fd-ad38-471daf17bb0a",
     "name": "Tolarian Terror",
     "handledLines": [
@@ -62903,87 +62524,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "cf42a7e3-71ee-40b8-a6ca-0368c746e128",
-    "name": "Shadow-Rite Priest",
-    "handledLines": [
-      "{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "B"
-                    }
-                  ]
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 2,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Cleric"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "cf4d8b19-fd11-4200-9871-896772019f4c",
     "name": "Spitemare",
     "handledLines": [
@@ -65923,56 +65463,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d7950018-d744-48a8-81aa-0d8384703f48",
-    "name": "Zur the Enchanter",
-    "handledLines": [
-      "Whenever ~ attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "battlefield"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 3
-                  }
-                ]
-              },
-              "op": "searchLibrary"
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -79900,57 +79390,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "ffc95093-24a2-4616-a44a-24788e8df9c8",
-    "name": "Trinket Mage",
-    "handledLines": [
-      "When this creature enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 1
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
         }
       ]
     },
@@ -103507,57 +102946,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-fierce-empath",
-    "name": "Fierce Empath",
-    "handledLines": [
-      "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "manaValueAtLeast",
-                    "n": 6
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fierce-guardianship",
     "name": "Fierce Guardianship",
     "handledLines": [],
@@ -122619,48 +122007,6 @@
     }
   },
   {
-    "oracleId": "oracle-merchant-scroll",
-    "name": "Merchant Scroll",
-    "handledLines": [
-      "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "color",
-                  "value": "U"
-                },
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-merfolk-sovereign",
     "name": "Merfolk Sovereign",
     "handledLines": [
@@ -126127,47 +125473,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-natural-order",
-    "name": "Natural Order",
-    "handledLines": [
-      "Search your library for a green creature card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a green creature card, put it onto the battlefield, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "battlefield"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "color",
-                  "value": "G"
-                }
-              ]
-            },
-            "op": "searchLibrary"
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -130989,74 +130294,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-planar-bridge",
-    "name": "Planar Bridge",
-    "handledLines": [
-      "{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  }
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 8
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-planar-void",
     "name": "Planar Void",
     "handledLines": [
@@ -133787,61 +133024,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-ranger-of-eos",
-    "name": "Ranger of Eos",
-    "handledLines": [
-      "When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 1
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-rankle-master-of-pranks",
     "name": "Rankle, Master of Pranks",
     "handledLines": [],
@@ -134154,68 +133336,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-recruitment-officer",
-    "name": "Recruitment Officer",
-    "handledLines": [
-      "{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
-            "effects": [
-              {
-                "count": 4,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "manaValueAtMost",
-                        "n": 3
-                      }
-                    ]
-                  },
-                  "reveal": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomRandom"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -139440,87 +138560,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-shadow-rite-priest",
-    "name": "Shadow-Rite Priest",
-    "handledLines": [
-      "{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "B"
-                    }
-                  ]
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 2,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Cleric"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-shadrix-silverquill",
     "name": "Shadrix Silverquill",
     "handledLines": [
@@ -143170,66 +142209,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spellseeker",
-    "name": "Spellseeker",
-    "handledLines": [
-      "When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 2
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -152079,57 +151058,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-trinket-mage",
-    "name": "Trinket Mage",
-    "handledLines": [
-      "When this creature enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 1
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-triumph-of-the-hordes",
     "name": "Triumph of the Hordes",
     "handledLines": [
@@ -159862,55 +158790,5 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-zur-the-enchanter",
-    "name": "Zur the Enchanter",
-    "handledLines": [
-      "Whenever ~ attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "battlefield"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 3
-                  }
-                ]
-              },
-              "op": "searchLibrary"
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   }
 ]

@@ -586,9 +586,35 @@ export function parseSearchSentence(s: string, card: OracleCard): Effect[] | nul
   const reveal = m[2] !== undefined;
 
   const differentNames = (m[1] as string).endsWith(' with different names');
-  const filterText = differentNames
+  let filterText = differentNames
     ? (m[1] as string).slice(0, -' with different names'.length)
     : (m[1] as string);
+  // A mana value bound only the resolution can fix (CR 608.2h): "with mana value X or less"
+  // (Green Sun's Zenith), "… less than or equal to your devotion to black" (Grim Servant), "…
+  // equal to 1 plus the sacrificed creature's mana value" (Birthing Pod).
+  const manaValueBound: { maxManaValue?: Value; exactManaValue?: Value } = {};
+  {
+    const bound = filterText.match(
+      /^(.+? cards?) with mana value (x or less|less than or equal to .+|equal to .+)$/,
+    );
+    if (bound !== null) {
+      const phrase = bound[2] as string;
+      if (phrase === 'x or less') {
+        if (!announcesX(card)) return null;
+        manaValueBound.maxManaValue = { kind: 'xValue' };
+      } else {
+        const exact = phrase.startsWith('equal to ');
+        const value = parseDynamicCountValue(
+          phrase.replace(/^(?:less than or )?equal to /, ''),
+          card,
+        );
+        if (value === null) return null;
+        if (exact) manaValueBound.exactManaValue = value;
+        else manaValueBound.maxManaValue = value;
+      }
+      filterText = bound[1] as string;
+    }
+  }
   const filter = parseSearchFilter(filterText, card);
   if (filter === null) return null;
   const destinations = parseSearchDestinations(m[3] as string);
@@ -596,14 +622,20 @@ export function parseSearchSentence(s: string, card: OracleCard): Effect[] | nul
   const countMatch = (m[1] as string).match(/^up to (\w+) /);
   const count = countMatch === null ? null : parseAmount(countMatch[1] as string);
   if (countMatch !== null && count === null) return null;
-  return [
-    searchLibraryCards(filter, destinations, {
-      ...(count === null ? {} : { count }),
-      ...(differentNames ? { differentNames: true } : {}),
-      ...(reveal ? { reveal: true } : {}),
-    }),
-    { op: 'shuffle' },
-  ];
+  const search = searchLibraryCards(filter, destinations, {
+    ...(count === null ? {} : { count }),
+    ...(differentNames ? { differentNames: true } : {}),
+    ...(reveal ? { reveal: true } : {}),
+  });
+  return [{ ...search, ...manaValueBound } as Effect, { op: 'shuffle' }];
+}
+
+/**
+ * Does the card announce an X its effects can read: in its mana cost, or in an activation cost
+ * ("{X}{B/G}, {T}, …: …")? Without one, "mana value X or less" has no X to read.
+ */
+function announcesX(card: OracleCard): boolean {
+  return /\{x\}/i.test(card.manaCost ?? '') || /\{X\}[^:\n]*:/.test(card.oracleText ?? '');
 }
 
 /**

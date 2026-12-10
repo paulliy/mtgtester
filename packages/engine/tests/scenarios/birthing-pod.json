@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "card": "Birthing Pod",
+  "supportCards": [
+    {
+      "name": "Scenario Squirrel",
+      "typeLine": "Creature — Squirrel",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Troll",
+      "typeLine": "Creature — Troll",
+      "manaCost": "{2}{G}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "birthing-pod-finds-one-more-mana-value",
+      "title": "Birthing Pod: sacrificing a two-drop finds a creature card of mana value exactly 3",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Birthing Pod and sacrifice Scenario Bear.",
+        "Search your library and put Scenario Troll onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear had mana value 2, so only Scenario Troll (mana value 3) is offered; it is put onto the battlefield, and Scenario Ogre (mana value 4) stays in the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Birthing Pod", "Forest", "Forest", "Scenario Bear"],
+          "libraryTop": ["Scenario Ogre", "Scenario Troll"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Birthing Pod: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Troll/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Troll"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Troll"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "birthing-pod-no-exact-match",
+      "title": "Birthing Pod: nothing of exactly one more mana value means nothing found",
+      "clauses": [2],
+      "instructions": ["Activate Birthing Pod and sacrifice Scenario Squirrel."],
+      "expectedOutcome": "Scenario Squirrel had mana value 1 and the library has no creature card of mana value 2, so the search finds nothing: Scenario Troll and Scenario Ogre stay in the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Birthing Pod", "Forest", "Forest", "Scenario Squirrel"],
+          "libraryTop": ["Scenario Ogre", "Scenario Troll"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Birthing Pod: /"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Squirrel"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Ogre", "Scenario Troll"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Ogre", "Scenario Troll"]
+          }
+        }
+      ]
+    }
+  ]
+}
