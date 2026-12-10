@@ -213,6 +213,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   counterAndCreateTokenForController: { target: stack },
   sacrifice: { target: permanent },
   sacrificeOneThen: {},
+  chooseCreatureTypeThen: {},
   sacrificeSourceThenReflexive: {},
   mayPayManaThenReflexive: {},
   mayPayEnergyThenReflexive: {},

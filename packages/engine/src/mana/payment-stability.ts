@@ -26,6 +26,7 @@ const STABLE_SELECTOR_KINDS: ReadonlySet<Selector['kind']> = new Set<Selector['k
   'powerAtLeast',
   'powerAtMost',
   'toughnessAtLeast',
+  'toughnessAtMost',
   'basePowerToughness',
   'manaValueAtMost',
   'manaValueAtLeast',

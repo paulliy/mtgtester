@@ -253,6 +253,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'sacrificedPower');
     case 'sacrificedToughness':
       return scopeFact(scope, 'sacrificedToughness');
+    case 'sacrificedManaValue':
+      return scopeFact(scope, 'sacrificedManaValue');
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);
@@ -353,6 +355,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       ).length;
     case 'powerOfTriggerObject':
       return eventObjectFacts(ctx, scope)?.power ?? 0;
+    case 'toughnessOfTriggerObject':
+      return eventObjectFacts(ctx, scope)?.toughness ?? 0;
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;

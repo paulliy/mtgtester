@@ -45,7 +45,12 @@ import { assertDelayedTriggerEvent } from '../cards/trigger-contracts';
 import { queueAbilityCopy, queueReplicateCopy, queueSpellCopy } from '../stack/copy';
 import { chooseReplicateTargets } from '../stack/replicate-targets';
 import { allStackTargets, changeSingleStackTarget, chooseNewStackTargets } from '../stack/retarget';
-import { createPreparedCopy, newObjectId, stackAbilitySnapshot } from '../state/objects';
+import {
+  createPreparedCopy,
+  creatureTypeChoicesFor,
+  newObjectId,
+  stackAbilitySnapshot,
+} from '../state/objects';
 import { findObjectByCardId, gatherRuleStatics, spellDefinitionOf } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
 import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
@@ -82,6 +87,7 @@ import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/appl
 import { evaluateCondition, isChoiceCondition, resolveCondition } from '../cards/condition';
 import {
   allOf,
+  manaValueAtLeast,
   manaValueAtMost,
   ofSupertype,
   ofType,
@@ -1221,7 +1227,7 @@ export function* paySpellAdditionalCosts(
   announcedX = 0,
   preparedChoices?: readonly SpellPaymentChoice[],
 ): GameGen<CostPaymentFacts> {
-  let sacrificed: { power: number; toughness: number } | undefined;
+  let sacrificed: SacrificedFacts | undefined;
   function* pickCost<T extends EngineCardObject | EnginePermanent>(
     spec: ChooseCardSpec<T>,
   ): GameGen<T | null> {
@@ -1417,7 +1423,7 @@ export function* paySpellAdditionalCosts(
             throw new Error('engine bug: spell additional sacrifice choice was invalid');
           const permanent = chosen as EnginePermanent;
           // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
-          if (count === 1) sacrificed = effectivePT(ctx, permanent);
+          if (count === 1) sacrificed = sacrificedFactsOf(ctx, permanent);
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -5267,6 +5273,38 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'chooseCreatureTypeThen': {
+        // "Choose a creature type." on a spell (Kindred Dominance): the controller names it as
+        // the spell resolves (CR 608.2d), and every "of the chosen type" after it reads that name.
+        const options = creatureTypeChoicesFor(ctx, controller.id);
+        let chosen: string | undefined;
+        if (options.length > 0) {
+          const outcome = yield {
+            decisionType: 'general',
+            player: controller.id,
+            prompt: `${source.name}: choose a creature type`,
+            // No payload: an option key is a type name, not an on-screen object id.
+            options: options.map((o) => ({ type: 'chooseOption', description: o.label })),
+          };
+          chosen = options[outcome.index]?.key;
+        }
+        if (chosen !== undefined)
+          emit(ctx, 'chooseCreatureType', { source: source.name, creatureType: chosen });
+        // Unchosen (no creature type to name), "of the chosen type" stays unbound and matches
+        // nothing, which is what the card says with no type named.
+        const bound = bindChosenSubtype(effect.then, chosen);
+        yield* executeAbility(
+          ctx,
+          source,
+          { ...ability, effects: bound },
+          targets,
+          triggerObjectCardId,
+          extraScope,
+          countTargets,
+          divisionAmounts,
+        );
+        break;
+      }
       case 'sacrificeOneThen': {
         const candidates = affectedBy(ctx, source, effect.selector).filter(
           (permanent) => permanent.controllerId === controller.id,
@@ -6637,11 +6675,23 @@ function* executeAbilityEffects(
                 () => effect.destinations[0] as SearchDestination,
               )
             : effect.destinations;
+        // A dynamic mana value bound is fixed as the search resolves (CR 608.2h).
+        const bounds: Selector[] = [
+          ...(effect.maxManaValue === undefined
+            ? []
+            : [manaValueAtMost(amountOf(effect.maxManaValue))]),
+          ...(effect.exactManaValue === undefined
+            ? []
+            : (() => {
+                const n = amountOf(effect.exactManaValue);
+                return [manaValueAtLeast(n), manaValueAtMost(n)];
+              })()),
+        ];
         const foundCardIds = yield* searchLibrary(
           ctx,
           source,
           controller,
-          effect.filter,
+          bounds.length === 0 ? effect.filter : allOf(effect.filter, ...bounds),
           destinations,
           effect.differentNames === true,
           effect.allowFailToFind === true,
@@ -12178,20 +12228,36 @@ export function* payManaCost(
   };
 }
 
+/** The sacrificed permanent's characteristics as it last existed on the battlefield. */
+interface SacrificedFacts {
+  power: number;
+  toughness: number;
+  manaValue: number;
+}
+
+function sacrificedFactsOf(ctx: GameContext, permanent: EnginePermanent): SacrificedFacts {
+  return { ...effectivePT(ctx, permanent), manaValue: permanentManaValue(ctx, permanent) };
+}
+
 /** Facts a cost payment leaves for the ability's resolution scope. */
 export interface CostPaymentFacts {
   stationPower?: number;
   sacrificedPower?: number;
   sacrificedToughness?: number;
+  sacrificedManaValue?: number;
 }
 
 /** The scope fields recording the one permanent a sacrifice cost took, if it took one. */
 export function sacrificedFacts(
-  sacrificed: { power: number; toughness: number } | undefined,
-): Pick<CostPaymentFacts, 'sacrificedPower' | 'sacrificedToughness'> {
+  sacrificed: SacrificedFacts | undefined,
+): Pick<CostPaymentFacts, 'sacrificedPower' | 'sacrificedToughness' | 'sacrificedManaValue'> {
   return sacrificed === undefined
     ? {}
-    : { sacrificedPower: sacrificed.power, sacrificedToughness: sacrificed.toughness };
+    : {
+        sacrificedPower: sacrificed.power,
+        sacrificedToughness: sacrificed.toughness,
+        sacrificedManaValue: sacrificed.manaValue,
+      };
 }
 
 /**
@@ -12213,7 +12279,7 @@ export function* payAbilityCosts(
   canSacrifice?: (candidate: EnginePermanent, remaining: readonly AbilityCost[]) => boolean,
 ): GameGen<CostPaymentFacts> {
   let stationPower: number | undefined;
-  let sacrificed: { power: number; toughness: number } | undefined;
+  let sacrificed: SacrificedFacts | undefined;
   for (const [costIndex, cost] of costs.entries()) {
     switch (cost.kind) {
       case 'tap':
@@ -12355,7 +12421,7 @@ export function* payAbilityCosts(
           // order (CR 603.10a); one at a time, the order would decide what it saw.
           if (eligible.length === count - i) {
             if (count === 1 && eligible[0] !== undefined)
-              sacrificed = effectivePT(ctx, eligible[0]);
+              sacrificed = sacrificedFactsOf(ctx, eligible[0]);
             for (const chosen of eligible)
               emit(ctx, 'sacrifice', { name: chosen.name, cardId: chosen.cardId }, player.id);
             yield* movePermanentsToGraveyard(ctx, eligible, 'sacrifice');
@@ -12383,7 +12449,7 @@ export function* payAbilityCosts(
           if (chosen === undefined)
             throw new Error('engine bug: sacrifice-cost choice was invalid');
           // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
-          if (count === 1) sacrificed = effectivePT(ctx, chosen);
+          if (count === 1) sacrificed = sacrificedFactsOf(ctx, chosen);
           emit(ctx, 'sacrifice', { name: chosen.name, cardId: chosen.cardId }, player.id);
           yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -12828,4 +12894,23 @@ function winTheGame(ctx: GameContext, winner: EnginePlayerState, source: EffectS
     player.hasLost = true;
     player.lossReason = 'other';
   }
+}
+
+/**
+ * `effects` with every "of the chosen type" selector (`chosenSubtype`) fixed to the creature type
+ * `chosen` named as a spell resolved. Only that kind is touched: a chosen colour or card type is
+ * a different choice. Unbound (`chosen` absent), the effects are returned as they are and the
+ * selector still matches nothing.
+ */
+function bindChosenSubtype(effects: Effect[], chosen: string | undefined): Effect[] {
+  if (chosen === undefined) return effects;
+  const bind = (node: unknown): unknown => {
+    if (Array.isArray(node)) return node.map(bind);
+    if (node === null || typeof node !== 'object') return node;
+    const record = node as Record<string, unknown>;
+    if (record['kind'] === 'chosenSubtype' && Object.keys(record).length === 1)
+      return { kind: 'subtype', value: chosen };
+    return Object.fromEntries(Object.entries(record).map(([key, value]) => [key, bind(value)]));
+  };
+  return bind(effects) as Effect[];
 }

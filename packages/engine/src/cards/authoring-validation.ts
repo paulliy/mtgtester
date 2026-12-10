@@ -1065,6 +1065,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
   if (
     [
       'powerOfTriggerObject',
+      'toughnessOfTriggerObject',
       'countersOnTriggerObject',
       'aurasYouControlledAttachedToTriggerObject',
       'triggerObjectMatches',
@@ -1627,7 +1628,7 @@ function nestedScope(
   if (paysOneSacrifice(sacrificeCosts))
     return {
       ...(owningScope ?? { targets: [] }),
-      providedScopeFields: ['sacrificedPower', 'sacrificedToughness'],
+      providedScopeFields: ['sacrificedPower', 'sacrificedToughness', 'sacrificedManaValue'],
     };
   if (
     key === 'ability' &&

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "card": "Kindred Dominance",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rival Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rival Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kindred-dominance-spares-chosen-type",
+      "title": "Kindred Dominance: naming Elf destroys every creature that is not an Elf, on both sides",
+      "clauses": [1],
+      "instructions": ["Cast Kindred Dominance and name Elf as it resolves."],
+      "expectedOutcome": "Both Bears are destroyed; Scenario Elf and Scenario Rival Elf survive.",
+      "seats": {
+        "P1": {
+          "hand": ["Kindred Dominance"],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Elf",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rival Elf", "Scenario Rival Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kindred Dominance/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/choose a creature type/",
+          "choose": "Elf"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Elf"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Rival Elf"],
+            "lacks": ["Scenario Rival Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Kindred Dominance"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Rival Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kindred-dominance-other-type-named",
+      "title": "Kindred Dominance: naming Bear destroys the Elves instead",
+      "clauses": [1],
+      "instructions": ["Cast Kindred Dominance and name Bear as it resolves."],
+      "expectedOutcome": "Both Elves are destroyed; Scenario Bear and Scenario Rival Bear survive.",
+      "seats": {
+        "P1": {
+          "hand": ["Kindred Dominance"],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Elf",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rival Elf", "Scenario Rival Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kindred Dominance/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/choose a creature type/",
+          "choose": "Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Elf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Rival Bear"],
+            "lacks": ["Scenario Rival Elf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Rival Elf"]
+          }
+        }
+      ]
+    }
+  ]
+}

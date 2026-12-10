@@ -13,7 +13,9 @@ type Helpers = {
  * life gained this turn, variable-count "up to N target" spells and abilities, shield counters,
  * mass subjects, two-tribe subjects, cast-from-hand and raid conditions, and the turn-history
  * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying,
- * the sacrificed creature's power, and a creature dealing damage equal to its power).
+ * the sacrificed creature's power, a creature dealing damage equal to its power, mana value
+ * bounds on searches, search filters by power, entering toughness, and a creature type chosen as a
+ * spell resolves).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -233,6 +235,40 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await chosen.click();
     }
     await confirmButton(page).click();
+  }
+
+  /** The pending search's button for the card named `card`. */
+  const searchChoice = (page: Page, card: string): Locator =>
+    page
+      .locator('.decision-panel .panel-group')
+      .filter({ has: page.getByText(card, { exact: true }) })
+      .getByRole('button')
+      .first();
+
+  /** Cast Green Sun's Zenith for `x`. */
+  async function castZenith(page: Page, x: number): Promise<void> {
+    await startCast(page, "Green Sun's Zenith");
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** Activate Birthing Pod sacrificing `victim`, the only creature, so the sacrifice is forced. */
+  async function podSacrificing(page: Page, victim: string): Promise<void> {
+    await activateOnly(page, 'Birthing Pod');
+    await expect(page.locator('.log').getByText(`sacrifices ${victim}`).first()).toBeVisible();
+  }
+
+  /** Cast Kindred Dominance and name `type` as it resolves. */
+  async function dominanceNaming(page: Page, type: string): Promise<void> {
+    await startCast(page, 'Kindred Dominance');
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+    const named = page.locator('.decision-panel').getByRole('button', { name: type, exact: true });
+    await passStackUntil(page, named);
+    await named.click();
   }
 
   /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
@@ -594,6 +630,82 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Scenario Pup')).toHaveCount(1);
       await expect(permanent(page, 'P2', 'Scenario Giant')).toHaveCount(1);
+    },
+    'green-suns-zenith-x-bounds-the-search': async (page) => {
+      await castZenith(page, 2);
+      const bear = searchChoice(page, 'Scenario Bear');
+      await passStackUntil(page, bear);
+      await expect(searchChoice(page, 'Scenario Troll')).toHaveCount(0);
+      await expect(searchChoice(page, 'Scenario Rat')).toHaveCount(0);
+      await bear.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Troll')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', "Green Sun's Zenith")).toHaveCount(0);
+    },
+    'green-suns-zenith-x-too-small': async (page) => {
+      await castZenith(page, 1);
+      await passStackUntil(page, logLine(page, /Green Sun's Zenith[^]*resolves/));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Troll')).toHaveCount(0);
+    },
+    'birthing-pod-finds-one-more-mana-value': async (page) => {
+      await podSacrificing(page, 'Scenario Bear');
+      const troll = searchChoice(page, 'Scenario Troll');
+      await passStackUntil(page, troll);
+      await expect(searchChoice(page, 'Scenario Ogre')).toHaveCount(0);
+      await troll.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Troll'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'birthing-pod-no-exact-match': async (page) => {
+      await podSacrificing(page, 'Scenario Squirrel');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Squirrel'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Troll')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'imperial-recruiter-finds-small-power': async (page) => {
+      await cast(page, 'Imperial Recruiter', /Imperial Recruiter[^]*resolves/);
+      const bear = searchChoice(page, 'Scenario Bear');
+      await passStackUntil(page, bear);
+      await expect(searchChoice(page, 'Scenario Ogre')).toHaveCount(0);
+      await bear.click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
+    'imperial-recruiter-skips-big-power': async (page) => {
+      await cast(page, 'Imperial Recruiter', /Imperial Recruiter[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Imperial Recruiter')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
+    'verdant-suns-avatar-gains-toughness': async (page) => {
+      await cast(page, 'Scenario Wall', /Scenario Wall[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Wall')).toHaveCount(1);
+      await expect(life(page, 'P1')).toHaveText('44');
+    },
+    'verdant-suns-avatar-ignores-noncreatures': async (page) => {
+      await cast(page, 'Scenario Trinket', /Scenario Trinket[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Trinket')).toHaveCount(1);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'kindred-dominance-spares-chosen-type': async (page) => {
+      await dominanceNaming(page, 'Elf');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Elf')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Rival Elf')).toHaveCount(1);
+    },
+    'kindred-dominance-other-type-named': async (page) => {
+      await dominanceNaming(page, 'Bear');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Elf'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Elf')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Rival Bear')).toHaveCount(1);
     },
     'denethor-creature-died-makes-soldier': async (page) => {
       await activateOnly(page, 'Denethor, Ruling Steward');

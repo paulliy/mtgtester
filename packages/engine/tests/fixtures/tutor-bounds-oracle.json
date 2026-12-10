@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "eab65005edad53e6eca502a9e3110427bafb67335bb7b388091ee71eb11b0eb9",
+      "card": {
+        "oracleId": "6789a170-f2c5-4fc0-8a45-2b2361e67410",
+        "scryfallId": "b18fe7e0-8344-40cc-b242-83f01c6be7a6",
+        "name": "Chord of Calling",
+        "manaCost": "{X}{G}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nSearch your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "79d2e7e9822553afa5ececb040822e5d9b575f96291744c722fcd032b0d229e9",
+      "card": {
+        "oracleId": "0d96b60b-a060-48ee-bb83-93f1c4a10669",
+        "scryfallId": "70291c7b-a86f-4466-8502-c28765a89b2a",
+        "name": "Green Sun's Zenith",
+        "manaCost": "{X}{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3285a6eb4d248d89a5dca0303e3511f29b97b41d132c7c5e3edef18f25fc81a1",
+      "card": {
+        "oracleId": "ccaa44f2-96be-44e2-884f-c31baa3908d5",
+        "scryfallId": "f6cd7c08-f5d4-4bdc-a254-809d900b0fc3",
+        "name": "Kindred Dominance",
+        "manaCost": "{5}{B}{B}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a creature type. Destroy all creatures that aren't of the chosen type.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f3624c38b84ba95cc801236d4a1485e37e062462cd9be5dafd60c1ea21202a95",
+      "card": {
+        "oracleId": "4d6a1391-817a-4ddc-840d-886b138eeb3f",
+        "scryfallId": "05bd329b-5707-42fc-af1c-084cc604e805",
+        "name": "Imperial Recruiter",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Advisor",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6c2ee4aab991ac5e65ad3f2c62f91a9feeb6a890e7ef9efc8184816cb8439b89",
+      "card": {
+        "oracleId": "f55a3781-fe33-4301-9bb5-6a54b9c13c4f",
+        "scryfallId": "7966eb7a-0ef7-470f-9769-0d5f45f0395b",
+        "name": "Raise the Palisade",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2fe092b762bab6b74f2e5cb815a86e0957dad6c241d8f480ec92382e5cd56e9c",
+      "card": {
+        "oracleId": "d521a329-a53a-4962-810a-2abed80df260",
+        "scryfallId": "8e4c6ba1-1abc-478f-9b7c-97e9e3c92fb0",
+        "name": "Recruiter of the Guard",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "082f93e7a3552c24b4d991578f295e1b1e0ccbce164d626d585413d27bca60f5",
+      "card": {
+        "oracleId": "152b91c9-cc07-4ca8-944f-9bc2242a2283",
+        "scryfallId": "0279fd3c-9252-4958-9d7a-5f33aa25907e",
+        "name": "Whir of Invention",
+        "manaCost": "{X}{U}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nSearch your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "040e4d941b88424b08aef880bceb56b1e2d8c3cc9023b09a7ea08e21608cca3c",
+      "card": {
+        "oracleId": "f8b9dd54-0837-47f4-ad14-7a0322d46d5f",
+        "scryfallId": "b768efa2-e56b-4a7e-ace8-d673f10e0714",
+        "name": "Birthing Pod",
+        "manaCost": "{3}{G/P}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "({G/P} can be paid with either {G} or 2 life.)\n{1}{G/P}, {T}, Sacrifice a creature: Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9f630c44304cdebedb4c65508f99339611d7e8ec2c12956c0f1f37ce7fa61ce4",
+      "card": {
+        "oracleId": "e7a7ba65-ad14-41d5-889b-9bbeae9ab3f7",
+        "scryfallId": "713a28c0-0d12-4c62-bc91-59c2ddfc9ef8",
+        "name": "Crippling Fear",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a creature type. Creatures that aren't of the chosen type get -3/-3 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5495d133a8000373f907721f64c5255db877175bde0726668881d4caea9c3b68",
+      "card": {
+        "oracleId": "6ee71432-a44d-495e-86ea-d495d891c331",
+        "scryfallId": "e8fce06a-56f7-4d0c-b094-ff147fec8256",
+        "name": "Verdant Sun's Avatar",
+        "manaCost": "{5}{G}{G}",
+        "cmc": 7,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dinosaur Avatar",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur",
+          "Avatar"
+        ],
+        "oracleText": "Whenever this creature or another creature you control enters, you gain life equal to that creature's toughness.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "42bbb8e7081cdc80825470bbf856988d1a48e5a61a1e0006c4953a000aef9825",
+      "card": {
+        "oracleId": "09070db6-01f6-4a8a-b167-a7825e6959f4",
+        "scryfallId": "70fd0439-294b-454c-b2af-e814b85f4590",
+        "name": "Wolverine Riders",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Warrior"
+        ],
+        "oracleText": "At the beginning of each upkeep, create a 1/1 green Elf Warrior creature token.\nWhenever another Elf you control enters, you gain life equal to its toughness.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "14fe4f8b68b1a40e634c367681eae9572de20739f61b9068c600b2d7a547163b",
+      "card": {
+        "oracleId": "dbc9ea19-cf68-41d3-88a8-b5ab8df75c5a",
+        "scryfallId": "bba1650f-eddf-49a9-820e-489cb8d5b6fa",
+        "name": "Oswald Fiddlebender",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Gnome Artificer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Gnome",
+          "Artificer"
+        ],
+        "oracleText": "Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ba5fbedb5fa6995a5954b24b57aabe4da5100265879a099733b34bdbb029eefd",
+      "card": {
+        "oracleId": "42a3855d-25ab-45b3-9e5d-9a0f3da35a05",
+        "scryfallId": "8f8a8f14-bced-4388-b263-5e70431b191f",
+        "name": "Reshape",
+        "manaCost": "{X}{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice an artifact.\nSearch your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8752f1df7e31fce1a6baf2ffd0c17b989a7b4a5a23dc0918ffc237fbb2c8460",
+      "card": {
+        "oracleId": "1787ac2f-762d-4f3a-b7e5-12db6d3d470d",
+        "scryfallId": "0cf1ace1-b7f5-4bd9-a494-ee7cb6c1f854",
+        "name": "Repurposing Bay",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}, {T}, Sacrifice another artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eea4a231489ab0655d6902049aa6552f85ee0c8ec9557f81dcd1e88cc4c27d44",
+      "card": {
+        "oracleId": "0ea6d165-2c30-41a4-8829-6d0510afc03f",
+        "scryfallId": "84d1bcef-907c-4c3a-8b52-6e633fa19667",
+        "name": "And They Shall Know No Fear",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a creature type. Creatures you control of the chosen type get +1/+0 and gain indestructible until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f2531b66a05da8a84b6efdd98ee8817ca609e8ae3b5f19dbbe4cfd384f978d92",
+      "card": {
+        "oracleId": "044ea111-ce87-49ab-98f7-ae8447f48ac5",
+        "scryfallId": "6338942d-d650-4571-8ec6-4d658792c53e",
+        "name": "Reckoner's Bargain",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nYou gain life equal to the sacrificed permanent's mana value. Draw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "01931a95409d5fb7d6f52c9dd492080ca342f6e3831f90f47f696f1b15f8cde5",
+      "card": {
+        "oracleId": "1caa7fa2-a881-4a65-a87e-12a974520c83",
+        "scryfallId": "df9c275d-e8cc-40c2-8baf-7a0d154aa7cf",
+        "name": "Grim Servant",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Warlock"
+        ],
+        "oracleText": "Menace\nWhen this creature enters, search your library for a card with mana value less than or equal to your devotion to black, reveal it, put it into your hand, then shuffle. You lose 3 life. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2e462900711d1eedfe0dd908275c7ae83455f27d5e52f412737ec4ba3ab3b71a",
+      "card": {
+        "oracleId": "43b8456a-3333-4936-a09c-324327619c36",
+        "scryfallId": "6cd9d800-6d31-42e2-87d2-772db0ff95ed",
+        "name": "Fiend Artisan",
+        "manaCost": "{B/G}{B/G}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Creature — Nightmare",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare"
+        ],
+        "oracleText": "This creature gets +1/+1 for each creature card in your graveyard.\n{X}{B/G}, {T}, Sacrifice another creature: Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b373d7330850232101c8ece1ee7c233a2a30f3103f811fb753797054ebdb66f0",
+      "card": {
+        "oracleId": "2e7a9ea9-f76c-4c12-950f-c613fa16cfa8",
+        "scryfallId": "d24d441c-f37f-44fe-8a93-f5c89df807e4",
+        "name": "Captain Sisay",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "{T}: Search your library for a legendary card, reveal that card, put it into your hand, then shuffle.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1ca4bd4c00ebbe6064f1f997a2c3cb55be217207dd5374990500d221f5eecbb4",
+      "card": {
+        "oracleId": "e66b12ff-45da-46dc-9148-bd8ea9b7fde0",
+        "scryfallId": "d9e966cb-bb42-49d8-b351-114619b31497",
+        "name": "Angelic Chorus",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control enters, you gain life equal to its toughness.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9749e8ecd62066cbfe4b7e460249b7c24897786a2d136aa7d47d8860a377ce76",
+      "card": {
+        "oracleId": "26f39abe-ea0b-400d-b11c-03ee4cf50915",
+        "scryfallId": "8f4fe11d-c404-489a-b17f-34f33b1597e8",
+        "name": "Wargate",
+        "manaCost": "{X}{G}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for a permanent card with mana value X or less, put it onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cd37947364c5878ff49b02b5d23ca8bbea099b5f4cd7f27b4d35c85e29e457d",
+      "card": {
+        "oracleId": "4976f08c-6f8e-42e4-9584-f04793518ddb",
+        "scryfallId": "7e57e1d7-da1d-4a2b-867f-85b8331b7bbc",
+        "name": "Shield-Wall Sentinel",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "Defender\nWhen this creature enters, you may search your library for a creature card with defender, reveal it, put it into your hand, then shuffle.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8ac959d3c70640bbe9c8e367fa8430ffc7d826766390321095f8098e414f9ba",
+      "card": {
+        "oracleId": "30c4914e-4d9f-453d-bf5b-48ab8e0f2ba3",
+        "scryfallId": "26f7cf38-78cc-4139-9f2a-4dd0be7d9da8",
+        "name": "Mausoleum Secrets",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Undergrowth — Search your library for a black card with mana value less than or equal to the number of creature cards in your graveyard, reveal it, put it into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Undergrowth"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5b1522f96bc1151dd5ac1cf63c1089da7c320a6af702d960596a16f67839c2f6",
+      "card": {
+        "oracleId": "58b349ec-9987-4832-a8f3-8e92027ea75b",
+        "scryfallId": "9930d08d-5965-4c16-a84d-43c8ccf2ad0b",
+        "name": "Thalia's Lancers",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "First strike\nWhen this creature enters, you may search your library for a legendary card, reveal it, put it into your hand, then shuffle.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c138693435ee09886c24e1266c9365cb9afbb762b5eacf6d723f7b00638b7cec",
+      "card": {
+        "oracleId": "b543bfa2-0174-4dd8-9ee6-09b92fb44934",
+        "scryfallId": "84abfc59-10a7-4cb5-9cdd-81797116c810",
+        "name": "Prime Speaker Vannifar",
+        "manaCost": "{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elf Ooze Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Ooze",
+          "Wizard"
+        ],
+        "oracleText": "{T}, Sacrifice another creature: Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb6aa9f574d2474b3505f6b33e7dcc820994275045222b6886923aaed206ab09",
+      "card": {
+        "oracleId": "0848bb49-5758-41d6-a3e8-0c62e1768f52",
+        "scryfallId": "c0ea2fcd-f090-4545-a055-30d7980ad66f",
+        "name": "Treasure Mage",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "When this creature enters, you may search your library for an artifact card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4bb1c7f0ffaee7f762e991f7b6b29a08d500dc6bff1eb973a1e2ecf75f6f3a8a",
+      "card": {
+        "oracleId": "41c765a4-a9c9-4169-a9f1-74ededeb793c",
+        "scryfallId": "b6cf8b35-2a81-40fd-b383-becb81bef806",
+        "name": "Rocco, Cabaretti Caterer",
+        "manaCost": "{X}{R}{G}{W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elf Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "When Rocco enters, if you cast it, you may search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "40ddc338c5a1acb892841a74f5b6a64f0d6c00e760edcb5e540073716429e58d",
+      "card": {
+        "oracleId": "b5dce42a-a769-4d7d-b29e-8722f79d4092",
+        "scryfallId": "6f9f814b-8249-4e48-a05e-4c84060fe6fb",
+        "name": "Kindred Judgment",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a creature type. Destroy all creatures that aren't of the chosen type.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cbbea5991fc5b5d3560a959c44410d34d0e155ebd3a1d0fbe94cad21061e4443",
+      "card": {
+        "oracleId": "578ddb51-e128-43e5-a115-471f0cae1222",
+        "scryfallId": "0e209237-00f7-4bf0-8287-ccde02ce8e8d",
+        "name": "Star Charter",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Bat Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bat",
+          "Cleric"
+        ],
+        "oracleText": "Flying\nAt the beginning of your end step, if you gained or lost life this turn, look at the top four cards of your library. You may reveal a creature card with power 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b3ee8b6198e0d0e4002751935474879da537c99be08a75ddda595b0b84e3920",
+      "card": {
+        "oracleId": "2fb6f65f-a0fb-4d45-be1b-d6405e61d47a",
+        "scryfallId": "09fb3b1f-c3a0-4da4-9b29-eff81fc1d562",
+        "name": "Bosh, Iron Golem",
+        "manaCost": "{8}",
+        "cmc": 8,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Artifact Creature — Golem",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "Trample\n{3}{R}, Sacrifice an artifact: Bosh deals damage equal to the sacrificed artifact's mana value to any target.",
+        "power": "6",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f03656cd85182918217cb442df0f82f6fd7366bf2e8da34d5d1bbb83aa292860",
+      "card": {
+        "oracleId": "8d579f04-b494-41a1-ba7c-b9779f75b818",
+        "scryfallId": "2d3e6a6a-4a19-41e1-b29e-a8f19838efe3",
+        "name": "Fruit of the First Tree",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhen enchanted creature dies, you gain X life and draw X cards, where X is its toughness.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}
