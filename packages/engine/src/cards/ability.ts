@@ -135,6 +135,11 @@ export interface AlternativeCast {
    * battlefield to its owner's hand at the beginning of the next end step.
    */
   dashed?: true;
+  /**
+   * Evoke (CR 702.74a): the spell was cast for its evoke cost, so the permanent it becomes is
+   * sacrificed by its own "when this enters, if its evoke cost was paid" trigger.
+   */
+  evoked?: true;
 }
 
 export interface MdfcLandFace {
@@ -422,6 +427,9 @@ export const IMPLEMENTED_KEYWORDS = [
   'mountainwalk',
   'forestwalk',
   'nonbasic landwalk',
+  // Umbra armor (CR 702.89a): an Aura's destruction replacement for the permanent it enchants,
+  // applied in `replaceDestruction` and the state-based lethal-damage check.
+  'umbra armor',
 ] as const;
 export type KeywordAbility = (typeof IMPLEMENTED_KEYWORDS)[number];
 

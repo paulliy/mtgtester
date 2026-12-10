@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Hyena Umbra",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hyena-umbra-destroyed-instead",
+      "title": "Hyena Umbra: when the enchanted creature would be destroyed, the Aura is destroyed instead",
+      "clauses": [3],
+      "instructions": [
+        "On the opponent's turn, they cast Scenario Doom targeting your Scenario Bear enchanted with Hyena Umbra."
+      ],
+      "expectedOutcome": "Scenario Bear stays on the battlefield and Hyena Umbra goes to your graveyard instead.",
+      "turn": { "player": "P2" },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            { "card": "Hyena Umbra", "attachedTo": { "player": "P1", "card": "Scenario Bear" } }
+          ]
+        },
+        "P2": { "hand": ["Scenario Doom"], "battlefield": ["Swamp"] }
+      },
+      "script": [
+        { "player": "P2", "choose": "/^Cast Scenario Doom/", "targets": ["Scenario Bear"] }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Bear"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Hyena Umbra"] } },
+        { "event": { "type": "umbraArmorReplaced", "count": 1 } }
+      ]
+    },
+    {
+      "id": "hyena-umbra-lethal-damage",
+      "title": "Hyena Umbra: lethal damage is a destruction too, so the damage is removed and the Aura goes instead",
+      "clauses": [3],
+      "instructions": [
+        "On the opponent's turn, they cast Scenario Bolt on your Scenario Bear, a 3/3 with Hyena Umbra."
+      ],
+      "expectedOutcome": "The 3 damage would destroy the Bear; instead its damage is removed and Hyena Umbra goes to the graveyard, leaving a 2/2 Bear.",
+      "turn": { "player": "P2" },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            { "card": "Hyena Umbra", "attachedTo": { "player": "P1", "card": "Scenario Bear" } }
+          ]
+        },
+        "P2": { "hand": ["Scenario Bolt"], "battlefield": ["Mountain"] }
+      },
+      "script": [
+        { "player": "P2", "choose": "/^Cast Scenario Bolt/", "targets": ["Scenario Bear"] }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Bear"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Hyena Umbra"] } },
+        { "stats": { "card": "Scenario Bear", "power": 2, "toughness": 2 } }
+      ]
+    }
+  ]
+}

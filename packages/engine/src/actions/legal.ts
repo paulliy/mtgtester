@@ -1192,7 +1192,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             }
           }
           return spellHasConvoke(castingDef)
-            ? [...manaSourcesFor(castCtx, player.id), ...convokeSourcesFor(castCtx, player.id)]
+            ? [
+                ...manaSourcesFor(castCtx, player.id),
+                ...convokeSourcesFor(castCtx, player.id, castingDef, obj.cardId),
+              ]
             : manaSourcesFor(castCtx, player.id);
         })();
         if (castSources === null) return;
@@ -1755,7 +1758,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               [...spellAdditionalCosts, ...(alt.costs ?? [])],
               def,
               { alternativeCast: alt.kind, altIndex: index },
-              alt.dashed === true ? ' (dash)' : ' (alternate cost)',
+              alt.dashed === true
+                ? ' (dash)'
+                : alt.evoked === true
+                  ? ' (evoke)'
+                  : ' (alternate cost)',
               0,
               instantSpeed || alt.instantTiming === true,
             );

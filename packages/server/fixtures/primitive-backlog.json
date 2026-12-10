@@ -228,50 +228,6 @@
     },
     {
       "rank": 4,
-      "feature": "Alternative-cost keyword mechanics",
-      "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 348478,
-      "slotShare": 0.00041449,
-      "xmageKnown": 4,
-      "members": [
-        {
-          "name": "Mulldrifter",
-          "rank": 599,
-          "decks": 230475,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Evoke's sacrifice when it enters has no flag or op tied to an evoked cast, so the alternative cost cannot say the creature is sacrificed on entry."
-        },
-        {
-          "name": "Germination Practicum",
-          "rank": 2947,
-          "decks": 56369,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "Paradigm needs the resolved spell exiled and then copied from exile for free at each first main phase; the only paradigm op (capstoneParadigm) is hardwired to the Improvisation Capstone's mana-value exile step, so it cannot express this card's behavior exactly."
-        },
-        {
-          "name": "Decorum Dissertation",
-          "rank": 3116,
-          "decks": 53136,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Paradigm is modeled only by capstoneParadigm, which requires a minimum mana value exile rule this card does not have."
-        },
-        {
-          "name": "Swarm, Being of Bees",
-          "rank": 12190,
-          "decks": 8498,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Mayhem (casting from the graveyard for {B} only if discarded this turn) has no alternative-cast condition in the schema; discarded-this-turn exists only for opponents."
-        }
-      ]
-    },
-    {
-      "rank": 5,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 10,
@@ -363,7 +319,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Win/lose-game effects and static",
       "description": "Add 'you win the game' effect and can't-lose/can't-win static.",
       "cards": 2,
@@ -391,7 +347,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 5,
@@ -443,7 +399,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 6,
@@ -503,7 +459,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Another player's optional choice on resolution",
       "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
       "cards": 4,
@@ -547,7 +503,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -592,7 +548,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 6,
@@ -653,7 +609,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 6,
@@ -713,7 +669,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 2,
@@ -741,7 +697,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 2,
@@ -769,7 +725,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 3,
@@ -805,7 +761,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 5,
@@ -853,6 +809,42 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no value counting the cards chosen in a variable-count graveyard slot, so 'create that many' Plant Warrior tokens cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "feature": "Alternative-cost keyword mechanics",
+      "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 118003,
+      "slotShare": 0.00014036,
+      "xmageKnown": 3,
+      "members": [
+        {
+          "name": "Germination Practicum",
+          "rank": 2947,
+          "decks": 56369,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "Paradigm needs the resolved spell exiled and then copied from exile for free at each first main phase; the only paradigm op (capstoneParadigm) is hardwired to the Improvisation Capstone's mana-value exile step, so it cannot express this card's behavior exactly."
+        },
+        {
+          "name": "Decorum Dissertation",
+          "rank": 3116,
+          "decks": 53136,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Paradigm is modeled only by capstoneParadigm, which requires a minimum mana value exile rule this card does not have."
+        },
+        {
+          "name": "Swarm, Being of Bees",
+          "rank": 12190,
+          "decks": 8498,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Mayhem (casting from the graveyard for {B} only if discarded this turn) has no alternative-cast condition in the schema; discarded-this-turn exists only for opponents."
         }
       ]
     },
@@ -2292,6 +2284,10 @@
     },
     {
       "name": "Mist Dancer",
+      "by": "modeled"
+    },
+    {
+      "name": "Mulldrifter",
       "by": "modeled"
     },
     {

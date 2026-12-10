@@ -220,6 +220,8 @@ export interface EngineObject extends GameObject {
   isCommander: boolean;
   /** This object entered the stack/battlefield through an Escape alternative cost. */
   escaped?: boolean;
+  /** This object entered the stack/battlefield through its Evoke cost (CR 702.74a). */
+  evoked?: boolean;
 }
 
 /**
@@ -641,6 +643,8 @@ export interface EngineStackObject extends StackObject {
   escaped?: boolean;
   /** This spell was announced for its Dash cost (CR 702.109a). */
   dashed?: boolean;
+  /** This spell was announced for its Evoke cost (CR 702.74a). */
+  evoked?: boolean;
 }
 
 export interface EngineEmblem {

@@ -34,7 +34,8 @@ import { targetingSourceFields } from '../targets/context';
 import { expandPerPlayerTargets } from '../targets/per-player';
 import { breakYieldsForStop } from '../turn/stops';
 import {
-  consumeRegenerationShield,
+  replaceDestruction,
+  umbraArmorAurasOf,
   controlledBy,
   enchantAllows,
   moveObject,
@@ -341,9 +342,11 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
       found = pass.found;
       break;
     }
-    consumeRegenerationShield(ctx, s.battlefield[regenerate]!);
+    const replaced = s.battlefield[regenerate]!;
+    yield* replaceDestruction(ctx, replaced, false, 'sba');
     acted = true;
-    start = regenerate + 1;
+    // Umbra armor destroys an Aura instead, which can shift the permanents before this one.
+    start = s.battlefield.indexOf(replaced) + 1;
   }
   if (dying.length > 0) {
     yield* movePermanentsToGraveyard(ctx, dying);
@@ -481,10 +484,11 @@ function scanLethal(ctx: GameContext, start: number): LethalScan {
         (perm.damageMarked >= chars.toughness || perm.damagedByDeathtouch) &&
         !chars.keywords.includes('indestructible')
       ) {
-        // `consumeRegenerationShield` replaces the destruction exactly when a shield is left. A
-        // shield counter does not: it replaces only destruction "as the result of an effect"
-        // (CR 122.1c), and this is a state-based action.
-        if (perm.regenerationShields > 0) return { dying, regenerate: index };
+        // A regeneration shield or an Aura with umbra armor (CR 702.89a) replaces this
+        // destruction. A shield counter does not: it replaces only destruction "as the result
+        // of an effect" (CR 122.1c), and this is a state-based action.
+        if (perm.regenerationShields > 0 || umbraArmorAurasOf(ctx, perm).length > 0)
+          return { dying, regenerate: index };
         dying.push({ kind: 'creature', perm, reason: 'lethalDamage' });
         continue;
       }
