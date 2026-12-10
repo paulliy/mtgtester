@@ -235,6 +235,36 @@ describe('the sacrificed creature and bite damage', () => {
     ]);
   });
 
+  it("sacrifice-cost-power-tokens — Ghoulcaller Gisa makes one Zombie per point of the other creature's power", () => {
+    const ctx = pod('sacrificed-gisa');
+    spawn(ctx, 'P1', oracle({ name: 'Gisa Swamp', typeLine: 'Land', oracleText: '{T}: Add {B}.' }));
+    const gisa = spawn(ctx, 'P1', pinned('Ghoulcaller Gisa'));
+    const ogre = spawn(ctx, 'P1', creature('Gisa Ogre', 3, 3));
+    activate(ctx, gisa.id, new Map());
+    // Gisa itself is never a candidate ("another creature"), so the Ogre is the forced choice.
+    expect(ctx.state.battlefield.some((perm) => perm.id === ogre.id)).toBe(false);
+    expect(ctx.state.battlefield.some((perm) => perm.id === gisa.id)).toBe(true);
+    pumpStrict(resolveTopOfStack(ctx));
+    expect(ctx.state.battlefield.filter((perm) => perm.name === 'Zombie')).toHaveLength(3);
+  });
+
+  it('sacrifice-cost-power-self — Disciple of Griselbrand may sacrifice itself and gains its last known toughness', () => {
+    const ctx = pod('sacrificed-disciple');
+    spawn(
+      ctx,
+      'P1',
+      oracle({ name: 'Disciple Plains', typeLine: 'Land', oracleText: '{T}: Add {W}.' }),
+    );
+    const disciple = spawn(ctx, 'P1', pinned('Disciple of Griselbrand'));
+    counters(disciple, 2);
+    spawn(ctx, 'P1', creature('Disciple Rat', 1, 1));
+    activate(ctx, disciple.id, new Map(), 'Sacrifice Disciple of Griselbrand');
+    expect(ctx.state.battlefield.some((perm) => perm.id === disciple.id)).toBe(false);
+    pumpStrict(resolveTopOfStack(ctx));
+    // A 1/1 with two +1/+1 counters when it was sacrificed: 3 life.
+    expect(playerById(ctx, 'P1').life).toBe(43);
+  });
+
   it("sacrifice-cost-power-spell — Fling deals the sacrificed creature's power, and a copy deals it too", () => {
     const ctx = pod('sacrificed-fling');
     mountains(ctx, 2);
