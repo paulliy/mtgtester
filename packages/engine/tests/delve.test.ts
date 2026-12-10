@@ -13,9 +13,19 @@ import { interpretCard } from '../src/cards/interpret';
 import { addMana } from '../src/mana/pool';
 import { playerById } from '../src/state/objects';
 import { createGame } from '../src/state/game';
-import type { EngineCardObject, GameContext } from '../src/state/types';
+import type { EngineCardObject, EnginePermanent, GameContext } from '../src/state/types';
 import { runPrioritySequence } from '../src/turn/priority';
-import { conjure, copies, gameConfig, keywordCreature, oracle, pump, pumpStrict } from './fixtures';
+import {
+  conjure,
+  copies,
+  gameConfig,
+  island,
+  keywordCreature,
+  oracle,
+  pump,
+  pumpStrict,
+  spawn,
+} from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/delve-oracle.json', import.meta.url), 'utf8'),
@@ -57,6 +67,25 @@ const castOption = (ctx: GameContext, card: EngineCardObject) =>
   });
 function fillGraveyard(ctx: GameContext, n: number): EngineCardObject[] {
   return Array.from({ length: n }, () => conjure(ctx, 'P1', filler(), 'graveyard'));
+}
+
+/** P1 controls an Exotic Orchard and P2 an Island, so the Orchard can make {U}. */
+function orchardBoard(ctx: GameContext): EnginePermanent {
+  const orchard = spawn(
+    ctx,
+    'P1',
+    oracle({
+      name: 'Exotic Orchard',
+      typeLine: 'Land',
+      manaCost: null,
+      cmc: 0,
+      power: null,
+      toughness: null,
+      oracleText: '{T}: Add one mana of any color that a land an opponent controls could produce.',
+    }),
+  );
+  spawn(ctx, 'P2', island());
+  return orchard;
 }
 
 function castAndResolve(ctx: GameContext, card: EngineCardObject): void {
@@ -128,6 +157,34 @@ describe('delve', () => {
     fillGraveyard(ctx, 3);
     addMana(p1(ctx), [{ symbol: 'U' }]);
     expect(castOption(ctx, cruise)).toBeUndefined();
+  });
+
+  it('delve-stateful-planner — an Exotic Orchard on the board does not switch delve off', () => {
+    // A variable-production source routes the payment through the stateful planner; its final
+    // payment must still offer the graveyard cards.
+    const ctx = pod('delve-stateful');
+    const orchard = orchardBoard(ctx);
+    const cruise = conjure(ctx, 'P1', treasureCruise, 'hand');
+    fillGraveyard(ctx, 7);
+    addMana(p1(ctx), [{ symbol: 'U' }]);
+    castAndResolve(ctx, cruise);
+    // The {7} is paid by graveyard cards, plus the Orchard if the payer chose to tap it.
+    expect(ctx.state.exile.length + (orchard.tapped ? 1 : 0)).toBe(7);
+    expect(ctx.state.exile.length).toBeGreaterThanOrEqual(6);
+    expect(p1(ctx).graveyard.map((card) => card.cardId)).toContain(cruise.cardId);
+    expect(p1(ctx).graveyard).toHaveLength(1 + 7 - ctx.state.exile.length);
+    expect(p1(ctx).manaEntries).toHaveLength(0);
+  });
+
+  it('delve-stateful-with-orchard-mana — the Orchard makes the {U} and seven cards pay {7}', () => {
+    const ctx = pod('delve-stateful-tap');
+    const orchard = orchardBoard(ctx);
+    const cruise = conjure(ctx, 'P1', treasureCruise, 'hand');
+    fillGraveyard(ctx, 7);
+    castAndResolve(ctx, cruise);
+    expect(ctx.state.exile).toHaveLength(7);
+    expect(orchard.tapped).toBe(true);
+    expect(p1(ctx).graveyard.map((card) => card.cardId)).toEqual([cruise.cardId]);
   });
 
   it('delve-only-delve-spells — a spell without delve cannot use graveyard cards', () => {
