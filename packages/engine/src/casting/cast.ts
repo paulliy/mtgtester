@@ -1019,7 +1019,7 @@ function* proposeCast(
   // just chosen (CR 601.2c before 601.2f), as `computePriorityOptions` offered it.
   const targeted =
     (abilityDef.spellAbility?.targets.length ?? 0) > 0
-      ? targetedCostReductionFor(ctx, player.id)
+      ? targetedCostReductionFor(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
       : [];
   const slot = payload.targetReductionSlot;
   if (slot !== undefined && slot >= 0 && ability.targets[slot]?.count === undefined) {

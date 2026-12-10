@@ -741,7 +741,48 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
   if (orTypes !== null) {
     return anyOf(ofType(titleCase(orTypes[1] as string)), ofType(titleCase(orTypes[2] as string)));
   }
-  return parseTriggerSubject(noun, card);
+  return parseTriggerSubject(noun, card) ?? parseCompoundSpellFilter(phrase, noun, card);
+}
+
+/**
+ * Spell filters no single noun covers, tried only after every other reading failed so a filter
+ * that already parsed keeps its selector: "Goblin spells and Rogue spells" / "green spells and
+ * blue spells" (Frogtosser Banneret, Sunscape Familiar) and "Aura and Equipment spells" (Danitha
+ * Capashen) are either side; "black creature spells" (Bontu's Monument) is a color on a type;
+ * "creature spells with flying" (Warden of Evos Isle) reads the spell's printed keywords.
+ */
+function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard): Selector | null {
+  const keyword = phrase.match(/^(.+ spells?) with ([a-z ]+)$/);
+  if (keyword !== null && KEYWORD_SET.has(keyword[2] as string)) {
+    const base = parseSpellFilter(keyword[1] as string, card);
+    if (base === null) return null;
+    return base === ANY_SPELL
+      ? withKeyword(keyword[2] as string)
+      : allOf(base, withKeyword(keyword[2] as string));
+  }
+  // "and" joins two plural groups ("Aura and Equipment spells"); a singular "a red and green
+  // spell" would instead be one spell with both, so only "or" is read there.
+  const joiner = /\bspells$/.test(phrase) ? '(?:and|or)' : 'or';
+  const either =
+    noun.match(new RegExp(`^(.+?) spells ${joiner} (.+)$`)) ??
+    noun.match(new RegExp(`^([a-z]+) ${joiner} ([a-z]+)$`));
+  if (either !== null) {
+    // "Equipment" is an artifact subtype no tribe-word reading knows (CR 205.3g).
+    const side = (word: string): Selector | null =>
+      word === 'equipment' ? ofSubtype('Equipment') : parseSpellFilter(`${word} spells`, card);
+    const left = side(either[1] as string);
+    const right = side(either[2] as string);
+    if (left === null || right === null || left === ANY_SPELL || right === ANY_SPELL) return null;
+    return anyOf(left, right);
+  }
+  const colored = noun.match(/^([a-z]+) (.+)$/);
+  const color = colored === null ? undefined : COLOR_WORDS[colored[1] as string];
+  if (colored !== null && color !== undefined) {
+    const rest = parseSpellFilter(`${colored[2] as string} spells`, card);
+    if (rest === null || rest === ANY_SPELL) return null;
+    return allOf(ofColor(color as Color), rest);
+  }
+  return null;
 }
 
 export function parseTargetNoun(noun: string): TargetKind | null {

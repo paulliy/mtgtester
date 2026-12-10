@@ -13,7 +13,9 @@ type Helpers = {
  * life gained this turn, variable-count "up to N target" spells and abilities, shield counters,
  * mass subjects, two-tribe subjects, cast-from-hand and raid conditions, and the turn-history
  * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying,
- * the sacrificed creature's power, and a creature dealing damage equal to its power).
+ * the sacrificed creature's power, a creature dealing damage equal to its power, conditional and
+ * target-dependent self cost reductions, party counts, compound reducer filters, an ability's own
+ * activation discount, and combat damage to a player or planeswalker).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -30,6 +32,16 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   const tapBadge = (page: Page, seat: string, name: string): Locator =>
     permanent(page, seat, name).locator('.tap-badge');
   const gameOver = (page: Page): Locator => logLine(page, /game over/);
+  /** How many tapped copies of `name` `seat` controls, counting a stacked tile's badge. */
+  async function tappedCopies(page: Page, seat: string, name: string): Promise<number> {
+    const tiles = permanent(page, seat, name).filter({ has: page.locator('.tap-badge') });
+    let total = 0;
+    for (let i = 0; i < (await tiles.count()); i++) {
+      const badge = await tiles.nth(i).locator('.stack-count-badge').allInnerTexts();
+      total += badge.length > 0 ? Number(badge[0]!.replace(/\D/g, '')) : 1;
+    }
+    return total;
+  }
   /** The decision-panel button `verb` for the option about the card named `card`. */
   const cardChoice = (page: Page, card: string, verb: string): Locator =>
     page
@@ -664,6 +676,89 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       ]);
       await passUntil(page, gameOver(page));
       await expect(tapBadge(page, 'P2', 'Scenario Wolf')).toHaveCount(0);
+    },
+    'into-the-story-reduced-by-opponent-graveyard': async (page) => {
+      await cast(page, 'Into the Story', /Into the Story[^]*resolves/);
+      await expect(hand(page, 'Plains')).toHaveCount(4);
+      await expect.poll(() => tappedCopies(page, 'P1', 'Island')).toBe(4);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Into the Story')).toHaveCount(1);
+    },
+    'into-the-story-full-cost-with-six': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Into the Story')).toBeVisible();
+      await expect(hand(page, 'Into the Story')).not.toHaveClass(/actionable/);
+    },
+    'luminous-rebuke-tapped-target-reduced': async (page) => {
+      await castAt(page, 'Luminous Rebuke', ['P2', 'Scenario Bear'], /Luminous Rebuke[^]*resolves/);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect.poll(() => tappedCopies(page, 'P1', 'Plains')).toBe(2);
+    },
+    'luminous-rebuke-untapped-target-full-cost': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Luminous Rebuke')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'bontus-monument-black-creature-reduced': async (page) => {
+      await cast(page, 'Scenario Zombie', /Scenario Zombie[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Scenario Zombie')).toHaveCount(1);
+      await expect(life(page, 'P2')).toHaveText('39');
+      await expect(life(page, 'P1')).toHaveText('41');
+    },
+    'bontus-monument-white-creature-full-cost': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Soldier')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'diary-of-dreams-page-counters-reduce': async (page) => {
+      await activateOnly(page, 'Diary of Dreams');
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(tapBadge(page, 'P1', 'Diary of Dreams')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+    },
+    'diary-of-dreams-casting-adds-page': async (page) => {
+      await cast(page, 'Scenario Insight', /Scenario Insight[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Diary of Dreams').locator('.counters')).toContainText(
+        /page.*4/i,
+      );
+      await expect(permanent(page, 'P1', 'Diary of Dreams')).not.toHaveClass(/actionable/);
+    },
+    'grateful-apparition-hits-planeswalker': async (page) => {
+      await attack(page, [['Grateful Apparition', 'Scenario Walker']]);
+      // The proliferate choice opens from the planeswalker itself.
+      const walker = permanent(page, 'P2', 'Scenario Walker').and(actionable(page));
+      await passStackUntil(page, walker);
+      await expect(permanent(page, 'P2', 'Scenario Walker')).toContainText('loyalty×4');
+      await walker.click();
+      await page
+        .locator('.source-actions .source-action-row button')
+        .filter({ hasText: /^Proliferate/ })
+        .click();
+      await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+      await passUntil(
+        page,
+        permanent(page, 'P2', 'Scenario Walker').filter({ hasText: 'loyalty×5' }),
+      );
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'grateful-apparition-blocked-no-trigger': async (page) => {
+      await attack(page, [['Grateful Apparition', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(logLine(page, /proliferate/i)).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Walker')).toContainText('loyalty×5');
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'deadly-alliance-party-of-two': async (page) => {
+      await castAt(page, 'Deadly Alliance', ['P2', 'Scenario Bear'], /Deadly Alliance[^]*resolves/);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect.poll(() => tappedCopies(page, 'P1', 'Swamp')).toBe(3);
+    },
+    'deadly-alliance-no-party': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Deadly Alliance')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
     },
   };
 }

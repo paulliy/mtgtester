@@ -2402,6 +2402,13 @@ function parseBlockRestrictionLine(
   return { statics, rules: [{ kind: 'blockRestriction', attackers, notBy }] };
 }
 
+/** "tapped creature" (Luminous Rebuke's "if it targets a tapped creature"): the noun, tapped. */
+function parseTappedTargetNoun(noun: string, card: OracleCard): Selector | null {
+  const m = noun.match(/^tapped (.+)$/);
+  const selector = m === null ? null : parseSubject(m[1] as string, card);
+  return selector === null ? null : allOf(selector, { kind: 'tapped' });
+}
+
 function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | null {
   {
     const parsed =
@@ -2462,9 +2469,45 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     // "This spell costs {1} less to cast if you control a Wizard." (Wizard's Retort), or "if you
     // gained life this turn" (Mortality Spear): checked as
     // the total cost is determined (CR 601.2f), like Bolt Bend's override.
-    const ifControl = lower.match(/^(?:this spell|~) costs \{(\d+)\} less to cast if (.+)$/);
+    // "This spell costs {2} less to cast if it targets a blue spell." (Mystical Dispute), "…if
+    // it targets a legendary creature" (Price of Fame): priced against the targets chosen
+    // (CR 601.2c before 601.2f), like Killian's reduction, but for this spell only.
+    {
+      const targeted = lower.match(
+        /^(?:this spell|~) costs \{(\d+)\} less to cast if it targets (?:an? )?(.+)$/,
+      );
+      if (targeted !== null) {
+        const noun = targeted[2] as string;
+        const targetFilter = /\bspells?$/.test(noun)
+          ? parseSpellFilter(noun, card)
+          : (parseSubject(noun, card) ?? parseTappedTargetNoun(noun, card));
+        if (targetFilter !== null && targetFilter !== ANY_SPELL) {
+          return [
+            {
+              kind: 'costReduction',
+              amount: constant(Number(targeted[1])),
+              selfOnly: true,
+              targetFilter,
+            },
+          ];
+        }
+        return null;
+      }
+    }
+    // "as long as you've drawn two or more cards this turn" (Gwaihir) reads the same way.
+    const ifControl = lower.match(
+      /^(?:this spell|~) costs \{(\d+)\} less to cast (?:if|as long as) (.+)$/,
+    );
     if (ifControl !== null) {
-      const condition = parseConditionClause(ifControl[2] as string, card);
+      // "if you've cast another spell this turn" (Focus the Mind): the cost is determined before
+      // this spell's own cast is tallied (CR 601.2f, the tally grows as casting completes), so
+      // "another" is any spell already counted. Read here only: in a cast trigger's
+      // intervening-if the triggering spell is already counted, so the shared clause parser
+      // must not learn this phrase with this meaning.
+      const condition =
+        ifControl[2] === "you've cast another spell this turn"
+          ? ({ kind: 'castSpellThisTurn', category: 'any', cmp: '>=', n: 1 } as const)
+          : parseConditionClause(ifControl[2] as string, card);
       if (condition !== null) {
         return [
           {
@@ -2631,7 +2674,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     // The optional " of the chosen type" trails "you cast" rather than the subject
     // (Herald's Horn: "Creature spells you cast of the chosen type cost {1} less to cast").
     const m = lower.match(
-      /^(.+ spells?) you cast( of the chosen type)? cost \{(\d+)\} less to cast$/,
+      /^(.+ spells?(?: with [a-z]+)?) you cast( of the chosen type)? cost \{(\d+)\} less to cast$/,
     );
     if (m) {
       const parsed = parseSpellFilter(m[1] as string, card);
@@ -4666,11 +4709,33 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     //      the Equipment to target creature you control. Printed as a keyword with a cost, so
     //      it never reaches the generic activated-ability parse.
     {
-      const m = lower.match(/^equip ((?:\{[^}]+\})+)$/);
-      if (m) {
+      // "Equip {3}. This ability costs {1} less to activate for each other Equipment you
+      // control." (Plate Armor): the discount belongs to this equip ability alone.
+      const m = lower.match(
+        /^equip ((?:\{[^}]+\})+)(?:\. this ability costs \{(\d+)\} less to activate for each ([^.]+?)\.?)?$/,
+      );
+      const equipDiscountCount =
+        m?.[3] === undefined
+          ? undefined
+          : (() => {
+              const selector = parseSubject(m[3] as string, card);
+              return selector !== null
+                ? ({ kind: 'countPermanents', selector, scope: 'you' } as Value)
+                : parseForEachCount(m[3] as string, card);
+            })();
+      if (m && equipDiscountCount !== null) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null) {
+          const per = Number(m[2] ?? 1);
           activatedAbilities.push({
+            ...(equipDiscountCount === undefined
+              ? {}
+              : {
+                  costReduction:
+                    per === 1
+                      ? equipDiscountCount
+                      : ({ kind: 'times', of: equipDiscountCount, n: per } as Value),
+                }),
             costs: [{ kind: 'mana', cost: cost.cost }],
             timing: 'sorcery',
             ability: {
@@ -5047,23 +5112,28 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (activatedEnd > lineIndex) activatedText = blockLines.join(String.fromCharCode(10));
       }
       // "This ability costs {1} less to activate for each legendary creature you control."
-      // (Boseiju, Otawara) - a scaling ACTIVATION discount printed as the ability's last
-      // sentence. Stripped here rather than inside `parseActivatedLine`, because it is a
-      // card-level `RuleStatic`, not part of the ability it trails.
-      let activationDiscount: RuleStatic | null = null;
+      // (Boseiju, Otawara, Sanctum of Tranquil Light) - a scaling ACTIVATION discount printed as
+      // the ability's last sentence, possibly followed by "Activate only as a sorcery." (Quest
+      // for the Necropolis). It reduces THIS ability only (CR 602.2b, 601.2f), so it is stripped
+      // here and attached to the parsed ability rather than read by `parseActivatedLine`.
+      let activationDiscount: Value | null = null;
       const discount = activatedText.match(
-        /^([\s\S]+?)\. this ability costs \{(\d+)\} less to activate for each (.+?)\.?$/i,
+        /^([\s\S]+?)\. this ability costs \{(\d+)\} less to activate for each ([^.]+?)\.?(?: (activate only [^.]+\.?))?$/i,
       );
       if (discount !== null) {
-        const selector = parseSubject((discount[3] as string).toLowerCase(), card);
-        if (selector !== null) {
-          activationDiscount = {
-            kind: 'costReduction',
-            appliesTo: 'activate',
-            selfOnly: true,
-            amount: { kind: 'countPermanents', selector, scope: 'you' },
-          };
-          activatedText = discount[1] as string;
+        const noun = (discount[3] as string).toLowerCase();
+        const selector = parseSubject(noun, card);
+        const count: Value | null =
+          selector !== null
+            ? { kind: 'countPermanents', selector, scope: 'you' }
+            : parseForEachCount(noun, card);
+        const per = Number(discount[2]);
+        if (count !== null && per > 0) {
+          activationDiscount = per === 1 ? count : { kind: 'times', of: count, n: per };
+          activatedText =
+            discount[4] === undefined
+              ? (discount[1] as string)
+              : `${discount[1] as string}. ${discount[4] as string}`;
         }
       }
       const activated = parseActivatedLine(activatedText, card);
@@ -5075,8 +5145,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           activated.oncePerTurn = true;
           activated.boast = true;
         }
+        if (activationDiscount !== null) activated.costReduction = activationDiscount;
         activatedAbilities.push(activated);
-        if (activationDiscount !== null) ruleStatics.push(activationDiscount);
         lineIndex = activatedEnd;
         continue;
       }

@@ -316,6 +316,11 @@ export type Value =
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
   | { kind: 'attackingCreatures' }
   | { kind: 'spellsCastThisTurn' }
+  /**
+   * "the number of creatures in your party" (CR 700.8): the most creatures you control that can
+   * fill distinct Cleric, Rogue, Warrior and Wizard slots, one creature to a slot (0 to 4).
+   */
+  | { kind: 'partySize' }
   | { kind: 'countersOnTriggerObject'; counter: string };
 
 export const constant = (n: number): Value => ({ kind: 'const', n });
@@ -405,6 +410,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
+    case 'partySize':
     case 'manaValueOfOtherSpellsCastThisTurn':
     case 'countersOnTriggerObject':
       return true;
@@ -540,6 +546,7 @@ export function needsScope(value: Value): boolean {
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
+    case 'partySize':
     case 'manaValueOfOtherSpellsCastThisTurn':
     case 'countersOnTriggerObject':
       return true;
@@ -766,6 +773,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
+    case 'partySize':
     case 'manaValueOfOtherSpellsCastThisTurn':
     case 'countersOnTriggerObject':
       throw new Error(

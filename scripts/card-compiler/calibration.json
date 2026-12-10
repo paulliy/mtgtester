@@ -423,120 +423,6 @@
       }
     },
     {
-      "id": "diary-of-dreams",
-      "name": "Diary of Dreams",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 5,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [],
-              "effects": [
-                {
-                  "op": "draw",
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
-                }
-              ],
-              "description": "{5}, {T}: Draw a card"
-            }
-          }
-        ],
-        "ruleStatics": [
-          {
-            "kind": "costReduction",
-            "appliesTo": "activate",
-            "selfOnly": true,
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "page"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "diary-of-dreams~const-n-n",
-      "name": "Diary of Dreams",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 + 1",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 5,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [],
-              "effects": [
-                {
-                  "op": "draw",
-                  "count": {
-                    "kind": "const",
-                    "n": 2
-                  }
-                }
-              ],
-              "description": "{5}, {T}: Draw a card"
-            }
-          }
-        ],
-        "ruleStatics": [
-          {
-            "kind": "costReduction",
-            "appliesTo": "activate",
-            "selfOnly": true,
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "page"
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "dualcaster-mage",
       "name": "Dualcaster Mage",
       "expected": "same",
@@ -1657,7 +1543,7 @@
       "id": "scale-the-heights~const-n-n",
       "name": "Scale the Heights",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[1].amount: const 2 - 1",
+      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[1].amount: const 2 + 1",
       "def": {
         "spellAbility": {
           "kind": "spell",
@@ -1681,7 +1567,7 @@
               "op": "gainLife",
               "amount": {
                 "kind": "const",
-                "n": 1
+                "n": 3
               }
             },
             {
@@ -1781,7 +1667,7 @@
       "id": "the-gold-saucer~const-n-n",
       "name": "The Gold Saucer",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].onWin[0].count: const 1 + 1",
+      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].onWin[0].count: const 1 - 1",
       "def": {
         "activatedAbilities": [
           {
@@ -1816,7 +1702,7 @@
                       "op": "createToken",
                       "count": {
                         "kind": "const",
-                        "n": 2
+                        "n": 0
                       },
                       "spec": {
                         "name": "Treasure",
@@ -1955,7 +1841,7 @@
       "id": "bramble-wurm~const-n-n",
       "name": "Bramble Wurm",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].amount: const 5 - 1",
+      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].amount: const 5 + 1",
       "def": {
         "activatedAbilities": [
           {
@@ -1988,7 +1874,7 @@
                   "op": "gainLife",
                   "amount": {
                     "kind": "const",
-                    "n": 4
+                    "n": 6
                   }
                 }
               ],

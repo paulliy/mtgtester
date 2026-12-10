@@ -216,6 +216,7 @@ const valueShapes = {
   tappedCreaturesControlledByTarget: { target: reference },
   attackingCreatures: {},
   spellsCastThisTurn: {},
+  partySize: {},
   manaValueOfOtherSpellsCastThisTurn: {},
   countersOnTriggerObject: { counter: text },
 } satisfies Shapes<Value>;
@@ -231,6 +232,14 @@ const conditionShapes = {
   controlsLandsWithSameName: { n: finite },
   opponentCount: { cmp: oneOf('>=', '<='), n: finite },
   anyPlayerLifeAtMost: { n: finite },
+  anOpponentControls: { selector: selector, cmp: oneOf('>=', '<=', '=='), n: finite },
+  playerStat: {
+    who: oneOf('you', 'anOpponent'),
+    stat: oneOf('cardsInGraveyard', 'poisonCounters', 'cardsDrawnThisTurn', 'spellsCastThisTurn'),
+    cmp: oneOf('>=', '<=', '=='),
+    n: finite,
+  },
+  anyPlayerLifeAtMostHalfStarting: {},
   mayPayLife: { n: finite },
   mayPayMana: { cost: mana },
   mayRevealCardFromHand: { subtypes: arrayOf(text) },
