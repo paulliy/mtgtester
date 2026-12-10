@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Life from the Loam",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Rock",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "life-from-the-loam-dredges-instead-of-drawing",
+      "title": "Life from the Loam: dredge 3 replaces a draw with milling three and returning it to hand",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Insight with Life from the Loam in your graveyard, and dredge instead of drawing."
+      ],
+      "expectedOutcome": "You mill the top three cards of your library and Life from the Loam returns to your hand; no card is drawn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Island"],
+          "graveyard": ["Life from the Loam"],
+          "libraryTop": ["Scenario Rock", "Scenario Rock", "Scenario Rock"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Insight/" },
+        { "player": "P1", "choose": "/^Dredge 3/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Life from the Loam"] } },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Rock", "Scenario Rock", "Scenario Rock", "Scenario Insight"]
+          }
+        },
+        { "event": { "type": "draw", "count": 0 } },
+        { "event": { "type": "mill", "count": 3 } }
+      ]
+    },
+    {
+      "id": "life-from-the-loam-decline-draws",
+      "title": "Life from the Loam: dredge is optional; declining draws the top card",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Insight with Life from the Loam in your graveyard, and choose to draw."
+      ],
+      "expectedOutcome": "You draw the top card of your library; Life from the Loam stays in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Island"],
+          "graveyard": ["Life from the Loam"],
+          "libraryTop": ["Scenario Rock", "Scenario Rock", "Scenario Rock"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Insight/" },
+        { "player": "P1", "choose": "Draw a card" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Scenario Rock"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Life from the Loam"] } },
+        { "event": { "type": "draw", "count": 1 } }
+      ]
+    }
+  ]
+}

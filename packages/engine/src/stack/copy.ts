@@ -123,6 +123,9 @@ export function queueReplicateCopy(
     ...((original?.announcedX ?? spell.announcedX) !== undefined
       ? { announcedX: original?.announcedX ?? spell.announcedX }
       : {}),
+    // An evoked spell's copy is evoked too: the alternative cost is a choice made while casting,
+    // which a copy keeps (CR 707.10), so its permanent is sacrificed as it enters (CR 702.74a).
+    ...(original?.evoked === true ? { evoked: true } : {}),
     // The gift promise is a choice made while casting, which a copy keeps (CR 707.10).
     ...((original?.giftRecipientId ?? spell.giftRecipientId) !== undefined
       ? { giftRecipientId: original?.giftRecipientId ?? spell.giftRecipientId }

@@ -257,6 +257,12 @@ export interface ManaSource {
    */
   convoke?: true;
   /**
+   * Delve (CR 702.66a): a card in the caster's graveyard, exiled to pay for {1}. Always also
+   * `convoke`, so the solver treats its {C} as payment that pays only a generic pip, and the
+   * payment exiles the card instead of tapping anything.
+   */
+  delve?: true;
+  /**
    * Non-mana effects the ability applies when activated — a painland's "deals 1 damage to you",
    * Ancient Tomb's 2. Carried on the SOURCE rather than re-read from the permanent, because a
    * permanent with several mana abilities has several riders and only the activated one applies;

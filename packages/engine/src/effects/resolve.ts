@@ -1036,6 +1036,9 @@ export function* drawCards(
 ): GameGen<number> {
   let drawnCount = 0;
   for (let i = 0; i < count; i++) {
+    // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
+    // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
+    if (yield* replaceDrawWithDredge(ctx, player)) continue;
     const top = player.library[0];
     if (top === undefined) {
       const replacement = ctx.state.battlefield.find(
@@ -1091,6 +1094,44 @@ export function* drawCards(
     queuePlayerTriggersForEvent(ctx, 'drawsCard', player.id);
   }
   return drawnCount;
+}
+
+/**
+ * Dredge N (CR 702.52a): "As long as you have at least N cards in your library, if you would draw
+ * a card, you may instead mill N cards and return this card from your graveyard to your hand." A
+ * player with fewer than N cards in library can't use it (CR 702.52b). Each eligible card is one
+ * replacement effect, so the drawing player picks at most one of them, or draws (CR 616.1).
+ * Returns true when the draw was replaced.
+ */
+function* replaceDrawWithDredge(ctx: GameContext, player: EnginePlayerState): GameGen<boolean> {
+  // A plain lookup: a card with no definition (a test stub) has no dredge either.
+  const dredgeOf = (card: EngineCardObject): number | undefined =>
+    ctx.defs.get(card.oracleId)?.dredge;
+  const eligible = player.graveyard.filter((card) => {
+    const n = dredgeOf(card);
+    return n !== undefined && player.library.length >= n;
+  });
+  if (eligible.length === 0) return false;
+  const chosen = yield* chooseCard(ctx, {
+    player: player.id,
+    prompt: 'You would draw a card: dredge instead?',
+    cards: eligible,
+    type: 'dredge',
+    verb: 'Dredge',
+    describe: (card) =>
+      `Dredge ${dredgeOf(card)}: mill ${dredgeOf(card)}, return ${card.name} to your hand`,
+    decline: { type: 'drawInstead', description: 'Draw a card', verb: 'Draw' },
+  });
+  if (chosen === null) return false;
+  const n = dredgeOf(chosen) ?? 0;
+  emit(ctx, 'dredge', { player: player.id, name: chosen.name, count: n }, player.id);
+  for (const top of millBatch(player, n)) {
+    yield* moveObject(ctx, top, { zone: 'graveyard' });
+    emit(ctx, 'mill', { player: player.id, cardId: top.cardId, name: top.name }, player.id);
+  }
+  // The dredge card returns even if the mill moved other cards (it stayed in the graveyard).
+  if (player.graveyard.includes(chosen)) yield* moveObject(ctx, chosen, { zone: 'hand' });
+  return true;
 }
 
 /** Discard N cards, one controller choice at a time (CR 701.8a). */
@@ -2144,6 +2185,7 @@ function* executeAbilityEffects(
               source.resolvingStackObject.kicked === true,
             announcedX: source.resolvingStackObject.announcedX ?? 0,
             escaped: source.resolvingStackObject.escaped === true,
+            ...(source.resolvingStackObject.evoked === true ? { evoked: true } : {}),
             castDuringOwnMainPhase: source.resolvingStackObject.castDuringOwnMainPhase === true,
           },
         }),
@@ -3511,6 +3553,8 @@ function* executeAbilityEffects(
         );
         const destroyed: EnginePermanent[] = [];
         for (const perm of affected) {
+          // An umbra armor replacement earlier in this loop may already have destroyed it.
+          if (!ctx.state.battlefield.includes(perm)) continue;
           if (protectedIds.has(perm.id)) {
             emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
           } else if (!(yield* replaceDestruction(ctx, perm, effect.cantRegenerate === true))) {
@@ -3518,7 +3562,11 @@ function* executeAbilityEffects(
             destroyed.push(perm);
           }
         }
-        yield* movePermanentsToGraveyard(ctx, destroyed);
+        // An umbra armor replacement later in the loop may already have destroyed one of these.
+        yield* movePermanentsToGraveyard(
+          ctx,
+          destroyed.filter((perm) => ctx.state.battlefield.includes(perm)),
+        );
         break;
       }
       case 'exileTargetPlayerGraveyard': {
@@ -8807,6 +8855,8 @@ function* executeAbilityEffects(
         );
         const destroyed: EnginePermanent[] = [];
         for (const perm of uniqueChosen) {
+          // An umbra armor replacement earlier in this loop may already have destroyed it.
+          if (!ctx.state.battlefield.includes(perm)) continue;
           if (protectedIds.has(perm.id)) {
             emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
           } else if (!(yield* replaceDestruction(ctx, perm, false))) {
@@ -8814,7 +8864,11 @@ function* executeAbilityEffects(
             destroyed.push(perm);
           }
         }
-        yield* movePermanentsToGraveyard(ctx, destroyed);
+        // An umbra armor replacement later in the loop may already have destroyed one of these.
+        yield* movePermanentsToGraveyard(
+          ctx,
+          destroyed.filter((perm) => ctx.state.battlefield.includes(perm)),
+        );
         break;
       }
       case 'eachPlayerMayPutCountersAndGoad':
@@ -11999,12 +12053,14 @@ export function* payManaCost(
   const excluded = new Set(excludedSourceCardIds);
   const allows = allowanceFor(ctx, player.id, purpose);
   // Convoke (CR 702.51): the spell's controller may tap creatures to help pay for it.
+  // Delve (CR 702.66): the spell's controller may exile graveyard cards to pay generic mana.
+  const castDef =
+    purpose.kind === 'castSpell'
+      ? (purpose.spellDefinition ?? getDefByOracleId(ctx, purpose.oracleId, purpose.oracleId))
+      : undefined;
   const convoke =
-    purpose.kind === 'castSpell' &&
-    spellHasConvoke(
-      purpose.spellDefinition ?? getDefByOracleId(ctx, purpose.oracleId, purpose.oracleId),
-    )
-      ? convokeSourcesFor(ctx, player.id)
+    castDef !== undefined && spellHasConvoke(castDef)
+      ? convokeSourcesFor(ctx, player.id, castDef)
       : [];
   const sources = withoutReserved(
     ctx,
@@ -12049,6 +12105,20 @@ export function* payManaCost(
         'manaAbilityActivated',
         { name: card.name, mana: symbols.map(({ symbol }) => `{${symbol}}`).join('') },
         player.id,
+      );
+      continue;
+    }
+    if (source.delve === true) {
+      // Delve (CR 702.66a): exile the card from the graveyard to pay for {1}. Like convoke, this
+      // is a cost payment, not mana, so it never reaches the pool or counts as mana spent.
+      const card = player.graveyard.find((c) => c.cardId === source.cardId);
+      if (card === undefined) throw new Error('engine bug: delved card left the graveyard');
+      yield* moveObject(ctx, card, { zone: 'exile' });
+      emit(ctx, 'delve', { player: player.id, name: card.name }, player.id);
+      convokedEntries.push(
+        ...plan.produced
+          .filter((p) => p.cardId === source.cardId && p.activation === source.activation)
+          .map(({ symbol }) => ({ symbol, convoked: true as const })),
       );
       continue;
     }

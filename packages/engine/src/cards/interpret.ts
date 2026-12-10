@@ -3392,6 +3392,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let morphCost: ParsedManaCost | undefined;
   let foretellCost: ParsedManaCost | undefined;
   let suspend: { timeCounters: number; cost: ParsedManaCost } | undefined;
+  let dredge: number | undefined;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let doesntUntapDuringUntapStep = false;
@@ -4155,6 +4156,38 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // Evoke [cost] (CR 702.74a): "You may cast this card by paying [cost] rather than paying its
+    // mana cost" and "When this permanent enters, if its evoke cost was paid, its controller
+    // sacrifices it." The sacrifice is an intervening-if trigger of its own, so it goes on the
+    // stack beside the card's other enters triggers and its controller orders them.
+    {
+      const m = lower.match(/^evoke ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (
+        m !== null &&
+        card.types.some((type) =>
+          ['Creature', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle'].includes(type),
+        )
+      ) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          if (alternativeCasts === undefined) alternativeCasts = [];
+          alternativeCasts.push({
+            kind: 'nonMana',
+            manaCost: cost.cost,
+            evoked: true,
+            description: `Evoke ${m[1]!.toUpperCase()}`,
+          });
+          triggers.push(
+            triggered(onEtb(), {
+              condition: { kind: 'evoked' },
+              effects: [{ op: 'sacrifice', target: 'source' }],
+              description: 'Evoke — when this enters, if its evoke cost was paid, sacrifice it',
+            }),
+          );
+          continue;
+        }
+      }
+    }
     // Sneak [cost] on an instant or sorcery: an alternative cost of returning an unblocked attacker
     // you control, castable only in your declare blockers step (New Generation's Technique's
     // authored shape). A permanent with sneak also enters tapped and attacking, which the engine
@@ -4207,6 +4240,16 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           suspend = { timeCounters: n, cost: cost.cost };
           continue;
         }
+      }
+    }
+    // Dredge N (CR 702.52a): a draw replacement that works while the card is in its owner's
+    // graveyard; `drawCards` offers it.
+    {
+      const m = lower.match(/^dredge (\w+)(?:\s*\(.*\))?\.?$/);
+      const n = m === null ? null : parseAmount(m[1] as string);
+      if (n !== null && n > 0 && dredge === undefined) {
+        dredge = n;
+        continue;
       }
     }
     // Mobilize N (CR 702.181a): "Whenever this creature attacks, create N tapped and attacking
@@ -4688,6 +4731,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (/^convoke(?:\s*\(.*\))?\.?$/i.test(lower)) {
       keywords.push('convoke' as KeywordAbility);
       ruleStatics.push({ kind: 'convoke' });
+      continue;
+    }
+    // Delve (CR 702.66a): graveyard cards exiled as the spell is paid for each pay a generic pip.
+    // It is neither an additional nor an alternative cost (CR 702.66b), so it lives in payment.
+    if (/^delve(?:\s*\(.*\))?\.?$/i.test(lower)) {
+      if (!ruleStatics.some((r) => r.kind === 'delve')) ruleStatics.push({ kind: 'delve' });
       continue;
     }
     if (/^improvise(?:\s*\(.*\))?\.?$/i.test(lower)) {
@@ -5456,6 +5505,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(morphCost !== undefined ? { morphCost } : {}),
       ...(foretellCost !== undefined ? { foretellCost } : {}),
       ...(suspend !== undefined ? { suspend } : {}),
+      ...(dredge !== undefined ? { dredge } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
