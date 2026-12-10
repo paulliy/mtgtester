@@ -256,6 +256,7 @@ const conditionShapes = {
   sourceWasCast: { fromZone: optional(oneOf('hand')) },
   announcedXAtLeast: { n: finite },
   escaped: {},
+  evoked: {},
   castDuringYourMainPhase: {},
   hasCounters: { selector: selector, counter: text, cmp: oneOf('>=', '<='), n: finite },
   enteredThisTurn: {},

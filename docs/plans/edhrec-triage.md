@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2292 | 10.43% |
-| line | 1385 | 7.53% |
+| effect | 2284 | 10.40% |
+| line | 1374 | 7.50% |
 | subject | 1144 | 5.68% |
-| trigger event | 384 | 1.52% |
+| trigger event | 391 | 1.55% |
 | cost | 303 | 1.28% |
 | target | 140 | 0.60% |
 | amount | 133 | 0.60% |
-| condition | 100 | 0.47% |
+| condition | 112 | 0.52% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2292)
+## effect (2284)
 
 - 40 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 
-## line (1385)
+## line (1374)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -48,12 +48,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `mobilize n` (Voice of Victory, Bone-Cairn Butcher, Venerated Stormsinger)
 - 8 × `myriad` (Goldlust Triad, Scion of Calamity, Dalek Squadron)
 - 7 × `when this creature enters, each opponent discards a card` (Burglar Rat, Virus Beetle, Elderfang Disciple)
+- 7 × `umbra armor` (Hyena Umbra, Eel Umbra, Spider Umbra)
 - 6 × `prevent all combat damage that would be dealt this turn` (Fog, Moment's Peace, Holy Day)
 - 6 × `squad {m}` (Ultramarines Honour Guard, Sicarian Infiltrator, Space Marine Devastator)
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 - 5 × `~ enters tapped with n charge counters on it` (Vivid Creek, Vivid Grove, Vivid Meadow)
-- 5 × `encore {m}{m}{m}` (Mist Dancer, Jubilation, Lamentation)
 
 ## subject (1144)
 
@@ -73,12 +73,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
 
-## trigger event (384)
+## trigger event (391)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever enchanted creature deals damage, you gain that much life` (Spirit Link, Vampiric Link, Armadillo Cloak)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 - 3 × `whenever enchanted creature deals damage to an opponent, you may draw a card` (Curiosity, Ophidian Eye, Keen Sense)
+- 2 × `whenever this creature deals combat damage to a player or planeswalker, proliferate` (Grateful Apparition, Guildpact Informant)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
 - 2 × `whenever you attack with n or more creatures, draw a card` (Chivalric Alliance, Military Intelligence)
@@ -89,7 +90,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an opponent searches their library, you gain n life and draw a card` (Archivist of Oghma)
 - 1 × `whenever you tap this land for mana, target opponent creates a p/t colorless spirit creature token` (Forbidden Orchard)
 - 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
-- 1 × `whenever ~ attacks for the first time each turn, untap all creatures you control. after this phase, there is an additional combat phase` (Aurelia, the Warleader)
 
 ## cost (303)
 
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
 
-## condition (100)
+## condition (112)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
@@ -153,6 +153,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `you control a basic land` (Abandoned Air Temple, Agna Qel'a)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
+- 2 × `an opponent has n or more poison counters` (The Seedcore, Distorted Curiosity)
 - 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
 - 2 × `this card is in your graveyard` (Master of Death, Glory)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
@@ -161,7 +162,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `there are n or more card types among cards in your graveyard` (Shifting Woodland)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `it's the first combat phase of the turn` (Genji Glove)
-- 1 × `you control a legendary creature` (The Shire)
 
 ## card filter (25)
 

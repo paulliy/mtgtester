@@ -400,6 +400,8 @@ function* putPermanentSpellCopyOntoBattlefield(
     ...(spell.optionalCostCounts === undefined
       ? {}
       : { optionalCostCounts: { ...spell.optionalCostCounts } }),
+    // A copy of an evoked permanent spell is evoked too (CR 707.10, 702.74a).
+    ...(spell.evoked === true ? { evoked: true } : {}),
   };
   // Its own entry replacements apply as it would enter (Mox Diamond's discard, CR 614.1c). Put
   // anywhere else instead, a copy of a spell ceases to exist (CR 707.10a).

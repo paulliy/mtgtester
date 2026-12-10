@@ -337,6 +337,7 @@
     "Hunting Wilds": "b673b9cfa9797a896494a8d2751fe9cce08e1787a1e866d6b8b23ce3b3ba5804",
     "Hushbringer": "cb7031304a5cf6ff57f97f9590d97b3d91c0a66a4ac15937926bb0a4810837a5",
     "Hushwing Gryff": "f2671d535791d2cb588175ef5afca4dd4346f77c3d14115b04d8499c4d81a896",
+    "Hyena Umbra": "589124c78b7118e9b1383c48025b19da5a7c868b59b266a4e2e37dc190f93803",
     "Hymn to Tourach": "d16287c5c9454bd70fa143c711594965f7cb5657930ab6e4eeaa6fafaab43c66",
     "Hypnotic Specter": "34d0636699a90f6312b9cdc068cb5b822f51b5cf5cdca3cf669bda675df64582",
     "Hypnotic Sprite // Mesmeric Glare": "7e2a0716669c18aa4a333053d947377e29279e27ac99cba374b396b5d9016ebc",
@@ -391,6 +392,7 @@
     "Legion's Landing // Adanto, the First Fort": "5d88da81550d51ce2fbf34bdeaafbfb9958fe87cf30749d041660cdb0e6bdb49",
     "Leyline of the Void": "5b00b3e4eeb4eeac75b37fd67a7bb074f6cf1b6771d27f30b39cdb4cea7da74d",
     "Library of Leng": "f31e4191d9a77e591944db00ae0e1ba6ed3809c0a66f3287bd97be79ddfe5571",
+    "Life from the Loam": "4eb8338e19689447e5b699835c10e5472fb90ca45a6a51a36b185a363d5ed789",
     "Life of the Party": "6244452d742f3bd5bb3fe11e45312ee784ee2f7b695ea8b0dff970658c43243c",
     "Lightning Runner": "3c1a95336f34a682447de952888e4e51c9a8490195569c715edf15cbba6b2b43",
     "Liliana of the Veil": "a57605b3abdc39782904af4ac586395623fb6f9e387bf9dc7333be186bbc0f13",
@@ -456,6 +458,7 @@
     "Mother of Runes": "9a9f376d70f688a3c9319ffc71697a0a397d659b9e681f89327d93112211dbe1",
     "Mox Diamond": "d992ed712f925955e57609fb1112798f56a60155c3020de23df503a080759465",
     "Muddle the Mixture": "2656872149eeefa48ba24c6d484750799d70fd05fc69634da01ad73e816d5025",
+    "Mulldrifter": "cea4ae4dcc82711da5c40323ee0c973e4af244d64b61625df5f4e3af66698c01",
     "Muscle Sliver": "83856a582698aa922406210fd10a2c03f44265ab6967267d8fc32dab12e73d1e",
     "Myr Convert": "8d4318c68dc4f76179e6dd3ad10826cfa299c8ea9c702c2adc9b180d34a1a837",
     "Myr Retriever": "d7fe5ce3d562322e8f7e77b37834b85a016ea507daeb77384bb2f827bcb42a82",
@@ -712,6 +715,7 @@
     "Tragic Arrogance": "a2e733310ed1fbf125e9dc0b96ed73c2eef86583aed89eafe1c0f3c5bce8f213",
     "Trailblazer's Boots": "5266977472c192c4d990b5eeb77858feabc7a2e236f9272491760c88350a7ad2",
     "Trazyn the Infinite": "0be1094151c97fe6fabd9fe994aec0b080e02b493472ffd133fc45f7e52bde50",
+    "Treasure Cruise": "a5a1cc69a07046b06fcf18e62579971ffbd5e43be38b9614b5ff7111a89b355a",
     "Triarch Praetorian": "19702457c7e73d501b2509808cee1350b8f3944fc392e738b8f0080924578c9d",
     "Triarch Stalker": "7042199aac64458d8a1613d741ff94a5cb545ca6b184502770943558e69ea338",
     "Tribute Mage": "8e7a10c283be40e58a317e2e269067277f9a9f8563c2f557422b9ee72eadf9d2",
@@ -8609,6 +8613,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4eb8338e19689447e5b699835c10e5472fb90ca45a6a51a36b185a363d5ed789": {
+      "oracleId": "ac8fba34-512c-4f24-999a-ab72f1ce4acb",
+      "scryfallId": "cdb6432f-3f56-4c92-b09a-2a5b64620c04",
+      "name": "Life from the Loam",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Return up to three target land cards from your graveyard to your hand.\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Dredge",
+        "Mill"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4ef53442c20bda37718ff851155d979ab82ef135f39dc7da1f7076c9a88bdc5a": {
       "oracleId": "23f86ee2-b1e3-45c2-bfd5-044919033922",
       "scryfallId": "4fe408aa-14d9-4afd-abfe-b5156c5341b7",
@@ -9434,6 +9469,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "589124c78b7118e9b1383c48025b19da5a7c868b59b266a4e2e37dc190f93803": {
+      "oracleId": "354affb3-1be7-4a9e-91da-2989eb54f62d",
+      "scryfallId": "f6cc0f1f-191a-4141-965f-8d159bf54732",
+      "name": "Hyena Umbra",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 and has first strike.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Umbra armor",
+        "Enchant"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -16206,6 +16274,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a5a1cc69a07046b06fcf18e62579971ffbd5e43be38b9614b5ff7111a89b355a": {
+      "oracleId": "5b6bdf5a-2742-4851-92cd-a857a3852836",
+      "scryfallId": "42c45880-15c7-4259-8066-c04d031d8216",
+      "name": "Treasure Cruise",
+      "manaCost": "{7}{U}",
+      "cmc": 8,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDraw three cards.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Delve"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea": {
       "oracleId": "c40bc9f6-2b72-4ae1-b912-50075af59628",
       "scryfallId": "665a1bd1-db82-4db9-af7d-af161d31a696",
@@ -20593,6 +20691,39 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "cea4ae4dcc82711da5c40323ee0c973e4af244d64b61625df5f4e3af66698c01": {
+      "oracleId": "24d0f5e7-0d9e-4b76-900e-a7274e80312d",
+      "scryfallId": "3de308cc-14ac-407e-99e7-568572ecd0e7",
+      "name": "Mulldrifter",
+      "manaCost": "{4}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Elemental",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental"
+      ],
+      "oracleText": "Flying\nWhen this creature enters, draw two cards.\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Evoke"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "cec4c99c4de3f949c2c446fac10628a851b5be21ff580f54f93654ebcf83a206": {
       "oracleId": "d236b3fc-0d3f-4d99-875d-e32a33fe5767",

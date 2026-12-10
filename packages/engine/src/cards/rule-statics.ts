@@ -358,6 +358,8 @@ export type RuleStatic =
   | { kind: 'targetLifeTax'; amount: number }
   | { kind: 'convoke' }
   | { kind: 'improvise' }
+  /** Delve (CR 702.66a): graveyard cards may be exiled to pay this spell's generic mana. */
+  | { kind: 'delve' }
   | { kind: 'kicker'; cost?: ParsedManaCost }
   | { kind: 'noMaximumHandSize' }
   | { kind: 'triggerAdditionalOnArtifactOrCreatureEntry' }

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "a5a1cc69a07046b06fcf18e62579971ffbd5e43be38b9614b5ff7111a89b355a",
+      "card": {
+        "oracleId": "5b6bdf5a-2742-4851-92cd-a857a3852836",
+        "scryfallId": "42c45880-15c7-4259-8066-c04d031d8216",
+        "name": "Treasure Cruise",
+        "manaCost": "{7}{U}",
+        "cmc": 8,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDraw three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delve"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2efe8cd9c6a54990f8750056d9c0e009d2ed28fc03f82d07c1b60b5443447704",
+      "card": {
+        "oracleId": "c0ce7d5a-68fd-41f3-b5ba-a1a178cee9ec",
+        "scryfallId": "b2dadff2-883f-4134-a881-be145cdcbd84",
+        "name": "Murderous Cut",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDestroy target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delve"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6f99c1000cada78914a1a17dafec9e7d572495562489fed5107c8871cf822430",
+      "card": {
+        "oracleId": "40e5b83e-5f53-4b15-8bfd-c0c0b8355a6f",
+        "scryfallId": "573e1673-3ab5-4b28-9cf1-b0d43cad5ef3",
+        "name": "Become Immense",
+        "manaCost": "{5}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTarget creature gets +6/+6 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delve"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7eee529217088a048b5897a1a924c759f2471dcdd01a0b51814e1048e23fc94a",
+      "card": {
+        "oracleId": "b2da7acb-d80c-414c-9f7d-753a5d6ccad9",
+        "scryfallId": "624feb0e-f683-4eb6-a63b-7872d0e28f1f",
+        "name": "Logic Knot",
+        "manaCost": "{X}{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nCounter target spell unless its controller pays {X}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delve"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ff7f394ed3938a3111e665e12038f114dec56c21bfcd65b681f5b268434aca2e",
+      "card": {
+        "oracleId": "c216b924-88ac-4853-9e95-0c345c09eeb6",
+        "scryfallId": "a08b7a1e-b404-41ea-875f-b3468501cb4b",
+        "name": "Temporal Trespass",
+        "manaCost": "{8}{U}{U}{U}",
+        "cmc": 11,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTake an extra turn after this one. Exile Temporal Trespass.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delve"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}
