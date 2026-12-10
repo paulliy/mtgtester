@@ -347,10 +347,7 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       const n = m === null ? null : parseAmount(m[1] as string);
       if (n !== null) return { kind: 'playerStat', who, stat, cmp: '>=', n };
     }
-    if (
-      clause ===
-      "a player's life total is less than or equal to half their starting life total"
-    )
+    if (clause === "a player's life total is less than or equal to half their starting life total")
       return { kind: 'anyPlayerLifeAtMostHalfStarting' };
   }
   // "you control a legendary creature" / "you control no Snakes" / "you control ten or more
