@@ -389,8 +389,22 @@ describe('keep-and-sacrifice-the-rest, top-card puts, power damage to each, play
     pump(
       resolveTopOfStack(ctx),
       script([
-        { prompt: 'search your library', answer: () => ({ index: 0, targets: new Map() }) },
-        { prompt: 'search your library', answer: () => ({ index: 0, targets: new Map() }) },
+        {
+          prompt: 'search your library',
+          // Every Island in the library reads the same, so take the first one by name.
+          answer: (decision) => ({
+            index: decision.options.findIndex((option) => option.description === 'Find Island'),
+            targets: new Map(),
+          }),
+        },
+        {
+          prompt: 'search your library',
+          // Every Island in the library reads the same, so take the first one by name.
+          answer: (decision) => ({
+            index: decision.options.findIndex((option) => option.description === 'Find Island'),
+            targets: new Map(),
+          }),
+        },
       ]),
     );
     expect(ctx.state.battlefield.filter((perm) => perm.name === 'Island')).toHaveLength(2);
