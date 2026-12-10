@@ -64,7 +64,7 @@ function enchanted(
 /** Resolve `effects` as P2's ability with `targets`. */
 function resolveAsP2(ctx: GameContext, effects: Effect[], targets: string[]) {
   const holder = spawn(ctx, 'P2', keywordCreature('Umbra Test Destroyer', '', '{1}', '1/1'));
-  return pump(
+  return pumpStrict(
     executeAbility(
       ctx,
       permanentSource(holder),
@@ -76,7 +76,6 @@ function resolveAsP2(ctx: GameContext, effects: Effect[], targets: string[]) {
       },
       targets,
     ),
-    () => ({ index: 0, targets: new Map() }),
   );
 }
 
@@ -184,6 +183,21 @@ describe('umbra armor', () => {
     expect(onBattlefield(ctx, host)).toBe(true);
     expect(onBattlefield(ctx, hyena)).toBe(true);
     expect(inGraveyard(ctx, eland)).toBe(true);
+  });
+
+  it('umbra-armor-destroy-all-aura-first — the Aura earlier in battlefield order is moved once', () => {
+    const ctx = pod('umbra-wrath-aura-first');
+    const host = spawn(ctx, 'P1', bear());
+    const aura = spawn(ctx, 'P1', hyenaUmbra);
+    aura.attachedTo = host.id;
+    // Put the Aura before its host, so the wrath visits it first.
+    ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(aura), 1);
+    ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(host), 0, aura);
+    resolveAsP2(ctx, [{ op: 'destroyEach', selector: { kind: 'other' } }], []);
+    expect(onBattlefield(ctx, host)).toBe(true);
+    expect(
+      playerById(ctx, 'P1').graveyard.filter((card) => card.cardId === aura.cardId),
+    ).toHaveLength(1);
   });
 
   it('umbra-armor-destroy-all — a wrath that also destroys the Aura does not move it twice', () => {

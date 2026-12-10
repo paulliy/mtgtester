@@ -3555,7 +3555,11 @@ function* executeAbilityEffects(
             destroyed.push(perm);
           }
         }
-        yield* movePermanentsToGraveyard(ctx, destroyed);
+        // An umbra armor replacement later in the loop may already have destroyed one of these.
+        yield* movePermanentsToGraveyard(
+          ctx,
+          destroyed.filter((perm) => ctx.state.battlefield.includes(perm)),
+        );
         break;
       }
       case 'exileTargetPlayerGraveyard': {
@@ -8789,7 +8793,11 @@ function* executeAbilityEffects(
             destroyed.push(perm);
           }
         }
-        yield* movePermanentsToGraveyard(ctx, destroyed);
+        // An umbra armor replacement later in the loop may already have destroyed one of these.
+        yield* movePermanentsToGraveyard(
+          ctx,
+          destroyed.filter((perm) => ctx.state.battlefield.includes(perm)),
+        );
         break;
       }
       case 'eachPlayerMayPutCountersAndGoad':
