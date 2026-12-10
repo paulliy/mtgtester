@@ -30646,54 +30646,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "623903de-3c04-4745-9af3-d7ec9fb2574d",
-    "name": "Bite Down",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Planeswalker"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "627c9546-85b0-4b4d-93c6-e2ca8c3adf4f",
     "name": "Sleeper Agent",
     "handledLines": [
@@ -37850,46 +37802,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "7b740cd6-e07d-4273-8a7f-e084bdaf0f1c",
-    "name": "Infectious Bite",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          },
-          {
-            "count": 1,
-            "op": "giveTargetPoisonCounters",
-            "target": "eachOpponent"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -49100,52 +49012,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a2c76ac2-5ab1-450c-b64e-e9a6c4dad1ca",
-    "name": "Burning Anger",
-    "handledLines": [
-      "Enchanted creature has \"{T}: ~ deals damage equal to its power to any target.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: This creature deals damage equal to its power to any target.",
-                "effects": [
-                  {
-                    "amount": {
-                      "kind": "powerOfSource"
-                    },
-                    "op": "dealDamage",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "kind": "anyTarget"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -71602,54 +71468,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e68ff836-6e51-4c3a-91e5-f0d649297245",
-    "name": "Master's Rebuke",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Planeswalker"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e6acafb7-856f-4125-a908-a620635b8ba3",
     "name": "Boundless Realms",
     "handledLines": [
@@ -77106,102 +76924,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f6f1b8da-5e7c-4121-9b0f-fd6678b04991",
-    "name": "Stew the Coneys",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature you don't control. Create a Food token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature you don't control. Create a Food token.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                    "effects": [
-                      {
-                        "amount": {
-                          "kind": "const",
-                          "n": 3
-                        },
-                        "op": "gainLife"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Food",
-              "power": null,
-              "subtypes": [
-                "Food"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Food",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -86878,54 +86600,6 @@
     }
   },
   {
-    "oracleId": "oracle-bite-down",
-    "name": "Bite Down",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Planeswalker"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-bitter-reunion",
     "name": "Bitter Reunion",
     "handledLines": [
@@ -89500,52 +89174,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-burning-anger",
-    "name": "Burning Anger",
-    "handledLines": [
-      "Enchanted creature has \"{T}: ~ deals damage equal to its power to any target.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: This creature deals damage equal to its power to any target.",
-                "effects": [
-                  {
-                    "amount": {
-                      "kind": "powerOfSource"
-                    },
-                    "op": "dealDamage",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "kind": "anyTarget"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -114682,46 +114310,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-infectious-bite",
-    "name": "Infectious Bite",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison counter.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          },
-          {
-            "count": 1,
-            "op": "giveTargetPoisonCounters",
-            "target": "eachOpponent"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-inferno-titan",
     "name": "Inferno Titan",
     "handledLines": [
@@ -122663,54 +122251,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-master-s-rebuke",
-    "name": "Master's Rebuke",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Planeswalker"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -145137,102 +144677,6 @@
             "differentFromSlots": [
               0
             ],
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-stew-the-coneys",
-    "name": "Stew the Coneys",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to target creature you don't control. Create a Food token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to target creature you don't control. Create a Food token.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                    "effects": [
-                      {
-                        "amount": {
-                          "kind": "const",
-                          "n": 3
-                        },
-                        "op": "gainLife"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Food",
-              "power": null,
-              "subtypes": [
-                "Food"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Food",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
             "kind": "creature"
           }
         ]

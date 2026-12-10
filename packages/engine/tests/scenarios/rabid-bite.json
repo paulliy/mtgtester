@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Rabid Bite",
+  "supportCards": [
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{2}{G}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "Lifelink"
+    },
+    {
+      "name": "Scenario Pup",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{R}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rabid-bite-creature-deals-its-power",
+      "title": "Rabid Bite: your creature deals damage equal to its power to the opponent's creature, as the source",
+      "clauses": [1],
+      "instructions": [
+        "Cast Rabid Bite targeting your Scenario Wolf, then the opponent's Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Wolf deals 3 damage to Scenario Bear, which dies; the Wolf's lifelink gains you 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Rabid Bite"],
+          "battlefield": ["Forest", "Mountain", "Scenario Wolf"]
+        },
+        "P2": { "battlefield": ["Scenario Bear"] }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rabid Bite/",
+          "targets": ["Scenario Wolf", "Scenario Bear"]
+        }
+      ],
+      "expect": [
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Bear"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Wolf"] } },
+        { "life": { "player": "P1", "equals": 43 } }
+      ]
+    },
+    {
+      "id": "rabid-bite-one-sided",
+      "title": "Rabid Bite: a small biter deals only its power, and the bitten creature deals nothing back",
+      "clauses": [1],
+      "instructions": [
+        "Cast Rabid Bite targeting your Scenario Pup, then the opponent's Scenario Giant."
+      ],
+      "expectedOutcome": "Scenario Pup deals 1 damage to Scenario Giant, which survives; unlike a fight, the Giant deals no damage to the Pup.",
+      "seats": {
+        "P1": {
+          "hand": ["Rabid Bite"],
+          "battlefield": ["Forest", "Mountain", "Scenario Pup"]
+        },
+        "P2": { "battlefield": ["Scenario Giant"] }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rabid Bite/",
+          "targets": ["Scenario Pup", "Scenario Giant"]
+        }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Pup"] } },
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Giant"] } },
+        { "event": { "type": "damage", "count": 1, "payload": "Scenario Giant" } }
+      ]
+    }
+  ]
+}

@@ -1144,7 +1144,7 @@ function* proposeCast(
     emit(ctx, 'energy', { amount: -energyAlternativeCostToPay, total: player.energy }, player.id);
   }
   if (manaPayment.spellCantBeCountered) ability = { ...ability, cantBeCountered: true };
-  yield* paySpellAdditionalCosts(
+  const costFacts = yield* paySpellAdditionalCosts(
     ctx,
     player,
     payment.lockedCosts,
@@ -1235,6 +1235,7 @@ function* proposeCast(
     triggerScope: {
       manaSpent: manaPayment.manaSpent,
       treasureManaSpent: manaPayment.treasureManaSpent,
+      ...costFacts,
     },
   });
   delete spellEntry.castInProgress;

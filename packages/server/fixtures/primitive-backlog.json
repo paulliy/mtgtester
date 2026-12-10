@@ -1164,50 +1164,6 @@
     },
     {
       "rank": 25,
-      "feature": "Sacrificed cost object's power/mana value",
-      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 87138,
-      "slotShare": 0.00010365,
-      "xmageKnown": 4,
-      "members": [
-        {
-          "name": "Broadside Bombardiers",
-          "rank": 5045,
-          "decks": 31356,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The damage is 2 plus the mana value of the permanent sacrificed as a cost, and no value reads the mana value of a sacrificed cost object."
-        },
-        {
-          "name": "Thud",
-          "rank": 6869,
-          "decks": 21556,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No amount value reads the power of the creature sacrificed as an additional cost."
-        },
-        {
-          "name": "Dina, Essence Brewer",
-          "rank": 7912,
-          "decks": 17563,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for the power of a creature sacrificed as a cost, so X cannot be bound to it."
-        },
-        {
-          "name": "Morbid Curiosity",
-          "rank": 8195,
-          "decks": 16663,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
-        }
-      ]
-    },
-    {
-      "rank": 26,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -1235,7 +1191,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 3,
@@ -1271,7 +1227,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -1299,7 +1255,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -1327,7 +1283,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -1363,7 +1319,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -1395,6 +1351,42 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No replacement covers only Food token creation: tokenCreationReplacement is limited to creature tokens, and createClueFoodAndTreasure also adds Clues and Treasures."
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "feature": "Sacrificed cost object's power/mana value",
+      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 65582,
+      "slotShare": 0.00007801,
+      "xmageKnown": 3,
+      "members": [
+        {
+          "name": "Broadside Bombardiers",
+          "rank": 5045,
+          "decks": 31356,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The damage is 2 plus the mana value of the permanent sacrificed as a cost, and no value reads the mana value of a sacrificed cost object."
+        },
+        {
+          "name": "Dina, Essence Brewer",
+          "rank": 7912,
+          "decks": 17563,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no value for the power of a creature sacrificed as a cost, so X cannot be bound to it."
+        },
+        {
+          "name": "Morbid Curiosity",
+          "rank": 8195,
+          "decks": 16663,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
         }
       ]
     },
@@ -2316,6 +2308,10 @@
     },
     {
       "name": "Thor, Asgard's Avenger",
+      "by": "modeled"
+    },
+    {
+      "name": "Thud",
       "by": "modeled"
     }
   ],

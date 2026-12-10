@@ -12,7 +12,8 @@ type Helpers = {
  * (sacrifice-unless lands and creatures, counter-unless-pay taxes, clones with added types, edicts,
  * life gained this turn, variable-count "up to N target" spells and abilities, shield counters,
  * mass subjects, two-tribe subjects, cast-from-hand and raid conditions, and the turn-history
- * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying).
+ * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying,
+ * the sacrificed creature's power, and a creature dealing damage equal to its power).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -203,6 +204,35 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await chosen.click();
     await confirmButton(page).click();
     await passStackUntil(page, logLine(page, resolves));
+  }
+
+  /** Activate Altar of Dementia at P2 and sacrifice `victim` for its cost. */
+  async function altarSacrificing(page: Page, victim: string): Promise<void> {
+    const altar = permanent(page, 'P1', 'Altar of Dementia').first();
+    await passUntil(page, altar.and(actionable(page)));
+    await altar.click();
+    const p2 = page.locator('.opponent[data-seat="P2"]');
+    await expect(p2).toHaveClass(/targetable/);
+    await p2.locator('> header').click();
+    await confirmButton(page).click();
+    await expect(page.getByText(/to sacrifice as an activation cost/).first()).toBeVisible();
+    await permanent(page, 'P1', victim).first().click();
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** Cast Rabid Bite: your `biter`, then P2's `prey`. */
+  async function bite(page: Page, biter: string, prey: string): Promise<void> {
+    await startCast(page, 'Rabid Bite');
+    for (const [seat, name] of [
+      ['P1', biter],
+      ['P2', prey],
+    ] as const) {
+      const chosen = permanent(page, seat, name).first();
+      await expect(chosen).toHaveClass(/targetable|actionable/);
+      await chosen.click();
+    }
+    await confirmButton(page).click();
   }
 
   /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
@@ -538,6 +568,32 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'altar-of-dementia-mills-sacrificed-power': async (page) => {
+      await altarSacrificing(page, 'Scenario Bear');
+      await passStackUntil(page, seatZone(page, 'P2', 'Graveyard').getByRole('img').nth(3));
+      await expect(seatZone(page, 'P2', 'Graveyard').getByRole('img')).toHaveCount(4);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'altar-of-dementia-mills-only-the-chosen-creatures-power': async (page) => {
+      await altarSacrificing(page, 'Scenario Squirrel');
+      await passStackUntil(page, seatZone(page, 'P2', 'Graveyard').getByRole('img').first());
+      await passUntil(page, gameOver(page));
+      await expect(seatZone(page, 'P2', 'Graveyard').getByRole('img')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'rabid-bite-creature-deals-its-power': async (page) => {
+      await bite(page, 'Scenario Wolf', 'Scenario Bear');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P1')).toHaveText('43');
+      await expect(permanent(page, 'P1', 'Scenario Wolf')).toHaveCount(1);
+    },
+    'rabid-bite-one-sided': async (page) => {
+      await bite(page, 'Scenario Pup', 'Scenario Giant');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Rabid Bite'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Pup')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Giant')).toHaveCount(1);
     },
     'denethor-creature-died-makes-soldier': async (page) => {
       await activateOnly(page, 'Denethor, Ruling Steward');

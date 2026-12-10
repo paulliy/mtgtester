@@ -6,13 +6,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2291 | 10.44% |
-| line | 1356 | 7.37% |
+| effect | 2291 | 10.42% |
+| line | 1367 | 7.48% |
 | subject | 1144 | 5.68% |
 | trigger event | 391 | 1.55% |
-| cost | 302 | 1.28% |
-| amount | 145 | 0.69% |
+| cost | 303 | 1.28% |
 | target | 140 | 0.60% |
+| amount | 133 | 0.60% |
 | condition | 112 | 0.52% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 
-## line (1356)
+## line (1367)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever you tap this land for mana, target opponent creates a p/t colorless spirit creature token` (Forbidden Orchard)
 - 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
 
-## cost (302)
+## cost (303)
 
 - 8 × `{m}{m}, exile this card from your graveyard` (Qarsi Revenant, Faerie Dreamthief, Spectral Steel)
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
@@ -107,25 +107,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `sacrifice a food` (Cauldron Familiar, Bill the Pony, Mushroom Watchdogs)
 - 3 × `{m}, return a land you control to its owner's hand` (Meloku the Clouded Mirror, Oboro Breezecaller, Wonderscape Sage)
 - 3 × `tap an untapped wizard you control` (Azami, Lady of Scrolls, Patron Wizard, Galecaster Colossus)
-- 3 × `{m}, sacrifice another creature or artifact` (Ahriman, Acolyte of Aclazotz, Stormclaw Rager)
-
-## amount (145)
-
-- 24 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
-- 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
-- 8 × `that creature's toughness` (Verdant Sun's Avatar, Canopy Gargantuan, Pantlaza, Sun-Favored)
-- 7 × `the sacrificed creature's power` (Greater Good, Altar of Dementia, Kazuul's Fury)
-- 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
-- 5 × `an additional` (Howling Mine, Dictate of Kruphix, Kami of the Crescent Moon)
-- 4 × `its toughness` (Momentous Fall, Wolverine Riders, Angelic Chorus)
-- 4 × `that much` (Screaming Nemesis, Foul-Tongue Shriek, Mogg Maniac)
-- 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
-- 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)
-- 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
-- 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
-- 3 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Infested Thrinax)
-- 3 × `the sacrificed creature's toughness` (Geralf, Visionary Stitcher, Miren, the Moaning Well, Disciple of Griselbrand)
-- 2 × `n plus the sacrificed creature's mana value` (Eldritch Evolution, Metamorphosis)
+- 3 × `enchanted creature has "{m}` (Splinter Twin, Elemental Mastery, Burning Anger)
 
 ## target (140)
 
@@ -144,6 +126,24 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
+
+## amount (133)
+
+- 22 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
+- 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
+- 8 × `that creature's toughness` (Verdant Sun's Avatar, Canopy Gargantuan, Pantlaza, Sun-Favored)
+- 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
+- 5 × `an additional` (Howling Mine, Dictate of Kruphix, Kami of the Crescent Moon)
+- 4 × `its toughness` (Momentous Fall, Wolverine Riders, Angelic Chorus)
+- 4 × `that much` (Screaming Nemesis, Foul-Tongue Shriek, Mogg Maniac)
+- 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
+- 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)
+- 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
+- 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
+- 3 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Infested Thrinax)
+- 2 × `n plus the sacrificed creature's mana value` (Eldritch Evolution, Metamorphosis)
+- 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
+- 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
 
 ## condition (112)
 

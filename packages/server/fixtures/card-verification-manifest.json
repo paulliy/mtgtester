@@ -24132,6 +24132,51 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "d64e9152-ef24-4394-aeb0-9c3befc56549": {
+      "name": "Altar of Dementia",
+      "oracleSha256": "9e703cce8a4e88dc5aebd7de1c8ddfdaa783b5b7f969e1e9d18b86f0221dc441",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+          "implementation": [
+            "activated ability; cost sacrificeOther creature (last known power recorded as the cost is paid); millTargetPlayer count sacrificedPower"
+          ],
+          "engineTestIds": [
+            "cards/altar-of-dementia.test.ts::altar-of-dementia-mills-sacrificed-power",
+            "cards/altar-of-dementia.test.ts::altar-of-dementia-mills-only-the-chosen-creatures-power",
+            "sacrifice-cost-power.test.ts::sacrifice-cost-power-activation",
+            "sacrifice-cost-power.test.ts::sacrifice-cost-power-needs-one-sacrifice"
+          ],
+          "viewerScenarioIds": [
+            "altar-of-dementia-mills-sacrificed-power",
+            "altar-of-dementia-mills-only-the-chosen-creatures-power"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6d5dc34b-3eea-4b77-8db7-94bc30b14c4c": {
+      "name": "Rabid Bite",
+      "oracleSha256": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control.",
+          "implementation": [
+            "spell; targets creature you control, creature you don't control; dealDamage from the first target, amount powerOfTarget of the first target"
+          ],
+          "engineTestIds": [
+            "cards/rabid-bite.test.ts::rabid-bite-creature-deals-its-power",
+            "cards/rabid-bite.test.ts::rabid-bite-one-sided",
+            "sacrifice-cost-power.test.ts::bite-damage",
+            "sacrifice-cost-power.test.ts::bite-illegal-source"
+          ],
+          "viewerScenarioIds": ["rabid-bite-creature-deals-its-power", "rabid-bite-one-sided"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

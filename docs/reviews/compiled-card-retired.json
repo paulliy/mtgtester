@@ -163,6 +163,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Bite Down",
+      "oracleId": "623903de-3c04-4745-9af3-d7ec9fb2574d",
+      "patchSha256": "162190b3dff6ef8f79deb72031ca0cdcfbeace5d4628ff71082a69346ef40a18",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
+    },
+    {
       "name": "Blade of the Bloodchief",
       "oracleId": "8985e545-07c3-45f9-9058-fe3c1f50de04",
       "patchSha256": "a212953d3b36687fa32f6ef9c34db4c57d1bc611d467fed1052908e26482fde1",
@@ -203,6 +210,13 @@
       "patchSha256": "2c0087cef0caabd48ccdd0d506a3dbb9c2c3365dd68a07da9d68a2f5c0ab8b67",
       "batch": "chunk-016",
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
+    },
+    {
+      "name": "Burning Anger",
+      "oracleId": "a2c76ac2-5ab1-450c-b64e-e9a6c4dad1ca",
+      "patchSha256": "540667b48a079fdedbe4e41f5680405a0d7a8c163a1ef780bd54a3270f116f8a",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
       "name": "Calamity Bearer",
@@ -646,6 +660,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the copy reads the event object after it left, so a departed creature yields no copy."
     },
     {
+      "name": "Infectious Bite",
+      "oracleId": "7b740cd6-e07d-4273-8a7f-e084bdaf0f1c",
+      "patchSha256": "d167d13fb51a215dce3a1aa40584ee5b666ab56e0583a9d155a69f62c7f32709",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
+    },
+    {
       "name": "Inquisitorial Rosette",
       "oracleId": "4a3a25ae-61f5-4bcd-ae3d-4b31feaa83d8",
       "patchSha256": "f7f4128d88d386e529a7b4a4fa459abec4ff4eeb7a838d60885e65aac0a492a2",
@@ -798,6 +819,13 @@
       "patchSha256": "559a0f499678b0d9ad0aadb00e9588f31de5fd66b2e3f610429e62a888a88620",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Master's Rebuke",
+      "oracleId": "e68ff836-6e51-4c3a-91e5-f0d649297245",
+      "patchSha256": "6e1a255b33f9cd6620b40ef6b2f70b8a14422ad161a82218cb7888e820512b9e",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
       "name": "Mercurial Spelldancer",
@@ -1211,6 +1239,13 @@
       "patchSha256": "aa66a8f4022f4159d1e9cb14014407da5a7d077e469424c0e020b9463d4914a2",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
+    },
+    {
+      "name": "Stew the Coneys",
+      "oracleId": "f6f1b8da-5e7c-4121-9b0f-fd6678b04991",
+      "patchSha256": "2779f086484e3f35e1449f91b33c6506b2e134b21b0594ccd5f8945adeddb7d8",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
       "name": "Stirring Hopesinger",

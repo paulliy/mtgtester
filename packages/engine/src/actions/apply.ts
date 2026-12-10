@@ -27,7 +27,12 @@ import { evaluateCondition } from '../cards/condition';
 import { mdfcLandFaceDefinition } from '../cards/spell-faces';
 import type { AbilityCost } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
-import { payAbilityCosts, payManaCost, placeCountersOn } from '../effects/resolve';
+import {
+  payAbilityCosts,
+  payManaCost,
+  placeCountersOn,
+  type CostPaymentFacts,
+} from '../effects/resolve';
 import { computeCharacteristics } from '../effects/continuous';
 import { chooseCard } from '../effects/choose';
 
@@ -102,7 +107,7 @@ function* payActivationCosts(
   perm: EnginePermanent,
   costs: readonly AbilityCost[],
   announcedX = 0,
-): GameGen<{ stationPower?: number }> {
+): GameGen<CostPaymentFacts> {
   const mana = manaPortionOf(costs);
   const paysManaBeforeSacrifice = costs.some(
     (cost) =>
@@ -615,11 +620,8 @@ function* applyPriorityActionBody(
         payActivationCosts(ctx, player, perm, costsToPay, payload.x ?? 0),
       );
       if (perm.lastKnownFacts !== undefined) stackEntry.sourceFacts = perm.lastKnownFacts;
-      if (paymentScope.stationPower !== undefined) {
-        stackEntry.triggerScope = {
-          ...stackEntry.triggerScope,
-          stationPower: paymentScope.stationPower,
-        };
+      if (Object.keys(paymentScope).length > 0) {
+        stackEntry.triggerScope = { ...stackEntry.triggerScope, ...paymentScope };
       }
       // Recorded at ANNOUNCEMENT (CR 602.5f/606.3), not on resolution: the restriction is on
       // activating, so countering the ability does not give the activation back. A loyalty

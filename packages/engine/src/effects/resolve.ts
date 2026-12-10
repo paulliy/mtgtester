@@ -1220,7 +1220,8 @@ export function* paySpellAdditionalCosts(
   _sourceInHand: boolean,
   announcedX = 0,
   preparedChoices?: readonly SpellPaymentChoice[],
-): GameGen<void> {
+): GameGen<CostPaymentFacts> {
+  let sacrificed: { power: number; toughness: number } | undefined;
   function* pickCost<T extends EngineCardObject | EnginePermanent>(
     spec: ChooseCardSpec<T>,
   ): GameGen<T | null> {
@@ -1415,6 +1416,8 @@ export function* paySpellAdditionalCosts(
           if (chosen === null)
             throw new Error('engine bug: spell additional sacrifice choice was invalid');
           const permanent = chosen as EnginePermanent;
+          // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
+          if (count === 1) sacrificed = effectivePT(ctx, permanent);
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -1426,6 +1429,7 @@ export function* paySpellAdditionalCosts(
         throw new Error('engine bug: unsupported spell additional cost ' + cost.kind);
     }
   }
+  return sacrificedFacts(sacrificed);
 }
 /**
  * Is `target` (an object id or player id) still a legal target (CR 608.2b)?
@@ -6022,7 +6026,7 @@ function* executeAbilityEffects(
         const target =
           targetId === null ? undefined : ctx.state.players.find((p) => p.id === targetId);
         if (target === undefined) break;
-        for (const top of millBatch(target, effect.count)) {
+        for (const top of millBatch(target, amountOf(effect.count))) {
           yield* moveObject(ctx, top, { zone: 'graveyard' });
           emit(
             ctx,
@@ -12174,6 +12178,22 @@ export function* payManaCost(
   };
 }
 
+/** Facts a cost payment leaves for the ability's resolution scope. */
+export interface CostPaymentFacts {
+  stationPower?: number;
+  sacrificedPower?: number;
+  sacrificedToughness?: number;
+}
+
+/** The scope fields recording the one permanent a sacrifice cost took, if it took one. */
+export function sacrificedFacts(
+  sacrificed: { power: number; toughness: number } | undefined,
+): Pick<CostPaymentFacts, 'sacrificedPower' | 'sacrificedToughness'> {
+  return sacrificed === undefined
+    ? {}
+    : { sacrificedPower: sacrificed.power, sacrificedToughness: sacrificed.toughness };
+}
+
 /**
  * Pay the NON-mana components of an activation cost (CR 601.2h): tap, remove counters,
  * sacrifice. A generator because sacrificing is a zone change, and `moveObject` can ask the
@@ -12191,8 +12211,9 @@ export function* payAbilityCosts(
   announcedX = 0,
   canTap?: (candidate: EnginePermanent, remaining: readonly AbilityCost[]) => boolean,
   canSacrifice?: (candidate: EnginePermanent, remaining: readonly AbilityCost[]) => boolean,
-): GameGen<{ stationPower?: number }> {
+): GameGen<CostPaymentFacts> {
   let stationPower: number | undefined;
+  let sacrificed: { power: number; toughness: number } | undefined;
   for (const [costIndex, cost] of costs.entries()) {
     switch (cost.kind) {
       case 'tap':
@@ -12333,6 +12354,8 @@ export function* payAbilityCosts(
           // one event, so a dies watcher among them sees every one go, whatever the battlefield
           // order (CR 603.10a); one at a time, the order would decide what it saw.
           if (eligible.length === count - i) {
+            if (count === 1 && eligible[0] !== undefined)
+              sacrificed = effectivePT(ctx, eligible[0]);
             for (const chosen of eligible)
               emit(ctx, 'sacrifice', { name: chosen.name, cardId: chosen.cardId }, player.id);
             yield* movePermanentsToGraveyard(ctx, eligible, 'sacrifice');
@@ -12359,6 +12382,8 @@ export function* payAbilityCosts(
           const chosen = options[outcome.index];
           if (chosen === undefined)
             throw new Error('engine bug: sacrifice-cost choice was invalid');
+          // Its last known power and toughness, for "the sacrificed creature's power" (CR 608.2h).
+          if (count === 1) sacrificed = effectivePT(ctx, chosen);
           emit(ctx, 'sacrifice', { name: chosen.name, cardId: chosen.cardId }, player.id);
           yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -12570,7 +12595,10 @@ export function* payAbilityCosts(
     emit(ctx, 'exile', { target: perm.name, cardId: perm.cardId }, player.id);
     yield* moveObject(ctx, perm, { zone: 'exile' });
   }
-  return stationPower === undefined ? {} : { stationPower };
+  return {
+    ...(stationPower === undefined ? {} : { stationPower }),
+    ...sacrificedFacts(sacrificed),
+  };
 }
 
 /**

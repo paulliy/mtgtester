@@ -172,6 +172,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'altar-of-dementia.json',
+    file: scenarioFile(
+      'altar-of-dementia.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/altar-of-dementia.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ancient-copper-dragon.json',
     file: scenarioFile(
       'ancient-copper-dragon.json',
@@ -2056,6 +2069,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'quickling.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/quickling.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'rabid-bite.json',
+    file: scenarioFile(
+      'rabid-bite.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/rabid-bite.json', import.meta.url),
         'utf8',
       ),
     ),

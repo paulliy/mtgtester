@@ -137,6 +137,11 @@ function parseDynamicCountValueUntraced(
       return { kind: 'countPermanents', selector, scope };
     }
   }
+  // "the sacrificed creature's power" (Fling, Greater Good): the one creature the spell's or
+  // ability's cost sacrificed, as it last existed. The validator refuses it on an ability whose
+  // cost does not sacrifice exactly one permanent.
+  if (text === "the sacrificed creature's power") return { kind: 'sacrificedPower' };
+  if (text === "the sacrificed creature's toughness") return { kind: 'sacrificedToughness' };
   if (text === "~'s power" || text === "this creature's power") return { kind: 'powerOfSource' };
   if (text === "~'s toughness" || text === "this creature's toughness")
     return { kind: 'toughnessOfSource' };
