@@ -456,6 +456,18 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     hitCreature(ctx, totem, ownBear, 1);
     expect(playerById(ctx, 'P1').life).toBe(38);
     expect(ownBear.damageMarked).toBe(1);
+    // A creature CARD dealing damage from hand (a channel ability) is not a creature (CR 109.2).
+    const sniper = conjure(ctx, 'P2', bear(), 'hand');
+    pumpStrict(
+      dealDamageToPlayer(
+        ctx,
+        { cardId: sniper.cardId, name: sniper.name, oracleId: sniper.oracleId, controllerId: 'P2' },
+        playerById(ctx, 'P1'),
+        2,
+        { combat: false, sourceIsCommander: false, sourceHasLifelink: false },
+      ),
+    );
+    expect(playerById(ctx, 'P1').life).toBe(36);
   });
 
   it('batch13-eerie-interference — only creature damage to you and your creatures is prevented', () => {

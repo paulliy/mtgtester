@@ -149,6 +149,10 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
             recipient.permanent.controllerId === damageShield.playerId &&
             computeCharacteristics(ctx, recipient.permanent).types.includes('Planeswalker'));
     if (!covered) continue;
+    // "Dealt by creatures" (Ethereal Haze) means creature permanents (CR 109.2): a creature card
+    // dealing damage from another zone (a channel ability) is not covered. A source that left the
+    // battlefield keeps its last-known information.
+    if (damageShield.sourceFilter !== undefined && !sourceIsPermanent(ctx, event.source)) continue;
     if (
       damageShield.sourceFilter !== undefined &&
       !selectMatches(
