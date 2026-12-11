@@ -70,6 +70,9 @@ function parseDynamicCountValueUntraced(
   ) {
     return { kind: 'colorsAmongPermanentsAndSpellsCastThisTurn' };
   }
+  // Party (CR 700.8): "the number of creatures in your party", or "for each creature in your
+  // party" from the per-each cost parse.
+  if (/^the number of creatures? in your party$/.test(text)) return { kind: 'partySize' };
   const opponents = text.match(/^(?:the )?number of opponents$/);
   if (opponents !== null) return { kind: 'countOpponents' };
   const cardsInYourZone = text.match(

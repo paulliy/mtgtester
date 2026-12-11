@@ -230,10 +230,10 @@
       "rank": 4,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 10,
-      "weightedCards": 10,
-      "weightedDecks": 264513,
-      "slotShare": 0.00031462,
+      "cards": 9,
+      "weightedCards": 9,
+      "weightedDecks": 234443,
+      "slotShare": 0.00027886,
       "xmageKnown": 4,
       "members": [
         {
@@ -251,14 +251,6 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The opponent chooses and returns a card from their own graveyard, but returnCardFromGraveyardToHand is chosen by the ability's controller, and no effect lets a chosen opponent make that choice."
-        },
-        {
-          "name": "Cataclysmic Gearhulk",
-          "rank": 5234,
-          "decks": 30070,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The choosePermanentTypesThenSacrificeOthers effect has the controller choose for each player, but this card has each player choose for themselves."
         },
         {
           "name": "Smallpox",
@@ -1059,59 +1051,6 @@
     },
     {
       "rank": 23,
-      "feature": "Conditional spell cost modification",
-      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
-      "cards": 5,
-      "weightedCards": 4.5,
-      "weightedDecks": 97147,
-      "slotShare": 0.00011555,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Gravebreaker Lamia",
-          "rank": 3772,
-          "decks": 43564,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The costReduction static has no way to limit it to spells cast from a graveyard; its filter selects spells by printed characteristics only."
-        },
-        {
-          "name": "Jubilant Skybonder",
-          "rank": 6019,
-          "decks": 25472,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot grant a cast-tax rule static (spells that target this creature cost {2} more) to flying creatures through a layer-6 effect, and targetLifeTax charges life rather than mana."
-        },
-        {
-          "name": "Commander Liara Portyr",
-          "rank": 7968,
-          "decks": 17375,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
-        },
-        {
-          "name": "Luminous Rebuke",
-          "rank": 10795,
-          "decks": 10744,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The cost reduction depends on the chosen target being tapped, and the schema reads a target's tapped state only through tapState, which would restrict targeting instead of reducing cost."
-        },
-        {
-          "name": "Academy Loremaster",
-          "rank": 12055,
-          "decks": 8679,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
-        }
-      ]
-    },
-    {
-      "rank": 24,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 4,
@@ -1155,7 +1094,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -1179,6 +1118,51 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "The schema has no protection quality for a player: protectionFrom only takes colors, 'multicolored' or 'creatures', so 'protection from each of your opponents' cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "feature": "Conditional spell cost modification",
+      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
+      "cards": 4,
+      "weightedCards": 3.5,
+      "weightedDecks": 86403,
+      "slotShare": 0.00010277,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Gravebreaker Lamia",
+          "rank": 3772,
+          "decks": 43564,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The costReduction static has no way to limit it to spells cast from a graveyard; its filter selects spells by printed characteristics only."
+        },
+        {
+          "name": "Jubilant Skybonder",
+          "rank": 6019,
+          "decks": 25472,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot grant a cast-tax rule static (spells that target this creature cost {2} more) to flying creatures through a layer-6 effect, and targetLifeTax charges life rather than mana."
+        },
+        {
+          "name": "Commander Liara Portyr",
+          "rank": 7968,
+          "decks": 17375,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
+        },
+        {
+          "name": "Academy Loremaster",
+          "rank": 12055,
+          "decks": 8679,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
         }
       ]
     },
@@ -2076,14 +2060,6 @@
       "reason": "The schema has no cumulative upkeep whose per-counter cost is an opponent gaining life."
     },
     {
-      "name": "Game Over",
-      "rank": 8637,
-      "decks": 15427,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-01",
-      "reason": "The cost reduction condition needs each player's life compared with half their starting life total, and the schema has no reference to starting life total (a 20 or 40 value would be a guess that varies by format)."
-    },
-    {
       "name": "Super Intelligence",
       "rank": 8658,
       "decks": 15368,
@@ -2227,6 +2203,10 @@
       "by": "modeled"
     },
     {
+      "name": "Cataclysmic Gearhulk",
+      "by": "modeled"
+    },
+    {
       "name": "City on Fire",
       "by": "modeled"
     },
@@ -2251,6 +2231,10 @@
       "by": "modeled"
     },
     {
+      "name": "Game Over",
+      "by": "modeled"
+    },
+    {
       "name": "Ganax, Astral Hunter",
       "by": "modeled"
     },
@@ -2264,6 +2248,10 @@
     },
     {
       "name": "Lab Rats",
+      "by": "modeled"
+    },
+    {
+      "name": "Luminous Rebuke",
       "by": "modeled"
     },
     {

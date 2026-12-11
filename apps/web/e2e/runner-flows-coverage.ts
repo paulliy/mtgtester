@@ -15,7 +15,9 @@ type Helpers = {
  * conditions: revolt, descend, a card leaving a graveyard, permanents entering and creatures dying,
  * the sacrificed creature's power, a creature dealing damage equal to its power, evoke, umbra
  * armor, dredge, delve, mana value bounds on searches, search filters by power, entering
- * toughness, and a creature type chosen as a spell resolves).
+ * toughness, a creature type chosen as a spell resolves, conditional and target-dependent self
+ * cost reductions, party counts, compound reducer filters, an ability's own activation discount,
+ * and combat damage to a player or planeswalker).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -32,6 +34,16 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   const tapBadge = (page: Page, seat: string, name: string): Locator =>
     permanent(page, seat, name).locator('.tap-badge');
   const gameOver = (page: Page): Locator => logLine(page, /game over/);
+  /** How many tapped copies of `name` `seat` controls, counting a stacked tile's badge. */
+  async function tappedCopies(page: Page, seat: string, name: string): Promise<number> {
+    const tiles = permanent(page, seat, name).filter({ has: page.locator('.tap-badge') });
+    let total = 0;
+    for (let i = 0; i < (await tiles.count()); i++) {
+      const badge = await tiles.nth(i).locator('.stack-count-badge').allInnerTexts();
+      total += badge.length > 0 ? Number(badge[0]!.replace(/\D/g, '')) : 1;
+    }
+    return total;
+  }
   /** The decision-panel button `verb` for the option about the card named `card`. */
   const cardChoice = (page: Page, card: string, verb: string): Locator =>
     page
@@ -259,6 +271,43 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   async function podSacrificing(page: Page, victim: string): Promise<void> {
     await activateOnly(page, 'Birthing Pod');
     await expect(page.locator('.log').getByText(`sacrifices ${victim}`).first()).toBeVisible();
+  }
+
+  /** A pending keep/search choice: the decision-panel button for `card`, else the board permanent. */
+  async function keepChoosing(page: Page, seat: string, card: string): Promise<void> {
+    const button = searchChoice(page, card);
+    const onBoard = permanent(page, seat, card)
+      .first()
+      .and(page.locator('.actionable, .targetable'));
+    await passStackUntil(page, button.or(onBoard));
+    if (await button.isVisible()) await button.click();
+    else await onBoard.click();
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** The card named `name` in P1's "Top of library" strip. */
+  const libraryTop = (page: Page, name: string): Locator =>
+    page
+      .locator('.zone-card-thumb')
+      .filter({ has: page.getByRole('img', { name, exact: true }) })
+      .first();
+
+  /** Activate Field of Ruin's destroy ability at the P2 land `target`. */
+  async function fieldOfRuinAt(page: Page, target: string): Promise<void> {
+    const field = permanent(page, 'P1', 'Field of Ruin').first();
+    await passUntil(page, field.and(actionable(page)));
+    await field.click();
+    const rows = page.locator('.source-actions .source-action-row button');
+    if ((await rows.count()) > 1)
+      await rows
+        .filter({ hasText: /Destroy/ })
+        .first()
+        .click();
+    const chosen = permanent(page, 'P2', target).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    await confirmButton(page).click();
   }
 
   /** Cast Kindred Dominance and name `type` as it resolves. */
@@ -702,6 +751,100 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P1', 'Scenario Trinket')).toHaveCount(1);
       await expect(life(page, 'P1')).toHaveText('40');
     },
+    'cataclysm-keeps-one-of-each-type': async (page) => {
+      await cast(page, 'Cataclysm', /Cataclysm/);
+      await keepChoosing(page, 'P1', 'Scenario Bear');
+      await keepChoosing(page, 'P1', 'Plains');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ox'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Relic')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Charm')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Forest')).toHaveCount(1);
+    },
+    'cataclysm-other-creature-kept': async (page) => {
+      await cast(page, 'Cataclysm', /Cataclysm/);
+      await keepChoosing(page, 'P1', 'Scenario Ox');
+      await keepChoosing(page, 'P1', 'Plains');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Ox')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+    },
+    'coiling-oracle-land-onto-battlefield': async (page) => {
+      await cast(page, 'Coiling Oracle', /Coiling Oracle[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Plains'));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'coiling-oracle-nonland-to-hand': async (page) => {
+      await cast(page, 'Coiling Oracle', /Coiling Oracle[^]*resolves/);
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'chandras-ignition-power-to-each': async (page) => {
+      await castAt(
+        page,
+        "Chandra's Ignition",
+        ['P1', 'Scenario Giant'],
+        /Chandra's Ignition[^]*resolves/,
+      );
+      await expect(life(page, 'P2')).toHaveText('36');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Rival Wall')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Giant')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Squire')).toHaveCount(1);
+    },
+    'chandras-ignition-damage-follows-power': async (page) => {
+      await castAt(
+        page,
+        "Chandra's Ignition",
+        ['P1', 'Scenario Squire'],
+        /Chandra's Ignition[^]*resolves/,
+      );
+      await expect(life(page, 'P2')).toHaveText('39');
+      await expect(permanent(page, 'P2', 'Scenario Rival Ogre')).toHaveCount(1);
+    },
+    'field-of-ruin-each-player-fetches-basic': async (page) => {
+      await fieldOfRuinAt(page, 'Scenario Rival Vault');
+      await keepChoosing(page, 'P1', 'Plains');
+      await passStackUntil(page, permanent(page, 'P1', 'Plains'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Vault')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Field of Ruin')).toHaveCount(1);
+    },
+    'field-of-ruin-search-may-find-nothing': async (page) => {
+      await fieldOfRuinAt(page, 'Scenario Rival Vault');
+      const nothing = page.getByRole('button', { name: 'Find nothing', exact: true }).first();
+      await passStackUntil(page, nothing);
+      await nothing.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rival Vault'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
+    },
+    'realmwalker-casts-chosen-type-from-top': async (page) => {
+      await cast(page, 'Realmwalker', /Realmwalker/);
+      const elf = page.locator('.decision-panel').getByRole('button', { name: 'Elf', exact: true });
+      await passStackUntil(page, elf);
+      await elf.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Realmwalker'));
+      const top = libraryTop(page, 'Scenario Elf');
+      await passUntil(page, top.and(actionable(page)));
+      await top.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Elf'));
+    },
+    'realmwalker-other-type-stays': async (page) => {
+      await cast(page, 'Realmwalker', /Realmwalker/);
+      const named = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Shapeshifter', exact: true });
+      await passStackUntil(page, named);
+      await named.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Realmwalker'));
+      await expect(libraryTop(page, 'Scenario Bear')).toBeVisible();
+      await expect(libraryTop(page, 'Scenario Bear').and(actionable(page))).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
     'kindred-dominance-spares-chosen-type': async (page) => {
       await dominanceNaming(page, 'Elf');
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
@@ -1085,6 +1228,89 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       ]);
       await passUntil(page, gameOver(page));
       await expect(tapBadge(page, 'P2', 'Scenario Wolf')).toHaveCount(0);
+    },
+    'into-the-story-reduced-by-opponent-graveyard': async (page) => {
+      await cast(page, 'Into the Story', /Into the Story[^]*resolves/);
+      await expect(hand(page, 'Plains')).toHaveCount(4);
+      await expect.poll(() => tappedCopies(page, 'P1', 'Island')).toBe(4);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Into the Story')).toHaveCount(1);
+    },
+    'into-the-story-full-cost-with-six': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Into the Story')).toBeVisible();
+      await expect(hand(page, 'Into the Story')).not.toHaveClass(/actionable/);
+    },
+    'luminous-rebuke-tapped-target-reduced': async (page) => {
+      await castAt(page, 'Luminous Rebuke', ['P2', 'Scenario Bear'], /Luminous Rebuke[^]*resolves/);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect.poll(() => tappedCopies(page, 'P1', 'Plains')).toBe(2);
+    },
+    'luminous-rebuke-untapped-target-full-cost': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Luminous Rebuke')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'bontus-monument-black-creature-reduced': async (page) => {
+      await cast(page, 'Scenario Zombie', /Scenario Zombie[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Scenario Zombie')).toHaveCount(1);
+      await expect(life(page, 'P2')).toHaveText('39');
+      await expect(life(page, 'P1')).toHaveText('41');
+    },
+    'bontus-monument-white-creature-full-cost': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Soldier')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'diary-of-dreams-page-counters-reduce': async (page) => {
+      await activateOnly(page, 'Diary of Dreams');
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(tapBadge(page, 'P1', 'Diary of Dreams')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+    },
+    'diary-of-dreams-casting-adds-page': async (page) => {
+      await cast(page, 'Scenario Insight', /Scenario Insight[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Diary of Dreams').locator('.counters')).toContainText(
+        /page.*4/i,
+      );
+      await expect(permanent(page, 'P1', 'Diary of Dreams')).not.toHaveClass(/actionable/);
+    },
+    'grateful-apparition-hits-planeswalker': async (page) => {
+      await attack(page, [['Grateful Apparition', 'Scenario Walker']]);
+      // The proliferate choice opens from the planeswalker itself.
+      const walker = permanent(page, 'P2', 'Scenario Walker').and(actionable(page));
+      await passStackUntil(page, walker);
+      await expect(permanent(page, 'P2', 'Scenario Walker')).toContainText('loyalty×4');
+      await walker.click();
+      await page
+        .locator('.source-actions .source-action-row button')
+        .filter({ hasText: /^Proliferate/ })
+        .click();
+      await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+      await passUntil(
+        page,
+        permanent(page, 'P2', 'Scenario Walker').filter({ hasText: 'loyalty×5' }),
+      );
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'grateful-apparition-blocked-no-trigger': async (page) => {
+      await attack(page, [['Grateful Apparition', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(logLine(page, /proliferate/i)).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Walker')).toContainText('loyalty×5');
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'deadly-alliance-party-of-two': async (page) => {
+      await castAt(page, 'Deadly Alliance', ['P2', 'Scenario Bear'], /Deadly Alliance[^]*resolves/);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect.poll(() => tappedCopies(page, 'P1', 'Swamp')).toBe(3);
+    },
+    'deadly-alliance-no-party': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Deadly Alliance')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
     },
   };
 }

@@ -1993,14 +1993,22 @@ export function castFromLibraryTopCandidates(
   const top = player?.library[0];
   if (player === undefined || top === undefined) return [];
   const candidate = spellZoneCandidate(ctx, top, playerId, spellDefinition);
-  const source: SelectorSource = { cardId: '', controllerId: playerId };
   const eligible = gatherRuleStatics(ctx).some((entry) => {
     if (entry.static.kind !== 'castFromZone' || entry.static.zone !== 'libraryTop') return false;
     if (entry.controllerId !== playerId) return false;
     if ((entry.static.lifeInsteadOfMana === true) !== (payment === 'life')) return false;
-    return (
-      entry.static.filter === undefined || selectMatches(candidate, entry.static.filter, source)
-    );
+    if (entry.static.filter === undefined) return true;
+    // "Creature spells of the chosen type" (Realmwalker) reads the permission's source's
+    // as-enters choice.
+    const chosen = ctx.state.battlefield.find(
+      (perm) => perm.cardId === entry.sourceCardId,
+    )?.chosenOption;
+    const source: SelectorSource = {
+      cardId: entry.sourceCardId,
+      controllerId: playerId,
+      ...(chosen !== undefined ? { chosenOption: chosen } : {}),
+    };
+    return selectMatches(candidate, entry.static.filter, source);
   });
   return eligible ? [top] : [];
 }

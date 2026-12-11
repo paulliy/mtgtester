@@ -6998,31 +6998,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "15fbb7b1-c62d-4f82-9f35-2c10299779f4",
-    "name": "Lurking Predators",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Reveal top; put a creature onto the battlefield, otherwise optionally bottom it",
-          "effects": [
-            {
-              "op": "revealCreatureOrBottom"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "1612a08f-fc1f-45cf-ae03-5f021a46869d",
     "name": "In the Trenches",
     "handledLines": [
@@ -10056,47 +10031,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1e9b3c9e-07ae-4de5-8607-93773825f655",
-    "name": "Raiders' Karve",
-    "handledLines": [
-      "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },
@@ -27201,7 +27135,6 @@
     "oracleId": "57296ea3-3c0d-49b7-bc08-0d0d8414e9ad",
     "name": "Nightscape Familiar",
     "handledLines": [
-      "Blue spells and red spells you cast cost {1} less to cast.",
       "{1}{B}: Regenerate this creature."
     ],
     "def": {
@@ -27235,28 +27168,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 1
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "color",
-                "value": "U"
-              },
-              {
-                "kind": "color",
-                "value": "R"
-              }
-            ]
-          },
-          "kind": "costReduction"
         }
       ]
     }
@@ -29803,35 +29714,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5fe07a76-f261-4f16-8a15-571bed707261",
-    "name": "Sigarda, Font of Blessings",
-    "handledLines": [
-      "You may cast Angel spells and Human spells from the top of your library."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Angel"
-              },
-              {
-                "kind": "subtype",
-                "value": "Human"
-              }
-            ]
-          },
-          "kind": "castFromZone",
-          "zone": "libraryTop"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -49591,50 +49473,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "a563ede9-b92f-4285-88f8-abcbdd017742",
-    "name": "Explorer's Scope",
-    "handledLines": [
-      "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a5852994-d816-4e62-8a03-254223714544",
@@ -74118,37 +73956,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ef4c478c-7019-4ec0-8edf-2a3078a8e97a",
-    "name": "Drag to the Roots",
-    "handledLines": [
-      "This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 2
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ef71ef07-8a35-41ec-a851-d95e9e3a221b",
     "name": "Bilbo's Gambit",
     "handledLines": [
@@ -97929,37 +97736,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-drag-to-the-roots",
-    "name": "Drag to the Roots",
-    "handledLines": [
-      "This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 2
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dragon-cursed-halls",
     "name": "Dragon-Cursed Halls",
     "handledLines": [
@@ -101373,50 +101149,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-explorer-s-scope",
-    "name": "Explorer's Scope",
-    "handledLines": [
-      "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-expressive-iteration",
@@ -120136,31 +119868,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-lurking-predators",
-    "name": "Lurking Predators",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Reveal top; put a creature onto the battlefield, otherwise optionally bottom it",
-          "effects": [
-            {
-              "op": "revealCreatureOrBottom"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-mad-auntie",
     "name": "Mad Auntie",
     "handledLines": [
@@ -126866,7 +126573,6 @@
     "oracleId": "oracle-nightscape-familiar",
     "name": "Nightscape Familiar",
     "handledLines": [
-      "Blue spells and red spells you cast cost {1} less to cast.",
       "{1}{B}: Regenerate this creature."
     ],
     "def": {
@@ -126900,28 +126606,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 1
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "color",
-                "value": "U"
-              },
-              {
-                "kind": "color",
-                "value": "R"
-              }
-            ]
-          },
-          "kind": "costReduction"
         }
       ]
     }
@@ -132585,47 +132269,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-raiders-karve",
-    "name": "Raiders' Karve",
-    "handledLines": [
-      "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },
@@ -139418,35 +139061,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sigarda-font-of-blessings",
-    "name": "Sigarda, Font of Blessings",
-    "handledLines": [
-      "You may cast Angel spells and Human spells from the top of your library."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Angel"
-              },
-              {
-                "kind": "subtype",
-                "value": "Human"
-              }
-            ]
-          },
-          "kind": "castFromZone",
-          "zone": "libraryTop"
         }
       ]
     },

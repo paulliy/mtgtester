@@ -96,6 +96,7 @@
     "Bolas's Citadel": "074ac83c600b370254587cec0977f0f9c8be1819fa6b72067e18ffabcdc45fdb",
     "Bolt Bend": "e34731fbc50dbe1140b6c7d27cdd63b5d046c6fddf99c7f3e9e5c03981fd62bc",
     "Bonders' Enclave": "99a43cae0ad52170dac191b8ff2663160ea1de10543727ea177fc7fe67557e7b",
+    "Bontu's Monument": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
     "Bottomless Pit": "3e70a3db7bc2437db19f3e7479ebb4eb3a3de4e96aed439d799fc53b2a858d93",
     "Braids, Arisen Nightmare": "dabca9c4b2522112d857cb7103573005d1735aabf628bcbaadc0858f2e7ef2b5",
@@ -115,10 +116,12 @@
     "Canoptek Wraith": "04d5efb7388c9a8185ee2000da27e3c1fe20e8da9a1061abff8f431729d2e4b2",
     "Captain America, Skybound": "e0fd42e6696204ae8cdbd23b1b5a9576da3ee8573327710106c2726512fa023b",
     "Carrion Feeder": "7fb3a771052de7acaa2d3eaebe9c39509ae68522bd344b4bd2491f77e6a3e069",
+    "Cataclysm": "07d8c6b861aae4cc48e07afe5d8a8804db24e30951264f4e5a9415a5dfd70f65",
     "Celebrate the Mountain-king": "bcb33e09cc00ce91a1cbc0d2b24e41f7a40fc3be9ca5eef4b2dc6b27102e80ae",
     "Chains of Custody": "eb434266ac7e174bfb596bcaf65bedc3e305f5b661553e946f4e3cc80979feca",
     "Challenger Troll": "82969627cdaf339822e30d2030d0b69f02faf3a18b19fd398d9282b40ede6c58",
     "Champion of Lambholt": "7ae06980c1fe8ea421f90e6a5b8485a93182c677e9ea37a94ab5511d11012f63",
+    "Chandra's Ignition": "206ea5c8c664a0a5a91299101cfc8532ee2a5215561b70e680f5c688a5ba63a6",
     "Changing Loyalty": "c57a249316e0f083aae223224957ca14c9fd90badb941b38c27ed6c6cab578d0",
     "Chaos Warp": "0a92bef047916a597355070ad23e806e609a1f66affb5af24a5e236d1f961014",
     "Chasm Skulker": "398a28b3d5cefd7ceeeaec476f923868be91dcbcdc82ca9f1b229f02ff6edb95",
@@ -128,9 +131,9 @@
     "Clarion Conqueror": "72891f840071178f2b8f0f16c38e5872791dfee9312e488be8d6d5ca010f2413",
     "Clever Concealment": "fc013d57e113d5dedda518615a991151aaf8eaebedb9d05877a3ef90838f19fa",
     "Cloak of Confusion": "ad25a794244abd775a070eff00cdd3a8b80efa826b43b47d1f8d46d6f95849bc",
-    "Cloudfin Raptor": "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a",
     "Cloudshift": "f395c17bce6ec6a28a8660e3e654a9000472994865f503c606bf0994b6ce4977",
     "Coercive Portal": "0e8d3f5950c9e0188d416adc24a8abb6b713021ab09b216c2f614f6a2aa25cc8",
+    "Coiling Oracle": "6a7ede4a200e490515953dda07bc468faa20aff040aa93de0c88ad1eaa5af3ca",
     "Cold-Eyed Selkie": "ab119a762e40d00c0539b10f8f46c8eca81592b4bff5e4c80eae4c48f9c50aa2",
     "Collector Ouphe": "85cbd6dd67d5c09b876ec1c932fd418e9c78414ed3f263612a7499c2817adbf2",
     "Colossal Badger // Dig Deep": "e2de0bea44b3ebe4fcbc504727825bd38da4c3ee45e6262a40957a50cf32a070",
@@ -170,6 +173,7 @@
     "Darksteel Colossus": "2f77fc8d5cf38b9fbc31d322725389e4e4c0f8490d8b62335175062c08c90111",
     "Dauthi Embrace": "6bcd1990759fcb30c0eebf66fca9b88852e9687b5f974bee414ba706b93e173f",
     "Dawn's Truce": "9b94a7f24557052e39ba56e4a491a924a83f664f8eea7d2f37ff14dcd488877b",
+    "Deadly Alliance": "b2b2f064879268b60f05df41c6786b4a8ceca395b24039d44592afbb306b2a86",
     "Deafening Silence": "6a34ae14eb2e264035ad80521b0eca32dbe9b933dbc30b35a6cfd219e0f47bea",
     "Death's Shadow": "405025177941e44e7b90dd0c6c3ba4ef90c7c353ad51aa94b7b40e158fd3b84c",
     "Decadent Dragon // Expensive Taste": "f526863c10d25ef90de79016ff4dfe96da4730d89ba31714f6ac42760b8dfc27",
@@ -179,7 +183,7 @@
     "Deflecting Swat": "86d8f5d8bf34253fc713b8bf935e1c6e32f8ea805d57df0a112f54344f26f9fe",
     "Delirium": "7f67096386be6374ad6079171689a2ceec128353a3e0e2abe544784ad5181573",
     "Denethor, Ruling Steward": "7bf5b8c0401d28ea29c92c036decde9394813d7baf6e17778caeea6c925d87e8",
-    "Devastation Tide": "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a",
+    "Diary of Dreams": "abc90117b44159de4b7949aab5d771486a7160c8575f93bd4ab3aab203ee840c",
     "Dimir Infiltrator": "f66e78902b8f081d584a8d5de077af1eca69fb7aab0482ef69caef3d1d959f18",
     "Dingus Staff": "fa26a662e0d1a4e2bdabcbb0164f9e7d8df110cd13333ee0af014c9e00c5a825",
     "Dirgur Island Dragon // Skimming Strike": "9e682154b339327c917e7c35f867307e9bd92a9ca55394fadce81e2479b87ad6",
@@ -187,6 +191,7 @@
     "Displace": "e14c7df36be12e6b3d9302ea5eb9cd9902a04cb3f73d71e1f6f101286606ac1f",
     "Display of Power": "04e7139139882df20b82d5db6199236f5ea8cbae1917249f20ad24269127625c",
     "Dissipate": "6de4311fd6dcb40d08caf75daef32a90264a59d68db612c0237c869b5fa49812",
+    "Divinity of Pride": "06432fb0626a3a530337ca606996f08c3d17b433c67bc256ee15ea2e6162860e",
     "Dizzy Spell": "367867c5978ac2139dbd115ad62fe60e3685f2fa0db6f198fe0ec3f3d183e816",
     "Dollmaker's Shop // Porcelain Gallery": "1c35524e7fddd802fb1b0914bd1b6b10a1548ca20a8eaae70c839e1401173412",
     "Donatello's Technique": "fad541d300988d906cae005a838af21506ed3c487af35298b7ad7fe9543e7591",
@@ -243,6 +248,7 @@
     "Fang Dragon // Forktail Sweep": "c659b8da42cc11db41431201cc87d9ba1b080fc31749f032b8d7008e5572e58e",
     "Ferocious Werefox // Guard Change": "8ae13a55d7a76704207c7cb4f9b4e671599232e33e7124604003d2d6e32a5a96",
     "Fervent Charge": "2b795360d43fd14f1955f9c4e046f78b2279c708f399f2c920f8071189cc9ff1",
+    "Field of Ruin": "f7e981305c1236a441ce209b3efee54065b5f5ed453a10a12cfe898d18f788c9",
     "Fierce Guardianship": "bed73877ab5abe9f0e996cfb5dcd30da8730631557ce1d42b9238e6660be1a7c",
     "Fiery Temper": "c38c7a75c403275396d9c15645d3e6d549cf2f89c1478963af6196f1005fd36c",
     "Fight On!": "fc40fd2ce75c0dff89f7d2ec613432766635a19d2e45b3b7a3310cb555fc3d94",
@@ -271,7 +277,6 @@
     "Forum Filibuster": "0ba03edb28796d0bf9c9db05a772b35e3a219d24ff8a81648d9a440a2fd35cb2",
     "Forum of Amity": "b49800b6e3d748f53ad05c73cbf239e4c57e16fac1e8288c5fdf8d1f36b384ee",
     "Foulmire Knight // Profane Insight": "6147ece0c740e8e6f6b52e7a7fc85e9010317a91cca56c6c02c91290cb99d0e4",
-    "Four Knocks": "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61",
     "Franklin Richards, Ascendant": "8185139048a7134b9e67a9e4740af3c37acafac1d1994a388e1cad0d464f6d0c",
     "Frolicking Familiar // Blow Off Steam": "b33cc724d4863acca78a3f5112bdfebfd738cfec3da786cc05eaa7dec0113cbc",
     "Frontier Siege": "1b195bc9d7e3f03e803eb4ad56d689fbd073b725d5ce8076b9998e0740982641",
@@ -308,6 +313,7 @@
     "Goldspan Dragon": "4e73abb21fa55d806e018b64419cc19d2577a80ed54b3f326fdf2657fe8e679d",
     "Gollum, Silent Slinker // Meager Meal": "f8a80a8a9ac6f361fad42de176c66285eb8752ada6fe734511074149f7414ad9",
     "Gonti, Lord of Luxury": "3d75366c1dcf191f0384f54341c49d028a78c577a69518e0180cc825da1040e1",
+    "Grateful Apparition": "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e",
     "Grave Pact": "95b1368f1aaf0c60f22dc006f5ffaf16c914c304264770543b7f60cd522b105a",
     "Great Ugly-Looking Goblin // Clap! Snap!": "6d89104f9c19a53bdce3b26d7bd675305cd296e5d138be404ee0c8e9c9cf955a",
     "Greater Sandwurm": "31be19872de43b2a58d83e029849eb4d854a2a98fe33cc1b64cbd57a95e4bc4c",
@@ -358,6 +364,7 @@
     "Insolence": "27763625e27b1e341fb84b8ec0ad0699da88842e1fb68d3cdcfedc28cfa1565e",
     "Inspiring Call": "c650024b4da3fb908aa01ec00751a29d8d6c13255ca027e98bc9a8e0c25cf1d1",
     "Intermediate Chirography": "cc793f0486cdb04f472c10c7449ef03a7813227931f526a6b8d296ccdbabe932",
+    "Into the Story": "c8195053914a4e72a63ab83205baa6f549ce509c07c75030e5d69f00c373f075",
     "Into the Time Vortex": "95e845342b47e8d0f475cb460c5bf62f12ce888cbb54353c514661f5f36d31b1",
     "Invisible Woman": "e669176870f40516af34d6c86e4ece9afc834da055d65e93f0331026408ddd2c",
     "Iron Apprentice": "46fcccb41b003c4e811243f737759ceade7e071cb7fc8852b48df71a94e0d680",
@@ -410,6 +417,7 @@
     "Lord of Atlantis": "39a73e70444e28956a450df9024910eccaac550133d9545182a6ebedaae0a19c",
     "Lotus Cobra": "42b91a02e953caded5dada024164a5188922839eeaf6e15a44a2f4a626b10dbb",
     "Loxodon Gatekeeper": "e0ae0e1d7892e87d897d5f4dd4dfe4b2182ed96ac6b17952526943bc61a762c4",
+    "Luminous Rebuke": "c5f5c1d4766a1f7e01bbe05ab261e9a437a819a617e5d272b99fdc6316f72980",
     "Lurking Predators": "c8e0377f7eee329c48107ab2ea4931f08562c81696cbdf6470863fa619c848d1",
     "Madame Null, Power Broker": "3fd679e8d950b507d99a4a070fcc8d785e9eaae1ffc54f74694a0460a67e32ed",
     "Magister of Worth": "451bf4625ff0897b90c9916de15185ef9e81de89f0bc1be1fcfb170f7d77c653",
@@ -543,6 +551,7 @@
     "Razortrap Gorge": "a111896d59d8e1afe2c7624816da0f5c4ad3c9f9fd7fcca95f938c4bb65bed65",
     "Reality Shift": "bf2b48653701608f7cd081357bccad6a95ae8127597042346b72439a9ca9600a",
     "Realm-Cloaked Giant // Cast Off": "a24caaea63b65839b17e8182c2a9fcbb7f2649e98e1ef2bfebe8d7066394dbdc",
+    "Realmwalker": "59baf5f2019432286f5b748bd74a26ea8ed30be08a9872db34232a41591480a2",
     "Reassembling Skeleton": "edd9602c1ce6d7ea533de8c08c9feb60f99b43a607d2df9e5b674d9946b61630",
     "Rebuff the Wicked": "e071417dfbbacce2cd007719b51c66433b5cb3fbf85cd829a9f3cc366e9a237e",
     "Redemption Arc": "c7576127ac9961bc64db1cf2b1cb4072c6d6e9944b6fa4c88f77c01e96d67638",
@@ -625,7 +634,6 @@
     "Silverflame Squire // On Alert": "3f14e028196c80fd66eb72f20601363ab48397a85ca2842f5e5f6aac3ba3c3bf",
     "Simian Spirit Guide": "db578fbb9f139562de9c9d336dccbd8878635592c7ee548c3414d08c9b9d63f0",
     "Simic Growth Chamber": "7e5d25c3efd3238ae420531ebef357c7e0629b6e9d387a69afffcce9638314ea",
-    "Sire of Seven Deaths": "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700",
     "Siren Stormtamer": "9dc28d7eaa27c68a9f2ffde7ccae5f28f74f2b27baff511fe5b11e2d822cfc2d",
     "Siren's Call": "71bf9bf7017f371060a98c8ac43be0cf459f3029cb115c1a86bce0f4a09a467f",
     "Sivitri, Dragon Master": "f3e1cc6f16f788685d23f89ea4ee1c95a0122e8053265fb69cc371ac01490b64",
@@ -737,7 +745,6 @@
     "Two-Headed Hunter // Twice the Rage": "70dec740af0e3e6c4f015d8d470f00534cff0f462eee0ec033eb51718854f54d",
     "Tyrant's Choice": "a56919c3dcd1a8f5f626f7b08f37346decc85d51bdf35e350a1e4c09bd8e7272",
     "Tyrant's Familiar": "c5d073e500e8090f478e0095df9dde5215600f5bcb347d0fbdbbe526b8c020c4",
-    "Umbra Mystic": "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc",
     "Unbreakable Formation": "c0032b5882eac2dab751071f0e153e44f6a893f674fca87ab09b69e8ff7ecc22",
     "Unquestioned Authority": "5d0e89744f57d1bf4d94be83fcbcb618da89c0cd6c207d13a9fda6543b080e57",
     "Untimely Malfunction": "c731141ee3cdd337701555e3faa7e8e928fa3bd92117178dbff35c38bf0e9333",
@@ -773,7 +780,6 @@
     "Wasteland": "df341dbf1ab987564ed412036700ef50407b811a5a591ff20aadb0b9d3fe924e",
     "Wastes": "b0d2d6d24b2e98197ae59fe7fbc3b91b1fcf2c62da819afbd683f755f81b2e19",
     "Watcher for Tomorrow": "02360583993a6941a09046d20aefacec8e53d3acaa1cc092eee1f67eff3f2e57",
-    "Weaponcraft Enthusiast": "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890",
     "Wear // Tear": "fe984b8abf1ac010710964b66352478f43b6cb9de73b93cf0baa4b179a1e091f",
     "Weathered Wayfarer": "42ef11f806b155602ccdd9ce54d2cd2e123a4df1d42d90c83dcedad110cfaafd",
     "Whispers of Emrakul": "e6f95077a5da3657729c65b8c329cc5e93faffd0a530aee542abc934d02e7be7",
@@ -788,13 +794,19 @@
     "Wizard's Retort": "260eecc0cb297f7cf1401e2e2249b801a24cf8f93647d6201271ad0739e2afe7",
     "Woodland Acolyte // Mend the Wilds": "f5f96c0e61f618a8aea7980123840a07d9f904deb5d24d378f6cf1af1bce8d9d",
     "Workshop Assistant": "e33cf0e7cfea2bd2dfcf5aa0d97cd9b9c56bbcbcc9eb93303ad63bf83d4794b5",
-    "Worm Harvest": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d",
     "Xenagos, God of Revels": "dfe7ee79fe6d8e7918e0add5c742cc721d77cd73ae45bb751f259920e02ed91a",
     "Young Blue Dragon // Sand Augury": "bd4ccc1fedd99e43490c17e6b0b2c4b4792495d6bcb74460c678af5c64acb025",
     "Zanarkand, Ancient Metropolis // Lasting Fayth": "7df6a6321a1f34d6c704cba92922a1920876521d88dd4961582a566511308503",
     "Zodiac Monkey": "0908ac70cfca320931f000ebcae12d36c9789408e3e48d8627479f254a11557d",
     "Zopandrel, Hunger Dominus": "3fb2373850b97ba8e69853c7ea2f6fdbdc3cd32ea4c88e968bf47bde8436347f",
-    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493"
+    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493",
+    "Cloudfin Raptor": "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a",
+    "Devastation Tide": "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a",
+    "Four Knocks": "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61",
+    "Sire of Seven Deaths": "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700",
+    "Umbra Mystic": "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc",
+    "Weaponcraft Enthusiast": "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890",
+    "Worm Harvest": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d"
   },
   "cards": {
     "00655037d7422a06b8926f8538613d5998a3c10bd7cdf633b10aa75e91e592d9": {
@@ -1689,6 +1701,42 @@
         "defense": null
       }
     },
+    "06432fb0626a3a530337ca606996f08c3d17b433c67bc256ee15ea2e6162860e": {
+      "oracleId": "2c91c236-34d7-4454-a55a-784db7f68bde",
+      "scryfallId": "2e40c246-276b-45f1-ac86-f15c0df62a08",
+      "name": "Divinity of Pride",
+      "manaCost": "{W/B}{W/B}{W/B}{W/B}{W/B}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "W"
+      ],
+      "typeLine": "Creature — Spirit Avatar",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Spirit",
+        "Avatar"
+      ],
+      "oracleText": "Flying, lifelink\nThis creature gets +4/+4 as long as you have 25 or more life.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Lifelink"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "069593a2fb3dd2d4d28b5741f452ef3bad6c9662a747880792f1daa37e96836f": {
       "oracleId": "b8619990-9dc2-4fcc-bc7e-457b77cd2a8e",
       "scryfallId": "4821d865-2a46-4611-ab93-1a9fdde08302",
@@ -1773,6 +1821,34 @@
       ],
       "subtypes": [],
       "oracleText": "As this land enters, you may reveal an Island or Swamp card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {B}.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "07d8c6b861aae4cc48e07afe5d8a8804db24e30951264f4e5a9415a5dfd70f65": {
+      "oracleId": "b0479ca4-e925-4aa7-a4fa-f7e01f899ac5",
+      "scryfallId": "713160be-bcfd-4ef5-9457-c02b926ba06e",
+      "name": "Cataclysm",
+      "manaCost": "{2}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player chooses from among the permanents they control an artifact, a creature, an enchantment, and a land, then sacrifices the rest.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -3877,36 +3953,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61": {
-      "oracleId": "64fe83b1-5aae-4433-82c3-a11c8c83137e",
-      "scryfallId": "02fe50fc-6c6c-43e7-ad0e-8f13a254da2a",
-      "name": "Four Knocks",
-      "manaCost": "{2}{W}",
-      "cmc": 3,
-      "colors": [
-        "W"
-      ],
-      "colorIdentity": [
-        "W"
-      ],
-      "typeLine": "Enchantment",
-      "supertypes": [],
-      "types": [
-        "Enchantment"
-      ],
-      "subtypes": [],
-      "oracleText": "Vanishing 4 (This enchantment enters with four time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nAt the beginning of your first main phase, draw a card.",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Vanishing"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "1efd23c5a6a2393adcc2ab4c4ae0514eb36fc0719a0ec6b04533dbf42dc4ef16": {
       "oracleId": "b4dbbf56-d7df-4183-bb48-cfc6b4d0468f",
       "scryfallId": "707e9d2e-3934-4b90-878d-4699ac1cbe89",
@@ -4112,6 +4158,34 @@
       ],
       "subtypes": [],
       "oracleText": "Put a +1/+1 counter on target creature and untap it.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "206ea5c8c664a0a5a91299101cfc8532ee2a5215561b70e680f5c688a5ba63a6": {
+      "oracleId": "f61680da-606e-4d16-b0a0-361aa5210901",
+      "scryfallId": "960f45a3-f9cf-41e6-b813-f3dee620a944",
+      "name": "Chandra's Ignition",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target creature you control deals damage equal to its power to each other creature and each opponent.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -6003,6 +6077,32 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963": {
+      "oracleId": "940ba435-7abc-40f8-a5af-c1c653b3284e",
+      "scryfallId": "171a9a3f-6278-4921-9848-2b8459869d6c",
+      "name": "Bontu's Monument",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Black creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, each opponent loses 1 life and you gain 1 life.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "33c6149e7443a3b97484dc3ce01515a81e91e83af46a878ca95da0c306685429": {
       "oracleId": "b08633e9-7b8f-4f69-a3b7-8d982b17574c",
       "scryfallId": "2021033b-ccad-4cb0-9528-357a3c726008",
@@ -7154,39 +7254,6 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
-    "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890": {
-      "oracleId": "7c27136a-bf9d-4f42-9c37-abe347fad1bb",
-      "scryfallId": "fe99535a-cc81-4e79-9d30-d514c86b849c",
-      "name": "Weaponcraft Enthusiast",
-      "manaCost": "{2}{B}",
-      "cmc": 3,
-      "colors": [
-        "B"
-      ],
-      "colorIdentity": [
-        "B"
-      ],
-      "typeLine": "Creature — Aetherborn Artificer",
-      "supertypes": [],
-      "types": [
-        "Creature"
-      ],
-      "subtypes": [
-        "Aetherborn",
-        "Artificer"
-      ],
-      "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)",
-      "power": "0",
-      "toughness": "1",
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Fabricate"
-      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -9776,6 +9843,38 @@
         "defense": null
       }
     },
+    "59baf5f2019432286f5b748bd74a26ea8ed30be08a9872db34232a41591480a2": {
+      "oracleId": "b81eaa2f-0554-41c6-bdf6-d1cb73b8f56f",
+      "scryfallId": "52733829-27b7-40ec-a897-cabab35b3729",
+      "name": "Realmwalker",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Shapeshifter",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter"
+      ],
+      "oracleText": "Changeling (This card is every creature type.)\nAs this creature enters, choose a creature type.\nYou may look at the top card of your library any time.\nYou may cast creature spells of the chosen type from the top of your library.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Changeling"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "59f2909db161b8881b303f79dae09c1cf82b2928a47912a542f1c340f2290a72": {
       "oracleId": "552f0163-a19d-4671-888f-044fc0354875",
       "scryfallId": "c54a2256-673d-4d93-9e1d-7790bf254881",
@@ -10376,40 +10475,6 @@
       "defense": null,
       "keywords": [
         "Enchant"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
-    "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a": {
-      "oracleId": "cb0e1afa-fd9e-4bf9-bcb1-6e8110d6e2ff",
-      "scryfallId": "54bb0672-adb4-4aad-a4c0-77a0e7373bac",
-      "name": "Cloudfin Raptor",
-      "manaCost": "{U}",
-      "cmc": 1,
-      "colors": [
-        "U"
-      ],
-      "colorIdentity": [
-        "U"
-      ],
-      "typeLine": "Creature — Bird Mutant",
-      "supertypes": [],
-      "types": [
-        "Creature"
-      ],
-      "subtypes": [
-        "Bird",
-        "Mutant"
-      ],
-      "oracleText": "Flying\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
-      "power": "0",
-      "toughness": "1",
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Flying",
-        "Evolve"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -11098,6 +11163,73 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6a7ede4a200e490515953dda07bc468faa20aff040aa93de0c88ad1eaa5af3ca": {
+      "oracleId": "69fd4ddf-9ed8-4c56-bef3-9944daf05e4f",
+      "scryfallId": "559ff1b1-018c-4e08-9531-8af20af47d05",
+      "name": "Coiling Oracle",
+      "manaCost": "{G}{U}",
+      "cmc": 2,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Creature — Snake Elf Druid",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Snake",
+        "Elf",
+        "Druid"
+      ],
+      "oracleText": "When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e": {
+      "oracleId": "f1b3e0fc-1dc3-4eba-bd54-557f036f5ea9",
+      "scryfallId": "5e1cf888-dd41-4cc2-a16e-3414ef7a78ed",
+      "name": "Grateful Apparition",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Spirit",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Spirit"
+      ],
+      "oracleText": "Flying\nWhenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Proliferate"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -15530,36 +15662,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a": {
-      "oracleId": "4245ee98-2d4c-49d1-8d07-80760cae2bf9",
-      "scryfallId": "2d493bd6-af71-45be-bd4c-1d8f94bca19e",
-      "name": "Devastation Tide",
-      "manaCost": "{3}{U}{U}",
-      "cmc": 5,
-      "colors": [
-        "U"
-      ],
-      "colorIdentity": [
-        "U"
-      ],
-      "typeLine": "Sorcery",
-      "supertypes": [],
-      "types": [
-        "Sorcery"
-      ],
-      "subtypes": [],
-      "oracleText": "Return all nonland permanents to their owners' hands.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Miracle"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "9a0e59d80b1bbc7de43858d5ed720217e11ecd7c85afc8c65ac96fae7e1f24e2": {
       "oracleId": "5e62b51d-faec-4aa0-9504-cf2c282d08ea",
       "scryfallId": "64b67170-1602-4050-80c0-ade2a6cac211",
@@ -17439,6 +17541,32 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "abc90117b44159de4b7949aab5d771486a7160c8575f93bd4ab3aab203ee840c": {
+      "oracleId": "98b43c61-4563-4a29-8cf0-fb8b34f337ce",
+      "scryfallId": "ee1e0a96-af80-444e-a456-5b256cf60625",
+      "name": "Diary of Dreams",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Book",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Book"
+      ],
+      "oracleText": "Whenever you cast an instant or sorcery spell, put a page counter on this artifact.\n{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ac39b4f00910602a5d4f2038f9ed5a9c13f09de367d4c89bc66eaa8efc823f51": {
       "oracleId": "88600bd4-4dcc-4788-bba4-78b6cf5ad8f8",
       "scryfallId": "d513e533-d3c5-45a1-a03c-2770b7b6832b",
@@ -18183,6 +18311,34 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "b2b2f064879268b60f05df41c6786b4a8ceca395b24039d44592afbb306b2a86": {
+      "oracleId": "0d2cdcc6-da65-4f66-ba38-111efad44919",
+      "scryfallId": "007a5c8c-ed0b-4844-9393-a3d25d4ffa1d",
+      "name": "Deadly Alliance",
+      "manaCost": "{4}{B}",
+      "cmc": 5,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nDestroy target creature or planeswalker.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "b2fee5793dc43be746bd70fab85bd960c1b054fd8fff8ad18415a15daeede07e": {
       "oracleId": "532ee9c3-391c-44db-8ed5-a1d28fd7f876",
@@ -19917,38 +20073,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d": {
-      "oracleId": "b2223f1c-e607-43e0-86dd-5e3225330066",
-      "scryfallId": "36b5c006-115f-441e-84d4-fbff390a2c00",
-      "name": "Worm Harvest",
-      "manaCost": "{2}{B/G}{B/G}{B/G}",
-      "cmc": 5,
-      "colors": [
-        "B",
-        "G"
-      ],
-      "colorIdentity": [
-        "B",
-        "G"
-      ],
-      "typeLine": "Sorcery",
-      "supertypes": [],
-      "types": [
-        "Sorcery"
-      ],
-      "subtypes": [],
-      "oracleText": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Retrace"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "c51d55e7df204a7b74f5ccfe5f5a58b4349adecad02f0c0fe15b2b1940059d75": {
       "oracleId": "01f29158-2dc9-4b9d-b726-add5d3fd5782",
       "scryfallId": "b63d828d-4f62-424b-969a-00dcc4651b56",
@@ -20130,6 +20254,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "c5f5c1d4766a1f7e01bbe05ab261e9a437a819a617e5d272b99fdc6316f72980": {
+      "oracleId": "d96141af-313f-4ea9-a249-d9eb22cd2431",
+      "scryfallId": "621839e1-2756-4cdc-a25c-5f76ea98dd87",
+      "name": "Luminous Rebuke",
+      "manaCost": "{4}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "This spell costs {3} less to cast if it targets a tapped creature.\nDestroy target creature.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "c6459f9ac45f2d5ad423b289921a8f98cc6ca5336aaf4fdd57ed8d564de23ade": {
       "oracleId": "0dfdf1a1-a3a9-490f-bd9d-dcba088c6785",
       "scryfallId": "c66fa93a-6888-4297-b22e-7d69fd25c0d7",
@@ -20221,40 +20373,6 @@
       "defense": null,
       "keywords": [
         "Vigilance"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
-    "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700": {
-      "oracleId": "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f",
-      "scryfallId": "8d8432a7-1c8a-4cfb-947c-ecf9791063eb",
-      "name": "Sire of Seven Deaths",
-      "manaCost": "{7}",
-      "cmc": 7,
-      "colors": [],
-      "colorIdentity": [],
-      "typeLine": "Creature — Eldrazi",
-      "supertypes": [],
-      "types": [
-        "Creature"
-      ],
-      "subtypes": [
-        "Eldrazi"
-      ],
-      "oracleText": "Reach, first strike\nVigilance, menace\nTrample, lifelink\nWard—Pay 7 life.",
-      "power": "7",
-      "toughness": "7",
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Lifelink",
-        "Reach",
-        "Vigilance",
-        "First strike",
-        "Trample",
-        "Menace",
-        "Ward"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -20496,6 +20614,34 @@
         "Goad",
         "Enchant"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c8195053914a4e72a63ab83205baa6f549ce509c07c75030e5d69f00c373f075": {
+      "oracleId": "f290c2e4-ab52-44d4-bdeb-31aeb835b18d",
+      "scryfallId": "c838f08e-7fb6-46e7-83bb-dce8877d6c87",
+      "name": "Into the Story",
+      "manaCost": "{5}{U}{U}",
+      "cmc": 7,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard.\nDraw four cards.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -21235,37 +21381,6 @@
         "Druid"
       ],
       "oracleText": "When Rishkar enters, put a +1/+1 counter on each of up to two target creatures.\nEach creature you control with a counter on it has \"{T}: Add {G}.\"",
-      "power": "2",
-      "toughness": "2",
-      "loyalty": null,
-      "defense": null,
-      "keywords": [],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
-    "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc": {
-      "oracleId": "c0a4f47c-c7f9-4b95-aa1b-30580e4cf030",
-      "scryfallId": "a55705d3-8640-478e-ace4-f4f900d617c5",
-      "name": "Umbra Mystic",
-      "manaCost": "{2}{W}",
-      "cmc": 3,
-      "colors": [
-        "W"
-      ],
-      "colorIdentity": [
-        "W"
-      ],
-      "typeLine": "Creature — Human Wizard",
-      "supertypes": [],
-      "types": [
-        "Creature"
-      ],
-      "subtypes": [
-        "Human",
-        "Wizard"
-      ],
-      "oracleText": "Auras attached to permanents you control have umbra armor. (If an enchanted permanent you control would be destroyed, instead remove all damage from it and destroy an Aura attached to it.)",
       "power": "2",
       "toughness": "2",
       "loyalty": null,
@@ -25648,6 +25763,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "f7e981305c1236a441ce209b3efee54065b5f5ed453a10a12cfe898d18f788c9": {
+      "oracleId": "f825c98f-a327-440b-8c0d-ebe02e23bfb7",
+      "scryfallId": "143147d2-2eec-41e7-b78a-592288b38630",
+      "name": "Field of Ruin",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "f806d0ae13bbfb7b4d6b8168dc45fad6a8ad31691ebe1701b48b8d5955dd69e3": {
       "oracleId": "bcbe879a-4609-4493-bd7d-47c26d27e83c",
       "scryfallId": "485dc8d8-9e44-4a0f-9ff6-fa448e232290",
@@ -26590,6 +26729,230 @@
         "Flying",
         "Unearth"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61": {
+      "oracleId": "64fe83b1-5aae-4433-82c3-a11c8c83137e",
+      "scryfallId": "02fe50fc-6c6c-43e7-ad0e-8f13a254da2a",
+      "name": "Four Knocks",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Vanishing 4 (This enchantment enters with four time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nAt the beginning of your first main phase, draw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Vanishing"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890": {
+      "oracleId": "7c27136a-bf9d-4f42-9c37-abe347fad1bb",
+      "scryfallId": "fe99535a-cc81-4e79-9d30-d514c86b849c",
+      "name": "Weaponcraft Enthusiast",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Aetherborn Artificer",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Aetherborn",
+        "Artificer"
+      ],
+      "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)",
+      "power": "0",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Fabricate"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a": {
+      "oracleId": "cb0e1afa-fd9e-4bf9-bcb1-6e8110d6e2ff",
+      "scryfallId": "54bb0672-adb4-4aad-a4c0-77a0e7373bac",
+      "name": "Cloudfin Raptor",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Bird Mutant",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bird",
+        "Mutant"
+      ],
+      "oracleText": "Flying\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
+      "power": "0",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Evolve"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a": {
+      "oracleId": "4245ee98-2d4c-49d1-8d07-80760cae2bf9",
+      "scryfallId": "2d493bd6-af71-45be-bd4c-1d8f94bca19e",
+      "name": "Devastation Tide",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Return all nonland permanents to their owners' hands.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Miracle"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d": {
+      "oracleId": "b2223f1c-e607-43e0-86dd-5e3225330066",
+      "scryfallId": "36b5c006-115f-441e-84d4-fbff390a2c00",
+      "name": "Worm Harvest",
+      "manaCost": "{2}{B/G}{B/G}{B/G}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "G"
+      ],
+      "colorIdentity": [
+        "B",
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Retrace"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700": {
+      "oracleId": "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f",
+      "scryfallId": "8d8432a7-1c8a-4cfb-947c-ecf9791063eb",
+      "name": "Sire of Seven Deaths",
+      "manaCost": "{7}",
+      "cmc": 7,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Creature — Eldrazi",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Eldrazi"
+      ],
+      "oracleText": "Reach, first strike\nVigilance, menace\nTrample, lifelink\nWard—Pay 7 life.",
+      "power": "7",
+      "toughness": "7",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Lifelink",
+        "Reach",
+        "Vigilance",
+        "First strike",
+        "Trample",
+        "Menace",
+        "Ward"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc": {
+      "oracleId": "c0a4f47c-c7f9-4b95-aa1b-30580e4cf030",
+      "scryfallId": "a55705d3-8640-478e-ace4-f4f900d617c5",
+      "name": "Umbra Mystic",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Auras attached to permanents you control have umbra armor. (If an enchanted permanent you control would be destroyed, instead remove all damage from it and destroy an Aura attached to it.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

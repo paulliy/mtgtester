@@ -16,6 +16,7 @@ export function triggerEventFamily(
     case 'blocks':
     case 'becomesBlocked':
     case 'dealsCombatDamageToPlayer':
+    case 'dealsCombatDamageToPlayerOrPlaneswalker':
     case 'dealsDamageToOpponent':
     case 'becomesTapped':
     case 'becomesCrewed':
@@ -85,6 +86,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'enchantedPlayerAttacked':
     case 'attacksUnblocked':
     case 'dealsCombatDamageToPlayer':
+    case 'dealsCombatDamageToPlayerOrPlaneswalker':
     case 'becomesTargeted':
     case 'dealsDamageToOpponent':
     case 'castsSpell':

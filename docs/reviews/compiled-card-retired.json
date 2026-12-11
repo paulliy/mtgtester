@@ -380,6 +380,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Drag to the Roots",
+      "oracleId": "ef4c478c-7019-4ec0-8edf-2a3078a8e97a",
+      "patchSha256": "4070d0b2f6744d0d8b6123fc83e4718afc815fe0b413f3139561e8e2b35658fa",
+      "batch": "chunk-005",
+      "reason": "The self cost-reduction grammar now reads \"as long as\" conditions, so the interpreter models this line itself."
+    },
+    {
       "name": "Drift of Phantasms",
       "oracleId": "6ee51134-c4ad-4101-8ce2-23dde9359cd4",
       "patchSha256": "704515a6b6f06257800fac945218b57634942d3491cad0da9032a1d5b8c2aad5",
@@ -441,6 +448,13 @@
       "patchSha256": "5da6601536f04e8eac1c1518cced881eb71718b6af9e8dc539bcb1af5892b9f9",
       "batch": "chunk-007",
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
+      "name": "Explorer's Scope",
+      "oracleId": "a563ede9-b92f-4285-88f8-abcbdd017742",
+      "patchSha256": "ea2b0730ef660d86bcdc9861ca29f92b9c918ea8e5caebb2796d25101c3d072b",
+      "batch": "chunk-002",
+      "reason": "interpreter now parses the top-card if-it's-a-<type> put line (batch 12)"
     },
     {
       "name": "Explosive Entry",
@@ -1010,6 +1024,13 @@
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
+      "name": "Raiders' Karve",
+      "oracleId": "1e9b3c9e-07ae-4de5-8607-93773825f655",
+      "patchSha256": "29324625a811a33b02082d7e4fa132c56822827956a3a80e22d982c0a6bb6fa7",
+      "batch": "chunk-012",
+      "reason": "interpreter now parses the top-card if-it's-a-<type> put line (batch 12)"
+    },
+    {
       "name": "Rampaging Ceratops",
       "oracleId": "91d01119-9b3e-4629-8cf0-bbca2c19a7cc",
       "patchSha256": "e1b26e637a29e4a34e2a3f0b728c9b3ae099f91470eec8e1362c043996f57157",
@@ -1183,6 +1204,13 @@
       "patchSha256": "61363c8f7fcdf0fa44fed860d28227ef10c33d9f2c69b33f089a857d3f4af90b",
       "batch": "chunk-004",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Sigarda, Font of Blessings",
+      "oracleId": "5fe07a76-f261-4f16-8a15-571bed707261",
+      "patchSha256": "8d7ff4632484b7d35e238dd596d0e9b56b33647c0f5960cafc12ad632f1be114",
+      "batch": "chunk-004",
+      "reason": "The grammar now reads compound spell filters (\"Angel spells and Human spells\"), so the interpreter models this line itself."
     },
     {
       "name": "Sigiled Sword of Valeron",

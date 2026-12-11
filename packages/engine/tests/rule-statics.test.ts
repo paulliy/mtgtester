@@ -391,11 +391,12 @@ describe('The Ur-Dragon', () => {
 });
 
 describe('Korlessa, Scale Singer', () => {
-  it('parses "look at the top card any time" as a recognized no-op, and the cast-from-top static', () => {
+  it('parses "look at the top card any time" as the lookTopLibrary view static, and the cast-from-top static', () => {
     const def = interpretCard(korlessa());
 
     expect(def.modeled).toBe(true);
     expect(def.ruleStatics).toEqual([
+      { kind: 'lookTopLibrary' },
       { kind: 'castFromZone', zone: 'libraryTop', filter: { kind: 'subtype', value: 'Dragon' } },
     ]);
   });

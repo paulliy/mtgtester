@@ -8762,13 +8762,27 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Reveal top; put a creature onto the battlefield, otherwise optionally bottom it",
+        "description": "Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.",
         "effects": [
           {
-            "op": "revealCreatureOrBottom"
+            "count": 1,
+            "mayPut": {
+              "destination": {
+                "zone": "battlefield"
+              },
+              "filter": {
+                "kind": "type",
+                "value": "Creature"
+              },
+              "required": true
+            },
+            "op": "lookAtTopN",
+            "rest": "mayBottom",
+            "revealAll": true
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "caster": "opponent",
@@ -15822,6 +15836,9 @@
     "oracleId": "2ceac1be-32ab-4a04-ade3-852926a5ca45",
     "power": 1,
     "ruleStatics": [
+      {
+        "kind": "lookTopLibrary"
+      },
       {
         "filter": {
           "kind": "subtype",
@@ -68485,7 +68502,8 @@
                     "kind": "chosenSubtype"
                   }
                 ]
-              }
+              },
+              "reveal": true
             },
             "op": "lookAtTopN",
             "rest": "topAnyOrder"
@@ -83779,6 +83797,27 @@
             }
           ]
         },
+        "costReduction": {
+          "kind": "countPermanents",
+          "scope": "you",
+          "selector": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "supertype",
+                "value": "Legendary"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              }
+            ]
+          }
+        },
         "costs": [
           {
             "cost": {
@@ -83825,34 +83864,7 @@
     "name": "Otawara, Soaring City",
     "oracleId": "e9b6a394-691c-425a-9307-76d8edc7375e",
     "power": null,
-    "ruleStatics": [
-      {
-        "amount": {
-          "kind": "countPermanents",
-          "scope": "you",
-          "selector": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          }
-        },
-        "appliesTo": "activate",
-        "kind": "costReduction",
-        "selfOnly": true
-      }
-    ],
+    "ruleStatics": [],
     "scryfallId": "486d7edc-d983-41f0-8b78-c99aecd72996",
     "spellAbility": null,
     "staticEffects": [],
