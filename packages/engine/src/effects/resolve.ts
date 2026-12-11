@@ -6875,6 +6875,11 @@ function* executeAbilityEffects(
         for (const perm of affected) {
           yield* dealDamageToObject(ctx, damageSource, perm.id, amount);
         }
+        // The amount is read once for every recipient of the one instruction, so damage that
+        // changes the source's power midway (lifelink on Divinity of Pride) can't change it.
+        if (effect.andEachOpponent === true)
+          for (const opp of opponentsOf(ctx, controller.id))
+            yield* dealDamageToObject(ctx, damageSource, opp.id, amount);
         emit(ctx, 'damageEach', {
           source: damageSource.name,
           targets: affected.map((p) => p.name),

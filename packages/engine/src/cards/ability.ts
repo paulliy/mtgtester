@@ -1397,6 +1397,11 @@ export type Effect =
       amount: Value;
       source?: EffectRef;
       exceptSource?: true;
+      /**
+       * "… to each other creature and each opponent" (Chandra's Ignition): the same damage, at
+       * the amount read once, is also dealt to each opponent of the controller.
+       */
+      andEachOpponent?: true;
       /** "each tapped creature target player controls" (Rowan Kenrith): only that player's. */
       controlledBy?: EffectRef;
     }

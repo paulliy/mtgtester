@@ -136,27 +136,30 @@ function parseBiteSentence(s: string, alloc: SlotAllocator): Effect[] | null {
     const sourceClause = parseTargetClause(each[1] as string);
     if (sourceClause?.kind !== 'creature') return null;
     const recipients = (each[2] as string).split(' and ');
-    const effects: Effect[] = [];
-    let source: EffectRef | undefined;
-    const sourceSlot = (): EffectRef =>
-      (source ??= alloc(sourceClause.kind, sourceClause.filter, sourceClause.controller));
-    for (const recipient of recipients) {
-      const amount = (): Value => ({ kind: 'powerOfTarget', target: sourceSlot() as number });
-      if (recipient === 'each other creature' || recipient === 'each creature') {
-        const from = sourceSlot();
-        effects.push({
-          op: 'damageEach',
-          selector: { kind: 'type', value: 'Creature' },
-          amount: amount(),
-          source: from,
-          ...(recipient === 'each other creature' ? { exceptSource: true as const } : {}),
-        });
-      } else if (recipient === 'each opponent') {
-        const from = sourceSlot();
-        effects.push({ op: 'eachOpponentDamage', amount: amount(), source: from });
-      } else return null;
-    }
-    return effects;
+    const creatures = recipients.filter(
+      (recipient) => recipient === 'each other creature' || recipient === 'each creature',
+    );
+    const opponents = recipients.filter((recipient) => recipient === 'each opponent');
+    if (
+      creatures.length > 1 ||
+      opponents.length > 1 ||
+      creatures.length + opponents.length !== recipients.length
+    )
+      return null;
+    const source = alloc(sourceClause.kind, sourceClause.filter, sourceClause.controller);
+    // One instruction, so its amount is read once for every recipient (CR 608.2h).
+    const amount: Value = { kind: 'powerOfTarget', target: source as number };
+    if (creatures.length === 0) return [{ op: 'eachOpponentDamage', amount, source }];
+    return [
+      {
+        op: 'damageEach',
+        selector: { kind: 'type', value: 'Creature' },
+        amount,
+        source,
+        ...(creatures[0] === 'each other creature' ? { exceptSource: true as const } : {}),
+        ...(opponents.length > 0 ? { andEachOpponent: true as const } : {}),
+      },
+    ];
   }
   const m = s.match(/^target (.+?) deals damage equal to its power to target (.+)$/);
   if (m === null) return null;

@@ -286,6 +286,7 @@ const shapes = {
     name: leaf,
     abilities: { array: { node: 'Ability' } },
     exceptSource: leaf,
+    andEachOpponent: leaf,
     destinations: { array: { node: 'SearchDestination' } },
     differentNames: leaf,
     bind: leaf,

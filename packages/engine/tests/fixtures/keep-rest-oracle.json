@@ -567,6 +567,45 @@
         "commanderLegality": "legal",
         "isBasicLand": false
       }
+    },
+    {
+      "sha256": "06432fb0626a3a530337ca606996f08c3d17b433c67bc256ee15ea2e6162860e",
+      "card": {
+        "oracleId": "2c91c236-34d7-4454-a55a-784db7f68bde",
+        "scryfallId": "2e40c246-276b-45f1-ac86-f15c0df62a08",
+        "name": "Divinity of Pride",
+        "manaCost": "{W/B}{W/B}{W/B}{W/B}{W/B}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Creature — Spirit Avatar",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit",
+          "Avatar"
+        ],
+        "oracleText": "Flying, lifelink\nThis creature gets +4/+4 as long as you have 25 or more life.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
     }
   ]
 }

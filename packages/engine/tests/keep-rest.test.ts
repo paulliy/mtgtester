@@ -27,7 +27,7 @@ import { priorityCheckpoint } from '../src/sba/sba';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { createGame } from '../src/state/game';
 import { playerById } from '../src/state/objects';
-import { castFromLibraryTopCandidates } from '../src/state/queries';
+import { castFromLibraryTopCandidates, effectivePT } from '../src/state/queries';
 import type { GameContext } from '../src/state/types';
 import {
   conjure,
@@ -413,6 +413,22 @@ describe('keep-and-sacrifice-the-rest, top-card puts, power damage to each, play
     expect(playerById(ctx, 'P2').life).toBe(36);
     // The Giant is the source: its lifelink gains for all 12 damage (CR 702.15b).
     expect(playerById(ctx, 'P1').life).toBe(52);
+  });
+
+  it('power-to-each-once — the power is read once for the creatures and the opponents', () => {
+    // Divinity of Pride at 24 life: its lifelink damage to the other creature crosses 25 and
+    // makes it 8/8, but the opponent still takes the 4 read at the start (CR 608.2h).
+    const ctx = pod('ignition-once');
+    lands(ctx, 'R', 5);
+    playerById(ctx, 'P1').life = 24;
+    const ignition = conjure(ctx, 'P1', pinned("Chandra's Ignition"), 'hand');
+    const divinity = spawn(ctx, 'P1', pinned('Divinity of Pride'));
+    spawn(ctx, 'P2', creature('Ignition Rival', 1, 5));
+    pumpStrict(priority(ctx, ignition.id, 'castSpell', new Map([[0, divinity.id]])));
+    pumpStrict(resolveTopOfStack(ctx));
+    expect(effectivePT(ctx, divinity).power).toBe(8);
+    expect(playerById(ctx, 'P2').life).toBe(36);
+    expect(playerById(ctx, 'P1').life).toBe(24 + 4 + 4);
   });
 
   it('player-search — Field of Ruin: each player finds a basic land onto the battlefield', () => {

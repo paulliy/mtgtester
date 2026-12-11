@@ -188,6 +188,7 @@
     "Displace": "e14c7df36be12e6b3d9302ea5eb9cd9902a04cb3f73d71e1f6f101286606ac1f",
     "Display of Power": "04e7139139882df20b82d5db6199236f5ea8cbae1917249f20ad24269127625c",
     "Dissipate": "6de4311fd6dcb40d08caf75daef32a90264a59d68db612c0237c869b5fa49812",
+    "Divinity of Pride": "06432fb0626a3a530337ca606996f08c3d17b433c67bc256ee15ea2e6162860e",
     "Dizzy Spell": "367867c5978ac2139dbd115ad62fe60e3685f2fa0db6f198fe0ec3f3d183e816",
     "Dollmaker's Shop // Porcelain Gallery": "1c35524e7fddd802fb1b0914bd1b6b10a1548ca20a8eaae70c839e1401173412",
     "Donatello's Technique": "fad541d300988d906cae005a838af21506ed3c487af35298b7ad7fe9543e7591",
@@ -1686,6 +1687,42 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "06432fb0626a3a530337ca606996f08c3d17b433c67bc256ee15ea2e6162860e": {
+      "oracleId": "2c91c236-34d7-4454-a55a-784db7f68bde",
+      "scryfallId": "2e40c246-276b-45f1-ac86-f15c0df62a08",
+      "name": "Divinity of Pride",
+      "manaCost": "{W/B}{W/B}{W/B}{W/B}{W/B}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "W"
+      ],
+      "typeLine": "Creature — Spirit Avatar",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Spirit",
+        "Avatar"
+      ],
+      "oracleText": "Flying, lifelink\nThis creature gets +4/+4 as long as you have 25 or more life.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Lifelink"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "069593a2fb3dd2d4d28b5741f452ef3bad6c9662a747880792f1daa37e96836f": {
       "oracleId": "b8619990-9dc2-4fcc-bc7e-457b77cd2a8e",
