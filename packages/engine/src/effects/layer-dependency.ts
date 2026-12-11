@@ -47,6 +47,7 @@ export function selectorReads(selector: Selector): number {
     case 'isCommander':
     case 'isEnchanted':
     case 'enchantedByAuraYouControl':
+    case 'attachedToPermanentYouControl':
     case 'isEquipped':
     case 'combatRole':
     case 'attackingOpponent':

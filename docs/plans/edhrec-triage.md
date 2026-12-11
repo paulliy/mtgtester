@@ -6,8 +6,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2268 | 10.36% |
-| line | 1448 | 7.94% |
+| effect | 2264 | 10.32% |
+| line | 1452 | 7.97% |
 | subject | 1117 | 5.44% |
 | trigger event | 388 | 1.54% |
 | cost | 303 | 1.28% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2268)
+## effect (2264)
 
 - 41 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1448)
+## line (1452)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)

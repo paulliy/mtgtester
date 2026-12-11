@@ -10,6 +10,7 @@ import {
   creatureToken,
   HUMAN_SOLDIER_1_1_WHITE,
   INKLING_2_1_FLYING,
+  SERVO_1_1,
   TOKEN_OPS_ACTING_FIRST,
   TREASURE,
 } from '../cards/tokens';
@@ -131,6 +132,7 @@ import { applyDamageModifiers, chooseDamageSource } from './damage-modifiers';
 import {
   additionalTypedTriggerCopies,
   discardCard,
+  queueVanishingSacrifice,
   applyCopy,
   applyCopyOfCard,
   applyTokenCreationReplacements,
@@ -1093,8 +1095,53 @@ export function* drawCards(
     player.cardsDrawnThisTurn += 1;
     player.cardsDrawnThisDrawStep += 1;
     queuePlayerTriggersForEvent(ctx, 'drawsCard', player.id);
+    // Opening-hand draws (turn 0) happen before any turn, so none is a turn's first draw.
+    if (player.cardsDrawnThisTurn === 1 && ctx.state.turnNumber > 0)
+      yield* offerMiracleReveal(ctx, player, drawn);
   }
   return drawnCount;
+}
+
+/**
+ * Miracle (CR 702.94a): "You may reveal this card from your hand as you draw it if it's the first
+ * card you've drawn this turn. When you reveal this card this way, you may cast it by paying
+ * [cost] rather than its mana cost." Revealing is the draw's own choice; the cast waits for the
+ * trigger (`miracleCast`).
+ */
+function* offerMiracleReveal(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  drawn: EngineCardObject,
+): GameGen<void> {
+  const cost = ctx.defs.get(drawn.oracleId)?.miracle;
+  if (cost === undefined || !player.hand.includes(drawn)) return;
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: player.id,
+    prompt: `${drawn.name}: reveal it for its miracle?`,
+    options: [
+      {
+        type: 'revealMiracle',
+        description: `Reveal ${drawn.name} (miracle ${manaCostTextOf(cost)})`,
+      },
+      { type: 'decline', description: `Don't reveal ${drawn.name}` },
+    ],
+  };
+  if (outcome.index !== 0) return;
+  emit(ctx, 'miracleRevealed', { player: player.id, name: drawn.name }, player.id);
+  ctx.state.pendingTriggers.push({
+    controllerId: player.id,
+    sourceCardId: drawn.cardId,
+    sourceOracleId: drawn.oracleId,
+    sourceName: drawn.name,
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'miracleCast' }],
+      description: `Miracle ${manaCostTextOf(cost)} — cast it for its miracle cost`,
+    },
+    scope: { triggerObjectId: drawn.id },
+  });
 }
 
 /**
@@ -1317,6 +1364,9 @@ export function* paySpellAdditionalCosts(
       }
 
       case 'discardCard':
+        // A filtered discard (retrace's land card) must follow the joint payment's assignment.
+        if (cost.selector !== undefined && preparedChoices === undefined)
+          throw new Error('engine bug: a filtered discard cost was paid without assignments');
         yield* discardCards(
           ctx,
           player,
@@ -2126,6 +2176,39 @@ function* resolveMadnessCast(
   for (const item of ctx.state.stack)
     if (item.triggerScope?.eventObjectDestinationId === stillExiled.id)
       item.triggerScope.eventObjectDestinationId = moved.id;
+}
+
+/**
+ * Miracle's trigger (CR 702.94a): the revealed card, still in its owner's hand, may be cast by
+ * paying its miracle cost rather than its mana cost. Paid as an additional mana cost on a cast
+ * without paying the mana cost: the same total, and cost increases and reductions still apply
+ * (CR 601.2f). Timing permissions are ignored, as for any cast during a resolution.
+ */
+function* resolveMiracleCast(
+  ctx: GameContext,
+  objectId: string | undefined,
+  controllerId: PlayerId,
+): GameGen<void> {
+  const owner = ctx.state.players.find((player) => player.id === controllerId);
+  const card = owner?.hand.find((candidate) => candidate.id === objectId);
+  if (owner === undefined || card === undefined) return;
+  const cost = ctx.defs.get(card.oracleId)?.miracle;
+  if (cost === undefined || !freeCardIsCastable(ctx, card, owner.id, Infinity, 0, undefined, cost))
+    return;
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: owner.id,
+    prompt: `${card.name}: cast it for its miracle cost ${manaCostTextOf(cost)}?`,
+    options: [
+      {
+        type: 'castMiracle',
+        description: `Cast ${card.name} for its miracle cost ${manaCostTextOf(cost)}`,
+      },
+      { type: 'decline', description: `Keep ${card.name} in your hand` },
+    ],
+  };
+  if (outcome.index !== 0) return;
+  yield* resolveFreeCard(ctx, card, owner.id, Infinity, 0, undefined, undefined, cost);
 }
 
 /** Resolve Rebound's one-shot cast permission when its next-upkeep trigger resolves. */
@@ -4279,6 +4362,10 @@ function* executeAbilityEffects(
       case 'sacrifice': {
         const t = ref(effect.target);
         const perm = t === null ? undefined : findPermanent(ctx, t);
+        // "Sacrifice this": only a permanent its controller still controls (CR 701.21a), so a
+        // source that changed control in response stays.
+        if (effect.target === 'source' && perm !== undefined && perm.controllerId !== controller.id)
+          break;
         if (perm !== undefined)
           yield* moveObject(ctx, perm, { zone: 'graveyard', reason: 'sacrifice' });
         break;
@@ -4498,6 +4585,7 @@ function* executeAbilityEffects(
         if (removed === present) delete permanent.counters[effect.counter];
         else setCounterCount(permanent.counters, effect.counter, present - removed);
         expireCounterBoundAttackRestrictions(permanent);
+        if (effect.counter === 'time') queueVanishingSacrifice(ctx, permanent, present);
         emit(ctx, 'removeCounter', {
           target: permanent.name,
           counter: effect.counter,
@@ -4518,6 +4606,7 @@ function* executeAbilityEffects(
           if (left === 0) delete perm.counters[effect.counter];
           else setCounterCount(perm.counters, effect.counter, left);
           expireCounterBoundAttackRestrictions(perm);
+          if (effect.counter === 'time') queueVanishingSacrifice(ctx, perm, present);
           emit(ctx, 'removeCounter', {
             target: perm.name,
             counter: effect.counter,
@@ -5896,6 +5985,7 @@ function* executeAbilityEffects(
         if (total === available) delete self.counters[effect.counter];
         else setCounterCount(self.counters, effect.counter, available - total);
         expireCounterBoundAttackRestrictions(self);
+        if (effect.counter === 'time') queueVanishingSacrifice(ctx, self, available);
         emit(ctx, 'removeCounter', { target: self.name, counter: effect.counter, count: total });
         for (const [id, count] of assigned) {
           const recipient = findPermanent(ctx, id);
@@ -5915,6 +6005,7 @@ function* executeAbilityEffects(
         if (moved === present) delete from.counters[effect.counter];
         else setCounterCount(from.counters, effect.counter, present - moved);
         expireCounterBoundAttackRestrictions(from);
+        if (effect.counter === 'time') queueVanishingSacrifice(ctx, from, present);
         emit(ctx, 'removeCounter', { target: from.name, counter: effect.counter, count: moved });
         addCounters(ctx, source, to, effect.counter, moved);
         break;
@@ -5936,6 +6027,11 @@ function* executeAbilityEffects(
         const moving = Object.entries(from.counters).filter(([, count]) => count > 0);
         for (const [counter] of moving) delete from.counters[counter];
         if (moving.length > 0) expireCounterBoundAttackRestrictions(from);
+        queueVanishingSacrifice(
+          ctx,
+          from,
+          moving.find(([counter]) => counter === 'time')?.[1] ?? 0,
+        );
         for (const [counter, count] of moving) {
           emit(ctx, 'removeCounter', { target: from.name, counter, count });
           addCounters(ctx, source, to, counter, count);
@@ -6962,6 +7058,55 @@ function* executeAbilityEffects(
         break;
       case 'madnessCast':
         yield* resolveMadnessCast(ctx, scope.triggerObjectId, controller.id);
+        break;
+      case 'fabricate': {
+        // CR 702.123a: counters only on the permanent that entered, still on the battlefield;
+        // otherwise (or if its controller declines) the Servos.
+        const self = sourcePermanent();
+        let counters = false;
+        if (self !== undefined) {
+          const outcome = yield {
+            decisionType: 'general' as const,
+            player: controller.id,
+            prompt: `${source.name}: fabricate ${effect.count}.`,
+            presentationSource: presentedSource(ctx, source),
+            options: [
+              {
+                type: 'fabricateCounters',
+                description: `Put ${effect.count} +1/+1 counter${effect.count === 1 ? '' : 's'} on ${self.name}`,
+              },
+              {
+                type: 'fabricateServos',
+                description: `Create ${effect.count} 1/1 Servo token${effect.count === 1 ? '' : 's'}`,
+              },
+            ],
+          };
+          counters =
+            optionAt([true, false], outcome, 'resolve.fabricate') &&
+            ctx.state.battlefield.includes(self);
+        }
+        if (counters && self !== undefined) addCounters(ctx, source, self, '+1/+1', effect.count);
+        else
+          createdThisResolution.push(
+            ...createTokens(ctx, SERVO_1_1, effect.count, controller.id, false),
+          );
+        break;
+      }
+      case 'vanishingRemoveTimeCounter': {
+        // CR 702.63a: "if this permanent has a time counter on it, remove a time counter from it"
+        // (the intervening-if is checked again here).
+        const self = sourcePermanent();
+        if (self === undefined) break;
+        const present = counterCount(self.counters, 'time');
+        if (present <= 0) break;
+        if (present === 1) delete self.counters['time'];
+        else setCounterCount(self.counters, 'time', present - 1);
+        emit(ctx, 'removeCounter', { target: self.name, counter: 'time', count: 1 });
+        queueVanishingSacrifice(ctx, self, present);
+        break;
+      }
+      case 'miracleCast':
+        yield* resolveMiracleCast(ctx, scope.triggerObjectId, controller.id);
         break;
       case 'searchLibrary': {
         const destinations =
@@ -12855,6 +13000,7 @@ export function* payAbilityCosts(
         if (have < count) throw new Error('engine bug: counter cost became unpayable');
         setCounterCount(perm.counters, cost.counter, have - count);
         expireCounterBoundAttackRestrictions(perm);
+        if (cost.counter === 'time') queueVanishingSacrifice(ctx, perm, have);
         emit(
           ctx,
           'counters',
@@ -12896,8 +13042,10 @@ export function* payAbilityCosts(
           if (picked === undefined) throw new Error('engine bug: counter cost choice was invalid');
           chosen = picked;
         }
-        chosen.counters[cost.counter] = (chosen.counters[cost.counter] ?? 0) - cost.count;
+        const before = chosen.counters[cost.counter] ?? 0;
+        chosen.counters[cost.counter] = before - cost.count;
         expireCounterBoundAttackRestrictions(chosen);
+        if (cost.counter === 'time') queueVanishingSacrifice(ctx, chosen, before);
         emit(
           ctx,
           'counters',
@@ -12974,6 +13122,12 @@ export function* payAbilityCosts(
         break;
       }
       case 'discardCard':
+        if (cost.selector !== undefined)
+          throw new UnmodeledCardError(
+            perm.name,
+            ['a "discard a <quality> card" activation cost'],
+            'paying an activation cost',
+          );
         yield* discardCards(ctx, player, cost.count ?? 1, undefined, undefined, 'cost');
         break;
       case 'exileCardFromHand':

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Weaponcraft Enthusiast",
+  "scenarios": [
+    {
+      "id": "weaponcraft-enthusiast-fabricate-counters",
+      "title": "Weaponcraft Enthusiast: fabricate 2 as counters makes it a 2/3",
+      "clauses": [1],
+      "instructions": [
+        "With three Swamps, cast Weaponcraft Enthusiast.",
+        "When fabricate resolves, put the two +1/+1 counters on it."
+      ],
+      "expectedOutcome": "Weaponcraft Enthusiast enters with two +1/+1 counters, a 2/3, and no Servo is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Weaponcraft Enthusiast"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Weaponcraft Enthusiast/" },
+        { "player": "P1", "choose": "Put 2 +1/+1 counters on Weaponcraft Enthusiast" }
+      ],
+      "expect": [
+        { "counters": { "card": "Weaponcraft Enthusiast", "counter": "+1/+1", "equals": 2 } },
+        { "stats": { "card": "Weaponcraft Enthusiast", "power": 2, "toughness": 3 } },
+        { "zone": { "player": "P1", "zone": "battlefield", "lacks": ["Servo"] } }
+      ]
+    },
+    {
+      "id": "weaponcraft-enthusiast-fabricate-servos",
+      "title": "Weaponcraft Enthusiast: fabricate 2 as tokens creates two Servos and leaves it a 0/1",
+      "clauses": [1],
+      "instructions": [
+        "With three Swamps, cast Weaponcraft Enthusiast.",
+        "When fabricate resolves, create the two Servo tokens."
+      ],
+      "expectedOutcome": "Two 1/1 Servo artifact creature tokens are created and Weaponcraft Enthusiast has no counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Weaponcraft Enthusiast"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Weaponcraft Enthusiast/" },
+        { "player": "P1", "choose": "Create 2 1/1 Servo tokens" }
+      ],
+      "expect": [
+        { "counters": { "card": "Weaponcraft Enthusiast", "counter": "+1/+1", "equals": 0 } },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Servo", "Servo"] } },
+        { "event": { "type": "tokenCreated", "count": 2 } }
+      ]
+    }
+  ]
+}

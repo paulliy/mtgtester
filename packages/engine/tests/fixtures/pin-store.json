@@ -799,7 +799,14 @@
     "Zanarkand, Ancient Metropolis // Lasting Fayth": "7df6a6321a1f34d6c704cba92922a1920876521d88dd4961582a566511308503",
     "Zodiac Monkey": "0908ac70cfca320931f000ebcae12d36c9789408e3e48d8627479f254a11557d",
     "Zopandrel, Hunger Dominus": "3fb2373850b97ba8e69853c7ea2f6fdbdc3cd32ea4c88e968bf47bde8436347f",
-    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493"
+    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493",
+    "Cloudfin Raptor": "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a",
+    "Devastation Tide": "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a",
+    "Four Knocks": "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61",
+    "Sire of Seven Deaths": "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700",
+    "Umbra Mystic": "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc",
+    "Weaponcraft Enthusiast": "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890",
+    "Worm Harvest": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d"
   },
   "cards": {
     "00655037d7422a06b8926f8538613d5998a3c10bd7cdf633b10aa75e91e592d9": {
@@ -26722,6 +26729,230 @@
         "Flying",
         "Unearth"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61": {
+      "oracleId": "64fe83b1-5aae-4433-82c3-a11c8c83137e",
+      "scryfallId": "02fe50fc-6c6c-43e7-ad0e-8f13a254da2a",
+      "name": "Four Knocks",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Vanishing 4 (This enchantment enters with four time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nAt the beginning of your first main phase, draw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Vanishing"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890": {
+      "oracleId": "7c27136a-bf9d-4f42-9c37-abe347fad1bb",
+      "scryfallId": "fe99535a-cc81-4e79-9d30-d514c86b849c",
+      "name": "Weaponcraft Enthusiast",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Aetherborn Artificer",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Aetherborn",
+        "Artificer"
+      ],
+      "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)",
+      "power": "0",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Fabricate"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a": {
+      "oracleId": "cb0e1afa-fd9e-4bf9-bcb1-6e8110d6e2ff",
+      "scryfallId": "54bb0672-adb4-4aad-a4c0-77a0e7373bac",
+      "name": "Cloudfin Raptor",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Bird Mutant",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bird",
+        "Mutant"
+      ],
+      "oracleText": "Flying\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
+      "power": "0",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Evolve"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a": {
+      "oracleId": "4245ee98-2d4c-49d1-8d07-80760cae2bf9",
+      "scryfallId": "2d493bd6-af71-45be-bd4c-1d8f94bca19e",
+      "name": "Devastation Tide",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Return all nonland permanents to their owners' hands.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Miracle"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d": {
+      "oracleId": "b2223f1c-e607-43e0-86dd-5e3225330066",
+      "scryfallId": "36b5c006-115f-441e-84d4-fbff390a2c00",
+      "name": "Worm Harvest",
+      "manaCost": "{2}{B/G}{B/G}{B/G}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "G"
+      ],
+      "colorIdentity": [
+        "B",
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Retrace"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700": {
+      "oracleId": "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f",
+      "scryfallId": "8d8432a7-1c8a-4cfb-947c-ecf9791063eb",
+      "name": "Sire of Seven Deaths",
+      "manaCost": "{7}",
+      "cmc": 7,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Creature — Eldrazi",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Eldrazi"
+      ],
+      "oracleText": "Reach, first strike\nVigilance, menace\nTrample, lifelink\nWard—Pay 7 life.",
+      "power": "7",
+      "toughness": "7",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Lifelink",
+        "Reach",
+        "Vigilance",
+        "First strike",
+        "Trample",
+        "Menace",
+        "Ward"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc": {
+      "oracleId": "c0a4f47c-c7f9-4b95-aa1b-30580e4cf030",
+      "scryfallId": "a55705d3-8640-478e-ace4-f4f900d617c5",
+      "name": "Umbra Mystic",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Auras attached to permanents you control have umbra armor. (If an enchanted permanent you control would be destroyed, instead remove all damage from it and destroy an Aura attached to it.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

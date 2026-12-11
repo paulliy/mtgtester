@@ -610,6 +610,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cloudfin-raptor.json',
+    file: scenarioFile(
+      'cloudfin-raptor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cloudfin-raptor.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cloudshift.json',
     file: scenarioFile(
       'cloudshift.json',
@@ -816,6 +829,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/denethor-ruling-steward.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'devastation-tide.json',
+    file: scenarioFile(
+      'devastation-tide.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/devastation-tide.json',
           import.meta.url,
         ),
         'utf8',
@@ -1189,6 +1215,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/forbidden-alchemy.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'four-knocks.json',
+    file: scenarioFile(
+      'four-knocks.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/four-knocks.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2766,6 +2802,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sire-of-seven-deaths.json',
+    file: scenarioFile(
+      'sire-of-seven-deaths.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sire-of-seven-deaths.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'skeleton-key.json',
     file: scenarioFile(
       'skeleton-key.json',
@@ -3200,6 +3249,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'umbra-mystic.json',
+    file: scenarioFile(
+      'umbra-mystic.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/umbra-mystic.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'urabrask-the-hidden.json',
     file: scenarioFile(
       'urabrask-the-hidden.json',
@@ -3305,6 +3364,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'weaponcraft-enthusiast.json',
+    file: scenarioFile(
+      'weaponcraft-enthusiast.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/weaponcraft-enthusiast.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'witch-enchanter.json',
     file: scenarioFile(
       'witch-enchanter.json',
@@ -3349,6 +3421,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/workshop-assistant.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'worm-harvest.json',
+    file: scenarioFile(
+      'worm-harvest.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/worm-harvest.json', import.meta.url),
         'utf8',
       ),
     ),

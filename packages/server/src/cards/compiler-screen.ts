@@ -124,6 +124,14 @@ export const PHRASE_RULES: readonly Omit<ScreenRule, 'kind'>[] = [
     pattern: /\bexcess damage\b/,
     confirm: /\bexcess\b/,
   },
+  {
+    // Retrace itself is modeled; granting it to other cards is not (Deeproot Historian, Wrenn
+    // and Six's emblem). Kept apart so the keyword rule retiring does not drop these.
+    id: 'phrase:grant-retrace',
+    missing: 'No static grants retrace to cards in a graveyard.',
+    pattern: /\bcards in your graveyard have retrace\b/,
+    confirm: /\bretrace\b/,
+  },
 ];
 
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

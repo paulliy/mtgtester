@@ -9839,22 +9839,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '25dce517-ac0a-4577-89ed-04296c7c4069',
-    name: 'Sedgemoor Witch',
-    handledLines: ['Ward—Pay 3 life.'],
-    def: {
-      ward: {
-        kind: 'life',
-        amount: 3,
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'ddce4c13e10e7686904dbeb16d5de35ac0a0d76944b5baededbbf4dc36be5955',
-    behaviorSha256: 'd20a8d7e5f414b7adbd96018864ea0507e04d5e610e60209595c0d32373a3a00',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c15cad77-e70f-42cc-a9f5-50e1fd8c9c96',
     name: 'Shoreline Looter',
     handledLines: [

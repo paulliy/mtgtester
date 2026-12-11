@@ -1178,6 +1178,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Sedgemoor Witch",
+      "oracleId": "25dce517-ac0a-4577-89ed-04296c7c4069",
+      "patchSha256": "ddce4c13e10e7686904dbeb16d5de35ac0a0d76944b5baededbbf4dc36be5955",
+      "batch": "chunk-003",
+      "reason": "The interpreter now parses 'Ward—Pay N life.' (keyword batch: ward with a life cost)."
+    },
+    {
       "name": "Self-Destruct",
       "oracleId": "98bf6311-bc9b-4bf8-ac83-c041973b86d0",
       "patchSha256": "2a90a06fe9f16c1521b928a8da8defad838669d84f2c84dc0220bc6efb559b53",
