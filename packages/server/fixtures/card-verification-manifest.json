@@ -15558,7 +15558,7 @@
         {
           "id": "pr09-lurking-predators-clause-1",
           "oracleText": "Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.",
-          "implementation": ["Effect.revealCreatureOrBottom", "TriggerSpec.castsSpell"],
+          "implementation": ["Effect.lookAtTopN", "TriggerSpec.castsSpell"],
           "engineTestIds": [
             "pr09-predators-opponent-creature-publicly-enters",
             "pr09-predators-own-cast-does-not-trigger",
