@@ -824,6 +824,7 @@ const shapes = {
     target: leaf,
     cost: { union: [{ node: 'ParsedManaCost' }, { object: { perCounterOnCreature: leaf } }] },
     targetFilter: { node: 'Selector' },
+    targetsSpell: leaf,
     boastOnly: leaf,
     graveyardAbilities: leaf,
     minimumMana: leaf,

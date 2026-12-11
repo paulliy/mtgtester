@@ -363,6 +363,59 @@ describe('self cost reductions that depend on the target', () => {
   });
 });
 
+describe('permanent-target reducers never match spells', () => {
+  it('cost-reduction-conditions-creature-spell — a Killian-style reducer does not discount countering a creature spell', () => {
+    const ctx = pod('killian-counter');
+    spawn(
+      ctx,
+      'P1',
+      creature('Killian Stand-In', 'Legendary Creature — Human Warlock', {
+        oracleText: 'Spells you cast that target a creature cost {2} less to cast.',
+      }),
+    );
+    const cancel = conjure(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Stand-In Cancel',
+        typeLine: 'Instant',
+        manaCost: '{1}{U}{U}',
+        cmc: 3,
+        colors: ['U'],
+        oracleText: 'Counter target spell.',
+      }),
+      'hand',
+    );
+    ctx.state.currentTurnPlayer = 'P2';
+    ctx.state.activePlayerIndex = 1;
+    const theirs = conjure(
+      ctx,
+      'P2',
+      creature('Opposing Creature Spell', 'Creature — Bear', { manaCost: '{G}', cmc: 1 }),
+      'hand',
+    );
+    pool(ctx, ['G'], 'P2');
+    const theirOption = computePriorityOptions(ctx, playerById(ctx, 'P2')).find((candidate) => {
+      const payload = candidate.payload as PriorityActionPayload;
+      return payload.kind === 'castSpell' && payload.objectId === theirs.id;
+    });
+    pumpStrict(
+      applyPriorityAction(
+        ctx,
+        playerById(ctx, 'P2'),
+        theirOption!.payload as PriorityActionPayload,
+        { index: 0, targets: new Map() },
+      ),
+    );
+    const onStack = ctx.state.stack[0]!;
+    // "Target a creature" is a creature permanent, so {U}{U} cannot pay for the counterspell.
+    pool(ctx, ['U', 'U']);
+    expect(optionFor(ctx, 'castSpell', cancel.id)).toBeUndefined();
+    pool(ctx, ['U']);
+    castAll(ctx, cancel.id, new Map([[0, onStack.id]]));
+  });
+});
+
 describe('reducers with compound spell filters', () => {
   it("cost-reduction-conditions-filters — Bontu's Monument reduces black creature spells, not black instants or white creatures", () => {
     const ctx = pod('monument');

@@ -528,6 +528,8 @@ export function costReductionFor(
 export interface TargetedCostReduction {
   generic: number;
   targetFilter: Selector;
+  /** The filter matches a spell on the stack, not a permanent (Mystical Dispute). */
+  targetsSpell?: true;
   source: SelectorSource;
 }
 
@@ -573,6 +575,7 @@ export function targetedCostReductionFor(
         }),
       ),
       targetFilter: entry.static.targetFilter,
+      ...(entry.static.targetsSpell === true ? { targetsSpell: true as const } : {}),
       source,
     });
   }
@@ -580,18 +583,22 @@ export function targetedCostReductionFor(
 }
 
 /**
- * Does the chosen target `id` match a targeted reduction's filter? A permanent is matched on its
- * current characteristics; a spell on the stack ("if it targets a blue spell", Mystical Dispute)
- * on its own characteristics as a spell. Players never match.
+ * Does the chosen target `id` match a targeted reduction's filter? A permanent filter ("target a
+ * creature", Killian) matches only permanents on their current characteristics; a spell filter
+ * ("if it targets a blue spell", Mystical Dispute) matches only spells on the stack. Players
+ * never match.
  */
 export function targetMatchesReduction(
   ctx: GameContext,
   id: ObjectId,
   reduction: TargetedCostReduction,
 ): boolean {
-  const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
-  if (perm !== undefined)
-    return matchesSelector(ctx, perm, reduction.targetFilter, reduction.source);
+  if (reduction.targetsSpell !== true) {
+    const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
+    return (
+      perm !== undefined && matchesSelector(ctx, perm, reduction.targetFilter, reduction.source)
+    );
+  }
   const entry = ctx.state.stack.find((candidate) => candidate.id === id);
   return (
     entry !== undefined &&

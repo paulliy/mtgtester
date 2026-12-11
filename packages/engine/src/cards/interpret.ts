@@ -2478,7 +2478,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       );
       if (targeted !== null) {
         const noun = targeted[2] as string;
-        const targetFilter = /\bspells?$/.test(noun)
+        const targetsSpell = /\bspells?$/.test(noun);
+        const targetFilter = targetsSpell
           ? parseSpellFilter(noun, card)
           : (parseSubject(noun, card) ?? parseTappedTargetNoun(noun, card));
         if (targetFilter !== null && targetFilter !== ANY_SPELL) {
@@ -2488,6 +2489,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
               amount: constant(Number(targeted[1])),
               selfOnly: true,
               targetFilter,
+              ...(targetsSpell ? { targetsSpell: true as const } : {}),
             },
           ];
         }
