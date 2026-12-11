@@ -1221,7 +1221,25 @@ function manaSources(
           return next;
         };
         if (add.kind === 'fixed') {
-          // An independent bonus: its own units, chosen apart from the land's.
+          // An independent bonus: its own units, chosen apart from the land's. A land whose own
+          // mana is linked ("two mana of any one color") keeps that link to its own units only,
+          // so each color it can make becomes a fixed alternative (one {T}, so only one is ever
+          // used) and the bonus stays free.
+          if (ability.linked === true && ability.units.some((unit) => unit.length > 1)) {
+            const { linked: _linked, ...unlinked } = fixedProduction;
+            const own = ability.units.slice(0, base);
+            const added = ability.units.slice(base);
+            const symbols = [...new Set(own.flat())].filter((symbol) =>
+              own.every((unit) => unit.includes(symbol)),
+            );
+            return symbols.map((symbol) =>
+              keep({
+                ...unlinked,
+                stateDependentProduction: true as const,
+                units: [...own.map(() => [symbol]), ...added, ...add.units],
+              }),
+            );
+          }
           return [
             keep({
               ...fixedProduction,

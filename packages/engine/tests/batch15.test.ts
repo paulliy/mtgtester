@@ -244,6 +244,25 @@ describe('batch 15: artifact and enchantment types, land mana riders, "that many
     expect(canCast(ctx, 'P1', '{W}{W}')).toBe(true);
     expect(canCast(ctx, 'P1', '{U}{U}')).toBe(true);
     expect(canCast(ctx, 'P1', '{W}{U}')).toBe(false);
+
+    // A land whose own mana is linked ("two mana of any one color"): the link covers only the
+    // land's own mana, so Fertile Ground's bonus is still any color.
+    const linked = pod('rider-linked');
+    const twoLand = spawn(
+      linked,
+      'P1',
+      oracle({
+        name: 'Twin Land',
+        typeLine: 'Land',
+        oracleText: '{T}: Add two mana of any one color.',
+      }),
+    );
+    const aura = spawn(linked, 'P1', pinned('Fertile Ground'));
+    aura.attachedTo = twoLand.id;
+    expect(canCast(linked, 'P1', '{U}{U}{G}')).toBe(true);
+    expect(canCast(linked, 'P1', '{U}{U}{U}')).toBe(true);
+    expect(canCast(linked, 'P1', '{U}{G}{B}')).toBe(false);
+    expect(canCast(linked, 'P1', '{U}{U}{U}{U}')).toBe(false);
   });
 
   it('batch15-nirkana — Nirkana Revenant: a Swamp taps for an additional {B}, another black land does not', () => {
