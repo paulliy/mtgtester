@@ -53,6 +53,7 @@ export function triggerEventFamily(
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
+    case 'commitsCrime':
       return 'player';
     case 'attackDeclared':
       return 'attackDeclaration';
@@ -97,6 +98,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
+    case 'commitsCrime':
     case 'attackDeclared':
     case 'upkeep':
     case 'endStep':
@@ -181,6 +183,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                 ...(head['when'] === 'activatesAbility' ? ['lifePaid'] : []),
                 ...(head['when'] === 'losesLife' ? ['firstTimeEachTurn'] : []),
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
+                ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
               ]),
   ];
   for (const key of Object.keys(head))
@@ -434,7 +437,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     !(
       head['when'] === 'drawsCard' || head['when'] === 'gainsLife' || head['when'] === 'losesLife'
         ? ['you', 'each', 'opponent']
-        : head['when'] === 'foretells' || head['when'] === 'activatesAbility'
+        : head['when'] === 'foretells' ||
+            head['when'] === 'activatesAbility' ||
+            head['when'] === 'commitsCrime'
           ? ['you']
           : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
             ? [

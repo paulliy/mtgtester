@@ -2778,6 +2778,12 @@ export type TriggerHead =
   /** "Whenever you gain life" (Dawn of Hope) — player-scoped, like the step triggers above. */
   | { when: 'gainsLife'; player: 'you' | 'each' | 'opponent' }
   /**
+   * "Whenever you commit a crime" (CR 700.13): you cast a spell, activate an ability, or put a
+   * triggered ability on the stack that targets an opponent, anything an opponent controls, or a
+   * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
+   */
+  | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
+  /**
    * "Whenever you lose life" (CR 119.3): queued once per life-loss event, damage included, with
    * the amount actually lost. `firstTimeEachTurn`: "for the first time each turn" (Intermediate
    * Chirography), part of the event — only the turn's first loss by that player fires it.

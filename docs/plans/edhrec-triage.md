@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2249 | 10.25% |
-| line | 1466 | 8.04% |
+| effect | 2252 | 10.26% |
+| line | 1477 | 8.07% |
 | subject | 1117 | 5.44% |
-| trigger event | 388 | 1.54% |
+| trigger event | 372 | 1.50% |
 | cost | 303 | 1.28% |
-| target | 138 | 0.59% |
+| target | 140 | 0.60% |
 | amount | 120 | 0.50% |
 | condition | 100 | 0.47% |
 | card filter | 25 | 0.07% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2249)
+## effect (2252)
 
 - 41 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1466)
+## line (1477)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
 - 6 × `your commander` (Tome of Legends, Loyal Subordinate, Loyal Drake)
 
-## trigger event (388)
+## trigger event (372)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever enchanted creature deals damage, you gain that much life` (Spirit Link, Vampiric Link, Armadillo Cloak)
@@ -109,13 +109,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `tap an untapped wizard you control` (Azami, Lady of Scrolls, Patron Wizard, Galecaster Colossus)
 - 3 × `enchanted creature has "{m}` (Splinter Twin, Elemental Mastery, Burning Anger)
 
-## target (138)
+## target (140)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor, Pest Infestation)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
+- 3 × `creature or vehicle` (Agonasaur Rex, Kari Zev's Expertise, Bounce Off)
 - 3 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
@@ -125,7 +126,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature defending player controls` (Conformer Shuriken, Sensational Spider-Man)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
-- 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
 ## amount (120)
 

@@ -1,4 +1,4 @@
-import { allOf, not, ofType, OPPONENTS } from '../selector';
+import { allOf, not, ofType } from '../selector';
 import { spell, triggered, targetSlots } from '../templates';
 import { ZOMBIE_2_2_BLACK } from '../tokens';
 import { constant } from '../value';
@@ -6,32 +6,6 @@ import { replaceCard } from './index';
 
 export function registerWhiteBlackControlPayoffOverrides(): void {
   const chosen = targetSlots({ opponent: { kind: 'player', controller: 'opponent' } });
-  replaceCard(
-    '535e2af0-7b08-4026-b1bf-87626407dd42',
-    'Archfiend of Ifnir',
-    [
-      'unrecognized rules text: "Whenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control."',
-    ],
-    {
-      triggers: [
-        triggered(
-          { when: 'discardsCard', player: 'you', filter: { kind: 'other' } },
-          {
-            effects: [
-              {
-                op: 'putCountersEach',
-                selector: allOf(ofType('Creature'), OPPONENTS),
-                counter: '-1/-1',
-                count: 1,
-              },
-            ],
-            description: 'Put a -1/-1 counter on each creature your opponents control',
-          },
-        ),
-      ],
-    },
-    'Cycling includes one discard action; observe that action once while preserving flying and the parsed cycling activation.',
-  );
   replaceCard(
     '00fdcc19-88ed-46c3-91f0-095806228105',
     'Waste Not',

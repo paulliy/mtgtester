@@ -3,11 +3,11 @@ import {
   chooseCountTargets,
   queueWardTriggers,
   queueBecomesTargetedTriggers,
+  noteCrime,
   consumePlayFromZonePermission,
 } from '../casting/cast';
 
-
-export { queueWardTriggers, queueBecomesTargetedTriggers } from '../casting/cast';
+export { queueWardTriggers, queueBecomesTargetedTriggers, noteCrime } from '../casting/cast';
 import { activationManaSources, activationSacrificeReservation } from '../mana/activation';
 
 /**
@@ -333,7 +333,9 @@ function* applyPriorityActionBody(
                 ctx,
                 card,
                 player.id,
-                CYCLING_ABILITY_RE.test(activated.ability.description ?? '') ? 'cyclingCost' : 'cost',
+                CYCLING_ABILITY_RE.test(activated.ability.description ?? '')
+                  ? 'cyclingCost'
+                  : 'cost',
               );
             }
             if (totalPips(manaCost) > 0) {
@@ -402,6 +404,7 @@ function* applyPriorityActionBody(
         );
         queueWardTriggers(ctx, player.id, id, allTargets);
         queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
+        noteCrime(ctx, player.id, allTargets);
         queueActivationTriggers(ctx, stackEntry, lifePaid);
         debug(ctx, 'stack', `${player.id} activates ${card.name} (hand) — ${description}`);
         return;
@@ -663,6 +666,7 @@ function* applyPriorityActionBody(
       debug(ctx, 'stack', `${player.id} activates ${perm.name} — ${description}`);
       queueWardTriggers(ctx, player.id, id, allTargets);
       queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
+      noteCrime(ctx, player.id, allTargets);
       queueActivationTriggers(ctx, stackEntry, lifePaid);
       return;
     }

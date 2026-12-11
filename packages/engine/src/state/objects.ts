@@ -3701,6 +3701,33 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     }
   });
 
+  // "When you cast this spell" (Desolation Twin): the spell's own ability triggers from the stack
+  // (CR 603.2, 112.6) under its caster's control, before the spell resolves.
+  for (const ability of def.triggers) {
+    const spec = ability.trigger;
+    if (spec?.when !== 'castsSpell' || spec.filter?.kind !== 'self') continue;
+    const from: SelectorSource = {
+      cardId: spell.sourceCardId,
+      objectId: spell.id,
+      controllerId: spell.controllerId,
+      eventPlayerId: spell.controllerId,
+    };
+    if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
+    ctx.state.pendingTriggers.push({
+      controllerId: spell.controllerId,
+      sourceCardId: spell.sourceCardId,
+      sourceOracleId: spell.sourceOracleId,
+      sourceName: def.name,
+      ability: bindCastSpell(ctx, ability, spell),
+      scope: {
+        spellManaValue: manaValue,
+        spellColorCount: candidate.colors.length,
+        eventPlayerId: spell.controllerId,
+      },
+    });
+    debug(ctx, 'stack', `self cast trigger queued: ${spell.description}`);
+  }
+
   // Delayed cast triggers (Galvanic Iteration's "when you next cast an instant or sorcery spell
   // this turn"): only the controller's own matching spells, and a `once` trigger fires once.
   const firedCastDelayed = new Set<string>();
@@ -4513,7 +4540,8 @@ export function queuePlayerTriggersForEvent(
     | 'drawsCard'
     | 'foretells'
     | 'damagePreventedToPlayer'
-    | 'playerDealtDamage',
+    | 'playerDealtDamage'
+    | 'commitsCrime',
   playerId: PlayerId,
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */
@@ -4563,6 +4591,12 @@ export function queuePlayerTriggersForEvent(
         };
         if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, source))
           continue;
+        // "This ability triggers only once each turn" (Hardbristle Bandit), per object.
+        if (spec.when === 'commitsCrime' && spec.oncePerTurn === true) {
+          const index = triggersOf(ctx, perm).indexOf(ability);
+          if (perm.triggeredOnceThisTurn?.includes(index) === true) continue;
+          perm.triggeredOnceThisTurn = [...(perm.triggeredOnceThisTurn ?? []), index];
+        }
         const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
         for (let copy = 0; copy < copies; copy++) {
           ctx.state.pendingTriggers.push({

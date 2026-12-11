@@ -12,7 +12,7 @@ import type { TargetingSource } from '../targets/context';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
 import type { LossReason, ObjectId, PlayerId } from '@mtg/shared';
 import { playerProtectedFromEverything } from '../state/phasing';
-import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
+import { noteCrime, queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
 import {
   abilityForModes,
   abilityModeLabel,
@@ -1120,6 +1120,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
   ];
   queueWardTriggers(ctx, trigger.controllerId, id, allTargets);
   queueBecomesTargetedTriggers(ctx, trigger.controllerId, allTargets, 'ability');
+  noteCrime(ctx, trigger.controllerId, allTargets);
   emit(ctx, 'triggerOnStack', { source: trigger.sourceName, description }, trigger.controllerId);
   debug(ctx, 'stack', `trigger on stack: ${trigger.sourceName} — ${description}`);
 }

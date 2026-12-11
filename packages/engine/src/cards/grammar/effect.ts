@@ -4115,7 +4115,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   {
     const once = body.match(/^([\s\S]+?)\.? this ability triggers only once each turn\.?$/);
     if (once !== null) {
-      if (!heads.every((head) => 'subject' in head)) return null;
+      if (!heads.every((head) => 'subject' in head || head.when === 'commitsCrime')) return null;
       heads = heads.map((head) => ({ ...head, oncePerTurn: true as const }));
       body = once[1] as string;
     }

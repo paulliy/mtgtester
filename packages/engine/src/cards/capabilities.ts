@@ -1425,6 +1425,7 @@ const families = {
       precombatMain: true,
       secondMainPhase: true,
       gainsLife: true,
+      commitsCrime: true,
       losesLife: true,
       drawsCard: true,
       becomesCrewed: true,

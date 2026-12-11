@@ -29945,7 +29945,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Put a -1/-1 counter on each creature your opponents control",
+        "description": "Whenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.",
         "effects": [
           {
             "count": 1,
@@ -29955,18 +29955,19 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
                   "kind": "controller",
                   "who": "opponents"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "filter": {

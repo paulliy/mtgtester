@@ -648,6 +648,10 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'foretold':
       return { ...base, text: 'foretells a card' };
 
+    // CR 700.13: targeting an opponent or what they control or own is a crime.
+    case 'crime':
+      return { ...base, text: 'commits a crime' };
+
     // Time Warp: the log names who gets the turn, which may not be the caster.
     case 'extraTurn':
       return {
