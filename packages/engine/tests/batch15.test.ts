@@ -215,6 +215,37 @@ describe('batch 15: artifact and enchantment types, land mana riders, "that many
     expect(canCast(ctx2, 'P1', '{G}{W}{U}{B}')).toBe(false);
   });
 
+  it('batch15-rider-order — Mana Flare and Fertile Ground on one Forest: each reads only the land, in either order', () => {
+    for (const flareFirst of [true, false]) {
+      const ctx = pod(`rider-order-${flareFirst}`);
+      const land = spawn(ctx, 'P1', forest());
+      const place = (): void => {
+        const aura = spawn(ctx, 'P1', pinned('Fertile Ground'));
+        aura.attachedTo = land.id;
+      };
+      if (!flareFirst) place();
+      spawn(ctx, 'P1', pinned('Mana Flare'));
+      if (flareFirst) place();
+      // {G} from the Forest, {G} from Mana Flare (a type the Forest made), one color from
+      // Fertile Ground: {G}{G}{U} is payable, {G}{U}{U} is not (Flare's bonus is never the
+      // Aura's color), and nor is a fourth mana.
+      expect(canCast(ctx, 'P1', '{G}{G}{U}'), `flare first: ${flareFirst}`).toBe(true);
+      expect(canCast(ctx, 'P1', '{G}{U}{U}'), `flare first: ${flareFirst}`).toBe(false);
+      expect(canCast(ctx, 'P1', '{G}{G}{G}{U}'), `flare first: ${flareFirst}`).toBe(false);
+    }
+    // A land whose own mana is a choice: Mana Flare's bonus follows that choice.
+    const ctx = pod('rider-choice');
+    spawn(
+      ctx,
+      'P1',
+      oracle({ name: 'Choice Land', typeLine: 'Land', oracleText: '{T}: Add {W} or {U}.' }),
+    );
+    spawn(ctx, 'P1', pinned('Mana Flare'));
+    expect(canCast(ctx, 'P1', '{W}{W}')).toBe(true);
+    expect(canCast(ctx, 'P1', '{U}{U}')).toBe(true);
+    expect(canCast(ctx, 'P1', '{W}{U}')).toBe(false);
+  });
+
   it('batch15-nirkana — Nirkana Revenant: a Swamp taps for an additional {B}, another black land does not', () => {
     const ctx = pod('nirkana');
     spawn(ctx, 'P1', pinned('Nirkana Revenant'));
