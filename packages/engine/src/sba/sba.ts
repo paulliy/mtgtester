@@ -12,7 +12,7 @@ import type { TargetingSource } from '../targets/context';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
 import type { LossReason, ObjectId, PlayerId } from '@mtg/shared';
 import { playerProtectedFromEverything } from '../state/phasing';
-import { noteCrime, queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
+import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
 import {
   abilityForModes,
   abilityModeLabel,
@@ -34,6 +34,7 @@ import { targetingSourceFields } from '../targets/context';
 import { expandPerPlayerTargets } from '../targets/per-player';
 import { breakYieldsForStop } from '../turn/stops';
 import {
+  noteCrime,
   replaceDestruction,
   umbraArmorAurasOf,
   controlledBy,

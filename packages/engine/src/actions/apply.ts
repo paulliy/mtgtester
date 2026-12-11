@@ -3,11 +3,10 @@ import {
   chooseCountTargets,
   queueWardTriggers,
   queueBecomesTargetedTriggers,
-  noteCrime,
   consumePlayFromZonePermission,
 } from '../casting/cast';
 
-export { queueWardTriggers, queueBecomesTargetedTriggers, noteCrime } from '../casting/cast';
+export { queueWardTriggers, queueBecomesTargetedTriggers } from '../casting/cast';
 import { activationManaSources, activationSacrificeReservation } from '../mana/activation';
 
 /**
@@ -43,6 +42,7 @@ import { emit, debug } from '../log/log';
 import { emptyCost, subtractGeneric, totalPips, withX } from '../mana/cost';
 import { manualManaPlan } from '../mana/manual';
 import {
+  noteCrime,
   discardCard,
   makePermanent,
   moveObject,

@@ -25111,6 +25111,123 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "8656a32b-eb95-402b-9daf-0b6d876b4b13": {
+      "name": "Titanoth Rex",
+      "oracleSha256": "bc3392c8dd6fdd6e83e2d9dd45fc3fa5defaa04c1a8fa7c1bb95150856f7ff7c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you cycle this card, put a trample counter on target creature you control.",
+          "implementation": [
+            "discardsCard trigger with cycled and a self filter: queued from the card's graveyard object when it is discarded to pay a cycling cost (CR 702.29c), above the cycling draw; target creature you control gets a trample counter"
+          ],
+          "engineTestIds": [
+            "cards/titanoth-rex.test.ts::titanoth-rex-cycle-trample-counter",
+            "cards/titanoth-rex.test.ts::titanoth-rex-cast-no-trigger",
+            "batch14.test.ts::batch14-titanoth-rex",
+            "batch14.test.ts::batch14-discard-not-cycle"
+          ],
+          "viewerScenarioIds": [
+            "titanoth-rex-cycle-trample-counter",
+            "titanoth-rex-cast-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "edd1727e-3a6e-4d0e-b7ae-fae2108d2147": {
+      "name": "Drannith Stinger",
+      "oracleSha256": "db1ea614b20976e2fec1f9a178d12c53eb359533f636b1d5dfd705d4c38e9be5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cycle another card, this creature deals 1 damage to each opponent.",
+          "implementation": [
+            "discardsCard trigger with cycled and an other filter: only a discard that pays a cycling cost by you; deals 1 damage to each opponent"
+          ],
+          "engineTestIds": [
+            "cards/drannith-stinger.test.ts::drannith-stinger-cycle-another",
+            "cards/drannith-stinger.test.ts::drannith-stinger-discard-is-not-cycling",
+            "batch14.test.ts::batch14-drannith-stinger"
+          ],
+          "viewerScenarioIds": [
+            "drannith-stinger-cycle-another",
+            "drannith-stinger-discard-is-not-cycling"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "04858b93-0a2a-44d0-942d-7fadf589cbb7": {
+      "name": "Curator of Mysteries",
+      "oracleSha256": "c94719b592fd11da441c6ff8911ddeea1804700914262e9c6e28a6ea7caeda17",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cycle or discard another card, scry 1.",
+          "implementation": [
+            "\"cycle or discard another card\" is the discardsCard trigger with an other filter: a cycled card is one discard, so it triggers once (CR 702.29d); scry 1"
+          ],
+          "engineTestIds": [
+            "cards/curator-of-mysteries.test.ts::curator-of-mysteries-cycle-scry-once",
+            "cards/curator-of-mysteries.test.ts::curator-of-mysteries-discard-scry",
+            "batch14.test.ts::batch14-curator"
+          ],
+          "viewerScenarioIds": [
+            "curator-of-mysteries-cycle-scry-once",
+            "curator-of-mysteries-discard-scry"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eec7d4f4-4141-49ed-8978-aefacc0a6609": {
+      "name": "Raven of Fell Omens",
+      "oracleSha256": "515c7f45f829ed5355eb96febdde14a087589d9664a6af16b52d6b4eb4a927d2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you commit a crime, each opponent loses 1 life and you gain 1 life. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+          "implementation": [
+            "commitsCrime trigger (CR 700.13): queued when you cast a spell, activate an ability or put a triggered ability on the stack targeting an opponent, a permanent or spell they control, or a card in their graveyard; oncePerTurn per object; each opponent loses 1 life and you gain 1"
+          ],
+          "engineTestIds": [
+            "cards/raven-of-fell-omens.test.ts::raven-of-fell-omens-crime-once",
+            "cards/raven-of-fell-omens.test.ts::raven-of-fell-omens-own-target-no-crime",
+            "batch14.test.ts::batch14-raven",
+            "batch14.test.ts::batch14-not-a-crime"
+          ],
+          "viewerScenarioIds": [
+            "raven-of-fell-omens-crime-once",
+            "raven-of-fell-omens-own-target-no-crime"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c0cb1f37-1679-42c7-a794-81e088157eeb": {
+      "name": "Desolation Twin",
+      "oracleSha256": "c1b607a4a9464c1dbf506d604ea2811a5ef4182349ed468ebda6aa0f6fe0883d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you cast this spell, create a 10/10 colorless Eldrazi creature token.",
+          "implementation": [
+            "castsSpell trigger with a self filter, queued from the spell's own definition as it is cast and resolving before it; creates a 10/10 colorless Eldrazi token"
+          ],
+          "engineTestIds": [
+            "cards/desolation-twin.test.ts::desolation-twin-cast-trigger",
+            "cards/desolation-twin.test.ts::desolation-twin-countered-keeps-token",
+            "batch14.test.ts::batch14-desolation-twin"
+          ],
+          "viewerScenarioIds": [
+            "desolation-twin-cast-trigger",
+            "desolation-twin-countered-keeps-token"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

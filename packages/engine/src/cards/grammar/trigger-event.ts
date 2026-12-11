@@ -634,7 +634,9 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
   // or discard another card".
   const discard = firstLine
     .replace(/^whenever you cycle or discard (an?|another) /, 'whenever you discard $1 ')
-    .match(/^whenever (you|a player|an opponent) discards? (?:an?|(another)) (?:(.+?) )?card, (.*)$/);
+    .match(
+      /^whenever (you|a player|an opponent) discards? (?:an?|(another)) (?:(.+?) )?card, (.*)$/,
+    );
   if (discard !== null) {
     const typed = discard[3] === undefined ? undefined : parseCardFilterPhrase(discard[3], card);
     if (discard[3] !== undefined && typed === null) return null;

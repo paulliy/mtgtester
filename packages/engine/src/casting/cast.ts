@@ -38,7 +38,7 @@ import {
   faceDownSpellOracleId,
   queueCastTriggers,
   queueKeywordCastTriggers,
-  queuePlayerTriggersForEvent,
+  noteCrime,
   queueTriggersForEvent,
   recordCardLeftGraveyard,
   removeFromCurrentZone,
@@ -50,7 +50,6 @@ import {
   manaSourcesFor,
   spellHasConvoke,
   getDefByOracleId,
-  opponentsOf,
   spellCostIncreaseFor,
   hasInstantTiming,
   mayCastWithoutPayingManaCost,
@@ -200,33 +199,6 @@ export function queueBecomesTargetedTriggers(
       targetingKind,
     }));
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
-}
-
-/**
- * "Commit a crime" (CR 700.13): `playerId` cast a spell, activated an ability, or put a triggered
- * ability on the stack whose targets include an opponent, a permanent, spell or ability an
- * opponent controls, or a card in an opponent's graveyard. Once per spell or ability, however
- * many of its targets qualify. A copy is not cast or put there this way, so it commits none.
- */
-export function noteCrime(
-  ctx: GameContext,
-  playerId: PlayerId,
-  targets: readonly ObjectId[],
-): void {
-  if (targets.length === 0) return;
-  const opponents = new Set(opponentsOf(ctx, playerId).map((opponent) => opponent.id));
-  const crime = targets.some(
-    (id) =>
-      opponents.has(id as PlayerId) ||
-      ctx.state.battlefield.some((perm) => perm.id === id && opponents.has(perm.controllerId)) ||
-      ctx.state.stack.some((entry) => entry.id === id && opponents.has(entry.controllerId)) ||
-      ctx.state.players.some(
-        (player) => opponents.has(player.id) && player.graveyard.some((card) => card.id === id),
-      ),
-  );
-  if (!crime) return;
-  emit(ctx, 'crime', { player: playerId }, playerId);
-  queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
 }
 
 function validatePlayFromZonePermission(
