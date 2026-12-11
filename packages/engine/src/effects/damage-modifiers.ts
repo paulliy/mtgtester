@@ -83,6 +83,7 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   const modifiers: DamageModifier[] = [];
   const { recipient } = event;
   const targetControllerId = affectedPlayerId(event);
+  let sourceCandidate: SelectorCandidate | undefined;
 
   // Protection from everything (Teferi's Protection): all damage to the player is prevented,
   // combat or not, while the player's shield lasts.
@@ -128,8 +129,16 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   for (const damageShield of ctx.state.damageShields) {
     if (damageShield.combatOnly === true && !event.combat) continue;
     const shielded = damageShield.object;
+    const shieldFrom: SelectorSource = {
+      cardId: damageShield.effectSource.cardId,
+      controllerId: damageShield.controllerId ?? damageShield.effectSource.controllerId,
+    };
     const covered =
-      shielded !== undefined
+      damageShield.anyRecipient === true ||
+      (damageShield.recipientFilter !== undefined &&
+        recipient.kind === 'permanent' &&
+        matchesSelector(ctx, recipient.permanent, damageShield.recipientFilter, shieldFrom)) ||
+      (shielded !== undefined
         ? (shielded.dealtTo &&
             recipient.kind === 'permanent' &&
             recipient.permanent.id === shielded.id) ||
@@ -138,8 +147,21 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
           ? damageShield.playerId === recipient.player.id
           : damageShield.andPlaneswalkersTheyControl === true &&
             recipient.permanent.controllerId === damageShield.playerId &&
-            computeCharacteristics(ctx, recipient.permanent).types.includes('Planeswalker');
+            computeCharacteristics(ctx, recipient.permanent).types.includes('Planeswalker'));
     if (!covered) continue;
+    // "Dealt by creatures" (Ethereal Haze) means creature permanents (CR 109.2): a creature card
+    // dealing damage from another zone (a channel ability) is not covered. A source that left the
+    // battlefield keeps its last-known information.
+    if (damageShield.sourceFilter !== undefined && !sourceIsPermanent(ctx, event.source)) continue;
+    if (
+      damageShield.sourceFilter !== undefined &&
+      !selectMatches(
+        (sourceCandidate ??= damageSourceCandidate(ctx, event.source)),
+        damageShield.sourceFilter,
+        shieldFrom,
+      )
+    )
+      continue;
     if (
       damageShield.sourceObjectId !== undefined &&
       !sourceIsObject(ctx, event.source, damageShield.sourceObjectId)
@@ -201,7 +223,6 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   }
 
   const statics = gatherRuleStatics(ctx);
-  let sourceCandidate: SelectorCandidate | undefined;
   const sourcePerm = ctx.state.battlefield.find((p) => p.cardId === event.source.cardId);
   const perCard = new Map<string, number>();
   const idFor = (cardId: string, kind: string): string => {

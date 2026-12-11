@@ -1,0 +1,669 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-11",
+  "cards": [
+    {
+      "sha256": "89105211e02754548ad3ca6c8cfbd46c249dd13f2ede05050d02c982cae07b5c",
+      "card": {
+        "oracleId": "bbfb3e4a-b389-4391-8141-13b68c0ef2e0",
+        "scryfallId": "30202613-d05f-4f47-af97-d0b75ccac293",
+        "name": "Memory Lapse",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5ed4db4cf941164aecf6e9e16c5d0a96372b4a318617225f8920468ee2a565d8",
+      "card": {
+        "oracleId": "d71cd08e-3e84-41ff-b9db-9e343c0af6b4",
+        "scryfallId": "a5048047-abff-4a1f-8d72-6b758a03542c",
+        "name": "Remand",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. If that spell is countered this way, put it into its owner's hand instead of into that player's graveyard.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "309efd3eac50740e255fb6b489e174d3213eecffde5bff661453962c33ee48f1",
+      "card": {
+        "oracleId": "c9db6b94-a7b1-4b93-b454-4dead8f85e34",
+        "scryfallId": "6ebaedfd-3f65-4867-bb59-df548a6eb113",
+        "name": "Hinder",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. If that spell is countered this way, put that card on your choice of the top or bottom of its owner's library instead of into that player's graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "77fc13736c8628126f0921e7fb2bafca0df6a09fc24412697d7adba14d31ad39",
+      "card": {
+        "oracleId": "1b721ad3-d0f6-4eec-9bf0-f57ea9dfa392",
+        "scryfallId": "ec609036-dfbf-47de-9a3a-762aea4196d4",
+        "name": "Lapse of Certainty",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2f7b6bbe5c438b51068dac22deec7069d939948bc15d4bc94f373d9964a8449f",
+      "card": {
+        "oracleId": "dbd6a94b-62ff-4a10-9d52-bdd90b26e425",
+        "scryfallId": "7c46dd99-8af8-4cf2-9f98-734f73d9c456",
+        "name": "Time Warp",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player takes an extra turn after this one.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c963e52d26090da441140c00127cbbe437752fc3af27f1059a5b7195d640cb7a",
+      "card": {
+        "oracleId": "5afbd367-19c7-418f-994d-a7958fb1c4ae",
+        "scryfallId": "7a64c1a4-02ce-49d2-97f2-970b8c33672d",
+        "name": "Karn's Temporal Sundering",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Sorcery",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nTarget player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f7a2abfa72ec013d49229c1ad541f7b18725fade6dbf8a9ea5a54eb7cc3132ad",
+      "card": {
+        "oracleId": "85909caa-d2ad-4487-b9b7-6ac60a14b833",
+        "scryfallId": "1bf05e3d-601a-481b-8880-24058a3442e9",
+        "name": "Beacon of Tomorrows",
+        "manaCost": "{6}{U}{U}",
+        "cmc": 8,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player takes an extra turn after this one. Shuffle Beacon of Tomorrows into its owner's library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf817b5a88657f1b40b356533faba6f3e2b03eb0100b24803e382f6a071ee28e",
+      "card": {
+        "oracleId": "c823e687-6311-4c99-974b-fd77d204141a",
+        "scryfallId": "fbee1e10-0b8c-44ea-b0e5-44cdd0bfcd76",
+        "name": "Timetwister",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "82078ac7364df74c5c83cad61b3818486b79c695a75389f79c8fc133dce2d753",
+      "card": {
+        "oracleId": "23d3e5fe-3f82-44cf-91a1-6646a12a0255",
+        "scryfallId": "b5d7a598-374a-4f3c-a9d3-9f350cf0acb2",
+        "name": "Echo of Eons",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flashback"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c9a48eee88bdbcfc4f72360dbb7ae1f7892c107154507f51730948d22bbdd96f",
+      "card": {
+        "oracleId": "9a63f6fc-dcf8-4529-a598-ca3d511f29e2",
+        "scryfallId": "2d6500a1-5aea-4b83-b4dc-560fe547590d",
+        "name": "Time Reversal",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Time Reversal.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e5b0481f98793fa6a04d92bea1c0fc2c88687b77a4342c8ded5393fe9b6fd222",
+      "card": {
+        "oracleId": "939e6f71-185e-41f2-9d54-72cce06f1dce",
+        "scryfallId": "34577b57-06d6-4182-b29f-12c00bf22de1",
+        "name": "Thirst for Knowledge",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1d11efc56863e7272b6c14d5bc93a5b335e50e20ae1e5f96c517dea4213fb46e",
+      "card": {
+        "oracleId": "1e05e6ef-14af-451d-9d54-e75b1f8871ab",
+        "scryfallId": "1ea179e9-9c0d-46c1-9ee8-60be68e1f79c",
+        "name": "Thirst for Discovery",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw three cards. Then discard two cards unless you discard a basic land card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ec196956484136fc9b8205c95afe1ff7daba82a731a621eaed27cdab914e1f69",
+      "card": {
+        "oracleId": "70e58068-90d2-4720-a11c-5d243046b4a3",
+        "scryfallId": "b91bd773-b36b-4a7a-a9e4-3a07cff90646",
+        "name": "Thirst for Meaning",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw three cards. Then discard two cards unless you discard an enchantment card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "029ece58b7b7719d992b620f459663b337ac50dc7ee4c30e635dbd4eb1cc7fb3",
+      "card": {
+        "oracleId": "045ece1e-23aa-4122-8726-86b2af4345ba",
+        "scryfallId": "c3949f8c-d1c5-45c2-80ed-a57f4f9af86e",
+        "name": "Thirst for Identity",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw three cards. Then discard two cards unless you discard a creature card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a663d20c21dcc69b0bca1bb7a90b09636b7e93f0555db0675f323abada0597f0",
+      "card": {
+        "oracleId": "dfa459a1-b065-4488-88d3-4da388261b52",
+        "scryfallId": "9fc65c3f-ad29-4368-bf45-8345a7ec6f31",
+        "name": "Safe Passage",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all damage that would be dealt to you and creatures you control this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "065c985a8324197b6d13d84ec598b7aa9b0027eae9f38e2a324e1240e26d8ae7",
+      "card": {
+        "oracleId": "0cdbd9e7-4941-46ac-99d8-ea227181bdf8",
+        "scryfallId": "7f1996af-5f15-447f-9b1d-98a7e97df53a",
+        "name": "Ethereal Haze",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant — Arcane",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [
+          "Arcane"
+        ],
+        "oracleText": "Prevent all damage that would be dealt by creatures this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bda75564b8f28fa0931adb2547950a448e035c8d503ed993fb2a1772f9bdf339",
+      "card": {
+        "oracleId": "35ba0e70-da7c-4ed9-b8ec-7dd5c5ce110e",
+        "scryfallId": "42a74545-75c8-4a6b-bee1-ac5665d9bcf0",
+        "name": "Eerie Interference",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all damage that would be dealt to you and creatures you control this turn by creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3fee67f9fe6f366fa5b4d7a0cebc85697775893045003fd620954db32b02d5cb",
+      "card": {
+        "oracleId": "d0a31db0-69db-405c-99a3-945617900c54",
+        "scryfallId": "21c8e59c-edf1-4b4d-982d-3c891e7b96ba",
+        "name": "Obscuring Haze",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "If you control a commander, you may cast this spell without paying its mana cost.\nPrevent all damage that would be dealt this turn by creatures your opponents control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "06506c05eccc1297c948b98b108a9faf990745b990ecad7ccbdc5852ee8c3424",
+      "card": {
+        "oracleId": "50555471-a03c-4735-a6ce-6ae96e27d7c0",
+        "scryfallId": "bae7d501-72a1-43c2-9f72-d768ac5e9320",
+        "name": "Blinding Fog",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all damage that would be dealt to creatures this turn. Creatures you control gain hexproof until end of turn. (They can't be the targets of spells or abilities your opponents control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "98694223f6825f9b9e33a44b47f1c69f3f4f2d86d85754d26dbdc59361fcc9ca",
+      "card": {
+        "oracleId": "a189e20f-1072-4608-9e50-da2a9d7a7ee3",
+        "scryfallId": "d7886607-86db-4221-8752-296104aaaef2",
+        "name": "Riot Control",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You gain 1 life for each creature your opponents control. Prevent all damage that would be dealt to you this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fe9f61d3a14450dc6701772d0fbe8e534b6e9a201a09b3c09e12026febc4bb8f",
+      "card": {
+        "oracleId": "7d079c78-b2a9-444f-ab54-c61c041baa6d",
+        "scryfallId": "8b8f4489-3d07-4e57-9b94-afa52fa984f8",
+        "name": "Selfless Squire",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Flash\nWhen this creature enters, prevent all damage that would be dealt to you this turn.\nWhenever damage that would be dealt to you is prevented, put that many +1/+1 counters on this creature.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -56,6 +56,7 @@ import type { ProtectionQuality } from '../continuous-types';
 import type { Selector } from '../selector';
 import {
   IS_TOKEN,
+  OPPONENTS,
   OTHER,
   SELF,
   YOURS,
@@ -2114,6 +2115,68 @@ function parseEffectSentenceUntraced(
   if (s === 'manifest dread') return [{ op: 'manifestDread', player: 'you' }];
   // "Take an extra turn after this one" (Plea for Power's time outcome, CR 500.7).
   if (s === 'take an extra turn after this one') return [{ op: 'takeExtraTurn' }];
+  // Fogs over an area, for this turn (CR 615.1): "Prevent all damage that would be dealt to you
+  // and creatures you control this turn [by creatures]" (Safe Passage, Eerie Interference),
+  // "... dealt by creatures this turn" (Ethereal Haze), "... to creatures this turn" (Blinding
+  // Fog), "... this turn by creatures your opponents control" (Obscuring Haze).
+  {
+    const m = s.match(
+      /^prevent all damage that would be dealt(?: to (you|you and creatures you control|creatures))?( this turn)?(?: by (creatures|creatures your opponents control))?( this turn)?$/,
+    );
+    // The plain "to you this turn" shield stays with the hand-written cards that claim it.
+    if (
+      m !== null &&
+      (m[2] === undefined) !== (m[4] === undefined) &&
+      (m[1] ?? m[3]) !== undefined &&
+      !(m[1] === 'you' && m[3] === undefined)
+    ) {
+      const creature = ofType('Creature');
+      return [
+        {
+          op: 'createDamageShield',
+          ...(m[1] === 'you' || m[1] === 'you and creatures you control'
+            ? { player: 'you' as const }
+            : {}),
+          ...(m[1] === 'you and creatures you control'
+            ? { recipients: allOf(creature, YOURS) }
+            : m[1] === 'creatures'
+              ? { recipients: creature }
+              : {}),
+          ...(m[1] === undefined ? { anyRecipient: true as const } : {}),
+          ...(m[3] === 'creatures'
+            ? { sourceFilter: creature }
+            : m[3] === 'creatures your opponents control'
+              ? { sourceFilter: allOf(creature, OPPONENTS) }
+              : {}),
+        },
+      ];
+    }
+  }
+  // "Then discard two cards unless you discard an artifact card" (Thirst for Knowledge).
+  {
+    const m = s.match(/^(?:then )?discard (\w+) cards unless you discard (?:a|an) (.+ card)$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    const filter = m === null ? null : parseSearchFilter(m[2] as string, card);
+    if (n !== null && n > 1 && filter !== null)
+      return [{ op: 'discardUnlessDiscard', count: n, filter }];
+  }
+  // "Each player shuffles their hand and graveyard into their library, then draws seven cards"
+  // (Timetwister, Echo of Eons).
+  {
+    const m = s.match(
+      /^(each player|you) shuffles? (?:their|your) hand and graveyard into (?:their|your) library, then draws? (a card|(\w+) cards)$/,
+    );
+    const n = m === null ? null : m[3] === undefined ? 1 : parseAmount(m[3] as string);
+    if (m !== null && n !== null && n > 0)
+      return m[1] === 'each player'
+        ? [
+            { op: 'shuffleHandGraveyardIntoLibrary', players: 'each' },
+            { op: 'eachPlayerDraws', scope: 'all', count: constant(n) },
+          ]
+        : [{ op: 'shuffleHandGraveyardIntoLibrary' }, { op: 'draw', count: constant(n) }];
+  }
+  if (s === 'target player takes an extra turn after this one')
+    return [{ op: 'takeExtraTurn', player: alloc('player') }];
   // "Each player draws a card" (Faerie Mastermind) / "each opponent draws two cards".
   {
     const m = s.match(/^each (player|opponent) draws (a card|(\w+) cards)$/);

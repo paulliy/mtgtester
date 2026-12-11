@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Thirst for Knowledge",
+  "supportCards": [{ "name": "Scenario Relic", "typeLine": "Artifact", "manaCost": "{1}" }],
+  "scenarios": [
+    {
+      "id": "thirst-for-knowledge-discard-artifact",
+      "title": "Thirst for Knowledge: draw three, then discard one artifact card instead of two cards",
+      "clauses": [1],
+      "instructions": ["Cast Thirst for Knowledge, then discard Scenario Relic."],
+      "expectedOutcome": "You draw three cards and discard only Scenario Relic; the three drawn cards stay in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Thirst for Knowledge", "Scenario Relic"],
+          "battlefield": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Thirst for Knowledge/" },
+        { "player": "P1", "choose": "Discard Scenario Relic" }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Relic", "Thirst for Knowledge"]
+          }
+        },
+        { "event": { "type": "discard", "count": 1 } }
+      ]
+    },
+    {
+      "id": "thirst-for-knowledge-discard-two",
+      "title": "Thirst for Knowledge: declining the artifact discards two cards",
+      "clauses": [1],
+      "instructions": [
+        "Cast Thirst for Knowledge, choose to discard two cards, and discard two drawn cards."
+      ],
+      "expectedOutcome": "You discard two cards, and Scenario Relic stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Thirst for Knowledge", "Scenario Relic"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Thirst for Knowledge/" },
+        { "player": "P1", "choose": "Discard 2 cards instead" },
+        { "player": "P1", "choose": "/Island/" },
+        { "player": "P1", "choose": "/Island/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Scenario Relic"] } },
+        { "event": { "type": "discard", "count": 2 } }
+      ]
+    }
+  ]
+}

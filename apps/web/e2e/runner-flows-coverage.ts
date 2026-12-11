@@ -17,7 +17,8 @@ type Helpers = {
  * armor, dredge, delve, mana value bounds on searches, search filters by power, entering
  * toughness, a creature type chosen as a spell resolves, conditional and target-dependent self
  * cost reductions, party counts, compound reducer filters, an ability's own activation discount,
- * and combat damage to a player or planeswalker).
+ * combat damage to a player or planeswalker, counters that put the spell on the library, targeted
+ * extra turns, every player's wheel, "discard two unless you discard an artifact", and area fogs).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -329,6 +330,36 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if ((await rows.count()) > 1) await rows.filter({ hasText: mode }).first().click();
   }
 
+  /** Hold priority over `first` on the stack and cast `counter` at it. */
+  async function counterOnStack(page: Page, counter: string, first: string): Promise<void> {
+    const onStack = page.locator('.stack li', { hasText: first });
+    await passUntil(page, onStack);
+    const card = hand(page, counter);
+    await passUntil(page, card.and(actionable(page)));
+    await card.click();
+    await expect(onStack.first()).toHaveClass(/targetable/);
+    await onStack.first().click();
+    await confirmButton(page).click();
+    await passStackUntil(page, inZone(page, 'P1', 'Graveyard', counter));
+  }
+
+  /** The action-log lines saying `seat` will take an extra turn from Time Warp. */
+  const extraTurnLine = (page: Page, seat: string): Locator =>
+    page
+      .locator('.log .line')
+      .filter({ has: page.locator('.actor', { hasText: new RegExp(`^${seat}$`) }) })
+      .filter({ hasText: 'will take an extra turn after this one (Time Warp)' });
+
+  /** Cast a hand card at a seat by clicking its name bar (P1 is the human zone's header). */
+  async function castAtSeat(page: Page, name: string, seat: string): Promise<void> {
+    await startCast(page, name);
+    await expect(page.getByText(/Target 1 of 1/).first()).toBeVisible();
+    await page
+      .locator(seat === 'P1' ? '.human-zone > header' : `.opponent[data-seat="${seat}"] > header`)
+      .click();
+    await confirmButton(page).click();
+  }
+
   /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
   async function settled(page: Page): Promise<void> {
     await expect(
@@ -337,6 +368,89 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   }
 
   return {
+    'memory-lapse-top-of-library': async (page) => {
+      await startCast(page, 'Scenario Insight');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await counterOnStack(page, 'Memory Lapse', 'Scenario Insight');
+      await settled(page);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Insight')).toHaveCount(0);
+      await expect(hand(page, 'Scenario Insight')).toHaveCount(0);
+      await expect(page.locator('.stack li', { hasText: 'Scenario Insight' })).toHaveCount(0);
+    },
+    'memory-lapse-flashback-exiled': async (page) => {
+      const offer = page
+        .locator('.playable-now')
+        .getByRole('button', { name: /Scenario Echo/ })
+        .first();
+      await passUntil(page, offer);
+      await offer.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await counterOnStack(page, 'Memory Lapse', 'Scenario Echo');
+      await passUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Echo'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Echo')).toHaveCount(0);
+    },
+    'time-warp-target-opponent': async (page) => {
+      await castAtSeat(page, 'Time Warp', 'P2');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Time Warp'));
+      await expect(extraTurnLine(page, 'P2')).toHaveCount(1);
+      await expect(extraTurnLine(page, 'P1')).toHaveCount(0);
+    },
+    'time-warp-target-self': async (page) => {
+      await castAtSeat(page, 'Time Warp', 'P1');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Time Warp'));
+      await expect(extraTurnLine(page, 'P1')).toHaveCount(1);
+      await expect(extraTurnLine(page, 'P2')).toHaveCount(0);
+    },
+    'timetwister-each-player-wheels': async (page) => {
+      await cast(page, 'Timetwister', /Timetwister[^]*resolves/);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Timetwister'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Relic')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rival Relic')).toHaveCount(0);
+    },
+    'timetwister-battlefield-untouched': async (page) => {
+      await cast(page, 'Timetwister', /Timetwister[^]*resolves/);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Timetwister'));
+      await expect(permanent(page, 'P2', 'Scenario Rival Statue')).toHaveCount(1);
+    },
+    'thirst-for-knowledge-discard-artifact': async (page) => {
+      await startCast(page, 'Thirst for Knowledge');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const relic = cardChoice(page, 'Scenario Relic', 'Discard');
+      await passStackUntil(page, relic);
+      await relic.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Relic'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Thirst for Knowledge')).toHaveCount(1);
+    },
+    'thirst-for-knowledge-discard-two': async (page) => {
+      await startCast(page, 'Thirst for Knowledge');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const two = page.getByRole('button', { name: /Discard 2/ }).first();
+      await passStackUntil(page, two);
+      await two.click();
+      for (let i = 0; i < 2; i++) {
+        const island = cardChoice(page, 'Island', 'Discard');
+        await passUntil(page, island.first());
+        await island.first().click();
+      }
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Thirst for Knowledge'));
+      await expect(hand(page, 'Scenario Relic')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Relic')).toHaveCount(0);
+    },
+    'safe-passage-you-and-your-creatures': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Scenario Squire' })
+        .getByRole('button', { name: /Scenario Rival Bear/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await cast(page, 'Safe Passage', /Safe Passage[^]*resolves/);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rival Bear'));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(permanent(page, 'P1', 'Scenario Squire')).toHaveCount(1);
+    },
     'karoo-returns-untapped-plains': async (page) => {
       await playLand(page, 'Karoo');
       await returnOnBoard(page, 'Karoo', 'P1', 'Plains');

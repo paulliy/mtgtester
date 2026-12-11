@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Time Warp",
+  "scenarios": [
+    {
+      "id": "time-warp-target-opponent",
+      "title": "Time Warp: the targeted player takes the extra turn",
+      "clauses": [1],
+      "instructions": ["Cast Time Warp targeting P2."],
+      "expectedOutcome": "P2 gets an extra turn after this one; you do not.",
+      "seats": {
+        "P1": {
+          "hand": ["Time Warp"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Time Warp/", "targets": ["P2"] }],
+      "expect": [
+        { "event": { "type": "extraTurn", "payload": "\"player\":\"P2\"", "count": 1 } },
+        { "event": { "type": "extraTurn", "payload": "\"player\":\"P1\"", "count": 0 } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Time Warp"] } }
+      ]
+    },
+    {
+      "id": "time-warp-target-self",
+      "title": "Time Warp: targeting yourself gives you the extra turn",
+      "clauses": [1],
+      "instructions": ["Cast Time Warp targeting yourself."],
+      "expectedOutcome": "You get an extra turn after this one, and no opponent does.",
+      "seats": {
+        "P1": {
+          "hand": ["Time Warp"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Time Warp/", "targets": ["P1"] }],
+      "expect": [
+        { "event": { "type": "extraTurn", "payload": "\"player\":\"P1\"", "count": 1 } },
+        { "event": { "type": "extraTurn", "count": 1 } }
+      ]
+    }
+  ]
+}

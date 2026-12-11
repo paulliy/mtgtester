@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Timetwister",
+  "supportCards": [
+    { "name": "Scenario Keepsake", "typeLine": "Artifact", "manaCost": "{2}" },
+    { "name": "Scenario Relic", "typeLine": "Artifact", "manaCost": "{1}" },
+    { "name": "Scenario Rival Relic", "typeLine": "Artifact", "manaCost": "{1}" },
+    { "name": "Scenario Rival Statue", "typeLine": "Artifact", "manaCost": "{3}" }
+  ],
+  "scenarios": [
+    {
+      "id": "timetwister-each-player-wheels",
+      "title": "Timetwister: each player shuffles hand and graveyard into their library, then draws seven",
+      "clauses": [1],
+      "instructions": ["Cast Timetwister."],
+      "expectedOutcome": "Every player's graveyard empties into their library, each library is shuffled, and each player draws seven; Timetwister ends in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Timetwister", "Scenario Keepsake"],
+          "graveyard": ["Scenario Relic"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Rival Relic"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Timetwister/" }],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Timetwister"],
+            "lacks": ["Scenario Relic"]
+          }
+        },
+        { "zone": { "player": "P2", "zone": "graveyard", "lacks": ["Scenario Rival Relic"] } },
+        { "event": { "type": "shuffle", "count": 4 } }
+      ]
+    },
+    {
+      "id": "timetwister-battlefield-untouched",
+      "title": "Timetwister: permanents on the battlefield are not shuffled away",
+      "clauses": [1],
+      "instructions": ["Cast Timetwister while P2 controls Scenario Rival Statue."],
+      "expectedOutcome": "Scenario Rival Statue stays on the battlefield; only hands and graveyards are shuffled.",
+      "seats": {
+        "P1": {
+          "hand": ["Timetwister"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rival Statue"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Timetwister/" }],
+      "expect": [
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Rival Statue"] } },
+        { "zone": { "player": "P2", "zone": "library", "lacks": ["Scenario Rival Statue"] } }
+      ]
+    }
+  ]
+}
