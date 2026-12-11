@@ -6,27 +6,26 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2283 | 10.43% |
-| line | 1416 | 7.77% |
-| subject | 1115 | 5.43% |
+| effect | 2268 | 10.35% |
+| line | 1432 | 7.89% |
+| subject | 1117 | 5.44% |
 | trigger event | 392 | 1.56% |
 | cost | 303 | 1.28% |
 | target | 138 | 0.59% |
-| amount | 122 | 0.54% |
+| amount | 119 | 0.50% |
 | condition | 112 | 0.52% |
 | card filter | 25 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2283)
+## effect (2268)
 
 - 41 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 17 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
 - 14 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
 - 12 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Reckless Impulse)
-- 12 × `reveal the top card of your library` (Ad Nauseam, Coiling Oracle, Descendants' Path)
-- 11 × `look at the top card of your library` (Risen Reef, Explorer's Scope, Sarinth Steelseeker)
+- 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 9 × `exile it` (Patron of the Vein, Greenwarden of Murasa, Undead Butler)
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -36,8 +35,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
+- 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1416)
+## line (1432)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1115)
+## subject (1117)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
@@ -127,9 +127,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
-## amount (122)
+## amount (119)
 
-- 22 × `its power` (Chandra's Ignition, Goldvein Hydra, Threefold Thunderhulk)
+- 19 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
 - 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
 - 5 × `an additional` (Howling Mine, Dictate of Kruphix, Kami of the Crescent Moon)
