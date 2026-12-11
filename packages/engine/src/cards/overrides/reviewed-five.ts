@@ -1,14 +1,6 @@
 /** Canonically authored definitions for the five cards repaired in implementation steps 5–9. */
 
-import {
-  activated,
-  costReductionFor,
-  mana,
-  onCast,
-  onEtb,
-  targetSlots,
-  triggered,
-} from '../templates';
+import { activated, mana, onCast, onEtb, targetSlots, triggered } from '../templates';
 import { constant } from '../value';
 import {
   allOf,
@@ -16,7 +8,6 @@ import {
   manaValueAtLeast,
   manaValueAtMost,
   not,
-  ofColor,
   ofSubtype,
   ofType,
   YOURS,
@@ -74,12 +65,9 @@ export function registerReviewedFiveOverrides(): void {
   defineCard(
     '57296ea3-3c0d-49b7-bc08-0d0d8414e9ad',
     'Nightscape Familiar',
-    [
-      'Blue spells and red spells you cast cost {1} less to cast.',
-      '{1}{B}: Regenerate this creature.',
-    ],
+    // "Blue spells and red spells you cast cost {1} less to cast." now parses generically.
+    ['{1}{B}: Regenerate this creature.'],
     {
-      ruleStatics: [costReductionFor(anyOf(ofColor('U'), ofColor('R')), constant(1))],
       activatedAbilities: [
         activated({
           costs: [mana('{1}{B}')],

@@ -191,6 +191,13 @@ export interface ActivatedAbility {
    * never reset, so a permanent that leaves and returns is a new object that may exhaust again.
    */
   exhaust?: true;
+  /**
+   * "This ability costs {1} less to activate for each Shrine you control" (Sanctum of Tranquil
+   * Light, Boseiju's channel): a generic-mana reduction of THIS ability's cost only, evaluated as
+   * the total cost is determined (CR 602.2b, 601.2f). It never reduces another ability of the
+   * same permanent, and never below zero generic mana.
+   */
+  costReduction?: Value;
 }
 
 /**
@@ -2494,6 +2501,13 @@ export type ObjectTriggerWhen =
   | 'blocks'
   | 'becomesBlocked'
   | 'dealsCombatDamageToPlayer'
+  /**
+   * "Whenever this creature deals combat damage to a player or planeswalker" (Grateful
+   * Apparition): one event per source per combat damage step, carrying the total it dealt to
+   * players and planeswalkers together (CR 510.2). Damage to a planeswalker is not damage to a
+   * player (CR 120.3c), so this is its own event rather than a widening of the player event.
+   */
+  | 'dealsCombatDamageToPlayerOrPlaneswalker'
   /** Source's own combat or noncombat damage to a player opposing its controller. */
   | 'dealsDamageToOpponent'
   | 'becomesTapped'

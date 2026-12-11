@@ -85,24 +85,20 @@ describe('channel lands', () => {
     expect(channel!.costs.some((c) => c.kind === 'discardSelf')).toBe(true);
     expect(channel!.ability.targets).toHaveLength(1);
 
-    // The discount is a CARD-LEVEL rule static, not part of the ability it trails.
-    const discount = def.ruleStatics.find((r) => r.kind === 'costReduction');
-    expect(discount).toEqual({
-      kind: 'costReduction',
-      appliesTo: 'activate',
-      selfOnly: true,
-      amount: {
-        kind: 'countPermanents',
-        selector: {
-          kind: 'allOf',
-          of: [
-            { kind: 'controller', who: 'you' },
-            { kind: 'supertype', value: 'Legendary' },
-            { kind: 'type', value: 'Creature' },
-          ],
-        },
-        scope: 'you',
+    // The discount belongs to the channel ability it trails, never to another ability of the
+    // card (CR 602.2b, 601.2f), so it is not a card-level rule static.
+    expect(def.ruleStatics.some((r) => r.kind === 'costReduction')).toBe(false);
+    expect(channel!.costReduction).toEqual({
+      kind: 'countPermanents',
+      selector: {
+        kind: 'allOf',
+        of: [
+          { kind: 'controller', who: 'you' },
+          { kind: 'supertype', value: 'Legendary' },
+          { kind: 'type', value: 'Creature' },
+        ],
       },
+      scope: 'you',
     });
 
     // The land half is untouched.

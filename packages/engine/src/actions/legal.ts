@@ -18,7 +18,7 @@ import { mayCastCommanderFromCommand } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
-import { targetCandidates, targetIsLegal } from '../targets/legality';
+import { spellMatchesSelector, targetCandidates, targetIsLegal } from '../targets/legality';
 export {
   permanentMatchesKind,
   isCreatureSpell,
@@ -55,6 +55,7 @@ import type {
   TargetSpec,
 } from '../cards/definition';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
+import type { RuleStatic } from '../cards/rule-statics';
 import { selectMatches } from '../cards/selector';
 import type { EngineActionOption } from '../decisions';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
@@ -527,6 +528,8 @@ export function costReductionFor(
 export interface TargetedCostReduction {
   generic: number;
   targetFilter: Selector;
+  /** The filter matches a spell on the stack, not a permanent (Mystical Dispute). */
+  targetsSpell?: true;
   source: SelectorSource;
 }
 
@@ -538,9 +541,25 @@ export interface TargetedCostReduction {
 export function targetedCostReductionFor(
   ctx: GameContext,
   casterId: PlayerId,
+  /**
+   * The spell being cast, for its OWN "costs {2} less to cast if it targets a blue spell"
+   * (Mystical Dispute): `gatherRuleStatics` sees only permanents, never the card being cast.
+   */
+  spell?: { def: CardDefinition; cardId: string },
 ): TargetedCostReduction[] {
   const result: TargetedCostReduction[] = [];
-  for (const entry of gatherRuleStatics(ctx)) {
+  const own = (spell?.def.ruleStatics ?? [])
+    .filter(
+      (rule): rule is Extract<RuleStatic, { kind: 'costReduction' }> =>
+        rule.kind === 'costReduction' && rule.selfOnly === true,
+    )
+    .map((rule) => ({
+      static: rule as RuleStatic,
+      sourceCardId: spell?.cardId ?? '',
+      sourceOracleId: spell?.def.oracleId ?? '',
+      controllerId: casterId,
+    }));
+  for (const entry of [...gatherRuleStatics(ctx), ...own]) {
     if (entry.static.kind !== 'costReduction') continue;
     if (entry.static.targetFilter === undefined) continue;
     if ((entry.static.appliesTo ?? 'cast') !== 'cast') continue;
@@ -556,20 +575,48 @@ export function targetedCostReductionFor(
         }),
       ),
       targetFilter: entry.static.targetFilter,
+      ...(entry.static.targetsSpell === true ? { targetsSpell: true as const } : {}),
       source,
     });
   }
   return result;
 }
 
-/** Does the chosen target `id` match a targeted reduction's filter? Only permanents can. */
+/**
+ * Does the chosen target `id` match a targeted reduction's filter? A permanent filter ("target a
+ * creature", Killian) matches only permanents on their current characteristics; a spell filter
+ * ("if it targets a blue spell", Mystical Dispute) matches only spells on the stack. Players
+ * never match.
+ */
 export function targetMatchesReduction(
   ctx: GameContext,
   id: ObjectId,
   reduction: TargetedCostReduction,
 ): boolean {
-  const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
-  return perm !== undefined && matchesSelector(ctx, perm, reduction.targetFilter, reduction.source);
+  if (reduction.targetsSpell !== true) {
+    const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
+    return (
+      perm !== undefined && matchesSelector(ctx, perm, reduction.targetFilter, reduction.source)
+    );
+  }
+  const entry = ctx.state.stack.find((candidate) => candidate.id === id);
+  return (
+    entry !== undefined &&
+    entry.kind === 'spell' &&
+    spellMatchesSelector(ctx, entry, reduction.targetFilter, reduction.source.controllerId)
+  );
+}
+
+/**
+ * The distinct non-zero discounts a cast's targets could earn from `reductions`: every sum of a
+ * subset of them. Only a few target-dependent reductions are ever active at once.
+ */
+function achievableDiscounts(reductions: readonly TargetedCostReduction[]): number[] {
+  let sums = new Set<number>([0]);
+  for (const reduction of reductions)
+    sums = new Set([...sums, ...[...sums].map((sum) => sum + reduction.generic)]);
+  sums.delete(0);
+  return [...sums].sort((a, b) => b - a);
 }
 
 /** The generic mana the chosen targets take off a spell's cost (Killian). */
@@ -601,12 +648,21 @@ export function targetedReductionAmount(
 export function handActivationCost(
   ctx: GameContext,
   def: CardDefinition,
-  costs: readonly AbilityCost[],
+  activated: ActivatedAbility,
   playerId: PlayerId,
   cardId: string,
 ): ParsedManaCost {
-  const base = manaPortionOf(costs);
-  let reduction = 0;
+  const base = manaPortionOf(activated.costs);
+  let reduction =
+    activated.costReduction === undefined
+      ? 0
+      : Math.max(
+          0,
+          evaluateValueIn(ctx, activated.costReduction, {
+            controllerId: playerId,
+            sourceCardId: cardId,
+          }),
+        );
   for (const rule of def.ruleStatics) {
     if (rule.kind !== 'costReduction') continue;
     if (rule.appliesTo !== 'activate' || rule.selfOnly !== true) continue;
@@ -665,6 +721,14 @@ export function activationCostReductionFor(
       controllerId: entry.controllerId,
       sourceCardId: entry.sourceCardId,
     });
+  }
+  // "This ability costs {1} less to activate for each …" (Sanctum of Tranquil Light): the
+  // ability's own discount, counted from its source's point of view (CR 602.2b, 601.2f).
+  if (ability?.costReduction !== undefined) {
+    generic += Math.max(
+      0,
+      evaluateValueIn(ctx, ability.costReduction, { controllerId, sourceCardId }),
+    );
   }
   return { generic };
 }
@@ -1166,7 +1230,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // exactly below, per target variant.
         const targeted =
           (castingDef.spellAbility?.targets.length ?? 0) > 0
-            ? targetedCostReductionFor(castCtx, player.id)
+            ? targetedCostReductionFor(castCtx, player.id, { def: castingDef, cardId: obj.cardId })
             : [];
         const bestTargeted = targeted.reduce((sum, entry) => sum + entry.generic, 0);
         const reduceBest = (c: ParsedManaCost): ParsedManaCost =>
@@ -1345,7 +1409,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                       ![ordinary[requiredSlot], ...(counted[requiredSlot] ?? [])].some(
                         (id) =>
                           id !== undefined &&
-                          targeted.every((entry) => targetMatchesReduction(castCtx, id, entry)),
+                          targeted.some((entry) => targetMatchesReduction(castCtx, id, entry)),
                       )
                     )
                       return false;
@@ -1369,9 +1433,15 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 payment: NonNullable<ReturnType<typeof jointPayment>>;
                 payableTargets: TargetMenu[];
               }[] = [];
-              const reducedCost = subtractGeneric(fullCost, bestTargeted);
               const activeSlots = selectedModeTargetSlots(castingDef, selectedModes);
-              const variants =
+              // Every discount the targets could earn, not just all-or-nothing: an untapped
+              // creature earns Killian's {2} but not Luminous Rebuke's own {3} (CR 601.2f).
+              const discounts = achievableDiscounts(targeted);
+              const variants: {
+                slot: number | undefined;
+                discount: number;
+                selectionCost: ParsedManaCost;
+              }[] =
                 targeted.length === 0
                   ? [{ slot: undefined, discount: 0, selectionCost: fullCost }]
                   : [
@@ -1379,7 +1449,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                       ...(castingDef.spellAbility?.targets ?? []).flatMap((_spec, slot) =>
                         activeSlots !== undefined && !activeSlots.includes(slot)
                           ? []
-                          : [{ slot, discount: bestTargeted, selectionCost: reducedCost }],
+                          : discounts.map((discount) => ({
+                              slot,
+                              discount,
+                              selectionCost: subtractGeneric(fullCost, discount),
+                            })),
                       ),
                     ];
               for (const { slot, discount, selectionCost } of variants) {
@@ -2229,7 +2303,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         unblockedAttackersOf(ctx, player.id).length === 0
       )
         continue;
-      const manaCost = handActivationCost(ctx, def, activated.costs, player.id, card.cardId);
+      const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId);
       if (
         !canPay(
           manaCost,

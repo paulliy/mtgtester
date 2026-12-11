@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Bontu's Monument",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Soldier",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{1}{W}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bontus-monument-black-creature-reduced",
+      "title": "Bontu's Monument: black creature spells you cast cost {1} less, and casting one drains each opponent",
+      "clauses": [1, 2],
+      "instructions": ["With Bontu's Monument and one Swamp, cast Scenario Zombie (it costs {B})."],
+      "expectedOutcome": "Scenario Zombie is cast for {B}; the Monument's trigger makes P2 lose 1 life (39) and you gain 1 (41).",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Zombie"],
+          "battlefield": ["Bontu's Monument", "Swamp"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zombie/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Zombie"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    },
+    {
+      "id": "bontus-monument-white-creature-full-cost",
+      "title": "Bontu's Monument: a white creature spell is not reduced",
+      "clauses": [1],
+      "instructions": ["With Bontu's Monument and one Plains, try to cast Scenario Soldier."],
+      "expectedOutcome": "Scenario Soldier still costs {1}{W}, so it can't be cast with one land and stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Soldier"],
+          "battlefield": ["Bontu's Monument", "Plains"]
+        },
+        "P2": {}
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Soldier"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

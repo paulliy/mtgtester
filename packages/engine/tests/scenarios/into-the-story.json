@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Into the Story",
+  "scenarios": [
+    {
+      "id": "into-the-story-reduced-by-opponent-graveyard",
+      "title": "Into the Story: costs {3} less while an opponent has seven or more cards in their graveyard",
+      "clauses": [1, 2],
+      "instructions": [
+        "P2 has seven cards in their graveyard. Cast Into the Story with four Islands (it costs {2}{U}{U})."
+      ],
+      "expectedOutcome": "Into the Story is cast for {2}{U}{U} and you draw four cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Into the Story"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "graveyard": ["Island", "Island", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Into the Story/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Into the Story"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "into-the-story-full-cost-with-six",
+      "title": "Into the Story: with six cards in the opponent's graveyard it costs the full {5}{U}{U}",
+      "clauses": [1],
+      "instructions": [
+        "P2 has six cards in their graveyard and you have seven in yours. Try to cast Into the Story with four Islands."
+      ],
+      "expectedOutcome": "Your own graveyard does not count: the spell still costs {5}{U}{U}, can't be cast with four lands, and stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Into the Story"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "graveyard": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "graveyard": ["Island", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Into the Story"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

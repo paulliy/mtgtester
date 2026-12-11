@@ -482,6 +482,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'bontus-monument.json',
+    file: scenarioFile(
+      'bontus-monument.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/bontus-monument.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'braids-arisen-nightmare.json',
     file: scenarioFile(
       'braids-arisen-nightmare.json',
@@ -728,6 +741,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'deadly-alliance.json',
+    file: scenarioFile(
+      'deadly-alliance.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/deadly-alliance.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'deaths-shadow.json',
     file: scenarioFile(
       'deaths-shadow.json',
@@ -757,6 +783,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/denethor-ruling-steward.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'diary-of-dreams.json',
+    file: scenarioFile(
+      'diary-of-dreams.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/diary-of-dreams.json',
           import.meta.url,
         ),
         'utf8',
@@ -1256,6 +1295,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'grateful-apparition.json',
+    file: scenarioFile(
+      'grateful-apparition.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/grateful-apparition.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'greater-sandwurm.json',
     file: scenarioFile(
       'greater-sandwurm.json',
@@ -1463,6 +1515,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'into-the-story.json',
+    file: scenarioFile(
+      'into-the-story.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/into-the-story.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'jirina-dauntless-general.json',
     file: scenarioFile(
       'jirina-dauntless-general.json',
@@ -1646,6 +1708,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/loxodon-gatekeeper.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'luminous-rebuke.json',
+    file: scenarioFile(
+      'luminous-rebuke.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/luminous-rebuke.json',
           import.meta.url,
         ),
         'utf8',

@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "51f0c892a2f523d54e1efd650ee4c495dc3de4c193a645435cf4654da0523e31",
+      "card": {
+        "oracleId": "37783ce6-af58-4ef6-8ab4-587079970307",
+        "scryfallId": "7c04c734-354d-4925-8161-7052110951df",
+        "name": "Hagra Mauling // Hagra Broodpit",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast if an opponent controls no basic lands.\nDestroy target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Hagra Broodpit",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {B}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "33a5da3c61b724b898333f246b55da649f8c6e0d7a6ab35e07691924106ab84b",
+      "card": {
+        "oracleId": "c623aeb1-e6d4-48fe-bd2a-a7a6729aa4df",
+        "scryfallId": "a48ebd79-95d7-4860-9785-45e34a94755d",
+        "name": "Winged Words",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast if you control a creature with flying.\nDraw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8195053914a4e72a63ab83205baa6f549ce509c07c75030e5d69f00c373f075",
+      "card": {
+        "oracleId": "f290c2e4-ab52-44d4-bdeb-31aeb835b18d",
+        "scryfallId": "c838f08e-7fb6-46e7-83bb-dce8877d6c87",
+        "name": "Into the Story",
+        "manaCost": "{5}{U}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard.\nDraw four cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b9baad94fda578b8d24362327601b1ef575d932be336e8a69e6531b9476d7b42",
+      "card": {
+        "oracleId": "b967fbb8-ddc8-485b-bd18-cbf3ef6b1bf8",
+        "scryfallId": "1a42c951-1146-4f49-a690-7d385962b191",
+        "name": "Gwaihir the Windlord",
+        "manaCost": "{4}{W}{U}",
+        "cmc": 6,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Bird Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Noble"
+        ],
+        "oracleText": "This spell costs {2} less to cast as long as you've drawn two or more cards this turn.\nFlying, vigilance\nOther Birds you control have vigilance.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2966b4fc9f1c04019ddac699d96356b2622987aef39b7c13d848af6b76d1270d",
+      "card": {
+        "oracleId": "e326b5a1-f8ce-471b-8663-ec1ba649b24f",
+        "scryfallId": "f1eb50a6-07e2-41de-b948-8075bba197ee",
+        "name": "Game Over",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {2} less to cast if a player's life total is less than or equal to half their starting life total.\nDestroy all creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "69da1fcad1efbcf1e9a1d243110fce50433653f49d40a309e4c21a4465296bb5",
+      "card": {
+        "oracleId": "695a84b5-96b0-4e48-b615-15624efab3b7",
+        "scryfallId": "abb0ba34-6904-4c17-a04d-ea4f12c7cf21",
+        "name": "Focus the Mind",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {2} less to cast if you've cast another spell this turn.\nDraw three cards, then discard a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e84e2db517939228c77f6ec757991e15666556c2aa70c4428f1584b00a14fad1",
+      "card": {
+        "oracleId": "6ebbf025-2996-46f2-ac23-992909251525",
+        "scryfallId": "f932ddd3-beb4-4dc8-8c15-e1c9c2276986",
+        "name": "Distorted Curiosity",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Corrupted — This spell costs {2} less to cast if an opponent has three or more poison counters.\nDraw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Corrupted"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d821f743a83063bdfd3c8a1a9d70e6771c9ed7c15955b85633cde2f948045452",
+      "card": {
+        "oracleId": "ef4c478c-7019-4ec0-8edf-2a3078a8e97a",
+        "scryfallId": "46f46095-6479-46b0-9e59-194d83f86a46",
+        "name": "Drag to the Roots",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Delirium — This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard.\nDestroy target nonland permanent.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delirium"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6f95693c07e51cd9e7683b8452f59a331328ffc00a4be58215155d876489d991",
+      "card": {
+        "oracleId": "c4f3a6c6-a123-43ad-9513-d65fbff10d02",
+        "scryfallId": "9b3b1ef0-a653-4adb-8112-82d4822446b4",
+        "name": "Spoils of Adventure",
+        "manaCost": "{4}{W}{U}",
+        "cmc": 6,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nYou gain 3 life and draw three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2b2f064879268b60f05df41c6786b4a8ceca395b24039d44592afbb306b2a86",
+      "card": {
+        "oracleId": "0d2cdcc6-da65-4f66-ba38-111efad44919",
+        "scryfallId": "007a5c8c-ed0b-4844-9393-a3d25d4ffa1d",
+        "name": "Deadly Alliance",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nDestroy target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "63a4e23806bf2c682e0c8e11f00796dfc247ada57161d057a553993f7007a8ac",
+      "card": {
+        "oracleId": "3a3cb6fe-24ef-4c09-8ff8-f303fc472a8b",
+        "scryfallId": "bbbd64da-6071-49f4-87aa-066209ec1ae9",
+        "name": "Malakir Blood-Priest",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Cleric"
+        ],
+        "oracleText": "When this creature enters, each opponent loses X life and you gain X life, where X is the number of creatures in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fdd8caf6269809f9e754cf7cfe950e4bba65953cf17fd7dda3586f6ddd524832",
+      "card": {
+        "oracleId": "77f02ae6-2411-4378-b5e0-cc1cf5964458",
+        "scryfallId": "235c108d-3902-4c2e-919c-a5449cd2dc3c",
+        "name": "Concerted Defense",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target noncreature spell unless its controller pays {1} plus an additional {1} for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0de91bdb8b2e4498f9e520215279669dcb9763c5f10ee7466e94fc9f9c9e1d2c",
+      "card": {
+        "oracleId": "45d5cd4c-7285-4507-8cbf-eace7a734f41",
+        "scryfallId": "e9054114-6740-4e2d-ae40-ccfb5e497d67",
+        "name": "Price of Fame",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {2} less to cast if it targets a legendary creature.\nDestroy target creature.\nSurveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9201ae3272ebaa8d31a34195509045ac3c6bfde9ba95cd4294ffef771384f79f",
+      "card": {
+        "oracleId": "e8434c77-10df-4456-af27-acb95d624189",
+        "scryfallId": "e58e5661-cfc8-4266-a0ce-38af9a698773",
+        "name": "Titanic Brawl",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast if it targets a creature you control with a +1/+1 counter on it.\nTarget creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0d0f4fdd55566d32f0f3308066e991b1659c3fd4bcdd7af39f27cdc8caaaf8fe",
+      "card": {
+        "oracleId": "48390b8d-db41-48a5-9bac-316660ab7252",
+        "scryfallId": "fbe04cb8-a8b9-4241-baae-b398a2509a3a",
+        "name": "Mystical Dispute",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {2} less to cast if it targets a blue spell.\nCounter target spell unless its controller pays {3}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3c79db7ea8b6a334d007789949cdabbd4c19a7ded16d16ce778eb2db6a948bc9",
+      "card": {
+        "oracleId": "52f03e73-3dba-44c2-b256-10e7e208b961",
+        "scryfallId": "63fab399-00db-4398-922e-c3ca3356731a",
+        "name": "Grow Extra Arms",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast if it targets a Spider.\nTarget creature gets +4/+4 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c5f5c1d4766a1f7e01bbe05ab261e9a437a819a617e5d272b99fdc6316f72980",
+      "card": {
+        "oracleId": "d96141af-313f-4ea9-a249-d9eb22cd2431",
+        "scryfallId": "621839e1-2756-4cdc-a25c-5f76ea98dd87",
+        "name": "Luminous Rebuke",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {3} less to cast if it targets a tapped creature.\nDestroy target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a3f76ec0cea45c106594d4f6a166cf11517299f6890e9174f4df0acbe3823860",
+      "card": {
+        "oracleId": "1e0bb57a-f5c7-45e9-b5b9-5bb3ec930108",
+        "scryfallId": "b622aad1-4f57-472e-9bd8-9404da88d6be",
+        "name": "Ephara's Dispersal",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {2} less to cast if it targets an attacking creature.\nReturn target creature to its owner's hand. Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
+      "card": {
+        "oracleId": "940ba435-7abc-40f8-a5af-c1c653b3284e",
+        "scryfallId": "171a9a3f-6278-4921-9848-2b8459869d6c",
+        "name": "Bontu's Monument",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Black creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, each opponent loses 1 life and you gain 1 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f656da88376053c32abe8e01720f906c545eaaa19c9d0f2c2678a4fab782a99",
+      "card": {
+        "oracleId": "0370afa0-07d3-4787-8a5b-10272cb3a486",
+        "scryfallId": "a7f1d5a6-bdf2-4b12-b11e-70f58b59dd80",
+        "name": "Oketra's Monument",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "White creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, create a 1/1 white Warrior creature token with vigilance.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c78a88b1d255270cb8383009cff9c608f89066a5521fd627619186530d190c81",
+      "card": {
+        "oracleId": "b9a7c722-6b24-4383-ac6e-2a30f7834269",
+        "scryfallId": "7d24b200-5cab-406a-a0e6-71a4d33b26fb",
+        "name": "Rhonas's Monument",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Green creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, target creature you control gets +2/+2 and gains trample until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c47c4a799141b10bb028f3a5451bb58396ce7641f853a16de6383cc0fe15b22f",
+      "card": {
+        "oracleId": "4b6377da-83e7-4519-9582-16a9c16b8faa",
+        "scryfallId": "a11f77e4-edb6-43c6-b8ca-d4f62d26d0c0",
+        "name": "Danitha Capashen, Paragon",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Knight",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "First strike, vigilance, lifelink\nAura and Equipment spells you cast cost {1} less to cast.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Vigilance",
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4744f4a541e34f4d800aa7c2be9f839dec065098fb6e6d1af5466f8b76317a76",
+      "card": {
+        "oracleId": "f424b5e9-8f02-4491-a7d8-c7e088611c6a",
+        "scryfallId": "6bfc5cef-aa9b-45d4-a9c3-4b157e4ed193",
+        "name": "Warden of Evos Isle",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Bird Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nCreature spells with flying you cast cost {1} less to cast.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2ae9b82a2603d9fef02d4b1aa13cec576d5857c1b8c0a54f6928f935be564a5",
+      "card": {
+        "oracleId": "615603bb-3899-4419-9444-e4b64c94a438",
+        "scryfallId": "9621f341-bf85-4b77-bf19-2fb013b4c955",
+        "name": "Sunscape Familiar",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Wall",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wall"
+        ],
+        "oracleText": "Defender (This creature can't attack.)\nGreen spells and blue spells you cast cost {1} less to cast.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "586e82f346c492b98e049237dc4c545feeac5d5cf0370cf3f33883712dc0bcab",
+      "card": {
+        "oracleId": "a8f5a11f-3291-4ee9-a96d-4fa38af14932",
+        "scryfallId": "865e5cdd-566c-4bed-a392-583b71ec2718",
+        "name": "Stormscape Familiar",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Bird",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird"
+        ],
+        "oracleText": "Flying\nWhite spells and black spells you cast cost {1} less to cast.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5f14597a2c62301162e9f56757a2c4164c7e748ea33c3c3a8bc32f0727d8e66b",
+      "card": {
+        "oracleId": "57296ea3-3c0d-49b7-bc08-0d0d8414e9ad",
+        "scryfallId": "4cf1918f-ad58-4f62-bd8c-649919de0e75",
+        "name": "Nightscape Familiar",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie"
+        ],
+        "oracleText": "Blue spells and red spells you cast cost {1} less to cast.\n{1}{B}: Regenerate this creature.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Regenerate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5faf02c417abf7c9e17236cc710089fe9b6342d5c1df9eb4452e9e49d5afcde5",
+      "card": {
+        "oracleId": "91ebedb5-cb5f-4c58-ad30-6c6b0a106aa0",
+        "scryfallId": "bec81e20-b644-421a-9c93-5a3dc52eb88b",
+        "name": "Frogtosser Banneret",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Goblin Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Rogue"
+        ],
+        "oracleText": "Haste\nGoblin spells and Rogue spells you cast cost {1} less to cast.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed60ed444642397f7d17a34d351f4712b50ed05777f5f256ff04c6e6943f30f7",
+      "card": {
+        "oracleId": "0ad27d0e-b6c3-4c3f-a389-285d889b6a65",
+        "scryfallId": "b18a7daa-a112-4728-9123-594366694915",
+        "name": "Ballyrush Banneret",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Kithkin Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kithkin",
+          "Soldier"
+        ],
+        "oracleText": "Kithkin spells and Soldier spells you cast cost {1} less to cast.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "742e21d4973d770538a07df10998d0a9c6d5150291959cfa02fd8df9728911a8",
+      "card": {
+        "oracleId": "b84dedfd-4020-444f-ac5a-54c65c0d0378",
+        "scryfallId": "203f41a7-ecf5-4757-9162-01ffd2a42ee9",
+        "name": "Bosk Banneret",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Treefolk Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk",
+          "Shaman"
+        ],
+        "oracleText": "Treefolk spells and Shaman spells you cast cost {1} less to cast.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96d9c661500b78e4ba72ef20edec208a27d543c3316e274250eb9abf725316c2",
+      "card": {
+        "oracleId": "1cad92ce-55c8-4b78-8d8c-56645ef8e6ee",
+        "scryfallId": "ddcc3c1b-b564-4444-9a1a-0f62f8e6b8bb",
+        "name": "Firespitter Whelp",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWhenever you cast a noncreature or Dragon spell, this creature deals 1 damage to each opponent.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d132e11067b4e36fc25edace18f6fa7afab9bdca1893a2d3ee4604ada3fe68d4",
+      "card": {
+        "oracleId": "9fb80575-9c8e-4745-9a8f-d48cdcbbb868",
+        "scryfallId": "9121e55e-5070-48cc-b706-92c67ad89254",
+        "name": "Guttural Response",
+        "manaCost": "{R/G}",
+        "cmc": 1,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target blue instant spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1dba765b1cf65561daa5708a17564f527fca8bc86b4617a4180e555fce72b71a",
+      "card": {
+        "oracleId": "5fe07a76-f261-4f16-8a15-571bed707261",
+        "scryfallId": "cba71725-d6df-44d7-a93b-934573759711",
+        "name": "Sigarda, Font of Blessings",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nOther permanents you control have hexproof.\nYou may look at the top card of your library any time.\nYou may cast Angel spells and Human spells from the top of your library.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fa5316e770f2e16572d1985548357ba4743ce2492761be59d5a449c5eab7bdcb",
+      "card": {
+        "oracleId": "36082b5e-760b-4245-af59-00d308470d1a",
+        "scryfallId": "ad447e50-cfb1-40df-ae01-a65c46f2f572",
+        "name": "Plate Armor",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +3/+3 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {3}. This ability costs {1} less to activate for each other Equipment you control. ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "abc90117b44159de4b7949aab5d771486a7160c8575f93bd4ab3aab203ee840c",
+      "card": {
+        "oracleId": "98b43c61-4563-4a29-8cf0-fb8b34f337ce",
+        "scryfallId": "ee1e0a96-af80-444e-a456-5b256cf60625",
+        "name": "Diary of Dreams",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Book",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Book"
+        ],
+        "oracleText": "Whenever you cast an instant or sorcery spell, put a page counter on this artifact.\n{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a7922063c19ea804761550f11b81a7e44b634662dcf08974a505d6b57c12f269",
+      "card": {
+        "oracleId": "1818b0b1-0104-4673-9be8-acfc773ef87d",
+        "scryfallId": "34a5478a-1a2c-4117-b543-da083ed2b562",
+        "name": "Sanctum of Tranquil Light",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Enchantment — Shrine",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Shrine"
+        ],
+        "oracleText": "{5}{W}: Tap target creature. This ability costs {1} less to activate for each Shrine you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1e393fb16ff85c246538172f500bf17a1cb24c543bd830179eb1ac288ff1b83a",
+      "card": {
+        "oracleId": "7695ef41-fa58-4890-b3fe-de5751831d8e",
+        "scryfallId": "bc95036f-98f2-4ea7-93bb-542ad7064540",
+        "name": "Mirror of Galadriel",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{5}, {T}: Scry 1, then draw a card. This ability costs {1} less to activate for each legendary creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f04211701f9ea3213c3096763f656782e866f77d856defeb1de44512e8c004d8",
+      "card": {
+        "oracleId": "882d032b-db36-401a-8075-a9fabc90c53d",
+        "scryfallId": "50d0be73-a2c8-44a0-9178-9949f342f6f9",
+        "name": "Waterbending Scroll",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{6}, {T}: Draw a card. This ability costs {1} less to activate for each Island you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e9c74b428775f1acea24fec901b4ec550e73608b6a87e0ff204a5ec1ee97cafd",
+      "card": {
+        "oracleId": "d9356199-4ce3-44fa-9463-90fc134088f9",
+        "scryfallId": "0edb2d01-9a94-410c-8ab7-ca1b404ab5f0",
+        "name": "Tamiyo's Logbook",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact — Book",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Book"
+        ],
+        "oracleText": "{5}{U}, {T}: Draw a card. This ability costs {1} less to activate for each other artifact you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b043aa12db8eac295b05c6b308ccfa8ec2576314bcb7013a23898eca31d2b5f2",
+      "card": {
+        "oracleId": "bf1341dd-41a3-49f6-87ec-63170dde4324",
+        "scryfallId": "2135ac5a-187b-4dc9-8f82-34e8d1603416",
+        "name": "Boseiju, Who Endures",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {G}.\nChannel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Channel"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e",
+      "card": {
+        "oracleId": "f1b3e0fc-1dc3-4eba-bd54-557f036f5ea9",
+        "scryfallId": "5e1cf888-dd41-4cc2-a16e-3414ef7a78ed",
+        "name": "Grateful Apparition",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "oracleText": "Flying\nWhenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05b2242c6fc5383cba9b5e253cd54f04fdfbcb8a7b033ca9c4afeac7b1c6fdde",
+      "card": {
+        "oracleId": "330f97ee-6bb2-4a4b-a8bc-411659dc4260",
+        "scryfallId": "a304200f-86d5-4eed-a775-cc24e72872ac",
+        "name": "Guildpact Informant",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Rogue"
+        ],
+        "oracleText": "Flying\nWhenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7942b356e1466d2ef8d380928fd227daaab6d98d8c826108d9019626d23dcc16",
+      "card": {
+        "oracleId": "035e33ab-adfe-4831-bdbc-52f4ddc7ffe8",
+        "scryfallId": "2443cb94-b27e-4a96-93cb-ac7880149bcc",
+        "name": "Beamtown Beatstick",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)\nWhenever equipped creature deals combat damage to a player or battle, create a Treasure token.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "43ea041433a21a5c82bb9e552f9a531935654841044d7c854335de120518786a",
+      "card": {
+        "oracleId": "7926b4c1-9a93-4193-ae6f-e75bbcd762ec",
+        "scryfallId": "5b402a0c-4861-4b58-83b6-c754624cb6ea",
+        "name": "Thorin, Company's Leader",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Dwarf Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf",
+          "Warrior"
+        ],
+        "oracleText": "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{10}: Creatures you control gain double strike until end of turn.",
+        "power": "4",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

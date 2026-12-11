@@ -6,7 +6,7 @@
 
 import type { OracleCard } from '@mtg/shared';
 import { LAND_SUBTYPES, parseAmount } from './words';
-import { parseSubject, parseTriggerSubject } from './subject';
+import { parseMassSubject, parseSubject, parseTriggerSubject } from './subject';
 import type { Condition } from '../condition';
 import { anyOfConditions, countPermanents } from '../condition';
 import type { Selector } from '../selector';
@@ -255,6 +255,8 @@ function parseEntersUnlessClauseUntraced(clause: string, card: OracleCard): Cond
   return null;
 }
 
+type PlayerStat = Extract<Condition, { kind: 'playerStat' }>['stat'];
+
 const atLeast = (left: Value, n: number): Condition => ({
   kind: 'compareValues',
   left,
@@ -309,6 +311,45 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return { kind: 'totalCreaturePower', scope: 'you', cmp: '>=', n };
   }
+  // Per-opponent and per-player tallies (cost reductions such as Hagra Mauling, Into the Story,
+  // Gwaihir, Distorted Curiosity, Even the Score, Ertai's Scorn): "an opponent" asks whether any
+  // single opponent qualifies, never the opponents' pooled total.
+  {
+    const none = clause.match(/^an opponent controls no (.+)$/);
+    if (none !== null) {
+      const selector = parseSubject(none[1] as string, card);
+      if (selector !== null) return { kind: 'anOpponentControls', selector, cmp: '<=', n: 0 };
+    }
+    const some = clause.match(/^an opponent controls (an?|\w+ or more) (.+)$/);
+    if (some !== null) {
+      const word = (some[1] as string).replace(/ or more$/, '');
+      const n = word === 'a' || word === 'an' ? 1 : parseAmount(word);
+      const selector =
+        word === 'a' || word === 'an'
+          ? parseTriggerSubject(some[2] as string, card)
+          : parseSubject(some[2] as string, card);
+      if (n !== null && selector !== null)
+        return { kind: 'anOpponentControls', selector, cmp: '>=', n };
+    }
+    const tallies: [RegExp, 'you' | 'anOpponent', PlayerStat][] = [
+      [/^you(?:'ve| have) drawn (\w+) or more cards this turn$/, 'you', 'cardsDrawnThisTurn'],
+      [/^an opponent has drawn (\w+) or more cards this turn$/, 'anOpponent', 'cardsDrawnThisTurn'],
+      [
+        /^an opponent has (\w+) or more cards in their graveyard$/,
+        'anOpponent',
+        'cardsInGraveyard',
+      ],
+      [/^an opponent has (\w+) or more poison counters$/, 'anOpponent', 'poisonCounters'],
+      [/^an opponent cast (\w+) or more spells this turn$/, 'anOpponent', 'spellsCastThisTurn'],
+    ];
+    for (const [re, who, stat] of tallies) {
+      const m = clause.match(re);
+      const n = m === null ? null : parseAmount(m[1] as string);
+      if (n !== null) return { kind: 'playerStat', who, stat, cmp: '>=', n };
+    }
+    if (clause === "a player's life total is less than or equal to half their starting life total")
+      return { kind: 'anyPlayerLifeAtMostHalfStarting' };
+  }
   // "you control a legendary creature" / "you control no Snakes" / "you control ten or more
   // Treasures" / "no creatures are on the battlefield".
   {
@@ -323,7 +364,12 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     if (some !== null) {
       const word = (some[1] as string).replace(/ or more$/, '');
       const n = word === 'a' || word === 'an' ? 1 : parseAmount(word);
-      const selector = parseSubject(some[2] as string, card);
+      const noun = some[2] as string;
+      // "if you control a creature with flying" (Winged Words): the keyword clause the mass
+      // subject grammar reads, judged on current characteristics as the condition is checked.
+      const selector =
+        parseSubject(noun, card) ??
+        (/ with(?:out)? [a-z ]+$/.test(noun) ? parseMassSubject(noun, card) : null);
       if (n !== null && selector !== null) return countPermanents(selector, 'you', '>=', n);
     }
   }

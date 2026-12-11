@@ -380,6 +380,34 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       )
         .filter((record) => record.objectId !== scope.sourceObjectId)
         .reduce((total, record) => total + record.manaValue, 0);
+    case 'partySize': {
+      // CR 700.8: a matching of creatures to the four party slots. A changeling (or any creature
+      // with several of the types) fills one slot only, so the best assignment is searched.
+      const roles = ['Cleric', 'Rogue', 'Warrior', 'Wizard'];
+      const candidates = ctx.state.battlefield
+        .filter((permanent) => permanent.controllerId === scope.controllerId)
+        .map((permanent) => computeCharacteristics(ctx, permanent))
+        .filter((chars) => chars.types.includes('Creature'))
+        .map((chars) => roles.filter((role) => chars.subtypes.includes(role)))
+        .filter((fills) => fills.length > 0);
+      // The largest set of slots every subset of which enough creatures can fill (Hall's
+      // condition), so the result is exact without searching assignments.
+      const masks = candidates.map((fills) =>
+        fills.reduce((mask, role) => mask | (1 << roles.indexOf(role)), 0),
+      );
+      const popcount = (mask: number): number =>
+        [0, 1, 2, 3].filter((bit) => (mask & (1 << bit)) !== 0).length;
+      let size = 0;
+      for (let slots = 1; slots < 1 << roles.length; slots++) {
+        let fillable = true;
+        for (let subset = slots; subset > 0 && fillable; subset = (subset - 1) & slots) {
+          if (masks.filter((mask) => (mask & subset) !== 0).length < popcount(subset))
+            fillable = false;
+        }
+        if (fillable) size = Math.max(size, popcount(slots));
+      }
+      return size;
+    }
     case 'spellsCastThisTurn':
       return (
         ctx.state.players.find((player) => player.id === scope.controllerId)?.spellsCastThisTurn ??

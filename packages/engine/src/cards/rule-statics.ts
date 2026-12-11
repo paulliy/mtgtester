@@ -110,6 +110,12 @@ export type RuleStatic =
        */
       targetFilter?: Selector;
       /**
+       * `targetFilter` describes a SPELL on the stack ("if it targets a blue spell", Mystical
+       * Dispute). Without it the filter matches only permanents: "target a creature" means a
+       * creature permanent, never a creature spell (CR 115.1, 109.2).
+       */
+      targetsSpell?: true;
+      /**
        * "Boast abilities you activate cost {1} less" (Dragonkin Berserker): an activation
        * reduction for Boast abilities only (CR 702.142), whatever permanent has them.
        */

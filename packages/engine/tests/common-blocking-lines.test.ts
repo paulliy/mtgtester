@@ -383,11 +383,11 @@ describe('self cost reductions', () => {
         selfOnly: true,
       },
     ]);
-    // "if" clauses other than "you control …" are not read by this shape.
+    // An "if" clause the condition grammar does not read leaves the card unmodeled.
     expect(
       interpretCard(
         lineCard(
-          'This spell costs {1} less to cast if it targets a creature.\nDraw a card.',
+          "This spell costs {1} less to cast if you've committed a crime this turn.\nDraw a card.",
           'Instant',
         ),
       ).modeled,

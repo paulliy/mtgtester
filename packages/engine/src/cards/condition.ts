@@ -49,7 +49,7 @@ import { computeCharacteristics, selectPermanents } from '../effects/continuous'
 import type { Selector, SelectorSource } from './selector';
 import { gameStateRead, ofType, selectMatches, tappedState } from './selector';
 import type { PlayerId } from '@mtg/shared';
-import type { EnginePermanent } from '../state/types';
+import type { EnginePermanent, EnginePlayerState } from '../state/types';
 
 /**
  * How a counted condition compares. `'=='` is not decoration: "whenever you draw your **second**
@@ -284,7 +284,35 @@ export type Condition =
       kind: 'turnHistoryHappened';
       event: 'permanentLeftBattlefield' | 'descended' | 'cardLeftGraveyard';
     }
+  /**
+   * "if an opponent controls no basic lands" (Hagra Mauling): SOME single opponent's matching
+   * permanents, compared against `n`. Not `countPermanents`' pooled 'opponents' total, which in a
+   * multiplayer game would ask about every opponent's permanents together.
+   */
+  | { kind: 'anOpponentControls'; selector: Selector; cmp: Comparison; n: number }
+  /**
+   * A per-player tally compared against `n`: "if you've drawn two or more cards this turn"
+   * (Gwaihir), "if an opponent has seven or more cards in their graveyard" (Into the Story), "if
+   * an opponent has three or more poison counters" (Distorted Curiosity), "if an opponent has
+   * drawn four or more cards this turn" (Even the Score). `anOpponent` holds when any single
+   * opponent still in the game qualifies.
+   */
+  | {
+      kind: 'playerStat';
+      who: 'you' | 'anOpponent';
+      stat: 'cardsInGraveyard' | 'poisonCounters' | 'cardsDrawnThisTurn' | 'spellsCastThisTurn';
+      cmp: Comparison;
+      n: number;
+    }
+  /**
+   * "if a player's life total is less than or equal to half their starting life total" (Game
+   * Over): any player still in the game, against the Commander starting life (CR 903.7).
+   */
+  | { kind: 'anyPlayerLifeAtMostHalfStarting' }
   | { kind: 'not'; of: Condition };
+
+/** Every player's starting life total in Commander (CR 903.7, brief §5.7). */
+export const STARTING_LIFE = 40;
 
 export const countPermanents = (
   selector: Selector,
@@ -312,6 +340,9 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'opponentControlsMore':
     case 'opponentCount':
     case 'anyPlayerLifeAtMost':
+    case 'anOpponentControls':
+    case 'playerStat':
+    case 'anyPlayerLifeAtMostHalfStarting':
     case 'excessDamageDealtTo':
     case 'opponentDealtDamageThisTurn':
     case 'opponentDiscardedThisTurn':
@@ -552,6 +583,41 @@ export function evaluateCondition(
       return compare(opponentsOf(ctx, source.controllerId).length, condition.cmp, condition.n);
     case 'anyPlayerLifeAtMost':
       return ctx.state.players.some((player) => !player.hasLost && player.life <= condition.n);
+    case 'anyPlayerLifeAtMostHalfStarting':
+      return ctx.state.players.some(
+        (player) => !player.hasLost && player.life * 2 <= STARTING_LIFE,
+      );
+    case 'anOpponentControls': {
+      const matched = selectPermanents(ctx, condition.selector, source);
+      return opponentsOf(ctx, source.controllerId).some((opponent) =>
+        compare(
+          matched.filter((perm) => perm.controllerId === opponent.id).length,
+          condition.cmp,
+          condition.n,
+        ),
+      );
+    }
+    case 'playerStat': {
+      const stat = (player: EnginePlayerState): number => {
+        switch (condition.stat) {
+          case 'cardsInGraveyard':
+            return player.graveyard.length;
+          case 'poisonCounters':
+            return player.poisonCounters;
+          case 'cardsDrawnThisTurn':
+            return player.cardsDrawnThisTurn;
+          case 'spellsCastThisTurn':
+            return player.spellsCastThisTurn;
+          default:
+            return assertNever(condition.stat, 'playerStat stat');
+        }
+      };
+      const players =
+        condition.who === 'you'
+          ? ctx.state.players.filter((player) => player.id === source.controllerId)
+          : opponentsOf(ctx, source.controllerId);
+      return players.some((player) => compare(stat(player), condition.cmp, condition.n));
+    }
     case 'excessDamageDealtTo': {
       const opponentIds = new Set(opponentsOf(ctx, source.controllerId).map((p) => p.id));
       return ctx.state.excessDamageControllerIds.some((id) => opponentIds.has(id));

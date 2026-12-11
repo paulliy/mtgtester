@@ -88,6 +88,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   tappedCreaturesControlledByTarget: null,
   attackingCreatures: null,
   spellsCastThisTurn: null,
+  partySize: null,
   countersOnTriggerObject: null,
 };
 
@@ -101,6 +102,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   enchantedPlayerAttacked: [],
   attacksUnblocked: [],
   dealsCombatDamageToPlayer: ['damageDealt'],
+  dealsCombatDamageToPlayerOrPlaneswalker: ['damageDealt'],
   becomesTargeted: [],
   dealsDamageToOpponent: ['damageDealt'],
   castsSpell: ['spellManaValue', 'spellColorCount', 'manaSpent'],

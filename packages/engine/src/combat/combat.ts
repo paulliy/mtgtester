@@ -2323,6 +2323,16 @@ function* dealCombatDamage(
   // A trampling attacker that hits a blocker and the player deals ONE player-damage amount, not
   // two, and a double-striker fires in each step it deals damage in (CR 702.4b).
   const damageToPlayers = new Map<EnginePermanent, number>();
+  // "… to a player or planeswalker" (Grateful Apparition) is a separate event over both kinds
+  // of recipient, so a trampler that hits a planeswalker and its controller fires it once.
+  const damageToPlayersOrPlaneswalkers = new Map<EnginePermanent, number>();
+  const noteDamageToPlayerOrPlaneswalker = (source: EnginePermanent, dealt: number) => {
+    if (dealt > 0)
+      damageToPlayersOrPlaneswalkers.set(
+        source,
+        (damageToPlayersOrPlaneswalkers.get(source) ?? 0) + dealt,
+      );
+  };
   // Likewise "is dealt damage" is one event per damaged creature, carrying the step's total.
   const damageToCreatures = new Map<EnginePermanent, number>();
   // A lifelinking source's simultaneous combat damage to several recipients is ONE life-gain
@@ -2361,6 +2371,7 @@ function* dealCombatDamage(
         { sourceHasLifelink: false, sourceTraits: traits },
       );
       noteLifelink(a.source, traits.lifelink, dealt);
+      noteDamageToPlayerOrPlaneswalker(a.source, dealt);
     } else if (a.targetPlayer !== null) {
       const dealt = yield* dealDamageToPlayer(
         ctx,
@@ -2380,6 +2391,7 @@ function* dealCombatDamage(
       // monarch steal (CR 725.2 — "whenever a creature deals combat damage to the monarch").
       if (dealt <= 0) continue;
       damageToPlayers.set(a.source, (damageToPlayers.get(a.source) ?? 0) + dealt);
+      noteDamageToPlayerOrPlaneswalker(a.source, dealt);
       if (
         ctx.state.monarchPlayerId === a.targetPlayer &&
         a.source.controllerId !== a.targetPlayer
@@ -2396,20 +2408,33 @@ function* dealCombatDamage(
   // Damage a prevention owes (Deflecting Palm) is dealt once every combat damage in the step has.
   yield* flushDamageReflections(ctx);
 
-  queueTriggersForEvent(
-    ctx,
-    'dealtDamage',
-    [...damageToCreatures].map(([permanent, amount]) => ({ permanent, amount })),
-  );
-  queueTriggersForEvent(
-    ctx,
-    'dealsCombatDamageToPlayer',
-    [...damageToPlayers].map(([permanent, amount]) => ({
-      permanent,
-      amount,
-      playerId: permanent.attacking ?? undefined,
-    })),
-  );
+  // The three events read one board, so they share one read scope (queueing changes only the
+  // pending triggers, which no layer reads).
+  withReadScope(ctx, () => {
+    queueTriggersForEvent(
+      ctx,
+      'dealtDamage',
+      [...damageToCreatures].map(([permanent, amount]) => ({ permanent, amount })),
+    );
+    queueTriggersForEvent(
+      ctx,
+      'dealsCombatDamageToPlayer',
+      [...damageToPlayers].map(([permanent, amount]) => ({
+        permanent,
+        amount,
+        playerId: permanent.attacking ?? undefined,
+      })),
+    );
+    queueTriggersForEvent(
+      ctx,
+      'dealsCombatDamageToPlayerOrPlaneswalker',
+      [...damageToPlayersOrPlaneswalkers].map(([permanent, amount]) => ({
+        permanent,
+        amount,
+        playerId: permanent.attacking ?? undefined,
+      })),
+    );
+  });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());
 }
 

@@ -24,7 +24,7 @@ import type {
 } from './types';
 
 const DEFAULT_TURN_CAP = 500;
-const STARTING_LIFE = 40; // brief §5.7
+import { STARTING_LIFE } from '../cards/condition'; // brief §5.7
 
 /** Stream 0 of the game's key is the game's own (ADR 0031 decision 4). */
 const GAME_STREAM = 0;
