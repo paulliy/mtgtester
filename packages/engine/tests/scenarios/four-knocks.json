@@ -3,20 +3,80 @@
   "card": "Four Knocks",
   "scenarios": [
     {
+      "id": "four-knocks-cast-enters-with-four-counters",
+      "title": "Four Knocks: cast from hand, it enters with four time counters",
+      "clauses": [1],
+      "instructions": ["With three Plains, cast Four Knocks."],
+      "expectedOutcome": "Four Knocks resolves and enters the battlefield with four time counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Four Knocks"],
+          "battlefield": ["Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Four Knocks/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Four Knocks"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Four Knocks",
+            "counter": "time",
+            "equals": 4
+          }
+        }
+      ]
+    },
+    {
       "id": "four-knocks-last-counter-sacrificed",
       "title": "Four Knocks: at your upkeep the last time counter is removed and it is sacrificed",
       "clauses": [1],
       "instructions": ["Pass to your upkeep with one time counter left on Four Knocks."],
       "expectedOutcome": "Vanishing removes the last time counter, and then Four Knocks is sacrificed.",
-      "turn": { "player": "P4" },
+      "turn": {
+        "player": "P4"
+      },
       "seats": {
-        "P1": { "battlefield": [{ "card": "Four Knocks", "counters": { "time": 1 } }] }
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Four Knocks",
+              "counters": {
+                "time": 1
+              }
+            }
+          ]
+        }
       },
       "script": [],
-      "continue": { "throughUpkeeps": 1 },
+      "continue": {
+        "throughUpkeeps": 1
+      },
       "expect": [
-        { "zone": { "player": "P1", "zone": "battlefield", "lacks": ["Four Knocks"] } },
-        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Four Knocks"] } }
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Four Knocks"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Four Knocks"]
+          }
+        }
       ]
     },
     {
@@ -25,15 +85,40 @@
       "clauses": [1],
       "instructions": ["Pass to your upkeep with four time counters on Four Knocks."],
       "expectedOutcome": "Vanishing removes one time counter, leaving three, and Four Knocks stays on the battlefield.",
-      "turn": { "player": "P4" },
+      "turn": {
+        "player": "P4"
+      },
       "seats": {
-        "P1": { "battlefield": [{ "card": "Four Knocks", "counters": { "time": 4 } }] }
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Four Knocks",
+              "counters": {
+                "time": 4
+              }
+            }
+          ]
+        }
       },
       "script": [],
-      "continue": { "throughUpkeeps": 1 },
+      "continue": {
+        "throughUpkeeps": 1
+      },
       "expect": [
-        { "counters": { "card": "Four Knocks", "counter": "time", "equals": 3 } },
-        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Four Knocks"] } }
+        {
+          "counters": {
+            "card": "Four Knocks",
+            "counter": "time",
+            "equals": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Four Knocks"]
+          }
+        }
       ]
     }
   ]

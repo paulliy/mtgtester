@@ -4877,7 +4877,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (
       /^auras attached to permanents you control have umbra armor(?:\s*\(.*\))?\.?$/.test(lower)
     ) {
-      ruleStatics.push({ kind: 'aurasOnYourPermanentsHaveUmbraArmor' });
+      // A layer-6 grant (CR 613.1f), so ability removal and timestamps decide it like any other.
+      staticEffects.push({
+        affects: allOf(ofSubtype('Aura'), { kind: 'attachedToPermanentYouControl' }),
+        op: { layer: 6, addKeyword: 'umbra armor' as KeywordAbility },
+      });
       continue;
     }
     if (/^improvise(?:\s*\(.*\))?\.?$/i.test(lower)) {

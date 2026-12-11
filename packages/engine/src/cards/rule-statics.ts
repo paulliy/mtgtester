@@ -364,7 +364,6 @@ export type RuleStatic =
    * "Auras attached to permanents you control have umbra armor" (Umbra Mystic): read by
    * `umbraArmorAurasOf` for each permanent the source's controller controls.
    */
-  | { kind: 'aurasOnYourPermanentsHaveUmbraArmor' }
   | { kind: 'kicker'; cost?: ParsedManaCost }
   | { kind: 'noMaximumHandSize' }
   | { kind: 'triggerAdditionalOnArtifactOrCreatureEntry' }

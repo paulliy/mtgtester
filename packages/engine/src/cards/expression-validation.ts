@@ -147,6 +147,7 @@ const selectorShapes = {
   attackingOpponent: {},
   attackingYouOrYourPlaneswalker: {},
   enchantedByAuraYouControl: {},
+  attachedToPermanentYouControl: {},
   allOf: { of: arrayOf(selector) },
   anyOf: { of: arrayOf(selector) },
   not: { of: selector },

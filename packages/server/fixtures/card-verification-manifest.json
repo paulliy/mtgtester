@@ -24662,10 +24662,15 @@
             "vanishing 4: enters with four time counters; an upkeep trigger (while it has a time counter) removes one; removing the last time counter by any means triggers its sacrifice (CR 702.63)"
           ],
           "engineTestIds": [
+            "cards/four-knocks.test.ts::four-knocks-cast-enters-with-four-counters",
             "cards/four-knocks.test.ts::four-knocks-last-counter-sacrificed",
             "cards/four-knocks.test.ts::four-knocks-counts-down"
           ],
-          "viewerScenarioIds": ["four-knocks-last-counter-sacrificed", "four-knocks-counts-down"]
+          "viewerScenarioIds": [
+            "four-knocks-cast-enters-with-four-counters",
+            "four-knocks-last-counter-sacrificed",
+            "four-knocks-counts-down"
+          ]
         },
         {
           "oracleText": "At the beginning of your first main phase, draw a card.",

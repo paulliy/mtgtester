@@ -855,15 +855,9 @@ export function removeShieldCounter(
  * would be destroyed, instead remove all damage marked on it and destroy this Aura".
  */
 export function umbraArmorAurasOf(ctx: GameContext, perm: EnginePermanent): EnginePermanent[] {
-  const granted = gatherRuleStatics(ctx).some(
-    (entry) =>
-      entry.static.kind === 'aurasOnYourPermanentsHaveUmbraArmor' &&
-      entry.controllerId === perm.controllerId,
-  );
   return ctx.state.battlefield.filter((aura) => {
     if (aura.attachedTo !== perm.id || aura.id === perm.id) return false;
-    const chars = computeCharacteristics(ctx, aura);
-    return chars.keywords.includes('umbra armor') || (granted && chars.subtypes.includes('Aura'));
+    return computeCharacteristics(ctx, aura).keywords.includes('umbra armor');
   });
 }
 

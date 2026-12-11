@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { OracleCard, PlayerId } from '@mtg/shared';
 import { interpretCard } from '../src/cards/interpret';
+import { ofSubtype } from '../src/cards/selector';
+import { computeCharacteristics } from '../src/effects/continuous';
 import { executeAbility, permanentSource } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
 import { playerById } from '../src/state/objects';
@@ -114,6 +116,34 @@ describe('Umbra Mystic', () => {
     const ctx = pod('umbra-mystic-opp-host');
     spawn(ctx, 'P1', mystic);
     const { host } = enchantedBear(ctx, 'P2', 'P1');
+    destroyAsP3(ctx, host);
+    expect(onBattlefield(ctx, host)).toBe(false);
+  });
+
+  it('umbra-mystic-grants-the-keyword — the Aura shows umbra armor, and only while attached to your permanent', () => {
+    const ctx = pod('umbra-mystic-keyword');
+    spawn(ctx, 'P1', mystic);
+    const own = enchantedBear(ctx, 'P1', 'P1');
+    const theirs = enchantedBear(ctx, 'P2', 'P1');
+    expect(computeCharacteristics(ctx, own.aura).keywords).toContain('umbra armor');
+    expect(computeCharacteristics(ctx, theirs.aura).keywords).not.toContain('umbra armor');
+  });
+
+  it("umbra-mystic-ability-removal — a later effect removing the Aura's abilities removes the granted umbra armor", () => {
+    const ctx = pod('umbra-mystic-removal');
+    spawn(ctx, 'P1', mystic);
+    const { host, aura } = enchantedBear(ctx, 'P1', 'P1');
+    const suppressor = spawn(
+      ctx,
+      'P2',
+      oracle({ name: 'Mystic Test Suppressor', typeLine: 'Artifact', manaCost: '{1}' }),
+    );
+    const def = ctx.defs.get(suppressor.oracleId)!;
+    ctx.defs.set(suppressor.oracleId, {
+      ...def,
+      staticEffects: [{ affects: ofSubtype('Aura'), op: { layer: 6, loseAllAbilities: true } }],
+    });
+    expect(computeCharacteristics(ctx, aura).keywords).not.toContain('umbra armor');
     destroyAsP3(ctx, host);
     expect(onBattlefield(ctx, host)).toBe(false);
   });

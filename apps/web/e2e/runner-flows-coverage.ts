@@ -881,6 +881,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         permanent(page, 'P1', 'Weaponcraft Enthusiast').locator('.counters'),
       ).toHaveCount(0);
     },
+    'four-knocks-cast-enters-with-four-counters': async (page) => {
+      await cast(page, 'Four Knocks', /Four Knocks[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Four Knocks').locator('.counters')).toContainText('4');
+    },
     'four-knocks-last-counter-sacrificed': async (page) => {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Four Knocks')).toHaveCount(0);
