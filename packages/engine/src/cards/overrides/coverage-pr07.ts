@@ -108,18 +108,12 @@ export function registerCoveragePr07Overrides(): void {
 
   // Eriette of the Charmed Apple: the restriction covers every creature enchanted by an Aura you
   // control (that Aura may be any Aura, on any creature), whoever controls the creature. The
-  // drain counts ALL Auras you control, attached to anything or not, once as it resolves.
-  const aurasYouControl = {
-    kind: 'countPermanents',
-    selector: allOf(ofSubtype('Aura'), YOURS),
-    scope: 'you',
-  } as const;
+  // end-step drain ("where X is the number of Auras you control") is the interpreter's own reading.
   defineCard(
     'f43f5855-f297-4433-984b-18263b734cfc',
     'Eriette of the Charmed Apple',
     [
       "Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.",
-      'At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.',
     ],
     {
       ruleStatics: [
@@ -128,16 +122,6 @@ export function registerCoveragePr07Overrides(): void {
           filter: { kind: 'enchantedByAuraYouControl' },
           includePlaneswalkers: true,
         },
-      ],
-      triggers: [
-        triggered(onEndStep('you'), {
-          effects: [
-            { op: 'eachOpponentLosesLife', amount: aurasYouControl },
-            { op: 'gainLife', amount: aurasYouControl },
-          ],
-          description:
-            'At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control',
-        }),
       ],
     },
   );

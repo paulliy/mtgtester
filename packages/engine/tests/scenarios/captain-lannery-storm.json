@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Captain Lannery Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Treasure",
+      "typeLine": "Artifact \u2014 Treasure",
+      "manaCost": "{0}",
+      "oracleText": "{T}, Sacrifice this artifact: Add one mana of any color."
+    },
+    {
+      "name": "Scenario Vault",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "Sacrifice a Treasure: You gain 1 life. Activate only as a sorcery."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "captain-lannery-storm-sacrifice-treasure",
+      "title": "Captain Lannery Storm: cast her, then sacrifice a Treasure: she gets +1/+0",
+      "clauses": [3],
+      "instructions": [
+        "Cast Captain Lannery Storm, then activate Scenario Vault, sacrificing Scenario Treasure."
+      ],
+      "expectedOutcome": "The sacrifice triggers Captain Lannery Storm: she is 3/2 until end of turn, and you gain 1 life (41).",
+      "seats": {
+        "P1": {
+          "hand": ["Captain Lannery Storm"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Scenario Treasure", "Scenario Vault"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Captain Lannery Storm/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Sacrifice a Treasure: You gain 1 life/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Captain Lannery Storm",
+            "power": 3,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Treasure"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    },
+    {
+      "id": "captain-lannery-storm-opponent-treasure",
+      "title": "Captain Lannery Storm: an opponent sacrificing a Treasure does not pump her",
+      "clauses": [3],
+      "instructions": ["On P2's turn, P2 activates Scenario Vault, sacrificing Scenario Treasure."],
+      "expectedOutcome": "P2 gains 1 life (41); Captain Lannery Storm stays 2/2.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Captain Lannery Storm"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Treasure", "Scenario Vault"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/Sacrifice a Treasure: You gain 1 life/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 41
+          }
+        },
+        {
+          "stats": {
+            "card": "Captain Lannery Storm",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

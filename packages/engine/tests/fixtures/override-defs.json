@@ -4969,57 +4969,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0fe01c7d-f435-44c1-82f1-0ec2c47d4704",
-    "name": "Heliod's Pilgrim",
-    "handledLines": [
-      "When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Aura"
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0ff97869-f27c-4379-92fd-605062aa5418",
     "name": "Mob Justice",
     "handledLines": [
@@ -7977,81 +7926,6 @@
     }
   },
   {
-    "oracleId": "183cfd35-c18a-4838-94e5-1ad66e6bd325",
-    "name": "Go-Shintai of Boundless Vigor",
-    "handledLines": [
-      "At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control.",
-          "effects": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "op": "mayPayManaThenReflexive",
-              "then": {
-                "description": "When you do, put a +1/+1 counter on target Shrine for each Shrine you control.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "countPermanents",
-                      "scope": "you",
-                      "selector": {
-                        "kind": "allOf",
-                        "of": [
-                          {
-                            "kind": "controller",
-                            "who": "you"
-                          },
-                          {
-                            "kind": "subtype",
-                            "value": "Shrine"
-                          }
-                        ]
-                      }
-                    },
-                    "counter": "+1/+1",
-                    "op": "putCounters",
-                    "target": 0
-                  }
-                ],
-                "kind": "triggered",
-                "targets": [
-                  {
-                    "filter": {
-                      "kind": "subtype",
-                      "value": "Shrine"
-                    },
-                    "kind": "permanent"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "186b4def-4fff-4a2b-bcbf-5318b0ac5fa9",
     "name": "Garruk Wildspeaker",
     "handledLines": [
@@ -9151,43 +9025,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1b4a07bd-5345-4520-bd05-b5173e08135c",
-    "name": "Eivor, Battle-Ready",
-    "handledLines": [
-      "Whenever ~ attacks, it deals damage equal to the number of Equipment you control to each opponent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Eivor attacks, it deals damage equal to the number of Equipment you control to each opponent.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Equipment"
-                }
-              },
-              "op": "eachOpponentDamage"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
           }
         }
       ]
@@ -11491,42 +11328,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2522a9dd-bcf3-4b84-abff-52b9e6dbde34",
-    "name": "Bag End Banquet",
-    "handledLines": [
-      "{T}: Add {C} for each Food you control."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Food"
-                }
-              ]
-            }
-          },
-          "units": [
-            [
-              "C"
-            ]
-          ]
         }
       ]
     },
@@ -14125,66 +13926,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2ecf7771-8061-4710-ad2e-80b092ae0b4b",
-    "name": "Open the Armory",
-    "handledLines": [
-      "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Aura"
-                    }
-                  ]
-                },
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Equipment"
-                    }
-                  ]
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -20183,57 +19924,6 @@
               "R"
             ]
           ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "40abba38-533b-4f51-99e9-a2b337d65171",
-    "name": "Deadeye Quartermaster",
-    "handledLines": [
-      "When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Equipment"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Vehicle"
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
         }
       ]
     },
@@ -33245,87 +32935,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "6cfb03e5-aca6-4fe2-a3f1-93e1f0cbf9e1",
-    "name": "Nuka-Cola Vending Machine",
-    "handledLines": [
-      "Whenever you sacrifice a Food, create a tapped Treasure token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you sacrifice a Food, create a tapped Treasure token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              },
-              "tapped": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Food"
-                  }
-                ]
-              }
-            },
-            "when": "sacrificed"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "6d3469dd-d39e-463b-9b41-2f6215a41feb",
     "name": "The Frightful Four",
     "handledLines": [
@@ -45639,75 +45248,6 @@
     }
   },
   {
-    "oracleId": "993a91fa-84ed-4688-9884-e03cbad6c791",
-    "name": "Shrine Steward",
-    "handledLines": [
-      "When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Aura"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Shrine"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "993b92f4-4160-4171-9e67-90dc935030fe",
     "name": "Cleansing Wildfire",
     "handledLines": [
@@ -53913,53 +53453,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b3f9da94-c822-49b8-a1fc-be82189206af",
-    "name": "Three Dreams",
-    "handledLines": [
-      "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 3
-            },
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "differentNames": true,
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Aura"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b3ff8da4-f2cc-41c3-8950-9cc531854b78",
     "name": "Plasmancer",
     "handledLines": [
@@ -56963,59 +56456,6 @@
               }
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "bdfcf7df-8c06-4abe-af41-eccabb9fc2c8",
-    "name": "Power Fist",
-    "handledLines": [
-      "Equipped creature has trample and \"Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "damageDealt"
-                  },
-                  "counter": "+1/+1",
-                  "op": "putCountersEach",
-                  "selector": {
-                    "kind": "self"
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealsCombatDamageToPlayer"
-              }
-            },
-            "layer": 6
           }
         }
       ]
@@ -65813,39 +65253,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d9abda7e-6ca2-42ea-ab24-c542e57014f1",
-    "name": "Steelshaper's Gift",
-    "handledLines": [
-      "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "subtype",
-              "value": "Equipment"
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d9e752f2-d552-4d72-babd-29eca3508820",
     "name": "Wedding Invitation",
     "handledLines": [
@@ -69118,60 +68525,6 @@
               }
             },
             "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e294d9d2-df91-4410-85d3-8ffb13fb2285",
-    "name": "Master Piandao",
-    "handledLines": [
-      "Whenever ~ attacks, look at the top four cards of your library. You may reveal an Ally, Equipment, or Lesson card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Master Piandao attacks, look at the top four cards of your library. You may reveal an Ally, Equipment, or Lesson card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
-          "effects": [
-            {
-              "count": 4,
-              "mayPut": {
-                "destination": {
-                  "zone": "hand"
-                },
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Ally"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Equipment"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Lesson"
-                    }
-                  ]
-                },
-                "reveal": true
-              },
-              "op": "lookAtTopN",
-              "rest": "bottomRandom"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
           }
         }
       ]
@@ -75226,7 +74579,6 @@
     "oracleId": "f43f5855-f297-4433-984b-18263b734cfc",
     "name": "Eriette of the Charmed Apple",
     "handledLines": [
-      "At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.",
       "Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control."
     ],
     "def": {
@@ -75237,59 +74589,6 @@
           },
           "includePlaneswalkers": true,
           "kind": "attackRestriction"
-        }
-      ],
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Aura"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Aura"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
         }
       ]
     }
@@ -84077,42 +83376,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-bag-end-banquet",
-    "name": "Bag End Banquet",
-    "handledLines": [
-      "{T}: Add {C} for each Food you control."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Food"
-                }
-              ]
-            }
-          },
-          "units": [
-            [
-              "C"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-baird-steward-of-argive",
@@ -95108,57 +94371,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-deadeye-quartermaster",
-    "name": "Deadeye Quartermaster",
-    "handledLines": [
-      "When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Equipment"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Vehicle"
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-death-s-presence",
     "name": "Death's Presence",
     "handledLines": [
@@ -99139,43 +98351,6 @@
     }
   },
   {
-    "oracleId": "oracle-eivor-battle-ready",
-    "name": "Eivor, Battle-Ready",
-    "handledLines": [
-      "Whenever ~ attacks, it deals damage equal to the number of Equipment you control to each opponent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Eivor attacks, it deals damage equal to the number of Equipment you control to each opponent.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Equipment"
-                }
-              },
-              "op": "eachOpponentDamage"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-elder-gargaroth",
     "name": "Elder Gargaroth",
     "handledLines": [],
@@ -100371,7 +99546,6 @@
     "oracleId": "oracle-eriette-of-the-charmed-apple",
     "name": "Eriette of the Charmed Apple",
     "handledLines": [
-      "At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.",
       "Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control."
     ],
     "def": {
@@ -100382,59 +99556,6 @@
           },
           "includePlaneswalkers": true,
           "kind": "attackRestriction"
-        }
-      ],
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Aura"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Aura"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
         }
       ]
     }
@@ -107078,81 +106199,6 @@
     }
   },
   {
-    "oracleId": "oracle-go-shintai-of-boundless-vigor",
-    "name": "Go-Shintai of Boundless Vigor",
-    "handledLines": [
-      "At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control.",
-          "effects": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "op": "mayPayManaThenReflexive",
-              "then": {
-                "description": "When you do, put a +1/+1 counter on target Shrine for each Shrine you control.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "countPermanents",
-                      "scope": "you",
-                      "selector": {
-                        "kind": "allOf",
-                        "of": [
-                          {
-                            "kind": "controller",
-                            "who": "you"
-                          },
-                          {
-                            "kind": "subtype",
-                            "value": "Shrine"
-                          }
-                        ]
-                      }
-                    },
-                    "counter": "+1/+1",
-                    "op": "putCounters",
-                    "target": 0
-                  }
-                ],
-                "kind": "triggered",
-                "targets": [
-                  {
-                    "filter": {
-                      "kind": "subtype",
-                      "value": "Shrine"
-                    },
-                    "kind": "permanent"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-goblin-archaeologist",
     "name": "Goblin Archaeologist",
     "handledLines": [
@@ -109993,57 +109039,6 @@
           "op": {
             "layer": 4,
             "removeCreatureType": true
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-heliod-s-pilgrim",
-    "name": "Heliod's Pilgrim",
-    "handledLines": [
-      "When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Aura"
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -121192,60 +120187,6 @@
     }
   },
   {
-    "oracleId": "oracle-master-piandao",
-    "name": "Master Piandao",
-    "handledLines": [
-      "Whenever ~ attacks, look at the top four cards of your library. You may reveal an Ally, Equipment, or Lesson card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Master Piandao attacks, look at the top four cards of your library. You may reveal an Ally, Equipment, or Lesson card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
-          "effects": [
-            {
-              "count": 4,
-              "mayPut": {
-                "destination": {
-                  "zone": "hand"
-                },
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Ally"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Equipment"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Lesson"
-                    }
-                  ]
-                },
-                "reveal": true
-              },
-              "op": "lookAtTopN",
-              "rest": "bottomRandom"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-master-warcraft",
     "name": "Master Warcraft",
     "handledLines": [
@@ -126843,87 +125784,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-nuka-cola-vending-machine",
-    "name": "Nuka-Cola Vending Machine",
-    "handledLines": [
-      "Whenever you sacrifice a Food, create a tapped Treasure token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you sacrifice a Food, create a tapped Treasure token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              },
-              "tapped": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Food"
-                  }
-                ]
-              }
-            },
-            "when": "sacrificed"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-nullpriest-of-oblivion",
     "name": "Nullpriest of Oblivion",
     "handledLines": [
@@ -127794,66 +126654,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-open-the-armory",
-    "name": "Open the Armory",
-    "handledLines": [
-      "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Aura"
-                    }
-                  ]
-                },
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Equipment"
-                    }
-                  ]
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -130323,59 +129123,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-power-fist",
-    "name": "Power Fist",
-    "handledLines": [
-      "Equipped creature has trample and \"Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "damageDealt"
-                  },
-                  "counter": "+1/+1",
-                  "op": "putCountersEach",
-                  "selector": {
-                    "kind": "self"
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealsCombatDamageToPlayer"
-              }
-            },
-            "layer": 6
           }
         }
       ]
@@ -138859,75 +137606,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-shrine-steward",
-    "name": "Shrine Steward",
-    "handledLines": [
-      "When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle.",
-          "effects": [
-            {
-              "destinations": [
-                {
-                  "zone": "hand"
-                }
-              ],
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Aura"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Shrine"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "op": "searchLibrary",
-              "reveal": true
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-siegfried-famed-swordsman",
     "name": "Siegfried, Famed Swordsman",
     "handledLines": [
@@ -143088,39 +141766,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-steelshaper-s-gift",
-    "name": "Steelshaper's Gift",
-    "handledLines": [
-      "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "subtype",
-              "value": "Equipment"
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -148039,53 +146684,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-three-dreams",
-    "name": "Three Dreams",
-    "handledLines": [
-      "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 3
-            },
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "differentNames": true,
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Aura"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

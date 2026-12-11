@@ -616,6 +616,10 @@ export function parseSearchSentence(s: string, card: OracleCard): Effect[] | nul
       filterText = bound[1] as string;
     }
   }
+  // "an Aura card and/or an Equipment card" (Axgard Armory) finds up to one card of EACH kind,
+  // two cards in all. One search filter accepting either branch would find only one, so it stays
+  // unsupported rather than under-delivering.
+  if (/^an? .+ and\/or an? /.test(filterText)) return null;
   const filter = parseSearchFilter(filterText, card);
   if (filter === null) return null;
   const destinations = parseSearchDestinations(m[3] as string);
@@ -3512,10 +3516,10 @@ function parseEffectSentenceUntraced(
   // "put a +1/+1 counter on target creature" / "put two -1/-1 counters on ~"
   {
     const m = s.match(
-      /^put (\w+) ([+-]\d+\/[+-]\d+) counters? on (target creature|~|this creature|it)$/,
+      /^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on (target creature|~|this creature|it)$/,
     );
     if (m) {
-      const count = parseAmount(m[1] as string);
+      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
       if (count === null) return null;
       const counter = m[2] as string;
       // "it" names the trigger's object. Anywhere else it refers back to an earlier sentence's
@@ -3534,9 +3538,9 @@ function parseEffectSentenceUntraced(
   // "put a charge counter on target artifact" / "put two oil counters on target permanent".
   // This comes after the +1/+1-specific form so its counter spelling remains canonical.
   {
-    const m = s.match(/^put (\w+) ([a-z0-9+-/]+) counters? on target (.+)$/);
+    const m = s.match(/^put (that many|\w+) ([a-z0-9+-/]+) counters? on target (.+)$/);
     if (m) {
-      const count = parseAmount(m[1] as string);
+      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
       const parsed = parseTargetClause(m[3] as string);
       if (count === null || parsed === null) return null;
       return [
@@ -3550,18 +3554,18 @@ function parseEffectSentenceUntraced(
     }
   }
   {
-    const m = s.match(/^put (\w+) (\w+) counters? on (.+)$/);
+    const m = s.match(/^put (that many|\w+) (\w+) counters? on (.+)$/);
     if (m !== null && SELF_OBJECT_RE.test(m[3] as string)) {
-      const count = parseAmount(m[1] as string);
+      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
       if (count === null) return null;
       return [{ op: 'putCountersEach', selector: SELF, counter: m[2] as string, count }];
     }
   }
   // "put a +1/+1 counter on each creature you control"
   {
-    const m = s.match(/^put (\w+) ([+-]\d+\/[+-]\d+) counters? on each (.+)$/);
+    const m = s.match(/^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on each (.+)$/);
     if (m) {
-      const count = parseAmount(m[1] as string);
+      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
       const selector = parseSubject(m[3] as string, card);
       if (count === null || selector === null) return null;
       return [{ op: 'putCountersEach', selector, counter: m[2] as string, count }];
@@ -4524,6 +4528,16 @@ function parseBatch4Forms(
  * "…, where X is V", "<verb> … equal to V" and "<effect> for each N". The wrapped sentence is
  * parsed with an ordinary amount, which is then replaced by the counted value.
  */
+/**
+ * A counter count: a number word, or "that many" when the trigger head names what it refers back
+ * to (the life gained, the combat damage dealt, how many objects an aggregate event had). Without
+ * a referent "that many" is unparsed, never guessed.
+ */
+function thatManyOrAmount(word: string, thatMany: Value | undefined): Value | number | null {
+  if (word === 'that many') return thatMany ?? null;
+  return parseAmount(word);
+}
+
 function parseAmountForm(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {

@@ -111,10 +111,10 @@ describe('known engine gap detectors', () => {
     // Displace's group blink: the sequential-blink gap is closed (blinkEachChosen moves together).
     expect(DETECTORS.find((d) => d.id === 'sequential-blink')!.open).toBe(false);
 
-    // Mana Flare's tapped-for-mana rider: the mana-activation-rider gap is closed too.
+    // Mana Flare's tapped-for-mana rider: the mana-activation-rider gap is closed too, and since
+    // coverage batch 15 the interpreter models Mana Flare itself, so it is no compile target.
     expect(DETECTORS.find((d) => d.id === 'mana-activation-rider')!.open).toBe(false);
-    const flare = compileTarget(pinned.get('Mana Flare')!)!;
-    expect(knownGapIssues(flare, patches.get('Mana Flare')!.def)).toEqual([]);
+    expect(compileTarget(pinned.get('Mana Flare')!)).toBeNull();
   });
 
   it('match no promoted compiled card except those kept on review', () => {
