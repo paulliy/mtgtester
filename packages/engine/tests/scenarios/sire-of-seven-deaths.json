@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Sire of Seven Deaths",
+  "supportCards": [
+    {
+      "name": "Scenario Removal",
+      "typeLine": "Instant",
+      "manaCost": "{0}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sire-of-seven-deaths-ward-paid",
+      "title": "Sire of Seven Deaths: an opponent pays 7 life for ward and the removal resolves",
+      "clauses": [4],
+      "instructions": [
+        "Cast Scenario Removal targeting the next player's Sire of Seven Deaths.",
+        "When ward resolves, pay 7 life."
+      ],
+      "expectedOutcome": "You pay 7 life (40 to 33), the removal is not countered, and Sire of Seven Deaths is destroyed.",
+      "seats": {
+        "P1": { "hand": ["Scenario Removal"] },
+        "P2": { "battlefield": ["Sire of Seven Deaths"] }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Removal/",
+          "targets": ["Sire of Seven Deaths"]
+        },
+        { "player": "P1", "choose": "/7 life/" }
+      ],
+      "expect": [
+        { "life": { "player": "P1", "equals": 33 } },
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Sire of Seven Deaths"] } }
+      ]
+    },
+    {
+      "id": "sire-of-seven-deaths-ward-declined",
+      "title": "Sire of Seven Deaths: not paying the 7 life counters the removal",
+      "clauses": [4],
+      "instructions": [
+        "Cast Scenario Removal targeting the next player's Sire of Seven Deaths.",
+        "When ward resolves, don't pay."
+      ],
+      "expectedOutcome": "Scenario Removal is countered, your life stays 40, and Sire of Seven Deaths stays on the battlefield.",
+      "seats": {
+        "P1": { "hand": ["Scenario Removal"] },
+        "P2": { "battlefield": ["Sire of Seven Deaths"] }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Removal/",
+          "targets": ["Sire of Seven Deaths"]
+        },
+        { "player": "P1", "choose": "Let Scenario Removal be countered" }
+      ],
+      "expect": [
+        { "life": { "player": "P1", "equals": 40 } },
+        { "zone": { "player": "P2", "zone": "battlefield", "has": ["Sire of Seven Deaths"] } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Removal"] } }
+      ]
+    }
+  ]
+}

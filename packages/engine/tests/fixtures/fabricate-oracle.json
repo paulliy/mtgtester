@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "1a475d599e9fac29ec595117bd2579f8fbcf599d87a3a7c869fb241559e28137",
+      "card": {
+        "oracleId": "28c7f2b6-ba67-4ccf-9e1b-99c89a9d1f72",
+        "scryfallId": "98c42f02-6eda-4ef7-929f-b3a2ece9f650",
+        "name": "Angel of Invention",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, vigilance, lifelink\nFabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)\nOther creatures you control get +1/+1.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink",
+          "Vigilance",
+          "Fabricate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890",
+      "card": {
+        "oracleId": "7c27136a-bf9d-4f42-9c37-abe347fad1bb",
+        "scryfallId": "fe99535a-cc81-4e79-9d30-d514c86b849c",
+        "name": "Weaponcraft Enthusiast",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Aetherborn Artificer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Aetherborn",
+          "Artificer"
+        ],
+        "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)",
+        "power": "0",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fabricate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

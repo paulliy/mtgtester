@@ -57,8 +57,9 @@ export function registerReviewedFiveOverrides(): void {
   defineCard(
     '77b832a8-a3af-44fe-bc67-72510d292667',
     'Gev, Scaled Scorch',
-    // The Lizard trigger's line now parses (Phase 4 batch 1); the def keeps the same IR.
-    ['Ward—Pay 2 life.'],
+    // The Lizard trigger's line now parses (Phase 4 batch 1) and so does "Ward—Pay 2 life."; the
+    // def keeps the same IR.
+    [],
     {
       ward: { kind: 'life', amount: 2 },
       triggers: [

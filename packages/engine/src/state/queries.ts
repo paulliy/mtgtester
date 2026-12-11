@@ -956,6 +956,8 @@ export function canPayNonManaCosts(
       }
       case 'discardCard': {
         const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
+        // A filtered discard ("discard a land card") is a spell cost only (fail closed).
+        if (cost.selector !== undefined) return false;
         if (controller === undefined || controller.hand.length < (cost.count ?? 1)) return false;
         break;
       }

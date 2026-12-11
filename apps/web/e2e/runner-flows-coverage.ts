@@ -844,6 +844,147 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(hand(page, 'Kappa Cannoneer')).toHaveCount(1);
     },
+    'cloudfin-raptor-evolves': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Cloudfin Raptor').locator('.counters')).toContainText(
+        '1',
+      );
+    },
+    'cloudfin-raptor-not-bigger': async (page) => {
+      await cast(page, 'Scenario Wisp', /Scenario Wisp[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Wisp')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Cloudfin Raptor').locator('.counters')).toHaveCount(0);
+    },
+    'weaponcraft-enthusiast-fabricate-counters': async (page) => {
+      await cast(page, 'Weaponcraft Enthusiast', /Weaponcraft Enthusiast[^]*resolves/);
+      const counters = page.getByRole('button', {
+        name: 'Put 2 +1/+1 counters on Weaponcraft Enthusiast',
+      });
+      await passStackUntil(page, counters);
+      await counters.click();
+      await passUntil(page, gameOver(page));
+      await expect(
+        permanent(page, 'P1', 'Weaponcraft Enthusiast').locator('.counters'),
+      ).toContainText('2');
+      await expect(permanent(page, 'P1', 'Servo')).toHaveCount(0);
+    },
+    'weaponcraft-enthusiast-fabricate-servos': async (page) => {
+      await cast(page, 'Weaponcraft Enthusiast', /Weaponcraft Enthusiast[^]*resolves/);
+      const servos = page.getByRole('button', { name: 'Create 2 1/1 Servo tokens' });
+      await passStackUntil(page, servos);
+      await servos.click();
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Servo').locator('.stack-count-badge')).toHaveText('×2');
+      await expect(
+        permanent(page, 'P1', 'Weaponcraft Enthusiast').locator('.counters'),
+      ).toHaveCount(0);
+    },
+    'four-knocks-last-counter-sacrificed': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Four Knocks')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Four Knocks')).toHaveCount(1);
+    },
+    'four-knocks-counts-down': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Four Knocks').locator('.counters')).toContainText('3');
+    },
+    'devastation-tide-miracle-cast': async (page) => {
+      await activateOnly(page, 'Scenario Scroll');
+      const reveal = page.getByRole('button', { name: /^Reveal Devastation Tide/ });
+      await passStackUntil(page, reveal);
+      await reveal.click();
+      const miracle = page.getByRole('button', {
+        name: /^Cast Devastation Tide for its miracle cost/,
+      });
+      await passStackUntil(page, miracle);
+      await miracle.click();
+      const castFree = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Cast Devastation Tide', exact: true });
+      if (await visibleSoon(castFree)) await castFree.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Devastation Tide'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Scroll')).toHaveCount(0);
+    },
+    'devastation-tide-not-revealed': async (page) => {
+      await activateOnly(page, 'Scenario Scroll');
+      const decline = page.getByRole('button', { name: "Don't reveal Devastation Tide" });
+      await passStackUntil(page, decline);
+      await decline.click();
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Devastation Tide')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'worm-harvest-retrace': async (page) => {
+      const offer = page
+        .locator('.playable-now')
+        .getByRole('button', { name: /Worm Harvest/ })
+        .first();
+      await passUntil(page, offer);
+      await offer.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, logLine(page, /Worm Harvest[^]*resolves/));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Worm').locator('.stack-count-badge')).toHaveText('×2');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Worm Harvest')).toHaveCount(1);
+      await expect(hand(page, 'Forest')).toHaveCount(0);
+    },
+    'worm-harvest-no-land-no-retrace': async (page) => {
+      await expect(
+        page.locator('.playable-now').getByRole('button', { name: /Worm Harvest/ }),
+      ).toHaveCount(0);
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Worm Harvest')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Worm')).toHaveCount(0);
+    },
+    'sire-of-seven-deaths-ward-paid': async (page) => {
+      await startCast(page, 'Scenario Removal');
+      await permanent(page, 'P2', 'Sire of Seven Deaths').click();
+      await confirmButton(page).click();
+      const pay = page.getByRole('button', { name: /7 life/ }).first();
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toContainText('33');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Sire of Seven Deaths')).toHaveCount(1);
+    },
+    'sire-of-seven-deaths-ward-declined': async (page) => {
+      await startCast(page, 'Scenario Removal');
+      await permanent(page, 'P2', 'Sire of Seven Deaths').click();
+      await confirmButton(page).click();
+      const decline = page.getByRole('button', { name: 'Let Scenario Removal be countered' });
+      await passStackUntil(page, decline);
+      await decline.click();
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toContainText('40');
+      await expect(permanent(page, 'P2', 'Sire of Seven Deaths')).toHaveCount(1);
+    },
+    'umbra-mystic-aura-saves-creature': async (page) => {
+      await castAt(
+        page,
+        'Scenario Removal',
+        ['P1', 'Scenario Bear'],
+        /Scenario Removal[^]*resolves/,
+      );
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Aura')).toHaveCount(1);
+    },
+    'umbra-mystic-opponents-creature': async (page) => {
+      await castAt(
+        page,
+        'Scenario Removal',
+        ['P2', 'Scenario Bear'],
+        /Scenario Removal[^]*resolves/,
+      );
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
     'denethor-creature-died-makes-soldier': async (page) => {
       await activateOnly(page, 'Denethor, Ruling Steward');
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));

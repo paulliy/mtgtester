@@ -67,8 +67,11 @@ export type AbilityCost =
     }
   /** "Discard this card". */
   | { kind: 'discardSelf' }
-  /** "Discard a card" from the controller's hand as a spell or activation cost. */
-  | { kind: 'discardCard'; count?: number }
+  /**
+   * "Discard a card" from the controller's hand as a spell or activation cost. `selector` ("discard
+   * a land card", retrace) is supported for spell costs only; an activation refuses it.
+   */
+  | { kind: 'discardCard'; count?: number; selector?: Selector }
   | { kind: 'discardHand' }
   /** "Tap any number of untapped creatures you control with total power N or greater". */
   | { kind: 'tapCreaturesTotalPower'; minPower: number }
@@ -1239,6 +1242,23 @@ export type Effect =
    * into their graveyard." Acts on the exiled card named by the trigger's `triggerObjectId`.
    */
   | { op: 'madnessCast' }
+  /**
+   * Fabricate N (CR 702.123a): "When this permanent enters, you may put N +1/+1 counters on it. If
+   * you don't, create N 1/1 colorless Servo artifact creature tokens." Counters are offered only
+   * while the source is still on the battlefield as the object that entered.
+   */
+  | { op: 'fabricate'; count: number }
+  /**
+   * Vanishing's upkeep trigger (CR 702.63a): remove a time counter from this permanent. Removing
+   * the last one triggers its "sacrifice it" ability (`queueVanishingSacrifice`).
+   */
+  | { op: 'vanishingRemoveTimeCounter' }
+  /**
+   * Miracle's trigger (CR 702.94a): "When you reveal this card this way, you may cast it by paying
+   * [cost] rather than its mana cost." Acts on the revealed card named by `triggerObjectId`, only
+   * while it is still in its owner's hand.
+   */
+  | { op: 'miracleCast' }
   /**
    * A delayed "sacrifice them" / "exile the tokens" for a group of tokens one effect created
    * (mobilize, myriad): one trigger for the whole group, acting on the members still on the

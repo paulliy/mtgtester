@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700",
+      "card": {
+        "oracleId": "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f",
+        "scryfallId": "8d8432a7-1c8a-4cfb-947c-ecf9791063eb",
+        "name": "Sire of Seven Deaths",
+        "manaCost": "{7}",
+        "cmc": 7,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Eldrazi",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Eldrazi"
+        ],
+        "oracleText": "Reach, first strike\nVigilance, menace\nTrample, lifelink\nWard—Pay 7 life.",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Reach",
+          "Vigilance",
+          "First strike",
+          "Trample",
+          "Menace",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

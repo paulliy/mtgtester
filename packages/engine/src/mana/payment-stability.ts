@@ -327,6 +327,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'convoke',
   'costReduction',
   'delve',
+  'aurasOnYourPermanentsHaveUmbraArmor',
   'grantForetell',
   'improvise',
   'kicker',

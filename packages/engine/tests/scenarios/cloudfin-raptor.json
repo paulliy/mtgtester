@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Cloudfin Raptor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wisp",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}",
+      "power": "0",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cloudfin-raptor-evolves",
+      "title": "Cloudfin Raptor: a 2/2 entering under your control evolves it to a 1/2",
+      "clauses": [2],
+      "instructions": ["With one Island, cast Scenario Bear."],
+      "expectedOutcome": "Scenario Bear has greater power and toughness than the 0/1 Raptor, so the Raptor gets a +1/+1 counter and is a 1/2.",
+      "seats": {
+        "P1": { "hand": ["Scenario Bear"], "battlefield": ["Cloudfin Raptor", "Island"] }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Bear/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Bear"] } },
+        { "counters": { "card": "Cloudfin Raptor", "counter": "+1/+1", "equals": 1 } },
+        { "stats": { "card": "Cloudfin Raptor", "power": 1, "toughness": 2 } }
+      ]
+    },
+    {
+      "id": "cloudfin-raptor-not-bigger",
+      "title": "Cloudfin Raptor: a 0/1 entering is not bigger, so the Raptor does not evolve",
+      "clauses": [2],
+      "instructions": ["With one Island, cast Scenario Wisp."],
+      "expectedOutcome": "Scenario Wisp is 0/1, no greater in power or toughness than the Raptor, so the Raptor gets no counter.",
+      "seats": {
+        "P1": { "hand": ["Scenario Wisp"], "battlefield": ["Cloudfin Raptor", "Island"] }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Wisp/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Wisp"] } },
+        { "counters": { "card": "Cloudfin Raptor", "counter": "+1/+1", "equals": 0 } },
+        { "stats": { "card": "Cloudfin Raptor", "power": 0, "toughness": 1 } }
+      ]
+    }
+  ]
+}

@@ -360,6 +360,11 @@ export type RuleStatic =
   | { kind: 'improvise' }
   /** Delve (CR 702.66a): graveyard cards may be exiled to pay this spell's generic mana. */
   | { kind: 'delve' }
+  /**
+   * "Auras attached to permanents you control have umbra armor" (Umbra Mystic): read by
+   * `umbraArmorAurasOf` for each permanent the source's controller controls.
+   */
+  | { kind: 'aurasOnYourPermanentsHaveUmbraArmor' }
   | { kind: 'kicker'; cost?: ParsedManaCost }
   | { kind: 'noMaximumHandSize' }
   | { kind: 'triggerAdditionalOnArtifactOrCreatureEntry' }

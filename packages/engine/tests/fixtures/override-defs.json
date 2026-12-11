@@ -12028,20 +12028,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "25dce517-ac0a-4577-89ed-04296c7c4069",
-    "name": "Sedgemoor Witch",
-    "handledLines": [
-      "Ward—Pay 3 life."
-    ],
-    "def": {
-      "ward": {
-        "amount": 3,
-        "kind": "life"
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2679d0dd-ba30-4a1c-b6a0-b3ac6c790496",
     "name": "Boros Charm",
     "handledLines": [],
@@ -36975,9 +36961,7 @@
   {
     "oracleId": "77b832a8-a3af-44fe-bc67-72510d292667",
     "name": "Gev, Scaled Scorch",
-    "handledLines": [
-      "Ward—Pay 2 life."
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -106201,9 +106185,7 @@
   {
     "oracleId": "oracle-gev-scaled-scorch",
     "name": "Gev, Scaled Scorch",
-    "handledLines": [
-      "Ward—Pay 2 life."
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -137888,20 +137870,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-sedgemoor-witch",
-    "name": "Sedgemoor Witch",
-    "handledLines": [
-      "Ward—Pay 3 life."
-    ],
-    "def": {
-      "ward": {
-        "amount": 3,
-        "kind": "life"
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-seedship-agrarian",
