@@ -1529,6 +1529,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'kappa-cannoneer.json',
+    file: scenarioFile(
+      'kappa-cannoneer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kappa-cannoneer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'karoo.json',
     file: scenarioFile(
       'karoo.json',
@@ -1994,6 +2007,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'null-rod.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/null-rod.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'obsessive-search.json',
+    file: scenarioFile(
+      'obsessive-search.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/obsessive-search.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2824,6 +2850,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'sunder-shaman.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/sunder-shaman.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'suspend.json',
+    file: scenarioFile(
+      'suspend.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/suspend.json', import.meta.url),
         'utf8',
       ),
     ),

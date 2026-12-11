@@ -405,6 +405,8 @@ function* proposeCast(
     card: EngineCardObject;
     withoutManaCost: true;
     lifeCost?: number;
+    /** A mana cost paid rather than the mana cost (madness, CR 702.35a). */
+    manaInstead?: ParsedManaCost;
     exileIfGraveyardFromStack?: true;
   },
 ): GameGen<void> {
@@ -750,6 +752,10 @@ function* proposeCast(
     ...((resolutionPermission?.lifeCost ?? 0) > 0
       ? [{ kind: 'payLife' as const, amount: resolutionPermission!.lifeCost! }]
       : []),
+    // Madness's cost replaces the mana cost (CR 702.35b) and is paid with the rest (CR 601.2h).
+    ...(resolutionPermission?.manaInstead === undefined
+      ? []
+      : [{ kind: 'mana' as const, cost: resolutionPermission.manaInstead }]),
   ];
   // A foretold card is cast on a later turn for its foretell cost (CR 702.143a).
   const foretold =

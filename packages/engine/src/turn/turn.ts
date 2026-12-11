@@ -341,7 +341,11 @@ export function queueSuspendUpkeepTriggers(ctx: GameContext): void {
   const apId = ctx.state.currentTurnPlayer;
   for (const card of ctx.state.exile) {
     if (card.ownerId !== apId || (card.timeCounters ?? 0) <= 0) continue;
-    if (getDefByOracleId(ctx, card.oracleId, card.name).suspend === undefined) continue;
+    if (
+      card.gainedSuspend !== true &&
+      getDefByOracleId(ctx, card.oracleId, card.name).suspend === undefined
+    )
+      continue;
     ctx.state.pendingTriggers.push({
       controllerId: apId,
       sourceCardId: card.cardId,

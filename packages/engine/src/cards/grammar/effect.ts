@@ -1419,6 +1419,34 @@ export function parseExileReturnAtNextEndStepBlock(
 }
 
 /**
+ * "Exile target creature and put two time counters on it. If it doesn't have suspend, it gains
+ * suspend." (Suspend) and "exile target nonland card from your graveyard with two time counters on
+ * it. If it doesn't have suspend, it gains suspend." (Doom's Time Platform) — matched whole: the
+ * second sentence's "it" is the card the first exiled (CR 702.62).
+ */
+export function parseExileWithTimeCountersBlock(
+  body: string,
+  alloc: SlotAllocator,
+): Effect[] | null {
+  const text = body.trim().replace(/\.$/, '');
+  const gains = "\\. if it doesn't have suspend, it gains suspend$";
+  const creature = text.match(
+    new RegExp(`^exile target creature and put (\\w+) time counters? on it${gains}`),
+  );
+  const graveyard = text.match(
+    new RegExp(
+      `^exile target nonland card from your graveyard with (\\w+) time counters? on it${gains}`,
+    ),
+  );
+  const m = creature ?? graveyard;
+  const count = m === null ? null : parseAmount(m[1] as string);
+  if (m === null || count === null || count <= 0) return null;
+  const target =
+    creature !== null ? alloc('creature') : alloc('cardInGraveyard', not(ofType('Land')));
+  return [{ op: 'exileWithTimeCounters', target, count }];
+}
+
+/**
  * "Put target creature card from an opponent's graveyard onto the battlefield under your control.
  * It gains haste. At the beginning of your next end step, exile it." (Puppeteer Clique) — matched
  * whole: "it" in the last two sentences is the permanent the first one put onto the battlefield.
@@ -4282,7 +4310,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseSacrificeSelfIfYouDoBlock(body, alloc, card, opts) ??
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
-        parseReanimateHasteExileAtEndStepBlock(body, alloc))
+        parseReanimateHasteExileAtEndStepBlock(body, alloc) ??
+        parseExileWithTimeCountersBlock(body, alloc))
       : []);
   if (effects === null) {
     effects = [];

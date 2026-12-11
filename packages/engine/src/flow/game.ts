@@ -20,6 +20,7 @@ import {
   cleanupStep,
   expireDepartedPlayerEffects,
   queueStepTriggers,
+  queueSuspendUpkeepTriggers,
   runCombatAndExtraCombats,
   runBeginningAndPrecombatMain,
   runTurn,
@@ -267,6 +268,9 @@ function* playPreparedScenarioBody(
     state.phase = 'beginning';
     state.step = 'upkeep';
     queueStepTriggers(ctx, 'upkeep');
+    // As the production upkeep does (`runBeginningAndPrecombatMain`): suspended cards lose a
+    // time counter at their owner's upkeep.
+    queueSuspendUpkeepTriggers(ctx);
     yield* priorityCheckpoint(ctx);
     yield* runPrioritySequence(ctx);
   }
