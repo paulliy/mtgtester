@@ -6998,31 +6998,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "15fbb7b1-c62d-4f82-9f35-2c10299779f4",
-    "name": "Lurking Predators",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Reveal top; put a creature onto the battlefield, otherwise optionally bottom it",
-          "effects": [
-            {
-              "op": "revealCreatureOrBottom"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "1612a08f-fc1f-45cf-ae03-5f021a46869d",
     "name": "In the Trenches",
     "handledLines": [
@@ -10056,47 +10031,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1e9b3c9e-07ae-4de5-8607-93773825f655",
-    "name": "Raiders' Karve",
-    "handledLines": [
-      "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },
@@ -49555,50 +49489,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "a563ede9-b92f-4285-88f8-abcbdd017742",
-    "name": "Explorer's Scope",
-    "handledLines": [
-      "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a5852994-d816-4e62-8a03-254223714544",
@@ -101277,50 +101167,6 @@
     }
   },
   {
-    "oracleId": "oracle-explorer-s-scope",
-    "name": "Explorer's Scope",
-    "handledLines": [
-      "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-expressive-iteration",
     "name": "Expressive Iteration",
     "handledLines": [
@@ -120040,31 +119886,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-lurking-predators",
-    "name": "Lurking Predators",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Reveal top; put a creature onto the battlefield, otherwise optionally bottom it",
-          "effects": [
-            {
-              "op": "revealCreatureOrBottom"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-mad-auntie",
     "name": "Mad Auntie",
     "handledLines": [
@@ -132466,47 +132287,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-raiders-karve",
-    "name": "Raiders' Karve",
-    "handledLines": [
-      "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.",
-          "effects": [
-            {
-              "count": 1,
-              "mayPut": {
-                "destination": {
-                  "tapped": true,
-                  "zone": "battlefield"
-                },
-                "filter": {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              },
-              "op": "lookAtTopN",
-              "rest": "topAnyOrder"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },

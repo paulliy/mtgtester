@@ -1040,6 +1040,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       });
   }
   if (
+    record['op'] === 'keepChosenSacrificeRest' &&
+    record['players'] === 'eventPlayer' &&
+    owningScope?.eventPlayer !== true
+  )
+    issues.push({ path, message: '"that player chooses" has no owning event player scope' });
+  if (
     [
       'transferCountersFromTriggerObject',
       'transferCountersFromTriggerObjectToChosenCreatures',

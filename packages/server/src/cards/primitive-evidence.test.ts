@@ -140,7 +140,6 @@ const expectedCapabilities = [
   'Effect.recruit',
   'Effect.regainControlOfOwnCreatures',
   'Effect.removeCounters',
-  'Effect.revealCreatureOrBottom',
   'Effect.revealHandAndDiscard',
   'Effect.revealUntilAura',
   'Effect.rotateSourceAtUpkeep',

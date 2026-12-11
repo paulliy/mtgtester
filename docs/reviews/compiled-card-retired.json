@@ -450,6 +450,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Explorer's Scope",
+      "oracleId": "a563ede9-b92f-4285-88f8-abcbdd017742",
+      "patchSha256": "ea2b0730ef660d86bcdc9861ca29f92b9c918ea8e5caebb2796d25101c3d072b",
+      "batch": "chunk-002",
+      "reason": "interpreter now parses the top-card if-it's-a-<type> put line (batch 12)"
+    },
+    {
       "name": "Explosive Entry",
       "oracleId": "57544b37-fd5d-4da5-bbb6-7b4a09501dd1",
       "patchSha256": "3799390536cacd81f1648bffdf1f159b8cc61554d4498ef714bcd33c9d0649db",
@@ -1015,6 +1022,13 @@
       "patchSha256": "0f9bf86a0f1414eaf0ba0d63c2ebe967195ff5bb5a6cb53b04d19cdd07a16e54",
       "batch": "chunk-016",
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
+      "name": "Raiders' Karve",
+      "oracleId": "1e9b3c9e-07ae-4de5-8607-93773825f655",
+      "patchSha256": "29324625a811a33b02082d7e4fa132c56822827956a3a80e22d982c0a6bb6fa7",
+      "batch": "chunk-012",
+      "reason": "interpreter now parses the top-card if-it's-a-<type> put line (batch 12)"
     },
     {
       "name": "Rampaging Ceratops",

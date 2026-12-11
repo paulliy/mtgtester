@@ -891,6 +891,32 @@ export type Effect =
   /** Smokestack: "that player sacrifices a permanent … for each soot counter". */
   | { op: 'eventPlayerSacrificesPermanents'; count: Value | number }
   /**
+   * "Each player searches their library for a basic land card, puts it onto the battlefield, then
+   * shuffles" (Field of Ruin), "Target player searches …" (Fertilid): each searcher, in APNAP
+   * order, may find one card matching `filter` (a stated quality, so failing to find is allowed,
+   * CR 701.19b); every found card then moves at once, and each searcher shuffles.
+   */
+  | {
+      op: 'playersSearchLibrary';
+      players: 'each' | EffectRef;
+      filter: Selector;
+      destination: SearchDestination;
+    }
+  /**
+   * "Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among
+   * the nonland permanents they control, then sacrifices the rest" (Cataclysmic Gearhulk). Each
+   * player (or the event player) fills each `keep` slot with a different permanent from `pool`
+   * in APNAP order, then every unchosen `pool` permanent is sacrificed at once (CR 101.4).
+   * `upTo`: the player may stop choosing early ("up to two creatures").
+   */
+  | {
+      op: 'keepChosenSacrificeRest';
+      players: 'each' | 'eventPlayer';
+      pool: Selector;
+      keep: Selector[];
+      upTo?: boolean;
+    }
+  /**
    * "Each opponent attacking that player untaps all nonland permanents they control" (Curse of
    * Bounty): the attacking player (the event player), only if they are an opponent of this
    * ability's controller.
@@ -1367,7 +1393,8 @@ export type Effect =
    * `executeAbility` call and is 0 if nothing in this ability lost anyone life.
    */
   | { op: 'gainLifeEqualToLifeLostThisWay' }
-  | { op: 'eachOpponentDamage'; amount: number | Value } // damage from source to each opponent
+  /** Damage from the source (or the `source` object, "target creature deals …") to each opponent. */
+  | { op: 'eachOpponentDamage'; amount: number | Value; source?: EffectRef }
   /** "This land deals 1 damage to you" — damage from the source to its own controller. */
   | { op: 'damageController'; amount: number }
   /** "It deals 5 damage to each creature without flying" — the untargeted mass form. */
@@ -1377,6 +1404,11 @@ export type Effect =
       amount: Value;
       source?: EffectRef;
       exceptSource?: true;
+      /**
+       * "… to each other creature and each opponent" (Chandra's Ignition): the same damage, at
+       * the amount read once, is also dealt to each opponent of the controller.
+       */
+      andEachOpponent?: true;
       /** "each tapped creature target player controls" (Rowan Kenrith): only that player's. */
       controlledBy?: EffectRef;
     }
@@ -1752,8 +1784,25 @@ export type Effect =
         /** "Put two of them into your hand" (Stock Up): that many picks, hand destination only. */
         count?: number;
       };
-      /** Where everything not taken ends up; `graveyard`: "and the rest into your graveyard". */
-      rest: 'bottomRandom' | 'topAnyOrder' | 'bottomAnyOrder' | 'graveyard';
+      /**
+       * Where everything not taken ends up; `graveyard`: "and the rest into your graveyard".
+       * The single-card forms: `hand` / `bottom` ("otherwise, put that card into your hand",
+       * Coiling Oracle), and `mayHand` / `mayGraveyard` / `mayBottom` ("if you don't put the card
+       * onto the battlefield, you may put it into your graveyard", Risen Reef), where a card the
+       * player keeps stays on top.
+       */
+      rest:
+        | 'bottomRandom'
+        | 'topAnyOrder'
+        | 'bottomAnyOrder'
+        | 'graveyard'
+        | 'hand'
+        | 'bottom'
+        | 'mayHand'
+        | 'mayGraveyard'
+        | 'mayBottom';
+      /** "Reveal the top card" rather than look: every looked-at card is shown (CR 701.16). */
+      revealAll?: true;
       /** After replacing the looked-at cards, offer to shuffle the whole library. */
       mayShuffle?: true;
     }

@@ -15558,7 +15558,7 @@
         {
           "id": "pr09-lurking-predators-clause-1",
           "oracleText": "Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, you may put that card on the bottom of your library.",
-          "implementation": ["Effect.revealCreatureOrBottom", "TriggerSpec.castsSpell"],
+          "implementation": ["Effect.lookAtTopN", "TriggerSpec.castsSpell"],
           "engineTestIds": [
             "pr09-predators-opponent-creature-publicly-enters",
             "pr09-predators-own-cast-does-not-trigger",
@@ -24673,6 +24673,131 @@
           "implementation": ["spell effect: destroy target creature or planeswalker"],
           "engineTestIds": ["cards/deadly-alliance.test.ts::deadly-alliance-party-of-two"],
           "viewerScenarioIds": ["deadly-alliance-party-of-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69fd4ddf-9ed8-4c56-bef3-9944daf05e4f": {
+      "name": "Coiling Oracle",
+      "oracleSha256": "6a7ede4a200e490515953dda07bc468faa20aff040aa93de0c88ad1eaa5af3ca",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put that card into your hand.",
+          "implementation": [
+            "enters trigger; lookAtTopN count 1, revealAll, required put of a land card onto the battlefield, rest 'hand'"
+          ],
+          "engineTestIds": [
+            "cards/coiling-oracle.test.ts::coiling-oracle-land-onto-battlefield",
+            "cards/coiling-oracle.test.ts::coiling-oracle-nonland-to-hand",
+            "keep-rest.test.ts::top-card-coiling-oracle"
+          ],
+          "viewerScenarioIds": [
+            "coiling-oracle-land-onto-battlefield",
+            "coiling-oracle-nonland-to-hand"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b0479ca4-e925-4aa7-a4fa-f7e01f899ac5": {
+      "name": "Cataclysm",
+      "oracleSha256": "07d8c6b861aae4cc48e07afe5d8a8804db24e30951264f4e5a9415a5dfd70f65",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player chooses from among the permanents they control an artifact, a creature, an enchantment, and a land, then sacrifices the rest.",
+          "implementation": [
+            "keepChosenSacrificeRest: in APNAP order each player chooses one permanent they control of each named type (a permanent of several named types may fill each of those slots; repeats of one slot need different permanents), then every other permanent they control is sacrificed together"
+          ],
+          "engineTestIds": [
+            "cards/cataclysm.test.ts::cataclysm-keeps-one-of-each-type",
+            "cards/cataclysm.test.ts::cataclysm-other-creature-kept",
+            "keep-rest.test.ts::keep-rest-cataclysm",
+            "keep-rest.test.ts::keep-rest-multi-type"
+          ],
+          "viewerScenarioIds": ["cataclysm-keeps-one-of-each-type", "cataclysm-other-creature-kept"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b81eaa2f-0554-41c6-bdf6-d1cb73b8f56f": {
+      "name": "Realmwalker",
+      "oracleSha256": "59baf5f2019432286f5b748bd74a26ea8ed30be08a9872db34232a41591480a2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As this creature enters, choose a creature type.",
+          "implementation": ["as-enters creature type choice stored on the permanent"],
+          "engineTestIds": [
+            "cards/realmwalker.test.ts::realmwalker-casts-chosen-type-from-top",
+            "cards/realmwalker.test.ts::realmwalker-other-type-stays"
+          ],
+          "viewerScenarioIds": [
+            "realmwalker-casts-chosen-type-from-top",
+            "realmwalker-other-type-stays"
+          ]
+        },
+        {
+          "oracleText": "You may cast creature spells of the chosen type from the top of your library.",
+          "implementation": [
+            "castFromLibraryTop static limited to creature spells of the source's chosen type"
+          ],
+          "engineTestIds": [
+            "cards/realmwalker.test.ts::realmwalker-casts-chosen-type-from-top",
+            "cards/realmwalker.test.ts::realmwalker-other-type-stays",
+            "keep-rest.test.ts::cast-top-chosen-type"
+          ],
+          "viewerScenarioIds": [
+            "realmwalker-casts-chosen-type-from-top",
+            "realmwalker-other-type-stays"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f61680da-606e-4d16-b0a0-361aa5210901": {
+      "name": "Chandra's Ignition",
+      "oracleSha256": "206ea5c8c664a0a5a91299101cfc8532ee2a5215561b70e680f5c688a5ba63a6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+          "implementation": [
+            "target creature you control; damageEach to every other creature and eachOpponentDamage, both with the target as the damage source and its power as the amount"
+          ],
+          "engineTestIds": [
+            "cards/chandras-ignition.test.ts::chandras-ignition-power-to-each",
+            "cards/chandras-ignition.test.ts::chandras-ignition-damage-follows-power",
+            "keep-rest.test.ts::power-to-each"
+          ],
+          "viewerScenarioIds": [
+            "chandras-ignition-power-to-each",
+            "chandras-ignition-damage-follows-power"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f825c98f-a327-440b-8c0d-ebe02e23bfb7": {
+      "name": "Field of Ruin",
+      "oracleSha256": "f7e981305c1236a441ce209b3efee54065b5f5ed453a10a12cfe898d18f788c9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles.",
+          "implementation": [
+            "activated ability; destroy target nonbasic land an opponent controls, then playersSearchLibrary: in APNAP order each player may find one basic land card (may find nothing), the found cards enter together, each searcher shuffles"
+          ],
+          "engineTestIds": [
+            "cards/field-of-ruin.test.ts::field-of-ruin-each-player-fetches-basic",
+            "cards/field-of-ruin.test.ts::field-of-ruin-search-may-find-nothing",
+            "keep-rest.test.ts::player-search"
+          ],
+          "viewerScenarioIds": [
+            "field-of-ruin-each-player-fetches-basic",
+            "field-of-ruin-search-may-find-nothing"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

@@ -69,8 +69,16 @@ export function parseDamageSentence(
         triggerObject: false,
       },
     );
-    if (parsed === null || parsed.length !== 1 || parsed[0]?.op !== 'dealDamage') return null;
-    return [{ ...parsed[0], amount: { kind: 'powerOfSource' } }];
+    // "… to each opponent" (Gau, Feral Youth) and the other mass recipients read it too.
+    if (
+      parsed === null ||
+      parsed.length !== 1 ||
+      !['dealDamage', 'eachOpponentDamage', 'damageEach', 'damageEachPlayer'].includes(
+        parsed[0]?.op ?? '',
+      )
+    )
+      return null;
+    return [{ ...parsed[0], amount: { kind: 'powerOfSource' } } as Effect];
   }
   const m = s.match(
     /^(~|it|this (?:creature|artifact|enchantment|land|permanent|vehicle)) deals (\S+|that much) damage to (.+)$/,
@@ -120,6 +128,39 @@ export function parseDamageSentence(
  * source reference and the recipient both come back empty (CR 608.2b).
  */
 function parseBiteSentence(s: string, alloc: SlotAllocator): Effect[] | null {
+  // "Target creature you control deals damage equal to its power to each other creature and each
+  // opponent" (Chandra's Ignition): every recipient is dealt damage by the target, at its power
+  // as the spell resolves; with the target gone, the spell does nothing (CR 608.2b).
+  const each = s.match(/^target (.+?) deals damage equal to its power to (each .+)$/);
+  if (each !== null) {
+    const sourceClause = parseTargetClause(each[1] as string);
+    if (sourceClause?.kind !== 'creature') return null;
+    const recipients = (each[2] as string).split(' and ');
+    const creatures = recipients.filter(
+      (recipient) => recipient === 'each other creature' || recipient === 'each creature',
+    );
+    const opponents = recipients.filter((recipient) => recipient === 'each opponent');
+    if (
+      creatures.length > 1 ||
+      opponents.length > 1 ||
+      creatures.length + opponents.length !== recipients.length
+    )
+      return null;
+    const source = alloc(sourceClause.kind, sourceClause.filter, sourceClause.controller);
+    // One instruction, so its amount is read once for every recipient (CR 608.2h).
+    const amount: Value = { kind: 'powerOfTarget', target: source as number };
+    if (creatures.length === 0) return [{ op: 'eachOpponentDamage', amount, source }];
+    return [
+      {
+        op: 'damageEach',
+        selector: { kind: 'type', value: 'Creature' },
+        amount,
+        source,
+        ...(creatures[0] === 'each other creature' ? { exceptSource: true as const } : {}),
+        ...(opponents.length > 0 ? { andEachOpponent: true as const } : {}),
+      },
+    ];
+  }
   const m = s.match(/^target (.+?) deals damage equal to its power to target (.+)$/);
   if (m === null) return null;
   const sourceClause = parseTargetClause(m[1] as string);

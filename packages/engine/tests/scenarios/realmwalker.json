@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Realmwalker",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "realmwalker-casts-chosen-type-from-top",
+      "title": "Realmwalker: after naming Elf, an Elf creature spell on top of your library can be cast",
+      "clauses": [2, 4],
+      "instructions": [
+        "Cast Realmwalker and choose Elf as it enters.",
+        "Cast Scenario Elf from the top of your library."
+      ],
+      "expectedOutcome": "Scenario Elf is cast from the library and enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Realmwalker"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Elf"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Realmwalker/" },
+        { "player": "P1", "prompt": "/creature type/i", "choose": "/^Elf/" },
+        { "player": "P1", "choose": "/^Cast Scenario Elf/" }
+      ],
+      "expect": [
+        {
+          "zone": { "player": "P1", "zone": "battlefield", "has": ["Realmwalker", "Scenario Elf"] }
+        },
+        { "zone": { "player": "P1", "zone": "library", "lacks": ["Scenario Elf"] } }
+      ]
+    },
+    {
+      "id": "realmwalker-other-type-stays",
+      "title": "Realmwalker: after naming Shapeshifter, a Bear creature card on top cannot be cast",
+      "clauses": [4],
+      "instructions": [
+        "Cast Realmwalker and choose Shapeshifter as it enters, with Scenario Bear on top of your library."
+      ],
+      "expectedOutcome": "No cast of Scenario Bear is offered; it stays on top of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Realmwalker"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Realmwalker/" },
+        { "player": "P1", "prompt": "/creature type/i", "choose": "/^Shapeshifter/" }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Realmwalker"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        { "zone": { "player": "P1", "zone": "library", "has": ["Scenario Bear"] } }
+      ]
+    }
+  ]
+}

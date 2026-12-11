@@ -2031,7 +2031,9 @@ const CANT_CAST_SPELLS_RE = /^your opponents can't cast spells during your turn$
 /** "You may cast Dragon spells from the top of your library" (Korlessa, Scale Singer). */
 const ADDITIONAL_LAND_DROP_RE =
   /^you may play (an additional land|(?:one|two|three|four) additional lands?) (?:on |during )?each of your turns$/;
-const CAST_FROM_LIBRARY_TOP_RE = /^you may cast (.+ spells?) from the top of your library$/;
+// "You may cast creature spells of the chosen type from the top of your library" (Realmwalker).
+const CAST_FROM_LIBRARY_TOP_RE =
+  /^you may cast (.+ spells?(?: of the chosen type)?) from the top of your library$/;
 const PLAY_FROM_ZONE_RE =
   /^you may play (lands?|permanent cards?) from (the top of your library|your graveyard)$/;
 const MULDROTHA_PLAY_RE =
@@ -2043,9 +2045,9 @@ const SAME_TYPE_LAND_MANA_RIDER_RE =
   /^whenever you tap a land for mana, add one mana of any type that land produced$/;
 
 /**
- * "You may look at the top card of your library any time" (Korlessa) â€” a `PlayerView` reveal
- * flag, not an engine mechanic (ADR 0010): no legal action is created or withheld by knowing the
- * top card, so this is accepted as a recognized no-op rather than built as a peek subsystem.
+ * "You may look at the top card of your library any time" (Korlessa, Realmwalker) - the
+ * `lookTopLibrary` rule static: no legal action is created or withheld by knowing the top card,
+ * but the controller's view shows it, which a player casting from the top (Realmwalker) needs.
  */
 const LOOK_AT_TOP_ANY_TIME_RE = /^you may look at the top card of your library any time$/;
 
@@ -2443,7 +2445,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       },
     ];
   }
-  if (LOOK_AT_TOP_ANY_TIME_RE.test(lower)) return [];
+  if (LOOK_AT_TOP_ANY_TIME_RE.test(lower)) return [{ kind: 'lookTopLibrary' }];
   if (DAMAGE_DOUBLED_RE.test(lower)) {
     return [
       { kind: 'damageDoubled', sourceFilter: allOf(ofType('Creature'), YOURS, ENTERED_THIS_TURN) },
