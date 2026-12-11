@@ -65,6 +65,7 @@ import {
   parseCreateTokenSentence,
   parseEffectSentence,
   parseExileReturnAtNextEndStepBlock,
+  parseExileWithTimeCountersBlock,
   parseKeywordLine,
   parseExileFaceDownPlayableBlock,
   parseLookAtTopBlock,
@@ -3393,6 +3394,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let foretellCost: ParsedManaCost | undefined;
   let suspend: { timeCounters: number; cost: ParsedManaCost } | undefined;
   let dredge: number | undefined;
+  let madness: ParsedManaCost | undefined;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let doesntUntapDuringUntapStep = false;
@@ -4250,6 +4252,22 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (n !== null && n > 0 && dredge === undefined) {
         dredge = n;
         continue;
+      }
+    }
+    // Madness [cost] (CR 702.35a): a discard replacement (exile it instead) and the trigger that
+    // offers casting it for [cost]; `discardCard` and `madnessCast` apply both.
+    {
+      const m = lower.match(/^madness ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (m !== null && madness === undefined && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (
+          cost.cost !== null &&
+          cost.unsupportedSymbols.length === 0 &&
+          cost.cost.x === undefined
+        ) {
+          madness = cost.cost;
+          continue;
+        }
       }
     }
     // Mobilize N (CR 702.181a): "Whenever this creature attacks, create N tapped and attacking
@@ -5188,6 +5206,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         spellEffects.push({ op: 'counter', target, exileIfCountered: true });
         continue;
       }
+      // Delay: the countered spell is exiled with time counters instead, and gains suspend.
+      const counterSuspend = lower.match(
+        /^counter target spell\. if the spell is countered this way, exile it with (\w+) time counters? on it instead of putting it into its owner's graveyard\. if it doesn't have suspend, it gains suspend$/,
+      );
+      const suspendCounters =
+        counterSuspend === null ? null : parseAmount(counterSuspend[1] as string);
+      if (suspendCounters !== null && suspendCounters > 0) {
+        const target = spellTargets.length;
+        spellTargets.push(counterSpellTarget('spell'));
+        spellEffects.push({ op: 'counter', target, exileWithTimeCounters: suspendCounters });
+        continue;
+      }
       // Syncopate, No More Lies: the same exile replacement on a counter with a tax.
       const counterTaxExile = lower.match(
         /^counter target (noncreature )?spell unless its controller pays (\{[^}]+\})\. if that spell is countered this way, exile it instead of putting it into its owner's graveyard$/,
@@ -5267,6 +5297,33 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (lineLibraryBlock !== null) {
         spellEffects.push(...lineLibraryBlock);
         continue;
+      }
+      // Suspend (the card): two sentences about one exiled card, matched whole.
+      {
+        const suspendTargets: TargetSpec[] = [];
+        const suspendBlock = parseExileWithTimeCountersBlock(
+          lower,
+          (kind, filter, controller, graveyardOwnerScope) => {
+            suspendTargets.push(
+              kind === 'cardInGraveyard'
+                ? graveyardCardTarget(
+                    graveyardOwnerScope ?? 'controller',
+                    filter === undefined ? {} : { filter },
+                  )
+                : {
+                    kind,
+                    ...(filter !== undefined ? { filter } : {}),
+                    ...(controller !== undefined ? { controller } : {}),
+                  },
+            );
+            return spellTargets.length + suspendTargets.length - 1;
+          },
+        );
+        if (suspendBlock !== null) {
+          spellTargets.push(...suspendTargets);
+          spellEffects.push(...suspendBlock);
+          continue;
+        }
       }
       // "Choose a creature type. Destroy all creatures that aren't of the chosen type." (Kindred
       // Dominance): the type is chosen as the spell resolves, and the rest reads it.
@@ -5506,6 +5563,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(foretellCost !== undefined ? { foretellCost } : {}),
       ...(suspend !== undefined ? { suspend } : {}),
       ...(dredge !== undefined ? { dredge } : {}),
+      ...(madness !== undefined ? { madness } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
