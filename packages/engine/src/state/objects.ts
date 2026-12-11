@@ -2785,6 +2785,8 @@ export function queueVanishingSacrifice(
   timeCountersBefore: number,
 ): void {
   if (timeCountersBefore <= 0 || counterCount(perm.counters, 'time') > 0) return;
+  // A face-down permanent has no abilities (CR 708.2), so its printed vanishing does nothing.
+  if (perm.faceDown === true) return;
   const instances = ctx.defs.get(perm.oracleId)?.vanishing ?? 0;
   if (instances <= 0 || computeCharacteristics(ctx, perm).loseAbilities === true) return;
   for (let index = 0; index < instances; index++) {

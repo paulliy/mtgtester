@@ -143,6 +143,30 @@ describe('vanishing', () => {
     expect(ctx.state.battlefield).toContain(knocks);
   });
 
+  it('vanishing-face-down — a face-down permanent has no vanishing, so losing its last time counter does nothing', () => {
+    const ctx = pod('vanishing-face-down');
+    const hermit = spawn(ctx, 'P1', pinned('Deep Forest Hermit'));
+    hermit.faceDown = true;
+    hermit.counters['time'] = 1;
+    const remover = spawn(ctx, 'P2', keywordCreature('Vanishing Test Remover', '', '{1}', '1/1'));
+    pumpStrict(
+      executeAbility(
+        ctx,
+        permanentSource(remover),
+        {
+          kind: 'triggered',
+          targets: [{ kind: 'permanent' }],
+          effects: [{ op: 'removeCounters', target: 0, counter: 'time', count: 1 }],
+          description: 'Remove a time counter',
+        },
+        [hermit.id],
+      ),
+    );
+    expect(ctx.state.pendingTriggers).toHaveLength(0);
+    resolveStack(ctx);
+    expect(ctx.state.battlefield).toContain(hermit);
+  });
+
   it('vanishing-only-with-vanishing — losing the last time counter does not sacrifice a permanent without vanishing', () => {
     const ctx = pod('vanishing-without');
     const other = spawn(ctx, 'P1', keywordCreature('Vanishing Test Plain', '', '{1}', '1/1'));
