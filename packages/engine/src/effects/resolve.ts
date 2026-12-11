@@ -1095,7 +1095,9 @@ export function* drawCards(
     player.cardsDrawnThisTurn += 1;
     player.cardsDrawnThisDrawStep += 1;
     queuePlayerTriggersForEvent(ctx, 'drawsCard', player.id);
-    if (player.cardsDrawnThisTurn === 1) yield* offerMiracleReveal(ctx, player, drawn);
+    // Opening-hand draws (turn 0) happen before any turn, so none is a turn's first draw.
+    if (player.cardsDrawnThisTurn === 1 && ctx.state.turnNumber > 0)
+      yield* offerMiracleReveal(ctx, player, drawn);
   }
   return drawnCount;
 }

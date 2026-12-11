@@ -2783,7 +2783,9 @@ export function queueVanishingSacrifice(
   if (perm.faceDown === true) return;
   const instances = ctx.defs.get(perm.oracleId)?.vanishing ?? 0;
   if (instances <= 0 || computeCharacteristics(ctx, perm).loseAbilities === true) return;
-  for (let index = 0; index < instances; index++) {
+  // Each instance triggers, and trigger multipliers (Roaming Throne) copy each.
+  const copies = instances * (1 + additionalTypedTriggerCopies(ctx, perm));
+  for (let index = 0; index < copies; index++) {
     ctx.state.pendingTriggers.push({
       controllerId: perm.controllerId,
       sourceCardId: perm.cardId,

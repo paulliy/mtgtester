@@ -35,6 +35,11 @@ const pinned = (name: string): OracleCard => {
   return entry.card;
 };
 const fourKnocks = pinned('Four Knocks');
+const roamingThrone = (
+  JSON.parse(
+    readFileSync(new URL('./fixtures/coverage-pr10-oracle.json', import.meta.url), 'utf8'),
+  ) as { cards: { card: OracleCard }[] }
+).cards.find((entry) => entry.card.name === 'Roaming Throne')!.card;
 
 function pod(seed: string): GameContext {
   const basic = () =>
@@ -165,6 +170,31 @@ describe('vanishing', () => {
     expect(ctx.state.pendingTriggers).toHaveLength(0);
     resolveStack(ctx);
     expect(ctx.state.battlefield).toContain(hermit);
+  });
+
+  it("vanishing-trigger-copies — Roaming Throne naming Elf makes the Hermit's sacrifice trigger twice", () => {
+    const ctx = pod('vanishing-throne');
+    const throne = spawn(ctx, 'P1', roamingThrone);
+    throne.chosenOption = 'Elf';
+    const hermit = spawn(ctx, 'P1', pinned('Deep Forest Hermit'));
+    hermit.counters['time'] = 1;
+    const remover = spawn(ctx, 'P2', keywordCreature('Vanishing Test Remover', '', '{1}', '1/1'));
+    pumpStrict(
+      executeAbility(
+        ctx,
+        permanentSource(remover),
+        {
+          kind: 'triggered',
+          targets: [{ kind: 'permanent' }],
+          effects: [{ op: 'removeCounters', target: 0, counter: 'time', count: 1 }],
+          description: 'Remove a time counter',
+        },
+        [hermit.id],
+      ),
+    );
+    expect(
+      ctx.state.pendingTriggers.filter((trigger) => trigger.sourceObjectId === hermit.id),
+    ).toHaveLength(2);
   });
 
   it('vanishing-only-with-vanishing — losing the last time counter does not sacrifice a permanent without vanishing', () => {

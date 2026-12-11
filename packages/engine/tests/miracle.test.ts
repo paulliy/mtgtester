@@ -16,9 +16,19 @@ import { addMana } from '../src/mana/pool';
 import { priorityCheckpoint } from '../src/sba/sba';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { createGame } from '../src/state/game';
+import { runOpeningHands } from '../src/turn/mulligan';
 import { playerById } from '../src/state/objects';
 import type { EngineCardObject, GameContext } from '../src/state/types';
-import { conjure, copies, gameConfig, keywordCreature, oracle, pump, spawn } from './fixtures';
+import {
+  conjure,
+  copies,
+  gameConfig,
+  keywordCreature,
+  oracle,
+  pick,
+  pump,
+  spawn,
+} from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/miracle-oracle.json', import.meta.url), 'utf8'),
@@ -99,6 +109,26 @@ describe('miracle', () => {
     expect(playerById(ctx, 'P2').hand.some((card) => card.cardId === bear.cardId)).toBe(true);
     expect(p1(ctx).graveyard.some((card) => card.cardId === tide.cardId)).toBe(true);
     expect(p1(ctx).manaEntries).toHaveLength(0);
+  });
+
+  it("miracle-not-opening-hand — drawing the opening hand is not a turn's first draw", () => {
+    const ctx = pod('miracle-opening-hand');
+    ctx.state.turnNumber = 0;
+    // The opening hand shuffles the library first, so make the miracle card the only card.
+    p1(ctx).library = [];
+    const tide = conjure(ctx, 'P1', devastationTide, 'library');
+    const seen: PendingDecision[] = [];
+    pump(
+      runOpeningHands(ctx),
+      (decision) => {
+        seen.push(decision);
+        return decision.decisionType === 'mulligan' ? pick(decision, 'Keep') : undefined;
+      },
+      { strict: true },
+    );
+    expect(inHand(ctx, tide)).toBe(true);
+    expect(seen.some((decision) => /miracle/i.test(decision.prompt))).toBe(false);
+    expect(ctx.state.pendingTriggers).toHaveLength(0);
   });
 
   it('miracle-not-first-draw — a miracle card that is not the first draw of the turn is not offered', () => {
