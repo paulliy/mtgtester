@@ -34,6 +34,7 @@ import { targetingSourceFields } from '../targets/context';
 import { expandPerPlayerTargets } from '../targets/per-player';
 import { breakYieldsForStop } from '../turn/stops';
 import {
+  noteCrime,
   replaceDestruction,
   umbraArmorAurasOf,
   controlledBy,
@@ -1120,6 +1121,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
   ];
   queueWardTriggers(ctx, trigger.controllerId, id, allTargets);
   queueBecomesTargetedTriggers(ctx, trigger.controllerId, allTargets, 'ability');
+  noteCrime(ctx, trigger.controllerId, allTargets);
   emit(ctx, 'triggerOnStack', { source: trigger.sourceName, description }, trigger.controllerId);
   debug(ctx, 'stack', `trigger on stack: ${trigger.sourceName} — ${description}`);
 }

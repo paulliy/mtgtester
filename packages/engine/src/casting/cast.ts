@@ -38,6 +38,7 @@ import {
   faceDownSpellOracleId,
   queueCastTriggers,
   queueKeywordCastTriggers,
+  noteCrime,
   queueTriggersForEvent,
   recordCardLeftGraveyard,
   removeFromCurrentZone,
@@ -1278,6 +1279,9 @@ function* proposeCast(
   debug(ctx, 'stack', `${player.id} casts ${obj.name}${tax > 0 ? ` (tax {${tax}})` : ''}`, {
     targets,
   });
+  // A crime is committed as the spell becomes cast (CR 700.13, 601.2i): after its costs are
+  // paid, so a crime payoff sacrificed to pay them does not see it.
+  noteCrime(ctx, player.id, allTargets);
   // "Whenever you cast a Dragon spell" fires now, with the spell already on the stack below
   // it (CR 603.3b), so the trigger resolves first.
   queueCastTriggers(ctx, spellEntry);

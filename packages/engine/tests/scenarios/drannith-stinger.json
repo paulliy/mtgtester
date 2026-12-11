@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Drannith Stinger",
+  "supportCards": [
+    {
+      "name": "Scenario Cycler",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{5}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": "Cycling {1} ({1}, Discard this card: Draw a card.)"
+    },
+    {
+      "name": "Scenario Rummage",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Draw a card, then discard a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "drannith-stinger-cycle-another",
+      "title": "Drannith Stinger: cycling another card deals 1 damage to each opponent",
+      "clauses": [1],
+      "instructions": ["Cycle Scenario Cycler from your hand."],
+      "expectedOutcome": "Each opponent loses 1 life (39); you stay at 40.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Cycler"],
+          "battlefield": ["Mountain", "Drannith Stinger"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/Scenario Cycler/" }],
+      "expect": [
+        { "life": { "player": "P2", "equals": 39 } },
+        { "life": { "player": "P3", "equals": 39 } },
+        { "life": { "player": "P4", "equals": 39 } },
+        { "life": { "player": "P1", "equals": 40 } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Cycler"] } }
+      ]
+    },
+    {
+      "id": "drannith-stinger-discard-is-not-cycling",
+      "title": "Drannith Stinger: discarding a card to an effect is not cycling it",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rummage and discard Scenario Cycler."],
+      "expectedOutcome": "Scenario Cycler is discarded, but no opponent loses life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rummage", "Scenario Cycler"],
+          "battlefield": ["Mountain", "Drannith Stinger"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Rummage/" },
+        { "player": "P1", "choose": "/Scenario Cycler/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Cycler"] } },
+        { "life": { "player": "P2", "equals": 40 } }
+      ]
+    }
+  ]
+}

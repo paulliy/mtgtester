@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Desolation Twin",
+  "supportCards": [
+    {
+      "name": "Scenario Negate",
+      "typeLine": "Instant",
+      "manaCost": "{1}{U}",
+      "oracleText": "Counter target spell."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "desolation-twin-cast-trigger",
+      "title": "Desolation Twin: casting it creates a 10/10 Eldrazi, then it resolves",
+      "clauses": [1],
+      "instructions": ["Cast Desolation Twin."],
+      "expectedOutcome": "You control an Eldrazi token from the cast trigger and Desolation Twin itself.",
+      "seats": {
+        "P1": {
+          "hand": ["Desolation Twin"],
+          "battlefield": [
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Desolation Twin/" }],
+      "expect": [
+        {
+          "zone": { "player": "P1", "zone": "battlefield", "has": ["Desolation Twin", "Eldrazi"] }
+        },
+        { "stats": { "card": "Eldrazi", "power": 10, "toughness": 10 } }
+      ]
+    },
+    {
+      "id": "desolation-twin-countered-keeps-token",
+      "title": "Desolation Twin: the cast trigger's token stays even if the spell is countered",
+      "clauses": [1],
+      "instructions": [
+        "Cast Desolation Twin, let its cast trigger resolve, then counter the Twin with Scenario Negate."
+      ],
+      "expectedOutcome": "The Eldrazi token is on the battlefield and Desolation Twin is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Desolation Twin", "Scenario Negate"],
+          "battlefield": [
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Desolation Twin/" },
+        { "player": "P1", "choose": "/^Cast Scenario Negate/", "targets": ["Desolation Twin"] }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Eldrazi"],
+            "lacks": ["Desolation Twin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Desolation Twin", "Scenario Negate"]
+          }
+        }
+      ]
+    }
+  ]
+}

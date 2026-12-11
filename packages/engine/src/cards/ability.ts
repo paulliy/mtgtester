@@ -2627,7 +2627,16 @@ export type ObjectTriggerWhen =
 
 /** The event half of a `TriggerSpec`, without the intervening-if clause. */
 export type TriggerHead =
-  | { when: 'discardsCard'; player: 'you' | 'each' | 'opponent'; filter?: Selector }
+  | {
+      when: 'discardsCard';
+      player: 'you' | 'each' | 'opponent';
+      filter?: Selector;
+      /**
+       * Only a discard that pays a cycling cost ("whenever you cycle a card", CR 702.29c). With a
+       * `self` filter the card's own trigger fires from the zone it was discarded to.
+       */
+      cycled?: true;
+    }
   | {
       when: ObjectTriggerWhen;
       subject: TriggerSubject;
@@ -2768,6 +2777,12 @@ export type TriggerHead =
   | { when: 'secondMainPhase'; player: 'you' | 'each' }
   /** "Whenever you gain life" (Dawn of Hope) — player-scoped, like the step triggers above. */
   | { when: 'gainsLife'; player: 'you' | 'each' | 'opponent' }
+  /**
+   * "Whenever you commit a crime" (CR 700.13): you cast a spell, activate an ability, or put a
+   * triggered ability on the stack that targets an opponent, anything an opponent controls, or a
+   * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
+   */
+  | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
   /**
    * "Whenever you lose life" (CR 119.3): queued once per life-loss event, damage included, with
    * the amount actually lost. `firstTimeEachTurn`: "for the first time each turn" (Intermediate

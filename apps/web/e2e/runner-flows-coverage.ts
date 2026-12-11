@@ -18,7 +18,8 @@ type Helpers = {
  * toughness, a creature type chosen as a spell resolves, conditional and target-dependent self
  * cost reductions, party counts, compound reducer filters, an ability's own activation discount,
  * combat damage to a player or planeswalker, counters that put the spell on the library, targeted
- * extra turns, every player's wheel, "discard two unless you discard an artifact", and area fogs).
+ * extra turns, every player's wheel, "discard two unless you discard an artifact", area fogs,
+ * cycling triggers, "cycle or discard", crimes, and "when you cast this spell").
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -333,7 +334,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   /** Hold priority over `first` on the stack and cast `counter` at it. */
   async function counterOnStack(page: Page, counter: string, first: string): Promise<void> {
     const onStack = page.locator('.stack li', { hasText: first });
-    await passUntil(page, onStack);
+    await passUntil(page, onStack.first());
     const card = hand(page, counter);
     await passUntil(page, card.and(actionable(page)));
     await card.click();
@@ -360,6 +361,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await confirmButton(page).click();
   }
 
+  /** Cycle the hand card `name` (its Cycling row when it offers several), confirming if asked. */
+  async function cycleCard(page: Page, name: string): Promise<void> {
+    await startCastMode(page, name, /cycling|draw a card/i);
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** The action-log lines whose text matches `text`. */
+  const logLines = (page: Page, text: RegExp): Locator =>
+    page.locator('.log .line .text').filter({ hasText: text });
+
   /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
   async function settled(page: Page): Promise<void> {
     await expect(
@@ -368,6 +380,102 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   }
 
   return {
+    'titanoth-rex-cycle-trample-counter': async (page) => {
+      await cycleCard(page, 'Titanoth Rex');
+      const counters = permanent(page, 'P1', 'Scenario Bear').locator('.counters');
+      await passStackUntil(page, counters);
+      await expect(counters).toContainText(/trample/i);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Titanoth Rex')).toHaveCount(1);
+    },
+    'titanoth-rex-cast-no-trigger': async (page) => {
+      await cast(page, 'Titanoth Rex', /Titanoth Rex[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Titanoth Rex'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+    },
+    'drannith-stinger-cycle-another': async (page) => {
+      await cycleCard(page, 'Scenario Cycler');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(life(page, 'P3')).toHaveText('39');
+      await expect(life(page, 'P4')).toHaveText('39');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Cycler')).toHaveCount(1);
+    },
+    'drannith-stinger-discard-is-not-cycling': async (page) => {
+      await startCast(page, 'Scenario Rummage');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const discard = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: /Scenario Cycler/ })
+        .or(cardChoice(page, 'Scenario Cycler', 'Discard'))
+        .first();
+      await passStackUntil(page, discard);
+      await discard.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cycler'));
+      await settled(page);
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'curator-of-mysteries-cycle-scry-once': async (page) => {
+      await cycleCard(page, 'Scenario Cycler');
+      const keep = page.getByRole('button', { name: /on top/ }).first();
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cycler'));
+      await settled(page);
+      await expect(page.getByRole('button', { name: /on top/ })).toHaveCount(0);
+      await expect(logLines(page, /^scries 1$/)).toHaveCount(1);
+    },
+    'curator-of-mysteries-discard-scry': async (page) => {
+      await startCast(page, 'Scenario Rummage');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const discard = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: /Scenario Cycler/ })
+        .or(cardChoice(page, 'Scenario Cycler', 'Discard'))
+        .first();
+      await passStackUntil(page, discard);
+      await discard.click();
+      const keep = page.getByRole('button', { name: /on top/ }).first();
+      await passStackUntil(page, keep);
+      await keep.click();
+      await settled(page);
+      await expect(logLines(page, /^scries 1$/)).toHaveCount(1);
+    },
+    'raven-of-fell-omens-crime-once': async (page) => {
+      await castAtSeat(page, 'Scenario Shock', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(life(page, 'P1')).toHaveText('41');
+      await castAtSeat(page, 'Scenario Jolt', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await settled(page);
+      await expect(life(page, 'P1')).toHaveText('41');
+      await expect(life(page, 'P3')).toHaveText('39');
+      await expect(logLines(page, /commits a crime/)).toHaveCount(2);
+    },
+    'raven-of-fell-omens-own-target-no-crime': async (page) => {
+      await castAt(page, 'Scenario Shock', ['P1', 'Scenario Bear'], /Scenario Shock[^]*resolves/);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await settled(page);
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(logLines(page, /commits a crime/)).toHaveCount(0);
+    },
+    'desolation-twin-cast-trigger': async (page) => {
+      await startCast(page, 'Desolation Twin');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Desolation Twin'));
+      await expect(permanent(page, 'P1', 'Eldrazi')).toHaveCount(1);
+    },
+    'desolation-twin-countered-keeps-token': async (page) => {
+      await startCast(page, 'Desolation Twin');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      // Passing once resolves the cast trigger, which is above the spell.
+      await passUntil(page, permanent(page, 'P1', 'Eldrazi'));
+      await counterOnStack(page, 'Scenario Negate', 'Desolation Twin');
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Desolation Twin'));
+      await expect(permanent(page, 'P1', 'Eldrazi')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Desolation Twin')).toHaveCount(0);
+    },
     'memory-lapse-top-of-library': async (page) => {
       await startCast(page, 'Scenario Insight');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();

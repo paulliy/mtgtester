@@ -7,7 +7,7 @@
     "docs/reviews/card-compiler-trial-01",
     "docs/reviews/card-compiler-trial-02"
   ],
-  "multiFeatureCards": 6,
+  "multiFeatureCards": 5,
   "clearedFeatures": [
     "Blocker restriction by creature selector"
   ],
@@ -16,11 +16,11 @@
       "rank": 1,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
-      "cards": 8,
-      "weightedCards": 7.5,
-      "weightedDecks": 788231,
-      "slotShare": 0.00093755,
-      "xmageKnown": 3,
+      "cards": 7,
+      "weightedCards": 7,
+      "weightedDecks": 782498,
+      "slotShare": 0.00093074,
+      "xmageKnown": 2,
       "members": [
         {
           "name": "The Reaver Cleaver",
@@ -69,15 +69,6 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "The schema's leavesBattlefield trigger can only be narrowed to graveyard or exile destinations (leavesTo), so it cannot express 'leaves the battlefield without dying' (any destination other than the graveyard)."
-        },
-        {
-          "name": "Splendor Mare",
-          "rank": 10389,
-          "decks": 11465,
-          "weight": 0.5,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No trigger event exists for cycling a card, and a discard trigger cannot fire from the hand, so \"when you cycle this card\" cannot be stated; the lifelink counter also has no keyword effect."
         },
         {
           "name": "Toxin Sliver",
@@ -1558,50 +1549,6 @@
     },
     {
       "rank": 37,
-      "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
-      "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 43837,
-      "slotShare": 0.00005214,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Hardbristle Bandit",
-          "rank": 8095,
-          "decks": 17024,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no trigger for committing a crime, so the 'whenever you commit a crime' untap cannot be said."
-        },
-        {
-          "name": "Fates' Reversal",
-          "rank": 11749,
-          "decks": 9149,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no Venture into the dungeon effect (no venture op exists), so the second sentence cannot be expressed."
-        },
-        {
-          "name": "Breaking of the Fellowship",
-          "rank": 11781,
-          "decks": 9095,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'The Ring tempts you' has no schema form, and 'another target creature that player controls' cannot tie a second target slot to the first target's controller."
-        },
-        {
-          "name": "Agrus Kos, Spirit of Justice",
-          "rank": 12145,
-          "decks": 8569,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
-        }
-      ]
-    },
-    {
-      "rank": 38,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1629,7 +1576,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 2,
@@ -1657,7 +1604,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 3,
@@ -1694,7 +1641,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Incubate",
       "description": "Add an incubate effect creating an Incubator token with X +1/+1 counters and its {2} transform into a 0/0 artifact creature.",
       "cards": 3,
@@ -1730,7 +1677,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1758,7 +1705,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1782,6 +1729,42 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
+      "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 26813,
+      "slotShare": 0.00003189,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Fates' Reversal",
+          "rank": 11749,
+          "decks": 9149,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no Venture into the dungeon effect (no venture op exists), so the second sentence cannot be expressed."
+        },
+        {
+          "name": "Breaking of the Fellowship",
+          "rank": 11781,
+          "decks": 9095,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'The Ring tempts you' has no schema form, and 'another target creature that player controls' cannot tie a second target slot to the first target's controller."
+        },
+        {
+          "name": "Agrus Kos, Spirit of Justice",
+          "rank": 12145,
+          "decks": 8569,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
         }
       ]
     },
@@ -2243,6 +2226,10 @@
       "by": "modeled"
     },
     {
+      "name": "Hardbristle Bandit",
+      "by": "modeled"
+    },
+    {
       "name": "Lab Rats",
       "by": "modeled"
     },
@@ -2272,6 +2259,10 @@
     },
     {
       "name": "Scurry Oak",
+      "by": "modeled"
+    },
+    {
+      "name": "Splendor Mare",
       "by": "modeled"
     },
     {

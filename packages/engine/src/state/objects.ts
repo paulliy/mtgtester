@@ -2653,7 +2653,7 @@ export function* discardCard(
   ctx: GameContext,
   card: EngineCardObject,
   playerId: PlayerId,
-  cause: 'effect' | 'cost' | 'cleanup' = 'effect',
+  cause: 'effect' | 'cost' | 'cyclingCost' | 'cleanup' = 'effect',
 ): GameGen<boolean> {
   if (!ctx.state.players.find((player) => player.id === playerId)?.hand.includes(card))
     throw new Error("discard requires a card in that player's hand");
@@ -2688,6 +2688,7 @@ export function* discardCard(
     for (const ability of triggersOf(ctx, source)) {
       const spec = ability.trigger;
       if (spec?.when !== 'discardsCard') continue;
+      if (spec.cycled === true && cause !== 'cyclingCost') continue;
       if (spec.player === 'you' && playerId !== source.controllerId) continue;
       if (spec.player === 'opponent' && playerId === source.controllerId) continue;
       const from: SelectorSource = {
@@ -2746,6 +2747,25 @@ export function* discardCard(
     for (const trigger of ctx.state.pendingTriggers) {
       if (trigger.scope?.eventObjectId === card.id)
         trigger.scope.eventObjectDestinationId = discarded.id;
+    }
+  }
+  // "When you cycle this card" (CR 702.29c) triggers from whatever zone the card went to.
+  if (cause === 'cyclingCost' && discarded !== null) {
+    const def = ctx.defs.get(card.oracleId);
+    for (const ability of def?.triggers ?? []) {
+      const spec = ability.trigger;
+      if (spec?.when !== 'discardsCard' || spec.cycled !== true || spec.filter?.kind !== 'self')
+        continue;
+      ctx.state.pendingTriggers.push({
+        controllerId: playerId,
+        sourceCardId: discarded.cardId,
+        sourceObjectId: discarded.id,
+        sourceOracleId: card.oracleId,
+        sourceName: card.name,
+        ability,
+        triggerObjectCardId: discarded.cardId,
+        scope: { eventPlayerId: playerId, eventObjectId: discarded.id },
+      });
     }
   }
   if (madness !== undefined && discarded !== null && discarded.zone === 'exile') {
@@ -3681,6 +3701,33 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     }
   });
 
+  // "When you cast this spell" (Desolation Twin): the spell's own ability triggers from the stack
+  // (CR 603.2, 112.6) under its caster's control, before the spell resolves.
+  for (const ability of def.triggers) {
+    const spec = ability.trigger;
+    if (spec?.when !== 'castsSpell' || spec.filter?.kind !== 'self') continue;
+    const from: SelectorSource = {
+      cardId: spell.sourceCardId,
+      objectId: spell.id,
+      controllerId: spell.controllerId,
+      eventPlayerId: spell.controllerId,
+    };
+    if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
+    ctx.state.pendingTriggers.push({
+      controllerId: spell.controllerId,
+      sourceCardId: spell.sourceCardId,
+      sourceOracleId: spell.sourceOracleId,
+      sourceName: def.name,
+      ability: bindCastSpell(ctx, ability, spell),
+      scope: {
+        spellManaValue: manaValue,
+        spellColorCount: candidate.colors.length,
+        eventPlayerId: spell.controllerId,
+      },
+    });
+    debug(ctx, 'stack', `self cast trigger queued: ${spell.description}`);
+  }
+
   // Delayed cast triggers (Galvanic Iteration's "when you next cast an instant or sorcery spell
   // this turn"): only the controller's own matching spells, and a `once` trigger fires once.
   const firedCastDelayed = new Set<string>();
@@ -4485,6 +4532,33 @@ function bindActivatedAbility(
   };
 }
 
+/**
+ * "Commit a crime" (CR 700.13): `playerId` cast a spell, activated an ability, or put a triggered
+ * ability on the stack whose targets include an opponent, a permanent, spell or ability an
+ * opponent controls, or a card in an opponent's graveyard. Once per spell or ability, however
+ * many of its targets qualify. A copy is not cast or put there this way, so it commits none.
+ */
+export function noteCrime(
+  ctx: GameContext,
+  playerId: PlayerId,
+  targets: readonly ObjectId[],
+): void {
+  if (targets.length === 0) return;
+  const opponents = new Set(opponentsOf(ctx, playerId).map((opponent) => opponent.id));
+  const crime = targets.some(
+    (id) =>
+      opponents.has(id as PlayerId) ||
+      ctx.state.battlefield.some((perm) => perm.id === id && opponents.has(perm.controllerId)) ||
+      ctx.state.stack.some((entry) => entry.id === id && opponents.has(entry.controllerId)) ||
+      ctx.state.players.some(
+        (player) => opponents.has(player.id) && player.graveyard.some((card) => card.id === id),
+      ),
+  );
+  if (!crime) return;
+  emit(ctx, 'crime', { player: playerId }, playerId);
+  queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
+}
+
 export function queuePlayerTriggersForEvent(
   ctx: GameContext,
   when:
@@ -4493,7 +4567,8 @@ export function queuePlayerTriggersForEvent(
     | 'drawsCard'
     | 'foretells'
     | 'damagePreventedToPlayer'
-    | 'playerDealtDamage',
+    | 'playerDealtDamage'
+    | 'commitsCrime',
   playerId: PlayerId,
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */
@@ -4543,6 +4618,12 @@ export function queuePlayerTriggersForEvent(
         };
         if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, source))
           continue;
+        // "This ability triggers only once each turn" (Hardbristle Bandit), per object.
+        if (spec.when === 'commitsCrime' && spec.oncePerTurn === true) {
+          const index = triggersOf(ctx, perm).indexOf(ability);
+          if (perm.triggeredOnceThisTurn?.includes(index) === true) continue;
+          perm.triggeredOnceThisTurn = [...(perm.triggeredOnceThisTurn ?? []), index];
+        }
         const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
         for (let copy = 0; copy < copies; copy++) {
           ctx.state.pendingTriggers.push({

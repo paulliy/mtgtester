@@ -148,6 +148,10 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const drawExceptFirst = firstLine.match(DRAW_EXCEPT_FIRST_TRIGGER_HEAD_RE);
   const draw = firstLine.match(DRAW_TRIGGER_HEAD_RE);
   const foretell = firstLine.match(FORETELL_TRIGGER_HEAD_RE);
+  // "When you cast this spell" (Desolation Twin): its own cast, from the stack.
+  const castSelf = firstLine.match(/^when you cast (?:this spell|~), (.*)$/);
+  // "Whenever you commit a crime" (CR 700.13).
+  const crime = firstLine.match(/^whenever you commit a crime, (.*)$/);
   // "Whenever you gain life" (Ajani's Pridemate) / "Whenever an opponent loses life" (Exquisite
   // Blood): one event per life gain or loss, with the amount (CR 119.9, 119.10).
   const lifeChange = firstLine.match(
@@ -368,6 +372,12 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   } else if (foretell !== null) {
     heads = [{ when: 'foretells', player: 'you' }];
     body = foretell[1] as string;
+  } else if (castSelf !== null) {
+    heads = [{ when: 'castsSpell', caster: 'you', filter: { kind: 'self' } }];
+    body = castSelf[1] as string;
+  } else if (crime !== null) {
+    heads = [{ when: 'commitsCrime', player: 'you' }];
+    body = crime[1] as string;
   } else if (drawCount !== null || draw !== null) {
     const match = drawCount ?? draw;
     if (match === null) return null;
@@ -594,13 +604,49 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
       body: attack[1] as string,
       ...none,
     };
-  // "Whenever you discard a card" / "an opponent discards a creature card".
-  const discard = firstLine.match(
-    /^whenever (you|a player|an opponent) discards? an? (?:(.+?) )?card, (.*)$/,
+  // Cycling triggers (CR 702.29c): "when you cycle this card" fires from the zone the card went
+  // to; "whenever you cycle another card" / "whenever a player cycles a card" from the battlefield.
+  // "Cycle or discard" triggers once per cycled card (CR 702.29d), so it is the discard trigger.
+  const cycleSelf = firstLine.match(/^when you cycle (?:this card|~), (.*)$/);
+  if (cycleSelf !== null)
+    return {
+      heads: [{ when: 'discardsCard', player: 'you', filter: { kind: 'self' }, cycled: true }],
+      body: cycleSelf[1] as string,
+      ...none,
+    };
+  const cycleAny = firstLine.match(
+    /^whenever (you|a player|an opponent) cycles? (a|another) card, (.*)$/,
   );
+  if (cycleAny !== null)
+    return {
+      heads: [
+        {
+          when: 'discardsCard',
+          player: cycleAny[1] === 'you' ? 'you' : cycleAny[1] === 'a player' ? 'each' : 'opponent',
+          ...(cycleAny[2] === 'another' ? { filter: { kind: 'other' as const } } : {}),
+          cycled: true,
+        },
+      ],
+      body: cycleAny[3] as string,
+      ...none,
+    };
+  // "Whenever you discard a card" / "an opponent discards a creature card" / "whenever you cycle
+  // or discard another card".
+  const discard = firstLine
+    .replace(/^whenever you cycle or discard (an?|another) /, 'whenever you discard $1 ')
+    .match(
+      /^whenever (you|a player|an opponent) discards? (?:an?|(another)) (?:(.+?) )?card, (.*)$/,
+    );
   if (discard !== null) {
-    const filter = discard[2] === undefined ? undefined : parseCardFilterPhrase(discard[2], card);
-    if (discard[2] !== undefined && filter === null) return null;
+    const typed = discard[3] === undefined ? undefined : parseCardFilterPhrase(discard[3], card);
+    if (discard[3] !== undefined && typed === null) return null;
+    const other = discard[2] === undefined ? undefined : { kind: 'other' as const };
+    const filter =
+      typed === undefined || typed === null
+        ? other
+        : other === undefined
+          ? typed
+          : allOf(other, typed);
     const player =
       discard[1] === 'you' ? 'you' : discard[1] === 'an opponent' ? 'opponent' : 'each';
     return {
@@ -611,7 +657,7 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
           ...(filter !== undefined && filter !== null ? { filter } : {}),
         },
       ],
-      body: discard[3] as string,
+      body: discard[4] as string,
       ...none,
     };
   }

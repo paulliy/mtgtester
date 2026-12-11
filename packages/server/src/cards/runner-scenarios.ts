@@ -741,6 +741,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'curator-of-mysteries.json',
+    file: scenarioFile(
+      'curator-of-mysteries.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/curator-of-mysteries.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cursed-totem.json',
     file: scenarioFile(
       'cursed-totem.json',
@@ -829,6 +842,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/denethor-ruling-steward.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'desolation-twin.json',
+    file: scenarioFile(
+      'desolation-twin.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/desolation-twin.json',
           import.meta.url,
         ),
         'utf8',
@@ -943,6 +969,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'draconic-lore.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/draconic-lore.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'drannith-stinger.json',
+    file: scenarioFile(
+      'drannith-stinger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/drannith-stinger.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2415,6 +2454,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'raven-of-fell-omens.json',
+    file: scenarioFile(
+      'raven-of-fell-omens.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/raven-of-fell-omens.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'razortrap-gorge.json',
     file: scenarioFile(
       'razortrap-gorge.json',
@@ -3198,6 +3250,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'timetwister.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/timetwister.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'titanoth-rex.json',
+    file: scenarioFile(
+      'titanoth-rex.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/titanoth-rex.json', import.meta.url),
         'utf8',
       ),
     ),
