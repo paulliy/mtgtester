@@ -24802,6 +24802,208 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "cb0e1afa-fd9e-4bf9-bcb1-6e8110d6e2ff": {
+      "name": "Cloudfin Raptor",
+      "oracleSha256": "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)",
+          "implementation": [
+            "evolve: a trigger on another creature you control entering, with an intervening-if (checked on trigger and on resolution) that it has greater power or toughness; puts a +1/+1 counter on this creature (CR 702.100)"
+          ],
+          "engineTestIds": [
+            "cards/cloudfin-raptor.test.ts::cloudfin-raptor-cast-then-evolves",
+            "cards/cloudfin-raptor.test.ts::cloudfin-raptor-evolves",
+            "cards/cloudfin-raptor.test.ts::cloudfin-raptor-not-bigger"
+          ],
+          "viewerScenarioIds": [
+            "cloudfin-raptor-cast-then-evolves",
+            "cloudfin-raptor-evolves",
+            "cloudfin-raptor-not-bigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c27136a-bf9d-4f42-9c37-abe347fad1bb": {
+      "name": "Weaponcraft Enthusiast",
+      "oracleSha256": "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)",
+          "implementation": [
+            "fabricate 2: an enters trigger; if this permanent is still on the battlefield its controller chooses two +1/+1 counters on it or two 1/1 Servo tokens, otherwise the Servos (CR 702.123)"
+          ],
+          "engineTestIds": [
+            "cards/weaponcraft-enthusiast.test.ts::weaponcraft-enthusiast-fabricate-counters",
+            "cards/weaponcraft-enthusiast.test.ts::weaponcraft-enthusiast-fabricate-servos"
+          ],
+          "viewerScenarioIds": [
+            "weaponcraft-enthusiast-fabricate-counters",
+            "weaponcraft-enthusiast-fabricate-servos"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f": {
+      "name": "Sire of Seven Deaths",
+      "oracleSha256": "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach, first strike",
+          "implementation": ["keywords: reach, first strike"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Vigilance, menace",
+          "implementation": ["keywords: vigilance, menace"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Trample, lifelink",
+          "implementation": ["keywords: trample, lifelink"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Ward—Pay 7 life.",
+          "implementation": [
+            "ward with a life cost: an opponent's spell or ability targeting it is countered unless that player pays 7 life (CR 702.21a, CR 119.4)"
+          ],
+          "engineTestIds": [
+            "cards/sire-of-seven-deaths.test.ts::sire-of-seven-deaths-cast-then-ward",
+            "cards/sire-of-seven-deaths.test.ts::sire-of-seven-deaths-ward-paid",
+            "cards/sire-of-seven-deaths.test.ts::sire-of-seven-deaths-ward-declined"
+          ],
+          "viewerScenarioIds": [
+            "sire-of-seven-deaths-cast-then-ward",
+            "sire-of-seven-deaths-ward-paid",
+            "sire-of-seven-deaths-ward-declined"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c0a4f47c-c7f9-4b95-aa1b-30580e4cf030": {
+      "name": "Umbra Mystic",
+      "oracleSha256": "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Auras attached to permanents you control have umbra armor. (If an enchanted permanent you control would be destroyed, instead remove all damage from it and destroy an Aura attached to it.)",
+          "implementation": [
+            "rule static: Auras attached to permanents you control have umbra armor (CR 702.89)"
+          ],
+          "engineTestIds": [
+            "cards/umbra-mystic.test.ts::umbra-mystic-cast-then-saves",
+            "cards/umbra-mystic.test.ts::umbra-mystic-aura-saves-creature",
+            "cards/umbra-mystic.test.ts::umbra-mystic-opponents-creature"
+          ],
+          "viewerScenarioIds": [
+            "umbra-mystic-cast-then-saves",
+            "umbra-mystic-aura-saves-creature",
+            "umbra-mystic-opponents-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b2223f1c-e607-43e0-86dd-5e3225330066": {
+      "name": "Worm Harvest",
+      "oracleSha256": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.",
+          "implementation": [
+            "spell: create a 1/1 Worm token for each land card in your graveyard, counted on resolution"
+          ],
+          "engineTestIds": ["cards/worm-harvest.test.ts::worm-harvest-retrace"],
+          "viewerScenarioIds": ["worm-harvest-retrace"]
+        },
+        {
+          "oracleText": "Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+          "implementation": [
+            "retrace: a graveyard alternative cast that pays the mana cost plus a discard of a land card (CR 702.81)"
+          ],
+          "engineTestIds": [
+            "cards/worm-harvest.test.ts::worm-harvest-retrace",
+            "cards/worm-harvest.test.ts::worm-harvest-no-land-no-retrace"
+          ],
+          "viewerScenarioIds": ["worm-harvest-retrace", "worm-harvest-no-land-no-retrace"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4245ee98-2d4c-49d1-8d07-80760cae2bf9": {
+      "name": "Devastation Tide",
+      "oracleSha256": "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return all nonland permanents to their owners' hands.",
+          "implementation": ["spell: bounce each nonland permanent to its owner's hand"],
+          "engineTestIds": ["cards/devastation-tide.test.ts::devastation-tide-miracle-cast"],
+          "viewerScenarioIds": ["devastation-tide-miracle-cast"]
+        },
+        {
+          "oracleText": "Miracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+          "implementation": [
+            "miracle {1}{U}: when it is the first card its owner draws this turn, they may reveal it; the trigger offers a cast that pays the miracle cost (CR 702.94)"
+          ],
+          "engineTestIds": [
+            "cards/devastation-tide.test.ts::devastation-tide-miracle-cast",
+            "cards/devastation-tide.test.ts::devastation-tide-not-revealed"
+          ],
+          "viewerScenarioIds": ["devastation-tide-miracle-cast", "devastation-tide-not-revealed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "64fe83b1-5aae-4433-82c3-a11c8c83137e": {
+      "name": "Four Knocks",
+      "oracleSha256": "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vanishing 4 (This enchantment enters with four time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+          "implementation": [
+            "vanishing 4: enters with four time counters; an upkeep trigger (while it has a time counter) removes one; removing the last time counter by any means triggers its sacrifice (CR 702.63)"
+          ],
+          "engineTestIds": [
+            "cards/four-knocks.test.ts::four-knocks-cast-enters-with-four-counters",
+            "cards/four-knocks.test.ts::four-knocks-last-counter-sacrificed",
+            "cards/four-knocks.test.ts::four-knocks-counts-down"
+          ],
+          "viewerScenarioIds": [
+            "four-knocks-cast-enters-with-four-counters",
+            "four-knocks-last-counter-sacrificed",
+            "four-knocks-counts-down"
+          ]
+        },
+        {
+          "oracleText": "At the beginning of your first main phase, draw a card.",
+          "implementation": [
+            "spell-like trigger at the beginning of your precombat main phase: draw 1"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "bbfb3e4a-b389-4391-8141-13b68c0ef2e0": {
       "name": "Memory Lapse",
       "oracleSha256": "89105211e02754548ad3ca6c8cfbd46c249dd13f2ede05050d02c982cae07b5c",

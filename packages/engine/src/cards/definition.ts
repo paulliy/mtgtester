@@ -301,6 +301,17 @@ export interface CardDefinition {
    */
   madness?: ParsedManaCost;
   /**
+   * Printed "Miracle [cost]" (CR 702.94a): revealed as the first card its owner draws in a turn,
+   * it may be cast for this cost as the miracle trigger resolves. Offered in `drawCards`.
+   */
+  miracle?: ParsedManaCost;
+  /**
+   * Instances of vanishing (CR 702.63a): each makes "when the last time counter is removed from
+   * this permanent, sacrifice it" (`queueVanishingSacrifice`). The counters it enters with and
+   * the upkeep removal are ordinary `entersWithCounters` and a triggered ability.
+   */
+  vanishing?: number;
+  /**
    * Which face-down keyword `morphCost` belongs to: megamorph puts a +1/+1 counter on it as it
    * is turned face up for that cost (CR 702.37b); disguise gives the face-down permanent ward
    * {2} (CR 702.168a). Absent for plain morph.

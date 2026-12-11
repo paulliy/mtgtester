@@ -1160,42 +1160,6 @@
     },
     {
       "rank": 26,
-      "feature": "Grant retrace and umbra armor",
-      "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 80874,
-      "slotShare": 0.00009619,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Umbra Mystic",
-          "rank": 4292,
-          "decks": 37631,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no umbra armor keyword or static that grants it to Auras attached to permanents you control."
-        },
-        {
-          "name": "Wrenn and Six",
-          "rank": 6419,
-          "decks": 23578,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot give an emblem a static permission to cast instant and sorcery cards from your graveyard by discarding a land, since emblems carry only triggered or spell abilities."
-        },
-        {
-          "name": "Deeproot Historian",
-          "rank": 7315,
-          "decks": 19665,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no way to grant retrace to Merfolk and Druid cards in your graveyard."
-        }
-      ]
-    },
-    {
-      "rank": 27,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -1223,7 +1187,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -1251,7 +1215,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -1287,7 +1251,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -1323,7 +1287,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Sacrificed cost object's power/mana value",
       "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
       "cards": 3,
@@ -1359,7 +1323,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -1403,7 +1367,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 4,
@@ -1448,7 +1412,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1493,7 +1457,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -1521,7 +1485,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 3,
@@ -1557,7 +1521,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1593,7 +1557,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 4,
@@ -1633,6 +1597,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "feature": "Grant retrace and umbra armor",
+      "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 43243,
+      "slotShare": 0.00005144,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Wrenn and Six",
+          "rank": 6419,
+          "decks": 23578,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot give an emblem a static permission to cast instant and sorcery cards from your graveyard by discarding a land, since emblems carry only triggered or spell abilities."
+        },
+        {
+          "name": "Deeproot Historian",
+          "rank": 7315,
+          "decks": 19665,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no way to grant retrace to Merfolk and Druid cards in your graveyard."
         }
       ]
     },
@@ -1922,14 +1914,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "Myriad (an attack trigger that makes a tapped and attacking token copy for each other opponent, exiled at end of combat) has no schema form, so the line cannot be implemented exactly."
-    },
-    {
-      "name": "Scurry Oak",
-      "rank": 2266,
-      "decks": 73185,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "Evolve compares the entering creature's power or toughness with this creature's, and there is no Value for the entering object's toughness, so the toughness half cannot be expressed."
     },
     {
       "name": "Spectacular Showdown",
@@ -2287,11 +2271,19 @@
       "by": "modeled"
     },
     {
+      "name": "Scurry Oak",
+      "by": "modeled"
+    },
+    {
       "name": "Thor, Asgard's Avenger",
       "by": "modeled"
     },
     {
       "name": "Thud",
+      "by": "modeled"
+    },
+    {
+      "name": "Umbra Mystic",
       "by": "modeled"
     }
   ],

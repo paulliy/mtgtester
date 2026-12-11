@@ -177,6 +177,12 @@ describe('an out-of-range answer at an optionAt site throws EngineInvariantError
     expect(site).toBe('resolve.populate');
   });
 
+  it('resolve.fabricate', () => {
+    const ctx = pod(2, 'option-at-fabricate');
+    const site = resolveOutOfRange(ctx, [{ op: 'fabricate', count: 1 }], /fabricate 1/);
+    expect(site).toBe('resolve.fabricate');
+  });
+
   it('resolve.returnOneFromYourGraveyardToBattlefield', () => {
     const ctx = pod(2, 'option-at-graveyard-return');
     // Differently named cards, so the choice is not collapsed to one.
