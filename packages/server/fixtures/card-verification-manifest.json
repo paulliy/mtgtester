@@ -24490,6 +24490,193 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "f290c2e4-ab52-44d4-bdeb-31aeb835b18d": {
+      "name": "Into the Story",
+      "oracleSha256": "c8195053914a4e72a63ab83205baa6f549ce509c07c75030e5d69f00c373f075",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard.",
+          "implementation": [
+            "self cost reduction {3}, checked as the total cost is determined (CR 601.2f)",
+            "condition: some single opponent has seven or more cards in their graveyard (playerStat anOpponent cardsInGraveyard >= 7)"
+          ],
+          "engineTestIds": [
+            "cards/into-the-story.test.ts::into-the-story-reduced-by-opponent-graveyard",
+            "cards/into-the-story.test.ts::into-the-story-full-cost-with-six",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-tallies",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-parse"
+          ],
+          "viewerScenarioIds": [
+            "into-the-story-reduced-by-opponent-graveyard",
+            "into-the-story-full-cost-with-six"
+          ]
+        },
+        {
+          "oracleText": "Draw four cards.",
+          "implementation": ["spell effect: draw four cards"],
+          "engineTestIds": [
+            "cards/into-the-story.test.ts::into-the-story-reduced-by-opponent-graveyard"
+          ],
+          "viewerScenarioIds": ["into-the-story-reduced-by-opponent-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d96141af-313f-4ea9-a249-d9eb22cd2431": {
+      "name": "Luminous Rebuke",
+      "oracleSha256": "c5f5c1d4766a1f7e01bbe05ab261e9a437a819a617e5d272b99fdc6316f72980",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {3} less to cast if it targets a tapped creature.",
+          "implementation": [
+            "self cost reduction {3} when a chosen target matches tapped creature, priced after targets are chosen (CR 601.2c, 601.2f)"
+          ],
+          "engineTestIds": [
+            "cards/luminous-rebuke.test.ts::luminous-rebuke-tapped-target-reduced",
+            "cards/luminous-rebuke.test.ts::luminous-rebuke-untapped-target-full-cost",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-tapped"
+          ],
+          "viewerScenarioIds": [
+            "luminous-rebuke-tapped-target-reduced",
+            "luminous-rebuke-untapped-target-full-cost"
+          ]
+        },
+        {
+          "oracleText": "Destroy target creature.",
+          "implementation": ["spell effect: destroy target creature"],
+          "engineTestIds": ["cards/luminous-rebuke.test.ts::luminous-rebuke-tapped-target-reduced"],
+          "viewerScenarioIds": ["luminous-rebuke-tapped-target-reduced"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "940ba435-7abc-40f8-a5af-c1c653b3284e": {
+      "name": "Bontu's Monument",
+      "oracleSha256": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Black creature spells you cast cost {1} less to cast.",
+          "implementation": [
+            "controller cost reduction {1} for spells that are black and creature (compound spell filter)"
+          ],
+          "engineTestIds": [
+            "cards/bontus-monument.test.ts::bontus-monument-black-creature-reduced",
+            "cards/bontus-monument.test.ts::bontus-monument-white-creature-full-cost",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-filters"
+          ],
+          "viewerScenarioIds": [
+            "bontus-monument-black-creature-reduced",
+            "bontus-monument-white-creature-full-cost"
+          ]
+        },
+        {
+          "oracleText": "Whenever you cast a creature spell, each opponent loses 1 life and you gain 1 life.",
+          "implementation": [
+            "cast trigger on your creature spells: each opponent loses 1 life, you gain 1 life"
+          ],
+          "engineTestIds": [
+            "cards/bontus-monument.test.ts::bontus-monument-black-creature-reduced"
+          ],
+          "viewerScenarioIds": ["bontus-monument-black-creature-reduced"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "98b43c61-4563-4a29-8cf0-fb8b34f337ce": {
+      "name": "Diary of Dreams",
+      "oracleSha256": "abc90117b44159de4b7949aab5d771486a7160c8575f93bd4ab3aab203ee840c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast an instant or sorcery spell, put a page counter on this artifact.",
+          "implementation": [
+            "cast trigger on your instant or sorcery spells: put a page counter on this artifact"
+          ],
+          "engineTestIds": ["cards/diary-of-dreams.test.ts::diary-of-dreams-casting-adds-page"],
+          "viewerScenarioIds": ["diary-of-dreams-casting-adds-page"]
+        },
+        {
+          "oracleText": "{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact.",
+          "implementation": [
+            "activated ability {5}, {T}: draw a card",
+            "this ability's own discount: {1} less per page counter on it (CR 602.2b, 601.2f); no other ability is reduced"
+          ],
+          "engineTestIds": [
+            "cards/diary-of-dreams.test.ts::diary-of-dreams-page-counters-reduce",
+            "cards/diary-of-dreams.test.ts::diary-of-dreams-casting-adds-page",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-counters",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-ability"
+          ],
+          "viewerScenarioIds": [
+            "diary-of-dreams-page-counters-reduce",
+            "diary-of-dreams-casting-adds-page"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f1b3e0fc-1dc3-4eba-bd54-557f036f5ea9": {
+      "name": "Grateful Apparition",
+      "oracleSha256": "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["flying keyword"],
+          "engineTestIds": [
+            "cards/grateful-apparition.test.ts::grateful-apparition-blocked-no-trigger"
+          ],
+          "viewerScenarioIds": ["grateful-apparition-blocked-no-trigger"]
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+          "implementation": [
+            "trigger dealsCombatDamageToPlayerOrPlaneswalker on itself: one event per combat damage step over damage to players and planeswalkers (CR 120.3c, 510.2)",
+            "effect: proliferate"
+          ],
+          "engineTestIds": [
+            "cards/grateful-apparition.test.ts::grateful-apparition-hits-planeswalker",
+            "cards/grateful-apparition.test.ts::grateful-apparition-blocked-no-trigger",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-combat",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-combat-player-only"
+          ],
+          "viewerScenarioIds": [
+            "grateful-apparition-hits-planeswalker",
+            "grateful-apparition-blocked-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0d2cdcc6-da65-4f66-ba38-111efad44919": {
+      "name": "Deadly Alliance",
+      "oracleSha256": "b2b2f064879268b60f05df41c6786b4a8ceca395b24039d44592afbb306b2a86",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+          "implementation": [
+            "self cost reduction {1} per creature in your party (partySize: the most of Cleric, Rogue, Warrior, Wizard filled by distinct creatures you control, CR 700.8)"
+          ],
+          "engineTestIds": [
+            "cards/deadly-alliance.test.ts::deadly-alliance-party-of-two",
+            "cards/deadly-alliance.test.ts::deadly-alliance-no-party",
+            "cost-reduction-conditions.test.ts::cost-reduction-conditions-party"
+          ],
+          "viewerScenarioIds": ["deadly-alliance-party-of-two", "deadly-alliance-no-party"]
+        },
+        {
+          "oracleText": "Destroy target creature or planeswalker.",
+          "implementation": ["spell effect: destroy target creature or planeswalker"],
+          "engineTestIds": ["cards/deadly-alliance.test.ts::deadly-alliance-party-of-two"],
+          "viewerScenarioIds": ["deadly-alliance-party-of-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "69fd4ddf-9ed8-4c56-bef3-9944daf05e4f": {
       "name": "Coiling Oracle",
       "oracleSha256": "6a7ede4a200e490515953dda07bc468faa20aff040aa93de0c88ad1eaa5af3ca",

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Grateful Apparition",
+  "supportCards": [
+    {
+      "name": "Scenario Walker",
+      "typeLine": "Planeswalker — Test",
+      "manaCost": "{2}",
+      "loyalty": "5"
+    },
+    {
+      "name": "Scenario Owl",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{1}{W}",
+      "oracleText": "Flying",
+      "power": "1",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grateful-apparition-hits-planeswalker",
+      "title": "Grateful Apparition: combat damage to a planeswalker proliferates",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2's Scenario Walker (5 loyalty) with Grateful Apparition; P2 doesn't block. Proliferate onto the Walker."
+      ],
+      "expectedOutcome": "The Walker takes 1 damage (4 loyalty), then proliferate puts a loyalty counter back (5).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Grateful Apparition"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Walker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["Scenario Walker"]
+        },
+        {
+          "player": "P1",
+          "choose": "Proliferate Scenario Walker"
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Walker",
+            "counter": "loyalty",
+            "equals": 5
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "grateful-apparition-blocked-no-trigger",
+      "title": "Grateful Apparition: damage to a blocking creature does not proliferate",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Grateful Apparition; P2 blocks it with Scenario Owl."],
+      "expectedOutcome": "The Apparition's damage goes to the Owl, not to a player or planeswalker, so nothing triggers and the Walker keeps 5 loyalty.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Grateful Apparition"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Walker", "Scenario Owl"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Grateful Apparition"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Walker",
+            "counter": "loyalty",
+            "equals": 5
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "event": {
+            "type": "triggerOnStack",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

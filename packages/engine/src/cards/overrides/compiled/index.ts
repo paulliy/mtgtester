@@ -13188,37 +13188,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5fe07a76-f261-4f16-8a15-571bed707261',
-    name: 'Sigarda, Font of Blessings',
-    handledLines: ['You may cast Angel spells and Human spells from the top of your library.'],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'castFromZone',
-          zone: 'libraryTop',
-          filter: {
-            kind: 'anyOf',
-            of: [
-              {
-                kind: 'subtype',
-                value: 'Angel',
-              },
-              {
-                kind: 'subtype',
-                value: 'Human',
-              },
-            ],
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '8d7ff4632484b7d35e238dd596d0e9b56b33647c0f5960cafc12ad632f1be114',
-    behaviorSha256: 'f0b644ee5cb37a78520ad27aab9b6e5fa0a7902546c1eb157fa75e996a435f5b',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '50fd4cf3-c347-4eb9-ab15-a9b0c5ea8b0f',
     name: "Soul's Majesty",
     handledLines: ['Draw cards equal to the power of target creature you control.'],
@@ -14423,41 +14392,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '741af2ab30df6b8960595214a515645a6c9db4f1dd2d4e435c37316fb8fcd265',
     behaviorSha256: '58e346d3ff8f32848939b9f484a24fca870a3fed3c54c25bf675aeee461d8da5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ef4c478c-7019-4ec0-8edf-2a3078a8e97a',
-    name: 'Drag to the Roots',
-    handledLines: [
-      'This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard.',
-    ],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'const',
-            n: 2,
-          },
-          selfOnly: true,
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'cardTypesInYourGraveyard',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 4,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '4070d0b2f6744d0d8b6123fc83e4718afc815fe0b413f3139561e8e2b35658fa',
-    behaviorSha256: '3eeb43ec08253df5116120c6c6a0c173d99997c3ac758e20e7ff7063290722f2',
     acceptedBy: 'main-thread',
   },
   {

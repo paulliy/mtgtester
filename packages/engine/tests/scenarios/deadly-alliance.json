@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Deadly Alliance",
+  "supportCards": [
+    {
+      "name": "Scenario Cleric",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{1}{W}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Wizard",
+      "typeLine": "Creature — Human Wizard",
+      "manaCost": "{1}{U}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deadly-alliance-party-of-two",
+      "title": "Deadly Alliance: costs {1} less for each creature in your party",
+      "clauses": [1, 2],
+      "instructions": [
+        "You control Scenario Cleric and Scenario Wizard (a party of two). Cast Deadly Alliance with three Swamps (it costs {2}{B}) targeting P2's Scenario Bear."
+      ],
+      "expectedOutcome": "Deadly Alliance is cast for {2}{B} and destroys Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Deadly Alliance"],
+          "battlefield": ["Scenario Cleric", "Scenario Wizard", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Deadly Alliance/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "deadly-alliance-no-party",
+      "title": "Deadly Alliance: with no party it costs the full {4}{B}",
+      "clauses": [1],
+      "instructions": [
+        "You control only Scenario Bear, which is not a Cleric, Rogue, Warrior or Wizard. Try to cast Deadly Alliance with three Swamps."
+      ],
+      "expectedOutcome": "It still costs {4}{B}, so it can't be cast with three lands; P2's Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Deadly Alliance"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Deadly Alliance"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

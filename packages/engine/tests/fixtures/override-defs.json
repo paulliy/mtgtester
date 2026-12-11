@@ -27149,7 +27149,6 @@
     "oracleId": "57296ea3-3c0d-49b7-bc08-0d0d8414e9ad",
     "name": "Nightscape Familiar",
     "handledLines": [
-      "Blue spells and red spells you cast cost {1} less to cast.",
       "{1}{B}: Regenerate this creature."
     ],
     "def": {
@@ -27183,28 +27182,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 1
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "color",
-                "value": "U"
-              },
-              {
-                "kind": "color",
-                "value": "R"
-              }
-            ]
-          },
-          "kind": "costReduction"
         }
       ]
     }
@@ -29751,35 +29728,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5fe07a76-f261-4f16-8a15-571bed707261",
-    "name": "Sigarda, Font of Blessings",
-    "handledLines": [
-      "You may cast Angel spells and Human spells from the top of your library."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Angel"
-              },
-              {
-                "kind": "subtype",
-                "value": "Human"
-              }
-            ]
-          },
-          "kind": "castFromZone",
-          "zone": "libraryTop"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -74024,37 +73972,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ef4c478c-7019-4ec0-8edf-2a3078a8e97a",
-    "name": "Drag to the Roots",
-    "handledLines": [
-      "This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 2
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ef71ef07-8a35-41ec-a851-d95e9e3a221b",
     "name": "Bilbo's Gambit",
     "handledLines": [
@@ -97829,37 +97746,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-drag-to-the-roots",
-    "name": "Drag to the Roots",
-    "handledLines": [
-      "This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 2
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
         }
       ]
     },
@@ -126705,7 +126591,6 @@
     "oracleId": "oracle-nightscape-familiar",
     "name": "Nightscape Familiar",
     "handledLines": [
-      "Blue spells and red spells you cast cost {1} less to cast.",
       "{1}{B}: Regenerate this creature."
     ],
     "def": {
@@ -126739,28 +126624,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "const",
-            "n": 1
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "color",
-                "value": "U"
-              },
-              {
-                "kind": "color",
-                "value": "R"
-              }
-            ]
-          },
-          "kind": "costReduction"
         }
       ]
     }
@@ -139230,35 +139093,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sigarda-font-of-blessings",
-    "name": "Sigarda, Font of Blessings",
-    "handledLines": [
-      "You may cast Angel spells and Human spells from the top of your library."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Angel"
-              },
-              {
-                "kind": "subtype",
-                "value": "Human"
-              }
-            ]
-          },
-          "kind": "castFromZone",
-          "zone": "libraryTop"
         }
       ]
     },

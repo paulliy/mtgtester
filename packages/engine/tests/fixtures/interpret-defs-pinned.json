@@ -83797,6 +83797,27 @@
             }
           ]
         },
+        "costReduction": {
+          "kind": "countPermanents",
+          "scope": "you",
+          "selector": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "supertype",
+                "value": "Legendary"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
+              }
+            ]
+          }
+        },
         "costs": [
           {
             "cost": {
@@ -83843,34 +83864,7 @@
     "name": "Otawara, Soaring City",
     "oracleId": "e9b6a394-691c-425a-9307-76d8edc7375e",
     "power": null,
-    "ruleStatics": [
-      {
-        "amount": {
-          "kind": "countPermanents",
-          "scope": "you",
-          "selector": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          }
-        },
-        "appliesTo": "activate",
-        "kind": "costReduction",
-        "selfOnly": true
-      }
-    ],
+    "ruleStatics": [],
     "scryfallId": "486d7edc-d983-41f0-8b78-c99aecd72996",
     "spellAbility": null,
     "staticEffects": [],

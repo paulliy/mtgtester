@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Diary of Dreams",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "diary-of-dreams-page-counters-reduce",
+      "title": "Diary of Dreams: its draw ability costs {1} less for each page counter on it",
+      "clauses": [2],
+      "instructions": [
+        "Diary of Dreams has four page counters. Activate it with one Island (it costs {1})."
+      ],
+      "expectedOutcome": "The ability costs {1}, Diary of Dreams taps, and you draw a card.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Diary of Dreams",
+              "counters": {
+                "page": 4
+              }
+            },
+            "Island"
+          ],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Diary of Dreams: /"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Diary of Dreams",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "diary-of-dreams-casting-adds-page",
+      "title": "Diary of Dreams: casting an instant or sorcery adds a page counter; without enough pages the ability is out of reach",
+      "clauses": [1, 2],
+      "instructions": [
+        "Diary of Dreams has three page counters. Cast Scenario Insight with your one Island; you then have no mana for the {2} ability."
+      ],
+      "expectedOutcome": "Diary of Dreams gets a fourth page counter and stays untapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": [
+            {
+              "card": "Diary of Dreams",
+              "counters": {
+                "page": 3
+              }
+            },
+            "Island"
+          ],
+          "libraryTop": ["Plains", "Plains"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Diary of Dreams",
+            "counter": "page",
+            "equals": 4
+          }
+        },
+        {
+          "tapped": {
+            "card": "Diary of Dreams",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

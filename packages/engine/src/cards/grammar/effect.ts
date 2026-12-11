@@ -4279,6 +4279,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // head makes it the number of objects. See `parseCountPhrase`.
     // A life-gain or life-loss head carries its amount the same way ("that much life").
     ...(firstHead.when === 'dealsCombatDamageToPlayer' ||
+    firstHead.when === 'dealsCombatDamageToPlayerOrPlaneswalker' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife'
       ? { thatMany: { kind: 'damageDealt' } as Value }

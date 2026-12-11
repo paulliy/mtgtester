@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Luminous Rebuke",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "luminous-rebuke-tapped-target-reduced",
+      "title": "Luminous Rebuke: costs {3} less when it targets a tapped creature",
+      "clauses": [1, 2],
+      "instructions": [
+        "P2's Scenario Bear is tapped. Cast Luminous Rebuke targeting it with two Plains (it costs {1}{W})."
+      ],
+      "expectedOutcome": "Luminous Rebuke is cast for {1}{W} and destroys Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Luminous Rebuke"],
+          "battlefield": ["Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Luminous Rebuke/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Luminous Rebuke"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "luminous-rebuke-untapped-target-full-cost",
+      "title": "Luminous Rebuke: against an untapped creature it costs the full {4}{W}",
+      "clauses": [1],
+      "instructions": [
+        "P2's Scenario Bear is untapped. Try to cast Luminous Rebuke with two Plains."
+      ],
+      "expectedOutcome": "No target makes it cheaper, so it can't be cast with two lands; Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Luminous Rebuke"],
+          "battlefield": ["Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Luminous Rebuke"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

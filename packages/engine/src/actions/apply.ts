@@ -315,7 +315,7 @@ function* applyPriorityActionBody(
         // for each legendary creature you control" is on a card in HAND, which
         // `activationCostReductionFor` cannot see. Read BEFORE the discard, because the card
         // leaving hand must not change what it costs.
-        const manaCost = handActivationCost(ctx, def, activated.costs, player.id, card.cardId);
+        const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId);
         let ninjutsu: NinjutsuEntry | undefined;
 
         const [, lifePaid] = yield* withLifePaidTally(
