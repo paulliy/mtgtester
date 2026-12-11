@@ -296,8 +296,14 @@ describe('batch 15: artifact and enchantment types, land mana riders, "that many
       script([
         {
           prompt: 'to sacrifice as an activation cost',
-          // Two identical Treasures: either one.
-          answer: () => ({ index: 0, targets: new Map() }),
+          // Two identical Treasures: sacrifice the first one by its id.
+          answer: (decision) => {
+            const index = decision.options.findIndex((candidate) =>
+              JSON.stringify(candidate).includes(treasures[0]!.id),
+            );
+            expect(index).toBeGreaterThanOrEqual(0);
+            return { index, targets: new Map() };
+          },
         },
       ]),
     );
