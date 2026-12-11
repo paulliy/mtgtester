@@ -40,6 +40,7 @@ import {
   pumpStrict,
   spawn,
 } from './fixtures';
+import { script } from './script';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/batch13-oracle.json', import.meta.url), 'utf8'),
@@ -114,9 +115,9 @@ const handNames = (ctx: GameContext, seat: 'P1' | 'P2'): string[] =>
 
 const noncombat = { combat: false, sourceHasDeathtouch: false, sourceHasLifelink: false };
 const hitCreature = (ctx: GameContext, from: EnginePermanent, to: EnginePermanent, n: number) =>
-  pump(dealDamageToCreature(ctx, permanentSource(from), to, n, noncombat));
+  pumpStrict(dealDamageToCreature(ctx, permanentSource(from), to, n, noncombat));
 const hitPlayer = (ctx: GameContext, from: EnginePermanent, seat: 'P1' | 'P2', n: number) =>
-  pump(
+  pumpStrict(
     dealDamageToPlayer(ctx, permanentSource(from), playerById(ctx, seat), n, {
       combat: false,
       sourceIsCommander: false,
@@ -176,7 +177,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     pumpStrict(cast(ctx, 'P1', spell.id));
     const spellOnStack = ctx.state.stack.at(-1)!;
     pumpStrict(cast(ctx, 'P1', lapse.id, new Map([[0, spellOnStack.id]])));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.stack).toHaveLength(0);
     const p1 = playerById(ctx, 'P1');
     expect(p1.library[0]?.name).toBe('Test Divination');
@@ -195,7 +196,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     pumpStrict(cast(ctx, 'P2', spell.id));
     const p1HandBefore = playerById(ctx, 'P1').hand.length;
     pumpStrict(cast(ctx, 'P1', remand.id, new Map([[0, ctx.state.stack.at(-1)!.id]])));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(handNames(ctx, 'P2')).toContain('Test Divination');
     expect(playerById(ctx, 'P2').graveyard).toHaveLength(0);
     // Remand left the hand and one card was drawn.
@@ -210,10 +211,18 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     pumpStrict(cast(ctx, 'P1', spell.id));
     pumpStrict(cast(ctx, 'P1', hinder.id, new Map([[0, ctx.state.stack.at(-1)!.id]])));
     const asked: string[] = [];
-    pump(resolveTopOfStack(ctx), (decision) => {
-      asked.push(decision.player);
-      return choose('Put it on the bottom')(decision);
-    });
+    pump(
+      resolveTopOfStack(ctx),
+      script([
+        {
+          prompt: 'on the top or bottom of its owner',
+          answer: (decision) => {
+            asked.push(decision.player);
+            return choose('Put it on the bottom')(decision);
+          },
+        },
+      ]),
+    );
     expect(asked).toEqual(['P1']);
     const library = playerById(ctx, 'P1').library;
     expect(library.at(-1)?.name).toBe('Test Divination');
@@ -228,7 +237,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     pumpStrict(cast(ctx, 'P1', echo.id));
     expect(ctx.state.stack.at(-1)?.exileOnResolution).toBe(true);
     pumpStrict(cast(ctx, 'P1', lapse.id, new Map([[0, ctx.state.stack.at(-1)!.id]])));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     const p1 = playerById(ctx, 'P1');
     expect(ctx.state.exile.map((card) => card.name)).toContain('Echo of Eons');
     expect(p1.library.some((card) => card.name === 'Echo of Eons')).toBe(false);
@@ -239,7 +248,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     lands(ctx, 'U', 5);
     const warp = conjure(ctx, 'P1', pinned('Time Warp'), 'hand');
     pumpStrict(cast(ctx, 'P1', warp.id, new Map([[0, 'P2']])));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.extraTurns).toEqual(['P2']);
   });
 
@@ -249,7 +258,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     const warp = conjure(ctx, 'P1', pinned('Time Warp'), 'hand');
     pumpStrict(cast(ctx, 'P1', warp.id, new Map([[0, 'P2']])));
     playerById(ctx, 'P2').hasLost = true;
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.extraTurns ?? []).toEqual([]);
   });
 
@@ -258,7 +267,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     lands(ctx, 'U', 8);
     const beacon = conjure(ctx, 'P1', pinned('Beacon of Tomorrows'), 'hand');
     pumpStrict(cast(ctx, 'P1', beacon.id, new Map([[0, 'P1']])));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.extraTurns).toEqual(['P1']);
     const p1 = playerById(ctx, 'P1');
     expect(p1.library.some((card) => card.name === 'Beacon of Tomorrows')).toBe(true);
@@ -280,7 +289,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     const p1Total = total('P1') - 1; // Timetwister itself ends in the graveyard.
     const p2Total = total('P2');
     pumpStrict(cast(ctx, 'P1', twister.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     for (const seat of ['P1', 'P2'] as const) expect(playerById(ctx, seat).hand).toHaveLength(7);
     expect(playerById(ctx, 'P1').graveyard.map((card) => card.name)).toEqual(['Timetwister']);
     expect(playerById(ctx, 'P2').graveyard).toHaveLength(0);
@@ -298,7 +307,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     playerById(ctx, 'P3').hasLost = true;
     const p3Hand = playerById(ctx, 'P3').hand.length;
     pumpStrict(cast(ctx, 'P1', reversal.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     expect(playerById(ctx, 'P2').hand).toHaveLength(7);
     expect(playerById(ctx, 'P3').hand).toHaveLength(p3Hand);
     expect(playerById(ctx, 'P3').graveyard).toHaveLength(1);
@@ -318,13 +327,10 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
       'hand',
     );
     pumpStrict(cast(ctx, 'P1', thirst.id));
-    pump(resolveTopOfStack(ctx), (decision) => {
-      const index = decision.options.findIndex((option) =>
-        option.description.includes('Spare Relic'),
-      );
-      expect(index).toBeGreaterThanOrEqual(0);
-      return { index, targets: new Map() };
-    });
+    pump(
+      resolveTopOfStack(ctx),
+      script([{ prompt: 'discard a matching card', choose: /Spare Relic/ }]),
+    );
     const p1 = playerById(ctx, 'P1');
     expect(p1.hand).toHaveLength(3);
     expect(p1.graveyard.map((card) => card.name).sort()).toEqual([
@@ -349,13 +355,23 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
         );
       pumpStrict(cast(ctx, 'P1', thirst.id));
       const prompts: string[] = [];
-      pump(resolveTopOfStack(ctx), (decision) => {
-        prompts.push(decision.prompt);
-        const decline = decision.options.findIndex(
-          (option) => option.description === 'Discard 2 cards instead',
-        );
-        return { index: decline >= 0 ? decline : 0, targets: new Map() };
+      const discardOne = (n: number) => ({
+        prompt: `Discard a card (${n} of 2)`,
+        answer: (decision: PendingDecision): DecisionOutcome => {
+          prompts.push(decision.prompt);
+          return { index: 0, targets: new Map() };
+        },
       });
+      pump(
+        resolveTopOfStack(ctx),
+        script([
+          ...(withArtifact
+            ? [{ prompt: 'discard a matching card', choose: 'Discard 2 cards instead' }]
+            : []),
+          discardOne(1),
+          discardOne(2),
+        ]),
+      );
       const p1 = playerById(ctx, 'P1');
       expect(p1.hand, `artifact ${withArtifact}`).toHaveLength(withArtifact ? 2 : 1);
       expect(p1.graveyard, `artifact ${withArtifact}`).toHaveLength(3);
@@ -373,15 +389,25 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     conjure(ctx, 'P1', oracle({ name: 'Odd Vale', typeLine: 'Land' }), 'hand');
     pumpStrict(cast(ctx, 'P1', thirst.id));
     // Islands drawn are basic, so pick only the decline: nothing offered may be Odd Vale.
-    let first = true;
-    pump(resolveTopOfStack(ctx), (decision) => {
-      if (!first) return { index: 0, targets: new Map() };
-      first = false;
-      expect(decision.options.some((option) => option.description.includes('Odd Vale'))).toBe(
-        false,
-      );
-      return choose('Discard 2 cards instead')(decision);
-    });
+    pump(
+      resolveTopOfStack(ctx),
+      script([
+        {
+          prompt: 'discard a matching card',
+          answer: (decision) => {
+            expect(decision.options.some((option) => option.description.includes('Odd Vale'))).toBe(
+              false,
+            );
+            return choose('Discard 2 cards instead')(decision);
+          },
+        },
+        { prompt: 'Discard a card (1 of 2)', choose: /Odd Vale/ },
+        {
+          prompt: 'Discard a card (2 of 2)',
+          answer: (decision) => choose(decision.options[0]!.description)(decision),
+        },
+      ]),
+    );
     expect(playerById(ctx, 'P1').graveyard).toHaveLength(3);
   });
 
@@ -392,7 +418,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     const ownBear = spawn(ctx, 'P1', bear());
     const rivalBear = spawn(ctx, 'P2', bear());
     pumpStrict(cast(ctx, 'P1', passage.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     // A creature that arrives after resolution is protected too: it is a creature you control.
     const lateBear = spawn(ctx, 'P1', bear());
     hitCreature(ctx, rivalBear, ownBear, 2);
@@ -419,7 +445,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
       oracle({ name: 'Spiked Totem', typeLine: 'Artifact', manaCost: '{1}' }),
     );
     pumpStrict(cast(ctx, 'P1', haze.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     hitPlayer(ctx, rivalBear, 'P1', 2);
     hitCreature(ctx, ownBear, rivalBear, 2);
     hitPlayer(ctx, ownBear, 'P2', 2);
@@ -444,7 +470,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
       oracle({ name: 'Spiked Totem', typeLine: 'Artifact', manaCost: '{1}' }),
     );
     pumpStrict(cast(ctx, 'P1', eerie.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     hitPlayer(ctx, rivalBear, 'P1', 2);
     hitCreature(ctx, rivalBear, ownBear, 1);
     expect(playerById(ctx, 'P1').life).toBe(40);
@@ -464,7 +490,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     const ownBear = spawn(ctx, 'P1', bear());
     const rivalBear = spawn(ctx, 'P2', bear());
     pumpStrict(cast(ctx, 'P1', haze.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     hitPlayer(ctx, rivalBear, 'P1', 2);
     hitCreature(ctx, rivalBear, ownBear, 1);
     expect(playerById(ctx, 'P1').life).toBe(40);
@@ -482,7 +508,7 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     const ownBear = spawn(ctx, 'P1', bear());
     const rivalBear = spawn(ctx, 'P2', bear());
     pumpStrict(cast(ctx, 'P1', fog.id));
-    pump(resolveTopOfStack(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
     hitCreature(ctx, rivalBear, ownBear, 2);
     hitCreature(ctx, ownBear, rivalBear, 2);
     hitPlayer(ctx, rivalBear, 'P1', 2);
