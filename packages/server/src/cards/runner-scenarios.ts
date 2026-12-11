@@ -531,6 +531,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'captain-lannery-storm.json',
+    file: scenarioFile(
+      'captain-lannery-storm.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/captain-lannery-storm.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cataclysm.json',
     file: scenarioFile(
       'cataclysm.json',
@@ -1859,6 +1872,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mana-flare.json',
+    file: scenarioFile(
+      'mana-flare.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mana-flare.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'mana-geyser.json',
     file: scenarioFile(
       'mana-geyser.json',
@@ -3036,6 +3059,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'sun-titan.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/sun-titan.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sunbond.json',
+    file: scenarioFile(
+      'sunbond.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/sunbond.json', import.meta.url),
         'utf8',
       ),
     ),

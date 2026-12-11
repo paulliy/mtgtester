@@ -2222,142 +2222,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '6cfb03e5-aca6-4fe2-a3f1-93e1f0cbf9e1',
-    name: 'Nuka-Cola Vending Machine',
-    handledLines: ['Whenever you sacrifice a Food, create a tapped Treasure token.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'sacrificed',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Food',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Treasure',
-                typeLine: 'Artifact — Treasure',
-                types: ['Artifact'],
-                subtypes: ['Treasure'],
-                colors: [],
-                power: null,
-                toughness: null,
-                manaAbilities: [
-                  {
-                    units: [['W', 'U', 'B', 'R', 'G']],
-                    costs: [
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-              tapped: true,
-            },
-          ],
-          description: 'Whenever you sacrifice a Food, create a tapped Treasure token.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '27873bab8372661066e9571603e7965372491e56a344ffe17baefe8b78138f11',
-    behaviorSha256: '799694341c21d56999c743c3aec9bc54b27f73828f6edc8381b2702eaecaaca9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '2ecf7771-8061-4710-ad2e-80b092ae0b4b',
-    name: 'Open the Armory',
-    handledLines: [
-      'Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'searchLibrary',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Enchantment',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Aura',
-                    },
-                  ],
-                },
-                {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Artifact',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Equipment',
-                    },
-                  ],
-                },
-              ],
-            },
-            destinations: [
-              {
-                zone: 'hand',
-              },
-            ],
-            reveal: true,
-          },
-          {
-            op: 'shuffle',
-          },
-        ],
-        description:
-          'Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '2ac79f813cdbb23b7978b216d976c16bf533e20d072c71cd4b79f6dde1eb4d1a',
-    behaviorSha256: '8b2b866b0d8d4136bf3981f3ba7daec703289e15c76b5b4a9ebe67713e163adf',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'e88027a6-24cc-4a8b-86db-734f26149ea8',
     name: 'Oran-Rief, the Vastwood',
     handledLines: ['{T}: Put a +1/+1 counter on each green creature that entered this turn.'],
@@ -2877,44 +2741,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: '2c948c04ef658e2a6707ce29c4334d2d0c5c9a53d312843cf36587397f6bf159',
     behaviorSha256: '5f319ca89bd86eec576351918245663ec2fc02aa445bc5194c90fcac7f8e7e53',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd9abda7e-6ca2-42ea-ab24-c542e57014f1',
-    name: "Steelshaper's Gift",
-    handledLines: [
-      'Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'searchLibrary',
-            filter: {
-              kind: 'subtype',
-              value: 'Equipment',
-            },
-            destinations: [
-              {
-                zone: 'hand',
-              },
-            ],
-            reveal: true,
-          },
-          {
-            op: 'shuffle',
-          },
-        ],
-        description:
-          'Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '9f6bb0c6660953445e5c390ec96d5c4a1462a8a4ae67de5658fa73058dff7268',
-    behaviorSha256: 'a18680e0ba9e6d86ca5622ff8b3b06b087dcaf227b2c293c0a1593fb9b582c60',
     acceptedBy: 'main-thread',
   },
   {
@@ -6035,64 +5861,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '60ca5ae3e00286fd869944113e3e01ccab2ad44dc63f770683bb22205375929c',
     behaviorSha256: 'd523e9020b70eaed3a8ccd1e4879e99c7d34000915577724fef3fb74eb7f6df9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'bdfcf7df-8c06-4abe-af41-eccabb9fc2c8',
-    name: 'Power Fist',
-    handledLines: [
-      'Equipped creature has trample and "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'trample',
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addTrigger: {
-              kind: 'triggered',
-              trigger: {
-                when: 'dealsCombatDamageToPlayer',
-                subject: {
-                  kind: 'self',
-                },
-              },
-              optional: false,
-              targets: [],
-              effects: [
-                {
-                  op: 'putCountersEach',
-                  selector: {
-                    kind: 'self',
-                  },
-                  counter: '+1/+1',
-                  count: {
-                    kind: 'damageDealt',
-                  },
-                },
-              ],
-              description:
-                'Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.',
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '01402543e1d30a0208a18238ee8e3afc46bf9941ae769cf8109ba1ae3145357e',
-    behaviorSha256: 'bdc255edf8236a5dfd410f6e43ea73cf9b6d668eda662d6aa9017812e8cfd0e2',
     acceptedBy: 'main-thread',
   },
   {
@@ -11777,62 +11545,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'b239f91c3490fd93ca393d24799c9ac7b162760fc9064764d0a5b788ae03c086',
     behaviorSha256: '93e77600242712baf16215444025fc26234ab0c866ae198cbfbe1b698e8ee46e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '0fe01c7d-f435-44c1-82f1-0ec2c47d4704',
-    name: "Heliod's Pilgrim",
-    handledLines: [
-      'When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Enchantment',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Aura',
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: 'f799c3afc405ddf900c118e8379360fdba09f84f453656d05637deeb573dfc32',
-    behaviorSha256: '6e573706fe6abd3c52f95faf0544c1581b8975891807222ff3a228ed33a601d3',
     acceptedBy: 'main-thread',
   },
   {
@@ -22891,87 +22603,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: 'a52933d375d755926e85ad8acb7805e162f0058b443df81c8054744918ba258d',
     behaviorSha256: 'c65c88b51090c38b1807a26905b258da24a9d63b62692ae6e8f1759a902ed452',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '183cfd35-c18a-4838-94e5-1ad66e6bd325',
-    name: 'Go-Shintai of Boundless Vigor',
-    handledLines: [
-      'At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'endStep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'mayPayManaThenReflexive',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-              then: {
-                kind: 'triggered',
-                targets: [
-                  {
-                    kind: 'permanent',
-                    filter: {
-                      kind: 'subtype',
-                      value: 'Shrine',
-                    },
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'putCounters',
-                    target: 0,
-                    counter: '+1/+1',
-                    count: {
-                      kind: 'countPermanents',
-                      selector: {
-                        kind: 'allOf',
-                        of: [
-                          {
-                            kind: 'controller',
-                            who: 'you',
-                          },
-                          {
-                            kind: 'subtype',
-                            value: 'Shrine',
-                          },
-                        ],
-                      },
-                      scope: 'you',
-                    },
-                  },
-                ],
-                description:
-                  'When you do, put a +1/+1 counter on target Shrine for each Shrine you control.',
-              },
-            },
-          ],
-          description:
-            'At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'ab3bf42d57b502619431835584842f996bc94eed71d511edd1f851c3baf01725',
-    behaviorSha256: '31fa7b9392d699c3518820094ec2910c11d30c1a27534425d1853ca2774d7996',
     acceptedBy: 'main-thread',
   },
   {
@@ -36821,40 +36452,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2522a9dd-bcf3-4b84-abff-52b9e6dbde34',
-    name: 'Bag End Banquet',
-    handledLines: ['{T}: Add {C} for each Food you control.'],
-    def: {
-      manaAbilities: [
-        {
-          units: [['C']],
-          amount: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'subtype',
-                  value: 'Food',
-                },
-              ],
-            },
-            scope: 'you',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '7ce2d98f1b4df4c29ce1ce79f9fd281d387eab245b5db5f72f35f91b1db289d0',
-    behaviorSha256: '579a76ee6e78fbe0e8344d4582a46ee8a23782a9162633f914aa9780b84107d0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1396e7f1-ac91-4778-9f71-493c7a44bd51',
     name: 'Battlefly Swarm',
     handledLines: ['{B}: ~ gains deathtouch until end of turn.'],
@@ -37345,62 +36942,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'bd5563e638aa61c6fedae80ec1199b87f4625b572558c37cb5662a13f52361e2',
     behaviorSha256: 'd109f69d4f1e6503d1f52e35f191ac5335d03c88d5f65a4144dff69a5ba79283',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '40abba38-533b-4f51-99e9-a2b337d65171',
-    name: 'Deadeye Quartermaster',
-    handledLines: [
-      'When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Equipment',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Vehicle',
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for an Equipment or Vehicle card, reveal it, put it into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '8d5f812d2740458e77c0ebf2421efeb86dbc115de634ddeb2229f6f928904fa2',
-    behaviorSha256: '23ae2ed17d9fc9a32231d5f8a8a11f6224f3b0ed5cd73a31826403bf6ed50803',
     acceptedBy: 'main-thread',
   },
   {
@@ -38274,65 +37815,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'ce9ed1e522b54bc4f42fc32767e730d244d189b4c46c16de03d37c9895595d89',
     behaviorSha256: 'b20fb70284d4f09ba9f03ca538dac7320c9d3b79ac6a6dedaed0c59a1811ade4',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e294d9d2-df91-4410-85d3-8ffb13fb2285',
-    name: 'Master Piandao',
-    handledLines: [
-      'Whenever ~ attacks, look at the top four cards of your library. You may reveal an Ally, Equipment, or Lesson card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'lookAtTopN',
-              count: 4,
-              mayPut: {
-                filter: {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'subtype',
-                      value: 'Ally',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Equipment',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Lesson',
-                    },
-                  ],
-                },
-                destination: {
-                  zone: 'hand',
-                },
-                reveal: true,
-              },
-              rest: 'bottomRandom',
-            },
-          ],
-          description:
-            'Whenever Master Piandao attacks, look at the top four cards of your library. You may reveal an Ally, Equipment, or Lesson card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '04db9d5af00c98728899be0391b465f6f3802b1dadf824be93c70fed2c07573d',
-    behaviorSha256: '03047530abac610272033ab2d879be08aba9ad2ec6bbc2d84bcd8a0cfce3cb80',
     acceptedBy: 'main-thread',
   },
   {
@@ -40906,48 +40388,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1b4a07bd-5345-4520-bd05-b5173e08135c',
-    name: 'Eivor, Battle-Ready',
-    handledLines: [
-      'Whenever ~ attacks, it deals damage equal to the number of Equipment you control to each opponent.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachOpponentDamage',
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'subtype',
-                  value: 'Equipment',
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'Whenever Eivor attacks, it deals damage equal to the number of Equipment you control to each opponent.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '9f9605de8b4e3fd546f859df8dace2656e0d212f11cea02c1a5cb20c5f551047',
-    behaviorSha256: '184d5ecb7ae5c50fee0a0b8f7fa502c4cf42bdb9d791af0ac2c3b7547f31f423',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f9837988-a097-4f00-a94f-4856d5d9894e',
     name: 'Evolutionary Escalation',
     handledLines: [
@@ -43451,58 +42891,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '2419bdbdff44213a56bcddcbf36593933671fbe3aa0e4f7d718ac2b81c257682',
     behaviorSha256: '32519f789d8fcfdd70e92f9a4aa1bd783afa21d31f1bf575712459ca56c4f9cc',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b3f9da94-c822-49b8-a1fc-be82189206af',
-    name: 'Three Dreams',
-    handledLines: [
-      'Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'searchLibrary',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Enchantment',
-                },
-                {
-                  kind: 'subtype',
-                  value: 'Aura',
-                },
-              ],
-            },
-            destinations: [
-              {
-                zone: 'hand',
-              },
-            ],
-            count: {
-              kind: 'const',
-              n: 3,
-            },
-            differentNames: true,
-            reveal: true,
-          },
-          {
-            op: 'shuffle',
-          },
-        ],
-        description:
-          'Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'd19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3',
-    behaviorSha256: '199124b1a3106f4850fa5f8d0c66ef93ea07c6a6c9f25ddc470e48e44491b315',
     acceptedBy: 'main-thread',
   },
   {
@@ -50930,80 +50318,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '10ceee0f13407a34e106c65f05dd1bc62538e7ab986faca57d6fe20625076a2a',
     behaviorSha256: '9082dded387563737d0de0c5f280b28077357264b4fccf0481a872cbcbfc9af1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '993a91fa-84ed-4688-9884-e03cbad6c791',
-    name: 'Shrine Steward',
-    handledLines: [
-      'When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'searchLibrary',
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Enchantment',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Aura',
-                      },
-                    ],
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Enchantment',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Shrine',
-                      },
-                    ],
-                  },
-                ],
-              },
-              destinations: [
-                {
-                  zone: 'hand',
-                },
-              ],
-              reveal: true,
-            },
-            {
-              op: 'shuffle',
-            },
-          ],
-          description:
-            'When this creature enters, you may search your library for an Aura or Shrine card, reveal it, put it into your hand, then shuffle.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '06784e8745b206c704e60a25acdf8f9e3b229ab1827f43ddced8f8df1a6fd77c',
-    behaviorSha256: '8f1580bba9ab1cd181a77f6cf37f0415b86bdb2f0c28e6d64115264c1608d2a7',
     acceptedBy: 'main-thread',
   },
   {

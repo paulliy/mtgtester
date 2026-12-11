@@ -459,7 +459,56 @@ export const LAND_TYPES: readonly string[] = [
   'Town',
   'Urza’s',
 ];
+/** Artifact types, verbatim from CR 205.3g. */
+export const ARTIFACT_TYPES: readonly string[] = [
+  'Attraction',
+  'Blood',
+  'Bobblehead',
+  'Book',
+  'Clue',
+  'Contraption',
+  'Equipment',
+  'Food',
+  'Fortification',
+  'Gold',
+  'Incubator',
+  'Infinity',
+  'Junk',
+  'Lander',
+  'Map',
+  'Mutagen',
+  'Powerstone',
+  'Spacecraft',
+  'Stone',
+  'Treasure',
+  'Vehicle',
+  'Vibranium',
+];
+
+/** Enchantment types, verbatim from CR 205.3h. */
+export const ENCHANTMENT_TYPES: readonly string[] = [
+  'Aura',
+  'Background',
+  'Cartouche',
+  'Case',
+  'Class',
+  'Curse',
+  'Plan',
+  'Role',
+  'Room',
+  'Rune',
+  'Saga',
+  'Shard',
+  'Shrine',
+];
+
 /** Lowercased index over every non-creature subtype vocabulary above. */
 export const NONCREATURE_SUBTYPE_BY_LOWER = new Map<string, string>(
-  [...PLANESWALKER_TYPES, ...SPELL_TYPES, ...LAND_TYPES].map((t) => [t.toLowerCase(), t]),
+  [
+    ...PLANESWALKER_TYPES,
+    ...SPELL_TYPES,
+    ...LAND_TYPES,
+    ...ARTIFACT_TYPES,
+    ...ENCHANTMENT_TYPES,
+  ].map((t) => [t.toLowerCase(), t]),
 );

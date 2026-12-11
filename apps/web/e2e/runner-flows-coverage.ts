@@ -19,7 +19,8 @@ type Helpers = {
  * cost reductions, party counts, compound reducer filters, an ability's own activation discount,
  * combat damage to a player or planeswalker, counters that put the spell on the library, targeted
  * extra turns, every player's wheel, "discard two unless you discard an artifact", area fogs,
- * cycling triggers, "cycle or discard", crimes, and "when you cast this spell").
+ * cycling triggers, "cycle or discard", crimes, "when you cast this spell", artifact types as
+ * subjects, land mana riders, and "that many" counters).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -465,6 +466,52 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, permanent(page, 'P1', 'Desolation Twin'));
       await expect(permanent(page, 'P1', 'Eldrazi')).toHaveCount(1);
+    },
+    'mana-flare-cast-doubles-land': async (page) => {
+      await cast(page, 'Mana Flare', /Mana Flare[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Mana Flare'));
+      // One untapped Mountain is left, and it pays the {R}{R} spell on its own.
+      await castAtSeat(page, 'Scenario Ember', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ember')).toHaveCount(1);
+      expect(await tappedCopies(page, 'P1', 'Mountain')).toBe(4);
+    },
+    'mana-flare-opponent-gets-the-mana': async (page) => {
+      // P2's one Mountain pays P2's {R}{R} spell, aimed at you.
+      await passUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ember')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Mana Flare')).toHaveCount(1);
+    },
+    'sunbond-counters-for-life-gained': async (page) => {
+      await castAt(page, 'Sunbond', ['P1', 'Scenario Bear'], /Sunbond[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Sunbond'));
+      await cast(page, 'Scenario Salve', /Scenario Salve[^]*resolves/);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '5/5' }));
+      await expect(bear.locator('.counters')).toContainText('×3');
+      await expect(life(page, 'P1')).toHaveText('43');
+    },
+    'sunbond-opponent-gain-does-nothing': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+      await settled(page);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await expect(bear.locator('.counters')).toHaveCount(0);
+      await expect(bear.locator('.pt')).toHaveText('2/2');
+    },
+    'captain-lannery-storm-sacrifice-treasure': async (page) => {
+      await cast(page, 'Captain Lannery Storm', /Captain Lannery Storm[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Captain Lannery Storm'));
+      await activateOnly(page, 'Scenario Vault');
+      const captain = permanent(page, 'P1', 'Captain Lannery Storm');
+      await passStackUntil(page, captain.locator('.pt').filter({ hasText: '3/2' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Treasure')).toHaveCount(1);
+      await expect(life(page, 'P1')).toHaveText('41');
+    },
+    'captain-lannery-storm-opponent-treasure': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '41' }));
+      await settled(page);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Treasure')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Captain Lannery Storm').locator('.pt')).toHaveText('2/2');
     },
     'desolation-twin-countered-keeps-token': async (page) => {
       await startCast(page, 'Desolation Twin');
