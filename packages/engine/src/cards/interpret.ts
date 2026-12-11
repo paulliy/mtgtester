@@ -3428,6 +3428,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let tokenCreationReplacement: TokenSpec | undefined;
   let chosenCreatureType = false;
   let ward: ParsedManaCost | undefined;
+  let wardLife: number | undefined;
   let protectionFrom: ProtectionQuality[] | undefined;
   let spellCantBeCountered = false;
   const spellAdditionalCosts: AbilityCost[] = [];
@@ -3442,6 +3443,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let suspend: { timeCounters: number; cost: ParsedManaCost } | undefined;
   let dredge: number | undefined;
   let madness: ParsedManaCost | undefined;
+  let miracle: ParsedManaCost | undefined;
+  let vanishing = 0;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
   let doesntUntapDuringUntapStep = false;
@@ -3750,6 +3753,25 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         });
         continue;
       }
+    }
+    // Retrace (CR 702.81a): "You may cast this card from your graveyard by discarding a land card
+    // in addition to paying its other costs." A graveyard cast for the printed mana cost plus the
+    // discard; the card is not exiled, so it returns to the graveyard and can be retraced again.
+    if (
+      lower === 'retrace' &&
+      isSpell &&
+      costResult.cost !== null &&
+      costResult.unsupportedSymbols.length === 0
+    ) {
+      if (alternativeCasts === undefined) alternativeCasts = [];
+      alternativeCasts.push({
+        kind: 'nonMana',
+        from: 'graveyard',
+        manaCost: costResult.cost,
+        costs: [{ kind: 'discardCard', selector: ofType('Land') }],
+        description: 'Retrace — cast from your graveyard by discarding a land card',
+      });
+      continue;
     }
     // "Flashback—Sacrifice three creatures" (Dread Return): a flashback cost with no mana at all.
     {
@@ -4317,6 +4339,91 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // Miracle [cost] (CR 702.94a): revealed as the first card drawn this turn, it may be cast for
+    // [cost] as the miracle trigger resolves (`drawCards`, `miracleCast`).
+    {
+      const m = lower.match(/^miracle ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      if (m !== null && miracle === undefined && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (
+          cost.cost !== null &&
+          cost.unsupportedSymbols.length === 0 &&
+          cost.cost.x === undefined
+        ) {
+          miracle = cost.cost;
+          continue;
+        }
+      }
+    }
+    // Fabricate N (CR 702.123a): "When this permanent enters, you may put N +1/+1 counters on it.
+    // If you don't, create N 1/1 colorless Servo artifact creature tokens."
+    {
+      const m = lower.match(/^fabricate (\w+)(?:\s*\(.*\))?\.?$/);
+      const n = m === null ? null : parseAmount(m[1] as string);
+      if (n !== null && n > 0) {
+        triggers.push(
+          triggered(onEtb(), {
+            effects: [{ op: 'fabricate', count: n }],
+            description: `Fabricate ${n}`,
+          }),
+        );
+        continue;
+      }
+    }
+    // Evolve (CR 702.100a): "Whenever a creature you control enters, if that creature's power is
+    // greater than this creature's power and/or that creature's toughness is greater than this
+    // creature's toughness, put a +1/+1 counter on this creature." This creature entering never
+    // compares greater than itself, so "another" reads the same.
+    if (lower === 'evolve' && card.types.includes('Creature')) {
+      const parsed = parseTriggerLine(
+        'Whenever another creature you control enters, put a +1/+1 counter on this creature.',
+        card,
+      );
+      const ability = parsed?.length === 1 ? parsed[0] : undefined;
+      if (
+        ability !== undefined &&
+        ability.kind === 'triggered' &&
+        ability.trigger !== undefined &&
+        ability.trigger.condition === undefined
+      ) {
+        triggers.push({
+          ...ability,
+          trigger: { ...ability.trigger, condition: { kind: 'evolves' } },
+          description: 'Evolve',
+        });
+        continue;
+      }
+    }
+    // Vanishing N (CR 702.63a): enters with N time counters; "At the beginning of your upkeep, if
+    // this permanent has a time counter on it, remove a time counter from it"; and "When the last
+    // time counter is removed from this permanent, sacrifice it" (`queueVanishingSacrifice`).
+    {
+      const m = lower.match(/^vanishing (\w+)(?:\s*\(.*\))?\.?$/);
+      const n = m === null ? null : parseAmount(m[1] as string);
+      const previous = entersWithCounters['time'];
+      if (
+        n !== null &&
+        n > 0 &&
+        (previous === undefined || typeof previous === 'number') &&
+        card.types.some((type) =>
+          ['Creature', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle', 'Land'].includes(type),
+        )
+      ) {
+        entersWithCounters['time'] = (previous ?? 0) + n;
+        vanishing += 1;
+        triggers.push(
+          triggered(
+            { when: 'upkeep', player: 'you' },
+            {
+              condition: { kind: 'sourceHasCounters', counter: 'time', cmp: '>=', n: 1 },
+              effects: [{ op: 'vanishingRemoveTimeCounter' }],
+              description: `Vanishing ${n} — remove a time counter`,
+            },
+          ),
+        );
+        continue;
+      }
+    }
     // Mobilize N (CR 702.181a): "Whenever this creature attacks, create N tapped and attacking
     // 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step."
     // Each token's controller chooses what it attacks as it enters (CR 508.4).
@@ -4446,6 +4553,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             effects: [{ op: 'createTokenCopyOf', ref: 'source', count: constant(1), myriad: true }],
             description: 'Myriad',
           });
+        continue;
+      }
+    }
+    // "Ward—Pay N life." (CR 702.21a): ward whose cost is a life payment.
+    {
+      const m = lower.match(/^ward[\u2014\u2013-]\s*pay (\w+) life$/);
+      const n = m === null ? null : parseAmount(m[1] as string);
+      if (n !== null && n > 0 && ward === undefined && wardLife === undefined) {
+        wardLife = n;
         continue;
       }
     }
@@ -4824,6 +4940,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // It is neither an additional nor an alternative cost (CR 702.66b), so it lives in payment.
     if (/^delve(?:\s*\(.*\))?\.?$/i.test(lower)) {
       if (!ruleStatics.some((r) => r.kind === 'delve')) ruleStatics.push({ kind: 'delve' });
+      continue;
+    }
+    // "Auras attached to permanents you control have umbra armor" (Umbra Mystic).
+    if (
+      /^auras attached to permanents you control have umbra armor(?:\s*\(.*\))?\.?$/.test(lower)
+    ) {
+      // A layer-6 grant (CR 613.1f), so ability removal and timestamps decide it like any other.
+      staticEffects.push({
+        affects: allOf(ofSubtype('Aura'), { kind: 'attachedToPermanentYouControl' }),
+        op: { layer: 6, addKeyword: 'umbra armor' as KeywordAbility },
+      });
       continue;
     }
     if (/^improvise(?:\s*\(.*\))?\.?$/i.test(lower)) {
@@ -5612,7 +5739,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       defense,
       ...(transformBack !== null ? { backFace: transformBack.backFace } : {}),
       keywords,
-      ...(ward !== undefined ? { ward: { kind: 'mana' as const, cost: ward } } : {}),
+      ...(ward !== undefined
+        ? { ward: { kind: 'mana' as const, cost: ward } }
+        : wardLife !== undefined
+          ? { ward: { kind: 'life' as const, amount: wardLife } }
+          : {}),
       ...(protectionFrom !== undefined ? { protectionFrom } : {}),
       manaAbilities,
       activatedAbilities,
@@ -5659,6 +5790,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(suspend !== undefined ? { suspend } : {}),
       ...(dredge !== undefined ? { dredge } : {}),
       ...(madness !== undefined ? { madness } : {}),
+      ...(miracle !== undefined ? { miracle } : {}),
+      ...(vanishing > 0 ? { vanishing } : {}),
       ...(toxic > 0 ? { toxic } : {}),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),

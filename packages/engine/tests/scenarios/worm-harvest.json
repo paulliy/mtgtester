@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Worm Harvest",
+  "scenarios": [
+    {
+      "id": "worm-harvest-retrace",
+      "title": "Worm Harvest: cast from the graveyard by discarding a Forest, it counts the discarded land",
+      "clauses": [2, 1],
+      "instructions": [
+        "With five Swamps, cast Worm Harvest from your graveyard, discarding the Forest in your hand."
+      ],
+      "expectedOutcome": "Both Forests are in the graveyard as it resolves, so two Worm tokens are created, and Worm Harvest returns to the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "graveyard": ["Worm Harvest", "Forest"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/Worm Harvest/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "lacks": ["Forest"] } },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Worm Harvest", "Forest", "Forest"]
+          }
+        },
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Worm", "Worm"] } }
+      ]
+    },
+    {
+      "id": "worm-harvest-no-land-no-retrace",
+      "title": "Worm Harvest: with no land card in hand it cannot be retraced",
+      "clauses": [2],
+      "instructions": [
+        "With five Swamps and only Scenario Bear in hand, look for a way to cast Worm Harvest."
+      ],
+      "expectedOutcome": "No cast of Worm Harvest is offered; Scenario Bear is cast instead and Worm Harvest stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "graveyard": ["Worm Harvest", "Forest"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Bear/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Worm Harvest"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "lacks": ["Worm"] } }
+      ]
+    }
+  ],
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ]
+}

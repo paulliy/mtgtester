@@ -131,6 +131,11 @@ export type Condition =
   | { kind: 'escaped' }
   /** Evoke (CR 702.74a): "if its evoke cost was paid" — the permanent's spell was evoked. */
   | { kind: 'evoked' }
+  /**
+   * Evolve's intervening-if (CR 702.100a): the creature that entered (last known information if
+   * it left) has greater power or toughness than this creature, both being creatures (702.100c).
+   */
+  | { kind: 'evolves' }
   /** Addendum: "if you cast this spell during your main phase" (Unbreakable Formation). */
   | { kind: 'castDuringYourMainPhase' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
@@ -356,6 +361,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'announcedXAtLeast':
     case 'escaped':
     case 'evoked':
+    case 'evolves':
     case 'castDuringYourMainPhase':
     case 'hasCounters':
     case 'enteredThisTurn':
@@ -697,6 +703,22 @@ export function evaluateCondition(
         controllerId: source.controllerId as PlayerId,
       });
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
+    }
+    case 'evolves': {
+      // CR 702.100a/c: compares the entered creature (last known information once it has left)
+      // with this creature as it is now; either one not being a creature never evolves.
+      const entered = eventObjectFacts(ctx, {
+        ...source,
+        controllerId: source.controllerId as PlayerId,
+      });
+      const self = sourceObjectFacts(ctx, scope);
+      if (entered === undefined || self === undefined) return false;
+      if (
+        !entered.candidate.types.includes('Creature') ||
+        !self.candidate.types.includes('Creature')
+      )
+        return false;
+      return entered.power > self.power || entered.toughness > self.toughness;
     }
     case 'sourceMatches': {
       const facts = sourceObjectFacts(ctx, scope);

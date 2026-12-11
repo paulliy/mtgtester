@@ -572,6 +572,10 @@ export function candidateOf(
 ): SelectorCandidate {
   countWork('selectorCandidates');
   const { isEnchanted, isEquipped, auraControllerIds } = attachmentsOf(ctx, perm);
+  const attachedToControllerId =
+    perm.attachedTo === null
+      ? undefined
+      : ctx.state.battlefield.find((host) => host.id === perm.attachedTo)?.controllerId;
   // Absent (not 0) when the def can't be found, so `manaValueAtMost`/`manaValueAtLeast`
   // correctly never match rather than matching everything as mana value 0. Off the battlefield,
   // `cardZoneCandidate` applies the same rule via `spellManaValue(def, undefined)`.
@@ -618,6 +622,7 @@ export function candidateOf(
     ...(perm.faceDown ? {} : { name: perm.name }),
     isEnchanted,
     ...(auraControllerIds.length === 0 ? {} : { auraControllerIds: [...auraControllerIds] }),
+    ...(attachedToControllerId === undefined ? {} : { attachedToControllerId }),
     isEquipped,
     inCombat: perm.attacking !== null || perm.blocking !== null,
     combatRole: perm.attacking !== null ? 'attacking' : perm.blocking !== null ? 'blocking' : null,

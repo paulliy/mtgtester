@@ -141,7 +141,7 @@ export function planSpellPayment(
         candidates = player.hand.filter(
           (card) =>
             card.cardId !== request.sourceCardId &&
-            (cost.kind === 'discardCard' ||
+            (cost.selector === undefined ||
               selectMatches(cardZoneCandidate(ctx, card, player.id), cost.selector, source)),
         );
         break;

@@ -855,12 +855,10 @@ export function removeShieldCounter(
  * would be destroyed, instead remove all damage marked on it and destroy this Aura".
  */
 export function umbraArmorAurasOf(ctx: GameContext, perm: EnginePermanent): EnginePermanent[] {
-  return ctx.state.battlefield.filter(
-    (aura) =>
-      aura.attachedTo === perm.id &&
-      aura.id !== perm.id &&
-      computeCharacteristics(ctx, aura).keywords.includes('umbra armor'),
-  );
+  return ctx.state.battlefield.filter((aura) => {
+    if (aura.attachedTo !== perm.id || aura.id === perm.id) return false;
+    return computeCharacteristics(ctx, aura).keywords.includes('umbra armor');
+  });
 }
 
 /**
@@ -2788,6 +2786,40 @@ export function* discardCard(
     });
   }
   return !hidden;
+}
+
+/**
+ * Vanishing (CR 702.63a): "When the last time counter is removed from this permanent, sacrifice
+ * it." Call after removing time counters from `perm`, with how many it had before; each instance
+ * of vanishing triggers separately (702.63c). A permanent that lost its abilities has none.
+ */
+export function queueVanishingSacrifice(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  timeCountersBefore: number,
+): void {
+  if (timeCountersBefore <= 0 || counterCount(perm.counters, 'time') > 0) return;
+  // A face-down permanent has no abilities (CR 708.2), so its printed vanishing does nothing.
+  if (perm.faceDown === true) return;
+  const instances = ctx.defs.get(perm.oracleId)?.vanishing ?? 0;
+  if (instances <= 0 || computeCharacteristics(ctx, perm).loseAbilities === true) return;
+  // Each instance triggers, and trigger multipliers (Roaming Throne) copy each.
+  const copies = instances * (1 + additionalTypedTriggerCopies(ctx, perm));
+  for (let index = 0; index < copies; index++) {
+    ctx.state.pendingTriggers.push({
+      controllerId: perm.controllerId,
+      sourceCardId: perm.cardId,
+      sourceOracleId: perm.oracleId,
+      sourceName: perm.name,
+      sourceObjectId: perm.id,
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [{ op: 'sacrifice', target: 'source' }],
+        description: 'Vanishing — the last time counter was removed, sacrifice it',
+      },
+    });
+  }
 }
 
 /**
