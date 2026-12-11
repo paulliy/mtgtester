@@ -24521,12 +24521,13 @@
         {
           "oracleText": "Each player chooses from among the permanents they control an artifact, a creature, an enchantment, and a land, then sacrifices the rest.",
           "implementation": [
-            "keepChosenSacrificeRest: in APNAP order each player chooses one permanent they control of each named type (one permanent fills one slot only), then every other permanent they control is sacrificed together"
+            "keepChosenSacrificeRest: in APNAP order each player chooses one permanent they control of each named type (a permanent of several named types may fill each of those slots; repeats of one slot need different permanents), then every other permanent they control is sacrificed together"
           ],
           "engineTestIds": [
             "cards/cataclysm.test.ts::cataclysm-keeps-one-of-each-type",
             "cards/cataclysm.test.ts::cataclysm-other-creature-kept",
-            "keep-rest.test.ts::keep-rest-cataclysm"
+            "keep-rest.test.ts::keep-rest-cataclysm",
+            "keep-rest.test.ts::keep-rest-multi-type"
           ],
           "viewerScenarioIds": ["cataclysm-keeps-one-of-each-type", "cataclysm-other-creature-kept"]
         }

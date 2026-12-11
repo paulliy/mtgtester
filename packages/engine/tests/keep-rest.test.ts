@@ -255,6 +255,47 @@ describe('keep-and-sacrifice-the-rest, top-card puts, power damage to each, play
     ).toEqual(['Forest', 'Rival Aura Field']);
   });
 
+  it('keep-rest-multi-type — an artifact creature may be kept as both the artifact and the creature', () => {
+    // Cataclysmic Gearhulk ruling: one artifact creature can fill the artifact and the creature
+    // slot, so the other creature is sacrificed.
+    const ctx = pod('cataclysm-multi-type');
+    lands(ctx, 'W', 4);
+    const cataclysm = conjure(ctx, 'P1', pinned('Cataclysm'), 'hand');
+    spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Own Golem',
+        typeLine: 'Artifact Creature — Golem',
+        manaCost: '{3}',
+        power: '3',
+        toughness: '3',
+      }),
+    );
+    spawn(ctx, 'P1', creature('Own Bear', 2, 2));
+    pumpStrict(priority(ctx, cataclysm.id, 'castSpell'));
+    pump(
+      resolveTopOfStack(ctx),
+      script([
+        // The artifact slot has one candidate, Own Golem, so it is not asked; the creature slot
+        // still offers the Golem.
+        { ...keeping('Own Golem'), label: 'P1 creature' },
+        {
+          prompt: 'choose a permanent to keep',
+          label: 'P1 land',
+          answer: (decision) => ({
+            index: decision.options.findIndex((option) =>
+              option.description.startsWith('Keep Cost Land'),
+            ),
+            targets: new Map(),
+          }),
+        },
+      ]),
+    );
+    expect(names(ctx, 'P1')).toEqual(['Own Golem']);
+    expect(playerById(ctx, 'P1').graveyard.map((card) => card.name)).toContain('Own Bear');
+  });
+
   it('keep-rest-up-to — "up to two" may keep fewer, and only the named kind is sacrificed', () => {
     const ctx = pod('keep-up-to');
     lands(ctx, 'B', 2);

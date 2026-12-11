@@ -5651,9 +5651,16 @@ function* executeAbilityEffects(
               perm.controllerId === player.id && matchesSelector(ctx, perm, effect.pool, source),
           );
           const kept = new Set<EnginePermanent>();
+          // A permanent of several named types may fill each of those slots (Cataclysmic
+          // Gearhulk ruling: an artifact creature may be both the artifact and the creature);
+          // only repeats of the same slot ("two creatures") need different permanents.
+          const keptForSlot = new Map<string, Set<EnginePermanent>>();
           for (const [index, slot] of effect.keep.entries()) {
+            const slotKey = JSON.stringify(slot);
+            const sameSlot = keptForSlot.get(slotKey) ?? new Set<EnginePermanent>();
+            keptForSlot.set(slotKey, sameSlot);
             const candidates = pool.filter(
-              (perm) => !kept.has(perm) && matchesSelector(ctx, perm, slot, source),
+              (perm) => !sameSlot.has(perm) && matchesSelector(ctx, perm, slot, source),
             );
             if (candidates.length === 0) continue;
             const chosen = yield* chooseCard(ctx, {
@@ -5668,6 +5675,7 @@ function* executeAbilityEffects(
             });
             if (chosen === null) break;
             kept.add(chosen);
+            sameSlot.add(chosen);
           }
           doomed.push(...pool.filter((perm) => !kept.has(perm) && canBeSacrificed(ctx, perm)));
         }
