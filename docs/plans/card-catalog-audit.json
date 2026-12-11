@@ -5729,7 +5729,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/white-black-control-payoffs.ts",
-      "uniqueOracleIds": 3,
+      "uniqueOracleIds": 2,
       "status": "unreviewed"
     },
     {
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "535e2af0-7b08-4026-b1bf-87626407dd42",
+      "name": "Archfiend of Ifnir",
+      "sourceFile": "packages/engine/src/cards/overrides/white-black-control-payoffs.ts",
+      "restoredIn": "coverage-batch14",
+      "note": "Registration deleted: the interpreter reads \"whenever you cycle or discard another card\" as the same discardsCard trigger the override authored; its tests in packages/engine/tests/white-black-control-payoffs.test.ts still pass."
+    },
     {
       "oracleId": "60e7130a-d321-4e50-93a4-999013c76054",
       "name": "Gut, True Soul Zealot",
