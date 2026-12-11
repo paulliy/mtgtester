@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Titanoth Rex",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "titanoth-rex-cycle-trample-counter",
+      "title": "Titanoth Rex: cycling it puts a trample counter on target creature you control",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cycle Titanoth Rex from your hand, targeting Scenario Bear with its trigger."
+      ],
+      "expectedOutcome": "Titanoth Rex is in your graveyard, Scenario Bear has a trample counter and trample, and you drew a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Titanoth Rex"],
+          "battlefield": ["Forest", "Forest", "Scenario Bear"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/Titanoth Rex/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Titanoth Rex"] } },
+        { "counters": { "card": "Scenario Bear", "counter": "trample", "equals": 1 } },
+        { "keywords": { "card": "Scenario Bear", "has": ["trample"] } }
+      ]
+    },
+    {
+      "id": "titanoth-rex-cast-no-trigger",
+      "title": "Titanoth Rex: casting it is not cycling it, so no trample counter",
+      "clauses": [3],
+      "instructions": ["Cast Titanoth Rex."],
+      "expectedOutcome": "Titanoth Rex enters; Scenario Bear gets no counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Titanoth Rex"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Titanoth Rex/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Titanoth Rex"] } },
+        { "counters": { "card": "Scenario Bear", "counter": "trample", "equals": 0 } }
+      ]
+    }
+  ]
+}

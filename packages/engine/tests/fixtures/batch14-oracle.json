@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-11",
+  "cards": [
+    {
+      "sha256": "bc3392c8dd6fdd6e83e2d9dd45fc3fa5defaa04c1a8fa7c1bb95150856f7ff7c",
+      "card": {
+        "oracleId": "8656a32b-eb95-402b-9daf-0b6d876b4b13",
+        "scryfallId": "9d02e1e8-b85b-4e26-8ab8-ca2f49d05b88",
+        "name": "Titanoth Rex",
+        "manaCost": "{7}{G}{G}",
+        "cmc": 9,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dinosaur Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur",
+          "Beast"
+        ],
+        "oracleText": "Trample\nCycling {1}{G} ({1}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, put a trample counter on target creature you control.",
+        "power": "11",
+        "toughness": "11",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "615578dd1425e3daa454320f7dafce41b264ed33c56a8db7dd15837a68193c4c",
+      "card": {
+        "oracleId": "82406175-63b3-4972-be8b-db0e70c908cb",
+        "scryfallId": "0a368f72-cc88-4f32-aad4-22d92c4d032d",
+        "name": "Krosan Tusker",
+        "manaCost": "{5}{G}{G}",
+        "cmc": 7,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Boar Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Boar",
+          "Beast"
+        ],
+        "oracleText": "Cycling {2}{G} ({2}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may search your library for a basic land card, reveal that card, put it into your hand, then shuffle. (Do this before you draw.)",
+        "power": "6",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "91cb5adb5c79909083c5ca8623c0c7e447be6e77c05191e5201a3d93d93c9389",
+      "card": {
+        "oracleId": "699fc7cf-1ad3-4c32-b3e4-49f9a2da4b26",
+        "scryfallId": "a9aef509-50f0-4848-87d5-3c169453186f",
+        "name": "Vizier of Tumbling Sands",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "{T}: Untap another target permanent.\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, untap target permanent.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b1c8f426525ec69aa4c5b4cbcf931d39d2debf6b42d6ae710a80f06df4f2cc5f",
+      "card": {
+        "oracleId": "7185e345-d8a1-4dd3-a071-f90f265634b4",
+        "scryfallId": "a1523cda-c47d-4419-a5d3-fd6ed9867c56",
+        "name": "Void Beckoner",
+        "manaCost": "{6}{B}{B}",
+        "cmc": 8,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Nightmare Horror",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare",
+          "Horror"
+        ],
+        "oracleText": "Deathtouch\nCycling {2}{B} ({2}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, put a deathtouch counter on target creature you control.",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7941126d29640bb9641fa57390a25ae74322d53f7e2f5dd25274a37f68a4b827",
+      "card": {
+        "oracleId": "fd2a00d1-9f21-4d54-9458-024fa03354b8",
+        "scryfallId": "535ccc75-b24e-4071-b6a0-fc5267a454e3",
+        "name": "Splendor Mare",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Elk Unicorn",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elk",
+          "Unicorn"
+        ],
+        "oracleText": "Lifelink\nCycling {1}{W} ({1}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, put a lifelink counter on target creature you control.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "db1ea614b20976e2fec1f9a178d12c53eb359533f636b1d5dfd705d4c38e9be5",
+      "card": {
+        "oracleId": "edd1727e-3a6e-4d0e-b7ae-fae2108d2147",
+        "scryfallId": "612ee4be-e7a2-423c-a37c-7c6ca97f630e",
+        "name": "Drannith Stinger",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Whenever you cycle another card, this creature deals 1 damage to each opponent.\nCycling {1} ({1}, Discard this card: Draw a card.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3fc8e7f2f72fb5546cb6556413e34ef48902815927e5a0745aa5d1897471e986",
+      "card": {
+        "oracleId": "44add927-4e6b-408e-907f-6a665add8b16",
+        "scryfallId": "78b81339-746d-4f71-9943-01c0f6a5683a",
+        "name": "Flourishing Fox",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Fox",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Fox"
+        ],
+        "oracleText": "Whenever you cycle another card, put a +1/+1 counter on this creature.\nCycling {1} ({1}, Discard this card: Draw a card.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c94719b592fd11da441c6ff8911ddeea1804700914262e9c6e28a6ea7caeda17",
+      "card": {
+        "oracleId": "04858b93-0a2a-44d0-942d-7fadf589cbb7",
+        "scryfallId": "98b959ad-8920-4b28-a954-f733bf36bde8",
+        "name": "Curator of Mysteries",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Sphinx",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sphinx"
+        ],
+        "oracleText": "Flying\nWhenever you cycle or discard another card, scry 1.\nCycling {U} ({U}, Discard this card: Draw a card.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry",
+          "Flying",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1457bf3e618d05df204ca63c70d130fea7da061bb3c4f1d1214a8741e339510c",
+      "card": {
+        "oracleId": "86d3def3-53fa-4cad-bb25-d3275af1e3f5",
+        "scryfallId": "e2502a3a-2c1d-490e-b958-969dfc7f875a",
+        "name": "Drake Haven",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cycle or discard a card, you may pay {1}. If you do, create a 2/2 blue Drake creature token with flying.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a194e3ff2b9f045f3f4cfe6b8465e9e7bb596ead110af6c058f5950a7f793ca6",
+      "card": {
+        "oracleId": "99af5247-06cf-40b2-9a7c-65ad59b1ddf6",
+        "scryfallId": "5f8c5e6a-a161-4630-842a-4c8d4071d6e6",
+        "name": "Faith of the Devoted",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cycle or discard a card, you may pay {1}. If you do, each opponent loses 2 life and you gain 2 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2b8fa261b468b8dc0bfeb4219d0508784d533df94cbf303c997c13a4978976e6",
+      "card": {
+        "oracleId": "535e2af0-7b08-4026-b1bf-87626407dd42",
+        "scryfallId": "83057af6-cb88-4401-92ef-5b5d10463140",
+        "name": "Archfiend of Ifnir",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Flying\nWhenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fc1808b69bfc28ec22cf0baafeadfdc95d36f11ceb30b1346ca2079c266d16be",
+      "card": {
+        "oracleId": "67a98359-6f02-4556-ad47-c01b643686d6",
+        "scryfallId": "21637fbe-d9d3-4d5b-a361-0687385d4738",
+        "name": "Decree of Justice",
+        "manaCost": "{X}{X}{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Create X 4/4 white Angel creature tokens with flying.\nCycling {2}{W} ({2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, you may pay {X}. If you do, create X 1/1 white Soldier creature tokens.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cff01bd964b31c61fe60af06feaacab364ee74705573bd0cf374fcc5d32801bf",
+      "card": {
+        "oracleId": "c9de9f0b-bf07-4171-b54d-69033424a212",
+        "scryfallId": "a2b13ff6-67e9-4760-aef4-a8548ea44344",
+        "name": "Valiant Rescuer",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Whenever you cycle another card for the first time each turn, create a 1/1 white Human Soldier creature token.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "be86d91b56d9e7eb340152b328f52d059de9016a2500b7c784cdcd7abca4c846",
+      "card": {
+        "oracleId": "116eea43-4235-4608-8c6a-599e860ae2f1",
+        "scryfallId": "cbe544fb-93b7-4640-b886-cb0b3e437357",
+        "name": "Hardbristle Bandit",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Plant Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Plant",
+          "Rogue"
+        ],
+        "oracleText": "{T}: Add one mana of any color.\nWhenever you commit a crime, untap this creature. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "515c7f45f829ed5355eb96febdde14a087589d9664a6af16b52d6b4eb4a927d2",
+      "card": {
+        "oracleId": "eec7d4f4-4141-49ed-8978-aefacc0a6609",
+        "scryfallId": "e2df3cb4-1658-450a-912a-df336706acdc",
+        "name": "Raven of Fell Omens",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Bird",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird"
+        ],
+        "oracleText": "Flying\nWhenever you commit a crime, each opponent loses 1 life and you gain 1 life. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "88d1aace0e6833b6c158ebf193fc89f9bf5bf5536c8344db0b761681bf9f9363",
+      "card": {
+        "oracleId": "b75ffa62-a291-44d7-a950-b50c8394e066",
+        "scryfallId": "f95ee726-7465-40f8-a954-19b19e636c12",
+        "name": "Deepmuck Desperado",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Homarid Mercenary",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Homarid",
+          "Mercenary"
+        ],
+        "oracleText": "Whenever you commit a crime, each opponent mills three cards. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c48c65b1de3e7d473e0c97d339373d0cf2bf81a2c56d6585684dee2a00af89b4",
+      "card": {
+        "oracleId": "b7d3e234-0954-4422-96c0-cda91101faa3",
+        "scryfallId": "32370f05-52a2-405f-b2bb-1b8a9b0b69f8",
+        "name": "Freestrider Lookout",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rogue"
+        ],
+        "oracleText": "Reach\nWhenever you commit a crime, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dc8d016bf55e77f63d149f381257df364be0efd40c24a3b7f44af618594e0d5a",
+      "card": {
+        "oracleId": "d37e0127-6f68-438e-8b9e-a71bb3c34733",
+        "scryfallId": "1679f74d-00f8-436c-9f8c-aa3f843a546c",
+        "name": "Forsaken Miner",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Skeleton Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Skeleton",
+          "Rogue"
+        ],
+        "oracleText": "This creature can't block.\nWhenever you commit a crime, you may pay {B}. If you do, return this card from your graveyard to the battlefield. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c1b607a4a9464c1dbf506d604ea2811a5ef4182349ed468ebda6aa0f6fe0883d",
+      "card": {
+        "oracleId": "c0cb1f37-1679-42c7-a794-81e088157eeb",
+        "scryfallId": "935ad5f7-f86c-4fea-94fe-d111d4435ac4",
+        "name": "Desolation Twin",
+        "manaCost": "{10}",
+        "cmc": 10,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Eldrazi",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Eldrazi"
+        ],
+        "oracleText": "When you cast this spell, create a 10/10 colorless Eldrazi creature token.",
+        "power": "10",
+        "toughness": "10",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5c5e0feb38244927c29b18993447062bfe7ea497763afe6f11cef6969c1200df",
+      "card": {
+        "oracleId": "6bd872b2-5c40-4e11-9a7f-0136a51b0642",
+        "scryfallId": "52e5d3fe-46bc-4014-9819-5aa7c7e64838",
+        "name": "Hydroid Krasis",
+        "manaCost": "{X}{G}{U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Creature — Jellyfish Hydra Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Jellyfish",
+          "Hydra",
+          "Beast"
+        ],
+        "oracleText": "When you cast this spell, you gain half X life and draw half X cards. Round down each time.\nFlying, trample\nThis creature enters with X +1/+1 counters on it.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

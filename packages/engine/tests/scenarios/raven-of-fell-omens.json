@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Raven of Fell Omens",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "raven-of-fell-omens-crime-once",
+      "title": "Raven of Fell Omens: targeting an opponent is a crime, and it triggers only once each turn",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Shock at P2, then another Scenario Shock at P2."],
+      "expectedOutcome": "The first Shock's crime drains each opponent for 1 and gains you 1; the second crime does not trigger it again. P2 ends at 35, P3 and P4 at 39, you at 41.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock", "Scenario Shock"],
+          "battlefield": ["Mountain", "Mountain", "Raven of Fell Omens"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Shock/", "targets": ["P2"] },
+        { "player": "P1", "choose": "/^Cast Scenario Shock/", "targets": ["P2"] }
+      ],
+      "expect": [
+        { "life": { "player": "P2", "equals": 35 } },
+        { "life": { "player": "P3", "equals": 39 } },
+        { "life": { "player": "P1", "equals": 41 } },
+        { "event": { "type": "crime", "count": 2 } }
+      ]
+    },
+    {
+      "id": "raven-of-fell-omens-own-target-no-crime",
+      "title": "Raven of Fell Omens: targeting your own creature is no crime",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Shock at your own Scenario Bear."],
+      "expectedOutcome": "Scenario Bear dies; no opponent loses life and you gain none.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Mountain", "Raven of Fell Omens", "Scenario Bear"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Shock/", "targets": ["Scenario Bear"] }
+      ],
+      "expect": [
+        { "life": { "player": "P2", "equals": 40 } },
+        { "life": { "player": "P1", "equals": 40 } },
+        { "event": { "type": "crime", "count": 0 } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Curator of Mysteries",
+  "supportCards": [
+    {
+      "name": "Scenario Cycler",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{5}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": "Cycling {1} ({1}, Discard this card: Draw a card.)"
+    },
+    {
+      "name": "Scenario Rummage",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card, then discard a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curator-of-mysteries-cycle-scry-once",
+      "title": "Curator of Mysteries: cycling another card is one discard, so one scry",
+      "clauses": [2],
+      "instructions": ["Cycle Scenario Cycler, then scry 1 once."],
+      "expectedOutcome": "Exactly one scry happens for the cycled card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Cycler"],
+          "battlefield": ["Island", "Curator of Mysteries"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/Scenario Cycler/" },
+        { "player": "P1", "choose": "/top/i" }
+      ],
+      "expect": [
+        { "event": { "type": "scry", "count": 1 } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Cycler"] } }
+      ]
+    },
+    {
+      "id": "curator-of-mysteries-discard-scry",
+      "title": "Curator of Mysteries: discarding another card to an effect also scries 1",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Rummage, discard Scenario Cycler, then scry 1."],
+      "expectedOutcome": "One scry happens for the discard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rummage", "Scenario Cycler"],
+          "battlefield": ["Island", "Curator of Mysteries"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Rummage/" },
+        { "player": "P1", "choose": "/Scenario Cycler/" },
+        { "player": "P1", "choose": "/top/i" }
+      ],
+      "expect": [{ "event": { "type": "scry", "count": 1 } }]
+    }
+  ]
+}
