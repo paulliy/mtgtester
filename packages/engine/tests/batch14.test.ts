@@ -265,6 +265,28 @@ describe('batch 14: cycle triggers, cycle-or-discard, crimes, cast-this-spell tr
     expect(ctx.state.eventLog.some((event) => event.type === 'crime')).toBe(false);
   });
 
+  it("batch14-crime-after-costs — Raven of Fell Omens: sacrificed to pay the spell's cost, it does not see the crime (CR 601.2i)", () => {
+    const ctx = pod('crime-after-costs');
+    lands(ctx, 'R', 1);
+    const raven = spawn(ctx, 'P1', pinned('Raven of Fell Omens'));
+    const offering = oracle({
+      name: 'Grim Offering',
+      typeLine: 'Instant',
+      manaCost: '{R}',
+      oracleText:
+        'As an additional cost to cast this spell, sacrifice a creature.\nTarget player loses 2 life.',
+    });
+    expect(interpretCard(offering).modeled).toBe(true);
+    // The Raven is the only creature, so it is the forced sacrifice.
+    pumpStrict(
+      act(ctx, 'P1', conjure(ctx, 'P1', offering, 'hand').id, 'castSpell', new Map([[0, 'P2']])),
+    );
+    expect(ctx.state.battlefield.some((perm) => perm.id === raven.id)).toBe(false);
+    // The crime happened, but no Raven was there to see it.
+    expect(ctx.state.eventLog.filter((event) => event.type === 'crime')).toHaveLength(1);
+    expect(ctx.state.pendingTriggers).toHaveLength(0);
+  });
+
   it("batch14-crime-graveyard — Deepmuck Desperado: targeting a card in an opponent's graveyard is a crime", () => {
     const ctx = pod('crime-graveyard');
     lands(ctx, 'B', 2);
