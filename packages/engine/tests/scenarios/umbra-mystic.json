@@ -17,12 +17,67 @@
     },
     {
       "name": "Scenario Removal",
-      "typeLine": "Instant",
+      "typeLine": "Sorcery",
       "manaCost": "{0}",
       "oracleText": "Destroy target creature."
     }
   ],
   "scenarios": [
+    {
+      "id": "umbra-mystic-cast-then-saves",
+      "title": "Umbra Mystic: cast from hand, it gives your enchanted creature's Aura umbra armor",
+      "clauses": [1],
+      "instructions": [
+        "Cast Umbra Mystic with three Plains.",
+        "Cast Scenario Removal targeting your enchanted Scenario Bear."
+      ],
+      "expectedOutcome": "With Umbra Mystic on the battlefield, Scenario Aura is destroyed instead and Scenario Bear stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Umbra Mystic", "Scenario Removal"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear",
+            {
+              "card": "Scenario Aura",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Umbra Mystic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Removal/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Umbra Mystic", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Aura"]
+          }
+        }
+      ]
+    },
     {
       "id": "umbra-mystic-aura-saves-creature",
       "title": "Umbra Mystic: an ordinary Aura on your creature has umbra armor and is destroyed instead",
@@ -35,16 +90,38 @@
           "battlefield": [
             "Umbra Mystic",
             "Scenario Bear",
-            { "card": "Scenario Aura", "attachedTo": { "player": "P1", "card": "Scenario Bear" } }
+            {
+              "card": "Scenario Aura",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
           ]
         }
       },
       "script": [
-        { "player": "P1", "choose": "/^Cast Scenario Removal/", "targets": ["Scenario Bear"] }
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Removal/",
+          "targets": ["Scenario Bear"]
+        }
       ],
       "expect": [
-        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Scenario Bear"] } },
-        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Aura"] } }
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Aura"]
+          }
+        }
       ]
     },
     {
@@ -60,15 +137,35 @@
           "hand": ["Scenario Removal"],
           "battlefield": [
             "Umbra Mystic",
-            { "card": "Scenario Aura", "attachedTo": { "player": "P2", "card": "Scenario Bear" } }
+            {
+              "card": "Scenario Aura",
+              "attachedTo": {
+                "player": "P2",
+                "card": "Scenario Bear"
+              }
+            }
           ]
         },
-        "P2": { "battlefield": ["Scenario Bear"] }
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
       },
       "script": [
-        { "player": "P1", "choose": "/^Cast Scenario Removal/", "targets": ["Scenario Bear"] }
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Removal/",
+          "targets": ["Scenario Bear"]
+        }
       ],
-      "expect": [{ "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Bear"] } }]
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
     }
   ]
 }

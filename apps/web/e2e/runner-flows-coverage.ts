@@ -844,6 +844,32 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(hand(page, 'Kappa Cannoneer')).toHaveCount(1);
     },
+    'cloudfin-raptor-cast-then-evolves': async (page) => {
+      await cast(page, 'Cloudfin Raptor', /Cloudfin Raptor[^]*resolves/);
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Cloudfin Raptor').locator('.counters')).toContainText(
+        '1',
+      );
+    },
+    'umbra-mystic-cast-then-saves': async (page) => {
+      await cast(page, 'Umbra Mystic', /Umbra Mystic[^]*resolves/);
+      await castAt(
+        page,
+        'Scenario Removal',
+        ['P1', 'Scenario Bear'],
+        /Scenario Removal[^]*resolves/,
+      );
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Aura')).toHaveCount(1);
+    },
+    'sire-of-seven-deaths-cast-then-ward': async (page) => {
+      await cast(page, 'Sire of Seven Deaths', /Sire of Seven Deaths[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toContainText('33');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Sire of Seven Deaths')).toHaveCount(1);
+    },
     'cloudfin-raptor-evolves': async (page) => {
       await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
       await passUntil(page, gameOver(page));

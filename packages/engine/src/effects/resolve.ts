@@ -4362,6 +4362,10 @@ function* executeAbilityEffects(
       case 'sacrifice': {
         const t = ref(effect.target);
         const perm = t === null ? undefined : findPermanent(ctx, t);
+        // "Sacrifice this": only a permanent its controller still controls (CR 701.21a), so a
+        // source that changed control in response stays.
+        if (effect.target === 'source' && perm !== undefined && perm.controllerId !== controller.id)
+          break;
         if (perm !== undefined)
           yield* moveObject(ctx, perm, { zone: 'graveyard', reason: 'sacrifice' });
         break;

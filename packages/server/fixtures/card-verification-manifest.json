@@ -24507,10 +24507,15 @@
             "evolve: a trigger on another creature you control entering, with an intervening-if (checked on trigger and on resolution) that it has greater power or toughness; puts a +1/+1 counter on this creature (CR 702.100)"
           ],
           "engineTestIds": [
+            "cards/cloudfin-raptor.test.ts::cloudfin-raptor-cast-then-evolves",
             "cards/cloudfin-raptor.test.ts::cloudfin-raptor-evolves",
             "cards/cloudfin-raptor.test.ts::cloudfin-raptor-not-bigger"
           ],
-          "viewerScenarioIds": ["cloudfin-raptor-evolves", "cloudfin-raptor-not-bigger"]
+          "viewerScenarioIds": [
+            "cloudfin-raptor-cast-then-evolves",
+            "cloudfin-raptor-evolves",
+            "cloudfin-raptor-not-bigger"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
@@ -24566,10 +24571,12 @@
             "ward with a life cost: an opponent's spell or ability targeting it is countered unless that player pays 7 life (CR 702.21a, CR 119.4)"
           ],
           "engineTestIds": [
+            "cards/sire-of-seven-deaths.test.ts::sire-of-seven-deaths-cast-then-ward",
             "cards/sire-of-seven-deaths.test.ts::sire-of-seven-deaths-ward-paid",
             "cards/sire-of-seven-deaths.test.ts::sire-of-seven-deaths-ward-declined"
           ],
           "viewerScenarioIds": [
+            "sire-of-seven-deaths-cast-then-ward",
             "sire-of-seven-deaths-ward-paid",
             "sire-of-seven-deaths-ward-declined"
           ]
@@ -24588,10 +24595,12 @@
             "rule static: Auras attached to permanents you control have umbra armor (CR 702.89)"
           ],
           "engineTestIds": [
+            "cards/umbra-mystic.test.ts::umbra-mystic-cast-then-saves",
             "cards/umbra-mystic.test.ts::umbra-mystic-aura-saves-creature",
             "cards/umbra-mystic.test.ts::umbra-mystic-opponents-creature"
           ],
           "viewerScenarioIds": [
+            "umbra-mystic-cast-then-saves",
             "umbra-mystic-aura-saves-creature",
             "umbra-mystic-opponents-creature"
           ]
