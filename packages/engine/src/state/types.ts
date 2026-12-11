@@ -926,6 +926,17 @@ export interface DamageShield {
    * would be dealt and otherwise to its controller.
    */
   reflect?: 'toSourceController' | 'toSourceCreatureElseController';
+  /**
+   * An area shield (Safe Passage, Ethereal Haze): also covers damage to every permanent this
+   * selector matches as the damage would be dealt, read with `controllerId` as "you".
+   */
+  recipientFilter?: import('../cards/selector').Selector;
+  /** Covers damage to every player and permanent ("prevent all damage that would be dealt by"). */
+  anyRecipient?: true;
+  /** Only damage from a source this selector matches as the damage would be dealt. */
+  sourceFilter?: import('../cards/selector').Selector;
+  /** Whose "you" the selectors read: the controller of the spell that made the shield. */
+  controllerId?: PlayerId;
 }
 
 /** Damage an effect owes because it prevented damage, dealt right after the prevented event. */

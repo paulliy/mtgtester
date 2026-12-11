@@ -441,6 +441,7 @@
     "Master Warcraft": "bc2e3cc5eaa6fe0dc6973c574f93a6693183f420215430d9f5a63b29ac59776a",
     "Megrim": "83d9ee580125628f230c3ee7f31f48b970801e38ac17de620b9defa5fbaedaa0",
     "Memory Erosion": "736e956c3db68c6cfe3bd94406f8d0ebb684da699081ed8637c6506ec0b93daa",
+    "Memory Lapse": "89105211e02754548ad3ca6c8cfbd46c249dd13f2ede05050d02c982cae07b5c",
     "Merchant of the Vale // Haggle": "ee78ac8b837ae0db0dd0a3b940baa65a9bfb9ca289850a43a0d8e72463b4d6b5",
     "Merrow Harbinger": "d877bde7c67944e31a57d6657921e7734ce19c8ef9387d20becbef8f6b69b38a",
     "Michelangelo, Mutant BFF": "0418633d293728d93d10480206f14f8228b73987887f92b07db5df260282a6d7",
@@ -582,6 +583,7 @@
     "Rumbleweed": "d4a704a36a7d4faa83b7e6277bd333d3a3b2c1431fad9cb92e152a12cb54ca73",
     "Rumor Gatherer": "d5b18ba7956be7118501bc486db3177a7bc8ebca881b24c031834ada00e7a19c",
     "Sacred Cat": "c408a9d01850fad41df272877408ca66bf463e95485053e33948493937cdd2c1",
+    "Safe Passage": "a663d20c21dcc69b0bca1bb7a90b09636b7e93f0555db0675f323abada0597f0",
     "Sage of Fables": "1423e05e7e7fc5bf74c33c20c1f368ebd1f4224c9c5112df484d654181aeb382",
     "Sagu Wildling // Roost Seek": "f997e2d8f7092364903b38c042797174867921f3f62d277c3d8976be2282394b",
     "Saheeli, Radiant Creator": "5fcdbdb1b0038c993dbfaa0905e47e68330a156d06911f6f550ed0be28799102",
@@ -703,6 +705,7 @@
     "The World Tree": "934382ae8a403358a995e14578212b2e26dfa67b479cadea4d53d31e79a95569",
     "Their Number Is Legion": "41b6712d088b044a1c75a4ef825006b3774b32f673850f48bb207b10e00e24a6",
     "Thief of Sanity": "44352787996dea003a98385b5d1be63c2be3915a0495ff7de8a606115a9e5bf0",
+    "Thirst for Knowledge": "e5b0481f98793fa6a04d92bea1c0fc2c88687b77a4342c8ded5393fe9b6fd222",
     "Thoughtseize": "d2e0f7e4f16b67aaa4e218a844393a9d167c546a9aab748d908b19661eeda516",
     "Thraben Inspector": "fcd14a5bfbf9f6717d8df2d44be298396b7f08c547154a4bf7b76057cec09f82",
     "Thran Vigil": "4681435b0c455851a223742deeff9a29d95407a7824801e31dda9b479173a4ad",
@@ -712,8 +715,10 @@
     "Thunderfoot Baloth": "ad245d778eb6fdf24778c3037b47c0b0bb89e80346f64557ce250b39123fb23f",
     "Thundermaw Hellkite": "6e4aa521c27b28fb2861e03abdda06a0e8b850bce340e5e4950ad313afe845f4",
     "Tibalt's Trickery": "e94f2ce5ff465845835e1127d3c99406773e2454e2054b5162cec2c00c13176b",
+    "Time Warp": "2f7b6bbe5c438b51068dac22deec7069d939948bc15d4bc94f373d9964a8449f",
     "Timeless Dragon": "4410a1ddc1ddbf3bb730c42bba515a459c779bb2730e728ce48943bed711db61",
     "Timeless Witness": "79e7e22eb6e4750dd43fb0ad0d2a140e315e940a088fc5fd3f020703cab878fb",
+    "Timetwister": "cf817b5a88657f1b40b356533faba6f3e2b03eb0100b24803e382f6a071ee28e",
     "Tinybones Joins Up": "e0975b6f80bbae0706c845c15bae881e181f8dda64878d0f101c568224c2d71a",
     "Tinybones, Trinket Thief": "fa942a88eac3190440d190334f15b964ae56dfb0fb5bcc87d876b8df28cf4651",
     "Tithe Drinker": "31d53d9d67f7b86d8bf3e6272052f18151af7f8e6d45584b9cd4e76a57f987ab",
@@ -5805,6 +5810,34 @@
         "Indestructible",
         "Trample"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "2f7b6bbe5c438b51068dac22deec7069d939948bc15d4bc94f373d9964a8449f": {
+      "oracleId": "dbd6a94b-62ff-4a10-9d52-bdd90b26e425",
+      "scryfallId": "7c46dd99-8af8-4cf2-9f98-734f73d9c456",
+      "name": "Time Warp",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target player takes an extra turn after this one.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -14029,6 +14062,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "89105211e02754548ad3ca6c8cfbd46c249dd13f2ede05050d02c982cae07b5c": {
+      "oracleId": "bbfb3e4a-b389-4391-8141-13b68c0ef2e0",
+      "scryfallId": "30202613-d05f-4f47-af97-d0b75ccac293",
+      "name": "Memory Lapse",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "89260b61c79de7bbe5a6665d51c5798add420bea6cf7b8eb3510220bb8baeebe": {
       "oracleId": "3635e4e5-e655-45f4-a444-39756f55129a",
       "scryfallId": "33965c48-a7ce-4a04-8251-8eeb2d908c0b",
@@ -16793,6 +16854,34 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "a663d20c21dcc69b0bca1bb7a90b09636b7e93f0555db0675f323abada0597f0": {
+      "oracleId": "dfa459a1-b065-4488-88d3-4da388261b52",
+      "scryfallId": "9fc65c3f-ad29-4368-bf45-8345a7ec6f31",
+      "name": "Safe Passage",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Prevent all damage that would be dealt to you and creatures you control this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "a6641d8a589b60feec25b6da189a097707da60158d6196778bc6365bcccf88ec": {
       "oracleId": "61c89b11-65c9-4fda-bbcd-d84de25df801",
@@ -21200,6 +21289,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "cf817b5a88657f1b40b356533faba6f3e2b03eb0100b24803e382f6a071ee28e": {
+      "oracleId": "c823e687-6311-4c99-974b-fd77d204141a",
+      "scryfallId": "fbee1e10-0b8c-44ea-b0e5-44cdd0bfcd76",
+      "name": "Timetwister",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "cf9d7ad93231927235c7773cf421c5d1865449e1166b7c23272cbce063d989dc": {
       "oracleId": "994bc16d-fdc6-475c-96df-beeb4d5aa03e",
       "scryfallId": "bc0de77a-c503-4000-9eb5-aa28a5e91082",
@@ -23885,6 +24002,34 @@
         "My Will Be Done",
         "Mill"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e5b0481f98793fa6a04d92bea1c0fc2c88687b77a4342c8ded5393fe9b6fd222": {
+      "oracleId": "939e6f71-185e-41f2-9d54-72cce06f1dce",
+      "scryfallId": "34577b57-06d6-4182-b29f-12c00bf22de1",
+      "name": "Thirst for Knowledge",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

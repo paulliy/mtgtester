@@ -5280,6 +5280,27 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         spellEffects.push({ op: 'counter', target, exileIfCountered: true });
         continue;
       }
+      // Memory Lapse, Remand, Hinder: the countered card goes to its owner's library or hand.
+      const counterTo = lower.match(
+        /^counter target spell\. if that spell is countered this way, put (?:it|that card) (on top of|on the bottom of|on your choice of the top or bottom of|into) its owner's (library|hand) instead of into that player's graveyard$/,
+      );
+      if (counterTo !== null && (counterTo[2] === 'hand') === (counterTo[1] === 'into')) {
+        const target = spellTargets.length;
+        spellTargets.push(counterSpellTarget('spell'));
+        spellEffects.push({
+          op: 'counter',
+          target,
+          counteredTo:
+            counterTo[2] === 'hand'
+              ? 'hand'
+              : counterTo[1] === 'on top of'
+                ? 'libraryTop'
+                : counterTo[1] === 'on the bottom of'
+                  ? 'libraryBottom'
+                  : 'libraryTopOrBottom',
+        });
+        continue;
+      }
       // Delay: the countered spell is exiled with time counters instead, and gains suspend.
       const counterSuspend = lower.match(
         /^counter target spell\. if the spell is countered this way, exile it with (\w+) time counters? on it instead of putting it into its owner's graveyard\. if it doesn't have suspend, it gains suspend$/,

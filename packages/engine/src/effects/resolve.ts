@@ -4093,6 +4093,15 @@ function* executeAbilityEffects(
             const exiled = yield* moveObject(ctx, countered.card, { zone: 'exile' });
             if (exiled !== null && exiled.zone === 'exile')
               suspendExiledCard(ctx, exiled as EngineCardObject, effect.exileWithTimeCounters);
+          } else if (
+            countered.card !== null &&
+            effect.counteredTo !== undefined &&
+            counteredCardZone(countered) === 'graveyard'
+          ) {
+            // Memory Lapse, Remand: the move to the graveyard is replaced. A spell that exiles
+            // itself whenever it leaves the stack (flashback) still ends in exile: that
+            // replacement applies to "anywhere else" too (CR 616.1, 702.34a).
+            yield* counteredToZone(ctx, countered.card, effect.counteredTo, controller.id, source);
           } else if (countered.card !== null) {
             yield* moveObject(ctx, countered.card, {
               zone: effect.exileIfCountered === true ? 'exile' : counteredCardZone(countered),
@@ -4633,6 +4642,32 @@ function* executeAbilityEffects(
       case 'discard':
         yield* discardCards(ctx, controller, effect.count);
         break;
+      case 'discardUnlessDiscard': {
+        const selectorSource = { cardId: source.cardId, controllerId: controller.id };
+        const matching = controller.hand.filter((card) =>
+          selectMatches(cardZoneCandidate(ctx, card, controller.id), effect.filter, selectorSource),
+        );
+        const single =
+          matching.length === 0
+            ? null
+            : yield* chooseCard(ctx, {
+                player: controller.id,
+                prompt: `${source.name}: discard a matching card, or discard ${effect.count} cards`,
+                cards: matching,
+                type: 'discard',
+                verb: 'Discard',
+                decline: {
+                  type: 'decline',
+                  description: `Discard ${effect.count} cards instead`,
+                  verb: `Discard ${effect.count}`,
+                },
+              });
+        const card =
+          single === null ? undefined : controller.hand.find((entry) => entry.id === single.id);
+        if (card !== undefined) yield* discardCard(ctx, card, controller.id, 'effect');
+        else yield* discardCards(ctx, controller, effect.count);
+        break;
+      }
       case 'mayDiscardThenDraw': {
         if (controller.hand.length === 0) break;
         const chosen = yield* chooseCard(ctx, {
@@ -6759,7 +6794,14 @@ function* executeAbilityEffects(
                   dealtBy: effect.dealtBy === true,
                 },
               }
-            : { playerId: controller.id }),
+            : effect.player === 'you' ||
+                (effect.recipients === undefined && effect.anyRecipient !== true)
+              ? { playerId: controller.id }
+              : {}),
+          ...(effect.recipients !== undefined ? { recipientFilter: effect.recipients } : {}),
+          ...(effect.anyRecipient === true ? { anyRecipient: true as const } : {}),
+          ...(effect.sourceFilter !== undefined ? { sourceFilter: effect.sourceFilter } : {}),
+          controllerId: controller.id,
           ...(effect.combatOnly === true ? { combatOnly: true as const } : {}),
           ...(sourceObjectId !== undefined ? { sourceObjectId } : {}),
           ...(effect.oneShot === true ? { oneShot: true as const } : {}),
@@ -8750,8 +8792,17 @@ function* executeAbilityEffects(
         // "Shuffle into your library" puts the cards there, then shuffles the whole library
         // (CR 701.20a). Through moveObjects, a commander among them offers its owner the
         // command zone instead (CR 903.9b).
-        yield* moveObjects(ctx, [...controller.hand, ...controller.graveyard], { zone: 'library' });
-        shuffleLibrary(ctx, controller);
+        // Timetwister: every player's cards move at once, then each library is shuffled.
+        const shufflers =
+          effect.players === 'each'
+            ? playersInApnapOrder(ctx).filter((player) => !player.hasLost)
+            : [controller];
+        yield* moveObjects(
+          ctx,
+          shufflers.flatMap((player) => [...player.hand, ...player.graveyard]),
+          { zone: 'library' },
+        );
+        for (const player of shufflers) shuffleLibrary(ctx, player);
         break;
       }
       case 'chaosWarp': {
@@ -9311,11 +9362,15 @@ function* executeAbilityEffects(
         }
         break;
       }
-      case 'takeExtraTurn':
+      case 'takeExtraTurn': {
+        // Time Warp: an illegal player target means the spell does nothing (CR 608.2b).
+        const takerId = effect.player === undefined ? controller.id : ref(effect.player);
+        if (takerId === null) break;
         // CR 500.7: the most recently created extra turn is taken first.
-        (ctx.state.extraTurns ??= []).unshift(controller.id);
-        emit(ctx, 'extraTurn', { player: controller.id, source: source.name }, controller.id);
+        (ctx.state.extraTurns ??= []).unshift(takerId);
+        emit(ctx, 'extraTurn', { player: takerId, source: source.name }, takerId);
         break;
+      }
       case 'councilVote': {
         const tally = [0, 0];
         for (const voterId of playersInTurnOrderFrom(ctx, controller.id)) {
@@ -11448,6 +11503,34 @@ function* counterUnlessPays(
     yield* moveObject(ctx, entry.card, {
       zone: exileIfCountered ? 'exile' : counteredCardZone(entry),
     });
+}
+
+/** Put a countered spell's card where its counterspell says, instead of its graveyard. */
+function* counteredToZone(
+  ctx: GameContext,
+  card: EngineCardObject,
+  to: 'libraryTop' | 'libraryBottom' | 'libraryTopOrBottom' | 'hand',
+  chooserId: PlayerId,
+  source: EffectSource,
+): GameGen<void> {
+  if (to === 'hand') {
+    yield* moveObject(ctx, card, { zone: 'hand' });
+    return;
+  }
+  let position: 'top' | 'bottom' = to === 'libraryBottom' ? 'bottom' : 'top';
+  if (to === 'libraryTopOrBottom') {
+    const outcome = yield {
+      decisionType: 'general' as const,
+      player: chooserId,
+      prompt: `${source.name}: put ${card.name} on the top or bottom of its owner's library`,
+      options: [
+        plainOption({ type: 'top', description: 'Put it on top', verb: 'Top' }),
+        plainOption({ type: 'bottom', description: 'Put it on the bottom', verb: 'Bottom' }),
+      ],
+    };
+    position = outcome.index === 1 ? 'bottom' : 'top';
+  }
+  yield* moveObject(ctx, card, { zone: 'library', libraryPosition: position });
 }
 
 /**

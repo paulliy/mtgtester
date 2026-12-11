@@ -228,22 +228,154 @@
     },
     {
       "rank": 4,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 9,
-      "weightedCards": 9,
-      "weightedDecks": 234443,
-      "slotShare": 0.00027886,
-      "xmageKnown": 4,
+      "feature": "Win/lose-game effects and static",
+      "description": "Add 'you win the game' effect and can't-lose/can't-win static.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 206408,
+      "slotShare": 0.00024551,
+      "xmageKnown": 2,
       "members": [
         {
-          "name": "Echo of Eons",
-          "rank": 2570,
-          "decks": 64466,
+          "name": "Triskaidekaphile",
+          "rank": 1455,
+          "decks": 111781,
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The only hand-and-graveyard shuffle op, shuffleHandGraveyardIntoLibrary, has no player scope, so the schema cannot say that each player (not only the controller) shuffles their hand and graveyard into their library."
+          "reason": "No effect makes its controller win the game."
         },
+        {
+          "name": "Platinum Angel",
+          "rank": 1746,
+          "decks": 94627,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No static rule makes its controller unable to lose the game and opponents unable to win while it is on the battlefield; the only such effect in the schema is the one-shot angelGrace spell effect, which is not the same."
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "feature": "Enter-with-counters rider on blink, reanimation and copy",
+      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
+      "cards": 5,
+      "weightedCards": 5,
+      "weightedDecks": 199958,
+      "slotShare": 0.00023784,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Planar Incision",
+          "rank": 2234,
+          "decks": 74111,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The +1/+1 counter placed on the permanent as it returns cannot be stated: blinkTarget has no counter option, and no later effect can refer to the new object."
+        },
+        {
+          "name": "Altered Ego",
+          "rank": 3901,
+          "decks": 41962,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The copy enters with X additional +1/+1 counters, but addCounterByType takes a fixed number and no other field gives the copy a variable counter count."
+        },
+        {
+          "name": "Lilysplash Mentor",
+          "rank": 4778,
+          "decks": 33311,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The returned creature must enter with a +1/+1 counter, but the blink op cannot place counters on the new object and a counter effect aimed at the targeted creature would refer to the exiled object."
+        },
+        {
+          "name": "Valkyrie's Call",
+          "rank": 4937,
+          "decks": 32046,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
+        },
+        {
+          "name": "Recommission",
+          "rank": 7633,
+          "decks": 18528,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "feature": "Turn-history conditions",
+      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
+      "cards": 6,
+      "weightedCards": 6,
+      "weightedDecks": 187049,
+      "slotShare": 0.00022248,
+      "xmageKnown": 3,
+      "members": [
+        {
+          "name": "Chart a Course",
+          "rank": 1958,
+          "decks": 84604,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition checks whether you attacked this turn, so the discard cannot be made conditional on it exactly."
+        },
+        {
+          "name": "Knight of the Ebon Legion",
+          "rank": 4819,
+          "decks": 32991,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "opponentsLostLifeThisTurn counts only opponents, so 'if a player lost 4 or more life this turn' including you cannot be expressed."
+        },
+        {
+          "name": "Needle Drop",
+          "rank": 6572,
+          "decks": 22845,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
+        },
+        {
+          "name": "Admiral Beckett Brass",
+          "rank": 7181,
+          "decks": 20226,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
+        },
+        {
+          "name": "Gorma, the Gullet",
+          "rank": 7598,
+          "decks": 18660,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
+        },
+        {
+          "name": "Tragic Trajectory",
+          "rank": 12808,
+          "decks": 7723,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "feature": "Per-player scope and chooser on effects",
+      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
+      "cards": 8,
+      "weightedCards": 8,
+      "weightedDecks": 169977,
+      "slotShare": 0.00020218,
+      "xmageKnown": 3,
+      "members": [
         {
           "name": "Skullwinder",
           "rank": 3657,
@@ -307,146 +439,6 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "feature": "Win/lose-game effects and static",
-      "description": "Add 'you win the game' effect and can't-lose/can't-win static.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 206408,
-      "slotShare": 0.00024551,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Triskaidekaphile",
-          "rank": 1455,
-          "decks": 111781,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect makes its controller win the game."
-        },
-        {
-          "name": "Platinum Angel",
-          "rank": 1746,
-          "decks": 94627,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No static rule makes its controller unable to lose the game and opponents unable to win while it is on the battlefield; the only such effect in the schema is the one-shot angelGrace spell effect, which is not the same."
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "feature": "Enter-with-counters rider on blink, reanimation and copy",
-      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 199958,
-      "slotShare": 0.00023784,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Planar Incision",
-          "rank": 2234,
-          "decks": 74111,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The +1/+1 counter placed on the permanent as it returns cannot be stated: blinkTarget has no counter option, and no later effect can refer to the new object."
-        },
-        {
-          "name": "Altered Ego",
-          "rank": 3901,
-          "decks": 41962,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The copy enters with X additional +1/+1 counters, but addCounterByType takes a fixed number and no other field gives the copy a variable counter count."
-        },
-        {
-          "name": "Lilysplash Mentor",
-          "rank": 4778,
-          "decks": 33311,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The returned creature must enter with a +1/+1 counter, but the blink op cannot place counters on the new object and a counter effect aimed at the targeted creature would refer to the exiled object."
-        },
-        {
-          "name": "Valkyrie's Call",
-          "rank": 4937,
-          "decks": 32046,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
-        },
-        {
-          "name": "Recommission",
-          "rank": 7633,
-          "decks": 18528,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
-        }
-      ]
-    },
-    {
-      "rank": 7,
-      "feature": "Turn-history conditions",
-      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 6,
-      "weightedCards": 6,
-      "weightedDecks": 187049,
-      "slotShare": 0.00022248,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Chart a Course",
-          "rank": 1958,
-          "decks": 84604,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether you attacked this turn, so the discard cannot be made conditional on it exactly."
-        },
-        {
-          "name": "Knight of the Ebon Legion",
-          "rank": 4819,
-          "decks": 32991,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "opponentsLostLifeThisTurn counts only opponents, so 'if a player lost 4 or more life this turn' including you cannot be expressed."
-        },
-        {
-          "name": "Needle Drop",
-          "rank": 6572,
-          "decks": 22845,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
-        },
-        {
-          "name": "Admiral Beckett Brass",
-          "rank": 7181,
-          "decks": 20226,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
-        },
-        {
-          "name": "Gorma, the Gullet",
-          "rank": 7598,
-          "decks": 18660,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
-        },
-        {
-          "name": "Tragic Trajectory",
-          "rank": 12808,
-          "decks": 7723,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
         }
       ]
     },
@@ -2232,6 +2224,10 @@
     },
     {
       "name": "Dwarven Grunt",
+      "by": "modeled"
+    },
+    {
+      "name": "Echo of Eons",
       "by": "modeled"
     },
     {

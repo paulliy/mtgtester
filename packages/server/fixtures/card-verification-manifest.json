@@ -24801,6 +24801,114 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "bbfb3e4a-b389-4391-8141-13b68c0ef2e0": {
+      "name": "Memory Lapse",
+      "oracleSha256": "89105211e02754548ad3ca6c8cfbd46c249dd13f2ede05050d02c982cae07b5c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.",
+          "implementation": [
+            "counter target spell with counteredTo libraryTop: the countered card goes on top of its owner's library; a spell that exiles itself on leaving the stack (flashback) still goes to exile"
+          ],
+          "engineTestIds": [
+            "cards/memory-lapse.test.ts::memory-lapse-top-of-library",
+            "cards/memory-lapse.test.ts::memory-lapse-flashback-exiled",
+            "batch13.test.ts::batch13-memory-lapse",
+            "batch13.test.ts::batch13-lapse-flashback"
+          ],
+          "viewerScenarioIds": ["memory-lapse-top-of-library", "memory-lapse-flashback-exiled"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dbd6a94b-62ff-4a10-9d52-bdd90b26e425": {
+      "name": "Time Warp",
+      "oracleSha256": "2f7b6bbe5c438b51068dac22deec7069d939948bc15d4bc94f373d9964a8449f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player takes an extra turn after this one.",
+          "implementation": [
+            "target player; takeExtraTurn for that player (newest extra turn first, CR 500.7); an illegal target gives no turn"
+          ],
+          "engineTestIds": [
+            "cards/time-warp.test.ts::time-warp-target-opponent",
+            "cards/time-warp.test.ts::time-warp-target-self",
+            "batch13.test.ts::batch13-time-warp",
+            "batch13.test.ts::batch13-time-warp-illegal"
+          ],
+          "viewerScenarioIds": ["time-warp-target-opponent", "time-warp-target-self"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c823e687-6311-4c99-974b-fd77d204141a": {
+      "name": "Timetwister",
+      "oracleSha256": "cf817b5a88657f1b40b356533faba6f3e2b03eb0100b24803e382f6a071ee28e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+          "implementation": [
+            "shuffleHandGraveyardIntoLibrary for each player still in the game (all cards move at once, then each library is shuffled), then each player draws seven"
+          ],
+          "engineTestIds": [
+            "cards/timetwister.test.ts::timetwister-each-player-wheels",
+            "cards/timetwister.test.ts::timetwister-battlefield-untouched",
+            "batch13.test.ts::batch13-timetwister"
+          ],
+          "viewerScenarioIds": [
+            "timetwister-each-player-wheels",
+            "timetwister-battlefield-untouched"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "939e6f71-185e-41f2-9d54-72cce06f1dce": {
+      "name": "Thirst for Knowledge",
+      "oracleSha256": "e5b0481f98793fa6a04d92bea1c0fc2c88687b77a4342c8ded5393fe9b6fd222",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+          "implementation": [
+            "draw three; discardUnlessDiscard: choose an artifact card in hand to discard, or decline and discard two cards (no artifact in hand means two cards)"
+          ],
+          "engineTestIds": [
+            "cards/thirst-for-knowledge.test.ts::thirst-for-knowledge-discard-artifact",
+            "cards/thirst-for-knowledge.test.ts::thirst-for-knowledge-discard-two",
+            "batch13.test.ts::batch13-thirst",
+            "batch13.test.ts::batch13-thirst-decline"
+          ],
+          "viewerScenarioIds": [
+            "thirst-for-knowledge-discard-artifact",
+            "thirst-for-knowledge-discard-two"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dfa459a1-b065-4488-88d3-4da388261b52": {
+      "name": "Safe Passage",
+      "oracleSha256": "a663d20c21dcc69b0bca1bb7a90b09636b7e93f0555db0675f323abada0597f0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all damage that would be dealt to you and creatures you control this turn.",
+          "implementation": [
+            "createDamageShield this turn covering the controller and any permanent matching creatures you control when the damage would be dealt"
+          ],
+          "engineTestIds": [
+            "cards/safe-passage.test.ts::safe-passage-you-and-your-creatures",
+            "batch13.test.ts::batch13-safe-passage"
+          ],
+          "viewerScenarioIds": ["safe-passage-you-and-your-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

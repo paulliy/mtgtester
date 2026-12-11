@@ -648,6 +648,13 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'foretold':
       return { ...base, text: 'foretells a card' };
 
+    // Time Warp: the log names who gets the turn, which may not be the caster.
+    case 'extraTurn':
+      return {
+        ...base,
+        text: `will take an extra turn after this one (${str(p, 'source') ?? 'an effect'})`,
+      };
+
     case 'manaAbilityActivated':
       return {
         ...base,

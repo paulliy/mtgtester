@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Memory Lapse",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card.\nFlashback {1}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "memory-lapse-top-of-library",
+      "title": "Memory Lapse: the countered spell goes on top of its owner's library instead of the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Insight, then, holding priority, cast Memory Lapse targeting it."
+      ],
+      "expectedOutcome": "Scenario Insight is countered and put on top of your library; it is not in your graveyard, and no card is drawn by it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight", "Memory Lapse"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Insight/" },
+        { "player": "P1", "choose": "/^Cast Memory Lapse/", "targets": ["Scenario Insight"] }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "library", "has": ["Scenario Insight"] } },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Memory Lapse"],
+            "lacks": ["Scenario Insight"]
+          }
+        },
+        { "zone": { "player": "P1", "zone": "hand", "lacks": ["Scenario Insight"] } }
+      ]
+    },
+    {
+      "id": "memory-lapse-flashback-exiled",
+      "title": "Memory Lapse: a flashback spell it counters is exiled, not put on the library",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Echo from your graveyard with flashback, then cast Memory Lapse targeting it."
+      ],
+      "expectedOutcome": "Scenario Echo is countered and exiled, because flashback exiles it whenever it would leave the stack; it is not in your library.",
+      "seats": {
+        "P1": {
+          "hand": ["Memory Lapse"],
+          "graveyard": ["Scenario Echo"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Echo/" },
+        { "player": "P1", "choose": "/^Cast Memory Lapse/", "targets": ["Scenario Echo"] }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "exile", "has": ["Scenario Echo"] } },
+        { "zone": { "player": "P1", "zone": "library", "lacks": ["Scenario Echo"] } }
+      ]
+    }
+  ]
+}

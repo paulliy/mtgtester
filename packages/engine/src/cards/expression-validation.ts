@@ -485,18 +485,7 @@ const effectExpressions = {
   goadEachOpponent: {},
   createTreasureForDeaths: {},
   preventCombatDamageAll: {},
-  createDamageShield: {
-    player: optional(oneOf('you')),
-    target: optional(reference),
-    dealtTo: optional(flag),
-    dealtBy: optional(flag),
-    combatOnly: optional(flag),
-    chosenSource: optional(flag),
-    oneShot: optional(flag),
-    reflect: optional(oneOf('toSourceController', 'toSourceCreatureElseController')),
-    andPlaneswalkersYouControl: optional(flag),
-    sources: optional(oneOf('youDontControl')),
-  },
+  createDamageShield: { recipients: optional(selector), sourceFilter: optional(selector) },
   copyTargetSpell: { newTargets: optional(flag) },
   replicateCopies: { optional: optional(flag), oncePerTurn: optional(flag) },
   copyCastSpell: { optional: optional(flag), oncePerTurn: optional(flag) },
@@ -576,6 +565,7 @@ const effectExpressions = {
   draw: { count: numberValue },
   additionalLandPlaysThisTurn: { count: numberValue },
   discard: {},
+  discardUnlessDiscard: { filter: selector },
   putFromHandOnLibraryTop: { count: numberValue },
   discardAtRandom: { count: numberValue },
   discardTarget: { count: numberValue },
@@ -820,6 +810,19 @@ const effectExpressions = {
  * Malformed payloads surface as authoring issues, never silently pass.
  */
 const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = {
+  createDamageShield: {
+    player: optional(oneOf('you')),
+    target: optional(reference),
+    dealtTo: optional(flag),
+    dealtBy: optional(flag),
+    combatOnly: optional(flag),
+    chosenSource: optional(flag),
+    oneShot: optional(flag),
+    reflect: optional(oneOf('toSourceController', 'toSourceCreatureElseController')),
+    andPlaneswalkersYouControl: optional(flag),
+    sources: optional(oneOf('youDontControl')),
+    anyRecipient: optional(flag),
+  },
   eachPlayerMayPutCountersAndGoad: { counter: text },
   // The executor reads only 'all'; anything else would silently mean "your graveyard".
   graveyardToBattlefieldEach: { scope: optional(oneOf('you', 'all')) },

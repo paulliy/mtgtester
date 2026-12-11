@@ -1012,6 +1012,12 @@ export type Effect =
       andPlaneswalkersYouControl?: true;
       /** "... by sources you don't control", checked as the damage would be dealt. */
       sources?: 'youDontControl';
+      /** "... to you and creatures you control" (Safe Passage): also these permanents. */
+      recipients?: Selector;
+      /** "Prevent all damage that would be dealt by creatures" (Ethereal Haze): to anything. */
+      anyRecipient?: true;
+      /** "... by creatures [your opponents control]": only from matching sources. */
+      sourceFilter?: Selector;
     }
   /** "Copy target … spell" (CR 707.10); `newTargets`: "you may choose new targets for the copy". */
   | { op: 'copyTargetSpell'; target: number; newTargets?: true }
@@ -1121,6 +1127,12 @@ export type Effect =
       op: 'counter';
       target: number;
       exileIfCountered?: boolean;
+      /**
+       * "If that spell is countered this way, put it on top of / on the bottom of / into its
+       * owner's library / hand instead" (Memory Lapse, Remand); `libraryTopOrBottom` is the
+       * countering spell's controller's choice (Hinder).
+       */
+      counteredTo?: 'libraryTop' | 'libraryBottom' | 'libraryTopOrBottom' | 'hand';
       /**
        * Delay: "exile it with N time counters on it instead of putting it into its owner's
        * graveyard. If it doesn't have suspend, it gains suspend."
@@ -1295,6 +1307,11 @@ export type Effect =
   | { op: 'additionalLandPlaysThisTurn'; count: Value }
   | { op: 'discard'; count: number } // controller chooses cards to discard
   /**
+   * "Discard two cards unless you discard an artifact card" (Thirst for Knowledge): the
+   * controller either discards one card matching `filter` or discards `count` cards.
+   */
+  | { op: 'discardUnlessDiscard'; count: number; filter: Selector }
+  /**
    * "You may discard a card. If you do, draw a card. If a creature card was discarded this way,
    * draw two cards instead" (Lukka, Wayward Bonder): `instead` replaces the draw count when the
    * discarded card matched its filter as it was discarded.
@@ -1467,7 +1484,8 @@ export type Effect =
    * "Take an extra turn after this one" (Plea for Power, CR 500.7): the controller's extra turn
    * comes directly after this one, ahead of extra turns created earlier.
    */
-  | { op: 'takeExtraTurn' }
+  /** `player`: "target player takes an extra turn" (Time Warp); absent, the controller. */
+  | { op: 'takeExtraTurn'; player?: EffectRef }
   /**
    * Will of the council: "Starting with you, each player votes for A or B. If A gets more votes,
    * …. If B gets more votes or the vote is tied, …." (Plea for Power, CR 701.38). Each player
@@ -2123,7 +2141,8 @@ export type Effect =
   | { op: 'mayPayEnergyUpTo'; min: number; max: Value; then?: Effect[] }
   | { op: 'mayPayEnergy'; amount: Value; then?: Effect[] }
   | { op: 'doublePlayerCounters' }
-  | { op: 'shuffleHandGraveyardIntoLibrary' }
+  /** `players: 'each'`: every player at once (Timetwister); absent, the controller. */
+  | { op: 'shuffleHandGraveyardIntoLibrary'; players?: 'each' }
   | { op: 'chaosWarp'; target: EffectRef }
   | { op: 'manifestTop'; player: 'you' | 'eventPlayer' }
   | { op: 'manifestTopForTargetController'; target: EffectRef }

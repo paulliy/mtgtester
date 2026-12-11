@@ -1860,6 +1860,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'memory-lapse.json',
+    file: scenarioFile(
+      'memory-lapse.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/memory-lapse.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'merrow-harbinger.json',
     file: scenarioFile(
       'merrow-harbinger.json',
@@ -2507,6 +2517,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'safe-passage.json',
+    file: scenarioFile(
+      'safe-passage.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/safe-passage.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sanguine-bond.json',
     file: scenarioFile(
       'sanguine-bond.json',
@@ -3062,6 +3082,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'thirst-for-knowledge.json',
+    file: scenarioFile(
+      'thirst-for-knowledge.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thirst-for-knowledge.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'thraben-inspector.json',
     file: scenarioFile(
       'thraben-inspector.json',
@@ -3070,6 +3103,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/thraben-inspector.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'time-warp.json',
+    file: scenarioFile(
+      'time-warp.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/time-warp.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3096,6 +3139,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/timeless-witness.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'timetwister.json',
+    file: scenarioFile(
+      'timetwister.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/timetwister.json', import.meta.url),
         'utf8',
       ),
     ),
