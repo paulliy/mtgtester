@@ -2732,16 +2732,40 @@ export function* discardCard(
       }
     }
   }
+  // Madness (CR 702.35a): "If a player would discard this card, that player discards it, but
+  // exiles it instead of putting it into their graveyard." It is still a discard.
+  const madness = hidden ? undefined : ctx.defs.get(card.oracleId)?.madness;
   const discarded = yield* moveObject(
     ctx,
     card,
-    hidden ? { zone: 'library', libraryPosition: 'top' } : { zone: 'graveyard' },
+    hidden
+      ? { zone: 'library', libraryPosition: 'top' }
+      : madness !== undefined
+        ? { zone: 'exile' }
+        : { zone: 'graveyard' },
   );
   if (!hidden && discarded !== null) {
     for (const trigger of ctx.state.pendingTriggers) {
       if (trigger.scope?.eventObjectId === card.id)
         trigger.scope.eventObjectDestinationId = discarded.id;
     }
+  }
+  if (madness !== undefined && discarded !== null && discarded.zone === 'exile') {
+    emit(ctx, 'madnessExiled', { player: card.ownerId, name: card.name }, card.ownerId);
+    // "When this card is exiled this way, its owner may cast it": the owner controls the trigger.
+    ctx.state.pendingTriggers.push({
+      controllerId: card.ownerId,
+      sourceCardId: card.cardId,
+      sourceOracleId: card.oracleId,
+      sourceName: card.name,
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [{ op: 'madnessCast' }],
+        description: `Madness ${manaCostTextOf(madness)} — cast it for its madness cost`,
+      },
+      scope: { triggerObjectId: discarded.id },
+    });
   }
   return !hidden;
 }

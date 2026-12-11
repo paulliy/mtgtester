@@ -1085,10 +1085,21 @@ export type Effect =
   | { op: 'destroyAndCreateTokensEqualToManaValue'; target: EffectRef; spec: TokenSpec }
   | { op: 'exile'; target: EffectRef } // target creature
   | { op: 'exileCard'; target: EffectRef }
+  /**
+   * "Exile target creature and put N time counters on it. If it doesn't have suspend, it gains
+   * suspend." (Suspend, Doom's Time Platform): a permanent or a graveyard card, exiled with N time
+   * counters and suspend (CR 702.62).
+   */
+  | { op: 'exileWithTimeCounters'; target: EffectRef; count: number }
   | {
       op: 'counter';
       target: number;
       exileIfCountered?: boolean;
+      /**
+       * Delay: "exile it with N time counters on it instead of putting it into its owner's
+       * graveyard. If it doesn't have suspend, it gains suspend."
+       */
+      exileWithTimeCounters?: number;
       addManaAtNextMainPhase?: boolean;
       /**
        * "If [condition], add an amount of {C} equal to the amount of mana spent to cast that
@@ -1229,6 +1240,12 @@ export type Effect =
    * triggers `suspendPlay`.
    */
   | { op: 'suspendRemoveTimeCounter' }
+  /**
+   * Madness's trigger (CR 702.35a): "When this card is exiled this way, its owner may cast it by
+   * paying [cost] rather than paying its mana cost. If that player doesn't, they put this card
+   * into their graveyard." Acts on the exiled card named by the trigger's `triggerObjectId`.
+   */
+  | { op: 'madnessCast' }
   /**
    * A delayed "sacrifice them" / "exile the tokens" for a group of tokens one effect created
    * (mobilize, myriad): one trigger for the whole group, acting on the members still on the

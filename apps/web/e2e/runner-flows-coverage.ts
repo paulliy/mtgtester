@@ -802,6 +802,60 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Rock')).toHaveCount(0);
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Rock')).toHaveCount(7);
     },
+    'obsessive-search-madness-cast': async (page) => {
+      await activateOnly(page, 'Scenario Outlet');
+      const madness = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: /Cast Obsessive Search for its madness cost/ });
+      await passStackUntil(page, madness);
+      await madness.click();
+      const castFree = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Cast Obsessive Search', exact: true });
+      if (await visibleSoon(castFree)) await castFree.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Obsessive Search'));
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Exile', 'Obsessive Search')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+    },
+    'obsessive-search-madness-declined': async (page) => {
+      await activateOnly(page, 'Scenario Outlet');
+      const decline = page.getByRole('button', {
+        name: 'Put Obsessive Search into your graveyard',
+      });
+      await passStackUntil(page, decline);
+      await decline.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Obsessive Search'));
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Exile', 'Obsessive Search')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(0);
+    },
+    'suspend-exiles-with-two-counters': async (page) => {
+      await castAt(page, 'Suspend', ['P2', 'Scenario Bear'], /Suspend[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bear')).toHaveCount(1);
+      await expect(logLine(page, /time counter/i).first()).toBeVisible();
+    },
+    'suspend-only-owners-upkeep': async (page) => {
+      await castAt(page, 'Suspend', ['P1', 'Scenario Bear'], /Suspend[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bear')).toHaveCount(1);
+    },
+    'kappa-cannoneer-improvise': async (page) => {
+      await cast(page, 'Kappa Cannoneer', /Kappa Cannoneer[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Kappa Cannoneer')).toHaveCount(1);
+      for (const name of ['Scenario Gear', 'Scenario Cog', 'Scenario Sprocket'])
+        await expect(tapBadge(page, 'P1', name)).toHaveCount(1);
+    },
+    'kappa-cannoneer-improvise-not-blue': async (page) => {
+      const card = hand(page, 'Kappa Cannoneer');
+      await expect(card).toBeVisible();
+      await expect(card).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Kappa Cannoneer')).toHaveCount(1);
+    },
     'denethor-creature-died-makes-soldier': async (page) => {
       await activateOnly(page, 'Denethor, Ruling Steward');
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));

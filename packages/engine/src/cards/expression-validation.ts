@@ -520,6 +520,7 @@ const effectExpressions = {
   destroyAndCreateTokensEqualToManaValue: {},
   exile: {},
   exileCard: {},
+  exileWithTimeCounters: { count: finite },
   counter: {
     manaSpentAtNextMainPhase: optional((value, path, issues) => {
       if (value === null || typeof value !== 'object' || Array.isArray(value)) {
@@ -567,6 +568,7 @@ const effectExpressions = {
   suspendRemoveTimeCounter: {},
   removeCreatedObjects: {},
   suspendPlay: {},
+  madnessCast: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},
   exileSource: {},
   draw: { count: numberValue },

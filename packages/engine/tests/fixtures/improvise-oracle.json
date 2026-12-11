@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-10",
+  "cards": [
+    {
+      "sha256": "ade061f99ae062ba6096e396f84bce6db0b9f7b79de99582eca146a261c5530a",
+      "card": {
+        "oracleId": "7fffbe7f-ad78-4bb6-a611-c37e495c6ee0",
+        "scryfallId": "99cd996f-be74-4dbb-9460-6d650cedfca6",
+        "name": "Kappa Cannoneer",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Turtle Warrior",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Turtle",
+          "Warrior"
+        ],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWard {4}\nWhenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c86717b93bfb37f6f600fe709051bfda9b083b38c173608ca2ab233d7fbae11",
+      "card": {
+        "oracleId": "d9e24d7c-0907-45c1-b5d3-9fb16a929868",
+        "scryfallId": "daaa7b7e-76fc-47a0-a58d-1169be1aa335",
+        "name": "Organic Extinction",
+        "manaCost": "{8}{W}{W}",
+        "cmc": 10,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nDestroy all nonartifact creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ce26c0bfbbe3e6af394e87a675bb0338bdf1461739a88c1a84e822c5ba81cb5e",
+      "card": {
+        "oracleId": "55f7b005-31ea-4865-a8f3-460d15bed795",
+        "scryfallId": "339acb17-4b8e-4836-9cc5-8a0a946ebc73",
+        "name": "Arc Reactor",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nThis artifact enters tapped.\n{T}: Add {C}{C}{C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "192213345e5bf0a32cc84d6213e467b51d61f4da5063d44adc6d667d64d86fa2",
+      "card": {
+        "oracleId": "f56596be-e12f-4ab6-af61-3ef8dc87134c",
+        "scryfallId": "07fff0a3-1315-42f7-9d36-4f5eaad0c62e",
+        "name": "Reverse Engineer",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nDraw three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1594158403cf1cded6e3a6981e3a57e39a0fad860d1c5e0dc387e78edb978b84",
+      "card": {
+        "oracleId": "c4920e95-a6fc-4373-a0d6-244f51851364",
+        "scryfallId": "34785944-7b51-48a9-855c-3e656cd78251",
+        "name": "Metallic Rebuke",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nCounter target spell unless its controller pays {3}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

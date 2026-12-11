@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Kappa Cannoneer",
+  "supportCards": [
+    { "name": "Scenario Gear", "typeLine": "Artifact", "manaCost": "{1}" },
+    { "name": "Scenario Cog", "typeLine": "Artifact", "manaCost": "{1}" },
+    { "name": "Scenario Sprocket", "typeLine": "Artifact", "manaCost": "{1}" }
+  ],
+  "scenarios": [
+    {
+      "id": "kappa-cannoneer-improvise",
+      "title": "Kappa Cannoneer: three untapped artifacts pay {3} of its cost with improvise",
+      "clauses": [1, 3],
+      "instructions": [
+        "With three Islands and three untapped artifacts, cast Kappa Cannoneer, tapping the artifacts for {3}."
+      ],
+      "expectedOutcome": "The three Islands and three artifacts pay {5}{U}; Kappa Cannoneer enters and gets a +1/+1 counter from its own trigger.",
+      "seats": {
+        "P1": {
+          "hand": ["Kappa Cannoneer"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Scenario Gear",
+            "Scenario Cog",
+            "Scenario Sprocket"
+          ]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Kappa Cannoneer/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Kappa Cannoneer"] } },
+        { "tapped": { "card": "Scenario Gear", "equals": true } },
+        { "tapped": { "card": "Scenario Cog", "equals": true } },
+        { "tapped": { "card": "Scenario Sprocket", "equals": true } },
+        { "counters": { "card": "Kappa Cannoneer", "counter": "+1/+1", "equals": 1 } }
+      ]
+    },
+    {
+      "id": "kappa-cannoneer-improvise-not-blue",
+      "title": "Kappa Cannoneer: artifacts pay only generic mana, so six artifacts without blue mana cannot cast it",
+      "clauses": [1],
+      "instructions": [
+        "With six artifacts and no land, try to cast Kappa Cannoneer: it is not offered, since no artifact can pay {U}."
+      ],
+      "expectedOutcome": "Kappa Cannoneer cannot be cast and stays in hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Kappa Cannoneer"],
+          "battlefield": [
+            "Scenario Gear",
+            "Scenario Cog",
+            "Scenario Sprocket",
+            "Scenario Gear",
+            "Scenario Cog",
+            "Scenario Sprocket"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "hand", "has": ["Kappa Cannoneer"] } },
+        { "zone": { "player": "P1", "zone": "battlefield", "lacks": ["Kappa Cannoneer"] } }
+      ]
+    }
+  ]
+}

@@ -516,6 +516,12 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * Time counters on this card in exile. A card with suspend, in exile, with a time counter on it
    * is suspended (CR 702.62b); a new object after a zone change has none (CR 400.7).
    */
+  /**
+   * "If it doesn't have suspend, it gains suspend" (Delay, Suspend): this exiled object has
+   * suspend for as long as it stays this object (CR 702.62b), so its time counters come off at
+   * its owner's upkeep and it may be played when the last one is removed.
+   */
+  gainedSuspend?: true;
   timeCounters?: number;
   /** Power Pack replaces only a move from the spell’s stack object to a graveyard. */
   exileIfGraveyardFromStack?: true;

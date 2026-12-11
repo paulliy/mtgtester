@@ -1899,16 +1899,18 @@ export function playFromZonePermission(
 }
 
 /**
- * Does this spell let something other than mana help pay for it: convoke (CR 702.51) or delve
- * (CR 702.66)?
+ * Does this spell let something other than mana help pay for it: convoke (CR 702.51), delve
+ * (CR 702.66) or improvise (CR 702.126)?
  */
 export function spellHasConvoke(def: CardDefinition): boolean {
-  return def.ruleStatics.some((rule) => rule.kind === 'convoke' || rule.kind === 'delve');
+  return def.ruleStatics.some(
+    (rule) => rule.kind === 'convoke' || rule.kind === 'delve' || rule.kind === 'improvise',
+  );
 }
 
 /**
- * The non-mana payment sources a spell's controller may use (CR 601.2h), for `def`'s convoke
- * and delve. Convoke (CR 702.51a): each untapped creature they control pays for {1} or one mana
+ * The non-mana payment sources a spell's controller may use (CR 601.2h), for `def`'s convoke,
+ * improvise and delve. Convoke (CR 702.51a): each untapped creature they control pays for {1} or one mana
  * of one of its colors; a colorless creature pays generic mana only, as its {C} unit does.
  * Delve (CR 702.66a): each card in their graveyard, exiled, pays for {1}; its convoked {C} unit
  * pays a generic pip and never a {C} pip. `excludeCardId` is the spell's own card, which can't
@@ -1932,8 +1934,22 @@ export function convokeSourcesFor(
             delve: true,
           }))
       : [];
-  if (def !== undefined && !def.ruleStatics.some((rule) => rule.kind === 'convoke')) return delve;
-  return [...convokeCreatureSources(ctx, playerId), ...delve];
+  const convoke =
+    def === undefined || def.ruleStatics.some((rule) => rule.kind === 'convoke')
+      ? convokeCreatureSources(ctx, playerId)
+      : [];
+  // Improvise (CR 702.126a): each untapped artifact they control, tapped, pays for {1}. An
+  // artifact creature already convoking pays generic mana that way, so it is offered once.
+  const improvise =
+    def !== undefined && def.ruleStatics.some((rule) => rule.kind === 'improvise')
+      ? ctx.state.battlefield.flatMap((perm): ManaSource[] => {
+          if (perm.controllerId !== playerId || perm.tapped) return [];
+          if (convoke.some((source) => source.cardId === perm.cardId)) return [];
+          if (!computeCharacteristics(ctx, perm).types.includes('Artifact')) return [];
+          return [{ cardId: perm.cardId, units: [['C']], costs: [{ kind: 'tap' }], convoke: true }];
+        })
+      : [];
+  return [...convoke, ...improvise, ...delve];
 }
 
 function convokeCreatureSources(ctx: GameContext, playerId: PlayerId): ManaSource[] {

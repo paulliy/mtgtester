@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Obsessive Search",
+  "supportCards": [
+    {
+      "name": "Scenario Outlet",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}, Discard a card: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "obsessive-search-madness-cast",
+      "title": "Obsessive Search: discarded, it is cast for its madness cost {U} and draws a card",
+      "clauses": [1, 2],
+      "instructions": [
+        "With one Island, activate Scenario Outlet, discarding Obsessive Search.",
+        "When the madness trigger resolves, cast Obsessive Search for {U}."
+      ],
+      "expectedOutcome": "Obsessive Search is discarded into exile, cast for {U} from the Island, and draws a card; it ends in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Obsessive Search"],
+          "battlefield": ["Scenario Outlet", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/Scenario Outlet/" },
+        { "player": "P1", "choose": "/^Cast Obsessive Search for its madness cost \\{U\\}/" }
+      ],
+      "expect": [
+        { "tapped": { "card": "Island", "equals": true } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Obsessive Search"] } },
+        { "zone": { "player": "P1", "zone": "exile", "lacks": ["Obsessive Search"] } },
+        { "event": { "type": "madnessExiled", "count": 1 } },
+        { "event": { "type": "draw", "count": 1 } }
+      ]
+    },
+    {
+      "id": "obsessive-search-madness-declined",
+      "title": "Obsessive Search: declining the madness cast puts it into the graveyard and draws nothing",
+      "clauses": [2],
+      "instructions": [
+        "With one Island, activate Scenario Outlet, discarding Obsessive Search.",
+        "When the madness trigger resolves, put Obsessive Search into your graveyard."
+      ],
+      "expectedOutcome": "Obsessive Search goes from exile to the graveyard, the Island stays untapped, and no card is drawn.",
+      "seats": {
+        "P1": {
+          "hand": ["Obsessive Search"],
+          "battlefield": ["Scenario Outlet", "Island"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/Scenario Outlet/" },
+        { "player": "P1", "choose": "Put Obsessive Search into your graveyard" }
+      ],
+      "expect": [
+        { "tapped": { "card": "Island", "equals": false } },
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Obsessive Search"] } },
+        { "zone": { "player": "P1", "zone": "exile", "lacks": ["Obsessive Search"] } },
+        { "event": { "type": "draw", "count": 0 } }
+      ]
+    }
+  ]
+}
