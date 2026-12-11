@@ -1740,9 +1740,25 @@ export function splitSecondOnStack(ctx: GameContext): boolean {
 export function castingSpellsBlockedFor(
   ctx: GameContext,
   playerId: PlayerId,
-  definition?: Pick<CardDefinition, 'types'>,
+  definition?: Pick<CardDefinition, 'types'> & Partial<Pick<CardDefinition, 'supertypes'>>,
 ): boolean {
   if (ctx.state.spellsProhibitedTurn === ctx.state.turnNumber) return true;
+  // A legendary sorcery can be cast only while its caster controls a legendary creature or
+  // planeswalker (CR 205.4d), however it is cast.
+  if (
+    definition !== undefined &&
+    definition.types.includes('Sorcery') &&
+    definition.supertypes?.includes('Legendary') === true &&
+    !ctx.state.battlefield.some((perm) => {
+      if (perm.controllerId !== playerId) return false;
+      const chars = computeCharacteristics(ctx, perm);
+      return (
+        chars.supertypes.includes('Legendary') &&
+        (chars.types.includes('Creature') || chars.types.includes('Planeswalker'))
+      );
+    })
+  )
+    return true;
   if (splitSecondOnStack(ctx)) return true;
   return gatherRuleStatics(ctx).some((entry) => {
     if (entry.static.kind === 'spellCastLimit') {

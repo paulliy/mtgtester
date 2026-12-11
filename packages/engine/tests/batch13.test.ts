@@ -262,6 +262,47 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     expect(ctx.state.extraTurns ?? []).toEqual([]);
   });
 
+  it("batch13-sundering — Karn's Temporal Sundering: a legendary sorcery needs a legendary creature or planeswalker (CR 205.4d)", () => {
+    const ctx = pod('sundering');
+    lands(ctx, 'U', 6);
+    const sundering = conjure(ctx, 'P1', pinned("Karn's Temporal Sundering"), 'hand');
+    const offered = () =>
+      computePriorityOptions(ctx, playerById(ctx, 'P1')).some((candidate) => {
+        const payload = candidate.payload as PriorityActionPayload;
+        return payload.kind === 'castSpell' && payload.objectId === sundering.id;
+      });
+    // A nonlegendary creature and a legendary land do not count.
+    spawn(ctx, 'P1', bear());
+    spawn(
+      ctx,
+      'P1',
+      oracle({ name: 'Legend Vale', typeLine: 'Legendary Land', supertypes: ['Legendary'] }),
+    );
+    expect(offered()).toBe(false);
+    spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Legend Bear',
+        typeLine: 'Legendary Creature — Bear',
+        supertypes: ['Legendary'],
+        subtypes: ['Bear'],
+        manaCost: '{1}{G}',
+        power: '2',
+        toughness: '2',
+      }),
+    );
+    expect(offered()).toBe(true);
+    pump(
+      cast(ctx, 'P1', sundering.id, new Map([[0, 'P2']])),
+      script([{ prompt: 'Choose target 1', choose: 'Target Test Bear' }]),
+    );
+    pumpStrict(resolveTopOfStack(ctx));
+    expect(ctx.state.extraTurns).toEqual(['P2']);
+    expect(handNames(ctx, 'P1')).toContain('Test Bear');
+    expect(ctx.state.exile.map((card) => card.name)).toContain("Karn's Temporal Sundering");
+  });
+
   it('batch13-beacon — Beacon of Tomorrows gives the turn and shuffles itself into the library', () => {
     const ctx = pod('beacon');
     lands(ctx, 'U', 8);
