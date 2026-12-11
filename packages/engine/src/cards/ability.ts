@@ -2607,7 +2607,16 @@ export type ObjectTriggerWhen =
 
 /** The event half of a `TriggerSpec`, without the intervening-if clause. */
 export type TriggerHead =
-  | { when: 'discardsCard'; player: 'you' | 'each' | 'opponent'; filter?: Selector }
+  | {
+      when: 'discardsCard';
+      player: 'you' | 'each' | 'opponent';
+      filter?: Selector;
+      /**
+       * Only a discard that pays a cycling cost ("whenever you cycle a card", CR 702.29c). With a
+       * `self` filter the card's own trigger fires from the zone it was discarded to.
+       */
+      cycled?: true;
+    }
   | {
       when: ObjectTriggerWhen;
       subject: TriggerSubject;

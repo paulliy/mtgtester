@@ -4214,7 +4214,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   );
   if (paidTransformMatch !== null) {
     const parsed = parseManaCost((paidTransformMatch[1] as string).toUpperCase() as never);
-    if (parsed.cost === null || parsed.unsupportedSymbols.length > 0) return null;
+    if (parsed.cost === null || parsed.unsupportedSymbols.length > 0 || (parsed.cost.x ?? 0) > 0)
+      return null;
     paidTransform = [
       {
         op: 'conditionalEffect',
@@ -4239,7 +4240,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       if (n !== null && n > 0) paidCondition = { kind: 'mayPayLife', n };
     } else {
       const parsed = parseManaCost((paidThen[1] as string).toUpperCase() as never);
-      if (parsed.cost !== null && parsed.unsupportedSymbols.length === 0)
+      // "You may pay {X}" (Decree of Justice) needs X chosen as the ability resolves, which
+      // mayPayMana does not do: it stays unsupported.
+      if (
+        parsed.cost !== null &&
+        parsed.unsupportedSymbols.length === 0 &&
+        (parsed.cost.x ?? 0) === 0
+      )
         paidCondition = { kind: 'mayPayMana', cost: parsed.cost };
     }
     if (paidCondition === null) return null;

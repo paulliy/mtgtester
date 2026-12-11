@@ -2655,7 +2655,7 @@ export function* discardCard(
   ctx: GameContext,
   card: EngineCardObject,
   playerId: PlayerId,
-  cause: 'effect' | 'cost' | 'cleanup' = 'effect',
+  cause: 'effect' | 'cost' | 'cyclingCost' | 'cleanup' = 'effect',
 ): GameGen<boolean> {
   if (!ctx.state.players.find((player) => player.id === playerId)?.hand.includes(card))
     throw new Error("discard requires a card in that player's hand");
@@ -2690,6 +2690,7 @@ export function* discardCard(
     for (const ability of triggersOf(ctx, source)) {
       const spec = ability.trigger;
       if (spec?.when !== 'discardsCard') continue;
+      if (spec.cycled === true && cause !== 'cyclingCost') continue;
       if (spec.player === 'you' && playerId !== source.controllerId) continue;
       if (spec.player === 'opponent' && playerId === source.controllerId) continue;
       const from: SelectorSource = {
@@ -2748,6 +2749,25 @@ export function* discardCard(
     for (const trigger of ctx.state.pendingTriggers) {
       if (trigger.scope?.eventObjectId === card.id)
         trigger.scope.eventObjectDestinationId = discarded.id;
+    }
+  }
+  // "When you cycle this card" (CR 702.29c) triggers from whatever zone the card went to.
+  if (cause === 'cyclingCost' && discarded !== null) {
+    const def = ctx.defs.get(card.oracleId);
+    for (const ability of def?.triggers ?? []) {
+      const spec = ability.trigger;
+      if (spec?.when !== 'discardsCard' || spec.cycled !== true || spec.filter?.kind !== 'self')
+        continue;
+      ctx.state.pendingTriggers.push({
+        controllerId: playerId,
+        sourceCardId: discarded.cardId,
+        sourceObjectId: discarded.id,
+        sourceOracleId: card.oracleId,
+        sourceName: card.name,
+        ability,
+        triggerObjectCardId: discarded.cardId,
+        scope: { eventPlayerId: playerId, eventObjectId: discarded.id },
+      });
     }
   }
   if (madness !== undefined && discarded !== null && discarded.zone === 'exile') {

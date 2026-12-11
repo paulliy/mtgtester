@@ -515,6 +515,7 @@ const shapes = {
     byYou: leaf,
     forMana: leaf,
     oncePerTurn: leaf,
+    cycled: leaf,
     condition: { node: 'Condition' },
     caster: leaf,
     eventCondition: { node: 'Condition' },

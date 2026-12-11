@@ -174,7 +174,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']
           : family === 'card'
-            ? ['player', 'filter']
+            ? ['player', 'filter', 'cycled']
             : [
                 'player',
                 ...(head['when'] === 'playerDealtDamage' ? ['sourceController'] : []),
@@ -428,6 +428,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       });
     if (head['filter'] !== undefined)
       validateExpression('selector', head['filter'], `${path}.filter`, issues);
+    if (head['cycled'] !== undefined && head['cycled'] !== true)
+      issues.push({ path: `${path}.cycled`, message: 'cycling-only discard is a flag' });
   } else if (
     !(
       head['when'] === 'drawsCard' || head['when'] === 'gainsLife' || head['when'] === 'losesLife'

@@ -5,6 +5,8 @@ import {
   queueBecomesTargetedTriggers,
   consumePlayFromZonePermission,
 } from '../casting/cast';
+
+
 export { queueWardTriggers, queueBecomesTargetedTriggers } from '../casting/cast';
 import { activationManaSources, activationSacrificeReservation } from '../mana/activation';
 
@@ -78,6 +80,9 @@ import {
 } from './legal';
 import { breakYieldsForStop } from '../turn/stops';
 import { announceProvisionalUse, provisionalUseOf } from '../state/provisional-use';
+
+/** A cycling or typecycling ability, by its reminder line ("Cycling {2}", "Basic landcycling {1}"). */
+const CYCLING_ABILITY_RE = /^(?:[a-z]+ )?[a-z]*cycling (?:\{[^}]+\})+/i;
 
 /** Run an activation's cost payment, returning the life paid as part of it (Verrak). */
 function* withLifePaidTally<T>(ctx: GameContext, pay: GameGen<T>): GameGen<[T, number]> {
@@ -322,7 +327,14 @@ function* applyPriorityActionBody(
           ctx,
           (function* (): GameGen<void> {
             if (activated.costs.some((c) => c.kind === 'discardSelf')) {
-              yield* discardCard(ctx, card, player.id, 'cost');
+              // Cycling and typecycling (CR 702.29a, 702.29f): the discard is what "when you cycle"
+              // triggers on.
+              yield* discardCard(
+                ctx,
+                card,
+                player.id,
+                CYCLING_ABILITY_RE.test(activated.ability.description ?? '') ? 'cyclingCost' : 'cost',
+              );
             }
             if (totalPips(manaCost) > 0) {
               yield* payManaCost(ctx, player, manaCost, {
