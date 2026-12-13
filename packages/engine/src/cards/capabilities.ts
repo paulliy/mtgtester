@@ -790,6 +790,7 @@ const shapes = {
     event: leaf,
     who: leaf,
     stat: leaf,
+    behold: leaf,
   } satisfies Fields<Objects<Condition>>,
   RuleStatic: {
     scope: leaf,
@@ -860,6 +861,7 @@ const shapes = {
     permanentSource: leaf,
     factor: leaf,
     plus: leaf,
+    effectsOnly: leaf,
     cant: leaf,
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
@@ -1012,6 +1014,7 @@ const families = {
       returnCardFromGraveyardToHand: true,
       pumpUntilEot: true,
       grantKeywordUntilEot: true,
+      addSubtypesUntilEot: true,
       cantBeBlockedUntilEot: true,
       creaturesCantBeBlockedThisTurn: true,
       chooseOne: true,

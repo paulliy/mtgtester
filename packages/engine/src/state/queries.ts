@@ -2192,52 +2192,122 @@ export function tokenCreationMultiplierFor(ctx: GameContext, controllerId: Playe
   }, 1);
 }
 
-function applyCounterReplacements(
-  ctx: GameContext,
-  counter: string,
-  amount: number,
-  matches: (filter: Selector, source: SelectorSource) => boolean,
-  excludedSources?: ReadonlySet<string>,
-): number {
-  if (amount <= 0) return amount;
-  let adjusted = amount;
-  for (const entry of gatherRuleStatics(ctx)) {
-    if (entry.static.kind !== 'counterPlacementReplacement') continue;
-    if (excludedSources?.has(entry.sourceCardId) === true) continue;
-    if (entry.static.counter !== undefined && entry.static.counter !== counter) continue;
-    const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
-    if (!matches(entry.static.filter, source)) continue;
-    adjusted = adjusted * entry.static.multiplier + entry.static.addition;
-  }
-  return adjusted;
+/** One counter-placement replacement (CR 614.1a) that applies to a placement. */
+export interface CounterReplacement {
+  /** Unique per rule-static instance: `<sourceCardId>:<n>`. */
+  id: string;
+  sourceCardId: string;
+  multiplier: number;
+  addition: number;
 }
 
-/** Apply active counter replacements to counters placed on an existing permanent. */
+/**
+ * Every counter-placement replacement that applies to putting `counter` counters on whatever
+ * `matches` describes. `asCost` drops the replacements that apply only to counters an EFFECT
+ * puts (Doubling Season): counters put as a cost, such as a loyalty ability's +N, are not put
+ * by an effect (Doubling Season ruling, 2024-11-08).
+ */
+function counterReplacementsApplying(
+  ctx: GameContext,
+  counter: string,
+  matches: (filter: Selector, source: SelectorSource) => boolean,
+  excludedSources?: ReadonlySet<string>,
+  asCost = false,
+): CounterReplacement[] {
+  const replacements: CounterReplacement[] = [];
+  const perCard = new Map<string, number>();
+  for (const entry of gatherRuleStatics(ctx)) {
+    const rule = entry.static;
+    if (rule.kind !== 'counterPlacementReplacement') continue;
+    if (excludedSources?.has(entry.sourceCardId) === true) continue;
+    if (rule.counter !== undefined && rule.counter !== counter) continue;
+    if (asCost && rule.effectsOnly === true) continue;
+    const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
+    if (!matches(rule.filter, source)) continue;
+    const n = perCard.get(entry.sourceCardId) ?? 0;
+    perCard.set(entry.sourceCardId, n + 1);
+    replacements.push({
+      id: `${entry.sourceCardId}:${n}`,
+      sourceCardId: entry.sourceCardId,
+      multiplier: rule.multiplier,
+      addition: rule.addition,
+    });
+  }
+  return replacements;
+}
+
+/** `amount` after `order`'s replacements apply, first to last. */
+export function applyCounterReplacementOrder(
+  amount: number,
+  order: readonly CounterReplacement[],
+): number {
+  return order.reduce(
+    (n, replacement) => n * replacement.multiplier + replacement.addition,
+    amount,
+  );
+}
+
+/**
+ * The order applied where nobody can be asked (a permanent built outside a generator). The
+ * affected player chooses the order (CR 616.1); this is the order they would pick in practice:
+ * the most counters, except -1/-1 counters, where the fewest. Adding before multiplying gives
+ * the most, multiplying first the fewest. Every place that can ask uses
+ * `chooseCounterReplacementOrder` instead.
+ */
+export function defaultCounterReplacementOrder(
+  counter: string,
+  replacements: readonly CounterReplacement[],
+): CounterReplacement[] {
+  const adds = replacements.filter((replacement) => replacement.multiplier === 1);
+  const multiplies = replacements.filter((replacement) => replacement.multiplier !== 1);
+  return counter === '-1/-1' ? [...multiplies, ...adds] : [...adds, ...multiplies];
+}
+
+/** The replacements that apply to `counter` counters put on an existing permanent. */
+export function counterReplacementsFor(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  counter: string,
+  asCost = false,
+): CounterReplacement[] {
+  return counterReplacementsApplying(
+    ctx,
+    counter,
+    (filter, source) => matchesSelector(ctx, perm, filter, source),
+    undefined,
+    asCost,
+  );
+}
+
+/**
+ * Apply active counter replacements to counters placed on an existing permanent, in the
+ * default order. Prefer `chooseCounterReplacementOrder` wherever the caller can ask.
+ */
 export function counterAmountAfterReplacements(
   ctx: GameContext,
   perm: EnginePermanent,
   counter: string,
   amount: number,
 ): number {
-  return applyCounterReplacements(ctx, counter, amount, (filter, source) =>
-    matchesSelector(ctx, perm, filter, source),
+  if (amount <= 0) return amount;
+  return applyCounterReplacementOrder(
+    amount,
+    defaultCounterReplacementOrder(counter, counterReplacementsFor(ctx, perm, counter)),
   );
 }
 
 /**
- * Apply active counter replacements to a permanent while it is still entering. A fellow entrant
- * of the same simultaneous event was not on the battlefield before it (CR 614.12).
+ * The replacements that apply to a permanent while it is still entering. A fellow entrant of
+ * the same simultaneous event was not on the battlefield before it (CR 614.12).
  */
-export function counterAmountAfterReplacementsForCandidate(
+export function counterReplacementsForCandidate(
   ctx: GameContext,
   candidate: SelectorCandidate,
   counter: string,
-  amount: number,
-): number {
-  return applyCounterReplacements(
+): CounterReplacement[] {
+  return counterReplacementsApplying(
     ctx,
     counter,
-    amount,
     (filter, source) => selectMatches(candidate, filter, source),
     ctx.enteringTogether,
   );

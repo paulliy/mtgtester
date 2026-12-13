@@ -277,6 +277,11 @@ export type RuleStatic =
       counter?: string;
       multiplier: number;
       addition: number;
+      /**
+       * "If an EFFECT would put one or more counters" (Doubling Season): counters put as a cost,
+       * such as a loyalty ability's +N, are not put by an effect, so it does not apply to them.
+       */
+      effectsOnly?: true;
     }
   /**
    * "Creatures can't attack you unless their controller pays {N} per creature" (Ghostly Prison):

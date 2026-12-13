@@ -91,6 +91,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   returnCardFromGraveyardToHand: {},
   pumpUntilEot: { target: permanent },
   grantKeywordUntilEot: { target: permanent },
+  addSubtypesUntilEot: { target: permanent },
   cantBeBlockedUntilEot: { target: permanent },
   creaturesCantBeBlockedThisTurn: {},
   chooseOne: {},

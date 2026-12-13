@@ -741,9 +741,9 @@ function* applyPriorityActionBody(
       // Megamorph (CR 702.37b): turned up for its megamorph cost, it gets a +1/+1 counter; and
       // "as it is turned face up" counters (Hooded Hydra) are there before any trigger sees it.
       if (faceUp.faceDownVariant === 'megamorph' && way.via === undefined)
-        placeCountersOn(ctx, perm, '+1/+1', 1);
+        yield* placeCountersOn(ctx, perm, '+1/+1', 1);
       for (const [counter, count] of Object.entries(faceUp.asTurnedFaceUpCounters ?? {}))
-        placeCountersOn(ctx, perm, counter, count);
+        yield* placeCountersOn(ctx, perm, counter, count);
       queueTriggersForObject(ctx, 'turnedFaceUp', perm);
       return;
     }
