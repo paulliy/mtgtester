@@ -4562,7 +4562,7 @@ rank	outcome	definition
 10139	blocked	706f79ed8d9b8717
 10142	blocked	ca07706b3a818178
 10143	blocked	ba09889d04e92edd
-10145	["Invalid ability IR at definition.staticEffects[0].affects: event-only selector cannot participate in continuous layers"]	00ab9c8ca9443f2e
+10145	blocked	396070c400d13d69
 10148	blocked	f42fa143b5d24038
 10149	blocked	8d397583b9803f13
 10153	blocked	111251ec88d7b9b0

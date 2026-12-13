@@ -103,6 +103,7 @@ import {
   manaValueAtLeast,
   manaValueAtMost,
   powerAtLeast,
+  selectorIsEventOnlyInLayer,
   withKeyword,
 } from './selector';
 import type { Value } from './value';
@@ -1476,7 +1477,20 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
  * unrecognized. One line can yield several effects: "Other Elves you control get +1/+1 and
  * have haste" is one layer-7d effect and one layer-6 effect over the same subject.
  */
+/**
+ * A permanent-shaped static line. A reading whose affected set depends on what another effect in
+ * the same or a later layer decides ("creatures you control with first strike have double strike",
+ * Kwende: a layer 6 grant gated on layer 6 keywords) needs dependency ordering (CR 613.8) the layer
+ * engine does not do, so it stays unrecognized.
+ */
 function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
+  const effects = parseStaticLineShapes(lower, card);
+  if (effects?.some((effect) => selectorIsEventOnlyInLayer(effect.affects, effect.op.layer)))
+    return null;
+  return effects;
+}
+
+function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   if (lower === "~ can't be blocked") {
     return [{ affects: SELF, op: { layer: 6, setCantBeBlocked: true } }];
   }
