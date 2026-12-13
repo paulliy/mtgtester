@@ -1,0 +1,47 @@
+{
+  "name": "Culling Ritual",
+  "oracleId": "15e5136e-ed15-49a8-b027-e09436673fb4",
+  "source": "compiler@claude-haiku-5-5",
+  "handledLines": [
+    "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+  ],
+  "compose": "append",
+  "def": {
+    "spellAbility": {
+      "kind": "spell",
+      "targets": [],
+      "effects": [
+        {
+          "op": "destroyEach",
+          "selector": {
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "type",
+                  "value": "Land"
+                }
+              },
+              {
+                "kind": "manaValueAtMost",
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "op": "addMana",
+          "amount": {
+            "kind": "destroyedThisWay"
+          },
+          "colors": [
+            "B",
+            "G"
+          ]
+        }
+      ],
+      "description": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+    }
+  }
+}

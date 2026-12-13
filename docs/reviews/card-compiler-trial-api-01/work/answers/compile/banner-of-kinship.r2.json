@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The entering counters depend on the creature type chosen as it enters, but the engine settles entry counters before the as-enters choice, so a chosen option cannot be read there and no other IR field can express it."}

@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The protection grant depends on the controller's commander's color identity at runtime (protection from each color not in that identity), but the schema only supports fixed protection color lists or a single chosen color, with no way to express a state-derived set of colors."}

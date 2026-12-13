@@ -17,20 +17,12 @@
       "rank": 1,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
-      "cards": 7,
-      "weightedCards": 7,
-      "weightedDecks": 782498,
-      "slotShare": 0.00093074,
-      "xmageKnown": 2,
+      "cards": 6,
+      "weightedCards": 6,
+      "weightedDecks": 523550,
+      "slotShare": 0.00062273,
+      "xmageKnown": 1,
       "members": [
-        {
-          "name": "The Reaver Cleaver",
-          "rank": 527,
-          "decks": 258948,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No trigger fires on combat damage dealt to a planeswalker; the only combat-damage trigger covers damage to a player, so the 'or planeswalker' clause cannot be said."
-        },
         {
           "name": "Ancient Greenwarden",
           "rank": 696,
@@ -2232,6 +2224,10 @@
     },
     {
       "name": "Splendor Mare",
+      "by": "modeled"
+    },
+    {
+      "name": "The Reaver Cleaver",
       "by": "modeled"
     },
     {

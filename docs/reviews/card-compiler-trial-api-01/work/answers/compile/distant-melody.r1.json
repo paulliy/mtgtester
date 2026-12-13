@@ -1,0 +1,1 @@
+{"status":"compiled","def":{"spellAbility":{"kind":"spell","targets":[],"effects":[{"op":"chooseCreatureTypeThen","then":[{"op":"draw","count":{"kind":"countPermanents","selector":{"kind":"allOf","of":[{"kind":"chosenSubtype"},{"kind":"controller","who":"you"}]},"scope":"you"}}]}],"description":"Choose a creature type. Draw a card for each permanent you control of that type."}}}

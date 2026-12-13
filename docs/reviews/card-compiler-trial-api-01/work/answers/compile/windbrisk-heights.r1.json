@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The condition \"you attacked with three or more creatures this turn\" needs a count of creatures declared as attackers this turn; the schema only has `youAttackedThisTurn` (at least one attacker), `attackingCreatures` (currently attacking), and `turnHistoryCount` (entered/died), so no condition can express the three-creature threshold."}

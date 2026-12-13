@@ -1,0 +1,1 @@
+{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy.

@@ -1,0 +1,2 @@
+Target creature you control deals damage to target creature or planeswalker an opponent controls equal to the first creature's power.
+If you control an Eldrazi, you gain 3 life.

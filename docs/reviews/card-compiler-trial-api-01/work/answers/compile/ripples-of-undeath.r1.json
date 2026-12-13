@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The optional payment is a single combined cost of {1} and 3 life, but the schema has separate conditions for mana (mayPayMana) and life (mayPayLife) and no way to require both together, and the mill op does not bind the milled cards so the later 'put a card from among those cards into your hand' cannot refer to them."}

@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The attack tax's per-creature cost is X, the number of enchantments you control, but the attackTax RuleStatic takes a fixed numeric amount, and the attackRestriction cost option only scales with counters on the creature, so no schema field can make the tax equal to a dynamic enchantment count."}

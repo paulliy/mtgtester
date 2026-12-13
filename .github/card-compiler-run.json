@@ -1,0 +1,6 @@
+{
+  "trial": "docs/reviews/card-compiler-trial-api-01",
+  "mode": "recheck",
+  "judgeModel": "claude-sonnet-5-5",
+  "attempt": 4
+}

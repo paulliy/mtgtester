@@ -1,0 +1,5 @@
+Text A restricts the trigger to Knights you control. Text B says "a Knight" with no controller restriction, so it would trigger on any Knight, including an opponent's. That is a real difference.
+
+The remaining points match. The counter goes on the creature that dealt the damage, and the Blood token's ability is the same, with "Sacrifice this artifact" meaning the same as "Sacrifice this token".
+
+{"verdict":"different","differences":["Text B triggers on any Knight dealing combat damage to a player, including opponents' Knights; Text A only triggers for Knights you control."]}

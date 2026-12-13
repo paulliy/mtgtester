@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The line moves a counter of any kind the player chooses from one target permanent you control to another, but moveCounters requires a fixed counter kind and there is no op that lets the player pick the kind; moveAllCounters moves every kind, which is wrong."}

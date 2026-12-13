@@ -1,0 +1,11 @@
+The line says the token gains haste. The schema's only way to give a token haste is the copy's `addKeywords`, which makes haste part of the copy's copiable values. That is the "except it has" shape, and the validator rejects it.
+
+I looked for other routes and none gives a token haste after it is created:
+- `TokenSpec.grantHasteUntilEot` applies only to `createToken`, not to `createTokenCopyOf`.
+- `createTokenCopyOf` has no haste field apart from `addKeywords`.
+- `createToken` cannot copy the equipped creature, because it builds a fixed `TokenSpec`.
+- `grantKeywordUntilEot` needs a reference to the new token, and no effect reference names a just-created token.
+
+I can't say the line exactly, so I'm answering inexpressible.
+
+{"status":"inexpressible","reason":"No op grants haste to the token just created by createTokenCopyOf; addKeywords makes it copiable, which misstates 'That token gains haste'."}

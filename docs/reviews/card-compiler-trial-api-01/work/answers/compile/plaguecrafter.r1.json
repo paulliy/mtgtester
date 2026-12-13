@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The sacrifice must be restricted to creature or planeswalker permanents, but sacrificeEachPlayer only accepts 'creature' or 'any', and the 'each player who can't discards a card' clause has no way to be expressed as a conditional on the sacrifice."}

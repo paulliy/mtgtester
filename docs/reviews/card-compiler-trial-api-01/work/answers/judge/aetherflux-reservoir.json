@@ -1,0 +1,5 @@
+Both texts describe the same trigger. When you cast a spell, you gain life equal to the number of spells you've cast this turn. That count includes the spell that triggered the ability in both versions. "1 life for each spell" and "life equal to the number of spells" give the same amount.
+
+The other line on the card, the 50-life ability, is outside the lines under test, so B leaving it out is not a difference.
+
+{"verdict":"same"}

@@ -102,6 +102,58 @@
       "review": null
     },
     {
+      "name": "Access Tunnel",
+      "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/access-tunnel.json",
+      "patchSha256": "0d4a0703a9554de45d80a9d7f23f695ec7584d73e658720b491980167315d080",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
       "name": "Acclaimed Contender",
       "oracleId": "35df179a-c0e6-4ac1-a861-e6e9b4d1614d",
       "source": "compiler@claude-haiku-5-5",
@@ -559,6 +611,58 @@
         }
       ],
       "review": null
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "oracleId": "5f15125e-ae89-471e-b055-226a783bc7c1",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/aetherflux-reservoir.json",
+      "patchSha256": "91f12a79d19aed42ae03d8c89c904dd785557393a2f2b351d89067030d62b1fe",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
     },
     {
       "name": "Aetherflux Reservoir",
@@ -3083,6 +3187,58 @@
         "verdict": "accepted",
         "by": "main-thread",
         "note": "Full audit: read against Oracle text and the engine. Meaning check flag reviewed by a Sonnet reviewer and judged a back-translation or judge artifact."
+      }
+    },
+    {
+      "name": "Beastmaster Ascension",
+      "oracleId": "11b5308d-5bc0-4782-875f-a28be36e665d",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "As long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/beastmaster-ascension.json",
+      "patchSha256": "2e84115bb3d6141570fcdfc5ef4fac0b6d736b7ce0e2d16db8252d858071d522",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "renderer",
+      "smokeExercised": false,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
       }
     },
     {
@@ -6379,6 +6535,47 @@
       }
     },
     {
+      "name": "Culling Ritual",
+      "oracleId": "15e5136e-ed15-49a8-b027-e09436673fb4",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/culling-ritual.json",
+      "patchSha256": "c1c083fa4d1ee2fb9b414960ba8e06893a6727e5256ee584ff986d12fa3cd4c7",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
       "name": "Cultist of the Absolute",
       "oracleId": "bdc2a72a-f1c0-4e67-8e86-1121a4000537",
       "source": "compiler@claude-haiku-5-5",
@@ -6539,6 +6736,59 @@
         "verdict": "accepted",
         "by": "main-thread",
         "note": "Full audit: read against Oracle text and the engine. Meaning check flag reviewed by a Sonnet reviewer and judged a back-translation or judge artifact."
+      }
+    },
+    {
+      "name": "Curse of Opulence",
+      "oracleId": "ba0d3df2-3acf-46d7-8d64-8d67d1579adc",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "meaning-differs",
+      "handledLines": [
+        "Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/curse-of-opulence.json",
+      "patchSha256": "35749fc351d8157a0054856111e5d8fccc677ed4598136e775b45a87ee2828d4",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "differences": ["judge answer was not JSON"],
+      "smokeExercised": false,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "rejected",
+        "by": "claude-opus-main-thread"
       }
     },
     {
@@ -7172,6 +7422,62 @@
     {
       "name": "Demolition Field",
       "oracleId": "93953926-a644-49bb-9b5a-4c8f19114c7e",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "meaning-differs",
+      "handledLines": [
+        "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/demolition-field.json",
+      "patchSha256": "8de951dee708d1695ba9b6359399ced52dac9d18a41dd12541811125ff6286e6",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "differences": [
+        "B omits the shuffle after the opponent (the land's controller) searches their library.",
+        "In B the ability controller's search is mandatory ('Then search...'), whereas in A it is optional ('You may search...')."
+      ],
+      "smokeExercised": false,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
+      "name": "Demolition Field",
+      "oracleId": "93953926-a644-49bb-9b5a-4c8f19114c7e",
       "source": "compiler@claude-haiku-5-5",
       "status": "meaning-differs",
       "handledLines": [
@@ -7642,6 +7948,47 @@
         }
       ],
       "review": null
+    },
+    {
+      "name": "Distant Melody",
+      "oracleId": "ac6c5852-71c7-4f19-8c87-ccb345052862",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "Choose a creature type. Draw a card for each permanent you control of that type."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/distant-melody.json",
+      "patchSha256": "8e7a7fb2454a1c17afc564e366bb3a39112b695ef4347d5b9969711981f9cf6c",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
     },
     {
       "name": "Doc Ock's Tentacles",
@@ -8312,6 +8659,58 @@
         "verdict": "accepted",
         "by": "main-thread",
         "note": "Full audit: read against Oracle text and the engine."
+      }
+    },
+    {
+      "name": "Dualcaster Mage",
+      "oracleId": "8eb7c0a5-6190-40de-b473-2d1daa3bbe28",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/dualcaster-mage.json",
+      "patchSha256": "1002945e31f99b245ff11bd9f2f0b8deb779a8da85a37ec440671d5aa76ed743",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "renderer",
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
       }
     },
     {
@@ -15906,6 +16305,58 @@
     {
       "name": "Kindred Discovery",
       "oracleId": "005ee549-1bf5-478f-bc3f-3e791bd7eecf",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "Whenever a creature you control of the chosen type enters or attacks, draw a card."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/kindred-discovery.json",
+      "patchSha256": "0bd9f2e4d76c68efbb74da27c48f6219dc7cca9804d2a45a86b3dceaada3d170",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": false,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
+      "name": "Kindred Discovery",
+      "oracleId": "005ee549-1bf5-478f-bc3f-3e791bd7eecf",
       "source": "compiler@claude-haiku-5-5",
       "status": "compiled-checked",
       "handledLines": [
@@ -23274,6 +23725,56 @@
     {
       "name": "Reflections of Littjara",
       "oracleId": "c3fdfb94-2d10-4743-864c-a59fdd57d8b7",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": ["Whenever you cast a spell of the chosen type, copy that spell."],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/reflections-of-littjara.json",
+      "patchSha256": "0a5a98d1f59f7d7bf83e08a0119bbc73f079fe2849ed53494805c5d1377021f6",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": false,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
+      "name": "Reflections of Littjara",
+      "oracleId": "c3fdfb94-2d10-4743-864c-a59fdd57d8b7",
       "source": "compiler@claude-haiku-5-5",
       "status": "compiled-checked",
       "handledLines": ["Whenever you cast a spell of the chosen type, copy that spell."],
@@ -23957,6 +24458,50 @@
     {
       "name": "Rise of the Dark Realms",
       "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "meaning-differs",
+      "handledLines": [
+        "Put all creature cards from all graveyards onto the battlefield under your control."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/rise-of-the-dark-realms.json",
+      "patchSha256": "c91c7a6fea8925186a4e55e1c6c49704c361418058e2397d568c8af7128c6408",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "differences": [
+        "Text A puts the creature cards onto the battlefield under the caster's control; Text B returns them without specifying control, so each card would return under its owner's control."
+      ],
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
+      "name": "Rise of the Dark Realms",
+      "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
       "source": "compiler@claude-haiku-5-5",
       "status": "meaning-differs",
       "handledLines": [
@@ -23997,6 +24542,46 @@
         "verdict": "rejected",
         "by": "main-thread",
         "note": "graveyardToBattlefieldEach ignores scope 'all' in the executor, so only your own graveyard returns."
+      }
+    },
+    {
+      "name": "Rite of Flame",
+      "oracleId": "8a2e53f9-8100-488f-8504-b59e9bd1cc29",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "meaning-differs",
+      "handledLines": ["Add {R}{R}, then add {R} for each card named ~ in each graveyard."],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/rite-of-flame.json",
+      "patchSha256": "856c426d8eff6edb009eb89ab90da5ebdedaa67c26a4d709725de89f718fd15e",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "differences": ["judge answer was not JSON"],
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
       }
     },
     {
@@ -25830,6 +26415,48 @@
         "verdict": "rejected",
         "by": "retired",
         "note": "Retired: createTokenAttacking taps the token; the card makes an untapped attacker (chunk 013)."
+      }
+    },
+    {
+      "name": "Silence",
+      "oracleId": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "meaning-differs",
+      "handledLines": ["Your opponents can't cast spells this turn."],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/silence.json",
+      "patchSha256": "a675b19b80c0a154eaf130ff6c858b2753f7ded761aa9dad8cf84ef294bc10c4",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "differences": [
+        "Text A only stops your opponents from casting spells; Text B stops all players, including you (the controller), from casting spells."
+      ],
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "rejected",
+        "by": "claude-opus-main-thread"
       }
     },
     {
@@ -28154,6 +28781,58 @@
     {
       "name": "Strionic Resonator",
       "oracleId": "cf751552-156f-4f81-ac94-9814dce099f9",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/strionic-resonator.json",
+      "patchSha256": "c3dca5438a98a1497774df03eafbb56c0c83e098279e952d836ed1daff7c0379",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "smokeExercised": false,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
+    },
+    {
+      "name": "Strionic Resonator",
+      "oracleId": "cf751552-156f-4f81-ac94-9814dce099f9",
       "source": "compiler@claude-haiku-5-5",
       "status": "compiled-checked",
       "handledLines": [
@@ -28668,6 +29347,47 @@
         "verdict": "accepted",
         "by": "main-thread",
         "note": "Full audit: read against Oracle text and the engine. Meaning check flag reviewed by a Sonnet reviewer and judged a back-translation or judge artifact."
+      }
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "oracleId": "bb2b324c-970a-4920-884e-c92ba49669f0",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "compiled-checked",
+      "handledLines": [
+        "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life."
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/tamiyo-s-safekeeping.json",
+      "patchSha256": "8789ade018cbd5ed9c1e3fcbcdd871f7395a42c86b31ad0d4ccef21fee1e7848",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "renderer",
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
       }
     },
     {
@@ -29266,6 +29986,59 @@
         }
       ],
       "review": null
+    },
+    {
+      "name": "The Reaver Cleaver",
+      "oracleId": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+      "source": "compiler-api@claude-haiku-5-5",
+      "status": "meaning-differs",
+      "handledLines": [
+        "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\""
+      ],
+      "patch": "docs/reviews/card-compiler-trial-api-01/patches/the-reaver-cleaver.json",
+      "patchSha256": "ddd56e2478b113d037cb7eb3813bab43ad6c83d613d5166caa52834118589a8d",
+      "trial": "docs/reviews/card-compiler-trial-api-01",
+      "textCheck": "model",
+      "differences": ["judge answer was not JSON"],
+      "smokeExercised": true,
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "changedGame": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "changedGame": true,
+          "detail": "game ended"
+        }
+      ],
+      "review": {
+        "verdict": "accepted",
+        "by": "claude-opus-main-thread"
+      }
     },
     {
       "name": "The Scarlet Witch",

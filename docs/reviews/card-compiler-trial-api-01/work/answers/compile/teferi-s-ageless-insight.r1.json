@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The line is a draw replacement (\"If you would draw a card ..., draw two cards instead\"), and the schema has no draw-replacement static or replacement effect. A drawsCard trigger that draws an extra card would fire after the draw rather than replace it, so it would approximate the rule rather than implement it."}

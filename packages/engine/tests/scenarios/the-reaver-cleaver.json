@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "card": "The Reaver Cleaver",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "0",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reaver-cleaver-treasures-per-damage",
+      "title": "The Reaver Cleaver: equipped creature gets +1/+1 and trample, and makes a Treasure for each combat damage it deals to a player",
+      "clauses": [1],
+      "instructions": [
+        "Cast The Reaver Cleaver and equip it to Scenario Bear.",
+        "Attack P2 with Scenario Bear; P2 doesn't block."
+      ],
+      "expectedOutcome": "Scenario Bear is a 3/3 with trample, deals 3 damage to P2 (37), and you create three Treasure tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["The Reaver Cleaver"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Reaver Cleaver/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["trample"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Treasure\"/",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "reaver-cleaver-blocked-no-treasure",
+      "title": "The Reaver Cleaver: combat damage dealt only to a blocking creature makes no Treasure",
+      "clauses": [1],
+      "instructions": [
+        "Equip The Reaver Cleaver to Scenario Bear and attack P2; P2 blocks with its 0/1 Scenario Wall.",
+        "Assign all 3 damage to the Wall."
+      ],
+      "expectedOutcome": "Scenario Wall dies, P2 stays at 40, and no Treasure is created.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Reaver Cleaver", "Mountain", "Mountain", "Mountain", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "All 3 damage to Scenario Wall"
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Wall"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Treasure\"/",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

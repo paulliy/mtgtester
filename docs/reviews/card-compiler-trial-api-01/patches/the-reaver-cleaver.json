@@ -1,0 +1,95 @@
+{
+  "name": "The Reaver Cleaver",
+  "oracleId": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+  "source": "compiler@claude-haiku-5-5",
+  "handledLines": [
+    "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\""
+  ],
+  "compose": "append",
+  "def": {
+    "staticEffects": [
+      {
+        "affects": {
+          "kind": "attachedToSource"
+        },
+        "op": {
+          "layer": 7,
+          "sublayer": "d",
+          "power": 1,
+          "toughness": 1
+        }
+      },
+      {
+        "affects": {
+          "kind": "attachedToSource"
+        },
+        "op": {
+          "layer": 6,
+          "addKeyword": "trample"
+        }
+      },
+      {
+        "affects": {
+          "kind": "attachedToSource"
+        },
+        "op": {
+          "layer": 6,
+          "addTrigger": {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayerOrPlaneswalker",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Treasure",
+                  "typeLine": "Artifact — Treasure",
+                  "types": [
+                    "Artifact"
+                  ],
+                  "subtypes": [
+                    "Treasure"
+                  ],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "manaAbilities": [
+                    {
+                      "units": [
+                        [
+                          "W",
+                          "U",
+                          "B",
+                          "R",
+                          "G"
+                        ]
+                      ],
+                      "costs": [
+                        {
+                          "kind": "tap"
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "damageDealt"
+                }
+              }
+            ],
+            "description": "Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens."
+          }
+        }
+      }
+    ]
+  }
+}

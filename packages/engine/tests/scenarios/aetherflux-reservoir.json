@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Aetherflux Reservoir",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Review",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aetherflux-reservoir-counts-the-turn",
+      "title": "Aetherflux Reservoir: gain 1 life for each spell you've cast this turn, counting spells cast before it entered",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study, then Aetherflux Reservoir, then Scenario Review."],
+      "expectedOutcome": "Only Scenario Review triggers the Reservoir, and it is your third spell this turn, so you gain 3 life, to 43.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study", "Aetherflux Reservoir", "Scenario Review"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Study/" },
+        { "player": "P1", "choose": "/^Cast Aetherflux Reservoir/" },
+        { "player": "P1", "choose": "/^Cast Scenario Review/" }
+      ],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Aetherflux Reservoir"] } },
+        { "life": { "player": "P1", "equals": 43 } }
+      ]
+    },
+    {
+      "id": "aetherflux-reservoir-not-its-own-cast",
+      "title": "Aetherflux Reservoir: casting the Reservoir itself doesn't trigger it",
+      "clauses": [1],
+      "instructions": ["Cast Aetherflux Reservoir."],
+      "expectedOutcome": "The Reservoir enters and you gain no life (40).",
+      "seats": {
+        "P1": {
+          "hand": ["Aetherflux Reservoir"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Aetherflux Reservoir/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Aetherflux Reservoir"] } },
+        { "life": { "player": "P1", "equals": 40 } }
+      ]
+    }
+  ]
+}

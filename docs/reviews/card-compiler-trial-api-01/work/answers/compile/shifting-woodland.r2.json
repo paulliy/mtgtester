@@ -1,0 +1,5 @@
+The schema has no way to say this line exactly, so I'm answering "inexpressible".
+
+The only effect that copies onto the source permanent is `becomeCopyOf`, whose `ref` must name a permanent. The target here is a card in a graveyard, and the validator rejected the previous answer for that exact mismatch. `becomeCopyOfTarget` has the same limit. `becomeCopyOfBoundCard` copies a card bound by an earlier effect in the same list, not a chosen target. The `cardInGraveyard` target kind and the "permanent card" filter can be expressed, but no effect can copy from that target.
+
+{"status":"inexpressible","reason":"No effect can make the source become a copy of a targeted card in a graveyard; becomeCopyOf only accepts permanent references, which the validator rejected for a cardInGraveyard target."}

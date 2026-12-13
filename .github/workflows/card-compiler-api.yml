@@ -1,0 +1,111 @@
+name: Card compiler API batch
+
+# Runs one batch card compiler trial through the Claude API (Haiku compiles, Sonnet retries;
+# scripts/card-compiler/README.md) and commits the answers, patches and report back to the
+# branch. The trial's targets.json is committed first (`select.ts`, free); this workflow prepares it,
+# answers its prompts and runs the free checks between stages.
+#
+# It runs when a push changes .github/card-compiler-run.json, whose `trial` names the
+# trial directory, or by hand. Bump its `attempt` to run it again. `mode: "recheck"` redoes the
+# meaning check of a trial already run, and `judgeModel` answers back and judge on another model. It spends money: a 50-card trial is on the order of a dollar.
+on:
+  push:
+    paths:
+      - .github/card-compiler-run.json
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: Prepared trial directory, e.g. docs/reviews/card-compiler-trial-api-01
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: card-compiler-api-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    name: Card compiler / API batch
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - name: Pick the trial
+        id: trial
+        shell: bash
+        env:
+          INPUT_TRIAL: ${{ inputs.trial }}
+        run: |
+          trial="$INPUT_TRIAL"
+          if [ -z "$trial" ]; then trial=$(jq -r .trial .github/card-compiler-run.json); fi
+          case "$trial" in docs/reviews/card-compiler-trial-*) ;; *) echo "bad trial: $trial"; exit 1 ;; esac
+          test -f "$trial/targets.json" || { echo "$trial has no targets.json"; exit 1; }
+          mode=$(jq -r '.mode // "compile"' .github/card-compiler-run.json)
+          judge=$(jq -r '.judgeModel // ""' .github/card-compiler-run.json)
+          case "$mode" in
+            compile) test ! -e "$trial/work/state.json" || { echo "$trial was already run; select a new trial"; exit 1; } ;;
+            recheck) test -f "$trial/work/state.json" || { echo "$trial has not been run"; exit 1; } ;;
+            *) echo "bad mode: $mode"; exit 1 ;;
+          esac
+          echo "dir=$trial" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "judge=$judge" >> "$GITHUB_OUTPUT"
+      - name: Compile, validate, smoke, back-translate and judge
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          T: ${{ steps.trial.outputs.dir }}
+          MODE: ${{ steps.trial.outputs.mode }}
+          JUDGE_MODEL: ${{ steps.trial.outputs.judge }}
+        run: |
+          set -o pipefail
+          run() { bun run scripts/card-compiler/run.ts "$@" 2>&1 | tee -a "$T/api-run.log"; }
+          start=$(date +%s)
+          # Prompt files are gitignored and prepare writes a card's prompt only when the card is new
+          # to the trial, so the trial is committed with targets.json alone and prepared here (free).
+          if [ "$MODE" = compile ]; then
+            run prepare "$T"
+            # Round 1 plus up to two validator retry rounds (the retry model answers those).
+            for round in 1 2 3; do
+              run exec "$T" compile
+              run check "$T"
+            done
+          else
+            # A failed calibration: answer the meaning check again with fresh calls
+            # (README "Calibration"), optionally on another model for a second opinion.
+            run recheck "$T"
+          fi
+          if [ -n "$JUDGE_MODEL" ]; then export CARD_COMPILER_MODEL="$JUDGE_MODEL"; fi
+          run exec "$T" back
+          run check "$T"
+          run exec "$T" judge
+          run check "$T"
+          run report "$T"
+          echo "wall clock: $(( $(date +%s) - start ))s" | tee -a "$T/api-run.log"
+      # Only the trial is committed. `report` also lists refusals in the primitive backlog;
+      # whether they belong there is decided by hand, with the hill-climb refusal metric.
+      - name: Commit the results to the branch
+        if: always()
+        shell: bash
+        env:
+          T: ${{ steps.trial.outputs.dir }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$T"
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "Card compiler API run: $T"
+          for attempt in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git fetch origin "${GITHUB_REF_NAME}" && git merge --no-edit FETCH_HEAD
+          done
+          exit 1

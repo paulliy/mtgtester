@@ -1,0 +1,1024 @@
+{
+  "measuredCostUsd": 1.104282820000001,
+  "estimatedCost": {
+    "backUsd": 0.0010544999999999994,
+    "backCalls": 26,
+    "judgeUsd": 0.002344600000000001,
+    "judgeCalls": 26,
+    "totalUsd": 0.0033991000000000004
+  },
+  "calibration": {
+    "cases": 10,
+    "pending": [],
+    "missed": [],
+    "falseAlarms": []
+  },
+  "cards": [
+    {
+      "name": "Guardian Project",
+      "rank": 318,
+      "lines": [
+        "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The intervening-if \"it doesn't have the same name as another creature you control or a creature card in your graveyard\" compares the entering creature's name against other objects' names; the schema has no selector or condition that matches a permanent's name against the trigger object's own name (`sameNameAsSource` reads the source, not the trigger object), so the condition cannot be stated exactly."
+    },
+    {
+      "name": "Kindred Discovery",
+      "rank": 332,
+      "lines": [
+        "Whenever a creature you control of the chosen type enters or attacks, draw a card."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Whenever a creature you control of the chosen type enters, draw a card.\nWhenever a creature you control of the chosen type attacks, draw a card.",
+      "differences": []
+    },
+    {
+      "name": "Sevinne's Reclamation",
+      "rank": 337,
+      "lines": [
+        "Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The copy clause (\"If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy\") needs a resolution-time condition for casting from a graveyard, which the schema lacks (`sourceWasCast` only checks the hand), and an effect that copies the resolving spell itself (`copyTargetSpell` copies a targeted spell, and `copyCastSpell` belongs to cast triggers)."
+    },
+    {
+      "name": "Anger",
+      "rank": 340,
+      "lines": [
+        "As long as this card is in your graveyard and you control a Mountain, creatures you control have haste."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no static ability that functions while its source card sits in the graveyard: staticEffects are gathered from permanents, and functionsInGraveyard exists only on triggered abilities, so 'as long as this card is in your graveyard and you control a Mountain, creatures you control have haste' cannot be modeled."
+    },
+    {
+      "name": "Shifting Woodland",
+      "rank": 358,
+      "lines": [
+        "{2}{G}{G}: ~ becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 2,
+      "validatorIssues": [
+        [
+          "override.def.activatedAbilities[0].ability.effects[0].ref: cardInGraveyard is incompatible with effect domains permanent"
+        ]
+      ],
+      "inexpressibleReason": "No effect can make the source become a copy of a targeted card in a graveyard; becomeCopyOf only accepts permanent references, which the validator rejected for a cardInGraveyard target."
+    },
+    {
+      "name": "Aetherflux Reservoir",
+      "rank": 359,
+      "lines": ["Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Whenever you cast a spell, you gain life equal to the number of spells you cast this turn.",
+      "differences": []
+    },
+    {
+      "name": "Mistrise Village",
+      "rank": 362,
+      "lines": ["{U}, {T}: The next spell you cast this turn can't be countered."],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no effect that makes a later-cast spell uncounterable for the rest of the turn: `nextCastThisTurn` runs an ability on the cast, but no effect can set the cantBeCountered flag on the spell already on the stack. `cantBeCountered` on `Ability` and `spellCantBeCountered` are fixed printed properties, not runtime grants."
+    },
+    {
+      "name": "Arena of Glory",
+      "rank": 368,
+      "lines": [
+        "{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn."
+      ],
+      "outcome": "screened",
+      "compileRounds": 0,
+      "validatorIssues": [],
+      "inexpressibleReason": "The IR has no keyword action \"exert\". (screened before compile: \"{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn.\")",
+      "screenedBy": "action:exert"
+    },
+    {
+      "name": "Helm of the Host",
+      "rank": 387,
+      "lines": [
+        "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 2,
+      "validatorIssues": [
+        [
+          "known engine gap copy-gains-keyword: `createTokenCopyOf.addKeywords` is copiable, so it fits only \"except it has\"; no op grants a keyword to a token just created. The engine runs this shape wrongly, so answer inexpressible unless the line can be said exactly without it."
+        ]
+      ],
+      "inexpressibleReason": "No op grants haste to the token just created by createTokenCopyOf; addKeywords makes it copiable, which misstates 'That token gains haste'."
+    },
+    {
+      "name": "Demolition Field",
+      "rank": 388,
+      "lines": [
+        "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
+      ],
+      "outcome": "meaning-differs",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Then search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "differences": [
+        "B omits the shuffle after the opponent (the land's controller) searches their library.",
+        "In B the ability controller's search is mandatory ('Then search...'), whereas in A it is optional ('You may search...')."
+      ]
+    },
+    {
+      "name": "Silence",
+      "rank": 391,
+      "lines": ["Your opponents can't cast spells this turn."],
+      "outcome": "meaning-differs",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Players can't cast spells this turn.",
+      "differences": [
+        "Text A only stops your opponents from casting spells; Text B stops all players, including you (the controller), from casting spells."
+      ]
+    },
+    {
+      "name": "Cursed Mirror",
+      "rank": 417,
+      "lines": [
+        "As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema's as-enters copy replacement (`entersAsCopy`) has no duration, so it can only make a permanent copy, while this line's copy lasts until end of turn; the until-end-of-turn copy available through `becomeCopyOfTarget` is a triggered ability, not an as-enters replacement, and it cannot also add haste."
+    },
+    {
+      "name": "Enduring Vitality",
+      "rank": 423,
+      "lines": [
+        "When ~ dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The 'if it was a creature' intervening-if can be expressed with a sourceMatches condition on the dies trigger, but the returned permanent must then stay a non-creature enchantment. No effect or static can make only that returned object lose the creature type: returnDiedSourceToBattlefield has no type option, and a self-applied layer-4 removeCreatureType static would also strip the creature type from the Vitality whenever it is on the battlefield normally."
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "rank": 453,
+      "lines": [
+        "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.",
+      "differences": []
+    },
+    {
+      "name": "Thassa's Oracle",
+      "rank": 454,
+      "lines": [
+        "When this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The look-at-top-N effect takes a fixed numeric count, but X here is the controller's devotion to blue, a state-derived value; the win check (X >= library size) also depends on that same dynamic X."
+    },
+    {
+      "name": "Commander's Plate",
+      "rank": 467,
+      "lines": [
+        "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The protection grant depends on the controller's commander's color identity at runtime (protection from each color not in that identity), but the schema only supports fixed protection color lists or a single chosen color, with no way to express a state-derived set of colors."
+    },
+    {
+      "name": "Accursed Marauder",
+      "rank": 469,
+      "lines": [
+        "When this creature enters, each player sacrifices a nontoken creature of their choice."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema's each-player sacrifice effect (`sacrificeEachPlayer`) accepts only the filters 'creature' or 'any', so it cannot restrict the sacrificed creature to nontoken creatures."
+    },
+    {
+      "name": "Rise of the Dark Realms",
+      "rank": 476,
+      "lines": [
+        "Put all creature cards from all graveyards onto the battlefield under your control."
+      ],
+      "outcome": "meaning-differs",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Return all creature cards from all graveyards to the battlefield.",
+      "differences": [
+        "Text A puts the creature cards onto the battlefield under the caster's control; Text B returns them without specifying control, so each card would return under its owner's control."
+      ]
+    },
+    {
+      "name": "Maskwood Nexus",
+      "rank": 484,
+      "lines": [
+        "Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The first sentence (creatures you control are every creature type) is expressible as a layer-4 addAllCreatureTypes static, but the second sentence requires creature spells you control and creature cards you own outside the battlefield to gain every creature type; the only off-battlefield rule static, alsoTypesOffBattlefield, adds card types (addTypes), not creature subtypes, so it cannot express this."
+    },
+    {
+      "name": "Field of the Dead",
+      "rank": 488,
+      "lines": [
+        "Whenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The intervening-if \"you control seven or more lands with different names\" needs a count of distinct land names, but the schema only counts matching permanents (countPermanents) or tests for three or more lands sharing one name (controlsLandsWithSameName); no condition counts distinct names, and approximating with a plain land count would play a wrong card."
+    },
+    {
+      "name": "Liquimetal Torque",
+      "rank": 509,
+      "lines": [
+        "{T}: Target nonland permanent becomes an artifact in addition to its other types until end of turn."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 2,
+      "validatorIssues": [
+        ["override.def: Capability IR: unclassified field card.activatedAbilities[0].description"]
+      ],
+      "inexpressibleReason": "No effect adds a card type (Artifact) to a target permanent until end of turn; the until-end-of-turn type-adding effects only add subtypes or make a creature."
+    },
+    {
+      "name": "Veil of Summer",
+      "rank": 520,
+      "lines": [
+        "Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no condition for 'an opponent has cast a blue or black spell this turn' (castSpellThisTurn only counts any or noncreature spells for the controller), and no keyword or effect grants 'hexproof from blue and from black' (the only hexproof grant is plain hexproof), so the line cannot be modeled exactly."
+    },
+    {
+      "name": "The Reaver Cleaver",
+      "rank": 527,
+      "lines": [
+        "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\""
+      ],
+      "outcome": "meaning-differs",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Equipped creature gets +1/+1 and has trample.\nEquipped creature has \"Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt.\"",
+      "differences": ["judge answer was not JSON"]
+    },
+    {
+      "name": "Ripples of Undeath",
+      "rank": 531,
+      "lines": [
+        "At the beginning of your first main phase, mill three cards. Then you may pay {1} and 3 life. If you do, put a card from among those cards into your hand."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The optional payment is a single combined cost of {1} and 3 life, but the schema has separate conditions for mana (mayPayMana) and life (mayPayLife) and no way to require both together, and the mill op does not bind the milled cards so the later 'put a card from among those cards into your hand' cannot refer to them."
+    },
+    {
+      "name": "Laboratory Maniac",
+      "rank": 546,
+      "lines": [
+        "If you would draw a card while your library has no cards in it, you win the game instead."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no draw-replacement effect that makes an empty-library draw instead win the game; the only empty-library replacement (emptyLibraryCreatureReplacement / emptyLibraryCreatureOrLose) returns a creature or makes you lose, and a drawsCard trigger would not replace the draw."
+    },
+    {
+      "name": "Second Harvest",
+      "rank": 553,
+      "lines": ["For each token you control, create a token that's a copy of that permanent."],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no effect that iterates over every token you control and creates a copy of each one; createTokenCopyOf copies a single referenced object with a fixed count, and the only per-member copy op (createTokenCopyOfEventGroupMember) picks one member of a trigger's group rather than copying all of them."
+    },
+    {
+      "name": "Nesting Grounds",
+      "rank": 556,
+      "lines": [
+        "{1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a sorcery."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The line moves a counter of any kind the player chooses from one target permanent you control to another, but moveCounters requires a fixed counter kind and there is no op that lets the player pick the kind; moveAllCounters moves every kind, which is wrong."
+    },
+    {
+      "name": "Conduit of Worlds",
+      "rank": 566,
+      "lines": [
+        "{T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no effect that grants a one-time permission to cast a targeted graveyard card at its normal cost this turn, conditioned on having cast no spell this turn, and then forbids casting any further spells this turn."
+    },
+    {
+      "name": "Beastmaster Ascension",
+      "rank": 568,
+      "lines": [
+        "As long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "As long as this has seven or more quest counters on it, creatures you control get +5/+5.",
+      "differences": []
+    },
+    {
+      "name": "Saw in Half",
+      "rank": 571,
+      "lines": [
+        "Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no Value that halves a creature's power and toughness rounded up, and no way to create copies of a destroyed target under its controller's control with those halved stats, so the 'half that creature's power/toughness, round up' copy clause cannot be modeled exactly."
+    },
+    {
+      "name": "Thespian's Stage",
+      "rank": 579,
+      "lines": ["{2}, {T}: ~ becomes a copy of target land, except it has this ability."],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The copy effect `becomeCopyOf` has no exception that keeps this permanent's own activated ability (\"except it has this ability\"). Its copy exceptions only add types, supertypes, subtypes, keywords, triggers or static effects, and `becomeCopyOf` has no duration here, so the copied land would lose this ability and take the target's mana abilities instead."
+    },
+    {
+      "name": "Teferi's Ageless Insight",
+      "rank": 583,
+      "lines": [
+        "If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The line is a draw replacement (\"If you would draw a card ..., draw two cards instead\"), and the schema has no draw-replacement static or replacement effect. A drawsCard trigger that draws an extra card would fire after the draw rather than replace it, so it would approximate the rule rather than implement it."
+    },
+    {
+      "name": "Culling Ritual",
+      "rank": 590,
+      "lines": [
+        "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
+      "differences": []
+    },
+    {
+      "name": "Access Tunnel",
+      "rank": 592,
+      "lines": ["{3}, {T}: Target creature with power 3 or less can't be blocked this turn."],
+      "outcome": "compiled-checked",
+      "compileRounds": 2,
+      "validatorIssues": [
+        ["override.def: Capability IR: unclassified field card.activatedAbilities[0].description"]
+      ],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": true,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
+      "differences": []
+    },
+    {
+      "name": "Strionic Resonator",
+      "rank": 602,
+      "lines": [
+        "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy.",
+      "differences": []
+    },
+    {
+      "name": "Banner of Kinship",
+      "rank": 608,
+      "lines": [
+        "As this artifact enters, choose a creature type. ~ enters with a fellowship counter on it for each creature you control of the chosen type."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 2,
+      "validatorIssues": [
+        [
+          "override.def.entersWithCounters.fellowship: an entering permanent settles its counters and enters-tapped condition before its as-enters choice; a chosen option cannot be read here"
+        ]
+      ],
+      "inexpressibleReason": "The entering counters depend on the creature type chosen as it enters, but the engine settles entry counters before the as-enters choice, so a chosen option cannot be read there and no other IR field can express it."
+    },
+    {
+      "name": "Emry, Lurker of the Loch",
+      "rank": 611,
+      "lines": [
+        "{T}: Choose target artifact card in your graveyard. You may cast that card this turn."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no effect that grants the controller permission to cast a specific targeted graveyard card until end of turn; the only graveyard cast permission is the card's own castFromGraveyard, and playFromZone is a permanent static that cannot be limited to one chosen card for one turn."
+    },
+    {
+      "name": "Torment of Hailfire",
+      "rank": 620,
+      "lines": [
+        "Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has no way to repeat a process a number of times equal to the announced X (\"Repeat the following process X times\"), and no per-opponent loop to apply the unless-sacrifice-or-discard-or-lose-3-life choice to each opponent in turn."
+    },
+    {
+      "name": "Aftermath Analyst",
+      "rank": 621,
+      "lines": [
+        "{3}{G}, Sacrifice this creature: Return all land cards from your graveyard to the battlefield tapped."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The engine's mass graveyard-to-battlefield op (graveyardToBattlefieldEach) has no way to enter the returned lands tapped, and the tapped-entry ops that exist only handle chosen targets or the source itself, so 'Return all land cards from your graveyard to the battlefield tapped' cannot be modeled exactly."
+    },
+    {
+      "name": "Plaguecrafter",
+      "rank": 633,
+      "lines": [
+        "When this creature enters, each player sacrifices a creature or planeswalker of their choice. Each player who can't discards a card."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The sacrifice must be restricted to creature or planeswalker permanents, but sacrificeEachPlayer only accepts 'creature' or 'any', and the 'each player who can't discards a card' clause has no way to be expressed as a conditional on the sacrifice."
+    },
+    {
+      "name": "Gravecrawler",
+      "rank": 641,
+      "lines": ["You may cast this card from your graveyard as long as you control a Zombie."],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The schema has `castFromGraveyard`, which is unconditional, and `castRestriction`, which applies to casting from every zone, so the graveyard-only permission \"as long as you control a Zombie\" cannot be expressed without also blocking casting from hand."
+    },
+    {
+      "name": "Rite of Flame",
+      "rank": 642,
+      "lines": ["Add {R}{R}, then add {R} for each card named ~ in each graveyard."],
+      "outcome": "meaning-differs",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Add {R}{R}. Add {R} for each card named Rite of Flame in all graveyards.",
+      "differences": ["judge answer was not JSON"]
+    },
+    {
+      "name": "Distant Melody",
+      "rank": 656,
+      "lines": ["Choose a creature type. Draw a card for each permanent you control of that type."],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Choose a creature type. Draw a card for each permanent you control of the chosen type.",
+      "differences": []
+    },
+    {
+      "name": "Windbrisk Heights",
+      "rank": 661,
+      "lines": [
+        "{W}, {T}: You may play the exiled card without paying its mana cost if you attacked with three or more creatures this turn."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The condition \"you attacked with three or more creatures this turn\" needs a count of creatures declared as attackers this turn; the schema only has `youAttackedThisTurn` (at least one attacker), `attackingCreatures` (currently attacking), and `turnHistoryCount` (entered/died), so no condition can express the three-creature threshold."
+    },
+    {
+      "name": "Starting Town",
+      "rank": 676,
+      "lines": ["~ enters tapped unless it's your first, second, or third turn of the game."],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The enters-tapped replacement is conditioned on it being the controller's first, second, or third turn of the game, and no Condition can count the controller's turns taken so far (the available turn conditions only cover this turn, your turn, or per-turn tallies)."
+    },
+    {
+      "name": "Shared Animosity",
+      "rank": 682,
+      "lines": [
+        "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The count of other attacking creatures that share a creature type with the triggering creature needs a selector relative to the trigger object's subtypes, and the selector schema has no 'shares a creature type with' leaf."
+    },
+    {
+      "name": "Dualcaster Mage",
+      "rank": 683,
+      "lines": [
+        "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "When this enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
+      "differences": []
+    },
+    {
+      "name": "Sphere of Safety",
+      "rank": 687,
+      "lines": [
+        "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control."
+      ],
+      "outcome": "inexpressible",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "inexpressibleReason": "The attack tax's per-creature cost is X, the number of enchantments you control, but the attackTax RuleStatic takes a fixed numeric amount, and the attackRestriction cost option only scales with counters on the creature, so no schema field can make the tax equal to a dynamic enchantment count."
+    },
+    {
+      "name": "Curse of Opulence",
+      "rank": 689,
+      "lines": [
+        "Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same."
+      ],
+      "outcome": "meaning-differs",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Whenever a player attacks enchanted player, you create a Gold token. That attacking player also creates a Gold token.\n\nGold tokens are colorless Artifact — Gold tokens with \"Sacrifice this artifact: Add one mana of any color.\"\n\nCorrection for a single, clean answer:\n\nWhenever enchanted player is attacked, you create a Gold token and the event player creates a Gold token. (Each token is a colorless Gold artifact token with \"Sacrifice this artifact: Add {W}{U}{B}{R}{G}.\")",
+      "differences": ["judge answer was not JSON"]
+    },
+    {
+      "name": "Reflections of Littjara",
+      "rank": 693,
+      "lines": ["Whenever you cast a spell of the chosen type, copy that spell."],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "on-battlefield",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": false,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Whenever you cast a spell of the chosen type, copy that spell.",
+      "differences": []
+    }
+  ]
+}

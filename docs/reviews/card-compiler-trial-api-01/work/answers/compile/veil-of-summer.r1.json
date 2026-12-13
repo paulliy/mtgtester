@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema has no condition for 'an opponent has cast a blue or black spell this turn' (castSpellThisTurn only counts any or noncreature spells for the controller), and no keyword or effect grants 'hexproof from blue and from black' (the only hexproof grant is plain hexproof), so the line cannot be modeled exactly."}

@@ -6700,6 +6700,52 @@
     }
   },
   {
+    "oracleId": "15e5136e-ed15-49a8-b027-e09436673fb4",
+    "name": "Culling Ritual",
+    "handledLines": [
+      "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
+        "effects": [
+          {
+            "op": "destroyEach",
+            "selector": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "not",
+                  "of": {
+                    "kind": "type",
+                    "value": "Land"
+                  }
+                },
+                {
+                  "kind": "manaValueAtMost",
+                  "n": 2
+                }
+              ]
+            }
+          },
+          {
+            "amount": {
+              "kind": "destroyedThisWay"
+            },
+            "colors": [
+              "B",
+              "G"
+            ],
+            "op": "addMana"
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "15f89b06-5025-4c9f-bf51-e25bc5c2dd6b",
     "name": "Saiba Cryptomancer",
     "handledLines": [
@@ -16971,6 +17017,100 @@
         }
       ]
     }
+  },
+  {
+    "oracleId": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+    "name": "The Reaver Cleaver",
+    "handledLines": [
+      "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\""
+    ],
+    "def": {
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "attachedToSource"
+          },
+          "op": {
+            "layer": 7,
+            "power": 1,
+            "sublayer": "d",
+            "toughness": 1
+          }
+        },
+        {
+          "affects": {
+            "kind": "attachedToSource"
+          },
+          "op": {
+            "addKeyword": "trample",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "attachedToSource"
+          },
+          "op": {
+            "addTrigger": {
+              "description": "Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.",
+              "effects": [
+                {
+                  "count": {
+                    "kind": "damageDealt"
+                  },
+                  "op": "createToken",
+                  "spec": {
+                    "colors": [],
+                    "manaAbilities": [
+                      {
+                        "costs": [
+                          {
+                            "kind": "tap"
+                          },
+                          {
+                            "kind": "sacrificeSelf"
+                          }
+                        ],
+                        "units": [
+                          [
+                            "W",
+                            "U",
+                            "B",
+                            "R",
+                            "G"
+                          ]
+                        ]
+                      }
+                    ],
+                    "name": "Treasure",
+                    "power": null,
+                    "subtypes": [
+                      "Treasure"
+                    ],
+                    "toughness": null,
+                    "typeLine": "Artifact — Treasure",
+                    "types": [
+                      "Artifact"
+                    ]
+                  }
+                }
+              ],
+              "kind": "triggered",
+              "optional": false,
+              "targets": [],
+              "trigger": {
+                "subject": {
+                  "kind": "self"
+                },
+                "when": "dealsCombatDamageToPlayerOrPlaneswalker"
+              }
+            },
+            "layer": 6
+          }
+        }
+      ]
+    },
+    "compose": "append"
   },
   {
     "oracleId": "37c06f89-db36-4937-9404-2b07cd22e1a6",
@@ -28684,6 +28824,36 @@
     "compose": "append"
   },
   {
+    "oracleId": "5f15125e-ae89-471e-b055-226a783bc7c1",
+    "name": "Aetherflux Reservoir",
+    "handledLines": [
+      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
+          "effects": [
+            {
+              "amount": {
+                "kind": "spellsCastThisTurn"
+              },
+              "op": "gainLife"
+            }
+          ],
+          "kind": "triggered",
+          "optional": false,
+          "targets": [],
+          "trigger": {
+            "caster": "you",
+            "when": "castsSpell"
+          }
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "5f627e45-deee-4a4f-8128-57b0d8ebc553",
     "name": "Force of Vigor",
     "handledLines": [
@@ -40043,6 +40213,48 @@
     }
   },
   {
+    "oracleId": "8a2e53f9-8100-488f-8504-b59e9bd1cc29",
+    "name": "Rite of Flame",
+    "handledLines": [
+      "Add {R}{R}, then add {R} for each card named ~ in each graveyard."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Add {R}{R}, then add {R} for each card named Rite of Flame in each graveyard.",
+        "effects": [
+          {
+            "amount": {
+              "kind": "const",
+              "n": 2
+            },
+            "colors": [
+              "R"
+            ],
+            "op": "addMana"
+          },
+          {
+            "amount": {
+              "kind": "countCardsInZone",
+              "owner": "all",
+              "selector": {
+                "kind": "name",
+                "value": "Rite of Flame"
+              },
+              "zone": "graveyard"
+            },
+            "colors": [
+              "R"
+            ],
+            "op": "addMana"
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "8a52f3c0-2552-4425-b2e3-5496eb2232a7",
     "name": "Mystic Remora",
     "handledLines": [
@@ -41323,6 +41535,54 @@
         }
       ]
     }
+  },
+  {
+    "oracleId": "8eb7c0a5-6190-40de-b473-2d1daa3bbe28",
+    "name": "Dualcaster Mage",
+    "handledLines": [
+      "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
+          "effects": [
+            {
+              "newTargets": true,
+              "op": "copyTargetSpell",
+              "target": 0
+            }
+          ],
+          "kind": "triggered",
+          "optional": false,
+          "targets": [
+            {
+              "filter": {
+                "kind": "anyOf",
+                "of": [
+                  {
+                    "kind": "type",
+                    "value": "Instant"
+                  },
+                  {
+                    "kind": "type",
+                    "value": "Sorcery"
+                  }
+                ]
+              },
+              "kind": "spell"
+            }
+          ],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "enters"
+          }
+        }
+      ]
+    },
+    "compose": "append"
   },
   {
     "oracleId": "8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0",
@@ -50015,6 +50275,47 @@
     }
   },
   {
+    "oracleId": "ac6c5852-71c7-4f19-8c87-ccb345052862",
+    "name": "Distant Melody",
+    "handledLines": [
+      "Choose a creature type. Draw a card for each permanent you control of that type."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Choose a creature type. Draw a card for each permanent you control of that type.",
+        "effects": [
+          {
+            "op": "chooseCreatureTypeThen",
+            "then": [
+              {
+                "count": {
+                  "kind": "countPermanents",
+                  "scope": "you",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "chosenSubtype"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      }
+                    ]
+                  }
+                },
+                "op": "draw"
+              }
+            ]
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "ac830812-2f33-4f9e-ba3a-ea665989011c",
     "name": "Paladin Danse, Steel Maverick",
     "handledLines": [
@@ -54402,6 +54703,45 @@
           }
         }
       ]
+    },
+    "compose": "append"
+  },
+  {
+    "oracleId": "bb2b324c-970a-4920-884e-c92ba49669f0",
+    "name": "Tamiyo's Safekeeping",
+    "handledLines": [
+      "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.",
+        "effects": [
+          {
+            "keyword": "hexproof",
+            "op": "grantKeywordUntilEot",
+            "target": 0
+          },
+          {
+            "keyword": "indestructible",
+            "op": "grantKeywordUntilEot",
+            "target": 0
+          },
+          {
+            "amount": {
+              "kind": "const",
+              "n": 2
+            },
+            "op": "gainLife"
+          }
+        ],
+        "kind": "spell",
+        "targets": [
+          {
+            "controller": "you",
+            "kind": "permanent"
+          }
+        ]
+      }
     },
     "compose": "append"
   },
@@ -68104,6 +68444,31 @@
     "compose": "append"
   },
   {
+    "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
+    "name": "Rise of the Dark Realms",
+    "handledLines": [
+      "Put all creature cards from all graveyards onto the battlefield under your control."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Put all creature cards from all graveyards onto the battlefield under your control.",
+        "effects": [
+          {
+            "filter": {
+              "kind": "type",
+              "value": "Creature"
+            },
+            "op": "graveyardToBattlefieldEach",
+            "scope": "all"
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "e56056dc-637e-4229-ae2c-dfd06d24086b",
     "name": "Dual Shot",
     "handledLines": [
@@ -71274,6 +71639,59 @@
               "n": 1
             }
           }
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
+    "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
+    "name": "Access Tunnel",
+    "handledLines": [
+      "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
+            "effects": [
+              {
+                "op": "cantBeBlockedUntilEot",
+                "target": 0
+              }
+            ],
+            "kind": "activated",
+            "targets": [
+              {
+                "filter": {
+                  "kind": "powerAtMost",
+                  "n": 3
+                },
+                "kind": "creature"
+              }
+            ]
+          },
+          "costs": [
+            {
+              "cost": {
+                "colored": {
+                  "B": 0,
+                  "G": 0,
+                  "R": 0,
+                  "U": 0,
+                  "W": 0
+                },
+                "colorless": 0,
+                "generic": 3
+              },
+              "kind": "mana"
+            },
+            {
+              "kind": "tap"
+            }
+          ],
+          "timing": "any"
         }
       ]
     },
@@ -77819,6 +78237,59 @@
     "def": {}
   },
   {
+    "oracleId": "oracle-access-tunnel",
+    "name": "Access Tunnel",
+    "handledLines": [
+      "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
+    ],
+    "def": {
+      "activatedAbilities": [
+        {
+          "ability": {
+            "description": "{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
+            "effects": [
+              {
+                "op": "cantBeBlockedUntilEot",
+                "target": 0
+              }
+            ],
+            "kind": "activated",
+            "targets": [
+              {
+                "filter": {
+                  "kind": "powerAtMost",
+                  "n": 3
+                },
+                "kind": "creature"
+              }
+            ]
+          },
+          "costs": [
+            {
+              "cost": {
+                "colored": {
+                  "B": 0,
+                  "G": 0,
+                  "R": 0,
+                  "U": 0,
+                  "W": 0
+                },
+                "colorless": 0,
+                "generic": 3
+              },
+              "kind": "mana"
+            },
+            {
+              "kind": "tap"
+            }
+          ],
+          "timing": "any"
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "oracle-accumulate-wisdom",
     "name": "Accumulate Wisdom",
     "handledLines": [
@@ -78300,6 +78771,36 @@
         }
       ]
     }
+  },
+  {
+    "oracleId": "oracle-aetherflux-reservoir",
+    "name": "Aetherflux Reservoir",
+    "handledLines": [
+      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
+          "effects": [
+            {
+              "amount": {
+                "kind": "spellsCastThisTurn"
+              },
+              "op": "gainLife"
+            }
+          ],
+          "kind": "triggered",
+          "optional": false,
+          "targets": [],
+          "trigger": {
+            "caster": "you",
+            "when": "castsSpell"
+          }
+        }
+      ]
+    },
+    "compose": "append"
   },
   {
     "oracleId": "oracle-aetherspouts",
@@ -91524,6 +92025,52 @@
     "compose": "append"
   },
   {
+    "oracleId": "oracle-culling-ritual",
+    "name": "Culling Ritual",
+    "handledLines": [
+      "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
+        "effects": [
+          {
+            "op": "destroyEach",
+            "selector": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "not",
+                  "of": {
+                    "kind": "type",
+                    "value": "Land"
+                  }
+                },
+                {
+                  "kind": "manaValueAtMost",
+                  "n": 2
+                }
+              ]
+            }
+          },
+          {
+            "amount": {
+              "kind": "destroyedThisWay"
+            },
+            "colors": [
+              "B",
+              "G"
+            ],
+            "op": "addMana"
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "oracle-cunning-evasion",
     "name": "Cunning Evasion",
     "handledLines": [
@@ -94723,6 +95270,47 @@
     }
   },
   {
+    "oracleId": "oracle-distant-melody",
+    "name": "Distant Melody",
+    "handledLines": [
+      "Choose a creature type. Draw a card for each permanent you control of that type."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Choose a creature type. Draw a card for each permanent you control of that type.",
+        "effects": [
+          {
+            "op": "chooseCreatureTypeThen",
+            "then": [
+              {
+                "count": {
+                  "kind": "countPermanents",
+                  "scope": "you",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "chosenSubtype"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      }
+                    ]
+                  }
+                },
+                "op": "draw"
+              }
+            ]
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "oracle-distortion-strike",
     "name": "Distortion Strike",
     "handledLines": [
@@ -96379,6 +96967,54 @@
           }
         ]
       }
+    },
+    "compose": "append"
+  },
+  {
+    "oracleId": "oracle-dualcaster-mage",
+    "name": "Dualcaster Mage",
+    "handledLines": [
+      "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy."
+    ],
+    "def": {
+      "triggers": [
+        {
+          "description": "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
+          "effects": [
+            {
+              "newTargets": true,
+              "op": "copyTargetSpell",
+              "target": 0
+            }
+          ],
+          "kind": "triggered",
+          "optional": false,
+          "targets": [
+            {
+              "filter": {
+                "kind": "anyOf",
+                "of": [
+                  {
+                    "kind": "type",
+                    "value": "Instant"
+                  },
+                  {
+                    "kind": "type",
+                    "value": "Sorcery"
+                  }
+                ]
+              },
+              "kind": "spell"
+            }
+          ],
+          "trigger": {
+            "subject": {
+              "kind": "self"
+            },
+            "when": "enters"
+          }
+        }
+      ]
     },
     "compose": "append"
   },
@@ -131231,6 +131867,31 @@
     "compose": "append"
   },
   {
+    "oracleId": "oracle-rise-of-the-dark-realms",
+    "name": "Rise of the Dark Realms",
+    "handledLines": [
+      "Put all creature cards from all graveyards onto the battlefield under your control."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Put all creature cards from all graveyards onto the battlefield under your control.",
+        "effects": [
+          {
+            "filter": {
+              "kind": "type",
+              "value": "Creature"
+            },
+            "op": "graveyardToBattlefieldEach",
+            "scope": "all"
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "oracle-rishkar-peema-renegade",
     "name": "Rishkar, Peema Renegade",
     "handledLines": [
@@ -131273,6 +131934,48 @@
         }
       ]
     }
+  },
+  {
+    "oracleId": "oracle-rite-of-flame",
+    "name": "Rite of Flame",
+    "handledLines": [
+      "Add {R}{R}, then add {R} for each card named ~ in each graveyard."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Add {R}{R}, then add {R} for each card named Rite of Flame in each graveyard.",
+        "effects": [
+          {
+            "amount": {
+              "kind": "const",
+              "n": 2
+            },
+            "colors": [
+              "R"
+            ],
+            "op": "addMana"
+          },
+          {
+            "amount": {
+              "kind": "countCardsInZone",
+              "owner": "all",
+              "selector": {
+                "kind": "name",
+                "value": "Rite of Flame"
+              },
+              "zone": "graveyard"
+            },
+            "colors": [
+              "R"
+            ],
+            "op": "addMana"
+          }
+        ],
+        "kind": "spell",
+        "targets": []
+      }
+    },
+    "compose": "append"
   },
   {
     "oracleId": "oracle-rite-of-oblivion",
@@ -141885,6 +142588,45 @@
     }
   },
   {
+    "oracleId": "oracle-tamiyo-s-safekeeping",
+    "name": "Tamiyo's Safekeeping",
+    "handledLines": [
+      "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life."
+    ],
+    "def": {
+      "spellAbility": {
+        "description": "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.",
+        "effects": [
+          {
+            "keyword": "hexproof",
+            "op": "grantKeywordUntilEot",
+            "target": 0
+          },
+          {
+            "keyword": "indestructible",
+            "op": "grantKeywordUntilEot",
+            "target": 0
+          },
+          {
+            "amount": {
+              "kind": "const",
+              "n": 2
+            },
+            "op": "gainLife"
+          }
+        ],
+        "kind": "spell",
+        "targets": [
+          {
+            "controller": "you",
+            "kind": "permanent"
+          }
+        ]
+      }
+    },
+    "compose": "append"
+  },
+  {
     "oracleId": "oracle-tannuk-memorial-ensign",
     "name": "Tannuk, Memorial Ensign",
     "handledLines": [
@@ -143880,6 +144622,100 @@
             },
             "ordinal": 1,
             "when": "castsSpell"
+          }
+        }
+      ]
+    },
+    "compose": "append"
+  },
+  {
+    "oracleId": "oracle-the-reaver-cleaver",
+    "name": "The Reaver Cleaver",
+    "handledLines": [
+      "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\""
+    ],
+    "def": {
+      "staticEffects": [
+        {
+          "affects": {
+            "kind": "attachedToSource"
+          },
+          "op": {
+            "layer": 7,
+            "power": 1,
+            "sublayer": "d",
+            "toughness": 1
+          }
+        },
+        {
+          "affects": {
+            "kind": "attachedToSource"
+          },
+          "op": {
+            "addKeyword": "trample",
+            "layer": 6
+          }
+        },
+        {
+          "affects": {
+            "kind": "attachedToSource"
+          },
+          "op": {
+            "addTrigger": {
+              "description": "Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.",
+              "effects": [
+                {
+                  "count": {
+                    "kind": "damageDealt"
+                  },
+                  "op": "createToken",
+                  "spec": {
+                    "colors": [],
+                    "manaAbilities": [
+                      {
+                        "costs": [
+                          {
+                            "kind": "tap"
+                          },
+                          {
+                            "kind": "sacrificeSelf"
+                          }
+                        ],
+                        "units": [
+                          [
+                            "W",
+                            "U",
+                            "B",
+                            "R",
+                            "G"
+                          ]
+                        ]
+                      }
+                    ],
+                    "name": "Treasure",
+                    "power": null,
+                    "subtypes": [
+                      "Treasure"
+                    ],
+                    "toughness": null,
+                    "typeLine": "Artifact — Treasure",
+                    "types": [
+                      "Artifact"
+                    ]
+                  }
+                }
+              ],
+              "kind": "triggered",
+              "optional": false,
+              "targets": [],
+              "trigger": {
+                "subject": {
+                  "kind": "self"
+                },
+                "when": "dealsCombatDamageToPlayerOrPlaneswalker"
+              }
+            },
+            "layer": 6
           }
         }
       ]

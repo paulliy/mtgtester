@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The look-at-top-N effect takes a fixed numeric count, but X here is the controller's devotion to blue, a state-derived value; the win check (X >= library size) also depends on that same dynamic X."}

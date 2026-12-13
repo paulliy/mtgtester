@@ -110,6 +110,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'aetherflux-reservoir.json',
+    file: scenarioFile(
+      'aetherflux-reservoir.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/aetherflux-reservoir.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'aetherize.json',
     file: scenarioFile(
       'aetherize.json',
@@ -798,6 +811,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'cryogen-relic.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/cryogen-relic.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'culling-ritual.json',
+    file: scenarioFile(
+      'culling-ritual.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/culling-ritual.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3381,6 +3404,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'the-ozolith.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/the-ozolith.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'the-reaver-cleaver.json',
+    file: scenarioFile(
+      'the-reaver-cleaver.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/the-reaver-cleaver.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema's as-enters copy replacement (`entersAsCopy`) has no duration, so it can only make a permanent copy, while this line's copy lasts until end of turn; the until-end-of-turn copy available through `becomeCopyOfTarget` is a triggered ability, not an as-enters replacement, and it cannot also add haste."}

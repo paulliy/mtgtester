@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema's each-player sacrifice effect (`sacrificeEachPlayer`) accepts only the filters 'creature' or 'any', so it cannot restrict the sacrificed creature to nontoken creatures."}

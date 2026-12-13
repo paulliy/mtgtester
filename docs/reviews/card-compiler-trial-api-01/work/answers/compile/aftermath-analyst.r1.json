@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The engine's mass graveyard-to-battlefield op (graveyardToBattlefieldEach) has no way to enter the returned lands tapped, and the tapped-entry ops that exist only handle chosen targets or the source itself, so 'Return all land cards from your graveyard to the battlefield tapped' cannot be modeled exactly."}
