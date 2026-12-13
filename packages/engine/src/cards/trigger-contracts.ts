@@ -18,6 +18,9 @@ export function triggerEventFamily(
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
     case 'dealsDamageToOpponent':
+    case 'dealsDamageToPlayer':
+    case 'dealsDamage':
+    case 'dealsCombatDamage':
     case 'becomesTapped':
     case 'becomesCrewed':
     case 'turnedFaceUp':
@@ -90,6 +93,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
     case 'becomesTargeted':
     case 'dealsDamageToOpponent':
+    case 'dealsDamageToPlayer':
     case 'castsSpell':
     case 'gainsLife':
     case 'losesLife':
@@ -119,6 +123,8 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'turnedFaceUp':
     case 'fights':
     case 'dealtDamage':
+    case 'dealsDamage':
+    case 'dealsCombatDamage':
     case 'sacrificed':
     case 'tokenCreated':
     case 'putIntoGraveyardFromAnywhere':
@@ -200,14 +206,6 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.fromAnyOrigin`,
         message: 'all-origin graveyard entry requires its card-zone event and true flag',
-      });
-    if (
-      head['when'] === 'dealsDamageToOpponent' &&
-      (head['subject'] as { kind?: string } | undefined)?.kind !== 'self'
-    )
-      issues.push({
-        path: `${path}.subject`,
-        message: "opponent damage currently supports only the damaging source's own ability",
       });
     const subject = head['subject'];
     if (subject === null || typeof subject !== 'object' || Array.isArray(subject))

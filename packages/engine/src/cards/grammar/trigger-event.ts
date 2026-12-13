@@ -37,7 +37,7 @@ import { noteSlotFailure } from './diagnostics';
  * they are the same event seen from two vantage points (see `TriggerSubject`).
  */
 export const OBJECT_TRIGGER_HEAD_RE =
-  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks|becomes tapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker), (.*)$/;
+  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks|becomes tapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage), (.*)$/;
 
 export const STEP_TRIGGER_HEAD_RE =
   /^at the beginning of (your|each(?: player's)?) (upkeep|end step|combat|first main phase|precombat main phase), (.*)$/;
@@ -505,9 +505,20 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
                     : event === 'deals combat damage to a player or planeswalker'
                       ? // Grateful Apparition: players and planeswalkers, one combined event.
                         ['dealsCombatDamageToPlayerOrPlaneswalker']
-                      : // "… to a player or battle" (Beamtown Beatstick) stays unsupported until
-                        // battles can be attacked: the head above does not match it.
-                        ['dealsCombatDamageToPlayer'];
+                      : event === 'deals combat damage'
+                        ? // Umezawa's Jitte: any recipient, one event per combat damage step.
+                          ['dealsCombatDamage']
+                        : event === 'deals damage'
+                          ? // Spirit Link: any damage to any recipient (CR 603.2c).
+                            ['dealsDamage']
+                          : event === 'deals damage to an opponent'
+                            ? ['dealsDamageToOpponent']
+                            : event === 'deals damage to a player'
+                              ? ['dealsDamageToPlayer']
+                              : // "… to a player or battle" (Beamtown Beatstick) stays
+                                // unsupported until battles can be attacked: the head above
+                                // does not match it.
+                                ['dealsCombatDamageToPlayer'];
     body = m[3] as string;
 
     let subject: TriggerSubject;

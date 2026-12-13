@@ -2338,7 +2338,11 @@ function* dealCombatDamage(
   // A lifelinking source's simultaneous combat damage to several recipients is ONE life-gain
   // event of the total (CR 120.3f, 119.9), so a "plus 1" replacement applies once, not per hit.
   const lifelinkTotals = new Map<EnginePermanent, number>();
+  // Everything each source dealt in this step, to any recipient: one damage event per source
+  // for "whenever this creature deals (combat) damage" (CR 510.2, 603.2c).
+  const dealtTotals = new Map<EnginePermanent, number>();
   const noteLifelink = (source: EnginePermanent, lifelink: boolean, dealt: number) => {
+    if (dealt > 0) dealtTotals.set(source, (dealtTotals.get(source) ?? 0) + dealt);
     if (lifelink && dealt > 0)
       lifelinkTotals.set(source, (lifelinkTotals.get(source) ?? 0) + dealt);
   };
@@ -2434,6 +2438,9 @@ function* dealCombatDamage(
         playerId: permanent.attacking ?? undefined,
       })),
     );
+    const dealt = [...dealtTotals].map(([permanent, amount]) => ({ permanent, amount }));
+    queueTriggersForEvent(ctx, 'dealsDamage', dealt);
+    queueTriggersForEvent(ctx, 'dealsCombatDamage', dealt);
   });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());
 }

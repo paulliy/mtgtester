@@ -1691,7 +1691,14 @@ function validateEffectReferences(value: unknown, path: string, issues: Authorin
     if (isEffectList(value)) {
       const bound = new Set<string>();
       let lifeLossBefore = false;
+      let extraTurnBefore = false;
       value.forEach((effect, index) => {
+        if (effect.op === 'loseAtExtraTurnEndStep' && !extraTurnBefore)
+          issues.push({
+            path: `${path}[${index}]`,
+            message: "that turn's end step needs an earlier takeExtraTurn in the same effect list",
+          });
+        if (effect.op === 'takeExtraTurn') extraTurnBefore = true;
         if (
           (effect.op === 'untapBoundIf' || effect.op === 'becomeCopyOfBoundCard') &&
           !bound.has(effect.binding)

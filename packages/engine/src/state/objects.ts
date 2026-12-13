@@ -3088,6 +3088,9 @@ function queueObjectEventTriggers(
         }
         if ('byYou' in spec && spec.byYou === true && s.playerId !== source.controllerId)
           return false;
+        // "deals damage to an opponent" (Curiosity): an opponent of the watching ability's
+        // controller, whoever controls the creature that dealt it.
+        if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         // "attacks alone" (CR 506.5): the declared set is this one creature.
         if ('alone' in spec && spec.alone === true && subjects.length !== 1) return false;

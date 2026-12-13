@@ -659,6 +659,10 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         text: `will take an extra turn after this one (${str(p, 'source') ?? 'an effect'})`,
       };
 
+    // "You lose the game" from an effect (Final Fortune's end step, an unpaid Pact).
+    case 'loseGame':
+      return { ...base, text: `loses the game (${str(p, 'source') ?? 'an effect'})` };
+
     case 'manaAbilityActivated':
       return {
         ...base,

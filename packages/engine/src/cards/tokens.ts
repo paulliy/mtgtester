@@ -621,6 +621,76 @@ export const CLUE: TokenSpec = {
   ],
 };
 
+/** Gold (CR 111.10c) — "Sacrifice this token: Add one mana of any color." No tap, unlike Treasure. */
+export const GOLD: TokenSpec = artifactToken({
+  name: 'Gold',
+  subtypes: ['Gold'],
+  manaAbilities: [{ units: [['W', 'U', 'B', 'R', 'G']], costs: [{ kind: 'sacrificeSelf' }] }],
+});
+
+/**
+ * Blood (CR 111.10g) — "{1}, {T}, Discard a card, Sacrifice this token: Draw a card." The discard
+ * is a cost, so a player with no cards in hand can't activate it.
+ */
+export const BLOOD: TokenSpec = {
+  ...artifactToken({ name: 'Blood', subtypes: ['Blood'] }),
+  activatedAbilities: [
+    {
+      costs: [
+        { kind: 'mana', cost: parseManaCost('{1}' as ManaCostString).cost as ParsedManaCost },
+        { kind: 'tap' },
+        { kind: 'discardCard' },
+        { kind: 'sacrificeSelf' },
+      ],
+      timing: 'any',
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [{ op: 'draw', count: { kind: 'const', n: 1 } }],
+        description: '{1}, {T}, Discard a card, Sacrifice this token: Draw a card.',
+      },
+    },
+  ],
+};
+
+/**
+ * Lander (CR 111.10u) — "{2}, {T}, Sacrifice this token: Search your library for a basic land
+ * card, put it onto the battlefield tapped, then shuffle."
+ */
+export const LANDER: TokenSpec = {
+  ...artifactToken({ name: 'Lander', subtypes: ['Lander'] }),
+  activatedAbilities: [
+    {
+      costs: [
+        { kind: 'mana', cost: parseManaCost('{2}' as ManaCostString).cost as ParsedManaCost },
+        { kind: 'tap' },
+        { kind: 'sacrificeSelf' },
+      ],
+      timing: 'any',
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [
+          {
+            op: 'searchLibrary',
+            filter: {
+              kind: 'allOf',
+              of: [
+                { kind: 'supertype', value: 'Basic' },
+                { kind: 'type', value: 'Land' },
+              ],
+            },
+            destinations: [{ zone: 'battlefield', tapped: true }],
+          },
+          { op: 'shuffle' },
+        ],
+        description:
+          '{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.',
+      },
+    },
+  ],
+};
+
 // ---------------------------------------------------------------------------
 // The whole catalog, for structural lookup
 // ---------------------------------------------------------------------------
@@ -683,6 +753,9 @@ export const ALL_TOKENS: TokenSpec[] = [
   NALAAR_AETHERJET,
   TREASURE,
   FOOD,
+  GOLD,
+  BLOOD,
+  LANDER,
 ];
 
 /** A key two structurally-identical `TokenSpec`s always share, regardless of property order. */

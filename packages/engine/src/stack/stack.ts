@@ -160,8 +160,13 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
     if (recipient !== undefined) {
       if (gift === 'treasure') createTokens(ctx, TREASURE, 1, recipient.id);
       else if (gift === 'card') yield* drawCards(ctx, recipient, 1);
-      else if (gift === 'extraTurn') (s.extraTurns ??= []).unshift(recipient.id);
-      else throw new Error('gift promise has no supported gift');
+      else if (gift === 'extraTurn') {
+        // Keep `extraTurnIds` aligned with the queue (see `GameState.extraTurnIds`).
+        const queue = (s.extraTurns ??= []);
+        const ids = (s.extraTurnIds ??= []);
+        if (ids.length === queue.length) ids.unshift(`xt-${s.nextObjectNum++}`);
+        queue.unshift(recipient.id);
+      } else throw new Error('gift promise has no supported gift');
       emit(ctx, 'giftFulfilled', { recipient: recipient.id, gift }, top.controllerId);
     }
   }

@@ -27,11 +27,16 @@ import {
   runEndingPhase,
 } from '../turn/turn';
 
-function advanceToNextTurnPlayer(ctx: GameContext): void {
+/** Exported for tests that step from one turn to the next without running a whole game. */
+export function advanceToNextTurnPlayer(ctx: GameContext): void {
   const s = ctx.state;
+  delete s.currentExtraTurnId;
   while ((s.extraTurns?.length ?? 0) > 0) {
+    const ids = s.extraTurnIds ?? [];
+    const id = ids.length === s.extraTurns!.length ? ids.shift() : undefined;
     const candidate = s.extraTurns!.shift()!;
     if (s.players.some((player) => player.id === candidate && !player.hasLost)) {
+      if (id !== undefined) s.currentExtraTurnId = id;
       s.normalTurnResumeAfter ??= s.currentTurnPlayer;
       s.currentTurnPlayer = candidate;
       s.activePlayerIndex = Math.max(0, s.turnOrder.indexOf(candidate));
@@ -169,6 +174,27 @@ export function* playPreparedScenario(
   try {
     return yield* playPreparedScenarioBody(ctx, spec);
   } catch (err) {
+    // The active player left the game mid-turn (Final Fortune's end step, an unpaid Pact): that
+    // turn ends at once with no cleanup step, as `playGame` handles it, and the prepared run
+    // stops there, since its continuations were all about that turn's player.
+    if (err instanceof TurnAbortedSignal) {
+      expireDepartedPlayerEffects(ctx);
+      emit(ctx, 'gameOver', {
+        winner: null,
+        finishingOrder: [],
+        turns: ctx.state.turnNumber,
+        halted: false,
+        haltReason: null,
+      });
+      return {
+        gameId: ctx.state.gameId,
+        winnerSeat: null,
+        finishingOrder: [],
+        turnCount: ctx.state.turnNumber,
+        halted: false,
+        haltReason: null,
+      };
+    }
     // The game really ended inside the arranged window or a continuation (a player won or every
     // opponent lost): report it exactly as a full game does.
     if (!(err instanceof GameOverSignal)) throw err;

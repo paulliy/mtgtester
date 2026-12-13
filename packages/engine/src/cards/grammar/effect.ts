@@ -73,7 +73,7 @@ import {
 } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
-import { canonicalizeToken, CLUE, FOOD, MUTAGEN, TREASURE } from '../tokens';
+import { BLOOD, canonicalizeToken, CLUE, FOOD, GOLD, LANDER, MUTAGEN, TREASURE } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import { parsePlayerVerbSentence } from './player-verb';
@@ -302,6 +302,10 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   treasure: TREASURE,
   food: FOOD,
   mutagen: MUTAGEN,
+  clue: CLUE,
+  blood: BLOOD,
+  gold: GOLD,
+  lander: LANDER,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -2144,6 +2148,9 @@ function parseEffectSentenceUntraced(
   if (s === 'manifest dread') return [{ op: 'manifestDread', player: 'you' }];
   // "Take an extra turn after this one" (Plea for Power's time outcome, CR 500.7).
   if (s === 'take an extra turn after this one') return [{ op: 'takeExtraTurn' }];
+  // Final Fortune's second sentence: validation requires the extra turn before it.
+  if (s === "at the beginning of that turn's end step, you lose the game")
+    return [{ op: 'loseAtExtraTurnEndStep' }];
   // Fogs over an area, for this turn (CR 615.1): "Prevent all damage that would be dealt to you
   // and creatures you control this turn [by creatures]" (Safe Passage, Eerie Interference),
   // "... dealt by creatures this turn" (Ethereal Haze), "... to creatures this turn" (Blinding
@@ -3853,7 +3860,8 @@ function parseEffectSentenceUntraced(
   }
   // "untap all lands you control"
   {
-    const m = s.match(/^untap all (.+)$/);
+    // "… and you untap all lands you control" (Sword of Feast and Famine) keeps its subject.
+    const m = s.match(/^(?:you )?untap all (.+)$/);
     if (m) {
       const selector = parseSubject(m[1] as string, card);
       if (selector === null) return null;
@@ -3919,6 +3927,13 @@ function parseEffectSentenceUntraced(
   }
   if (s === 'target opponent loses half their life, rounded up') {
     return [{ op: 'loseHalfLifeTarget', target: alloc('player', undefined, 'opponent') }];
+  }
+  // Quietus Spike: the player the trigger's event names.
+  if (s === 'that player loses half their life, rounded up' && opts.eventPlayer === true) {
+    return [{ op: 'loseHalfLifeTarget', target: 'eventPlayer' }];
+  }
+  if (s === "double target player's life total") {
+    return [{ op: 'doubleLifeTotal', target: alloc('player') }];
   }
   if (s === 'you gain life equal to the life lost this way') {
     return [{ op: 'gainLifeEqualToLifeLostThisWay' }];
@@ -4413,6 +4428,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // A life-gain or life-loss head carries its amount the same way ("that much life").
     ...(firstHead.when === 'dealsCombatDamageToPlayer' ||
     firstHead.when === 'dealsCombatDamageToPlayerOrPlaneswalker' ||
+    firstHead.when === 'dealsDamage' ||
+    firstHead.when === 'dealsCombatDamage' ||
+    firstHead.when === 'dealsDamageToOpponent' ||
+    firstHead.when === 'dealsDamageToPlayer' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife'
       ? { thatMany: { kind: 'damageDealt' } as Value }

@@ -893,6 +893,8 @@ export interface DelayedTrigger {
   castFilter?: Selector;
   /** Removed as soon as it fires ("when you NEXT cast"), whatever its expiry. */
   once?: true;
+  /** Fires only during the extra turn with this id (`GameState.currentExtraTurnId`). */
+  extraTurnId?: string;
 }
 
 /** "Prevent all damage that would be dealt to you this turn" and its relatives (CR 615). */
@@ -1052,6 +1054,14 @@ export interface EngineState extends GameState {
    */
   flashPermissionTurn?: Record<PlayerId, number>;
   extraTurns?: PlayerId[];
+  /**
+   * An id per queued extra turn, aligned with `extraTurns` (same order), so an effect can name
+   * "that turn" (Final Fortune). Entries queued without an id leave the arrays unaligned, and
+   * then no id is read.
+   */
+  extraTurnIds?: string[];
+  /** The id of the extra turn being taken now, if it was queued with one. */
+  currentExtraTurnId?: string;
   phasedOut?: { permanent: EnginePermanent; phaseInPlayerId: PlayerId }[];
   playerProtectionUntilNextTurn?: Record<PlayerId, number>;
   /** Protection from everything without the life lock (The One Ring), keyed like the above. */
@@ -1148,6 +1158,11 @@ export interface GameContext {
    * one life-gain event when the damage is done (CR 120.3f, 119.9). Absent ⇒ gained per hit.
    */
   lifelinkBatch?: Map<string, { controllerId: PlayerId; amount: number }>;
+  /**
+   * Open with `lifelinkBatch`: the noncombat damage each permanent source dealt in the run, queued
+   * as one `dealsDamage` event per source when it closes (CR 603.2c).
+   */
+  damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
   /** Set while an activation's costs are paid: the life paid as part of them (Verrak). */
   costLifePaid?: { amount: number };
   /** Copied from `GameConfig.strictInvariants`: rethrow invariant failures instead of halting. */

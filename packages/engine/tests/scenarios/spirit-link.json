@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "card": "Spirit Link",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spirit-link-combat-gain",
+      "title": "Spirit Link: cast it on a creature; when that creature deals combat damage, you gain that much life",
+      "clauses": [2],
+      "instructions": [
+        "Cast Spirit Link on Scenario Bear, then attack P2 with Scenario Bear; P2 doesn't block."
+      ],
+      "expectedOutcome": "Scenario Bear deals 2 damage to P2 and Spirit Link's trigger gains you 2 life: you are at 42, P2 at 38.",
+      "seats": {
+        "P1": {
+          "hand": ["Spirit Link"],
+          "battlefield": ["Plains", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spirit Link/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "event": {
+            "type": "lifeGain",
+            "payload": "/\"player\":\"P1\",\"amount\":2/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "spirit-link-other-creature",
+      "title": "Spirit Link: damage from a creature it doesn't enchant gains nothing",
+      "clauses": [2],
+      "instructions": [
+        "With Spirit Link on Scenario Bear, which stays home, attack P2 with Scenario Wolf."
+      ],
+      "expectedOutcome": "P2 takes 2 from Scenario Wolf, but the enchanted Bear dealt no damage, so you stay at 40.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Wolf",
+            {
+              "card": "Spirit Link",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "event": {
+            "type": "lifeGain",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

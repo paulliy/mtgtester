@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "True Ancestry",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "true-ancestry-returns-and-clue",
+      "title": "True Ancestry: return a permanent card from your graveyard and create a Clue token",
+      "clauses": [1, 2],
+      "instructions": ["Cast True Ancestry targeting Scenario Bear in your graveyard."],
+      "expectedOutcome": "Scenario Bear returns to your hand and you create a Clue token.",
+      "seats": {
+        "P1": {
+          "hand": ["True Ancestry"],
+          "graveyard": ["Scenario Bear"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast True Ancestry/"
+        },
+        {
+          "player": "P1",
+          "choose": "Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clue"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "true-ancestry-clue-draws",
+      "title": "True Ancestry: the Clue token is a real Clue: {2}, sacrifice it, draw a card",
+      "clauses": [2],
+      "instructions": ["Cast True Ancestry with no target, then pay {2} and sacrifice the Clue."],
+      "expectedOutcome": "The Clue is sacrificed and you draw a card.",
+      "seats": {
+        "P1": {
+          "hand": ["True Ancestry"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast True Ancestry/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Clue/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Clue"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}
