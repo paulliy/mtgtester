@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema has `castFromGraveyard`, which is unconditional, and `castRestriction`, which applies to casting from every zone, so the graveyard-only permission \"as long as you control a Zombie\" cannot be expressed without also blocking casting from hand."}

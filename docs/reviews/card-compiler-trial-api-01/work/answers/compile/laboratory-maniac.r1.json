@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema has no draw-replacement effect that makes an empty-library draw instead win the game; the only empty-library replacement (emptyLibraryCreatureReplacement / emptyLibraryCreatureOrLose) returns a creature or makes you lose, and a drawsCard trigger would not replace the draw."}

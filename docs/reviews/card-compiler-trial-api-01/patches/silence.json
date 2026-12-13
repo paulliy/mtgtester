@@ -1,0 +1,21 @@
+{
+  "name": "Silence",
+  "oracleId": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+  "source": "compiler@claude-haiku-5-5",
+  "handledLines": [
+    "Your opponents can't cast spells this turn."
+  ],
+  "compose": "append",
+  "def": {
+    "spellAbility": {
+      "kind": "spell",
+      "targets": [],
+      "effects": [
+        {
+          "op": "prohibitSpellsThisTurn"
+        }
+      ],
+      "description": "Your opponents can't cast spells this turn."
+    }
+  }
+}

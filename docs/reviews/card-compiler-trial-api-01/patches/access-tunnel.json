@@ -1,0 +1,54 @@
+{
+  "name": "Access Tunnel",
+  "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
+  "source": "compiler@claude-haiku-5-5",
+  "handledLines": [
+    "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
+  ],
+  "compose": "append",
+  "def": {
+    "activatedAbilities": [
+      {
+        "costs": [
+          {
+            "kind": "mana",
+            "cost": {
+              "generic": 3,
+              "colored": {
+                "W": 0,
+                "U": 0,
+                "B": 0,
+                "R": 0,
+                "G": 0
+              },
+              "colorless": 0
+            }
+          },
+          {
+            "kind": "tap"
+          }
+        ],
+        "timing": "any",
+        "ability": {
+          "kind": "activated",
+          "targets": [
+            {
+              "kind": "creature",
+              "filter": {
+                "kind": "powerAtMost",
+                "n": 3
+              }
+            }
+          ],
+          "effects": [
+            {
+              "op": "cantBeBlockedUntilEot",
+              "target": 0
+            }
+          ],
+          "description": "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+Whenever enchanted player is attacked, create a Gold token.
+Whenever enchanted player is attacked, create a Gold token for that player if that player is an opponent of this Aura's controller.
+Gold artifact token: "Sacrifice this artifact: Add one mana of any color."

@@ -1,0 +1,1 @@
+Return all creature cards from all graveyards to the battlefield.

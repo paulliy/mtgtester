@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The count of other attacking creatures that share a creature type with the triggering creature needs a selector relative to the trigger object's subtypes, and the selector schema has no 'shares a creature type with' leaf."}

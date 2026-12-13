@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema has no static ability that functions while its source card sits in the graveyard: staticEffects are gathered from permanents, and functionsInGraveyard exists only on triggered abilities, so 'as long as this card is in your graveyard and you control a Mountain, creatures you control have haste' cannot be modeled."}

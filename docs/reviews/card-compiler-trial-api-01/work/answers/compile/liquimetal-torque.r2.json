@@ -1,0 +1,7 @@
+The earlier answer was rejected on two counts. It put `description` on the `ActivatedAbility` wrapper, where it isn't a field, and it used `becomeCopyOfTarget`, which copies another object and does not add a type.
+
+I looked for a way to say "becomes an artifact in addition to its other types until end of turn". The nearest ops are `addSubtypesUntilEot`, which adds subtypes only, and `becomeCreatureUntilEot`, which is creature-specific and sets power and toughness. Neither adds a card type, so no existing effect expresses it exactly.
+
+The remaining route is a `registerDelayedTrigger` or `grantAbilityUntilEot`. Neither applies a layer-4 type change either, and `StaticEffect` ops are not time-limited. The line therefore cannot be said exactly.
+
+{"status":"inexpressible","reason":"No effect adds a card type (Artifact) to a target permanent until end of turn; the until-end-of-turn type-adding effects only add subtypes or make a creature."}

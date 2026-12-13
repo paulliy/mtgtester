@@ -1,0 +1,1 @@
+{"status":"inexpressible","reason":"The schema has no effect that iterates over every token you control and creates a copy of each one; createTokenCopyOf copies a single referenced object with a fixed count, and the only per-member copy op (createTokenCopyOfEventGroupMember) picks one member of a trigger's group rather than copying all of them."}

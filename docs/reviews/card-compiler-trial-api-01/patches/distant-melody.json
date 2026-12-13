@@ -1,0 +1,42 @@
+{
+  "name": "Distant Melody",
+  "oracleId": "ac6c5852-71c7-4f19-8c87-ccb345052862",
+  "source": "compiler@claude-haiku-5-5",
+  "handledLines": [
+    "Choose a creature type. Draw a card for each permanent you control of that type."
+  ],
+  "compose": "append",
+  "def": {
+    "spellAbility": {
+      "kind": "spell",
+      "targets": [],
+      "effects": [
+        {
+          "op": "chooseCreatureTypeThen",
+          "then": [
+            {
+              "op": "draw",
+              "count": {
+                "kind": "countPermanents",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "chosenSubtype"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    }
+                  ]
+                },
+                "scope": "you"
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Choose a creature type. Draw a card for each permanent you control of that type."
+    }
+  }
+}

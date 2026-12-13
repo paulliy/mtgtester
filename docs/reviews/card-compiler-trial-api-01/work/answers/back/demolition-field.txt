@@ -1,0 +1,1 @@
+{T}, Sacrifice this land, Pay {2}: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle.
