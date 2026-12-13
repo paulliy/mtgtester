@@ -2487,6 +2487,18 @@ function* executeAbilityEffects(
         permanent.cardId === source.cardId &&
         (source.id === undefined || permanent.id === movedReferent(source.id)),
     );
+  // The permanent this source is attached to, or was as it last existed when the source has
+  // left: "put a +1/+1 counter on enchanted creature" with the Aura destroyed in response still
+  // puts it on that creature (Forced Adaptation ruling, CR 608.2h). Null once that one is gone.
+  const attachedHostId = (): ObjectId | null => {
+    const attachment = sourcePermanent();
+    const hostId =
+      attachment !== undefined
+        ? attachment.attachedTo
+        : (source.lastKnownFacts?.attachedToObjectId ?? null);
+    if (hostId === null) return null;
+    return findPermanent(ctx, hostId as ObjectId)?.id ?? null;
+  };
 
   /**
    * The chosen permanents of a variable-count slot that are still legal targets, all decided
@@ -2544,11 +2556,7 @@ function* executeAbilityEffects(
         throw new Error(`engine bug: ${source.name} used event player without a binding`);
       return scope.eventPlayerId as unknown as ObjectId;
     }
-    if (r === 'attachedToSource') {
-      const attachment = sourcePermanent();
-      if (attachment === undefined || attachment.attachedTo === null) return null;
-      return findPermanent(ctx, attachment.attachedTo)?.id ?? null;
-    }
+    if (r === 'attachedToSource') return attachedHostId();
     if (r === 'triggerObject') {
       if (triggerObjectCardId === undefined) {
         throw new Error(`engine bug: ${source.name} used 'triggerObject' with no trigger object`);
@@ -9575,9 +9583,8 @@ function* executeAbilityEffects(
             ? checkTargetCardId
             : triggerObjectCardId;
         // "if it's red" about the equipped creature (Ring of Valkas) reads `attachedToSource`.
-        const attachedHostId = sourcePermanent()?.attachedTo ?? null;
-        const attachedToCardId =
-          attachedHostId === null ? undefined : findPermanent(ctx, attachedHostId)?.cardId;
+        const hostId = attachedHostId();
+        const attachedToCardId = hostId === null ? undefined : findPermanent(ctx, hostId)?.cardId;
         const conditionSource = {
           ...scope,
           cardId: source.cardId,

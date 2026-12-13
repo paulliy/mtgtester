@@ -52,6 +52,11 @@ export interface ObjectFacts extends SourceCastState {
    * Aura: "each Aura you controlled that was attached to it" (Hateful Eidolon).
    */
   attachedAuraControllerIds?: string[];
+  /**
+   * The permanent it was attached to as it last existed: "put a +1/+1 counter on enchanted
+   * creature" still finds that creature after the Aura has left (Forced Adaptation ruling).
+   */
+  attachedToObjectId?: string;
   /** Cards exiled with it (CR 607.2a), so a linked ability still finds them after it leaves. */
   exiledWithIds?: string[];
   /**
@@ -208,6 +213,7 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     escaped: permanent.escaped === true,
     ...(permanent.evoked === true ? { evoked: true } : {}),
     ...(attachedAuraControllerIds.length === 0 ? {} : { attachedAuraControllerIds }),
+    ...(permanent.attachedTo === null ? {} : { attachedToObjectId: permanent.attachedTo }),
     copiable: copiableStateOf(permanent),
   };
 }

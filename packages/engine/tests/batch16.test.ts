@@ -19,7 +19,7 @@ import { interpretCard } from '../src/cards/interpret';
 import { priorityCheckpoint } from '../src/sba/sba';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { createGame } from '../src/state/game';
-import { playerById } from '../src/state/objects';
+import { moveObject, playerById } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
 import { queueStepTriggers } from '../src/turn/turn';
 import { GameOverSignal } from '../src/signals';
@@ -244,6 +244,47 @@ describe('batch 16: winning the game, attached counters, upkeep sacrifices', () 
     glisten.attachedTo = victim.id;
     upkeep(oil, 'P1');
     expect(minusCounters(oil, victim.id)).toBe(1);
+  });
+
+  it('batch16-aura-gone-in-response — Forced Adaptation and Ring of Valkas leave with their trigger on the stack: the counter still goes on the creature they were attached to', () => {
+    const ctx = pod('aura-gone');
+    const host = spawn(ctx, 'P1', bear());
+    const aura = spawn(ctx, 'P1', pinned('Forced Adaptation'));
+    aura.attachedTo = host.id;
+    const red = spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Red Bear',
+        typeLine: 'Creature — Bear',
+        manaCost: '{1}{R}',
+        colors: ['R'],
+        power: '2',
+        toughness: '2',
+      }),
+    );
+    const ring = spawn(ctx, 'P1', pinned('Ring of Valkas'));
+    ring.attachedTo = red.id;
+    Object.assign(ctx.state, {
+      turnNumber: ctx.state.turnNumber + 1,
+      phase: 'beginning',
+      step: 'upkeep',
+    });
+    queueStepTriggers(ctx, 'upkeep');
+    pump(
+      priorityCheckpoint(ctx),
+      script([{ prompt: 'triggered simultaneously', choose: /^Forced Adaptation/ }]),
+    );
+    expect(ctx.state.stack).toHaveLength(2);
+    // Both sources are destroyed in response (CR 608.2h: their last known attachment counts).
+    pumpStrict(moveObject(ctx, aura, { zone: 'graveyard' }));
+    pumpStrict(moveObject(ctx, ring, { zone: 'graveyard' }));
+    while (ctx.state.stack.length > 0) {
+      pumpStrict(resolveTopOfStack(ctx));
+      pumpStrict(priorityCheckpoint(ctx));
+    }
+    expect(plusCounters(ctx, host.id)).toBe(1);
+    expect(plusCounters(ctx, red.id)).toBe(1);
   });
 
   it("batch16-ring-of-valkas — Ring of Valkas: a counter on the equipped creature only if it's red; unattached it does nothing", () => {
