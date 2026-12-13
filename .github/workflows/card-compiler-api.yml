@@ -6,7 +6,7 @@ name: Card compiler API batch
 # this workflow only answers its prompts and runs the free checks between stages.
 #
 # It runs when a push changes .github/card-compiler-run.json, whose `trial` names the prepared
-# trial directory, or by hand. It spends money: a 50-card trial is on the order of a dollar.
+# trial directory, or by hand. Bump its `attempt` to run it again. It spends money: a 50-card trial is on the order of a dollar.
 on:
   push:
     paths:
@@ -58,6 +58,9 @@ jobs:
           set -o pipefail
           run() { bun run scripts/card-compiler/run.ts "$@" 2>&1 | tee -a "$T/api-run.log"; }
           start=$(date +%s)
+          # Prompt files are gitignored; prepare rewrites them from the committed state (free,
+          # and it leaves state.json alone on a prepared trial).
+          run prepare "$T"
           # Round 1 plus up to two validator retry rounds (the retry model answers those).
           for round in 1 2 3; do
             run exec "$T" compile
