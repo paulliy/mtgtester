@@ -1,1 +1,1 @@
-Choose a creature type. Draw a card for each creature you control of the chosen type.
+Choose a creature type. Draw a card for each permanent you control of the chosen type.

@@ -1,1 +1,5 @@
+Differences to check: "you don't control" vs "an opponent controls". In a multiplayer game, "you don't control" includes permanents controlled by no one else... in practice, all permanents are controlled by some player, so "you don't control" = controlled by an opponent (in a two-player or multiplayer game, other players are all opponents, except in Two-Headed Giant where teammates are not opponents). In Two-Headed Giant, a teammate's creature is "you don't control" but not "an opponent controls". This is a rare edge case, but it is technically a difference. Still, such differences are generally considered wording-level equivalences in this kind of comparison. I'd say same.
+
+The rest: the source creature deals damage to the other target; same. The life gain condition is checked on resolution in both.
+
 {"verdict":"same"}

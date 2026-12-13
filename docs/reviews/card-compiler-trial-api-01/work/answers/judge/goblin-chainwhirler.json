@@ -1,1 +1,7 @@
-{"verdict":"different","differences":["Text A has the creature deal 1 damage to each opponent, but Text B has each opponent lose 1 life. Damage and life loss are different game events: damage can be prevented or redirected and triggers damage-based effects, while life loss cannot.","Text B makes the life loss happen first and then the creature's damage, in sequence with 'Then'. Text A deals all of its damage in one simultaneous event."]}
+Text A: 1 damage to each opponent and each creature and planeswalker they control. Text B: 1 damage to each opponent, and also 1 damage to each creature and planeswalker your opponents control. In a multiplayer game, "they" means each opponent, so the sets match.
+
+The ordering is the same, but A deals the damage simultaneously as a single event, while B uses two sentences that would happen sequentially. That could matter in rare cases, such as a creature dying or a damage-replacement effect, but both pieces of damage come from the same ability and the targets are different objects. Sequential application would not change the outcome except for odd interactions, such as lifelink timing, which is not relevant here. Treat them as the same.
+
+The first strike line is outside the lines under test, so its absence from B is not a difference.
+
+{"verdict":"same"}

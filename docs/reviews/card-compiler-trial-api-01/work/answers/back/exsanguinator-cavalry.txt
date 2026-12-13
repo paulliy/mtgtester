@@ -1,3 +1,1 @@
-Whenever a Knight you control deals combat damage to a player, put a +1/+1 counter on that Knight and create a Blood token.
-
-Blood token: "{1}, {T}, Discard a card, Sacrifice this token: Draw a card."
+Whenever a Knight deals combat damage to a player, put a +1/+1 counter on it and create a Blood token. The token is an artifact with the subtype Blood and has "{1}, {T}, Discard a card, Sacrifice this artifact: Draw a card."

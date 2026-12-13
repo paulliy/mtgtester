@@ -1,5 +1,1 @@
-When this enters, each opponent loses 1 life. Then this deals 1 damage to each creature and planeswalker that opponents control.
-
-Wait, correction: the second effect is a damage effect with source of this creature.
-
-When this enters, each opponent loses 1 life. Then this deals 1 damage to each creature and planeswalker your opponents control.
+When this enters, it deals 1 damage to each opponent. It also deals 1 damage to each creature and planeswalker your opponents control.

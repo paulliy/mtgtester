@@ -1,1 +1,9 @@
-{"verdict":"same"}
+Modified: a creature you control that has a counter on it, or is equipped, or enchanted by an Aura you control. Text B says "have a counter on them, are enchanted by an Aura you control, or are equipped."
+
+Differences: "equipped" in B has no controller restriction. The rules define modified as "equipped" (it has an Equipment attached to it) with no restriction on the Equipment's controller in the actual rules text. The actual rule 700.9: "A permanent is modified if it has one or more counters on it, if it's equipped, or if it's enchanted by an Aura that's controlled by the permanent's controller." So equipped is unrestricted, matching B. Reminder text says "Equipment, Auras you control, and counters" – equivalent.
+
+"Other creatures you control" matches "other than this creature". The Haste is not under test. B doesn't mention haste, but it is outside the lines under test.
+
+Counter type: any counter, same in both. Timing: the counter is put first, then damage, same in both. Damage source: "this" in both.
+
+**{"verdict":"same"}**

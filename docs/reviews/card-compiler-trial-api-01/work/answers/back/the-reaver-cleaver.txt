@@ -1,7 +1,2 @@
-Legendary Artifact — Equipment
-
 Equipped creature gets +1/+1 and has trample.
-
 Equipped creature has "Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt."
-
-Each Treasure token has "{T}, Sacrifice this artifact: Add one mana of any one color."

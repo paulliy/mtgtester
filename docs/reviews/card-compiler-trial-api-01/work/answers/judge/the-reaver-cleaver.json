@@ -1,1 +1,3 @@
+The two texts say the same thing in a game. Text B splits the grant into two static abilities, but both apply to the equipped creature. "That many" in Text A refers to the combat damage dealt, which is what "a number equal to the damage dealt" means in Text B. The trigger condition is identical in both. Text B does not mention Equip {3}, but that is outside the lines under test.
+
 {"verdict":"same"}

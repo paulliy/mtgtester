@@ -1,2 +1,1 @@
-Destroy all nonland permanents with mana value 2 or less.
-Add {B} or {G} for each permanent destroyed this way.
+Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.

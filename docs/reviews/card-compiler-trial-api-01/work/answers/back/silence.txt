@@ -1,1 +1,1 @@
-Your opponents can't cast spells this turn.
+Players can't cast spells this turn.

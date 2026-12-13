@@ -1,1 +1,1 @@
-{"verdict":"different","differences":["Text A counts every permanent you control of the chosen type, while Text B counts only creatures you control of that type. A noncreature permanent that has the chosen creature type would be counted by A but not by B."]}
+{"verdict":"same"}

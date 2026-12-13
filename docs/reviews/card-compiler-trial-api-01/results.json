@@ -1,23 +1,17 @@
 {
-  "measuredCostUsd": 1.0141002200000007,
+  "measuredCostUsd": 1.104282820000001,
   "estimatedCost": {
-    "compileUsd": 0.24843693499999953,
-    "compileCalls": 54,
-    "backUsd": 0.0010376999999999997,
-    "backCalls": 23,
-    "judgeUsd": 0.001063780000000001,
-    "judgeCalls": 23,
-    "totalUsd": 0.2505384149999995
+    "backUsd": 0.0010544999999999994,
+    "backCalls": 26,
+    "judgeUsd": 0.002344600000000001,
+    "judgeCalls": 26,
+    "totalUsd": 0.0033991000000000004
   },
   "calibration": {
     "cases": 10,
     "pending": [],
-    "missed": [
-      "exsanguinator-cavalry~widen-trigger-subject-drop-condition-n-"
-    ],
-    "falseAlarms": [
-      "goblin-chainwhirler"
-    ]
+    "missed": [],
+    "falseAlarms": []
   },
   "cards": [
     {
@@ -149,7 +143,7 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Whenever you cast a spell, you gain life equal to the number of spells you've cast this turn.",
+      "backTranslation": "Whenever you cast a spell, you gain life equal to the number of spells you cast this turn.",
       "differences": []
     },
     {
@@ -229,9 +223,10 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "{T}, Sacrifice this land, Pay {2}: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle.",
+      "backTranslation": "{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Then search your library for a basic land card, put it onto the battlefield, then shuffle.",
       "differences": [
-        "Text B omits the second effect: \"You may search your library for a basic land card, put it onto the battlefield, then shuffle.\" Text A gives the ability's controller their own optional basic land search, which Text B does not include."
+        "B omits the shuffle after the opponent (the land's controller) searches their library.",
+        "In B the ability controller's search is mandatory ('Then search...'), whereas in A it is optional ('You may search...')."
       ]
     },
     {
@@ -240,7 +235,7 @@
       "lines": [
         "Your opponents can't cast spells this turn."
       ],
-      "outcome": "compiled-checked",
+      "outcome": "meaning-differs",
       "compileRounds": 1,
       "validatorIssues": [],
       "smoke": [
@@ -266,8 +261,10 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Your opponents can't cast spells this turn.",
-      "differences": []
+      "backTranslation": "Players can't cast spells this turn.",
+      "differences": [
+        "Text A only stops your opponents from casting spells; Text B stops all players, including you (the controller), from casting spells."
+      ]
     },
     {
       "name": "Cursed Mirror",
@@ -323,6 +320,7 @@
           "detail": "game ended"
         }
       ],
+      "backTranslation": "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.",
       "differences": []
     },
     {
@@ -392,7 +390,7 @@
       ],
       "backTranslation": "Return all creature cards from all graveyards to the battlefield.",
       "differences": [
-        "Text A puts the creature cards onto the battlefield under your control, but Text B returns them to the battlefield without that, so they would enter under their owners' control."
+        "Text A puts the creature cards onto the battlefield under the caster's control; Text B returns them without specifying control, so each card would return under its owner's control."
       ]
     },
     {
@@ -449,7 +447,7 @@
       "lines": [
         "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\""
       ],
-      "outcome": "compiled-checked",
+      "outcome": "meaning-differs",
       "compileRounds": 1,
       "validatorIssues": [],
       "smoke": [
@@ -482,8 +480,10 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Legendary Artifact — Equipment\n\nEquipped creature gets +1/+1 and has trample.\n\nEquipped creature has \"Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt.\"\n\nEach Treasure token has \"{T}, Sacrifice this artifact: Add one mana of any one color.\"",
-      "differences": []
+      "backTranslation": "Equipped creature gets +1/+1 and has trample.\nEquipped creature has \"Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt.\"",
+      "differences": [
+        "judge answer was not JSON"
+      ]
     },
     {
       "name": "Ripples of Undeath",
@@ -579,6 +579,7 @@
           "detail": "game ended"
         }
       ],
+      "backTranslation": "As long as this has seven or more quest counters on it, creatures you control get +5/+5.",
       "differences": []
     },
     {
@@ -646,7 +647,7 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Destroy all nonland permanents with mana value 2 or less.\nAdd {B} or {G} for each permanent destroyed this way.",
+      "backTranslation": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
       "differences": []
     },
     {
@@ -813,41 +814,6 @@
       "lines": [
         "Add {R}{R}, then add {R} for each card named ~ in each graveyard."
       ],
-      "outcome": "compiled-checked",
-      "compileRounds": 1,
-      "validatorIssues": [],
-      "smoke": [
-        {
-          "scenario": "from-hand",
-          "ok": true,
-          "exercised": true,
-          "abilityResolved": false,
-          "detail": "game ended"
-        },
-        {
-          "scenario": "busy-board",
-          "ok": true,
-          "exercised": true,
-          "abilityResolved": false,
-          "detail": "game ended"
-        },
-        {
-          "scenario": "busy-own-turn",
-          "ok": true,
-          "exercised": true,
-          "abilityResolved": false,
-          "detail": "game ended"
-        }
-      ],
-      "backTranslation": "Add {R}{R}. Then add {R} for each card named Rite of Flame in all graveyards.",
-      "differences": []
-    },
-    {
-      "name": "Distant Melody",
-      "rank": 656,
-      "lines": [
-        "Choose a creature type. Draw a card for each permanent you control of that type."
-      ],
       "outcome": "meaning-differs",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -874,10 +840,45 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Choose a creature type. Draw a card for each creature you control of the chosen type.",
+      "backTranslation": "Add {R}{R}. Add {R} for each card named Rite of Flame in all graveyards.",
       "differences": [
-        "Text A counts every permanent you control of the chosen type, while Text B counts only creatures you control of that type. A noncreature permanent that has the chosen creature type would be counted by A but not by B."
+        "judge answer was not JSON"
       ]
+    },
+    {
+      "name": "Distant Melody",
+      "rank": 656,
+      "lines": [
+        "Choose a creature type. Draw a card for each permanent you control of that type."
+      ],
+      "outcome": "compiled-checked",
+      "compileRounds": 1,
+      "validatorIssues": [],
+      "smoke": [
+        {
+          "scenario": "from-hand",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-board",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        },
+        {
+          "scenario": "busy-own-turn",
+          "ok": true,
+          "exercised": true,
+          "abilityResolved": false,
+          "detail": "game ended"
+        }
+      ],
+      "backTranslation": "Choose a creature type. Draw a card for each permanent you control of the chosen type.",
+      "differences": []
     },
     {
       "name": "Windbrisk Heights",
@@ -951,6 +952,7 @@
           "detail": "game ended"
         }
       ],
+      "backTranslation": "When this enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
       "differences": []
     },
     {
@@ -1003,11 +1005,9 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Whenever enchanted player is attacked, create a Gold token.\nWhenever enchanted player is attacked, create a Gold token for that player if that player is an opponent of this Aura's controller.\nGold artifact token: \"Sacrifice this artifact: Add one mana of any color.\"",
+      "backTranslation": "Whenever a player attacks enchanted player, you create a Gold token. That attacking player also creates a Gold token.\n\nGold tokens are colorless Artifact — Gold tokens with \"Sacrifice this artifact: Add one mana of any color.\"\n\nCorrection for a single, clean answer:\n\nWhenever enchanted player is attacked, you create a Gold token and the event player creates a Gold token. (Each token is a colorless Gold artifact token with \"Sacrifice this artifact: Add {W}{U}{B}{R}{G}.\")",
       "differences": [
-        "Text A has each opponent attacking the enchanted player create a Gold token for themselves, so each attacking opponent gets a token. Text B never mentions attacking opponents creating tokens.",
-        "Text B adds a second trigger that creates a Gold token for the enchanted player when that player is an opponent of the Aura's controller. Text A has no such effect.",
-        "Text B's first trigger has no 'create a token for the attacking opponent' counterpart, so the tokens' controllers and counts differ from Text A."
+        "judge answer was not JSON"
       ]
     },
     {
@@ -1049,7 +1049,7 @@
           "detail": "game ended"
         }
       ],
-      "backTranslation": "Whenever you cast a spell of the chosen type, copy that spell. You may choose new targets for the copy.",
+      "backTranslation": "Whenever you cast a spell of the chosen type, copy that spell.",
       "differences": []
     }
   ]

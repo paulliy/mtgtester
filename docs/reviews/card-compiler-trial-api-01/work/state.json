@@ -368,7 +368,7 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Whenever you cast a spell, you gain life equal to the number of spells you've cast this turn.",
+    "backTranslation": "Whenever you cast a spell, you gain life equal to the number of spells you cast this turn.",
     "verdict": "same",
     "differences": []
   },
@@ -559,10 +559,11 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "{T}, Sacrifice this land, Pay {2}: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle.",
+    "backTranslation": "{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Then search your library for a basic land card, put it onto the battlefield, then shuffle.",
     "verdict": "different",
     "differences": [
-      "Text B omits the second effect: \"You may search your library for a basic land card, put it onto the battlefield, then shuffle.\" Text A gives the ability's controller their own optional basic land search, which Text B does not include."
+      "B omits the shuffle after the opponent (the land's controller) searches their library.",
+      "In B the ability controller's search is mandatory ('Then search...'), whereas in A it is optional ('You may search...')."
     ]
   },
   {
@@ -689,9 +690,11 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Your opponents can't cast spells this turn.",
-    "verdict": "same",
-    "differences": []
+    "backTranslation": "Players can't cast spells this turn.",
+    "verdict": "different",
+    "differences": [
+      "Text A only stops your opponents from casting spells; Text B stops all players, including you (the controller), from casting spells."
+    ]
   },
   {
     "name": "Cursed Mirror",
@@ -844,6 +847,7 @@
       }
     ],
     "textCheck": "renderer",
+    "backTranslation": "Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.",
     "verdict": "same",
     "differences": []
   },
@@ -1003,7 +1007,7 @@
     "backTranslation": "Return all creature cards from all graveyards to the battlefield.",
     "verdict": "different",
     "differences": [
-      "Text A puts the creature cards onto the battlefield under your control, but Text B returns them to the battlefield without that, so they would enter under their owners' control."
+      "Text A puts the creature cards onto the battlefield under the caster's control; Text B returns them without specifying control, so each card would return under its owner's control."
     ]
   },
   {
@@ -1219,9 +1223,11 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Legendary Artifact — Equipment\n\nEquipped creature gets +1/+1 and has trample.\n\nEquipped creature has \"Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt.\"\n\nEach Treasure token has \"{T}, Sacrifice this artifact: Add one mana of any one color.\"",
-    "verdict": "same",
-    "differences": []
+    "backTranslation": "Equipped creature gets +1/+1 and has trample.\nEquipped creature has \"Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt.\"",
+    "verdict": "different",
+    "differences": [
+      "judge answer was not JSON"
+    ]
   },
   {
     "name": "Ripples of Undeath",
@@ -1443,6 +1449,7 @@
       }
     ],
     "textCheck": "renderer",
+    "backTranslation": "As long as this has seven or more quest counters on it, creatures you control get +5/+5.",
     "verdict": "same",
     "differences": []
   },
@@ -1602,7 +1609,7 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Destroy all nonland permanents with mana value 2 or less.\nAdd {B} or {G} for each permanent destroyed this way.",
+    "backTranslation": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
     "verdict": "same",
     "differences": []
   },
@@ -2139,9 +2146,11 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Add {R}{R}. Then add {R} for each card named Rite of Flame in all graveyards.",
-    "verdict": "same",
-    "differences": []
+    "backTranslation": "Add {R}{R}. Add {R} for each card named Rite of Flame in all graveyards.",
+    "verdict": "different",
+    "differences": [
+      "judge answer was not JSON"
+    ]
   },
   {
     "name": "Distant Melody",
@@ -2268,11 +2277,9 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Choose a creature type. Draw a card for each creature you control of the chosen type.",
-    "verdict": "different",
-    "differences": [
-      "Text A counts every permanent you control of the chosen type, while Text B counts only creatures you control of that type. A noncreature permanent that has the chosen creature type would be counted by A but not by B."
-    ]
+    "backTranslation": "Choose a creature type. Draw a card for each permanent you control of the chosen type.",
+    "verdict": "same",
+    "differences": []
   },
   {
     "name": "Windbrisk Heights",
@@ -2463,6 +2470,7 @@
       }
     ],
     "textCheck": "renderer",
+    "backTranslation": "When this enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
     "verdict": "same",
     "differences": []
   },
@@ -2632,12 +2640,10 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Whenever enchanted player is attacked, create a Gold token.\nWhenever enchanted player is attacked, create a Gold token for that player if that player is an opponent of this Aura's controller.\nGold artifact token: \"Sacrifice this artifact: Add one mana of any color.\"",
+    "backTranslation": "Whenever a player attacks enchanted player, you create a Gold token. That attacking player also creates a Gold token.\n\nGold tokens are colorless Artifact — Gold tokens with \"Sacrifice this artifact: Add one mana of any color.\"\n\nCorrection for a single, clean answer:\n\nWhenever enchanted player is attacked, you create a Gold token and the event player creates a Gold token. (Each token is a colorless Gold artifact token with \"Sacrifice this artifact: Add {W}{U}{B}{R}{G}.\")",
     "verdict": "different",
     "differences": [
-      "Text A has each opponent attacking the enchanted player create a Gold token for themselves, so each attacking opponent gets a token. Text B never mentions attacking opponents creating tokens.",
-      "Text B adds a second trigger that creates a Gold token for the enchanted player when that player is an opponent of the Aura's controller. Text A has no such effect.",
-      "Text B's first trigger has no 'create a token for the attacking opponent' counterpart, so the tokens' controllers and counts differ from Text A."
+      "judge answer was not JSON"
     ]
   },
   {
@@ -2794,7 +2800,7 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Whenever you cast a spell of the chosen type, copy that spell. You may choose new targets for the copy.",
+    "backTranslation": "Whenever you cast a spell of the chosen type, copy that spell.",
     "verdict": "same",
     "differences": []
   },
@@ -2811,7 +2817,7 @@
       "id": "death-baron",
       "expected": "same"
     },
-    "backTranslation": "Each Skeleton you control gets +1/+1 and has deathtouch.\nEach other Zombie you control gets +1/+1 and has deathtouch.",
+    "backTranslation": "Skeletons you control and other Zombies you control get +1/+1 and have deathtouch.",
     "verdict": "same",
     "differences": []
   },
@@ -2828,10 +2834,10 @@
       "id": "descend-upon-the-sinful~const-n-n",
       "expected": "different"
     },
-    "backTranslation": "Exile all creatures.\nIf there are three or more card types among cards in your graveyard, create a 4/4 white Angel creature token with flying.",
+    "backTranslation": "Exile each creature. Then if there are three or more card types among cards in your graveyard, create a 4/4 white Angel creature token with flying.",
     "verdict": "different",
     "differences": [
-      "The condition is different: Text A requires four or more card types among cards in your graveyard, while Text B requires three or more. This changes when the Angel token is created."
+      "The graveyard threshold differs: A requires four or more card types among cards in your graveyard, while B requires only three or more, so B creates the Angel token in cases where A would not."
     ]
   },
   {
@@ -2847,9 +2853,11 @@
       "id": "exsanguinator-cavalry~widen-trigger-subject-drop-condition-n-",
       "expected": "different"
     },
-    "backTranslation": "Whenever a Knight you control deals combat damage to a player, put a +1/+1 counter on that Knight and create a Blood token.\n\nBlood token: \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\"",
-    "verdict": "same",
-    "differences": []
+    "backTranslation": "Whenever a Knight deals combat damage to a player, put a +1/+1 counter on it and create a Blood token. The token is an artifact with the subtype Blood and has \"{1}, {T}, Discard a card, Sacrifice this artifact: Draw a card.\"",
+    "verdict": "different",
+    "differences": [
+      "Text B triggers on any Knight dealing combat damage to a player, including opponents' Knights; Text A only triggers for Knights you control."
+    ]
   },
   {
     "name": "Goblin Chainwhirler",
@@ -2864,12 +2872,9 @@
       "id": "goblin-chainwhirler",
       "expected": "same"
     },
-    "backTranslation": "When this enters, each opponent loses 1 life. Then this deals 1 damage to each creature and planeswalker that opponents control.\n\nWait, correction: the second effect is a damage effect with source of this creature.\n\nWhen this enters, each opponent loses 1 life. Then this deals 1 damage to each creature and planeswalker your opponents control.",
-    "verdict": "different",
-    "differences": [
-      "Text A has the creature deal 1 damage to each opponent, but Text B has each opponent lose 1 life. Damage and life loss are different game events: damage can be prevented or redirected and triggers damage-based effects, while life loss cannot.",
-      "Text B makes the life loss happen first and then the creature's damage, in sequence with 'Then'. Text A deals all of its damage in one simultaneous event."
-    ]
+    "backTranslation": "When this enters, it deals 1 damage to each opponent. It also deals 1 damage to each creature and planeswalker your opponents control.",
+    "verdict": "same",
+    "differences": []
   },
   {
     "name": "Horobi, Death's Wail",
@@ -2887,7 +2892,7 @@
     "backTranslation": "Whenever a creature becomes the target of a spell or ability, you may destroy that creature.",
     "verdict": "different",
     "differences": [
-      "Text B makes the destroy effect optional (\"you may destroy\"), while Text A makes it mandatory (\"destroy that creature\")."
+      "Text A's destroy is mandatory, while Text B makes it optional (\"you may destroy that creature\")."
     ]
   },
   {
@@ -2903,7 +2908,7 @@
       "id": "horrific-assault",
       "expected": "same"
     },
-    "backTranslation": "Target creature you control deals damage to target creature or planeswalker an opponent controls equal to the first creature's power.\nIf you control an Eldrazi, you gain 3 life.",
+    "backTranslation": "Choose target creature you control and target creature or planeswalker an opponent controls. The creature you control deals damage equal to its power to the other target. If you control an Eldrazi, you gain 3 life.",
     "verdict": "same",
     "differences": []
   },
@@ -2920,11 +2925,11 @@
       "id": "planar-engineering",
       "expected": "different"
     },
-    "backTranslation": "Each player sacrifices a land. Each player sacrifices a land.\nSearch your library for up to four basic land cards... \n\nWait, I must follow the data precisely: the search has count 4 with no \"up to\" flag, no optional flag, so it is a fixed count. The sacrifice ops have \"sacrificeOneThen\" with selector limited to lands you control, so each sacrifice is \"sacrifice a land\" performed by you (controller you). Shuffle follows.\n\nSacrifice a land. Sacrifice a land.\nSearch your library for four basic land cards, put them onto the battlefield tapped, then shuffle.",
+    "backTranslation": "Sacrifice a land you control. Sacrifice a land you control. Search your library for up to four basic land cards, put them onto the battlefield tapped, then shuffle.",
     "verdict": "different",
     "differences": [
-      "Text B's opening line says \"Each player sacrifices a land\" twice, so it makes every player sacrifice, while Text A makes only the caster sacrifice two lands they control.",
-      "Text B's opening also says \"up to four basic land cards\" before its corrected line gives a fixed count of four, so B contradicts itself on whether the search count is optional."
+      "A sacrifices two lands as one simultaneous choice; B sacrifices a land twice in sequence, which the task treats as different",
+      "A searches for exactly four basic land cards; B says \"up to four\", allowing fewer even when four are available"
     ]
   },
   {
@@ -2943,7 +2948,8 @@
     "backTranslation": "Whenever a creature that entered the battlefield this turn deals combat damage to a player, draw a card.",
     "verdict": "different",
     "differences": [
-      "Text A only triggers on creatures you control. Text B has no controller restriction, so it would also trigger on an opponent's creature that entered this turn and dealt combat damage to a player."
+      "Text B drops the 'you control' restriction, so it would trigger on any creature that entered this turn, including opponents' creatures; Text A triggers only for creatures you control.",
+      "Text A has an intervening 'if' clause (the creature must have entered this turn when the ability triggers and when it resolves); Text B puts the condition in the trigger itself, so it is not rechecked on resolution."
     ]
   },
   {
@@ -2959,7 +2965,7 @@
       "id": "thundering-raiju",
       "expected": "same"
     },
-    "backTranslation": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals damage to each opponent equal to the number of other creatures you control that have a counter on them, are enchanted by an Aura you control, or are equipped.",
+    "backTranslation": "Whenever this attacks, put a +1/+1 counter on target creature you control. Then this deals damage to each opponent equal to the number of other creatures you control that have a counter on them, are enchanted by an Aura you control, or are equipped.",
     "verdict": "same",
     "differences": []
   },
@@ -2979,7 +2985,7 @@
     "backTranslation": "When this enters, target creature you control gets +X/+X until end of turn, where X is the number of creatures you control.",
     "verdict": "different",
     "differences": [
-      "Text A gives the target creature vigilance until end of turn; Text B omits the vigilance grant entirely."
+      "Text A also gives the target creature vigilance until end of turn; Text B omits the vigilance grant."
     ]
   }
 ]

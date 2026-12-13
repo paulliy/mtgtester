@@ -1,0 +1,2 @@
+Whenever a creature you control of the chosen type enters, draw a card.
+Whenever a creature you control of the chosen type attacks, draw a card.

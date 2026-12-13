@@ -1,1 +1,1 @@
-{"verdict":"different","differences":["Text A puts the creature cards onto the battlefield under your control, but Text B returns them to the battlefield without that, so they would enter under their owners' control."]}
+{"verdict":"different","differences":["Text A puts the creature cards onto the battlefield under the caster's control; Text B returns them without specifying control, so each card would return under its owner's control."]}

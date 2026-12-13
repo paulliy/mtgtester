@@ -1,1 +1,11 @@
-{"verdict":"different","differences":["Text A has each opponent attacking the enchanted player create a Gold token for themselves, so each attacking opponent gets a token. Text B never mentions attacking opponents creating tokens.","Text B adds a second trigger that creates a Gold token for the enchanted player when that player is an opponent of the Aura's controller. Text A has no such effect.","Text B's first trigger has no 'create a token for the attacking opponent' counterpart, so the tokens' controllers and counts differ from Text A."]}
+Text A: Whenever enchanted player is attacked (one trigger per combat's attack declaration, not per attacking player), the Aura's controller creates a Gold token, and each opponent (of the controller) who is attacking that player also creates one.
+
+Text B: the first version triggers whenever "a player attacks enchanted player", which could trigger once per attacking player, and the attacking player creates a token. In A the trigger fires once when the player is attacked, and each attacking opponent creates a token. If two opponents attack, A gives one trigger: the controller gets 1 and each attacker gets 1. In B it triggers per attacker, so the controller gets 2. This differs. Also, "the event player" in the correction is vague, and if the attacker is not an opponent of the controller (a teammate), A excludes them.
+
+The correction also changes the mana ability: "Add {W}{U}{B}{R}{G}" gives all five colors, rather than one mana of any color. That is a clear difference.
+
+Also, in B the attacker could be the controller themself, in which case the controller would get two tokens. In A, "each opponent" excludes the controller.
+
+<br>
+
+{"verdict":"different","differences":["B's final version makes the Gold token's ability add {W}{U}{B}{R}{G} (five mana) instead of one mana of any color","B's trigger fires per attacking player (\"whenever a player attacks enchanted player\"), so the controller gets a token for each attacker; in A it triggers once when the player is attacked","B says \"the event player\"/\"that attacking player\" creates a token, without limiting this to opponents of the controller as A does, so it could include the controller or other non-opponents, who would get an extra or unwarranted token","B gives the token creation to the attacking player as a single one, whereas A has each attacking opponent create one"]}

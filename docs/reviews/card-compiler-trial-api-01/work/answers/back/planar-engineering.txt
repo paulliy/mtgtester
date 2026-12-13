@@ -1,7 +1,1 @@
-Each player sacrifices a land. Each player sacrifices a land.
-Search your library for up to four basic land cards... 
-
-Wait, I must follow the data precisely: the search has count 4 with no "up to" flag, no optional flag, so it is a fixed count. The sacrifice ops have "sacrificeOneThen" with selector limited to lands you control, so each sacrifice is "sacrifice a land" performed by you (controller you). Shuffle follows.
-
-Sacrifice a land. Sacrifice a land.
-Search your library for four basic land cards, put them onto the battlefield tapped, then shuffle.
+Sacrifice a land you control. Sacrifice a land you control. Search your library for up to four basic land cards, put them onto the battlefield tapped, then shuffle.

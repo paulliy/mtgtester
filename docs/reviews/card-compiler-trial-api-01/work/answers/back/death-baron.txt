@@ -1,2 +1,1 @@
-Each Skeleton you control gets +1/+1 and has deathtouch.
-Each other Zombie you control gets +1/+1 and has deathtouch.
+Skeletons you control and other Zombies you control get +1/+1 and have deathtouch.
