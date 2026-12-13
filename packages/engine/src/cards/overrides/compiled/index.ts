@@ -32645,7 +32645,7 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
             },
             spec: {
               name: 'Lander',
-              typeLine: 'Token Artifact — Lander',
+              typeLine: 'Artifact — Lander',
               types: ['Artifact'],
               subtypes: ['Lander'],
               colors: [],
@@ -41916,7 +41916,7 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
                 op: 'createToken',
                 spec: {
                   name: 'Lander',
-                  typeLine: 'Token Artifact — Lander',
+                  typeLine: 'Artifact — Lander',
                   types: ['Artifact'],
                   subtypes: ['Lander'],
                   colors: [],

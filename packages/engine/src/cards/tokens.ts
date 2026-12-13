@@ -639,7 +639,7 @@ export const BLOOD: TokenSpec = {
       costs: [
         { kind: 'mana', cost: parseManaCost('{1}' as ManaCostString).cost as ParsedManaCost },
         { kind: 'tap' },
-        { kind: 'discardCard' },
+        { kind: 'discardCard', count: 1 },
         { kind: 'sacrificeSelf' },
       ],
       timing: 'any',

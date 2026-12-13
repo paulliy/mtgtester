@@ -354,7 +354,7 @@ describe('tokens in a compiled card', () => {
     const free = { ...TREASURE, manaAbilities: [{ units: [['W', 'U', 'B', 'R', 'G']] }] };
     expect(tokenDrift(effect(free))).toEqual(['Treasure']);
     // A token the catalog does not name is not checked here.
-    expect(tokenDrift(effect({ ...TREASURE, name: 'Gold' }))).toEqual([]);
+    expect(tokenDrift(effect({ ...TREASURE, name: 'Shard' }))).toEqual([]);
     // Nor is a creature token: the name of a Soldier does not fix its color or abilities.
     expect(
       tokenDrift(

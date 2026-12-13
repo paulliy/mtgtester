@@ -151,6 +151,30 @@ describe('scaffoldCard', () => {
     expect(file.scenarios[0]!.expect).toContainEqual({ life: { player: 'P1', equals: 39 } });
   });
 
+  it('attacks with the creature an Aura is on for its "enchanted creature deals damage" trigger', () => {
+    const { file, units } = scaffoldPool('Vampiric Link');
+    expect(units).toContainEqual(
+      expect.objectContaining({ part: 'triggers[0]', status: 'scaffolded' }),
+    );
+    const [scenario] = file.scenarios;
+    expect(scenario!.seats.P1!.battlefield).toContainEqual({
+      card: 'Vampiric Link',
+      attachedTo: { player: 'P1', card: 'Scaffold Bearer' },
+    });
+    // The 2/2 bearer's 2 combat damage is "that much" life.
+    expect(scenario!.expect).toContainEqual({ life: { player: 'P1', equals: 42 } });
+    expect(scenario!.expect).toContainEqual({ life: { player: 'P2', equals: 38 } });
+  });
+
+  it('doubles the target player from the starting 40 and shuffles the spell away', () => {
+    const { file, units } = scaffold('Beacon of Immortality');
+    expect(units[0]).toMatchObject({ part: 'spellAbility', status: 'scaffolded' });
+    expect(file.scenarios[0]!.expect).toContainEqual({ life: { player: 'P1', equals: 80 } });
+    expect(file.scenarios[0]!.expect).toContainEqual({
+      zone: { player: 'P1', zone: 'library', has: ['Beacon of Immortality'] },
+    });
+  });
+
   it('bottoms a scried card so the draw after it shows the scry happened', () => {
     const { file } = scaffoldPool('Opt');
     const [scenario] = file.scenarios;

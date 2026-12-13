@@ -24,7 +24,7 @@
           },
           "spec": {
             "name": "Lander",
-            "typeLine": "Token Artifact — Lander",
+            "typeLine": "Artifact — Lander",
             "types": [
               "Artifact"
             ],
