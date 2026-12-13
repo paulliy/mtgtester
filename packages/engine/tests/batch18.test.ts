@@ -159,6 +159,20 @@ describe('batch 18: either-or additional costs, destroyed this way, countered sp
       { op: 'counter', target: 0 },
       { op: 'millTargetPlayer', target: { controllerOf: 0 }, count: 3 },
     ]);
+    // The adventure face of Hypnotic Sprite reads the same mana value bound.
+    const sprite = (
+      JSON.parse(
+        readFileSync(
+          new URL('./fixtures/selected-spell-faces-oracle.json', import.meta.url),
+          'utf8',
+        ),
+      ) as { cards: { card: OracleCard }[] }
+    ).cards.find(({ card }) => card.name === 'Hypnotic Sprite // Mesmeric Glare')!.card;
+    const glare = interpretCard(sprite);
+    expect(glare.modeled).toBe(true);
+    expect(JSON.stringify(glare.alternativeCasts)).toContain(
+      '"filter":{"kind":"manaValueAtMost","n":3}',
+    );
     // Without a mass destroy before it, "destroyed this way" counts nothing the card did.
     const orphan = interpretCard(
       oracle({

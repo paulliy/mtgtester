@@ -121,6 +121,8 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'sacrificedManaValue',
       // Written by the `rollDie` effect for the later effects of the same resolution.
       'dieRolled',
+      // Written by `destroyEach` for the later effects of the same resolution.
+      'destroyedThisWay',
     ]);
     const needed = Object.values(VALUE_SCOPE_NEEDS).filter((field) => field !== null);
 
