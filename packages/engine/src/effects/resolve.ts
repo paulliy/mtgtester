@@ -54,6 +54,7 @@ import {
 } from '../state/objects';
 import { findObjectByCardId, gatherRuleStatics, spellDefinitionOf } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
+import { chooseCounterReplacementOrder } from './counter-replacement-order';
 import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
 import { offBattlefieldCandidate, permanentManaValue, targetIsLegal } from '../targets/legality';
 import { captureResolutionTargets, type ResolutionTargets } from '../targets/resolution';
@@ -136,6 +137,8 @@ import {
   applyCopy,
   applyCopyOfCard,
   applyTokenCreationReplacements,
+  chooseTokenReplacementOrder,
+  planTokenCreation,
   attachPermanent,
   replaceDestruction,
   removeFromCombat,
@@ -164,7 +167,7 @@ import {
 import {
   allowanceFor,
   cardZoneCandidate,
-  counterAmountAfterReplacements,
+  counterReplacementsFor,
   tokenCreationMultiplierFor,
   effectivePT,
   findPermanent,
@@ -554,7 +557,7 @@ export function* dealDamageToCreature(
   if (amount > neededToKill) {
     ctx.state.excessDamageControllerIds.push(target.controllerId);
   }
-  if (opts.sourceHasInfect === true) addCounters(ctx, source, target, '-1/-1', amount);
+  if (opts.sourceHasInfect === true) yield* addCounters(ctx, source, target, '-1/-1', amount);
   else target.damageMarked += amount;
   if (opts.sourceHasDeathtouch) target.damagedByDeathtouch = true;
   if (opts.sourceHasLifelink) yield* gainLifeFromLifelink(ctx, source, amount);
@@ -1681,11 +1684,11 @@ interface CounterPlacement {
  * zero for a placement fully replaced to zero (which still logs its 0, like the single path,
  * but is never a row of the batched event — no counters were put).
  */
-function addCounterPlacements(
+function* addCounterPlacements(
   ctx: GameContext,
   source: EffectSource,
   placements: readonly CounterPlacement[],
-): Map<ObjectId, number> {
+): GameGen<Map<ObjectId, number>> {
   const planned: {
     placement: CounterPlacement;
     before: number;
@@ -1699,11 +1702,14 @@ function addCounterPlacements(
     planned.push({
       placement,
       before: counterCount(placement.perm.counters, placement.counter),
-      adjustedCount: counterAmountAfterReplacements(
+      // The affected permanent's controller orders the replacements (CR 616.1).
+      adjustedCount: yield* chooseCounterReplacementOrder(
         ctx,
-        placement.perm,
+        placement.perm.controllerId,
+        placement.perm.name,
         placement.counter,
         placement.count,
+        counterReplacementsFor(ctx, placement.perm, placement.counter),
       ),
     });
   }
@@ -1781,7 +1787,7 @@ function addCounterPlacements(
  * CR 714.3c: as its controller's precombat main phase begins, each Saga with a chapter ability
  * gets a lore counter. A turn-based action, not an ability, so the controller places it.
  */
-export function addSagaLoreCounters(ctx: GameContext, playerId: PlayerId): void {
+export function* addSagaLoreCounters(ctx: GameContext, playerId: PlayerId): GameGen<void> {
   const sagas = withReadScope(ctx, () =>
     ctx.state.battlefield.filter(
       (perm) =>
@@ -1791,7 +1797,7 @@ export function addSagaLoreCounters(ctx: GameContext, playerId: PlayerId): void 
     ),
   );
   for (const saga of sagas) {
-    addCounterPlacements(
+    yield* addCounterPlacements(
       ctx,
       {
         cardId: saga.cardId,
@@ -1806,13 +1812,13 @@ export function addSagaLoreCounters(ctx: GameContext, playerId: PlayerId): void 
 }
 
 /** Counters a permanent puts on itself outside an ability's resolution (turning face up). */
-export function placeCountersOn(
+export function* placeCountersOn(
   ctx: GameContext,
   perm: EnginePermanent,
   counter: string,
   count: number,
-): number {
-  return addCounters(
+): GameGen<number> {
+  return yield* addCounters(
     ctx,
     {
       cardId: perm.cardId,
@@ -1832,14 +1838,14 @@ export function placeCountersOn(
  * A single placement is the one-placement case of the simultaneous batch, with the ability's
  * controller as the placing player; the return value stays "counters actually placed".
  */
-function addCounters(
+function* addCounters(
   ctx: GameContext,
   source: EffectSource,
   perm: EnginePermanent,
   counter: string,
   count: number,
-): number {
-  const actual = addCounterPlacements(ctx, source, [
+): GameGen<number> {
+  const actual = yield* addCounterPlacements(ctx, source, [
     { perm, counter, count, placingPlayerId: source.controllerId },
   ]);
   return actual.get(perm.id) ?? 0;
@@ -1910,7 +1916,7 @@ function* eachPlayerMayPutCountersAndGoad(
       placingPlayerId: playerId,
     });
   }
-  const placed = addCounterPlacements(ctx, source, placements);
+  const placed = yield* addCounterPlacements(ctx, source, placements);
   for (const { perm } of choices) {
     if ((placed.get(perm.id) ?? 0) <= 0) continue;
     const goaded = findPermanent(ctx, perm.id);
@@ -2886,6 +2892,23 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'addSubtypesUntilEot': {
+        const t = ref(effect.target);
+        if (t === null) break;
+        const perm = findPermanent(ctx, t);
+        if (perm === undefined) break;
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: `${perm.name} becomes ${effect.subtypes.join(' ')} in addition to its other types until end of turn`,
+          targetCardIds: [perm.cardId],
+          targetObjectIds: [perm.id],
+          kind: 'addTypes',
+          addSubtypes: [...effect.subtypes],
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        break;
+      }
       case 'pumpEachUntilEot': {
         const except =
           effect.exceptTriggerObject === true
@@ -3014,7 +3037,7 @@ function* executeAbilityEffects(
           type: 'putCounters',
           verb: 'Choose',
         });
-        if (chosen !== null) addCounters(ctx, source, chosen, effect.counter, effect.count);
+        if (chosen !== null) yield* addCounters(ctx, source, chosen, effect.counter, effect.count);
         break;
       }
       case 'returnBlockedCreatureAtEndOfCombat': {
@@ -3278,7 +3301,7 @@ function* executeAbilityEffects(
       case 'putCountersEachChosen': {
         const count = amountOf(effect.count);
         for (const permanent of legalChosenPermanents(effect.targetSlot)) {
-          addCounters(ctx, source, permanent, effect.counter, count);
+          yield* addCounters(ctx, source, permanent, effect.counter, count);
         }
         break;
       }
@@ -3345,7 +3368,7 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, cardObj, { zone: 'exile' });
         if (def.types.includes('Creature')) {
           const sourcePerm = sourcePermanent();
-          if (sourcePerm) addCounters(ctx, source, sourcePerm, '+1/+1', 1);
+          if (sourcePerm) yield* addCounters(ctx, source, sourcePerm, '+1/+1', 1);
           const controller = ctx.state.players.find((p) => p.id === source.controllerId);
           if (controller) yield* gainLife(ctx, controller, 1);
         }
@@ -3408,12 +3431,15 @@ function* executeAbilityEffects(
         if (!targetId) break;
         const perm = findPermanent(ctx, targetId);
         if (perm === undefined) break;
-        ctx.state.exiledUntilLeaves[source.cardId] = [
-          ...(ctx.state.exiledUntilLeaves[source.cardId] ?? []),
-          { cardId: perm.cardId, controllerId: perm.controllerId },
-        ];
         emit(ctx, 'exile', { target: perm.name, source: source.name });
-        yield* moveObject(ctx, perm, { zone: 'exile' });
+        const exiled = yield* moveObject(ctx, perm, { zone: 'exile' });
+        // Linked to the exiled OBJECT (CR 400.7, 610.3): if it leaves exile, a later exile of
+        // the same card by another effect is a new object this one never returns.
+        if (exiled?.zone === 'exile')
+          ctx.state.exiledUntilLeaves[source.cardId] = [
+            ...(ctx.state.exiledUntilLeaves[source.cardId] ?? []),
+            { cardId: perm.cardId, controllerId: perm.controllerId, objectId: exiled.id },
+          ];
         break;
       }
       case 'exileCreatureAndControllerSearchBasicLand':
@@ -4266,7 +4292,7 @@ function* executeAbilityEffects(
           if (chosen !== null) chosenCreatures.push(chosen);
         }
         for (const permanent of chosenCreatures) {
-          addCounters(ctx, source, permanent, 'vow', 1);
+          yield* addCounters(ctx, source, permanent, 'vow', 1);
           (permanent.cantAttackPlayerWhileCounter ??= []).push({
             playerId: controller.id,
             counter: 'vow',
@@ -4477,7 +4503,7 @@ function* executeAbilityEffects(
         if (t === null) break;
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
-        addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
+        yield* addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
         break;
       }
       case 'putCounterByPermanentType': {
@@ -4486,7 +4512,7 @@ function* executeAbilityEffects(
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
         const isPlaneswalker = computeCharacteristics(ctx, perm).types.includes('Planeswalker');
-        addCounters(
+        yield* addCounters(
           ctx,
           source,
           perm,
@@ -4499,7 +4525,7 @@ function* executeAbilityEffects(
         // Like the `…EachUntilEot` primitives, the affected set is fixed here at resolution
         // (CR 611.2c) — but counters are a permanent change, so nothing is recorded to undo.
         for (const perm of affectedBy(ctx, source, effect.selector)) {
-          addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
+          yield* addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
         }
         break;
       }
@@ -4512,7 +4538,7 @@ function* executeAbilityEffects(
             candidate.controllerId === playerId &&
             computeCharacteristics(ctx, candidate).types.includes('Creature'),
         );
-        addCounterPlacements(
+        yield* addCounterPlacements(
           ctx,
           source,
           permanents.map((perm) => ({
@@ -4689,21 +4715,21 @@ function* executeAbilityEffects(
         const perm = t === null ? undefined : findPermanent(ctx, t);
         if (perm === undefined) break;
         for (const [counter, count] of Object.entries(perm.counters)) {
-          if (count > 0) addCounters(ctx, source, perm, counter, count);
+          if (count > 0) yield* addCounters(ctx, source, perm, counter, count);
         }
         break;
       }
       case 'doubleCountersEachChosen':
         for (const perm of legalChosenPermanents(effect.targetSlot)) {
           for (const [counter, count] of Object.entries(perm.counters)) {
-            if (count > 0) addCounters(ctx, source, perm, counter, count);
+            if (count > 0) yield* addCounters(ctx, source, perm, counter, count);
           }
         }
         break;
       case 'doubleCountersEach':
         for (const perm of affectedBy(ctx, source, effect.selector)) {
           for (const [counter, count] of Object.entries(perm.counters)) {
-            if (count > 0) addCounters(ctx, source, perm, counter, count);
+            if (count > 0) yield* addCounters(ctx, source, perm, counter, count);
           }
         }
         break;
@@ -4855,7 +4881,7 @@ function* executeAbilityEffects(
         const def = getDefByOracleId(ctx, discarded.card.oracleId, discarded.card.name);
         const conniver = sourcePermanent();
         if (!def.types.includes('Land') && conniver !== undefined)
-          addCounters(ctx, source, conniver, '+1/+1', 1);
+          yield* addCounters(ctx, source, conniver, '+1/+1', 1);
         break;
       }
       case 'putAnyFromHandOnBottomThenDraw':
@@ -5458,7 +5484,7 @@ function* executeAbilityEffects(
                 p.controllerId === player.id &&
                 computeCharacteristics(ctx, p).types.includes('Creature'),
             ))
-              addCounters(ctx, source, perm, '+1/+1', 1);
+              yield* addCounters(ctx, source, perm, '+1/+1', 1);
         }
         break;
       }
@@ -5547,7 +5573,8 @@ function* executeAbilityEffects(
         } else {
           const perm = sourcePermanent();
           done =
-            perm !== undefined && addCounters(ctx, source, perm, effect.counter, effect.count) > 0;
+            perm !== undefined &&
+            (yield* addCounters(ctx, source, perm, effect.counter, effect.count)) > 0;
         }
         if (!done) break;
         ctx.state.pendingTriggers.push({
@@ -5960,7 +5987,7 @@ function* executeAbilityEffects(
         const counters = eventObjectFacts(ctx, scope)?.counters;
         if (target !== undefined && counters !== undefined) {
           for (const [counter, count] of Object.entries(counters)) {
-            addCounters(ctx, source, target, counter, count);
+            yield* addCounters(ctx, source, target, counter, count);
           }
         }
         break;
@@ -5970,7 +5997,7 @@ function* executeAbilityEffects(
         if (counters !== undefined)
           for (const target of legalChosenPermanents(effect.targetSlot))
             for (const [counter, count] of Object.entries(counters))
-              addCounters(ctx, source, target, counter, count);
+              yield* addCounters(ctx, source, target, counter, count);
         break;
       }
       case 'mayForgoTriggerObjectCombatDamageForRandomDiscard': {
@@ -6027,7 +6054,7 @@ function* executeAbilityEffects(
         if (target !== undefined && counters !== undefined) {
           for (const [counter, count] of Object.entries(counters))
             if (effect.counter === undefined || effect.counter === counter)
-              addCounters(ctx, source, target, counter, count);
+              yield* addCounters(ctx, source, target, counter, count);
         }
         break;
       }
@@ -6052,7 +6079,7 @@ function* executeAbilityEffects(
                 verb: 'Bolster',
               });
         if (chosen !== null && chosen !== undefined)
-          addCounters(ctx, source, chosen, '+1/+1', effect.count);
+          yield* addCounters(ctx, source, chosen, '+1/+1', effect.count);
         break;
       }
       case 'distributeCountersFromSource': {
@@ -6095,7 +6122,8 @@ function* executeAbilityEffects(
         emit(ctx, 'removeCounter', { target: self.name, counter: effect.counter, count: total });
         for (const [id, count] of assigned) {
           const recipient = findPermanent(ctx, id);
-          if (recipient !== undefined) addCounters(ctx, source, recipient, effect.counter, count);
+          if (recipient !== undefined)
+            yield* addCounters(ctx, source, recipient, effect.counter, count);
         }
         break;
       }
@@ -6113,7 +6141,7 @@ function* executeAbilityEffects(
         expireCounterBoundAttackRestrictions(from);
         if (effect.counter === 'time') queueVanishingSacrifice(ctx, from, present);
         emit(ctx, 'removeCounter', { target: from.name, counter: effect.counter, count: moved });
-        addCounters(ctx, source, to, effect.counter, moved);
+        yield* addCounters(ctx, source, to, effect.counter, moved);
         break;
       }
       case 'moveAllCounters': {
@@ -6140,7 +6168,7 @@ function* executeAbilityEffects(
         );
         for (const [counter, count] of moving) {
           emit(ctx, 'removeCounter', { target: from.name, counter, count });
-          addCounters(ctx, source, to, counter, count);
+          yield* addCounters(ctx, source, to, counter, count);
         }
         break;
       }
@@ -6164,7 +6192,7 @@ function* executeAbilityEffects(
           const currentId = ref('triggerObject');
           const entering = currentId === null ? undefined : findPermanent(ctx, currentId);
           if (entering !== undefined) {
-            addCounters(ctx, source, entering, '+1/+1', power);
+            yield* addCounters(ctx, source, entering, '+1/+1', power);
           }
         }
         break;
@@ -6686,7 +6714,7 @@ function* executeAbilityEffects(
           yield* moveObject(ctx, top, { zone: 'hand' });
         } else {
           if (permanent !== undefined)
-            addCounterPlacements(ctx, source, [
+            yield* addCounterPlacements(ctx, source, [
               { perm: permanent, counter: '+1/+1', count: 1, placingPlayerId: player.id },
             ]);
           if (top !== undefined) {
@@ -7198,7 +7226,8 @@ function* executeAbilityEffects(
             optionAt([true, false], outcome, 'resolve.fabricate') &&
             ctx.state.battlefield.includes(self);
         }
-        if (counters && self !== undefined) addCounters(ctx, source, self, '+1/+1', effect.count);
+        if (counters && self !== undefined)
+          yield* addCounters(ctx, source, self, '+1/+1', effect.count);
         else
           createdThisResolution.push(
             ...createTokens(ctx, SERVO_1_1, effect.count, controller.id, false),
@@ -7534,8 +7563,19 @@ function* executeAbilityEffects(
               }
             : {}),
         };
+        const tokenCount = amountOf(effect.count);
+        // Its controller orders a doubler and a "those tokens plus" replacement (CR 616.1).
+        const order = yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id);
         createdThisResolution.push(
-          ...createTokens(ctx, spec, amountOf(effect.count), controller.id, effect.tapped === true),
+          ...createTokens(
+            ctx,
+            spec,
+            tokenCount,
+            controller.id,
+            effect.tapped === true,
+            false,
+            order,
+          ),
         );
         break;
       }
@@ -7710,9 +7750,13 @@ function* executeAbilityEffects(
             : { toughness: amountOf(effect.toughnessOverride) }),
         };
         const created: EnginePermanent[] = [];
-        const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-        const multiplier = tokenCreationMultiplierFor(ctx, owner.id);
-        for (let i = 0; i < count * multiplier; i++) {
+        // Its creator orders a doubler and a "those tokens plus" replacement (CR 616.1).
+        const order = yield* chooseTokenReplacementOrder(ctx, spec, count, owner.id);
+        const groups = planTokenCreation(ctx, spec, count, owner.id, order);
+        const madeCount = groups
+          .filter((group) => group.added !== true)
+          .reduce((total, group) => total + group.count, 0);
+        for (let i = 0; i < madeCount; i++) {
           // "Create a tapped … token that's attacking" enters tapped; "a token that's attacking"
           // without "tapped" (Inquisitorial Rosette) enters untapped. Either way it enters that
           // way and never becomes tapped (CR 508.4).
@@ -7735,21 +7779,24 @@ function* executeAbilityEffects(
           created.push(token);
         }
         if (created.length > 0) {
+          // A replacement's additional token joins the same creation event (CR 614.1c).
+          const extras: EnginePermanent[] = [];
+          for (const group of groups) {
+            if (group.added !== true) continue;
+            for (let i = 0; i < group.count; i++)
+              extras.push(createToken(ctx, group.spec, owner.id, false, false, false));
+          }
+          yield* enterExtrasAttacking(ctx, owner, source.name, extras, defenders, !effect.untapped);
           queueTriggersForEvent(
             ctx,
             'tokenCreated',
-            created.map((permanent) => ({ permanent })),
+            [...created, ...extras].map((permanent) => ({ permanent })),
           );
           queueTriggersForEvent(
             ctx,
             'enters',
-            created.map((permanent) => ({ permanent })),
+            [...created, ...extras].map((permanent) => ({ permanent })),
           );
-          applyTokenCreationReplacements(ctx, spec, owner.id);
-          const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
-            (token) => !created.includes(token),
-          );
-          yield* enterExtrasAttacking(ctx, owner, source.name, extras, defenders, !effect.untapped);
           // "Sacrifice them": every token this creation event made, a replacement's addition
           // (Queen Allenal's Soldier) included.
           if (effect.sacrificeAt === 'endStep')
@@ -9223,7 +9270,7 @@ function* executeAbilityEffects(
         if (permanent === undefined || player === undefined) break;
         changeController(ctx, permanent, player.id);
         permanent.tapped = false;
-        addCounters(ctx, { ...source, controllerId: player.id }, permanent, '+1/+1', 1);
+        yield* addCounters(ctx, { ...source, controllerId: player.id }, permanent, '+1/+1', 1);
         ctx.state.effects.push({
           id: `eff-${ctx.state.nextObjectNum++}`,
           sourceId: source.cardId,
@@ -10954,7 +11001,7 @@ function* executeAbilityEffects(
         }
         const counts = new Map<EnginePermanent, number>();
         for (const perm of chosen) counts.set(perm, (counts.get(perm) ?? 0) + 1);
-        const placed = addCounterPlacements(
+        const placed = yield* addCounterPlacements(
           ctx,
           source,
           [...counts].map(([perm, count]) => ({
@@ -11062,7 +11109,7 @@ function* executeAbilityEffects(
           verb: 'Choose',
         });
         if (army === null) break;
-        addCounters(ctx, source, army, '+1/+1', amountOf(effect.count));
+        yield* addCounters(ctx, source, army, '+1/+1', amountOf(effect.count));
         if (!computeCharacteristics(ctx, army).subtypes.includes(effect.subtype))
           ctx.state.effects.push({
             id: `eff-${ctx.state.nextObjectNum++}`,
@@ -12522,7 +12569,7 @@ function* proliferate(
       ],
     };
     if (outcome.index === 0) {
-      for (const [counter] of counters) addCounters(ctx, source, perm, counter, 1);
+      for (const [counter] of counters) yield* addCounters(ctx, source, perm, counter, 1);
     }
   }
   for (const player of ctx.state.players) {
@@ -13286,7 +13333,16 @@ export function* payAbilityCosts(
         const have = perm.counters['loyalty'] ?? 0;
         const adjustedDelta =
           cost.delta > 0
-            ? counterAmountAfterReplacements(ctx, perm, 'loyalty', cost.delta)
+            ? // A cost is not an effect, so "if an effect would put" (Doubling Season) does
+              // not apply; "if you would put" (Vorinclex) does (CR 616.1 orders them).
+              yield* chooseCounterReplacementOrder(
+                ctx,
+                perm.controllerId,
+                perm.name,
+                'loyalty',
+                cost.delta,
+                counterReplacementsFor(ctx, perm, 'loyalty', true),
+              )
             : cost.delta;
         perm.counters['loyalty'] = Math.max(0, have + adjustedDelta);
         emit(
@@ -13483,7 +13539,7 @@ export function* applyManaRider(
       if (!ctx.state.battlefield.includes(perm)) return;
       const count =
         typeof effect.count === 'number' ? effect.count : evaluateValue(ctx, effect.count);
-      addCounters(ctx, source, perm, effect.counter, count);
+      yield* addCounters(ctx, source, perm, effect.counter, count);
       return;
     }
     default:

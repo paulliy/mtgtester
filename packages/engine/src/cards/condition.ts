@@ -107,7 +107,15 @@ export type Condition =
    * "Snarl"/"slow land" cycles) — a choice, and only legal to offer at all when the hand
    * actually contains a qualifying card (CR 701.15a: revealing requires having the card).
    */
-  | { kind: 'mayRevealCardFromHand'; subtypes: string[] }
+  | {
+      kind: 'mayRevealCardFromHand';
+      subtypes: string[];
+      /**
+       * The reveal half of "behold a <subtype>" (CR 701.4a: choose one you control or reveal one
+       * from your hand), asked for its own sake rather than to have a land enter untapped.
+       */
+      behold?: true;
+    }
   /**
    * "a creature or planeswalker an opponent controlled was dealt excess damage this turn"
    * (Rith, Liberated Primeval). `ctx.state.excessDamageControllerIds` is turn-scoped and
@@ -941,15 +949,25 @@ export function* resolveCondition(
       // CR 701.15a: revealing requires actually having a qualifying card — an empty hand (or
       // one with no Mountain/Forest) simply cannot take this option, not "declines" it.
       if (!hasQualifying) return false;
-      const outcome = yield {
-        decisionType: 'general',
-        player: player.id,
-        prompt: `${sourceName} is entering. Reveal a ${label} card from your hand to have it enter untapped?`,
-        options: [
-          { type: 'revealCard', description: `Reveal a ${label} card (enters untapped)` },
-          { type: 'decline', description: "Don't reveal (enters tapped)" },
-        ],
-      };
+      const outcome = yield condition.behold === true
+        ? {
+            decisionType: 'general',
+            player: player.id,
+            prompt: `${sourceName}: behold a ${label} by revealing a ${label} card from your hand?`,
+            options: [
+              { type: 'revealCard', description: `Reveal a ${label} card` },
+              { type: 'decline', description: "Don't reveal" },
+            ],
+          }
+        : {
+            decisionType: 'general',
+            player: player.id,
+            prompt: `${sourceName} is entering. Reveal a ${label} card from your hand to have it enter untapped?`,
+            options: [
+              { type: 'revealCard', description: `Reveal a ${label} card (enters untapped)` },
+              { type: 'decline', description: "Don't reveal (enters tapped)" },
+            ],
+          };
       if (outcome.index !== 0) return false;
       emit(ctx, 'revealCard', { player: player.id, source: sourceName, reason: label });
       return true;

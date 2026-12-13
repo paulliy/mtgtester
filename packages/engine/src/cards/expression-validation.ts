@@ -246,7 +246,12 @@ const conditionShapes = {
   anyPlayerLifeAtMostHalfStarting: {},
   mayPayLife: { n: finite },
   mayPayMana: { cost: mana },
-  mayRevealCardFromHand: { subtypes: arrayOf(text) },
+  mayRevealCardFromHand: {
+    subtypes: arrayOf(text),
+    behold: optional((value, path, issues) => {
+      if (value !== true) issues.push({ path, message: 'expected true' });
+    }),
+  },
   excessDamageDealtTo: { scope: oneOf('opponents') },
   opponentDealtDamageThisTurn: { minDamage: finite },
   opponentDiscardedThisTurn: {},
@@ -393,6 +398,7 @@ const effectExpressions = {
   returnCardFromGraveyardToHand: { filter: selector },
   pumpUntilEot: { power: numericExpression, toughness: numericExpression },
   grantKeywordUntilEot: {},
+  addSubtypesUntilEot: { subtypes: arrayOf(text) },
   cantBeBlockedUntilEot: {},
   creaturesCantBeBlockedThisTurn: {},
   chooseOne: {},

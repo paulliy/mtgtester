@@ -371,6 +371,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'banisher-priest.json',
+    file: scenarioFile(
+      'banisher-priest.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/banisher-priest.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'beacon-of-immortality.json',
     file: scenarioFile(
       'beacon-of-immortality.json',
@@ -1554,6 +1567,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hardened-scales.json',
+    file: scenarioFile(
+      'hardened-scales.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/hardened-scales.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'haunt-of-the-dead-marshes.json',
     file: scenarioFile(
       'haunt-of-the-dead-marshes.json',
@@ -2720,6 +2746,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sarkhan-dragon-ascendant.json',
+    file: scenarioFile(
+      'sarkhan-dragon-ascendant.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sarkhan-dragon-ascendant.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sarkhan-unbroken.json',
     file: scenarioFile(
       'sarkhan-unbroken.json',
@@ -3129,6 +3168,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/stormkeld-vanguard.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'stridehangar-automaton.json',
+    file: scenarioFile(
+      'stridehangar-automaton.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/stridehangar-automaton.json',
           import.meta.url,
         ),
         'utf8',

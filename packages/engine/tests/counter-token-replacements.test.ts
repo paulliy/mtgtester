@@ -72,6 +72,7 @@ describe('token and counter replacement statics', () => {
         filter: { kind: 'controller', who: 'you' },
         multiplier: 2,
         addition: 0,
+        effectsOnly: true,
       },
     ]);
     expect(scales.modeled).toBe(true);

@@ -25517,6 +25517,109 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a1f3da21-af6d-450e-bf0b-985d158418e6": {
+      "name": "Hardened Scales",
+      "oracleSha256": "1dc04d8cf756cc1a5a01b3cb7c1d370e4c73ce6adf3d7f664b8fb26d130f1336",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
+          "implementation": [
+            "counterPlacementReplacement (+1) on creatures you control; with other counter replacements the permanent's controller orders them (CR 616.1, chooseCounterReplacementOrder) when the order changes the result"
+          ],
+          "engineTestIds": [
+            "cards/hardened-scales.test.ts::hardened-scales-applied-first",
+            "cards/hardened-scales.test.ts::hardened-scales-applied-second"
+          ],
+          "viewerScenarioIds": ["hardened-scales-applied-first", "hardened-scales-applied-second"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9070c98b-fd01-4eeb-a4ec-fc464946c7c0": {
+      "name": "Stridehangar Automaton",
+      "oracleSha256": "56e5e6d2e4f80d0ad7b28ce20b828677f596e8a0806efc6e4adf9d6b5eb4582a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Thopters you control get +1/+1.",
+          "implementation": ["static pump +1/+1 on Thopters you control"],
+          "engineTestIds": [
+            "cards/stridehangar-automaton.test.ts::stridehangar-automaton-doubling-first"
+          ],
+          "viewerScenarioIds": ["stridehangar-automaton-doubling-first"]
+        },
+        {
+          "oracleText": "If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.",
+          "implementation": [
+            "artifactTokenCreatesThopter token replacement, one Thopter per Stridehangar; ordered against token doublers by the player (planTokenCreation / chooseTokenReplacementOrder); extras enter tapped/attacking with the originals"
+          ],
+          "engineTestIds": [
+            "cards/stridehangar-automaton.test.ts::stridehangar-automaton-thopter-before-doubling",
+            "cards/stridehangar-automaton.test.ts::stridehangar-automaton-doubling-first"
+          ],
+          "viewerScenarioIds": [
+            "stridehangar-automaton-thopter-before-doubling",
+            "stridehangar-automaton-doubling-first"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "71cb48e2-2328-471c-a04a-7b6461f378f4": {
+      "name": "Sarkhan, Dragon Ascendant",
+      "oracleSha256": "4a92b5fa37bb6d7989184dbe3b2c66d93fa7b0ac93a313ad05ce0abe6403e908",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Sarkhan enters, you may behold a Dragon. If you do, create a Treasure token. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)",
+          "implementation": [
+            "optional ETB; conditionalEffect: you control a Dragon, or mayRevealCardFromHand Dragon (behold, CR 701.4a); then a Treasure"
+          ],
+          "engineTestIds": [
+            "cards/sarkhan-dragon-ascendant.test.ts::sarkhan-dragon-ascendant-behold-by-revealing",
+            "cards/sarkhan-dragon-ascendant.test.ts::sarkhan-dragon-ascendant-decline-behold"
+          ],
+          "viewerScenarioIds": [
+            "sarkhan-dragon-ascendant-behold-by-revealing",
+            "sarkhan-dragon-ascendant-decline-behold"
+          ]
+        },
+        {
+          "oracleText": "Whenever a Dragon you control enters, put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in addition to its other types and gains flying.",
+          "implementation": [
+            "whenEnters Dragon you control: putCountersEach +1/+1 on self, addSubtypesUntilEot Dragon, grantKeywordUntilEot flying"
+          ],
+          "engineTestIds": [
+            "cards/sarkhan-dragon-ascendant.test.ts::sarkhan-dragon-ascendant-dragon-enters"
+          ],
+          "viewerScenarioIds": ["sarkhan-dragon-ascendant-dragon-enters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9f560b83-32d4-4bb4-a956-8f5db18599db": {
+      "name": "Banisher Priest",
+      "oracleSha256": "0c591945280462b1361b55c1393a63c12a780eb54773f50a399a584c46b4428e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.",
+          "implementation": [
+            "ETB exileUntilSourceLeaves on target creature an opponent controls; the link follows the exiled object (CR 400.7, 610.3)"
+          ],
+          "engineTestIds": [
+            "cards/banisher-priest.test.ts::banisher-priest-returns-exiled-creature",
+            "cards/banisher-priest.test.ts::banisher-priest-keeps-creature-exiled"
+          ],
+          "viewerScenarioIds": [
+            "banisher-priest-returns-exiled-creature",
+            "banisher-priest-keeps-creature-exiled"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

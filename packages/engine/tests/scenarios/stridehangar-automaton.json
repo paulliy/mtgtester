@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Stridehangar Automaton",
+  "supportCards": [
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Create a Treasure token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stridehangar-automaton-thopter-before-doubling",
+      "title": "Stridehangar Automaton with Doubling Season: add the Thopter first, then double both",
+      "clauses": [2],
+      "instructions": [
+        "Cast Stridehangar Automaton, then cast Scenario Hoard.",
+        "When asked which effect applies first, choose Stridehangar Automaton."
+      ],
+      "expectedOutcome": "Two Treasures and two Thopters.",
+      "seats": {
+        "P1": {
+          "hand": ["Stridehangar Automaton", "Scenario Hoard"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Doubling Season"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stridehangar Automaton/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/applies first/",
+          "choose": "/Stridehangar Automaton/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Treasure",
+            "count": 2
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Thopter",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "stridehangar-automaton-doubling-first",
+      "title": "Stridehangar Automaton with Doubling Season: double first, then add one Thopter",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Stridehangar Automaton, then cast Scenario Hoard.",
+        "When asked which effect applies first, choose Doubling Season."
+      ],
+      "expectedOutcome": "Two Treasures and one Thopter, which is 2/2 from Stridehangar Automaton.",
+      "seats": {
+        "P1": {
+          "hand": ["Stridehangar Automaton", "Scenario Hoard"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Doubling Season"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stridehangar Automaton/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/applies first/",
+          "choose": "/Doubling Season/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Treasure",
+            "count": 2
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Thopter",
+            "count": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Thopter",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}
