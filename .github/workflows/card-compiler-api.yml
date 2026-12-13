@@ -2,10 +2,10 @@ name: Card compiler API batch
 
 # Runs one batch card compiler trial through the Claude API (Haiku compiles, Sonnet retries;
 # scripts/card-compiler/README.md) and commits the answers, patches and report back to the
-# branch. The trial is prepared and committed first (`select.ts` + `run.ts prepare`, both free);
-# this workflow only answers its prompts and runs the free checks between stages.
+# branch. The trial's targets.json is committed first (`select.ts`, free); this workflow prepares it,
+# answers its prompts and runs the free checks between stages.
 #
-# It runs when a push changes .github/card-compiler-run.json, whose `trial` names the prepared
+# It runs when a push changes .github/card-compiler-run.json, whose `trial` names the
 # trial directory, or by hand. Bump its `attempt` to run it again. It spends money: a 50-card trial is on the order of a dollar.
 on:
   push:
@@ -47,7 +47,8 @@ jobs:
           trial="$INPUT_TRIAL"
           if [ -z "$trial" ]; then trial=$(jq -r .trial .github/card-compiler-run.json); fi
           case "$trial" in docs/reviews/card-compiler-trial-*) ;; *) echo "bad trial: $trial"; exit 1 ;; esac
-          test -f "$trial/work/state.json" || { echo "$trial is not prepared"; exit 1; }
+          test -f "$trial/targets.json" || { echo "$trial has no targets.json"; exit 1; }
+          test ! -e "$trial/work/state.json" || { echo "$trial was already run; select a new trial"; exit 1; }
           echo "dir=$trial" >> "$GITHUB_OUTPUT"
       - name: Compile, validate, smoke, back-translate and judge
         shell: bash
@@ -58,8 +59,8 @@ jobs:
           set -o pipefail
           run() { bun run scripts/card-compiler/run.ts "$@" 2>&1 | tee -a "$T/api-run.log"; }
           start=$(date +%s)
-          # Prompt files are gitignored; prepare rewrites them from the committed state (free,
-          # and it leaves state.json alone on a prepared trial).
+          # Prompt files are gitignored and prepare writes a card's prompt only when the card is new
+          # to the trial, so the trial is committed with targets.json alone and prepared here (free).
           run prepare "$T"
           # Round 1 plus up to two validator retry rounds (the retry model answers those).
           for round in 1 2 3; do
