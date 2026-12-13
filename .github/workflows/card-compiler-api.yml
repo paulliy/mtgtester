@@ -6,7 +6,8 @@ name: Card compiler API batch
 # answers its prompts and runs the free checks between stages.
 #
 # It runs when a push changes .github/card-compiler-run.json, whose `trial` names the
-# trial directory, or by hand. Bump its `attempt` to run it again. It spends money: a 50-card trial is on the order of a dollar.
+# trial directory, or by hand. Bump its `attempt` to run it again. `mode: "recheck"` redoes the
+# meaning check of a trial already run, and `judgeModel` answers back and judge on another model. It spends money: a 50-card trial is on the order of a dollar.
 on:
   push:
     paths:
@@ -48,25 +49,42 @@ jobs:
           if [ -z "$trial" ]; then trial=$(jq -r .trial .github/card-compiler-run.json); fi
           case "$trial" in docs/reviews/card-compiler-trial-*) ;; *) echo "bad trial: $trial"; exit 1 ;; esac
           test -f "$trial/targets.json" || { echo "$trial has no targets.json"; exit 1; }
-          test ! -e "$trial/work/state.json" || { echo "$trial was already run; select a new trial"; exit 1; }
+          mode=$(jq -r '.mode // "compile"' .github/card-compiler-run.json)
+          judge=$(jq -r '.judgeModel // ""' .github/card-compiler-run.json)
+          case "$mode" in
+            compile) test ! -e "$trial/work/state.json" || { echo "$trial was already run; select a new trial"; exit 1; } ;;
+            recheck) test -f "$trial/work/state.json" || { echo "$trial has not been run"; exit 1; } ;;
+            *) echo "bad mode: $mode"; exit 1 ;;
+          esac
           echo "dir=$trial" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "judge=$judge" >> "$GITHUB_OUTPUT"
       - name: Compile, validate, smoke, back-translate and judge
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           T: ${{ steps.trial.outputs.dir }}
+          MODE: ${{ steps.trial.outputs.mode }}
+          JUDGE_MODEL: ${{ steps.trial.outputs.judge }}
         run: |
           set -o pipefail
           run() { bun run scripts/card-compiler/run.ts "$@" 2>&1 | tee -a "$T/api-run.log"; }
           start=$(date +%s)
           # Prompt files are gitignored and prepare writes a card's prompt only when the card is new
           # to the trial, so the trial is committed with targets.json alone and prepared here (free).
-          run prepare "$T"
-          # Round 1 plus up to two validator retry rounds (the retry model answers those).
-          for round in 1 2 3; do
-            run exec "$T" compile
-            run check "$T"
-          done
+          if [ "$MODE" = compile ]; then
+            run prepare "$T"
+            # Round 1 plus up to two validator retry rounds (the retry model answers those).
+            for round in 1 2 3; do
+              run exec "$T" compile
+              run check "$T"
+            done
+          else
+            # A failed calibration: answer the meaning check again with fresh calls
+            # (README "Calibration"), optionally on another model for a second opinion.
+            run recheck "$T"
+          fi
+          if [ -n "$JUDGE_MODEL" ]; then export CARD_COMPILER_MODEL="$JUDGE_MODEL"; fi
           run exec "$T" back
           run check "$T"
           run exec "$T" judge
