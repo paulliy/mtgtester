@@ -24623,9 +24623,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads \"put a +1/+1 counter on enchanted creature\" (batch 16)."
       }
     },
     {

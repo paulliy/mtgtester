@@ -508,6 +508,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'braids-cabal-minion.json',
+    file: scenarioFile(
+      'braids-cabal-minion.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/braids-cabal-minion.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'burglar-rat.json',
     file: scenarioFile(
       'burglar-rat.json',
@@ -1265,6 +1278,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/forbidden-alchemy.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'forced-adaptation.json',
+    file: scenarioFile(
+      'forced-adaptation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/forced-adaptation.json',
           import.meta.url,
         ),
         'utf8',
@@ -3155,6 +3181,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'tervigon.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/tervigon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'test-of-endurance.json',
+    file: scenarioFile(
+      'test-of-endurance.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/test-of-endurance.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

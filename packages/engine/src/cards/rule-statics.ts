@@ -372,6 +372,12 @@ export type RuleStatic =
    */
   | { kind: 'kicker'; cost?: ParsedManaCost }
   | { kind: 'noMaximumHandSize' }
+  /**
+   * "You can't lose the game" / "your opponents can't win the game" (Platinum Angel) and their
+   * mirror (Abyssal Persecutor), read by `playerCantLose` and `playerCantWin` (CR 104.3a).
+   * `who` is relative to the source's controller.
+   */
+  | { kind: 'gameOutcomeRestriction'; who: 'you' | 'opponents'; cant: 'win' | 'lose' }
   | { kind: 'triggerAdditionalOnArtifactOrCreatureEntry' }
   /**
    * Harmonic Prodigy: triggered abilities of Shamans and other Wizards its controller controls

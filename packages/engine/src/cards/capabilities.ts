@@ -854,6 +854,7 @@ const shapes = {
     permanentSource: leaf,
     factor: leaf,
     plus: leaf,
+    cant: leaf,
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,
@@ -998,6 +999,7 @@ const families = {
       becomeCopyOfBoundCard: true,
       searchLibraryAnyNumber: true,
       noMaximumHandSizeForRestOfGame: true,
+      winGame: true,
       rollDie: true,
       amass: true,
       payLifeOrTopDrawnCards: true,
@@ -1697,6 +1699,7 @@ const families = {
       delve: true,
       kicker: true,
       noMaximumHandSize: true,
+      gameOutcomeRestriction: true,
       triggerAdditionalOnArtifactOrCreatureEntry: true,
       triggerAdditionalForShamanOrOtherWizard: true,
       triggerAdditionalTime: true,

@@ -84,6 +84,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   becomeCopyOfBoundCard: {},
   searchLibraryAnyNumber: {},
   noMaximumHandSizeForRestOfGame: {},
+  winGame: {},
   rollDie: {},
   amass: {},
   payLifeOrTopDrawnCards: {},

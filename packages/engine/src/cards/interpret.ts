@@ -4809,6 +4809,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (lower === 'you have no maximum hand size') {
       ruleStatics.push({ kind: 'noMaximumHandSize' });
       continue;
+    }
+    // Platinum Angel / Abyssal Persecutor (CR 104.3a): each clause is its own restriction.
+    {
+      const m = lower.match(
+        /^you can't (win|lose) the game and your opponents can't (win|lose) the game$/,
+      );
+      if (m !== null && m[1] !== m[2]) {
+        ruleStatics.push(
+          { kind: 'gameOutcomeRestriction', who: 'you', cant: m[1] as 'win' | 'lose' },
+          { kind: 'gameOutcomeRestriction', who: 'opponents', cant: m[2] as 'win' | 'lose' },
+        );
+        continue;
+      }
     } // 4. A triggered ability.
     {
       let triggerText = line;

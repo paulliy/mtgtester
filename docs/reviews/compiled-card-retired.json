@@ -1178,6 +1178,13 @@
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
+      "name": "Sadistic Glee",
+      "oracleId": "2af22962-8f66-4868-a175-ad5d7f4c9d58",
+      "patchSha256": "48bc0efb3c3beab75efbbb8baef8fe0ba03008eef415ce1ad6f251b4c92d80c6",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads \"put a +1/+1 counter on enchanted creature\" (batch 16)."
+    },
+    {
       "name": "Saheeli, the Sun's Brilliance",
       "oracleId": "5aa76c5d-8046-42ce-b61d-cc9b4806c11a",
       "patchSha256": "80fbddcb65d8256834c7c9d121fad51ea0812d2f4a39b2a13a116b049ac7463f",

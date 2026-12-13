@@ -25300,6 +25300,80 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc": {
+      "name": "Test of Endurance",
+      "oracleSha256": "2cd9e1c44bfa8d2dd1ef81b6fea5e40fac5cbb1f9394b37b8494021751f732d9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, if you have 50 or more life, you win the game.",
+          "implementation": [
+            "upkeep trigger (player you) with an intervening-if lifeTotal >= 50 (CR 603.4), checked when it triggers and as it resolves; winGame: every other player loses at once (CR 104.2b) unless an effect says the controller can't win (CR 104.3a)"
+          ],
+          "engineTestIds": [
+            "cards/test-of-endurance.test.ts::test-of-endurance-cast-then-win",
+            "cards/test-of-endurance.test.ts::test-of-endurance-below-fifty",
+            "batch16.test.ts::batch16-felidar"
+          ],
+          "viewerScenarioIds": ["test-of-endurance-cast-then-win", "test-of-endurance-below-fifty"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1c859c97-74df-4360-baf8-0f79eae97c45": {
+      "name": "Forced Adaptation",
+      "oracleSha256": "7640e4d5541463430d3ec3835721b1ef27752203742d51cfc78d037ff4956b4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["Aura targeting a creature as it is cast (CR 303.4a)"],
+          "engineTestIds": [
+            "cards/forced-adaptation.test.ts::forced-adaptation-counter-each-upkeep"
+          ],
+          "viewerScenarioIds": ["forced-adaptation-counter-each-upkeep"]
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, put a +1/+1 counter on enchanted creature.",
+          "implementation": [
+            "upkeep trigger (player you); putCounters on attachedToSource, the creature this Aura is attached to as it resolves, untargeted"
+          ],
+          "engineTestIds": [
+            "cards/forced-adaptation.test.ts::forced-adaptation-counter-each-upkeep",
+            "cards/forced-adaptation.test.ts::forced-adaptation-not-on-opponents-upkeep",
+            "batch16.test.ts::batch16-forced-adaptation"
+          ],
+          "viewerScenarioIds": [
+            "forced-adaptation-counter-each-upkeep",
+            "forced-adaptation-not-on-opponents-upkeep"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d85aa59b-c6aa-4b2f-885c-59d6e5e6e8b9": {
+      "name": "Braids, Cabal Minion",
+      "oracleSha256": "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of their choice.",
+          "implementation": [
+            "upkeep trigger (player each); sacrificeTargetPlayerCreature on the event player with filter anyOf(Artifact, Creature, Land): that player chooses one matching permanent they control (CR 701.21a)"
+          ],
+          "engineTestIds": [
+            "cards/braids-cabal-minion.test.ts::braids-cabal-minion-next-player-sacrifices",
+            "cards/braids-cabal-minion.test.ts::braids-cabal-minion-enchantments-are-safe",
+            "batch16.test.ts::batch16-braids"
+          ],
+          "viewerScenarioIds": [
+            "braids-cabal-minion-next-player-sacrifices",
+            "braids-cabal-minion-enchantments-are-safe"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
