@@ -191,6 +191,20 @@
       "reason": "The edict sentence grammar now reads \"target player/opponent sacrifices a creature of their choice\" (sacrificeTargetPlayerCreature)."
     },
     {
+      "name": "Blood Fountain",
+      "oracleId": "abfa5753-8c02-4e2f-8f98-b0636907293a",
+      "patchSha256": "b3ee8398b587b32f4e81d4f91487d606d44a763bf667e42cd3eec66f591c3e9d",
+      "batch": "chunk-009",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
+      "name": "Bloody Betrayal",
+      "oracleId": "a2743cb6-564d-43f1-99cc-4ba3ceb2e282",
+      "patchSha256": "038882f356963a5d9463c6da9e4b610b8517a8bec4fa7659c5a4eb3c3f086501",
+      "batch": "chunk-010",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
       "name": "Bonders' Enclave",
       "oracleId": "f33ce38a-34ec-4b65-a0fc-160484a02007",
       "patchSha256": "9ea565609c0565fcca03627f4bed7132a9bca373961e5c8aa7673363fb9f34c8",
@@ -301,6 +315,13 @@
       "patchSha256": "4f7aae59fe561b086c124278ee31de1c06b6f76523ad8b6acfe5386472462432",
       "batch": "chunk-015",
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
+      "name": "Cunning Maneuver",
+      "oracleId": "96335212-ec57-4beb-bab1-11c8eaa62119",
+      "patchSha256": "bd5563e638aa61c6fedae80ec1199b87f4625b572558c37cb5662a13f52361e2",
+      "batch": "chunk-011",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
       "name": "Curious Farm Animals",
@@ -595,6 +616,13 @@
       "patchSha256": "89b28301247675689460d279f2ee594352d68454b41a08ffa0c4d5af2c75c0eb",
       "batch": "chunk-012",
       "reason": "Two independent 'whenever' triggers merged into one anyOf trigger, so an entrant matching both triggers once (PR review)."
+    },
+    {
+      "name": "Glacier Godmaw",
+      "oracleId": "300e48df-7f7f-47ff-b450-8ba7bd1b1c67",
+      "patchSha256": "f2f0db25c69aa8a1a3e3625616cfd4291ff44d630cc4b34d0d0a0ec04b191bf4",
+      "batch": "chunk-005",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
       "name": "Go-Shintai of Boundless Vigor",
@@ -933,6 +961,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: token creation is gated on the self-sacrifice and counts entrants wrongly."
     },
     {
+      "name": "Moonstone Eulogist",
+      "oracleId": "cf9190e0-6f53-44fb-8afa-c16f5bf9829e",
+      "patchSha256": "503e102ca69f8896d67adbdbbc7c50a75e3a8846ee0fb5687d5d886782696368",
+      "batch": "chunk-010",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
       "name": "Mordor Muster",
       "oracleId": "492108b7-f831-4739-925f-c3a419859c52",
       "patchSha256": "96837b38ab9001ee2cadb133eb1b78459755419937a9b5ce9d8fbf1fbeb9f577",
@@ -1178,11 +1213,25 @@
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
+      "name": "Sadistic Glee",
+      "oracleId": "2af22962-8f66-4868-a175-ad5d7f4c9d58",
+      "patchSha256": "48bc0efb3c3beab75efbbb8baef8fe0ba03008eef415ce1ad6f251b4c92d80c6",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads \"put a +1/+1 counter on enchanted creature\" (batch 16)."
+    },
+    {
       "name": "Saheeli, the Sun's Brilliance",
       "oracleId": "5aa76c5d-8046-42ce-b61d-cc9b4806c11a",
       "patchSha256": "80fbddcb65d8256834c7c9d121fad51ea0812d2f4a39b2a13a116b049ac7463f",
       "batch": "chunk-006",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Sami's Curiosity",
+      "oracleId": "5f532b7f-cb76-4be7-b361-0106c561dcb2",
+      "patchSha256": "2399159d01cee229096ffb9ca01ca272193833287a6f7600608a32f5707f751f",
+      "batch": "chunk-015",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
       "name": "Sanctum of Calm Waters",
@@ -1246,6 +1295,13 @@
       "patchSha256": "ddce4c13e10e7686904dbeb16d5de35ac0a0d76944b5baededbbf4dc36be5955",
       "batch": "chunk-003",
       "reason": "The interpreter now parses 'Ward—Pay N life.' (keyword batch: ward with a life cost)."
+    },
+    {
+      "name": "Seedship Agrarian",
+      "oracleId": "003d9c17-5d5c-469f-ad87-d78faf55e025",
+      "patchSha256": "7d4ae87198992607fe259c1126fb29f5334e9f9ac527e357015317cfafa5d0cc",
+      "batch": "chunk-013",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
       "name": "Self-Destruct",
@@ -1535,6 +1591,20 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Vampire's Kiss",
+      "oracleId": "105cea6e-18e9-4dec-a533-0dca4d41320b",
+      "patchSha256": "95a6f3a89a773641a4d8c4f06718265f69974c881358045c82bb7ebeaef31e60",
+      "batch": "chunk-014",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
+      "name": "Vampires' Vengeance",
+      "oracleId": "3a82e724-28f6-430f-a474-ab4276197963",
+      "patchSha256": "189d89069a39dd8d1046206ba677c3e524e2adbc03d46272ab07ff150f028e89",
+      "batch": "chunk-012",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
       "name": "Venom's Hunger",
       "oracleId": "8388faa0-f64e-4b01-836e-617f99b808a4",
       "patchSha256": "5c1f2619f9b805289e5229a760688362abee2d9dc7afea352a7ce8d5403cb800",
@@ -1554,6 +1624,13 @@
       "patchSha256": "a9a3b3e6c69ec1480510e05e187249d9d3f26a2414e25a1e7f3b598d80a0fed5",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Voldaren Epicure",
+      "oracleId": "cef82674-1f61-407b-801b-a76a3803e598",
+      "patchSha256": "f1d17895d00257bf6c6c7ab5300da463383db68134c12c44e42f52cb46cb5052",
+      "batch": "chunk-006",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
       "name": "Vow of Duty",
@@ -1582,6 +1659,13 @@
       "patchSha256": "6f0b5c766a03ed2f50162570578d43ce9452a5201932266dd6a611557a81d2f8",
       "batch": "chunk-005",
       "reason": "Owner review on PR #72, 2026-11-17: grantKeywordEachUntilEot with attachedToSource never matches (affectedBy passes no attachment), so a non-Zombie equipped creature never gains deathtouch."
+    },
+    {
+      "name": "Warren Instigator",
+      "oracleId": "47f75e25-8a52-4452-a3a8-bf1bd00942d1",
+      "patchSha256": "24ea1cbb4ff563867c872479b1cebb07564db06fa35a87e3619bdad3530f0b33",
+      "batch": "chunk-007",
+      "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
       "name": "Weaponcraft Enthusiast",

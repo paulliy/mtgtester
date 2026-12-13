@@ -3411,6 +3411,9 @@ function queueObjectEventTriggers(
         }
         if ('byYou' in spec && spec.byYou === true && s.playerId !== source.controllerId)
           return false;
+        // "deals damage to an opponent" (Curiosity): an opponent of the watching ability's
+        // controller, whoever controls the creature that dealt it.
+        if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         // "attacks alone" (CR 506.5): the declared set is this one creature.
         if ('alone' in spec && spec.alone === true && subjects.length !== 1) return false;
@@ -3529,9 +3532,11 @@ function queueObjectEventTriggers(
             continue;
           }
           // "This ability triggers only once each turn": the object's first firing this turn is
-          // the only one, even within one simultaneous event. An effect that makes that firing
-          // trigger additional times still adds its copies.
-          if ('oncePerTurn' in spec && spec.oncePerTurn === true && copy === 0) {
+          // the only one, even within one simultaneous event. An effect that makes it trigger
+          // additional times only raises how many times it would trigger (CR 603.2d); the
+          // once-each-turn limit then caps that count at one (XMage and Forge agree).
+          if ('oncePerTurn' in spec && spec.oncePerTurn === true) {
+            if (copy > 0) break;
             if (source.triggeredOnceThisTurn?.includes(abilityIndex) === true) break;
             source.triggeredOnceThisTurn = [...(source.triggeredOnceThisTurn ?? []), abilityIndex];
           }
@@ -4947,7 +4952,12 @@ export function queuePlayerTriggersForEvent(
           if (perm.triggeredOnceThisTurn?.includes(index) === true) continue;
           perm.triggeredOnceThisTurn = [...(perm.triggeredOnceThisTurn ?? []), index];
         }
-        const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
+        // A once-each-turn trigger is capped at one, however many extra times an effect would
+        // make it trigger (CR 603.2d).
+        const copies =
+          spec.when === 'commitsCrime' && spec.oncePerTurn === true
+            ? 1
+            : 1 + additionalTypedTriggerCopies(ctx, perm);
         for (let copy = 0; copy < copies; copy++) {
           ctx.state.pendingTriggers.push({
             controllerId: perm.controllerId,

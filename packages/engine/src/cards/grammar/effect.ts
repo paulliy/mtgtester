@@ -73,7 +73,7 @@ import {
 } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
-import { canonicalizeToken, CLUE, FOOD, MUTAGEN, TREASURE } from '../tokens';
+import { BLOOD, canonicalizeToken, CLUE, FOOD, GOLD, LANDER, MUTAGEN, TREASURE } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import { parsePlayerVerbSentence } from './player-verb';
@@ -302,6 +302,10 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   treasure: TREASURE,
   food: FOOD,
   mutagen: MUTAGEN,
+  clue: CLUE,
+  blood: BLOOD,
+  gold: GOLD,
+  lander: LANDER,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -1621,6 +1625,29 @@ function parseEffectSentenceUntraced(
       return [{ op: 'sacrificeTargetPlayerCreature', target }];
     }
   }
+  // "that player sacrifices an artifact, creature, or land of their choice" (Braids, Cabal
+  // Minion) / "… a non-Elf creature of their choice" (Ruthless Winnower): the trigger's event
+  // player chooses one matching permanent they control.
+  {
+    const m = s.match(/^that player sacrifices an? (.+?) of their choice$/);
+    if (m !== null && m[1] !== 'creature' && opts.eventPlayer === true && !opts.lastPlayerTarget) {
+      const types = (m[1] as string).split(/, or |, | or /);
+      const typeList =
+        types.length > 1 &&
+        types.every((word) =>
+          /^(artifact|creature|enchantment|land|planeswalker|battle)$/.test(word),
+        )
+          ? anyOf(
+              ...types.map((word) =>
+                ofType(((word[0] as string).toUpperCase() + word.slice(1)) as 'Creature'),
+              ),
+            )
+          : null;
+      const filter = typeList ?? parseMassSubject(m[1] as string, card);
+      if (filter !== null)
+        return [{ op: 'sacrificeTargetPlayerCreature', target: 'eventPlayer', filter }];
+    }
+  }
   {
     const sacrifice = s.match(/^each opponent sacrifices an? (.+?)(?: of their choice)?$/);
     // "each opponent sacrifices a nonland permanent of their choice" (Shard of the Void Dragon).
@@ -2043,6 +2070,8 @@ function parseEffectSentenceUntraced(
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return [{ op: 'gainLife', amount: constant(n) }];
   }
+  // "You win the game" (CR 104.2b).
+  if (s === 'you win the game' || s === 'win the game') return [{ op: 'winGame' }];
   // "Investigate" (CR 701.36a): create a Clue token.
   if (s === 'investigate') return [{ op: 'createToken', spec: CLUE, count: constant(1) }];
   // "Each opponent discards a card" / "each player discards two cards": each chooses (CR 701.9).
@@ -2119,6 +2148,9 @@ function parseEffectSentenceUntraced(
   if (s === 'manifest dread') return [{ op: 'manifestDread', player: 'you' }];
   // "Take an extra turn after this one" (Plea for Power's time outcome, CR 500.7).
   if (s === 'take an extra turn after this one') return [{ op: 'takeExtraTurn' }];
+  // Final Fortune's second sentence: validation requires the extra turn before it.
+  if (s === "at the beginning of that turn's end step, you lose the game")
+    return [{ op: 'loseAtExtraTurnEndStep' }];
   // Fogs over an area, for this turn (CR 615.1): "Prevent all damage that would be dealt to you
   // and creatures you control this turn [by creatures]" (Safe Passage, Eerie Interference),
   // "... dealt by creatures this turn" (Ethereal Haze), "... to creatures this turn" (Blinding
@@ -3513,6 +3545,40 @@ function parseEffectSentenceUntraced(
       ];
     }
   }
+  // "put a +1/+1 counter on enchanted creature" (Forced Adaptation) / "... on equipped creature
+  // if it's red" (Ring of Valkas): the object this source is attached to, untargeted; a color
+  // condition is checked on that creature as the ability resolves.
+  {
+    const m = s.match(
+      /^put (that many|\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on (?:enchanted|equipped) creature(?: if it's (white|blue|black|red|green))?$/,
+    );
+    if (m) {
+      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
+      if (count === null) return null;
+      const put: Effect = {
+        op: 'putCounters',
+        target: 'attachedToSource',
+        counter: m[2] as string,
+        count,
+      };
+      if (m[3] === undefined) return [put];
+      const color = COLOR_WORDS[m[3] as string] as Color;
+      return [
+        {
+          op: 'conditionalEffect',
+          condition: {
+            kind: 'countPermanents',
+            selector: allOf({ kind: 'attachedToSource' }, ofColor(color)),
+            scope: 'all',
+            cmp: '>=',
+            n: 1,
+          },
+          then: [put],
+          else: [],
+        },
+      ];
+    }
+  }
   // "put a +1/+1 counter on target creature" / "put two -1/-1 counters on ~"
   {
     const m = s.match(
@@ -3794,7 +3860,8 @@ function parseEffectSentenceUntraced(
   }
   // "untap all lands you control"
   {
-    const m = s.match(/^untap all (.+)$/);
+    // "… and you untap all lands you control" (Sword of Feast and Famine) keeps its subject.
+    const m = s.match(/^(?:you )?untap all (.+)$/);
     if (m) {
       const selector = parseSubject(m[1] as string, card);
       if (selector === null) return null;
@@ -3860,6 +3927,13 @@ function parseEffectSentenceUntraced(
   }
   if (s === 'target opponent loses half their life, rounded up') {
     return [{ op: 'loseHalfLifeTarget', target: alloc('player', undefined, 'opponent') }];
+  }
+  // Quietus Spike: the player the trigger's event names.
+  if (s === 'that player loses half their life, rounded up' && opts.eventPlayer === true) {
+    return [{ op: 'loseHalfLifeTarget', target: 'eventPlayer' }];
+  }
+  if (s === "double target player's life total") {
+    return [{ op: 'doubleLifeTotal', target: alloc('player') }];
   }
   if (s === 'you gain life equal to the life lost this way') {
     return [{ op: 'gainLifeEqualToLifeLostThisWay' }];
@@ -4354,6 +4428,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // A life-gain or life-loss head carries its amount the same way ("that much life").
     ...(firstHead.when === 'dealsCombatDamageToPlayer' ||
     firstHead.when === 'dealsCombatDamageToPlayerOrPlaneswalker' ||
+    firstHead.when === 'dealsDamage' ||
+    firstHead.when === 'dealsCombatDamage' ||
+    firstHead.when === 'dealsDamageToOpponent' ||
+    firstHead.when === 'dealsDamageToPlayer' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife'
       ? { thatMany: { kind: 'damageDealt' } as Value }

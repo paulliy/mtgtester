@@ -291,6 +291,37 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     return { kind: 'isUntapped' };
   if (clause === 'an opponent controls more lands than you')
     return { kind: 'opponentControlsMore', selector: ofType('Land') };
+  // "if you have exactly thirteen cards in your hand" (Triskaidekaphile).
+  {
+    const m = clause.match(/^you have exactly (\w+) cards? in your hand$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null)
+      return {
+        kind: 'compareValues',
+        left: { kind: 'countCardsInZone', zone: 'hand', selector: allOf(), owner: 'you' },
+        cmp: '==',
+        right: { kind: 'const', n },
+      };
+  }
+  // "if twenty or more creature cards are in your graveyard" (Mortal Combat).
+  {
+    const m = clause.match(
+      /^(\w+) or more (creature|land|artifact|instant|sorcery) cards are in your graveyard$/,
+    );
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null) {
+      const type = (m![2] as string).replace(/^./, (c) => c.toUpperCase());
+      return atLeast(
+        {
+          kind: 'countCardsInZone',
+          zone: 'graveyard',
+          selector: ofType(type as 'Creature'),
+          owner: 'you',
+        },
+        n,
+      );
+    }
+  }
   {
     const m = clause.match(/^you have (\w+) or more life$/);
     const n = m === null ? null : parseAmount(m[1] as string);

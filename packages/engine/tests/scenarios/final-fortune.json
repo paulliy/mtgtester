@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Final Fortune",
+  "scenarios": [
+    {
+      "id": "final-fortune-loses-that-turn",
+      "title": "Final Fortune: take an extra turn, and lose at that turn's end step",
+      "clauses": [1],
+      "instructions": ["Cast Final Fortune, then play out this turn and the extra turn."],
+      "expectedOutcome": "You take the next turn too, and at the beginning of that turn's end step you lose the game.",
+      "seats": {
+        "P1": {
+          "hand": ["Final Fortune"],
+          "battlefield": ["Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Final Fortune/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "extraTurn",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "loseGame",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ],
+      "end": "gameOver"
+    },
+    {
+      "id": "final-fortune-not-this-turn",
+      "title": "Final Fortune: this turn's end step is not that turn's",
+      "clauses": [1],
+      "instructions": ["Cast Final Fortune, then pass to this turn's end step."],
+      "expectedOutcome": "You don't lose at this turn's end step: only the extra turn's end step costs you the game.",
+      "seats": {
+        "P1": {
+          "hand": ["Final Fortune"],
+          "battlefield": ["Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Final Fortune/"
+        }
+      ],
+      "continue": {
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "extraTurn",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "loseGame",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

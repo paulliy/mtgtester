@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Braids, Cabal Minion",
+  "supportCards": [
+    {
+      "name": "Scenario Rock",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "braids-cabal-minion-next-player-sacrifices",
+      "title": "Braids, Cabal Minion: cast it; at the next player's upkeep that player sacrifices an artifact, never an enchantment",
+      "clauses": [1],
+      "instructions": ["Cast Braids, Cabal Minion, then pass to the next player's upkeep."],
+      "expectedOutcome": "P2 sacrifices Scenario Rock, its only artifact, creature or land; Scenario Charm stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Braids, Cabal Minion"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rock", "Scenario Charm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Braids, Cabal Minion/"
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Rock"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Braids, Cabal Minion"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "braids-cabal-minion-enchantments-are-safe",
+      "title": "Braids, Cabal Minion: a player with only enchantments sacrifices nothing",
+      "clauses": [1],
+      "instructions": [
+        "With Braids out, pass to the next player's upkeep; that player controls only Scenario Charm."
+      ],
+      "expectedOutcome": "P2 has no artifact, creature or land, so nothing is sacrificed and Scenario Charm stays.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Braids, Cabal Minion"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Charm"]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Charm"]
+          }
+        }
+      ]
+    }
+  ]
+}

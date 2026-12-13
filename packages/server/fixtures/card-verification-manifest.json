@@ -25301,6 +25301,223 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc": {
+      "name": "Test of Endurance",
+      "oracleSha256": "2cd9e1c44bfa8d2dd1ef81b6fea5e40fac5cbb1f9394b37b8494021751f732d9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, if you have 50 or more life, you win the game.",
+          "implementation": [
+            "upkeep trigger (player you) with an intervening-if lifeTotal >= 50 (CR 603.4), checked when it triggers and as it resolves; winGame: every other player loses at once (CR 104.2b) unless an effect says the controller can't win (CR 104.3a)"
+          ],
+          "engineTestIds": [
+            "cards/test-of-endurance.test.ts::test-of-endurance-cast-then-win",
+            "cards/test-of-endurance.test.ts::test-of-endurance-below-fifty"
+          ],
+          "viewerScenarioIds": ["test-of-endurance-cast-then-win", "test-of-endurance-below-fifty"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1c859c97-74df-4360-baf8-0f79eae97c45": {
+      "name": "Forced Adaptation",
+      "oracleSha256": "7640e4d5541463430d3ec3835721b1ef27752203742d51cfc78d037ff4956b4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["Aura targeting a creature as it is cast (CR 303.4a)"],
+          "engineTestIds": [
+            "cards/forced-adaptation.test.ts::forced-adaptation-counter-each-upkeep"
+          ],
+          "viewerScenarioIds": ["forced-adaptation-counter-each-upkeep"]
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, put a +1/+1 counter on enchanted creature.",
+          "implementation": [
+            "upkeep trigger (player you); putCounters on attachedToSource, the creature this Aura is attached to as it resolves, untargeted"
+          ],
+          "engineTestIds": [
+            "cards/forced-adaptation.test.ts::forced-adaptation-counter-each-upkeep",
+            "cards/forced-adaptation.test.ts::forced-adaptation-not-on-opponents-upkeep",
+            "batch16.test.ts::batch16-forced-adaptation"
+          ],
+          "viewerScenarioIds": [
+            "forced-adaptation-counter-each-upkeep",
+            "forced-adaptation-not-on-opponents-upkeep"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d85aa59b-c6aa-4b2f-885c-59d6e5e6e8b9": {
+      "name": "Braids, Cabal Minion",
+      "oracleSha256": "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of their choice.",
+          "implementation": [
+            "upkeep trigger (player each); sacrificeTargetPlayerCreature on the event player with filter anyOf(Artifact, Creature, Land): that player chooses one matching permanent they control (CR 701.21a)"
+          ],
+          "engineTestIds": [
+            "cards/braids-cabal-minion.test.ts::braids-cabal-minion-next-player-sacrifices",
+            "cards/braids-cabal-minion.test.ts::braids-cabal-minion-enchantments-are-safe",
+            "batch16.test.ts::batch16-braids"
+          ],
+          "viewerScenarioIds": [
+            "braids-cabal-minion-next-player-sacrifices",
+            "braids-cabal-minion-enchantments-are-safe"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c77ff526-c0a8-45c7-9730-2e306a0d01b8": {
+      "name": "Spirit Link",
+      "oracleSha256": "6daffded9a515c08fa911ccabd7a04fbed29ef1e1578ec6f5dcd886b211e24b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["Aura targeting a creature as it is cast (CR 303.4a)"],
+          "engineTestIds": ["cards/spirit-link.test.ts::spirit-link-combat-gain"],
+          "viewerScenarioIds": ["spirit-link-combat-gain"]
+        },
+        {
+          "oracleText": "Whenever enchanted creature deals damage, you gain that much life.",
+          "implementation": [
+            "dealsDamage trigger on attachedToSource: one event per damage event with the total that creature dealt (a combat damage step, or one run of simultaneous noncombat damage; CR 603.2c, 510.2, 120.3f); gainLife damageDealt for the Aura controller"
+          ],
+          "engineTestIds": [
+            "cards/spirit-link.test.ts::spirit-link-combat-gain",
+            "cards/spirit-link.test.ts::spirit-link-other-creature",
+            "batch17.test.ts::batch17-spirit-link"
+          ],
+          "viewerScenarioIds": ["spirit-link-combat-gain", "spirit-link-other-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "223fa044-d387-4884-bf4e-75f1b61c6a46": {
+      "name": "Curiosity",
+      "oracleSha256": "5cf8bdcd0be7d937d7c0549106fdb44c07c996628702dba774a2c0d5c2ad07a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["Aura targeting a creature as it is cast (CR 303.4a)"],
+          "engineTestIds": ["cards/curiosity.test.ts::curiosity-damage-to-opponent-draws"],
+          "viewerScenarioIds": ["curiosity-damage-to-opponent-draws"]
+        },
+        {
+          "oracleText": "Whenever enchanted creature deals damage to an opponent, you may draw a card.",
+          "implementation": [
+            "dealsDamageToOpponent trigger on attachedToSource, any damage, one event per player dealt damage; the player must be an opponent of the Aura controller (Curiosity rulings); optional draw"
+          ],
+          "engineTestIds": [
+            "cards/curiosity.test.ts::curiosity-damage-to-opponent-draws",
+            "cards/curiosity.test.ts::curiosity-blocked-no-draw",
+            "batch17.test.ts::batch17-curiosity"
+          ],
+          "viewerScenarioIds": ["curiosity-damage-to-opponent-draws", "curiosity-blocked-no-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "26c2dd96-07e7-4294-9431-96d5aeff3761": {
+      "name": "True Ancestry",
+      "oracleSha256": "496696907498044c88779b2730d848b1292f4b1da1b725ebec2d593ecb490c91",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return up to one target permanent card from your graveyard to your hand.",
+          "implementation": ["0..1 graveyard target slot returned to hand"],
+          "engineTestIds": ["cards/true-ancestry.test.ts::true-ancestry-returns-and-clue"],
+          "viewerScenarioIds": ["true-ancestry-returns-and-clue"]
+        },
+        {
+          "oracleText": "Create a Clue token.",
+          "implementation": [
+            "createToken with the predefined Clue token (CR 111.10f): {2}, sacrifice it: draw a card"
+          ],
+          "engineTestIds": [
+            "cards/true-ancestry.test.ts::true-ancestry-returns-and-clue",
+            "cards/true-ancestry.test.ts::true-ancestry-clue-draws",
+            "batch17.test.ts::batch17-tokens"
+          ],
+          "viewerScenarioIds": ["true-ancestry-returns-and-clue", "true-ancestry-clue-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8d0adc5c-3fdd-4e22-b783-5651f8e57b65": {
+      "name": "Final Fortune",
+      "oracleSha256": "d857a8912d8968a6d70254102110e1e4def1e9a9dc08a590a2d9388313ef9440",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+          "implementation": [
+            "takeExtraTurn queues the turn with an id; loseAtExtraTurnEndStep registers an end-step delayed trigger that fires only during that extra turn (CR 500.7: newer extra turns come first); loseGame honors a can't-lose effect"
+          ],
+          "engineTestIds": [
+            "cards/final-fortune.test.ts::final-fortune-loses-that-turn",
+            "cards/final-fortune.test.ts::final-fortune-not-this-turn",
+            "batch17.test.ts::batch17-final-fortune"
+          ],
+          "viewerScenarioIds": ["final-fortune-loses-that-turn", "final-fortune-not-this-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f3e213a4-ba5a-468a-93b3-c0a34e1bd725": {
+      "name": "Pact of Negation",
+      "oracleSha256": "ccabe1ad9f1dc3e285f3f3bb5afbf8570b0ba8edce5c3d955d2231813374bf48",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["counter target spell"],
+          "engineTestIds": ["cards/pact-of-negation.test.ts::pact-of-negation-pays"],
+          "viewerScenarioIds": ["pact-of-negation-pays"]
+        },
+        {
+          "oracleText": "At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.",
+          "implementation": [
+            "registerDelayedTrigger on the caster's own next upkeep (player you, CR 603.7) whose ability is unlessPays by the controller, unpaid branch loseGame"
+          ],
+          "engineTestIds": [
+            "cards/pact-of-negation.test.ts::pact-of-negation-pays",
+            "cards/pact-of-negation.test.ts::pact-of-negation-unpaid-loses",
+            "batch17.test.ts::batch17-pact"
+          ],
+          "viewerScenarioIds": ["pact-of-negation-pays", "pact-of-negation-unpaid-loses"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bfcdf563-c6e5-4a54-bb63-4aba219b94e2": {
+      "name": "Beacon of Immortality",
+      "oracleSha256": "153f104e6866d6f1bd11a93d2c31e5653a7dc8a8d51dc3ca4ba21986b2c1f956",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Double target player's life total. Shuffle Beacon of Immortality into its owner's library.",
+          "implementation": [
+            "doubleLifeTotal on a player target: gain or lose so the new total is twice the current one (CR 701.10d, 107.1b); the card shuffles into its owner's library"
+          ],
+          "engineTestIds": [
+            "cards/beacon-of-immortality.test.ts::beacon-doubles-target",
+            "cards/beacon-of-immortality.test.ts::beacon-only-target",
+            "batch17.test.ts::batch17-beacon"
+          ],
+          "viewerScenarioIds": ["beacon-doubles-target", "beacon-only-target"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "a1f3da21-af6d-450e-bf0b-985d158418e6": {
       "name": "Hardened Scales",
       "oracleSha256": "1dc04d8cf756cc1a5a01b3cb7c1d370e4c73ce6adf3d7f664b8fb26d130f1336",

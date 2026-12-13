@@ -384,6 +384,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'beacon-of-immortality.json',
+    file: scenarioFile(
+      'beacon-of-immortality.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/beacon-of-immortality.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'behind-the-scenes.json',
     file: scenarioFile(
       'behind-the-scenes.json',
@@ -514,6 +527,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/braids-arisen-nightmare.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'braids-cabal-minion.json',
+    file: scenarioFile(
+      'braids-cabal-minion.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/braids-cabal-minion.json',
           import.meta.url,
         ),
         'utf8',
@@ -775,6 +801,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/curator-of-mysteries.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'curiosity.json',
+    file: scenarioFile(
+      'curiosity.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/curiosity.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1216,6 +1252,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'final-fortune.json',
+    file: scenarioFile(
+      'final-fortune.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/final-fortune.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'finale-of-devastation.json',
     file: scenarioFile(
       'finale-of-devastation.json',
@@ -1278,6 +1324,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/forbidden-alchemy.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'forced-adaptation.json',
+    file: scenarioFile(
+      'forced-adaptation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/forced-adaptation.json',
           import.meta.url,
         ),
         'utf8',
@@ -2293,6 +2352,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'pact-of-negation.json',
+    file: scenarioFile(
+      'pact-of-negation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/pact-of-negation.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'path-to-exile.json',
     file: scenarioFile(
       'path-to-exile.json',
@@ -3008,6 +3080,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'spirit-link.json',
+    file: scenarioFile(
+      'spirit-link.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/spirit-link.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'splinters-technique.json',
     file: scenarioFile(
       'splinters-technique.json',
@@ -3207,6 +3289,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'tervigon.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/tervigon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'test-of-endurance.json',
+    file: scenarioFile(
+      'test-of-endurance.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/test-of-endurance.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3434,6 +3529,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/troll-of-khazad-dum.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'true-ancestry.json',
+    file: scenarioFile(
+      'true-ancestry.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/true-ancestry.json', import.meta.url),
         'utf8',
       ),
     ),

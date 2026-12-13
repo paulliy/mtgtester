@@ -194,6 +194,7 @@ import {
   resolveDynamicAmount,
   resolveDynamicUnits,
   playerCantLose,
+  playerCantWin,
   sagaFinalChapter,
 } from '../state/queries';
 import type {
@@ -480,6 +481,37 @@ function* flushLifelinkBatch(
     yield* gainLife(ctx, playerById(ctx, controllerId), amount);
 }
 
+/**
+ * Note noncombat damage a permanent source dealt, for "whenever this creature deals damage"
+ * (`dealsDamage`). Inside a run of simultaneous damage it is summed per source and queued once as
+ * the run finishes (CR 603.2c, 120.3f); otherwise this hit is its own event. Combat damage is
+ * summed by the combat damage step itself.
+ */
+function noteNoncombatDamageDealt(ctx: GameContext, source: EffectSource, amount: number): void {
+  if (amount <= 0) return;
+  const permanent = ctx.state.battlefield.find(
+    (entry) =>
+      entry.cardId === source.cardId && (source.id === undefined || entry.id === source.id),
+  );
+  if (permanent === undefined) return;
+  const batch = ctx.damageDealtBatch;
+  if (batch === undefined) {
+    queueTriggersForEvent(ctx, 'dealsDamage', [{ permanent, amount }]);
+    return;
+  }
+  const entry = batch.get(permanent.id);
+  if (entry === undefined) batch.set(permanent.id, { permanent, amount });
+  else entry.amount += amount;
+}
+
+/** Queue one `dealsDamage` event per source for a finished run of simultaneous damage. */
+function flushDamageDealtBatch(
+  ctx: GameContext,
+  batch: Map<ObjectId, { permanent: EnginePermanent; amount: number }>,
+): void {
+  if (batch.size > 0) queueTriggersForEvent(ctx, 'dealsDamage', [...batch.values()]);
+}
+
 /** Deal non-combat or combat damage from `source` to a creature. */
 export function* dealDamageToCreature(
   ctx: GameContext,
@@ -534,6 +566,7 @@ export function* dealDamageToCreature(
   if (opts.dealtTotals !== undefined)
     opts.dealtTotals.set(target, (opts.dealtTotals.get(target) ?? 0) + amount);
   else queueTriggersForEvent(ctx, 'dealtDamage', [{ permanent: target, amount }]);
+  if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   emit(ctx, 'damage', {
     source: source.name,
     sourceCardId: source.cardId,
@@ -653,11 +686,15 @@ export function* dealDamageToPlayer(
     queuePlayerTriggersForEvent(ctx, 'playerDealtDamage', target.id, amount, source.controllerId);
     // "Whenever this creature deals damage to an opponent" needs damage actually dealt (after every
     // modifier), so it is queued here, only for a source still on the battlefield.
+    // Whose opponent the player is depends on the watching ability's controller (Curiosity on
+    // an opponent's creature), so the dispatcher compares the player with each watcher.
     const damagingPermanent = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
-    if (damagingPermanent !== undefined && damagingPermanent.controllerId !== target.id)
-      queueTriggersForEvent(ctx, 'dealsDamageToOpponent', [
-        { permanent: damagingPermanent, amount, playerId: target.id },
-      ]);
+    if (damagingPermanent !== undefined) {
+      const hit = [{ permanent: damagingPermanent, amount, playerId: target.id }];
+      queueTriggersForEvent(ctx, 'dealsDamageToOpponent', hit);
+      queueTriggersForEvent(ctx, 'dealsDamageToPlayer', hit);
+    }
+    if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   };
   if (opts.deferredObservations === undefined) yield* observe();
   else opts.deferredObservations.push(observe);
@@ -739,6 +776,7 @@ function* dealDamageToLoyaltyOrDefense(
   setCounterCount(perm.counters, counterKind, Math.max(0, have - amount));
   // Lifelink applies to damage dealt to any object or player (CR 702.15b).
   if (opts.sourceHasLifelink) yield* gainLifeFromLifelink(ctx, source, amount);
+  if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   emit(ctx, 'damage', {
     source: source.name,
     sourceCardId: source.cardId,
@@ -2424,6 +2462,8 @@ function* executeAbilityEffects(
    * over at 0.
    */
   let lifeLostThisWay = 0;
+  // The extra turn the latest `takeExtraTurn` here queued, for "that turn" (Final Fortune).
+  let lastExtraTurn: { id: string; playerId: PlayerId } | undefined;
   /** Stable card identities captured by one effect for later effects in this resolution. */
   const effectBindings = new Map<string, string[]>();
 
@@ -2492,6 +2532,18 @@ function* executeAbilityEffects(
         permanent.cardId === source.cardId &&
         (source.id === undefined || permanent.id === movedReferent(source.id)),
     );
+  // The permanent this source is attached to, or was as it last existed when the source has
+  // left: "put a +1/+1 counter on enchanted creature" with the Aura destroyed in response still
+  // puts it on that creature (Forced Adaptation ruling, CR 608.2h). Null once that one is gone.
+  const attachedHostId = (): ObjectId | null => {
+    const attachment = sourcePermanent();
+    const hostId =
+      attachment !== undefined
+        ? attachment.attachedTo
+        : (source.lastKnownFacts?.attachedToObjectId ?? null);
+    if (hostId === null) return null;
+    return findPermanent(ctx, hostId as ObjectId)?.id ?? null;
+  };
 
   /**
    * The chosen permanents of a variable-count slot that are still legal targets, all decided
@@ -2549,11 +2601,7 @@ function* executeAbilityEffects(
         throw new Error(`engine bug: ${source.name} used event player without a binding`);
       return scope.eventPlayerId as unknown as ObjectId;
     }
-    if (r === 'attachedToSource') {
-      const attachment = sourcePermanent();
-      if (attachment === undefined || attachment.attachedTo === null) return null;
-      return findPermanent(ctx, attachment.attachedTo)?.id ?? null;
-    }
+    if (r === 'attachedToSource') return attachedHostId();
     if (r === 'triggerObject') {
       if (triggerObjectCardId === undefined) {
         throw new Error(`engine bug: ${source.name} used 'triggerObject' with no trigger object`);
@@ -2609,13 +2657,19 @@ function* executeAbilityEffects(
   // each creature and each player" is two instructions but one simultaneous damage event. So a
   // lifelink source's gain is summed across a run of consecutive damage instructions that
   // includes a multi-recipient one, and gained once (CR 120.3f, 119.9).
+  // The same run is one damage event for "whenever this creature deals damage" (CR 603.2c).
   let lifelinkBatch: Map<string, { controllerId: PlayerId; amount: number }> | undefined;
+  let damageDealtBatch: Map<ObjectId, { permanent: EnginePermanent; amount: number }> | undefined;
   const closeLifelinkBatch = function* (): GameGen<void> {
     if (lifelinkBatch === undefined) return;
     const batch = lifelinkBatch;
+    const dealt = damageDealtBatch;
     lifelinkBatch = undefined;
+    damageDealtBatch = undefined;
     delete ctx.lifelinkBatch;
+    delete ctx.damageDealtBatch;
     yield* flushLifelinkBatch(ctx, batch);
+    if (dealt !== undefined) flushDamageDealtBatch(ctx, dealt);
   };
   const listedEffects = ability.effects ?? [];
   // A single-target hit joins the run when it is part of the same sentence as a multi-recipient
@@ -2638,6 +2692,8 @@ function* executeAbilityEffects(
       if (lifelinkBatch === undefined && ctx.lifelinkBatch === undefined) {
         lifelinkBatch = new Map();
         ctx.lifelinkBatch = lifelinkBatch;
+        damageDealtBatch = new Map();
+        ctx.damageDealtBatch = damageDealtBatch;
       }
     } else yield* closeLifelinkBatch();
     enterOp(ctx, source.name, effect.op);
@@ -4252,14 +4308,18 @@ function* executeAbilityEffects(
       case 'sacrificeTargetPlayerCreature': {
         const player = ctx.state.players.find((player) => player.id === ref(effect.target));
         if (player === undefined || player.hasLost) break;
+        const filter = effect.filter;
         const creatures = ctx.state.battlefield.filter(
           (permanent) =>
             permanent.controllerId === player.id &&
-            computeCharacteristics(ctx, permanent).types.includes('Creature'),
+            (filter === undefined
+              ? computeCharacteristics(ctx, permanent).types.includes('Creature')
+              : matchesSelector(ctx, permanent, filter, source)),
         );
         const chosen = yield* chooseCard(ctx, {
           player: player.id,
-          prompt: 'Sacrifice a creature.',
+          prompt:
+            filter === undefined ? 'Sacrifice a creature.' : 'Choose a permanent to sacrifice.',
           cards: creatures,
           type: 'sacrifice',
           verb: 'Sacrifice',
@@ -5144,6 +5204,17 @@ function* executeAbilityEffects(
           loseLife(ctx, opp, requested);
           lifeLostThisWay += before - opp.life;
         }
+        break;
+      }
+      case 'doubleLifeTotal': {
+        const targetId = ref(effect.target);
+        const target =
+          targetId === null ? undefined : ctx.state.players.find((p) => p.id === targetId);
+        if (target === undefined || target.hasLost) break;
+        // CR 701.10d: gain or lose so the new total is twice the current one (CR 107.1b lets a
+        // negative total double further below zero).
+        if (target.life > 0) yield* gainLife(ctx, target, target.life);
+        else if (target.life < 0) loseLife(ctx, target, -target.life);
         break;
       }
       case 'gainLifeEqualToLifeLostThisWay':
@@ -9559,10 +9630,46 @@ function* executeAbilityEffects(
         const takerId = effect.player === undefined ? controller.id : ref(effect.player);
         if (takerId === null) break;
         // CR 500.7: the most recently created extra turn is taken first.
-        (ctx.state.extraTurns ??= []).unshift(takerId);
+        const queue = (ctx.state.extraTurns ??= []);
+        const ids = (ctx.state.extraTurnIds ??= []);
+        const aligned = ids.length === queue.length;
+        queue.unshift(takerId);
+        if (aligned) {
+          lastExtraTurn = { id: `xt-${ctx.state.nextObjectNum++}`, playerId: takerId };
+          ids.unshift(lastExtraTurn.id);
+        }
         emit(ctx, 'extraTurn', { player: takerId, source: source.name }, takerId);
         break;
       }
+      case 'loseAtExtraTurnEndStep': {
+        if (lastExtraTurn === undefined) break;
+        ctx.state.delayedTriggers.push({
+          id: `dt-${ctx.state.nextObjectNum++}`,
+          sourceCardId: source.cardId,
+          sourceOracleId: source.oracleId as never,
+          controllerId: controller.id,
+          when: 'endStep',
+          extraTurnId: lastExtraTurn.id,
+          ability: {
+            kind: 'triggered',
+            targets: [],
+            effects: [{ op: 'loseGame' }],
+            description: "At the beginning of that turn's end step, you lose the game.",
+          },
+          expiry: 'onFire',
+        });
+        break;
+      }
+      case 'loseGame':
+        if (controller.hasLost) break;
+        if (playerCantLose(ctx, controller.id)) {
+          debug(ctx, 'effect', `${source.name}: ${controller.id} can't lose the game`);
+          break;
+        }
+        controller.hasLost = true;
+        controller.lossReason = 'other';
+        emit(ctx, 'loseGame', { player: controller.id, source: source.name }, controller.id);
+        break;
       case 'councilVote': {
         const tally = [0, 0];
         for (const voterId of playersInTurnOrderFrom(ctx, controller.id)) {
@@ -9616,11 +9723,15 @@ function* executeAbilityEffects(
           checkTargetCardId !== null && checkTargetCardId !== undefined
             ? checkTargetCardId
             : triggerObjectCardId;
+        // "if it's red" about the equipped creature (Ring of Valkas) reads `attachedToSource`.
+        const hostId = attachedHostId();
+        const attachedToCardId = hostId === null ? undefined : findPermanent(ctx, hostId)?.cardId;
         const conditionSource = {
           ...scope,
           cardId: source.cardId,
           controllerId: source.controllerId,
           ...(source.id === undefined ? {} : { objectId: source.id }),
+          ...(attachedToCardId === undefined ? {} : { attachedToCardId }),
           ...(effect.checkTarget === undefined
             ? {}
             : {
@@ -10594,6 +10705,7 @@ function* executeAbilityEffects(
           ability: effect.ability,
           expiry: effect.expiry,
           ...(affectedPlayerId !== undefined ? { affectedPlayerId } : {}),
+          ...(effect.player === 'you' ? { player: 'you' as const } : {}),
         });
         break;
       }
@@ -10937,6 +11049,9 @@ function* executeAbilityEffects(
         yield* searchLibraryAnyNumber(ctx, source, controller, effect);
         break;
       }
+      case 'winGame':
+        winTheGame(ctx, controller, source);
+        break;
       case 'noMaximumHandSizeForRestOfGame':
         // A rule change for the rest of the game (CR 402.2): it outlives its source.
         controller.noMaximumHandSizeForRestOfGame = true;
@@ -11087,7 +11202,9 @@ export function* flushDamageReflections(ctx: GameContext): GameGen<void> {
   if (ctx.state.damageReflections.length === 0) return;
   // Reflected damage is its own damage event, so its lifelink is not summed into an open batch.
   const batch = ctx.lifelinkBatch;
+  const dealtBatch = ctx.damageDealtBatch;
   delete ctx.lifelinkBatch;
+  delete ctx.damageDealtBatch;
   while (ctx.state.damageReflections.length > 0) {
     const reflection = ctx.state.damageReflections.shift()!;
     ctx.state.damageChain = reflection.chain;
@@ -11100,6 +11217,7 @@ export function* flushDamageReflections(ctx: GameContext): GameGen<void> {
     ctx.state.damageChain = [];
   }
   if (batch !== undefined) ctx.lifelinkBatch = batch;
+  if (dealtBatch !== undefined) ctx.damageDealtBatch = dealtBatch;
 }
 
 /**
@@ -13564,11 +13682,16 @@ const COLOR_NAMES: ReadonlyArray<readonly [Color, string]> = [
  * "You win the game" (CR 104.2b). Without the limited range of influence option (CR 104.3h,
  * which Commander does not use), a player winning ends the game, so every other player still
  * in it loses together; the next state-based check eliminates them and ends the game with
- * `winner` as the survivor. A "can't lose the game" effect does not stop it: that effect stops
- * losing, and the game has a winner. No modeled card says "your opponents can't win the game".
+ * `winner` as the survivor. An effect that says the winner can't win (Platinum Angel's "your
+ * opponents can't win the game", Abyssal Persecutor's "you can't win the game", Angel's Grace)
+ * stops it entirely (CR 104.3a); nothing happens.
  */
 function winTheGame(ctx: GameContext, winner: EnginePlayerState, source: EffectSource): void {
   if (winner.hasLost) return;
+  if (playerCantWin(ctx, winner.id)) {
+    debug(ctx, 'effect', `${source.name}: ${winner.id} can't win the game`);
+    return;
+  }
   emit(ctx, 'winGame', { player: winner.id, source: source.name }, winner.id);
   for (const player of ctx.state.players) {
     if (player.id === winner.id || player.hasLost) continue;

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Test of Endurance",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "test-of-endurance-cast-then-win",
+      "title": "Test of Endurance: cast it at 55 life, and at your next upkeep you win the game",
+      "clauses": [1],
+      "instructions": ["At 55 life, cast Test of Endurance, then pass to your next upkeep."],
+      "expectedOutcome": "Test of Endurance resolves; at the beginning of your upkeep you have 50 or more life, so you win the game.",
+      "seats": {
+        "P1": {
+          "life": 55,
+          "hand": ["Test of Endurance"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Test of Endurance/"
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "end": "gameOver",
+      "expect": [
+        {
+          "event": {
+            "type": "winGame",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-of-endurance-below-fifty",
+      "title": "Test of Endurance: at 49 life your upkeep passes and nobody wins",
+      "clauses": [1],
+      "instructions": ["At 49 life with Test of Endurance out, pass to your next upkeep."],
+      "expectedOutcome": "The upkeep trigger's condition is false: nothing happens, and the game goes on.",
+      "seats": {
+        "P1": {
+          "life": 49,
+          "battlefield": ["Test of Endurance"]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "winGame",
+            "count": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        }
+      ]
+    }
+  ]
+}

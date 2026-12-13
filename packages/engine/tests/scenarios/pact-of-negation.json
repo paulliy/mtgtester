@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Pact of Negation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pact-of-negation-pays",
+      "title": "Pact of Negation: counter a spell for free, then pay {3}{U}{U} at your next upkeep",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Bear, then cast Pact of Negation targeting it. At your next upkeep, pay {3}{U}{U}."
+      ],
+      "expectedOutcome": "Scenario Bear is countered, and you pay at your next upkeep, so you stay in the game.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Pact of Negation"],
+          "battlefield": ["Forest", "Forest", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Pact of Negation/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Pact of Negation"]
+          }
+        },
+        {
+          "event": {
+            "type": "loseGame",
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "pact-of-negation-unpaid-loses",
+      "title": "Pact of Negation: unable to pay at your next upkeep, you lose the game",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Bear, then Pact of Negation targeting it, with no blue mana for the upkeep payment."
+      ],
+      "expectedOutcome": "At your next upkeep you can't pay {3}{U}{U}, so you lose the game.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Pact of Negation"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Pact of Negation/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "loseGame",
+            "payload": "/\"player\":\"P1\"/",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -682,6 +682,8 @@ export type Effect =
    * emblem and lives on no permanent, so it survives its source leaving the battlefield.
    */
   | { op: 'noMaximumHandSizeForRestOfGame' }
+  /** "You win the game" (CR 104.2b): the controller wins unless an effect says they can't. */
+  | { op: 'winGame' }
   /**
    * "Roll a d20" (CR 706). Its controller rolls a die with `sides` faces; the result is public and
    * is recorded in the resolution's scope as `dieRolled`, which later effects of the same ability
@@ -782,7 +784,11 @@ export type Effect =
   | { op: 'chooseNewTargets'; target: EffectRef }
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */
   | { op: 'exileGraveyardEventCard' }
-  | { op: 'sacrificeTargetPlayerCreature'; target: EffectRef }
+  /**
+   * "Target player sacrifices a creature of their choice"; `filter` replaces "creature" ("that
+   * player sacrifices an artifact, creature, or land of their choice", Braids, Cabal Minion).
+   */
+  | { op: 'sacrificeTargetPlayerCreature'; target: EffectRef; filter?: Selector }
   | { op: 'eachPlayerKeepsCreatureWithVow' }
   | { op: 'separatePermanentsIntoPilesThenSacrifice'; target: EffectRef }
   /**
@@ -885,6 +891,11 @@ export type Effect =
    * lost this way".
    */
   | { op: 'loseHalfLifeTarget'; target: EffectRef }
+  /**
+   * "Double target player's life total" (Beacon of Immortality): the player gains or loses the
+   * life that makes the new total twice the current one (CR 701.10d).
+   */
+  | { op: 'doubleLifeTotal'; target: EffectRef }
   | { op: 'tombBladeHit'; target: EffectRef }
   | { op: 'emptyLibraryCreatureOrLose' }
   | { op: 'exileResolvingSpell' }
@@ -1513,6 +1524,14 @@ export type Effect =
   /** `player`: "target player takes an extra turn" (Time Warp); absent, the controller. */
   | { op: 'takeExtraTurn'; player?: EffectRef }
   /**
+   * "At the beginning of that turn's end step, you lose the game" (Final Fortune): a delayed
+   * trigger bound to the extra turn the preceding `takeExtraTurn` in the same list created, not
+   * to whichever turn comes next.
+   */
+  | { op: 'loseAtExtraTurnEndStep' }
+  /** "You lose the game" (CR 104.3e), unless an effect says the player can't (Platinum Angel). */
+  | { op: 'loseGame' }
+  /**
    * Will of the council: "Starting with you, each player votes for A or B. If A gets more votes,
    * …. If B gets more votes or the vote is tied, …." (Plea for Power, CR 701.38). Each player
    * who has not lost votes once, in turn order starting with the controller (CR 701.38a); the
@@ -2049,6 +2068,8 @@ export type Effect =
        * the delayed ability resolves, it is a new object and the effect does nothing (CR 400.7).
        */
       sameObject?: true;
+      /** "your next upkeep": only the controller's own step fires it (`DelayedTrigger.player`). */
+      player?: 'you';
     }
   | { op: 'commandZoneToBattlefield'; target: EffectRef; entersHaste?: boolean }
   /**
@@ -2602,8 +2623,23 @@ export type ObjectTriggerWhen =
    * player (CR 120.3c), so this is its own event rather than a widening of the player event.
    */
   | 'dealsCombatDamageToPlayerOrPlaneswalker'
-  /** Source's own combat or noncombat damage to a player opposing its controller. */
+  /**
+   * Combat or noncombat damage the subject dealt to a player who is an opponent of the
+   * ABILITY's controller (Curiosity: "an opponent" is the Aura controller's opponent). One event
+   * per player dealt damage.
+   */
   | 'dealsDamageToOpponent'
+  /** "Whenever this creature deals damage to a player" (Goblin Lackey): any player, you included. */
+  | 'dealsDamageToPlayer'
+  /**
+   * "Whenever enchanted creature deals damage" (Spirit Link): any damage to any recipient, one
+   * event per damage event (CR 603.2c) carrying the total that source dealt in it: a combat
+   * damage step's simultaneous damage (CR 510.2), or one run of simultaneous noncombat damage
+   * (CR 120.3f).
+   */
+  | 'dealsDamage'
+  /** "Whenever equipped creature deals combat damage" (Umezawa's Jitte): `dealsDamage`, combat only. */
+  | 'dealsCombatDamage'
   | 'becomesTapped'
   /** "Whenever this Vehicle becomes crewed": a crew ability of it resolves (CR 702.122e). */
   | 'becomesCrewed'

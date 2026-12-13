@@ -20,7 +20,10 @@ type Helpers = {
  * combat damage to a player or planeswalker, counters that put the spell on the library, targeted
  * extra turns, every player's wheel, "discard two unless you discard an artifact", area fogs,
  * cycling triggers, "cycle or discard", crimes, "when you cast this spell", artifact types as
- * subjects, land mana riders, and "that many" counters).
+ * subjects, land mana riders, "that many" counters, "you win the game", counters on the
+ * enchanted creature, "that player sacrifices" at each upkeep, "deals damage" triggers, damage to an
+ * opponent of an Aura's controller, predefined tokens, an extra turn that ends in a loss, the Pact
+ * upkeep payment, and doubling a life total).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -623,6 +626,47 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await settled(page);
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Treasure')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Captain Lannery Storm').locator('.pt')).toHaveText('2/2');
+    },
+    'test-of-endurance-cast-then-win': async (page) => {
+      await startCast(page, 'Test of Endurance');
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      // It resolves, and at P1's next upkeep the win ends the game: the viewer moves on to its
+      // results page, so the log line for the resolution is gone by the time it is checked.
+      await passUntil(page, page.getByText(/Game Over: Winner P1/));
+    },
+    'test-of-endurance-below-fifty': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(logLine(page, /winner \(none\)/)).toBeVisible();
+      await expect(life(page, 'P1')).toHaveText('49');
+    },
+    'forced-adaptation-counter-each-upkeep': async (page) => {
+      await castAt(
+        page,
+        'Forced Adaptation',
+        ['P1', 'Scenario Bear'],
+        /Forced Adaptation[^]*resolves/,
+      );
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(bear.locator('.counters')).toContainText('+1/+1');
+    },
+    'forced-adaptation-not-on-opponents-upkeep': async (page) => {
+      await passUntil(page, gameOver(page));
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await expect(bear.locator('.counters')).toHaveCount(0);
+      await expect(bear.locator('.pt')).toHaveText('2/2');
+    },
+    'braids-cabal-minion-next-player-sacrifices': async (page) => {
+      await cast(page, 'Braids, Cabal Minion', /Braids, Cabal Minion[^]*resolves/);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rock'));
+      await expect(permanent(page, 'P2', 'Scenario Charm')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Braids, Cabal Minion')).toHaveCount(1);
+    },
+    'braids-cabal-minion-enchantments-are-safe': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Charm')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Charm')).toHaveCount(0);
     },
     'desolation-twin-countered-keeps-token': async (page) => {
       await startCast(page, 'Desolation Twin');
@@ -1685,6 +1729,111 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castAt(page, 'Deadly Alliance', ['P2', 'Scenario Bear'], /Deadly Alliance[^]*resolves/);
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
       await expect.poll(() => tappedCopies(page, 'P1', 'Swamp')).toBe(3);
+    },
+    'spirit-link-combat-gain': async (page) => {
+      await castAt(page, 'Spirit Link', ['P1', 'Scenario Bear'], /Spirit Link[^]*resolves/);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(logLines(page, /gains 2 life/)).toHaveCount(1);
+    },
+    'spirit-link-other-creature': async (page) => {
+      await attack(page, [['Scenario Wolf', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(logLines(page, /gains \d+ life/)).toHaveCount(0);
+    },
+    'curiosity-damage-to-opponent-draws': async (page) => {
+      await castAt(page, 'Curiosity', ['P1', 'Scenario Bear'], /Curiosity[^]*resolves/);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, logLine(page, /draws [^]*Curiosity|draws a card/));
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'curiosity-blocked-no-draw': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(logLines(page, /^draws/)).toHaveCount(0);
+    },
+    'true-ancestry-returns-and-clue': async (page) => {
+      await castChoosing(page, 'True Ancestry', ['Scenario Bear'], false);
+      await passStackUntil(page, logLine(page, /True Ancestry[^]*resolves/));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Clue')).toHaveCount(1);
+    },
+    'true-ancestry-clue-draws': async (page) => {
+      // An empty graveyard leaves the "up to one" target with nothing to choose.
+      await startCast(page, 'True Ancestry');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Clue'));
+      await activateOnly(page, 'Clue');
+      await passStackUntil(page, logLine(page, /draws/));
+      await expect(permanent(page, 'P1', 'Clue')).toHaveCount(0);
+    },
+    'final-fortune-loses-that-turn': async (page) => {
+      await startCast(page, 'Final Fortune');
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passUntil(page, gameOver(page));
+      await expect(
+        logLines(page, /will take an extra turn after this one \(Final Fortune\)/),
+      ).toHaveCount(1);
+      // The extra turn's end step: its delayed trigger takes P1 out of the game.
+      await expect(logLines(page, /^loses the game \(Delayed Trigger/)).toHaveCount(1);
+      await expect(logLines(page, /P1 is eliminated/)).toHaveCount(1);
+    },
+    'final-fortune-not-this-turn': async (page) => {
+      await startCast(page, 'Final Fortune');
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passUntil(page, gameOver(page));
+      await expect(logLines(page, /will take an extra turn after this one/)).toHaveCount(1);
+      await expect(logLines(page, /loses the game/)).toHaveCount(0);
+    },
+    'pact-of-negation-pays': async (page) => {
+      await startCast(page, 'Scenario Bear');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await counterOnStack(page, 'Pact of Negation', 'Scenario Bear');
+      const pay = page.getByRole('button', { name: /^Pay/ }).first();
+      await passUntil(page, pay);
+      await pay.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(logLines(page, /loses the game/)).toHaveCount(0);
+    },
+    'pact-of-negation-unpaid-loses': async (page) => {
+      await startCast(page, 'Scenario Bear');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      // Target the Bear on the stack. With nothing left to do, the run goes straight on to the
+      // next upkeep, so the graveyard is not checked: P1 leaves the game with every card.
+      const onStack = page.locator('.stack li', { hasText: 'Scenario Bear' });
+      await passUntil(page, onStack.first());
+      const pact = hand(page, 'Pact of Negation');
+      await passUntil(page, pact.and(actionable(page)));
+      await pact.click();
+      await expect(onStack.first()).toHaveClass(/targetable/);
+      await onStack.first().click();
+      await confirmButton(page).click();
+      await passUntil(page, gameOver(page));
+      await expect(logLines(page, /countered by Pact of Negation/)).toHaveCount(1);
+      await expect(logLines(page, /can't pay \{3\}\{U\}\{U\}/)).toHaveCount(1);
+      await expect(logLines(page, /^loses the game/)).toHaveCount(1);
+    },
+    'beacon-doubles-target': async (page) => {
+      await castAtSeat(page, 'Beacon of Immortality', 'P1');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Beacon of Immortality')).toHaveCount(0);
+    },
+    'beacon-only-target': async (page) => {
+      await castAtSeat(page, 'Beacon of Immortality', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '30' }));
+      await expect(life(page, 'P1')).toHaveText('40');
     },
     'deadly-alliance-no-party': async (page) => {
       await settled(page);

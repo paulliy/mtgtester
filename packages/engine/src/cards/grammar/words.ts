@@ -31,6 +31,7 @@ export const NUMBER_WORDS: Record<string, number> = {
   eighteen: 18,
   nineteen: 19,
   twenty: 20,
+  thirty: 30,
 };
 
 export function parseAmount(word: string): number | null {

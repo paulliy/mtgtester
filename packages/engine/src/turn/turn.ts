@@ -300,7 +300,9 @@ export function queueStepTriggers(
     // ability resolves), never an implicit step restriction: Arcane Denial's two draws both say
     // "at the beginning of the next turn's upkeep", so they fire together at the first upkeep
     // that comes around, whoever the active player is — not at each recipient's own upkeep.
-    const scoped = delayed.player === 'you' && delayed.controllerId !== apId;
+    const scoped =
+      (delayed.player === 'you' && delayed.controllerId !== apId) ||
+      (delayed.extraTurnId !== undefined && delayed.extraTurnId !== ctx.state.currentExtraTurnId);
     if (delayed.when === when && !scoped) {
       ctx.state.pendingTriggers.push({
         controllerId: delayed.controllerId,
