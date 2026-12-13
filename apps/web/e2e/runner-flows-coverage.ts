@@ -20,7 +20,8 @@ type Helpers = {
  * combat damage to a player or planeswalker, counters that put the spell on the library, targeted
  * extra turns, every player's wheel, "discard two unless you discard an artifact", area fogs,
  * cycling triggers, "cycle or discard", crimes, "when you cast this spell", artifact types as
- * subjects, land mana riders, and "that many" counters).
+ * subjects, land mana riders, "that many" counters, "you win the game", counters on the
+ * enchanted creature, and "that player sacrifices" at each upkeep).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -512,6 +513,47 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await settled(page);
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Treasure')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Captain Lannery Storm').locator('.pt')).toHaveText('2/2');
+    },
+    'test-of-endurance-cast-then-win': async (page) => {
+      await startCast(page, 'Test of Endurance');
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      // It resolves, and at P1's next upkeep the win ends the game: the viewer moves on to its
+      // results page, so the log line for the resolution is gone by the time it is checked.
+      await passUntil(page, page.getByText(/Game Over: Winner P1/));
+    },
+    'test-of-endurance-below-fifty': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(logLine(page, /winner \(none\)/)).toBeVisible();
+      await expect(life(page, 'P1')).toHaveText('49');
+    },
+    'forced-adaptation-counter-each-upkeep': async (page) => {
+      await castAt(
+        page,
+        'Forced Adaptation',
+        ['P1', 'Scenario Bear'],
+        /Forced Adaptation[^]*resolves/,
+      );
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(bear.locator('.counters')).toContainText('+1/+1');
+    },
+    'forced-adaptation-not-on-opponents-upkeep': async (page) => {
+      await passUntil(page, gameOver(page));
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await expect(bear.locator('.counters')).toHaveCount(0);
+      await expect(bear.locator('.pt')).toHaveText('2/2');
+    },
+    'braids-cabal-minion-next-player-sacrifices': async (page) => {
+      await cast(page, 'Braids, Cabal Minion', /Braids, Cabal Minion[^]*resolves/);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rock'));
+      await expect(permanent(page, 'P2', 'Scenario Charm')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Braids, Cabal Minion')).toHaveCount(1);
+    },
+    'braids-cabal-minion-enchantments-are-safe': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Charm')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Charm')).toHaveCount(0);
     },
     'desolation-twin-countered-keeps-token': async (page) => {
       await startCast(page, 'Desolation Twin');

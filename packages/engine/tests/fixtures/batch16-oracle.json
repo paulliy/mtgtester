@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "f11622c6f0f2a3d782c502b1bca2434facc79e665d122bcef39628fdddbb56bd",
+      "card": {
+        "oracleId": "cc3fcd26-c088-4335-9a35-0e11019e3d5b",
+        "scryfallId": "79b0e035-8716-469d-99ae-a530cd96ef09",
+        "name": "Revel in Riches",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature an opponent controls dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nAt the beginning of your upkeep, if you control ten or more Treasures, you win the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4cc37fa0df0e63a7d4d039b9699214e7e3feb92f13656a092a389bdb837405fb",
+      "card": {
+        "oracleId": "ef238ba8-acf0-4e62-9abd-5291886a32e8",
+        "scryfallId": "6750e203-1215-4203-b5b8-3f1b18940839",
+        "name": "Triskaidekaphile",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "You have no maximum hand size.\nAt the beginning of your upkeep, if you have exactly thirteen cards in your hand, you win the game.\n{3}{U}: Draw a card.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "feb0f47a6ddace70e066eec9b79c22b54867d81d4083c240b59d277e26b3aaff",
+      "card": {
+        "oracleId": "5ae3cbb9-9f0c-4077-ae7c-fba660d7fb4b",
+        "scryfallId": "039499c3-0b35-4e8e-b0c9-bdf0b4cd90d5",
+        "name": "Felidar Sovereign",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Beast"
+        ],
+        "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nAt the beginning of your upkeep, if you have 40 or more life, you win the game.",
+        "power": "4",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "27b842ed49b4ab9942f97e0792e306cfacc8dce6e2d467a7122c6a5cbdf14d5a",
+      "card": {
+        "oracleId": "b148578c-c0bf-4785-b97c-4b6f83028008",
+        "scryfallId": "ca7f4fd6-e268-4d15-bfbf-d9f0f95864fc",
+        "name": "Platinum Angel",
+        "manaCost": "{7}",
+        "cmc": 7,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nYou can't lose the game and your opponents can't win the game.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d3661b71c581dd443566bebfa70f90c5593f6519c06a6e82395a90fae88f8fe4",
+      "card": {
+        "oracleId": "71ae0fab-eb3e-4226-9fcc-29186f98a569",
+        "scryfallId": "54b65cca-7844-4d3e-9d7f-ed1f49f94425",
+        "name": "Knuckles the Echidna",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Echidna Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Echidna",
+          "Warrior"
+        ],
+        "oracleText": "Double strike, trample, haste\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nTreasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure Hunter",
+          "Treasure",
+          "Haste",
+          "Trample",
+          "Double strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cd9e1c44bfa8d2dd1ef81b6fea5e40fac5cbb1f9394b37b8494021751f732d9",
+      "card": {
+        "oracleId": "ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc",
+        "scryfallId": "76841945-8ff1-4c2d-895e-d1e2cf468cff",
+        "name": "Test of Endurance",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, if you have 50 or more life, you win the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0b2bcd967bdd0657dd8b36ac15df8e61d3625423941196d1f1c8201be5cb4fdb",
+      "card": {
+        "oracleId": "4080f7e3-06d3-4d3d-9929-4e826cb66713",
+        "scryfallId": "c9fdfebf-98e0-4718-bac3-6eee1cd0623d",
+        "name": "Herald of Eternal Dawn",
+        "manaCost": "{4}{W}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nYou can't lose the game and your opponents can't win the game.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d",
+      "card": {
+        "oracleId": "d85aa59b-c6aa-4b2f-885c-59d6e5e6e8b9",
+        "scryfallId": "27691efa-052d-4afe-b9ef-159858ca660f",
+        "name": "Braids, Cabal Minion",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Human Minion",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Minion"
+        ],
+        "oracleText": "At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of their choice.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5a04f4f5de91d101e02cfa6199eb97fac707667202e24e7dbe7c5d6a5ec33246",
+      "card": {
+        "oracleId": "412f57e8-76af-4636-bab0-e0940300ee2e",
+        "scryfallId": "cb3c0bc4-6f89-48e2-b525-5efcb091bc5e",
+        "name": "Ring of Valkas",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has haste. (It can attack and {T} no matter when it came under your control.)\nAt the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's red.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "289ea9993adeba6e37c3cbf21a372a8e64df12e3a690bcf959d4db5822d1389c",
+      "card": {
+        "oracleId": "7282f643-191b-41be-9f6f-82360c915d6d",
+        "scryfallId": "9f2b9f27-459c-4585-9051-b83ffe053a74",
+        "name": "Abyssal Persecutor",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Flying, trample\nYou can't win the game and your opponents can't lose the game.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e0d4d17d377b44f1c8cbe9d2ce225206046616a4188f84b57bea940e2d57697e",
+      "card": {
+        "oracleId": "645a4dee-a4e0-4850-a781-522aa718827f",
+        "scryfallId": "483e99fd-7e48-400d-9817-451089089e0c",
+        "name": "Glistening Oil",
+        "manaCost": "{B}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has infect.\nAt the beginning of your upkeep, put a -1/-1 counter on enchanted creature.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cee3f93ce99dff107202bc272cc4e29da891d2bffc8c0ae4f639798857ae0f71",
+      "card": {
+        "oracleId": "4548f379-2647-4446-9e56-e7ef0662793a",
+        "scryfallId": "a7c740a8-1bbc-4ec8-a72c-01aee9e48f3d",
+        "name": "Ring of Evos Isle",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "{2}: Equipped creature gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)\nAt the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's blue.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f9f5450cf60f7b831160251380d4cc7d9f71c2940d3aa5f28a73d1b7dca81a4",
+      "card": {
+        "oracleId": "61f68cf6-e083-4264-89b4-cc17749b2a8b",
+        "scryfallId": "886ef13a-4f9d-425b-a071-6366cdb637c8",
+        "name": "Ruthless Winnower",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Elf Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Rogue"
+        ],
+        "oracleText": "At the beginning of each player's upkeep, that player sacrifices a non-Elf creature of their choice.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed9871fbbf90577175cb4b5563a8949625034bf191d8d43ec00a62503441d367",
+      "card": {
+        "oracleId": "4af03564-1d1c-4582-9248-cfe9551bad30",
+        "scryfallId": "f2bde2d6-7c2a-4566-a45a-ccdbbed039b7",
+        "name": "Ghost Lantern // Bind Spirit",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever a creature you control dies, put a +1/+1 counter on equipped creature.\nEquip {1}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Bind Spirit",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Return target creature card from your graveyard to your hand. (Then exile this card. You may cast the artifact later from exile.)",
+          "manaCost": "{1}{B}",
+          "colors": [
+            "B"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "7640e4d5541463430d3ec3835721b1ef27752203742d51cfc78d037ff4956b4b",
+      "card": {
+        "oracleId": "1c859c97-74df-4360-baf8-0f79eae97c45",
+        "scryfallId": "246c6f63-59df-41a5-8c28-f43e1e89c25f",
+        "name": "Forced Adaptation",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "10461cef66e4ec6fc3a83facdcc50224b5b6137ff0cef52834e86509d3ce4af6",
+      "card": {
+        "oracleId": "d4344e5e-148b-4df9-88e4-ca91afcc32e0",
+        "scryfallId": "2082e04f-f972-424e-a724-7a5975215538",
+        "name": "Ring of Kalonia",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's green.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2bee56a31be4bbf35c3a33ed88e53a8c2f11d960a668ed793319744a932e9029",
+      "card": {
+        "oracleId": "f72e8ccb-a6fb-4161-bfa1-69c94cc5d49a",
+        "scryfallId": "fda91fbd-bf5b-46c4-bd96-037b507f3daa",
+        "name": "Ring of Thune",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has vigilance. (Attacking doesn't cause it to tap.)\nAt the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's white.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "917ceaac5d6d6bc3d816cca78c2160679d64f11fb53f2fede0c8934863d717cf",
+      "card": {
+        "oracleId": "eed2606b-9a27-4af3-8120-c45a1d6b5c00",
+        "scryfallId": "db6d9d28-3a05-4dfa-a322-36b4cc2697d4",
+        "name": "Predatory Hunger",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhenever an opponent casts a creature spell, put a +1/+1 counter on enchanted creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96027e7732c928a7bfb5f3b278b1fe1b4b8ff333d6cb668f5efbfeccaef391de",
+      "card": {
+        "oracleId": "dc9d1d0c-5310-460a-a3cd-1ff1f4f83c8f",
+        "scryfallId": "f1d9cfce-1507-4cdf-9d58-6ebaf44e72e3",
+        "name": "Mortal Combat",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, if twenty or more creature cards are in your graveyard, you win the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "41ae997aee2cf777ae28b7228f8e7b666384f67a98e6f7f2675c98231f07fab3",
+      "card": {
+        "oracleId": "66ca8a60-e028-4a5f-8177-860b888cb9d1",
+        "scryfallId": "e78e39ea-20be-4196-992c-7ed2cb8150c1",
+        "name": "Angel's Grace",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nYou can't lose the game this turn and your opponents can't win the game this turn. Until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Split second"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "515c7f45f829ed5355eb96febdde14a087589d9664a6af16b52d6b4eb4a927d2",
+      "card": {
+        "oracleId": "eec7d4f4-4141-49ed-8978-aefacc0a6609",
+        "scryfallId": "e2df3cb4-1658-450a-912a-df336706acdc",
+        "name": "Raven of Fell Omens",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Bird",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird"
+        ],
+        "oracleText": "Flying\nWhenever you commit a crime, each opponent loses 1 life and you gain 1 life. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a968a6b40b698d78552e6a7decbaa1da3634382d27f36587e8eecb5dd6bfd150",
+      "card": {
+        "oracleId": "3640c29b-1534-4952-b297-619ade948431",
+        "scryfallId": "32fd8b7c-baf3-4d3d-be6f-044a917b11a0",
+        "name": "Roaming Throne",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "Ward {2}\nAs this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nIf a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

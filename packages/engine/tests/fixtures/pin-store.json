@@ -100,6 +100,7 @@
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
     "Bottomless Pit": "3e70a3db7bc2437db19f3e7479ebb4eb3a3de4e96aed439d799fc53b2a858d93",
     "Braids, Arisen Nightmare": "dabca9c4b2522112d857cb7103573005d1735aabf628bcbaadc0858f2e7ef2b5",
+    "Braids, Cabal Minion": "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d",
     "Bramble Familiar // Fetch Quest": "8217032a57a5b897949603680b0ebc4da62c1c018f5155b2028cd9e893f6525c",
     "Brash Taunter": "811ca00fb845c5c1d6c5a9e1e67d6114c45a9af8f482ad5de6d04549f9dd130c",
     "Breena, the Demagogue": "1a3ea33cc0a417228dcd76cf55f55186215b4f741905684aaeeae17e74d16996",
@@ -278,6 +279,7 @@
     "Forbidden Alchemy": "765bb1b67d8a3ed38c8c7b6cc4aa271d7afd464c9859f4311e268bacce9b7dc8",
     "Forbidding Spirit": "a15c65a6ecf3766c5ab5a38ef6ed59680bbd503c8bb0098a1924f2cf7fe2e9fc",
     "Force of Negation": "b8a0dc17dcd160b416c672ab9e916b5615465e19a3d3a4a2bddcc23138561cf4",
+    "Forced Adaptation": "7640e4d5541463430d3ec3835721b1ef27752203742d51cfc78d037ff4956b4b",
     "Forge of Heroes": "b3c938ef77cde5231aae8b1bdd9f449aac40013646206f61171c16679c2885c5",
     "Forgotten Ancient": "4024f52e734af98755f7494ab043fed6e9a7e9288ffb2fa538b8e0735ddb7d86",
     "Forum Filibuster": "0ba03edb28796d0bf9c9db05a772b35e3a219d24ff8a81648d9a440a2fd35cb2",
@@ -700,6 +702,7 @@
     "Termagant Swarm": "2829e911d3cca5c61f052c91a5c54dd735966def532f610e3ae9744289c9364f",
     "Territorial Aetherkite": "3106859a80bb17a69b816832c0e8eb6d49655fb09979542f8aee58130180f893",
     "Tervigon": "84704e8fdf7cbca46a9efa7980ee3ec4632fd5b792fccf6b7a43571df373b64f",
+    "Test of Endurance": "2cd9e1c44bfa8d2dd1ef81b6fea5e40fac5cbb1f9394b37b8494021751f732d9",
     "Tethermage's Advantage": "36b77da298d6fcb670df886fd7daa9afcdde766eb1054ead7e28d8606bf8aa8e",
     "Teyo, Geometric Tactician": "c6459f9ac45f2d5ad423b289921a8f98cc6ca5336aaf4fdd57ed8d564de23ade",
     "Thalia, Heretic Cathar": "aabd854909cb6050bae7ef08b311b71829d7c541c343d86cac1f8fc6e0ff947a",
@@ -5680,6 +5683,34 @@
       ],
       "subtypes": [],
       "oracleText": "Take an extra turn after this one.\nIf Nexus of Fate would be put into a graveyard from anywhere, reveal Nexus of Fate and shuffle it into its owner's library instead.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "2cd9e1c44bfa8d2dd1ef81b6fea5e40fac5cbb1f9394b37b8494021751f732d9": {
+      "oracleId": "ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc",
+      "scryfallId": "76841945-8ff1-4c2d-895e-d1e2cf468cff",
+      "name": "Test of Endurance",
+      "manaCost": "{2}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of your upkeep, if you have 50 or more life, you win the game.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -10983,6 +11014,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d": {
+      "oracleId": "d85aa59b-c6aa-4b2f-885c-59d6e5e6e8b9",
+      "scryfallId": "27691efa-052d-4afe-b9ef-159858ca660f",
+      "name": "Braids, Cabal Minion",
+      "manaCost": "{2}{B}{B}",
+      "cmc": 4,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Legendary Creature — Human Minion",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Minion"
+      ],
+      "oracleText": "At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of their choice.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "62f5a964ae8ac62e5f3f9ee30f5c4ca887a1b438d1af4bcf43ae256998350143": {
       "oracleId": "499a4715-6776-461b-bee4-22ed172d455e",
       "scryfallId": "3bb17913-fe4d-4acd-9b75-71f5a90f898b",
@@ -12517,6 +12581,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "7640e4d5541463430d3ec3835721b1ef27752203742d51cfc78d037ff4956b4b": {
+      "oracleId": "1c859c97-74df-4360-baf8-0f79eae97c45",
+      "scryfallId": "246c6f63-59df-41a5-8c28-f43e1e89c25f",
+      "name": "Forced Adaptation",
+      "manaCost": "{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

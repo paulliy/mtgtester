@@ -336,6 +336,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'manaActivationRider',
   'minBlockers',
   'noMaximumHandSize',
+  'gameOutcomeRestriction',
   'opponentNonHandSpellCostIncrease',
   'opponentsAttackWithAll',
   'playFromZone',

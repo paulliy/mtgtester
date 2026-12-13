@@ -1795,9 +1795,56 @@ export function hasNoMaximumHandSize(ctx: GameContext, playerId: PlayerId): bool
   );
 }
 /** Does an active `cantCastSpells` rule static currently forbid `playerId` from casting? */
-/** "You can't lose the game this turn" (Angel's Grace) overrides every loss (CR 104.3a, 704.5). */
+/**
+ * "You can't lose the game" overrides every loss (CR 104.3a, 704.5): Angel's Grace this turn,
+ * a "you can't lose the game" static its controller has (Platinum Angel), or an opponent's
+ * "your opponents can't lose the game" (Abyssal Persecutor).
+ */
 export function playerCantLose(ctx: GameContext, playerId: PlayerId): boolean {
-  return ctx.state.cantLoseTurn?.[playerId] === ctx.state.turnNumber;
+  if (ctx.state.cantLoseTurn?.[playerId] === ctx.state.turnNumber) return true;
+  return gameOutcomeRestricted(ctx, playerId, 'lose');
+}
+
+/**
+ * "Can't win the game" (CR 104.3a): an opponent's Angel's Grace this turn ("your opponents can't
+ * win the game this turn"), an opponent's "your opponents can't win the game" (Platinum Angel),
+ * or the player's own "you can't win the game" (Abyssal Persecutor). Being the last player left
+ * still wins (CR 104.2a); this only stops effects that say a player wins.
+ */
+export function playerCantWin(ctx: GameContext, playerId: PlayerId): boolean {
+  if (
+    opponentsOf(ctx, playerId).some(
+      (opponent) => ctx.state.cantLoseTurn?.[opponent.id] === ctx.state.turnNumber,
+    )
+  )
+    return true;
+  return gameOutcomeRestricted(ctx, playerId, 'win');
+}
+
+function gameOutcomeRestricted(
+  ctx: GameContext,
+  playerId: PlayerId,
+  cant: 'win' | 'lose',
+): boolean {
+  if (ctx.state.battlefield.length === 0) return false;
+  // State-based actions are simultaneous (CR 704.3): a player who loses in this same check still
+  // controls their permanents until they leave the game, so their opponents keep the protection
+  // for that check. Only a player who has already left is no one's opponent.
+  const opponentIds = new Set(
+    ctx.state.players
+      .filter(
+        (player) => player.id !== playerId && !ctx.state.eliminatedPlayers.includes(player.id),
+      )
+      .map((player) => player.id),
+  );
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'gameOutcomeRestriction' &&
+      entry.static.cant === cant &&
+      (entry.static.who === 'you'
+        ? entry.controllerId === playerId
+        : opponentIds.has(entry.controllerId)),
+  );
 }
 
 /**

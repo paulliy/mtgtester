@@ -1621,6 +1621,29 @@ function parseEffectSentenceUntraced(
       return [{ op: 'sacrificeTargetPlayerCreature', target }];
     }
   }
+  // "that player sacrifices an artifact, creature, or land of their choice" (Braids, Cabal
+  // Minion) / "… a non-Elf creature of their choice" (Ruthless Winnower): the trigger's event
+  // player chooses one matching permanent they control.
+  {
+    const m = s.match(/^that player sacrifices an? (.+?) of their choice$/);
+    if (m !== null && m[1] !== 'creature' && opts.eventPlayer === true && !opts.lastPlayerTarget) {
+      const types = (m[1] as string).split(/, or |, | or /);
+      const typeList =
+        types.length > 1 &&
+        types.every((word) =>
+          /^(artifact|creature|enchantment|land|planeswalker|battle)$/.test(word),
+        )
+          ? anyOf(
+              ...types.map((word) =>
+                ofType(((word[0] as string).toUpperCase() + word.slice(1)) as 'Creature'),
+              ),
+            )
+          : null;
+      const filter = typeList ?? parseMassSubject(m[1] as string, card);
+      if (filter !== null)
+        return [{ op: 'sacrificeTargetPlayerCreature', target: 'eventPlayer', filter }];
+    }
+  }
   {
     const sacrifice = s.match(/^each opponent sacrifices an? (.+?)(?: of their choice)?$/);
     // "each opponent sacrifices a nonland permanent of their choice" (Shard of the Void Dragon).
@@ -2043,6 +2066,8 @@ function parseEffectSentenceUntraced(
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return [{ op: 'gainLife', amount: constant(n) }];
   }
+  // "You win the game" (CR 104.2b).
+  if (s === 'you win the game' || s === 'win the game') return [{ op: 'winGame' }];
   // "Investigate" (CR 701.36a): create a Clue token.
   if (s === 'investigate') return [{ op: 'createToken', spec: CLUE, count: constant(1) }];
   // "Each opponent discards a card" / "each player discards two cards": each chooses (CR 701.9).
@@ -3509,6 +3534,40 @@ function parseEffectSentenceUntraced(
           op: 'transferCountersFromSource',
           target: alloc(parsed.kind, parsed.filter, parsed.controller),
           counter: m[1] as string,
+        },
+      ];
+    }
+  }
+  // "put a +1/+1 counter on enchanted creature" (Forced Adaptation) / "... on equipped creature
+  // if it's red" (Ring of Valkas): the object this source is attached to, untargeted; a color
+  // condition is checked on that creature as the ability resolves.
+  {
+    const m = s.match(
+      /^put (that many|\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on (?:enchanted|equipped) creature(?: if it's (white|blue|black|red|green))?$/,
+    );
+    if (m) {
+      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
+      if (count === null) return null;
+      const put: Effect = {
+        op: 'putCounters',
+        target: 'attachedToSource',
+        counter: m[2] as string,
+        count,
+      };
+      if (m[3] === undefined) return [put];
+      const color = COLOR_WORDS[m[3] as string] as Color;
+      return [
+        {
+          op: 'conditionalEffect',
+          condition: {
+            kind: 'countPermanents',
+            selector: allOf({ kind: 'attachedToSource' }, ofColor(color)),
+            scope: 'all',
+            cmp: '>=',
+            n: 1,
+          },
+          then: [put],
+          else: [],
         },
       ];
     }

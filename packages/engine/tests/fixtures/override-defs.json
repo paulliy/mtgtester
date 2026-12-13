@@ -13042,42 +13042,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2af22962-8f66-4868-a175-ad5d7f4c9d58",
-    "name": "Sadistic Glee",
-    "handledLines": [
-      "Whenever a creature dies, put a +1/+1 counter on enchanted creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature dies, put a +1/+1 counter on enchanted creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "attachedToSource"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2b62543f-a475-457a-a96b-b5d070383d3c",
     "name": "Goldvein Hydra",
     "handledLines": [
@@ -133841,42 +133805,6 @@
           "trigger": {
             "player": "you",
             "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sadistic-glee",
-    "name": "Sadistic Glee",
-    "handledLines": [
-      "Whenever a creature dies, put a +1/+1 counter on enchanted creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature dies, put a +1/+1 counter on enchanted creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "attachedToSource"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "when": "dies"
           }
         }
       ]

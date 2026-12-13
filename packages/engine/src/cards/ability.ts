@@ -682,6 +682,8 @@ export type Effect =
    * emblem and lives on no permanent, so it survives its source leaving the battlefield.
    */
   | { op: 'noMaximumHandSizeForRestOfGame' }
+  /** "You win the game" (CR 104.2b): the controller wins unless an effect says they can't. */
+  | { op: 'winGame' }
   /**
    * "Roll a d20" (CR 706). Its controller rolls a die with `sides` faces; the result is public and
    * is recorded in the resolution's scope as `dieRolled`, which later effects of the same ability
@@ -776,7 +778,11 @@ export type Effect =
   | { op: 'chooseNewTargets'; target: EffectRef }
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */
   | { op: 'exileGraveyardEventCard' }
-  | { op: 'sacrificeTargetPlayerCreature'; target: EffectRef }
+  /**
+   * "Target player sacrifices a creature of their choice"; `filter` replaces "creature" ("that
+   * player sacrifices an artifact, creature, or land of their choice", Braids, Cabal Minion).
+   */
+  | { op: 'sacrificeTargetPlayerCreature'; target: EffectRef; filter?: Selector }
   | { op: 'eachPlayerKeepsCreatureWithVow' }
   | { op: 'separatePermanentsIntoPilesThenSacrifice'; target: EffectRef }
   /**

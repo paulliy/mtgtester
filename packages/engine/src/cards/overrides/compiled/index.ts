@@ -57376,44 +57376,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2af22962-8f66-4868-a175-ad5d7f4c9d58',
-    name: 'Sadistic Glee',
-    handledLines: ['Whenever a creature dies, put a +1/+1 counter on enchanted creature.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'type',
-                value: 'Creature',
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 'attachedToSource',
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description: 'Whenever a creature dies, put a +1/+1 counter on enchanted creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '48bc0efb3c3beab75efbbb8baef8fe0ba03008eef415ce1ad6f251b4c92d80c6',
-    behaviorSha256: '3ec0097e65181f5b516f20373ee36463b95368c1f104ad4f5e12ee1f02c41ef4',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '851be993-35d7-4566-96a0-3fe84d17979e',
     name: 'Sanguine Sacrament',
     handledLines: ["You gain twice X life. Put ~ on the bottom of its owner's library."],

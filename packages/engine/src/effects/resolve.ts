@@ -191,6 +191,7 @@ import {
   resolveDynamicAmount,
   resolveDynamicUnits,
   playerCantLose,
+  playerCantWin,
   sagaFinalChapter,
 } from '../state/queries';
 import type {
@@ -2486,6 +2487,18 @@ function* executeAbilityEffects(
         permanent.cardId === source.cardId &&
         (source.id === undefined || permanent.id === movedReferent(source.id)),
     );
+  // The permanent this source is attached to, or was as it last existed when the source has
+  // left: "put a +1/+1 counter on enchanted creature" with the Aura destroyed in response still
+  // puts it on that creature (Forced Adaptation ruling, CR 608.2h). Null once that one is gone.
+  const attachedHostId = (): ObjectId | null => {
+    const attachment = sourcePermanent();
+    const hostId =
+      attachment !== undefined
+        ? attachment.attachedTo
+        : (source.lastKnownFacts?.attachedToObjectId ?? null);
+    if (hostId === null) return null;
+    return findPermanent(ctx, hostId as ObjectId)?.id ?? null;
+  };
 
   /**
    * The chosen permanents of a variable-count slot that are still legal targets, all decided
@@ -2543,11 +2556,7 @@ function* executeAbilityEffects(
         throw new Error(`engine bug: ${source.name} used event player without a binding`);
       return scope.eventPlayerId as unknown as ObjectId;
     }
-    if (r === 'attachedToSource') {
-      const attachment = sourcePermanent();
-      if (attachment === undefined || attachment.attachedTo === null) return null;
-      return findPermanent(ctx, attachment.attachedTo)?.id ?? null;
-    }
+    if (r === 'attachedToSource') return attachedHostId();
     if (r === 'triggerObject') {
       if (triggerObjectCardId === undefined) {
         throw new Error(`engine bug: ${source.name} used 'triggerObject' with no trigger object`);
@@ -4226,14 +4235,18 @@ function* executeAbilityEffects(
       case 'sacrificeTargetPlayerCreature': {
         const player = ctx.state.players.find((player) => player.id === ref(effect.target));
         if (player === undefined || player.hasLost) break;
+        const filter = effect.filter;
         const creatures = ctx.state.battlefield.filter(
           (permanent) =>
             permanent.controllerId === player.id &&
-            computeCharacteristics(ctx, permanent).types.includes('Creature'),
+            (filter === undefined
+              ? computeCharacteristics(ctx, permanent).types.includes('Creature')
+              : matchesSelector(ctx, permanent, filter, source)),
         );
         const chosen = yield* chooseCard(ctx, {
           player: player.id,
-          prompt: 'Sacrifice a creature.',
+          prompt:
+            filter === undefined ? 'Sacrifice a creature.' : 'Choose a permanent to sacrifice.',
           cards: creatures,
           type: 'sacrifice',
           verb: 'Sacrifice',
@@ -9569,11 +9582,15 @@ function* executeAbilityEffects(
           checkTargetCardId !== null && checkTargetCardId !== undefined
             ? checkTargetCardId
             : triggerObjectCardId;
+        // "if it's red" about the equipped creature (Ring of Valkas) reads `attachedToSource`.
+        const hostId = attachedHostId();
+        const attachedToCardId = hostId === null ? undefined : findPermanent(ctx, hostId)?.cardId;
         const conditionSource = {
           ...scope,
           cardId: source.cardId,
           controllerId: source.controllerId,
           ...(source.id === undefined ? {} : { objectId: source.id }),
+          ...(attachedToCardId === undefined ? {} : { attachedToCardId }),
           ...(effect.checkTarget === undefined
             ? {}
             : {
@@ -10890,6 +10907,9 @@ function* executeAbilityEffects(
         yield* searchLibraryAnyNumber(ctx, source, controller, effect);
         break;
       }
+      case 'winGame':
+        winTheGame(ctx, controller, source);
+        break;
       case 'noMaximumHandSizeForRestOfGame':
         // A rule change for the rest of the game (CR 402.2): it outlives its source.
         controller.noMaximumHandSizeForRestOfGame = true;
@@ -13508,11 +13528,16 @@ const COLOR_NAMES: ReadonlyArray<readonly [Color, string]> = [
  * "You win the game" (CR 104.2b). Without the limited range of influence option (CR 104.3h,
  * which Commander does not use), a player winning ends the game, so every other player still
  * in it loses together; the next state-based check eliminates them and ends the game with
- * `winner` as the survivor. A "can't lose the game" effect does not stop it: that effect stops
- * losing, and the game has a winner. No modeled card says "your opponents can't win the game".
+ * `winner` as the survivor. An effect that says the winner can't win (Platinum Angel's "your
+ * opponents can't win the game", Abyssal Persecutor's "you can't win the game", Angel's Grace)
+ * stops it entirely (CR 104.3a); nothing happens.
  */
 function winTheGame(ctx: GameContext, winner: EnginePlayerState, source: EffectSource): void {
   if (winner.hasLost) return;
+  if (playerCantWin(ctx, winner.id)) {
+    debug(ctx, 'effect', `${source.name}: ${winner.id} can't win the game`);
+    return;
+  }
   emit(ctx, 'winGame', { player: winner.id, source: source.name }, winner.id);
   for (const player of ctx.state.players) {
     if (player.id === winner.id || player.hasLost) continue;

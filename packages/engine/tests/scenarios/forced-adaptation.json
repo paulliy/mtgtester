@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Forced Adaptation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "forced-adaptation-counter-each-upkeep",
+      "title": "Forced Adaptation: cast it on a creature; at your upkeep it gets a +1/+1 counter",
+      "clauses": [2],
+      "instructions": ["Cast Forced Adaptation on Scenario Bear, then pass to your next upkeep."],
+      "expectedOutcome": "At the beginning of your upkeep Scenario Bear gets a +1/+1 counter and is 3/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Forced Adaptation"],
+          "battlefield": ["Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Forced Adaptation/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "forced-adaptation-not-on-opponents-upkeep",
+      "title": "Forced Adaptation: the next player's upkeep adds no counter",
+      "clauses": [2],
+      "instructions": [
+        "With Forced Adaptation on Scenario Bear, pass to the next player's upkeep."
+      ],
+      "expectedOutcome": "It is not your upkeep, so Scenario Bear stays 2/2 with no counters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Forced Adaptation",
+              "attachedTo": { "player": "P1", "card": "Scenario Bear" }
+            }
+          ]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}
