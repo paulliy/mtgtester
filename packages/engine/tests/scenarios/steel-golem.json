@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Steel Golem",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "steel-golem-noncreature-allowed",
+      "title": "Steel Golem: you can still cast noncreature spells",
+      "clauses": [1],
+      "instructions": ["With Steel Golem out, cast Scenario Study."],
+      "expectedOutcome": "Scenario Study resolves and you draw a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study", "Scenario Bear"],
+          "battlefield": ["Forest", "Forest", "Steel Golem"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Study/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "graveyard", "has": ["Scenario Study"] } },
+        { "event": { "type": "draw", "count": 1 } }
+      ]
+    },
+    {
+      "id": "steel-golem-no-creature-spells",
+      "title": "Steel Golem: you can't cast creature spells",
+      "clauses": [1],
+      "instructions": ["With Steel Golem out, try to cast Scenario Bear."],
+      "expectedOutcome": "Scenario Bear can't be cast and stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Forest", "Forest", "Steel Golem"]
+        }
+      },
+      "script": [],
+      "expect": [{ "zone": { "player": "P1", "zone": "hand", "has": ["Scenario Bear"] } }]
+    }
+  ]
+}

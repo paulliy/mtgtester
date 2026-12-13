@@ -2190,6 +2190,12 @@ export type Effect =
   | { op: 'doublePlayerCounters' }
   /** `players: 'each'`: every player at once (Timetwister); absent, the controller. */
   | { op: 'shuffleHandGraveyardIntoLibrary'; players?: 'each' }
+  /**
+   * "Target player shuffles their graveyard into their library" (Clear the Mind, Learn from the
+   * Past); absent `player`, the controller ("shuffle your graveyard into your library"). The
+   * cards go to the library, then it is shuffled (CR 701.20a), even when the graveyard is empty.
+   */
+  | { op: 'shuffleGraveyardIntoLibrary'; player?: EffectRef }
   | { op: 'chaosWarp'; target: EffectRef }
   | { op: 'manifestTop'; player: 'you' | 'eventPlayer' }
   | { op: 'manifestTopForTargetController'; target: EffectRef }

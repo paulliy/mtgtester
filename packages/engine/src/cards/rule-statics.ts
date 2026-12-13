@@ -22,6 +22,19 @@ export type RuleStatic =
   /** "~ can't be the target of abilities your opponents control" (Shanna, CR 115.1). */
   | { kind: 'cantBeTargetedByOpponentAbilities' }
   | { kind: 'cantAttackOwner' }
+  /**
+   * "You control enchanted creature" (Control Magic, Mind Control, Treachery; "enchanted
+   * permanent", Confiscate): a layer 2 control-changing effect from a static ability (CR 613.1b,
+   * 611.3a). It applies to whatever the source is attached to, for as long as it is, and the
+   * source's current controller gets that permanent. Its timestamp is the source's (CR 613.7a),
+   * so a later control effect beats it and an earlier one loses to it.
+   */
+  | { kind: 'controlsAttached' }
+  /**
+   * "You have hexproof" (Aegis of the Gods, Teyo): its controller can't be the target of spells or
+   * abilities their opponents control (CR 702.11b, 702.11d).
+   */
+  | { kind: 'controllerHexproof' }
   | { kind: 'opponentNonHandSpellCostIncrease'; amount: number }
   /**
    * "Noncreature spells cost {1} more to cast" (Thalia), "Spells your opponents cast cost {1} more
@@ -142,12 +155,18 @@ export type RuleStatic =
    * leaves before the spell resolves.
    */
   | { kind: 'cantBeCountered'; filter?: Selector }
-  /** "Your opponents can't cast spells during your turn" (Dragonlord Dromoka). */
+  /**
+   * "Your opponents can't cast spells during your turn" (Dragonlord Dromoka). `who: 'you'` binds
+   * only the source's controller ("You can't cast creature spells", Steel Golem), and
+   * `creatureSpellsOnly` limits it to creature spells, read from the spell's own types as it is
+   * cast.
+   */
   | {
       kind: 'cantCastSpells';
-      who: 'opponents' | 'all';
+      who: 'opponents' | 'all' | 'you';
       yourTurnOnly: boolean;
       duringCombatOnly?: boolean;
+      creatureSpellsOnly?: true;
     }
   /** Each player's own cast tally applies, including spells cast before the source entered. */
   | { kind: 'spellCastLimit'; category: 'any' | 'noncreature'; limit: number }

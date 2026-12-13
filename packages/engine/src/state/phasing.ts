@@ -1,6 +1,11 @@
 import type { PlayerId } from '@mtg/shared';
 import { emit } from '../log/log';
-import { createPreparedCopy, expireSourceControlEffects, retainAttackDefender } from './objects';
+import {
+  applyAttachedControl,
+  createPreparedCopy,
+  expireSourceControlEffects,
+  retainAttackDefender,
+} from './objects';
 import type { GameContext } from './types';
 
 /** Player shields expire as that player's next turn begins, before its untap step. */
@@ -112,6 +117,9 @@ export function phaseInAtUntap(ctx: GameContext, playerId: PlayerId): void {
   // (CR 722.3c).
   for (const { permanent } of due)
     if (permanent.prepared === true) createPreparedCopy(ctx, permanent);
+  // A phased-in Aura's control effect applies at once (CR 502.1 before 502.3): the untap that
+  // follows reads the host under its new controller (Control Magic phased out alone).
+  if (due.length > 0) applyAttachedControl(ctx);
   if (due.length > 0)
     emit(ctx, 'phaseIn', {
       player: playerId,

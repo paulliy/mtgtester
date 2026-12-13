@@ -103,6 +103,7 @@ import {
   manaValueAtLeast,
   manaValueAtMost,
   powerAtLeast,
+  selectorIsEventOnlyInLayer,
   withKeyword,
 } from './selector';
 import type { Value } from './value';
@@ -1476,7 +1477,20 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
  * unrecognized. One line can yield several effects: "Other Elves you control get +1/+1 and
  * have haste" is one layer-7d effect and one layer-6 effect over the same subject.
  */
+/**
+ * A permanent-shaped static line. A reading whose affected set depends on what another effect in
+ * the same or a later layer decides ("creatures you control with first strike have double strike",
+ * Kwende: a layer 6 grant gated on layer 6 keywords) needs dependency ordering (CR 613.8) the layer
+ * engine does not do, so it stays unrecognized.
+ */
 function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
+  const effects = parseStaticLineShapes(lower, card);
+  if (effects?.some((effect) => selectorIsEventOnlyInLayer(effect.affects, effect.op.layer)))
+    return null;
+  return effects;
+}
+
+function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   if (lower === "~ can't be blocked") {
     return [{ affects: SELF, op: { layer: 6, setCantBeBlocked: true } }];
   }
@@ -2423,6 +2437,9 @@ function parseTappedTargetNoun(noun: string, card: OracleCard): Selector | null 
 }
 
 function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | null {
+  // "You control enchanted creature." (Control Magic) / "enchanted permanent" (Confiscate).
+  if (lower === 'you control enchanted creature' || lower === 'you control enchanted permanent')
+    return [{ kind: 'controlsAttached' }];
   {
     const parsed =
       parseCastAsThoughFlash(lower, card) ??
@@ -2777,6 +2794,11 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       return [{ kind: 'cantBeCountered', ...(filter !== ANY_SPELL ? { filter } : {}) }];
     }
   }
+  // "You have hexproof" (Aegis of the Gods, Teyo, the Shieldmage), CR 702.11b.
+  if (lower === 'you have hexproof') return [{ kind: 'controllerHexproof' }];
+  // "You can't cast creature spells" (Steel Golem, Grid Monitor).
+  if (lower === "you can't cast creature spells")
+    return [{ kind: 'cantCastSpells', who: 'you', yourTurnOnly: false, creatureSpellsOnly: true }];
   // Basandra, Battle Seraph. "PLAYERS" — its own controller included, unlike Marisi's
   // opponents-only wording immediately below.
   if (

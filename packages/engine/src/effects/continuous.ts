@@ -44,7 +44,7 @@ import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selec
 import {
   gameStateReadCount,
   selectMatches,
-  selectorIsEventOnly,
+  selectorIsEventOnlyInLayer,
   tapReadCount,
 } from '../cards/selector';
 import { CREATURE_TYPES } from '../cards/creature-types';
@@ -224,7 +224,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
       // one 7d effect able to change another's, reinstating the dependency analysis `applyGroup`
       // deliberately skips for 7d. Event-only selectors are legal in triggers and conditions
       // (see `cards/selector.ts`), so this is a modeling error, not an unmodeled card.
-      if (selectorIsEventOnly(s.affects)) {
+      if (selectorIsEventOnlyInLayer(s.affects, s.op.layer)) {
         throw new Error(
           `engine bug: ${def.name} has a static effect whose selector reads power or keywords — event-only selectors cannot be a continuous effect's affected set`,
         );
@@ -629,6 +629,7 @@ export function candidateOf(
     // The player attacked itself: null when it attacks a planeswalker, so "attacking you / an
     // opponent / that player" selectors don't match an attack on their planeswalker.
     attackedThisTurn: perm.attackedThisTurn === true,
+    dealtDamageThisTurn: perm.dealtDamageTurn === ctx.state.turnNumber,
     controlledSinceTurnStart: !perm.summoningSick,
     attackingDefenderId: perm.attackingPlaneswalker === null ? perm.attacking : null,
     ...(defendingPlayer === undefined ? {} : { attackingDefendingPlayerId: defendingPlayer }),

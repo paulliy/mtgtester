@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "You Are Already Dead",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Spark",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Spark deals 1 damage to target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "you-are-already-dead-damaged-creature",
+      "title": "You Are Already Dead: destroy a creature that was dealt damage this turn, then draw",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Spark on P2's Scenario Ogre (it survives with 1 damage).",
+        "Cast You Are Already Dead on the Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre is destroyed and you draw a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Spark", "You Are Already Dead"],
+          "battlefield": ["Mountain", "Swamp"]
+        },
+        "P2": { "battlefield": ["Scenario Ogre"] }
+      },
+      "script": [
+        { "player": "P1", "choose": "/^Cast Scenario Spark/", "targets": ["Scenario Ogre"] },
+        { "player": "P1", "choose": "/^Cast You Are Already Dead/", "targets": ["Scenario Ogre"] }
+      ],
+      "expect": [
+        { "zone": { "player": "P2", "zone": "graveyard", "has": ["Scenario Ogre"] } },
+        { "event": { "type": "draw", "count": 1 } }
+      ]
+    },
+    {
+      "id": "you-are-already-dead-needs-damage",
+      "title": "You Are Already Dead: an undamaged creature can't be targeted",
+      "clauses": [1],
+      "instructions": [
+        "Look at You Are Already Dead with only an undamaged Scenario Ogre on the battlefield."
+      ],
+      "expectedOutcome": "It can't be cast: there is no legal target, and the Ogre stays.",
+      "seats": {
+        "P1": {
+          "hand": ["You Are Already Dead"],
+          "battlefield": ["Swamp"]
+        },
+        "P2": { "battlefield": ["Scenario Ogre"] }
+      },
+      "script": [],
+      "expect": [{ "zone": { "player": "P2", "zone": "battlefield", "has": ["Scenario Ogre"] } }]
+    }
+  ]
+}

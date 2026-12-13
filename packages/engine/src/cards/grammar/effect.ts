@@ -2213,6 +2213,12 @@ function parseEffectSentenceUntraced(
           ]
         : [{ op: 'shuffleHandGraveyardIntoLibrary' }, { op: 'draw', count: constant(n) }];
   }
+  // "Target player shuffles their graveyard into their library" (Clear the Mind) and "shuffle your
+  // graveyard into your library" (Feldon's Cane).
+  if (s === 'target player shuffles their graveyard into their library')
+    return [{ op: 'shuffleGraveyardIntoLibrary', player: alloc('player') }];
+  if (s === 'shuffle your graveyard into your library')
+    return [{ op: 'shuffleGraveyardIntoLibrary' }];
   if (s === 'target player takes an extra turn after this one')
     return [{ op: 'takeExtraTurn', player: alloc('player') }];
   // "Each player draws a card" (Faerie Mastermind) / "each opponent draws two cards".

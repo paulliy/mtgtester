@@ -25792,6 +25792,165 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "cd0d7141-46d2-4aa3-bc77-6b3b4513803e": {
+      "name": "Control Magic",
+      "oracleSha256": "f0e7711fb61915d2e652e71b5504177acc5667652bb4b54a236ecb5f82998994",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Aura spell, enchant creature target"],
+          "engineTestIds": ["cards/control-magic.test.ts::control-magic-steals-creature"],
+          "viewerScenarioIds": ["control-magic-steals-creature"]
+        },
+        {
+          "oracleText": "You control enchanted creature.",
+          "implementation": [
+            "interpreter: controlsAttached rule static; SBA-time sync to a whileAttachedSource control change with the Aura timestamp (CR 613.1b, 613.7a)"
+          ],
+          "engineTestIds": [
+            "cards/control-magic.test.ts::control-magic-steals-creature",
+            "cards/control-magic.test.ts::control-magic-ends-when-aura-leaves",
+            "batch19.test.ts::batch19-later-steal-wins-then-reverts",
+            "batch19.test.ts::batch19-moves-with-attachment"
+          ],
+          "viewerScenarioIds": [
+            "control-magic-steals-creature",
+            "control-magic-ends-when-aura-leaves"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "270d14b2-07bc-46bc-918f-658102265ccf": {
+      "name": "Empyrean Eagle",
+      "oracleSha256": "6346bc95e4b797bbb977dcd0ace7b0e73f031f74bbd9e002c9ab0fec48c6e2e2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying keyword"],
+          "engineTestIds": ["cards/empyrean-eagle.test.ts::empyrean-eagle-pumps-fliers"],
+          "viewerScenarioIds": ["empyrean-eagle-pumps-fliers"]
+        },
+        {
+          "oracleText": "Other creatures you control with flying get +1/+1.",
+          "implementation": [
+            "interpreter: layer 7c +1/+1 to other creatures you control with flying (hasKeyword read from computed layer 6 abilities)"
+          ],
+          "engineTestIds": [
+            "cards/empyrean-eagle.test.ts::empyrean-eagle-pumps-fliers",
+            "cards/empyrean-eagle.test.ts::empyrean-eagle-granted-flying-counts",
+            "batch19.test.ts::batch19-flying-anthem"
+          ],
+          "viewerScenarioIds": [
+            "empyrean-eagle-pumps-fliers",
+            "empyrean-eagle-granted-flying-counts"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c1157d79-38ea-4a88-b346-7b12614ff78a": {
+      "name": "You Are Already Dead",
+      "oracleSha256": "e731f91b59be23581756cc45ff9a88682a5f4991ceb96091524d970b3c6b3720",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target creature that was dealt damage this turn.",
+          "implementation": [
+            "interpreter: target creature with a dealtDamageThisTurn filter (EnginePermanent.dealtDamageTurn); destroy"
+          ],
+          "engineTestIds": [
+            "cards/you-are-already-dead.test.ts::you-are-already-dead-damaged-creature",
+            "cards/you-are-already-dead.test.ts::you-are-already-dead-needs-damage",
+            "batch19.test.ts::batch19-dealt-damage-target"
+          ],
+          "viewerScenarioIds": [
+            "you-are-already-dead-damaged-creature",
+            "you-are-already-dead-needs-damage"
+          ]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw 1"],
+          "engineTestIds": [
+            "cards/you-are-already-dead.test.ts::you-are-already-dead-damaged-creature"
+          ],
+          "viewerScenarioIds": ["you-are-already-dead-damaged-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "141c33be-7a25-4981-b62c-efee8e8ec91d": {
+      "name": "Clear the Mind",
+      "oracleSha256": "ca12608157ed38c63bb65a3cf81c5fb10cb529e65d11816279fef293f7f22144",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player shuffles their graveyard into their library.",
+          "implementation": ["interpreter: shuffleGraveyardIntoLibrary for target player"],
+          "engineTestIds": [
+            "cards/clear-the-mind.test.ts::clear-the-mind-opponent-graveyard",
+            "cards/clear-the-mind.test.ts::clear-the-mind-own-graveyard"
+          ],
+          "viewerScenarioIds": ["clear-the-mind-opponent-graveyard", "clear-the-mind-own-graveyard"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw 1"],
+          "engineTestIds": [
+            "cards/clear-the-mind.test.ts::clear-the-mind-opponent-graveyard",
+            "cards/clear-the-mind.test.ts::clear-the-mind-own-graveyard"
+          ],
+          "viewerScenarioIds": ["clear-the-mind-opponent-graveyard", "clear-the-mind-own-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b5cd9c55-34ad-4e1f-92b2-527c9babc4d4": {
+      "name": "Steel Golem",
+      "oracleSha256": "6213c96743e72ea0dcc6c0b11417b3e862bc2e2a969e8b371acb4a2a33664cb4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You can't cast creature spells.",
+          "implementation": [
+            "interpreter: cantCastSpells rule static, who 'you', creatureSpellsOnly"
+          ],
+          "engineTestIds": [
+            "cards/steel-golem.test.ts::steel-golem-noncreature-allowed",
+            "cards/steel-golem.test.ts::steel-golem-no-creature-spells",
+            "batch19.test.ts::batch19-steel-golem-binds-controller"
+          ],
+          "viewerScenarioIds": ["steel-golem-noncreature-allowed", "steel-golem-no-creature-spells"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6": {
+      "name": "Aegis of the Gods",
+      "oracleSha256": "744f8814523f5afb2e856eca6a4d7437b1bc0c61737c2a50995b2284f0a82733",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+          "implementation": [
+            "interpreter: controllerHexproof rule static; target legality refuses its controller as an opponent's target (CR 702.11c)"
+          ],
+          "engineTestIds": [
+            "cards/aegis-of-the-gods.test.ts::aegis-of-the-gods-you-can-target-yourself",
+            "cards/aegis-of-the-gods.test.ts::aegis-of-the-gods-cast-normally",
+            "batch19.test.ts::batch19-player-hexproof"
+          ],
+          "viewerScenarioIds": [
+            "aegis-of-the-gods-you-can-target-yourself",
+            "aegis-of-the-gods-cast-normally"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

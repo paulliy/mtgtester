@@ -110,6 +110,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'aegis-of-the-gods.json',
+    file: scenarioFile(
+      'aegis-of-the-gods.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/aegis-of-the-gods.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'aetherflux-reservoir.json',
     file: scenarioFile(
       'aetherflux-reservoir.json',
@@ -685,6 +698,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'clear-the-mind.json',
+    file: scenarioFile(
+      'clear-the-mind.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/clear-the-mind.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cloudfin-raptor.json',
     file: scenarioFile(
       'cloudfin-raptor.json',
@@ -739,6 +762,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/collector-ouphe.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'control-magic.json',
+    file: scenarioFile(
+      'control-magic.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/control-magic.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1201,6 +1234,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/emerge-unscathed.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'empyrean-eagle.json',
+    file: scenarioFile(
+      'empyrean-eagle.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/empyrean-eagle.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3172,6 +3215,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'steel-golem.json',
+    file: scenarioFile(
+      'steel-golem.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/steel-golem.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'steel-leaf-champion.json',
     file: scenarioFile(
       'steel-leaf-champion.json',
@@ -3818,6 +3871,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'worm-harvest.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/worm-harvest.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'you-are-already-dead.json',
+    file: scenarioFile(
+      'you-are-already-dead.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/you-are-already-dead.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

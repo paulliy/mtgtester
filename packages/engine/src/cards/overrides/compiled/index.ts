@@ -31140,66 +31140,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '984336a7-85bd-4549-9771-03a0c2367db0',
-    name: 'Rally of Wings',
-    handledLines: [
-      'Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'untapEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-          },
-          {
-            op: 'pumpEachUntilEot',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'hasKeyword',
-                  keyword: 'flying',
-                },
-              ],
-            },
-            power: 2,
-            toughness: 2,
-          },
-        ],
-        description:
-          'Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '0faf6263ca4ef93e6b97c4ca9c7083d388cfd6ce6c2a88a68942945fdcc9f577',
-    behaviorSha256: '1fbe40aaa1ba746d7c8a1fd489abe8bca6cd001a4e89cbb7acb4be56fcdfba32',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '9c002b4d-bb6c-45a5-88e1-1df2958dff9f',
     name: 'Return to Action',
     handledLines: [
@@ -31795,66 +31735,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: 'ac30f58c039e4dd07ed81eb0f27a4c13173d6c4c8588bf9ba7755e729fe29173',
     behaviorSha256: 'a6fac5d2665faf011894e8dd25ae176f5dd68a39ce5c799f61c21d0fc021fae9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e7ed9c56-c388-4188-98e2-307d35ca3088',
-    name: 'Steel-Plume Marshal',
-    handledLines: [
-      'Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'pumpEachUntilEot',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'combatRole',
-                    role: 'attacking',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'hasKeyword',
-                    keyword: 'flying',
-                  },
-                ],
-              },
-              power: 2,
-              toughness: 2,
-            },
-          ],
-          description:
-            'Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '845bc866f08a0eb78e6e1422d231a5d32e9cfca29818d9143da2645a9540130b',
-    behaviorSha256: '207b155b03883cad69198a274c97f54ba71bb0542fc81f8ca77fb0c43a24fb38',
     acceptedBy: 'main-thread',
   },
   {

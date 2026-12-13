@@ -44238,61 +44238,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "984336a7-85bd-4549-9771-03a0c2367db0",
-    "name": "Rally of Wings",
-    "handledLines": [
-      "Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn.",
-        "effects": [
-          {
-            "op": "untapEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "op": "pumpEachUntilEot",
-            "power": 2,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "keyword": "flying",
-                  "kind": "hasKeyword"
-                }
-              ]
-            },
-            "toughness": 2
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "984e763c-5a83-4231-8ec4-1be76846479a",
     "name": "Karametra, God of Harvests",
     "handledLines": [
@@ -69834,61 +69779,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "e7ed9c56-c388-4188-98e2-307d35ca3088",
-    "name": "Steel-Plume Marshal",
-    "handledLines": [
-      "Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn.",
-          "effects": [
-            {
-              "op": "pumpEachUntilEot",
-              "power": 2,
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "combatRole",
-                    "role": "attacking"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "keyword": "flying",
-                    "kind": "hasKeyword"
-                  }
-                ]
-              },
-              "toughness": 2
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "e823639f-1308-47f6-9b51-8fd9a682489a",
@@ -130057,61 +129947,6 @@
     }
   },
   {
-    "oracleId": "oracle-rally-of-wings",
-    "name": "Rally of Wings",
-    "handledLines": [
-      "Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Untap all creatures you control. Creatures you control with flying get +2/+2 until end of turn.",
-        "effects": [
-          {
-            "op": "untapEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "op": "pumpEachUntilEot",
-            "power": 2,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "keyword": "flying",
-                  "kind": "hasKeyword"
-                }
-              ]
-            },
-            "toughness": 2
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ramos-dragon-engine",
     "name": "Ramos, Dragon Engine",
     "handledLines": [
@@ -140513,61 +140348,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-steel-plume-marshal",
-    "name": "Steel-Plume Marshal",
-    "handledLines": [
-      "Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn.",
-          "effects": [
-            {
-              "op": "pumpEachUntilEot",
-              "power": 2,
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "combatRole",
-                    "role": "attacking"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "keyword": "flying",
-                    "kind": "hasKeyword"
-                  }
-                ]
-              },
-              "toughness": 2
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },

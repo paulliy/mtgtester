@@ -406,6 +406,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   mayPayEnergy: {},
   doublePlayerCounters: {},
   shuffleHandGraveyardIntoLibrary: {},
+  shuffleGraveyardIntoLibrary: { player: optionalRef(player) },
   chaosWarp: { target: permanent },
   manifestTop: {},
   manifestTopForTargetController: { target: permanent },

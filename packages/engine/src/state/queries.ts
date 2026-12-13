@@ -747,6 +747,24 @@ export function cantBeTargetedByOpponentAbilities(
   );
 }
 
+/** "You have hexproof" (Aegis of the Gods): a rule static of a permanent this player controls. */
+export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): boolean {
+  // Cheap printed pre-check: targeting legality runs often, and almost no card has this static.
+  if (
+    !ctx.state.battlefield.some(
+      (perm) =>
+        perm.controllerId === playerId &&
+        (ctx.defs.get(perm.oracleId)?.ruleStatics ?? []).some(
+          (rs) => rs.kind === 'controllerHexproof',
+        ),
+    )
+  )
+    return false;
+  return gatherRuleStatics(ctx).some(
+    (entry) => entry.static.kind === 'controllerHexproof' && entry.controllerId === playerId,
+  );
+}
+
 /** Rules prohibition applies to both costs and effects, and disappears with the ability. */
 export function canBeSacrificed(ctx: GameContext, permanent: EnginePermanent): boolean {
   return !gatherRuleStatics(ctx).some(
@@ -1907,7 +1925,15 @@ export function castingSpellsBlockedFor(
     if (entry.static.kind !== 'cantCastSpells') return false;
     // "Your OPPONENTS can't cast spells" — the source's own controller is never blocked by it.
     // "PLAYERS can't cast spells" (Basandra) binds everyone, its controller included.
-    if (entry.static.who !== 'all' && entry.controllerId === playerId) return false;
+    if (entry.static.who === 'opponents' && entry.controllerId === playerId) return false;
+    // "YOU can't cast creature spells" (Steel Golem) binds only its controller.
+    if (entry.static.who === 'you' && entry.controllerId !== playerId) return false;
+    // A creature-only prohibition never blocks casting as a whole, only a creature spell.
+    if (
+      entry.static.creatureSpellsOnly === true &&
+      (definition === undefined || !definition.types.includes('Creature'))
+    )
+      return false;
     if (entry.static.duringCombatOnly === true && ctx.state.phase !== 'combat') return false;
     return entry.static.yourTurnOnly !== true || ctx.state.currentTurnPlayer === entry.controllerId;
   });

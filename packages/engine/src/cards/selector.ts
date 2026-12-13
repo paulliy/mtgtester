@@ -23,7 +23,9 @@ import { assertNever } from '../utils/assert-never';
  *
  * Two leaves break that and are therefore **event-only**: legal in a trigger's subject, a
  * `Condition`, or a resolving spell's "each", and illegal inside a continuous effect.
- * `selectorIsEventOnly` marks them and `gatherEffects` enforces the ban.
+ * `selectorIsEventOnly` marks them and `gatherEffects` enforces the ban. `hasKeyword` is the one
+ * exception: an effect applied only in layer 7 may read keywords, which layer 6 has finished
+ * (`selectorIsEventOnlyInLayer`).
  *
  * - `powerAtLeast` reads sublayer 7d's own output. Allowing it in a layer would mean one pump
  *   effect could change another's affected set, reinstating the dependency analysis 7d skips.
@@ -96,6 +98,8 @@ export interface SelectorCandidate {
   attackingDefendingPlayerId?: string;
   /** Declared as an attacker this turn. */
   attackedThisTurn?: boolean;
+  /** Was dealt damage this turn (CR 120.3; -1/-1 counters from infect count, 702.90e). */
+  dealtDamageThisTurn?: boolean;
   /** Not summoning sick: controlled continuously since its controller's turn began (CR 302.6). */
   controlledSinceTurnStart?: boolean;
   /**
@@ -277,6 +281,8 @@ export type Selector =
    * battlefield attacking) — "creatures that didn't attack this turn" (Siren's Call).
    */
   | { kind: 'attackedThisTurn' }
+  /** EVENT-ONLY: "that was dealt damage this turn" (You Are Already Dead), infect damage included. */
+  | { kind: 'dealtDamageThisTurn' }
   /**
    * EVENT-ONLY: its controller has controlled it continuously since their turn began (CR 302.6),
    * read during that controller's own turn — "each creature they didn't control continuously
@@ -401,6 +407,27 @@ export const ENTERED_THIS_TURN: Selector = { kind: 'enteredThisTurn' };
  * as a continuous effect's affected set — see the module comment. `gatherEffects` is the
  * enforcement point.
  */
+/**
+ * Whether `selector` may not be the affected set of a continuous effect applied in `layer`.
+ * Keywords are final once layer 6 is done (CR 613.1f), and an effect that applies only in layer 7
+ * determines its affected set there (CR 613.6), so "other creatures you control with flying get
+ * +1/+1" (Empyrean Eagle) may read them. Every other event-only leaf stays banned.
+ */
+export function selectorIsEventOnlyInLayer(selector: Selector, layer: number): boolean {
+  if (layer < 7) return selectorIsEventOnly(selector);
+  switch (selector.kind) {
+    case 'hasKeyword':
+      return false;
+    case 'allOf':
+    case 'anyOf':
+      return selector.of.some((of) => selectorIsEventOnlyInLayer(of, layer));
+    case 'not':
+      return selectorIsEventOnlyInLayer(selector.of, layer);
+    default:
+      return selectorIsEventOnly(selector);
+  }
+}
+
 export function selectorIsEventOnly(selector: Selector): boolean {
   switch (selector.kind) {
     case 'powerAtLeast':
@@ -414,6 +441,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'inCombat':
     case 'attackingEventPlayer':
     case 'attackingYouOrYourPlaneswalker':
+    case 'dealtDamageThisTurn':
     case 'attackedThisTurn':
     case 'controlledSinceTurnStart':
     case 'tapped':
@@ -512,6 +540,9 @@ export function selectMatches(
     case 'attackedThisTurn':
       gameStateRead();
       return candidate.attackedThisTurn === true;
+    case 'dealtDamageThisTurn':
+      gameStateRead();
+      return candidate.dealtDamageThisTurn === true;
     case 'controlledSinceTurnStart':
       gameStateRead();
       return candidate.controlledSinceTurnStart === true;

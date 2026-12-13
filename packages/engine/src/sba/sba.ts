@@ -44,6 +44,7 @@ import {
   refreshControlEffects,
   retainAttackDefender,
   returnExiledUntilLeaves,
+  applyAttachedControl,
 } from '../state/objects';
 import {
   gatherRuleStatics,
@@ -247,6 +248,7 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
   const s = ctx.state;
   let acted = false;
+  applyAttachedControl(ctx);
 
   // CR 704.5e: copies of cards can be cast during the creating effect, then cease if
   // they remain in exile or have left the stack. This is not a zone change.
@@ -376,6 +378,11 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
         return true;
       case 'equipmentUnattached':
         debug(ctx, 'sba', `equipment ${perm!.name} illegally attached — unattached`);
+        emit(ctx, 'sbaEquipmentUnattached', { name: perm!.name });
+        perm!.attachedTo = null;
+        return true;
+      case 'nonAttachmentUnattached':
+        debug(ctx, 'sba', `${perm!.name} is no Aura or Equipment — unattached`);
         emit(ctx, 'sbaEquipmentUnattached', { name: perm!.name });
         perm!.attachedTo = null;
         return true;
@@ -509,6 +516,7 @@ type BattlefieldSba =
         | 'bestowEnded'
         | 'auraDies'
         | 'equipmentUnattached'
+        | 'nonAttachmentUnattached'
         | 'sagaSacrificed'
         | 'countersAnnihilate';
       perm: EnginePermanent;
@@ -574,12 +582,23 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         return { kind: 'auraDies', perm };
     }
 
-    // Equipment illegally attached becomes unattached (CR 704.5p).
+    // Equipment illegally attached becomes unattached (CR 704.5n).
     if (chars.subtypes.includes('Equipment') && perm.attachedTo !== null) {
       const host = s.battlefield.find((p) => p.id === perm.attachedTo);
       if (host === undefined || !isCreaturePermanent(ctx, host))
         return { kind: 'equipmentUnattached', perm };
     }
+
+    // A noncreature, nonbattle permanent that is no longer an Aura, Equipment or Fortification
+    // (Song of the Dryads on Control Magic) becomes unattached and stays (CR 704.5p).
+    if (
+      perm.attachedTo !== null &&
+      perm.bestowed !== true &&
+      !chars.types.includes('Creature') &&
+      !chars.types.includes('Battle') &&
+      !chars.subtypes.some((t) => t === 'Aura' || t === 'Equipment' || t === 'Fortification')
+    )
+      return { kind: 'nonAttachmentUnattached', perm };
 
     // CR 714.4: a Saga at or past its final chapter is sacrificed once none of its chapter
     // abilities is still waiting to be put on, or sitting on, the stack.

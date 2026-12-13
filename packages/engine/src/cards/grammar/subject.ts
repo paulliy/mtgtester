@@ -293,6 +293,26 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     }
   }
 
+  // "Other creatures you control with flying get +1/+1" (Empyrean Eagle, Alela): a keyword the
+  // creature has. Only a layer 7 effect may use it as its affected set (`selectorIsEventOnlyInLayer`);
+  // a keyword grant reading it is refused by authoring validation.
+  const keywordClause = noun.match(/^(.+) with(out)? ([a-z ]+)$/);
+  if (keywordClause !== null && KEYWORD_SET.has(keywordClause[3] as string)) {
+    const leaf = withKeyword(keywordClause[3] as string);
+    parts.push(keywordClause[2] === undefined ? leaf : not(leaf));
+    noun = keywordClause[1] as string;
+    for (const [suffix, who] of [
+      [' you control', YOURS],
+      [' your opponents control', OPPONENTS],
+    ] as const) {
+      if (noun.endsWith(suffix)) {
+        parts.push(who);
+        noun = noun.slice(0, -suffix.length);
+        break;
+      }
+    }
+  }
+
   // "creature tokens" is an intersection too: the token status is not a subtype. Keep it in
   // the shared subject grammar so activated effects such as "Creature tokens you control gain
   // indestructible" compose with the same selector used by anthems and triggers.
@@ -903,6 +923,14 @@ function parseTargetClauseUntraced(
       manaValueClause[3]?.toLowerCase() === 'less' ? manaValueAtMost(n) : manaValueAtLeast(n);
     filter = filter === undefined ? bound : allOf(filter, bound);
     cleaned = manaValueClause[1] as string;
+  }
+
+  // "target creature that was dealt damage this turn" (You Are Already Dead, Mirrodin Avenged).
+  const damagedClause = cleaned.match(/^(.+) that was dealt damage this turn$/);
+  if (damagedClause !== null) {
+    const damaged: Selector = { kind: 'dealtDamageThisTurn' };
+    filter = filter === undefined ? damaged : allOf(filter, damaged);
+    cleaned = damagedClause[1] as string;
   }
 
   // "target opponent": a player slot restricted to the ability controller's opponents, not any

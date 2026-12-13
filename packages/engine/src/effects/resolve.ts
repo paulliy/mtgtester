@@ -557,6 +557,7 @@ export function* dealDamageToCreature(
   if (amount > neededToKill) {
     ctx.state.excessDamageControllerIds.push(target.controllerId);
   }
+  target.dealtDamageTurn = ctx.state.turnNumber;
   if (opts.sourceHasInfect === true) yield* addCounters(ctx, source, target, '-1/-1', amount);
   else target.damageMarked += amount;
   if (opts.sourceHasDeathtouch) target.damagedByDeathtouch = true;
@@ -9082,6 +9083,16 @@ function* executeAbilityEffects(
           { zone: 'library' },
         );
         for (const player of shufflers) shuffleLibrary(ctx, player);
+        break;
+      }
+      case 'shuffleGraveyardIntoLibrary': {
+        // An illegal player target means it does nothing (CR 608.2b).
+        const shufflerId = effect.player === undefined ? controller.id : ref(effect.player);
+        if (shufflerId === null) break;
+        const shuffler = playerById(ctx, shufflerId);
+        if (shuffler.hasLost) break;
+        yield* moveObjects(ctx, [...shuffler.graveyard], { zone: 'library' });
+        shuffleLibrary(ctx, shuffler);
         break;
       }
       case 'chaosWarp': {

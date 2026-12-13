@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "f0e7711fb61915d2e652e71b5504177acc5667652bb4b54a236ecb5f82998994",
+      "card": {
+        "oracleId": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+        "scryfallId": "84992800-9bad-4598-afd4-f1e59d2e0956",
+        "name": "Control Magic",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nYou control enchanted creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7a732b0f8a1590171a4102ef63259b10239bee398abc85f96a59caabd3254c79",
+      "card": {
+        "oracleId": "5912546a-acc2-448c-b042-64bdac5ec129",
+        "scryfallId": "ec7f77af-17d7-4746-bc83-f455b9b6f9ea",
+        "name": "Mind Control",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nYou control enchanted creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f68fc46a9637ee29bb9ba0467fc330fc20b485df10f128bde0a8a639bbccdfcb",
+      "card": {
+        "oracleId": "8ed57194-7508-4aef-9373-64f7e80612d8",
+        "scryfallId": "613694aa-b169-400d-8063-2b83d8303611",
+        "name": "Treachery",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhen this Aura enters, untap up to five lands.\nYou control enchanted creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f637f8d9f4dcefcc5795f6251a1a2d9a8cb949baa2ed5dc79ea6a9df8797744e",
+      "card": {
+        "oracleId": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "scryfallId": "a98a1553-e5f3-4c9c-833d-579e82e1708f",
+        "name": "Confiscate",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant permanent\nYou control enchanted permanent.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2e45fed6c0714d628323f547b03d82dd832db8cf9b7664932ce24b5300740ca3",
+      "card": {
+        "oracleId": "c645fab4-51ac-440c-b112-57777c8f4676",
+        "scryfallId": "7276c584-76ed-4c20-a5ea-627c8f7751e6",
+        "name": "Corrupted Conscience",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nYou control enchanted creature.\nEnchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "71c2581497f327ad7d2f9816d2ca509ce8e43e70237e816e8d59547c26e6702a",
+      "card": {
+        "oracleId": "54aede54-4f7d-40f5-bad0-2448293e2cf0",
+        "scryfallId": "3b2f562f-00d1-41da-a6ac-bc019cce7fe7",
+        "name": "Hypnotic Siren",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment Creature — Siren",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Siren"
+        ],
+        "oracleText": "Bestow {5}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nFlying\nYou control enchanted creature.\nEnchanted creature gets +1/+1 and has flying.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Bestow"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6346bc95e4b797bbb977dcd0ace7b0e73f031f74bbd9e002c9ab0fec48c6e2e2",
+      "card": {
+        "oracleId": "270d14b2-07bc-46bc-918f-658102265ccf",
+        "scryfallId": "577e99a7-4a55-4314-8f08-2ae0c33b85c7",
+        "name": "Empyrean Eagle",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Creature — Bird Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Spirit"
+        ],
+        "oracleText": "Flying\nOther creatures you control with flying get +1/+1.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "309f44a7a0b85f458f35d83b0dfdb73bb07f22d3a54874ff56f775a2370f1128",
+      "card": {
+        "oracleId": "2361ca87-6352-4ba3-8d91-b3d71242914d",
+        "scryfallId": "1de89026-13a6-4ae3-9059-460bdd657285",
+        "name": "Favorable Winds",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control with flying get +1/+1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e731f91b59be23581756cc45ff9a88682a5f4991ceb96091524d970b3c6b3720",
+      "card": {
+        "oracleId": "c1157d79-38ea-4a88-b346-7b12614ff78a",
+        "scryfallId": "768727ce-4f84-4527-8d69-3c9b7877b748",
+        "name": "You Are Already Dead",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature that was dealt damage this turn.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ca12608157ed38c63bb65a3cf81c5fb10cb529e65d11816279fef293f7f22144",
+      "card": {
+        "oracleId": "141c33be-7a25-4981-b62c-efee8e8ec91d",
+        "scryfallId": "a7da6982-9e57-41d2-a052-f2a3bb646436",
+        "name": "Clear the Mind",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player shuffles their graveyard into their library.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3d3bde3d230dcbbc653522a8309b94084540d3167edd4b37c90177fbeda490d5",
+      "card": {
+        "oracleId": "f325fd7a-dcae-4892-adf5-de9893a23ac5",
+        "scryfallId": "347c6e76-dba4-4448-a4f4-d9591d4539c7",
+        "name": "Learn from the Past",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player shuffles their graveyard into their library.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6213c96743e72ea0dcc6c0b11417b3e862bc2e2a969e8b371acb4a2a33664cb4",
+      "card": {
+        "oracleId": "b5cd9c55-34ad-4e1f-92b2-527c9babc4d4",
+        "scryfallId": "88d9b1ae-755d-49e4-b012-db95019491c6",
+        "name": "Steel Golem",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "You can't cast creature spells.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "744f8814523f5afb2e856eca6a4d7437b1bc0c61737c2a50995b2284f0a82733",
+      "card": {
+        "oracleId": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6",
+        "scryfallId": "f2b2f381-86a2-42ac-b694-dcde437d574f",
+        "name": "Aegis of the Gods",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7616d908f4a0689098cdbac280dc2da7a56cf257513a4f81b98e6b3ccbe592f9",
+      "card": {
+        "oracleId": "cda93cf5-da51-4117-b461-f4448aa2d16c",
+        "scryfallId": "a974571c-d8d5-4860-9077-2023e5f32a24",
+        "name": "Teyo, the Shieldmage",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Planeswalker — Teyo",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Teyo"
+        ],
+        "oracleText": "You have hexproof. (You can't be the target of spells or abilities your opponents control.)\n−2: Create a 0/3 white Wall creature token with defender.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "5",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9fad0dd079f15383057aa5bf659137dcb8c4e84f6d267908711d9ac460c92f17",
+      "card": {
+        "oracleId": "9c77eb0a-543a-41db-ba1f-aa0163837ae0",
+        "scryfallId": "bc20cca0-303f-4463-85ae-26b80ff26211",
+        "name": "Ajani's Chosen",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Soldier"
+        ],
+        "oracleText": "Whenever an enchantment you control enters, create a 2/2 white Cat creature token. If that enchantment is an Aura, you may attach it to the token.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4cdbf6c7f284681869d454e9844a321e1f44c785dea1014d26faf4612c7d96ff",
+      "card": {
+        "oracleId": "7c3944fa-7c86-4979-85a9-86196aa94594",
+        "scryfallId": "161e66e3-0339-495c-bd06-0a799a254906",
+        "name": "Song of the Dryads",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant permanent\nEnchanted permanent is a colorless Forest land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}
