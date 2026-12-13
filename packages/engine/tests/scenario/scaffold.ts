@@ -199,6 +199,8 @@ interface Draft {
   avoid: Set<string>;
   /** Creatures that attack P2 when a combat comes up. */
   attackers: string[];
+  /** The damage the trigger's event dealt, for a "that much" amount (`damageDealt`). */
+  damageDealt?: number;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -382,12 +384,40 @@ function addEffect(
     }
     case 'gainLife':
     case 'loseLife': {
-      const n = amountOf(e['amount'] as Value);
+      const amount = e['amount'] as Value | undefined;
+      const n =
+        typeof amount === 'object' &&
+        amount !== null &&
+        (amount as { kind?: string }).kind === 'damageDealt'
+          ? (draft.damageDealt ?? null)
+          : amountOf(amount);
       if (n === null) return `${effect.op} a non-constant amount`;
       draft.lifeDelta.P1 += effect.op === 'gainLife' ? n : -n;
       draft.outcome.push(`P1 ${effect.op === 'gainLife' ? 'gains' : 'loses'} ${n} life`);
       return null;
     }
+    case 'doubleLifeTotal': {
+      // The target player (P1 unless the slot picked another) at the starting 40 goes to 80; an
+      // earlier life change would make the doubled amount depend on the order, so it is left out.
+      const target = targetSlot(e['target']);
+      if (target === null || target.spec.kind !== 'player')
+        return 'doubleLifeTotal without a player slot';
+      const seat = (draft.slotChoice.get(target.slot) ?? 'P1') as Seat;
+      if (draft.lifeDelta[seat] !== 0) return 'a life change before the doubling';
+      draft.slotChoice.set(target.slot, seat);
+      draft.lifeDelta[seat] += STARTING_LIFE;
+      draft.outcome.push(
+        `the target player's (${seat}) life total doubles, from ${STARTING_LIFE} to ${2 * STARTING_LIFE}`,
+      );
+      return null;
+    }
+    case 'resolvingSpellShuffleIntoLibrary':
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'library', has: [sourceName] } },
+        { zone: { player: 'P1', zone: 'graveyard', lacks: [sourceName] } },
+      );
+      draft.outcome.push(`${sourceName} is shuffled into P1's library, not put into the graveyard`);
+      return null;
     case 'eachOpponentLosesLife':
     case 'eachOpponentDamage': {
       if (e['emptyHandOnly'] !== undefined) return 'a condition on the opponents';
@@ -919,6 +949,11 @@ interface PhaseStart {
   continue: NonNullable<CardScenario['continue']>;
   /** The card attacks P2 unblocked: its attack and combat damage triggers. */
   attack: boolean;
+  /**
+   * The card is an Aura or Equipment on a 2/2 support creature, which attacks instead: a trigger
+   * of "enchanted/equipped creature".
+   */
+  bearer?: boolean;
   /** Words the trigger's line has, to pick it among the card's trigger lines. */
   line: RegExp;
   says: string;
@@ -943,6 +978,18 @@ interface Primer {
   says: string;
   expect: ScenarioExpectation;
 }
+
+/** Every seat's life when a scenario starts (Commander). */
+const STARTING_LIFE = 40;
+
+/** The creature an Aura or Equipment is attached to for a trigger of its creature. */
+const BEARER: SupportCardSpec = {
+  name: 'Scaffold Bearer',
+  typeLine: 'Creature — Bear',
+  manaCost: '{G}',
+  power: '2',
+  toughness: '2',
+};
 
 const PRIMER_RECRUIT: SupportCardSpec = {
   name: 'Scaffold Recruit',
@@ -1055,13 +1102,28 @@ function phaseStart(trigger: Record<string, unknown>): PhaseStart | null {
         says: 'it attacks P2, unblocked',
       };
     case 'dealsCombatDamageToPlayer':
-      if (keys !== 'subject,when' || subject?.kind !== 'self') return null;
+    case 'dealsCombatDamage':
+    case 'dealsDamage':
+    case 'dealsDamageToPlayer':
+    case 'dealsDamageToOpponent': {
+      // Its creature (the card itself, or the one it is attached to) attacks P2 unblocked: the
+      // only damage dealt is that combat damage, to an opponent.
+      const selector = (subject as { selector?: { kind?: string } } | undefined)?.selector;
+      const bearer = subject?.kind === 'permanent' && selector?.kind === 'attachedToSource';
+      if (keys !== 'subject,when' || (subject?.kind !== 'self' && !bearer)) return null;
       return {
         continue: { throughCombat: true },
         attack: true,
-        line: /\bcombat damage\b/i,
-        says: 'it attacks P2, unblocked, and deals combat damage',
+        ...(bearer && { bearer: true }),
+        line:
+          trigger['when'] === 'dealsCombatDamageToPlayer' || trigger['when'] === 'dealsCombatDamage'
+            ? /\bcombat damage\b/i
+            : /\bdeals damage\b/i,
+        says: bearer
+          ? `${BEARER.name} attacks P2, unblocked, and deals combat damage`
+          : 'it attacks P2, unblocked, and deals combat damage',
       };
+    }
     default:
       return null;
   }
@@ -1206,6 +1268,10 @@ function draftPart(
   for (const land of landsFor(payCost, definition.colors) ?? []) draft.avoid.add(land);
   if (part.start === 'die') draft.avoid.add('Swamp');
   for (const land of part.watch?.lands ?? []) draft.avoid.add(land);
+  if (part.phase?.attack === true) {
+    const power = part.phase.bearer === true ? Number(BEARER.power) : Number(card.power);
+    if (Number.isInteger(power) && power > 0) draft.damageDealt = power;
+  }
   for (const effect of part.ability.effects) {
     const reason = addEffect(draft, effect, part.ability, card.name);
     if (reason !== null) return { gap: reason };
@@ -1271,7 +1337,20 @@ function draftPart(
       });
   } else if (part.start === 'phase') {
     const phase = part.phase!;
-    p1.battlefield = [card.name, ...(p1.battlefield ?? [])];
+    if (
+      phase.bearer === true &&
+      !definition.subtypes.some((type) => type === 'Aura' || type === 'Equipment')
+    )
+      return { gap: 'an attached trigger on neither an Aura nor an Equipment' };
+    p1.battlefield =
+      phase.bearer === true
+        ? [
+            { card: card.name, attachedTo: { player: 'P1', card: BEARER.name } },
+            BEARER.name,
+            ...(p1.battlefield ?? []),
+          ]
+        : [card.name, ...(p1.battlefield ?? [])];
+    if (phase.bearer === true) draft.support.set(BEARER.name, BEARER);
     intent = { match: () => false, byTurn: true };
     const primer = phase.primer;
     if (primer !== undefined) {
@@ -1294,8 +1373,12 @@ function draftPart(
       );
     }
     if (phase.attack) {
-      const power = Number(card.power);
-      if (!definition.types.includes('Creature') || !Number.isInteger(power) || power <= 0)
+      const attacker = phase.bearer === true ? BEARER.name : card.name;
+      const power = phase.bearer === true ? Number(BEARER.power) : Number(card.power);
+      if (
+        phase.bearer !== true &&
+        (!definition.types.includes('Creature') || !Number.isInteger(power) || power <= 0)
+      )
         return { gap: 'an attack trigger on a card with no printed power' };
       if (
         draft.expect.some(
@@ -1303,14 +1386,14 @@ function draftPart(
         )
       )
         return { gap: 'a damage event the combat damage would also match' };
-      draft.attackers.push(card.name);
+      draft.attackers.push(attacker);
       draft.lifeDelta.P2 -= power;
-      draft.outcome.unshift(`${card.name} deals ${power} combat damage to P2`);
+      draft.outcome.unshift(`${attacker} deals ${power} combat damage to P2`);
     }
     draft.outcome.unshift(phase.says);
     instructions.push(
       phase.attack
-        ? `Go to combat; ${card.name} attacks P2 and nothing blocks. Let every trigger resolve.`
+        ? `Go to combat; ${phase.bearer === true ? `${BEARER.name}, with ${card.name} attached,` : card.name} attacks P2 and nothing blocks. Let every trigger resolve.`
         : `Pass until ${phase.says}, and let the trigger resolve.`,
     );
   } else if (part.start === 'die') {
@@ -1393,7 +1476,7 @@ function draftPart(
     // priority window whenever P1 has something to do there.
     ...(part.phase !== undefined && { continue: part.phase.continue, end: 'gameOver' as const }),
   };
-  const base = 40;
+  const base = STARTING_LIFE;
   for (const seat of ['P1', 'P2', 'P3', 'P4'] as const)
     if (draft.lifeDelta[seat] !== 0)
       scenario.expect.push({ life: { player: seat, equals: base + draft.lifeDelta[seat] } });

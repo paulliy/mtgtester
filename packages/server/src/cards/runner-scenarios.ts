@@ -371,6 +371,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'beacon-of-immortality.json',
+    file: scenarioFile(
+      'beacon-of-immortality.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/beacon-of-immortality.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'behind-the-scenes.json',
     file: scenarioFile(
       'behind-the-scenes.json',
@@ -775,6 +788,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/curator-of-mysteries.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'curiosity.json',
+    file: scenarioFile(
+      'curiosity.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/curiosity.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1211,6 +1234,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'fight-on.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/fight-on.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'final-fortune.json',
+    file: scenarioFile(
+      'final-fortune.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/final-fortune.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2293,6 +2326,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'pact-of-negation.json',
+    file: scenarioFile(
+      'pact-of-negation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/pact-of-negation.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'path-to-exile.json',
     file: scenarioFile(
       'path-to-exile.json',
@@ -2995,6 +3041,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'spirit-link.json',
+    file: scenarioFile(
+      'spirit-link.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/spirit-link.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'splinters-technique.json',
     file: scenarioFile(
       'splinters-technique.json',
@@ -3421,6 +3477,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/troll-of-khazad-dum.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'true-ancestry.json',
+    file: scenarioFile(
+      'true-ancestry.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/true-ancestry.json', import.meta.url),
         'utf8',
       ),
     ),

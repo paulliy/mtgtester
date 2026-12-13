@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2255 | 10.28% |
-| line | 1541 | 8.40% |
+| effect | 2242 | 10.20% |
+| line | 1572 | 8.58% |
 | subject | 1067 | 5.15% |
-| trigger event | 357 | 1.44% |
+| trigger event | 338 | 1.34% |
 | cost | 295 | 1.23% |
-| target | 146 | 0.62% |
+| target | 147 | 0.63% |
 | amount | 122 | 0.52% |
 | condition | 101 | 0.47% |
 | card filter | 22 | 0.07% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2255)
+## effect (2242)
 
 - 42 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 18 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1541)
+## line (1572)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -73,12 +73,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `basic land card` (Scampering Surveyor, Prishe's Wanderings, Open the Gates)
 - 5 × `target creature` (Basilisk Gate, Timberwatch Elf, Aspect of Hydra)
 
-## trigger event (357)
+## trigger event (338)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
-- 4 × `whenever enchanted creature deals damage, you gain that much life` (Spirit Link, Vampiric Link, Armadillo Cloak)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
-- 3 × `whenever enchanted creature deals damage to an opponent, you may draw a card` (Curiosity, Ophidian Eye, Keen Sense)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
 - 2 × `whenever you attack with n or more creatures, draw a card` (Chivalric Alliance, Military Intelligence)
@@ -90,6 +88,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `at the beginning of your next upkeep, pay {m}{m}{m}. if you don't, you lose the game` (Pact of Negation)
 - 1 × `whenever an opponent searches their library, you gain n life and draw a card` (Archivist of Oghma)
 - 1 × `whenever you tap this land for mana, target opponent creates a p/t colorless spirit creature token` (Forbidden Orchard)
+- 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
+- 1 × `whenever ~ attacks for the first time each turn, untap all creatures you control. after this phase, there is an additional combat phase` (Aurelia, the Warleader)
 
 ## cost (295)
 
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `{m}, sacrifice another creature or artifact` (Ahriman, Acolyte of Aclazotz, Stormclaw Rager)
 - 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
 
-## target (146)
+## target (147)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)

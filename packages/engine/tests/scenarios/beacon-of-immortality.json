@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Beacon of Immortality",
+  "scenarios": [
+    {
+      "id": "beacon-doubles-target",
+      "title": "Beacon of Immortality: double target player's life total, then shuffle it into your library",
+      "clauses": [1],
+      "instructions": ["Cast Beacon of Immortality targeting yourself at 23 life."],
+      "expectedOutcome": "You gain 23 life, to 46, and Beacon of Immortality goes into your library.",
+      "seats": {
+        "P1": {
+          "life": 23,
+          "hand": ["Beacon of Immortality"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Beacon of Immortality/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Beacon of Immortality"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Beacon of Immortality"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "beacon-only-target",
+      "title": "Beacon of Immortality: only the target's life total changes",
+      "clauses": [1],
+      "instructions": ["Cast Beacon of Immortality targeting P2 at 15 life."],
+      "expectedOutcome": "P2 goes to 30; your own 40 life is unchanged.",
+      "seats": {
+        "P1": {
+          "hand": ["Beacon of Immortality"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "life": 15
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Beacon of Immortality/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 30
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

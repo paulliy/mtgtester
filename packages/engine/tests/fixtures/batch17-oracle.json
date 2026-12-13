@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "ccabe1ad9f1dc3e285f3f3bb5afbf8570b0ba8edce5c3d955d2231813374bf48",
+      "card": {
+        "oracleId": "f3e213a4-ba5a-468a-93b3-c0a34e1bd725",
+        "scryfallId": "1ed4c0bb-b710-44a1-b8bc-6bd11c27b8b8",
+        "name": "Pact of Negation",
+        "manaCost": "{0}",
+        "cmc": 0,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell.\nAt the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1d6031f43d319c77c69457a2eb5d8ebd0fa5bc13314a9fcacd6744708294fa8e",
+      "card": {
+        "oracleId": "d0901053-6de0-46d0-9ee3-8d40510236c1",
+        "scryfallId": "c7710eb5-c56a-437b-8847-2a829c404d47",
+        "name": "Sword of Feast and Famine",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +2/+2 and has protection from black and from green.\nWhenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5cf8bdcd0be7d937d7c0549106fdb44c07c996628702dba774a2c0d5c2ad07a0",
+      "card": {
+        "oracleId": "223fa044-d387-4884-bf4e-75f1b61c6a46",
+        "scryfallId": "c5a0be10-c20f-4ac0-89a5-1770ecf48aad",
+        "name": "Curiosity",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d857a8912d8968a6d70254102110e1e4def1e9a9dc08a590a2d9388313ef9440",
+      "card": {
+        "oracleId": "8d0adc5c-3fdd-4e22-b783-5651f8e57b65",
+        "scryfallId": "fb80afc3-4887-42a0-afb2-7fa997981fb2",
+        "name": "Final Fortune",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d3501cad50d4f183a7f732c7e5126191a9f16bad09074c33d74392d583e2b46",
+      "card": {
+        "oracleId": "e83b8830-fa97-4e60-b042-005e552a3ceb",
+        "scryfallId": "26836ff5-b3c3-4b10-af1e-df3658781cb2",
+        "name": "Ophidian Eye",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "77a91b3f815de739e2784467b8817c9dc9f2343aacfa58eca25eb7e41b5f5a2d",
+      "card": {
+        "oracleId": "fb0c0426-f1a6-4e52-9242-627786d3119a",
+        "scryfallId": "1fcbc704-4fb3-49c3-9040-aa1681e86e2c",
+        "name": "Voldaren Estate",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a Vampire spell.\n{5}, {T}: Create a Blood token. This ability costs {1} less to activate for each Vampire you control. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "376b17f931bfa1e80af097685c9cf29937b97c6ab6493562e2b4cd81273f7a77",
+      "card": {
+        "oracleId": "0ff0a309-9b4a-4f9e-9ea6-c4d07906ebec",
+        "scryfallId": "7dc8e9cc-1aac-4709-9629-9f4318c86cb0",
+        "name": "Quietus Spike",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has deathtouch.\nWhenever equipped creature deals combat damage to a player, that player loses half their life, rounded up.\nEquip {3}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89b48eea92aff8b7f6a86adc8110dc4e2e2a77c1f29598e709b101b40c01a4c8",
+      "card": {
+        "oracleId": "8d47b78b-11cc-4351-91d6-c891eb63dd98",
+        "scryfallId": "d16e927d-0f23-4fac-9b35-3cfcb22ebc26",
+        "name": "Keen Sense",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "153f104e6866d6f1bd11a93d2c31e5653a7dc8a8d51dc3ca4ba21986b2c1f956",
+      "card": {
+        "oracleId": "bfcdf563-c6e5-4a54-bb63-4aba219b94e2",
+        "scryfallId": "f0b9b5da-d3fa-4d70-a71a-a2342dbfd527",
+        "name": "Beacon of Immortality",
+        "manaCost": "{5}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Double target player's life total. Shuffle Beacon of Immortality into its owner's library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "738f05ab0936154d1ef11966a81b1bba6784f0a69fb284f271c0a0aaadd2537c",
+      "card": {
+        "oracleId": "1da10d5c-36a8-473f-a5d4-782ad61d8057",
+        "scryfallId": "3b6e5956-f795-451b-bb24-56462d1ced27",
+        "name": "Umezawa's Jitte",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Equipment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.\nRemove a charge counter from Umezawa's Jitte: Choose one —\n• Equipped creature gets +2/+2 until end of turn.\n• Target creature gets -1/-1 until end of turn.\n• You gain 2 life.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6daffded9a515c08fa911ccabd7a04fbed29ef1e1578ec6f5dcd886b211e24b5",
+      "card": {
+        "oracleId": "c77ff526-c0a8-45c7-9730-2e306a0d01b8",
+        "scryfallId": "fc046a97-4699-438d-8da4-022560a18564",
+        "name": "Spirit Link",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nWhenever enchanted creature deals damage, you gain that much life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bcc19f2884b8807293e0ea9401999daca50302154def1afea9d06db032e30525",
+      "card": {
+        "oracleId": "360039a5-1cbd-4ee3-8f94-21b5348e106a",
+        "scryfallId": "c0efb595-d407-4389-a99d-d97c4d6bdcd0",
+        "name": "Last Chance",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1eac721e17317da89aaa423dce5a5e34ecc9e872905b467b8530f7e9fe5ffbea",
+      "card": {
+        "oracleId": "213fbbdd-f1bc-4bba-9124-7b26e9a706c8",
+        "scryfallId": "30104836-1e9d-4533-98f8-d5c4e6484b52",
+        "name": "Goblin Lackey",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin"
+        ],
+        "oracleText": "Whenever this creature deals damage to a player, you may put a Goblin permanent card from your hand onto the battlefield.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1fffbf33625ef6ef26ab15741c8d1f7fa99dc5bea2cd2d75e40f766ea6c45fd0",
+      "card": {
+        "oracleId": "3f4521b4-1efd-4592-a50d-5ee9918df177",
+        "scryfallId": "a9be1058-0668-4938-8801-e9a98464651c",
+        "name": "Vampiric Link",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhenever enchanted creature deals damage, you gain that much life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "496696907498044c88779b2730d848b1292f4b1da1b725ebec2d593ecb490c91",
+      "card": {
+        "oracleId": "26c2dd96-07e7-4294-9431-96d5aeff3761",
+        "scryfallId": "8c55b333-dc8b-4332-895b-eec5eb45543f",
+        "name": "True Ancestry",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Return up to one target permanent card from your graveyard to your hand.\nCreate a Clue token. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c3d02bc6554b51dd220d89c31c6a55392ead372d05d7b84a45ef65bfbd3860fd",
+      "card": {
+        "oracleId": "15397a59-70a8-441f-abf7-230405a1602b",
+        "scryfallId": "fa232c65-dbb4-4414-bd95-b3bbd321c653",
+        "name": "Armadillo Cloak",
+        "manaCost": "{1}{G}{W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 and has trample.\nWhenever enchanted creature deals damage, you gain that much life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "be88549e63d679c1ccb9c63cafec1a428e0300ab6e83014203a4cc8998c48bcf",
+      "card": {
+        "oracleId": "6edf5767-10d3-40b0-bfce-daa8633888f6",
+        "scryfallId": "31ffb2e6-b1bc-41c5-9e52-294c060b1d45",
+        "name": "Spirit Loop",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature you control\nWhenever enchanted creature deals damage, you gain that much life.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "63f14cbc78598dc719156239eba28e39422705b6ad7f3121c92e3bf29492a964",
+      "card": {
+        "oracleId": "574044cf-2e2f-4b5c-b4d1-cf05ba814ab2",
+        "scryfallId": "65e10759-e862-4b69-8b58-474df2cdae29",
+        "name": "Warrior's Oath",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "42a20fa5d8088a5e3868a1fbaca45b9b7757478d20de8869dc427e98cd9d0fd1",
+      "card": {
+        "oracleId": "6b384c3c-0d6b-4bba-b4c7-5af8b32bdf1c",
+        "scryfallId": "d9702fa3-9323-4e2f-92c9-6c31df198af2",
+        "name": "Olivia's Attendants",
+        "manaCost": "{4}{R}{R}",
+        "cmc": 6,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "Menace\nWhenever this creature deals damage, create that many Blood tokens. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\n{2}{R}: This creature deals 1 damage to any target.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8ea35df03b4aabc57870fc9566e851650005e09c83998515c077d4273a5a1536",
+      "card": {
+        "oracleId": "899d58dc-60b2-4013-9f91-c1888c585d66",
+        "scryfallId": "1b1c4bed-9b6b-42f9-939d-ece0f959a0a3",
+        "name": "Niv-Mizzet, Dracogenius",
+        "manaCost": "{2}{U}{U}{R}{R}",
+        "cmc": 6,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Dragon Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nWhenever Niv-Mizzet deals damage to a player, you may draw a card.\n{U}{R}: Niv-Mizzet deals 1 damage to any target.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0b008c98acc3113ace0ed3ade801b9ba09068cb8d5b1d35070e9710154f5661c",
+      "card": {
+        "oracleId": "5dee663f-9e2e-4503-8086-fc51664fdf29",
+        "scryfallId": "52a258be-39e3-4689-b2d0-7c353ce7d574",
+        "name": "Thieving Otter",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Otter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Otter"
+        ],
+        "oracleText": "Whenever this creature deals damage to an opponent, draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8112b53d269792fd083b20610cb758cf38aa121029ba4171c482359b0856d010",
+      "card": {
+        "oracleId": "417e798d-9ca6-4cd0-adb4-f61d3becb201",
+        "scryfallId": "1bb844c4-f41c-4411-a80a-c19e1d97b272",
+        "name": "Belligerent Guest",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever this creature deals combat damage to a player, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

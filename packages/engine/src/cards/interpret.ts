@@ -5569,6 +5569,38 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         spellEffects.push(...lineLibraryBlock);
         continue;
       }
+      // The Pacts: "At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose
+      // the game." A delayed trigger on the caster's own next upkeep (CR 603.7); "if you don't"
+      // is the payment's unpaid branch, so the two sentences are read together.
+      {
+        const pact = lower.match(
+          /^at the beginning of your next upkeep, pay ((?:\{[^}]+\})+)\. if you don't, you lose the game\.?$/,
+        );
+        const pactCost =
+          pact === null ? null : parseManaCost((pact[1] as string).toUpperCase() as never).cost;
+        if (pactCost !== null && pactCost !== undefined) {
+          spellEffects.push({
+            op: 'registerDelayedTrigger',
+            when: 'upkeep',
+            player: 'you',
+            expiry: 'onFire',
+            ability: {
+              kind: 'triggered',
+              targets: [],
+              effects: [
+                {
+                  op: 'unlessPays',
+                  payer: 'controller',
+                  cost: pactCost,
+                  then: [{ op: 'loseGame' }],
+                },
+              ],
+              description: line,
+            },
+          });
+          continue;
+        }
+      }
       // Suspend (the card): two sentences about one exiled card, matched whole.
       {
         const suspendTargets: TargetSpec[] = [];
