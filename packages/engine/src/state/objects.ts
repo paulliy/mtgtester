@@ -5024,12 +5024,22 @@ export function applyAttachedControl(ctx: GameContext): void {
   const controllers = (): string => s.battlefield.map((perm) => perm.controllerId).join();
   for (let round = 0; round <= s.battlefield.length; round++) {
     const before = controllers();
-    const active = gatherRuleStatics(ctx).flatMap((entry) => {
-      if (entry.static.kind !== 'controlsAttached') return [];
-      const source = s.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
-      return source === undefined
-        ? []
-        : [{ sourceObjectId: source.id, controllerId: source.controllerId }];
+    // Read from the printed face, not `gatherRuleStatics`: a control effect applies in layer 2,
+    // before any layer 6 ability removal (Song of the Dryads on Control Magic keeps control until
+    // the state-based action unattaches the land; CR 613.1b, 613.1f). Face-down permanents have
+    // no abilities from layer 1.
+    const active = s.battlefield.flatMap((source) => {
+      if (source.faceDown) return [];
+      const printed = ctx.defs.get(source.oracleId);
+      if (printed === undefined) return [];
+      const def = selectedPermanentDefinition(printed, source.face, source.unlockedDoors);
+      const rules =
+        source.transformed && def.backFace !== undefined
+          ? def.backFace.ruleStatics
+          : def.ruleStatics;
+      return rules.some((rule) => rule.kind === 'controlsAttached')
+        ? [{ sourceObjectId: source.id, controllerId: source.controllerId }]
+        : [];
     });
     syncAttachedControl(ctx, active);
     if (controllers() === before) return;

@@ -1316,6 +1316,9 @@ function* castFaceDown(
   }
   const faceDownId = faceDownSpellOracleId(ctx);
   const faceDownDef = getDefByOracleId(ctx, faceDownId, 'face-down spell');
+  // A face-down spell is a creature spell (CR 708.4): "can't cast creature spells" covers it.
+  if (castingSpellsBlockedFor(ctx, player.id, faceDownDef))
+    throw new Error('casting spells is prohibited');
   // The same timing `computePriorityOptions` offers it at: sorcery speed, or a flash permission
   // that covers a vanilla colorless creature spell (CR 601.3b, 708.4).
   const s = ctx.state;

@@ -1081,6 +1081,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // reductions that apply to such a spell apply to it.
     if (
       def.morphCost !== undefined &&
+      // A face-down spell is a creature spell (CR 708.4): Steel Golem's ban covers it.
+      !castingSpellsBlockedFor(
+        ctx,
+        player.id,
+        getDefByOracleId(ctx, faceDownSpellOracleId(ctx), 'face-down spell'),
+      ) &&
       !fromCommand &&
       !fromLibraryTop &&
       !fromExile &&

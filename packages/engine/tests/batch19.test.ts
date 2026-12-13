@@ -18,11 +18,19 @@ import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { priorityCheckpoint } from '../src/sba/sba';
 import { phaseInAtUntap, phaseOutPermanents } from '../src/state/phasing';
+import { computePriorityOptions } from '../src/actions/legal';
 import { computeCharacteristics } from '../src/effects/continuous';
+import { addMana } from '../src/mana/pool';
 import { createGame } from '../src/state/game';
 import { castingSpellsBlockedFor } from '../src/state/queries';
 import { targetIsLegal } from '../src/targets/legality';
-import { changeController, moveObject, refreshControlEffects } from '../src/state/objects';
+import {
+  applyAttachedControl,
+  changeController,
+  moveObject,
+  playerById,
+  refreshControlEffects,
+} from '../src/state/objects';
 import type { EnginePermanent, GameContext } from '../src/state/types';
 import { bear, conjure, copies, gameConfig, island, oracle, pumpStrict, spawn } from './fixtures';
 
@@ -203,6 +211,24 @@ describe('batch 19: you control enchanted creature', () => {
     expect(host.controllerId).toBe('P1');
   });
 
+  it('batch19-ability-loss-keeps-layer-2-control', () => {
+    // Song of the Dryads on Control Magic removes its abilities in layer 6, after its layer 2
+    // control effect applied (CR 613.1b): control stays until the land is unattached by the
+    // state-based action (CR 704.5m), and only then returns.
+    const ctx = pod('b19-song');
+    const host = spawn(ctx, 'P2', ogre);
+    const magic = enchant(ctx, 'P1', host);
+    settle(ctx);
+    const song = spawn(ctx, 'P2', pinned('Song of the Dryads'));
+    song.attachedTo = magic.id;
+    expect(computeCharacteristics(ctx, magic).loseAbilities).toBe(true);
+    applyAttachedControl(ctx);
+    expect(host.controllerId).toBe('P1');
+    settle(ctx);
+    expect(magic.attachedTo).toBeNull();
+    expect(host.controllerId).toBe('P2');
+  });
+
   it('batch19-own-creature-unchanged', () => {
     const ctx = pod('b19-own');
     const host = spawn(ctx, 'P1', bear());
@@ -271,5 +297,27 @@ describe('batch 19: anthems, damage targets, cast bans and player hexproof', () 
     expect(
       targetIsLegal(ctx, spec, 'P1', { controllerId: 'P2', sourceKind: 'spell', targeting: false }),
     ).toBe(true);
+  });
+
+  it('batch19-steel-golem-blocks-face-down-casts', () => {
+    // A face-down spell is a creature spell (CR 708.4), so Steel Golem stops a morph cast too.
+    const ctx = pod('b19-golem-morph');
+    ctx.state.priorityPlayerIndex = ctx.state.turnOrder.indexOf('P1');
+    const morph = conjure(
+      ctx,
+      'P1',
+      oracle({ name: 'Lab Morph', manaCost: '{4}{G}', oracleText: 'Morph {G}' }),
+      'hand',
+    );
+    addMana(playerById(ctx, 'P1'), [{ symbol: 'C' }, { symbol: 'C' }, { symbol: 'C' }]);
+    const faceDown = () =>
+      computePriorityOptions(ctx, playerById(ctx, 'P1')).find(
+        (option) =>
+          (option.payload as { objectId?: string }).objectId === morph.id &&
+          (option.payload as { alternativeCast?: string }).alternativeCast === 'faceDown',
+      );
+    expect(faceDown()).toBeDefined();
+    spawn(ctx, 'P1', pinned('Steel Golem'));
+    expect(faceDown()).toBeUndefined();
   });
 });
