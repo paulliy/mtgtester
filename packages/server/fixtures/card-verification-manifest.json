@@ -25313,8 +25313,7 @@
           ],
           "engineTestIds": [
             "cards/test-of-endurance.test.ts::test-of-endurance-cast-then-win",
-            "cards/test-of-endurance.test.ts::test-of-endurance-below-fifty",
-            "batch16.test.ts::batch16-felidar"
+            "cards/test-of-endurance.test.ts::test-of-endurance-below-fifty"
           ],
           "viewerScenarioIds": ["test-of-endurance-cast-then-win", "test-of-endurance-below-fifty"]
         }
