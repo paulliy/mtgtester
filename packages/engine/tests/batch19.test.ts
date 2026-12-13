@@ -17,6 +17,7 @@ import type { OracleCard } from '@mtg/shared';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { priorityCheckpoint } from '../src/sba/sba';
+import { phaseInAtUntap, phaseOutPermanents } from '../src/state/phasing';
 import { computeCharacteristics } from '../src/effects/continuous';
 import { createGame } from '../src/state/game';
 import { castingSpellsBlockedFor } from '../src/state/queries';
@@ -183,6 +184,23 @@ describe('batch 19: you control enchanted creature', () => {
     expect(chosen.controllerId).toBe('P1');
     const triggers = ctx.state.pendingTriggers.filter((t) => t.sourceCardId === chosen.cardId);
     expect(triggers.map((t) => t.controllerId)).toEqual(['P1']);
+  });
+
+  it('batch19-phasing-keeps-aura-control', () => {
+    // The stolen creature phases out with Control Magic attached (CR 702.26d) and phases in
+    // still P1's, so P1's untap step untaps it.
+    const ctx = pod('b19-phasing');
+    const host = spawn(ctx, 'P2', ogre);
+    enchant(ctx, 'P1', host);
+    settle(ctx);
+    host.tapped = true;
+    phaseOutPermanents(ctx, [host.id], 'P1');
+    settle(ctx);
+    expect(host.controllerId).toBe('P1');
+    phaseInAtUntap(ctx, 'P1');
+    expect(host.controllerId).toBe('P1');
+    settle(ctx);
+    expect(host.controllerId).toBe('P1');
   });
 
   it('batch19-own-creature-unchanged', () => {

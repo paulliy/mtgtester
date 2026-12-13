@@ -561,8 +561,16 @@ export function refreshControlEffects(
       }
       case 'whileAttachedSource': {
         const { sourceObjectId } = entry.duration;
-        return ctx.state.battlefield.some(
-          (p) => p.id === sourceObjectId && p.attachedTo === perm.id,
+        if (ctx.state.battlefield.some((p) => p.id === sourceObjectId && p.attachedTo === perm.id))
+          return true;
+        // An Aura phases out with its host (CR 702.26d, indirectly) and stays attached, so the
+        // stolen host keeps its controller while both are phased out and phases in under it.
+        const phased = ctx.state.phasedOut ?? [];
+        return (
+          phased.some((r) => r.permanent.id === perm.id) &&
+          phased.some(
+            (r) => r.permanent.id === sourceObjectId && r.permanent.attachedTo === perm.id,
+          )
         );
       }
       case 'untilEndOfTurn':
