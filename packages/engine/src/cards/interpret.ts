@@ -79,7 +79,7 @@ import { parseForEachCount } from './grammar/amount-forms';
 import { collectSlotDiagnostics, type SlotFailure } from './grammar/diagnostics';
 import type { Condition } from './condition';
 import { countPermanents } from './condition';
-import { CREATURE_TYPES } from './creature-types';
+import { CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import type { ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
@@ -2040,9 +2040,18 @@ const MULDROTHA_PLAY_RE =
   /^during each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard$/;
 const REVEAL_TOP_LIBRARY_RE = /^play with the top card of your library revealed$/;
 const ENCHANTED_LAND_MANA_RIDER_RE =
-  /^whenever enchanted land is tapped for mana, its controller adds an additional ((?:\{[wubrgc]\})+)$/;
+  /^whenever enchanted land is tapped for mana, its controller adds an additional ((?:\{[wubrgc]\})+|one mana of any color|two mana in any combination of colors)$/;
+/**
+ * "Whenever you tap a land for mana, add one mana of any type that land produced" (Mirari's
+ * Wake) and "Whenever a player taps a land for mana, that player adds one mana of any type that
+ * land produced" (Mana Flare): a triggered mana ability (CR 605.1b), so the extra mana is added
+ * as the land's mana ability resolves, to the player who tapped it.
+ */
 const SAME_TYPE_LAND_MANA_RIDER_RE =
-  /^whenever you tap a land for mana, add one mana of any type that land produced$/;
+  /^whenever (you tap|a player taps) a land for mana, (?:add|that player adds) one mana of any type that land produced$/;
+/** "Whenever you tap a Swamp for mana, add an additional {B}" (Nirkana Revenant, Crypt Ghast). */
+const TAPPED_LAND_FIXED_MANA_RIDER_RE =
+  /^whenever you tap an? ([a-z]+) for mana, add (?:an additional )?((?:\{[wubrgc]\})+)$/;
 
 /**
  * "You may look at the top card of your library any time" (Korlessa, Realmwalker) - the
@@ -2845,23 +2854,50 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   {
     const m = lower.match(ENCHANTED_LAND_MANA_RIDER_RE);
     if (m !== null) {
+      const added = m[1] as string;
+      // "two mana in any combination of colors" is two units, each its own color choice.
+      const units: ManaUnit[] =
+        added === 'one mana of any color'
+          ? [ALL_COLORS]
+          : added === 'two mana in any combination of colors'
+            ? [ALL_COLORS, ALL_COLORS]
+            : manaSymbols(added).map((symbol) => [symbol]);
       return [
         {
           kind: 'manaActivationRider',
           source: { kind: 'attachedToSource' },
-          add: { kind: 'fixed', units: manaSymbols(m[1] as string).map((symbol) => [symbol]) },
+          add: { kind: 'fixed', units },
         },
       ];
     }
   }
-  if (SAME_TYPE_LAND_MANA_RIDER_RE.test(lower)) {
-    return [
-      {
-        kind: 'manaActivationRider',
-        source: allOf(ofType('Land'), YOURS),
-        add: { kind: 'oneOfProducedTypes' },
-      },
-    ];
+  {
+    const m = lower.match(SAME_TYPE_LAND_MANA_RIDER_RE);
+    if (m !== null) {
+      return [
+        {
+          kind: 'manaActivationRider',
+          // "a player taps a land": every land, and the mana goes to whoever tapped it.
+          source: m[1] === 'you tap' ? allOf(ofType('Land'), YOURS) : ofType('Land'),
+          add: { kind: 'oneOfProducedTypes' },
+        },
+      ];
+    }
+  }
+  {
+    const m = lower.match(TAPPED_LAND_FIXED_MANA_RIDER_RE);
+    if (m !== null) {
+      const noun = m[1] as string;
+      const subtype = noun === 'land' ? null : resolveSubtype(noun, card);
+      if (noun !== 'land' && (subtype === null || !LAND_TYPES.includes(subtype))) return null;
+      return [
+        {
+          kind: 'manaActivationRider',
+          source: allOf(ofType('Land'), YOURS, ...(subtype === null ? [] : [ofSubtype(subtype)])),
+          add: { kind: 'fixed', units: manaSymbols(m[2] as string).map((symbol) => [symbol]) },
+        },
+      ];
+    }
   }
   if (REVEAL_TOP_LIBRARY_RE.test(lower)) return [{ kind: 'revealTopLibrary' }];
   if (MULDROTHA_PLAY_RE.test(lower)) {

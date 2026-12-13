@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-11",
+  "cards": [
+    {
+      "sha256": "287044350b451f87810ca984a729b3772b3db4e59dca21b45351ea3e693d0730",
+      "card": {
+        "oracleId": "97159138-c34b-416e-b079-5c952383a243",
+        "scryfallId": "a4bb303d-b230-430a-a2c3-f91a776de34e",
+        "name": "Mana Flare",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "daa1e13e3d37b0db936282b3ac2ed74474c245c5aeab5aeb32ab74f8d37e045d",
+      "card": {
+        "oracleId": "f15911a5-f597-452e-a015-b115339f28fc",
+        "scryfallId": "8ccb1e59-b858-42cf-93f8-8a3badb3eaad",
+        "name": "Heartbeat of Spring",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "56e4f47cb4bec0d4527a87443dcecb96db39371b195cd66c229fe85403369a15",
+      "card": {
+        "oracleId": "01cb56d7-f859-46fd-b6c9-40d2c4965b69",
+        "scryfallId": "d5114607-df8f-4e44-8ef5-b6af89964bbc",
+        "name": "Dictate of Karametra",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Flash\nWhenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "93e93fdefe366c10e5ae4d3c7c4e75fd1e931a073aafd8bfab15d1d4baf9d92d",
+      "card": {
+        "oracleId": "6543b60c-12b0-4e69-9074-6a2b468c5234",
+        "scryfallId": "2076308f-0f4e-4b31-9e75-c2965942e7d1",
+        "name": "Zhur-Taa Ancient",
+        "manaCost": "{3}{R}{G}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Creature — Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast"
+        ],
+        "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+        "power": "7",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b06df087b2aebe819056697d9a2de461e6e87ce6b51d49eff8c52e329d17602f",
+      "card": {
+        "oracleId": "cf14d4e5-5965-45ad-97f7-26facf2884b5",
+        "scryfallId": "83778d03-6196-4994-8f78-4db6cec823fb",
+        "name": "Fertile Ground",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7a76dd0bf422cec70df3f1c9050d4280fb5ec3484a6cd354fa117df40b26cb75",
+      "card": {
+        "oracleId": "362b7838-3b70-4a00-8c26-1c8b8a3b6acf",
+        "scryfallId": "1366d406-4539-408f-93c1-f940327c1ba2",
+        "name": "Dawn's Reflection",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional two mana in any combination of colors.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "93b1d192a8a3e6477255bff71967d5439b75ac80ffa9949db79bada00e7bd457",
+      "card": {
+        "oracleId": "15c63f9b-d071-4522-b9f0-a1f441a61b81",
+        "scryfallId": "c3a70329-ecae-4647-b912-75d936a6c8c5",
+        "name": "Market Festival",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional two mana in any combination of colors.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "46b899ffbb6fa40cef74f28542e2dc0ee9996d7173923f5dc60e2bad83da89af",
+      "card": {
+        "oracleId": "09381494-393d-4ddf-b79f-7c0ae5dce912",
+        "scryfallId": "beec869b-fe2c-4f30-ae36-9ce5bdc555e1",
+        "name": "Verdant Haven",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhen this Aura enters, you gain 2 life.\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bafd5e2b49c1516ec81636c6e81ab63acc7aed6fc506acf19d60568d0cf4f071",
+      "card": {
+        "oracleId": "530140f1-e992-4b5e-882c-c15bacc328fa",
+        "scryfallId": "6151001a-cf4b-4f95-a986-7181313e2224",
+        "name": "Trace of Abundance",
+        "manaCost": "{R/W}{G}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nEnchanted land has shroud. (It can't be the target of spells or abilities.)\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "47e0aa1827b042a698dcd4d2946769bf3ddbb196ffb8b118781d6f72ab8700b6",
+      "card": {
+        "oracleId": "f1f0eab3-681b-4c2d-b590-555951920880",
+        "scryfallId": "7e144609-e1f6-4bdc-8d14-b735ef4140d3",
+        "name": "Buried in the Garden",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhen this Aura enters, exile target nonland permanent you don't control until this Aura leaves the battlefield.\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f688e31ea5203b031056784d1c855bd66b8c75e3337ba8884c04dbfae1efde34",
+      "card": {
+        "oracleId": "6dff1def-5b94-40c8-a942-dea8743ab47c",
+        "scryfallId": "96da0a4c-2865-4383-875a-9f5d6503baee",
+        "name": "Nirkana Revenant",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Shade",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Shade"
+        ],
+        "oracleText": "Whenever you tap a Swamp for mana, add an additional {B}.\n{B}: This creature gets +1/+1 until end of turn.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2c6d23da3f0c26bfaeff11a92c035999c0d7ead547021b1a8252963a10b3b43",
+      "card": {
+        "oracleId": "da344e46-6bdf-4032-8590-bac850d5713d",
+        "scryfallId": "1563592e-0f21-4488-a3ec-ca766386e423",
+        "name": "Groundchuck & Dirtbag",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Ox Mole Mutant",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ox",
+          "Mole",
+          "Mutant"
+        ],
+        "oracleText": "Trample\nWhenever you tap a land for mana, add {G}.",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6dde579a49db03398e1a20e150859c8be2dd7670497a03e6d44bb7eb78be730d",
+      "card": {
+        "oracleId": "852657c0-18a4-4b28-b9ae-7728acdb5044",
+        "scryfallId": "ef4fa4e8-39e8-47a6-b975-ff5d46e59edd",
+        "name": "Mirari's Wake",
+        "manaCost": "{3}{G}{W}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control get +1/+1.\nWhenever you tap a land for mana, add one mana of any type that land produced.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ed699c330065e00901a5b362e5f8410d1fdcebe69a067711ff038e63f2c8d9b",
+      "card": {
+        "oracleId": "163ece8a-0479-4bb2-b559-581985d1898b",
+        "scryfallId": "9f14bbff-8a3c-4aa0-a5aa-0dd6cb23b2a3",
+        "name": "Sunbond",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dd8039295136af55cfce5d6d62d53b54b840e2e8c7668be12112dcedfefa22a4",
+      "card": {
+        "oracleId": "64c54c9f-0550-41e2-a44a-5892a199f670",
+        "scryfallId": "d5f80411-0a95-4e0a-b7a8-af23ddf385cc",
+        "name": "Light of Promise",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c659f04ded6b1c2142f50dcac91de2a7f0567b933ec7248e10678695beae5573",
+      "card": {
+        "oracleId": "33c3a6be-8cae-4de8-9d9b-43216d727e93",
+        "scryfallId": "9cd548d5-6162-4eff-adfc-69b7e3b45712",
+        "name": "Necropolis Regent",
+        "manaCost": "{3}{B}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "Flying\nWhenever a creature you control deals combat damage to a player, put that many +1/+1 counters on it.",
+        "power": "6",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6e683b4ccb492f52f38059f79ca4864b360d294ea1a2e55ea1a7a0aaf915d1f1",
+      "card": {
+        "oracleId": "235bf0ba-658c-463f-b112-7478ba27bd7b",
+        "scryfallId": "60a457e2-6cc7-47f0-9a24-df5459395358",
+        "name": "Captain Lannery Storm",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Pirate",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Pirate"
+        ],
+        "oracleText": "Haste\nWhenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "23c7a467441e1c3b2bcf04cfbfc663260314592c813181dd482f8cafabce79ab",
+      "card": {
+        "oracleId": "f2f09757-1931-47c0-a5f0-39280445489d",
+        "scryfallId": "5ea59511-24b1-4925-9948-9d4c0d27d1c5",
+        "name": "Gilded Goose",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Bird",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n{1}{G}, {T}: Create a Food token.\n{T}, Sacrifice a Food: Add one mana of any color.",
+        "power": "0",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb9b30da057f92a0f6e11c23f3d9c1c7ab88b069f3c9df814d38656d480a0753",
+      "card": {
+        "oracleId": "3d268e48-3004-4384-bf52-e63243fb5e02",
+        "scryfallId": "079e6263-e54c-4899-a336-5315909b9322",
+        "name": "Magda, Brazen Outlaw",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Dwarf Berserker",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf",
+          "Berserker"
+        ],
+        "oracleText": "Other Dwarves you control get +1/+0.\nWhenever a Dwarf you control becomes tapped, create a Treasure token.\nSacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fde506eadceeae4f298fa0d88b7d06af61205beaa1b35fcc1bc2a8ca8a0739cc",
+      "card": {
+        "oracleId": "185d6356-8f8d-4b32-8259-b4eb0a95866c",
+        "scryfallId": "2688ac16-4ed6-4e79-815a-be173deb4603",
+        "name": "Trail of Crumbs",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you sacrifice a Food, you may pay {1}. If you do, look at the top two cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f9bf2bcea82a2e5be68dde1a4baa1c60e5372a8cf2cb623450d99e68046538e",
+      "card": {
+        "oracleId": "d6a767c2-8bc8-4686-899a-0ba3a525977a",
+        "scryfallId": "3bc5c32d-be0a-4a5f-a8c7-9767a895bc76",
+        "name": "Tanglespan Lookout",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Satyr",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Satyr"
+        ],
+        "oracleText": "Whenever an Aura you control enters, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2236d871c0ff10deed1579e909c90c338554833bcf70ba82e893e43cb7804465",
+      "card": {
+        "oracleId": "657a4500-4b47-4c78-945b-a7791af7d10e",
+        "scryfallId": "1a67a991-1e52-4676-a2e3-2bc7aa943ab3",
+        "name": "Adelbert Steiner",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Knight",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Lifelink\nAdelbert Steiner gets +1/+1 for each Equipment you control.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ea2e5e9acbacbf5896a9b6270b55f0ecb489d84147c2fb24b3b2d78600e0d209",
+      "card": {
+        "oracleId": "15c994b9-901a-46d6-804b-24560a14a481",
+        "scryfallId": "1abc176f-2ccf-4371-b4b5-030dd99ff7fc",
+        "name": "Seedship Broodtender",
+        "manaCost": "{B}{G}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Creature — Insect Citizen",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Insect",
+          "Citizen"
+        ],
+        "oracleText": "When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\n{3}{B}{G}, Sacrifice this creature: Return target creature or Spacecraft card from your graveyard to the battlefield. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "093e6940f04a46dd6adeaa38911062dcd440e2e1bbdea5faca9ac904d154a14e",
+      "card": {
+        "oracleId": "dcde1a62-33a5-4454-a389-9bf7a3521a4c",
+        "scryfallId": "943f7244-aa62-423f-aaaa-680bdfb4f47e",
+        "name": "Aeronaut Admiral",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Pilot",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Pilot"
+        ],
+        "oracleText": "Flying\nVehicles you control have flying.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3fde0373b8a2f7e2a4a11a098c25c0203154a0e4345aceaabce63a7de4afad15",
+      "card": {
+        "oracleId": "00225c40-27ff-410f-a591-5c788c6a2bd6",
+        "scryfallId": "1ce91e38-4601-4354-ad1b-2c5c1c70da17",
+        "name": "Ruthless Knave",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Orc Pirate",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Orc",
+          "Pirate"
+        ],
+        "oracleText": "{2}{B}, Sacrifice a creature: Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSacrifice three Treasures: Draw a card.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3bbcfb85c1f5c3104f7d21ee82e37d32c3314707bb8a851a209faee554a424f7",
+      "card": {
+        "oracleId": "1b759831-abe8-4996-a897-3c6d6d30a1c7",
+        "scryfallId": "ed09139b-a66e-4cd1-b45a-23a4648d3401",
+        "name": "Broodheart Engine",
+        "manaCost": "{B}{G}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, surveil 1.\n{2}{B}{G}, {T}, Sacrifice this artifact: Return target creature or Vehicle card from your graveyard to the battlefield. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4a8ef6e52b2255b1a18f131b70b15a6b2af9993a9959ca2c9a17350e9c8eb064",
+      "card": {
+        "oracleId": "ce76d17e-d536-46f0-98e2-3e1b1b4f61a4",
+        "scryfallId": "ecbe7459-8613-4ab8-84dc-deab19c08511",
+        "name": "Stimulus Package",
+        "manaCost": "{2}{R}{G}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "539323262a403163097bfa6637277793dd2653f2256d1a163a7ce17d69ba1e04",
+      "card": {
+        "oracleId": "bce30fd0-ed1e-495d-9149-6a4c81c45c7b",
+        "scryfallId": "f9c77d35-8418-48fb-b7d7-7cfa763545c5",
+        "name": "Axgard Armory",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {W}.\n{1}{R}{R}{W}, {T}, Sacrifice this land: Search your library for an Aura card and/or an Equipment card, reveal them, put them into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b62dfa2f88f8ab3f0500a8011dde9550f23904d9fb2a98729491986867aadad",
+      "card": {
+        "oracleId": "83860749-1603-46e9-9065-e98001244193",
+        "scryfallId": "cf6be41a-1acd-4668-8f13-ccd495fbc7bd",
+        "name": "Treebeard, Gracious Host",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Treefolk",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk"
+        ],
+        "oracleText": "Trample, ward {2}\nWhen Treebeard enters, create two Food tokens.\nWhenever you gain life, put that many +1/+1 counters on target Halfling or Treefolk.",
+        "power": "0",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food",
+          "Trample",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c16871d3adf6c024cb8e69bc081400d9d238a7f58b826def09f71fbb8c1711fa",
+      "card": {
+        "oracleId": "367ac7e2-5056-48f3-a296-87d6cb1f7b54",
+        "scryfallId": "2963205e-b181-44d1-809f-6577e29fa812",
+        "name": "Nykthos Paragon",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Whenever you gain life, you may put that many +1/+1 counters on each creature you control. Do this only once each turn.",
+        "power": "4",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

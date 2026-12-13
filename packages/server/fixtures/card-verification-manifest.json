@@ -25228,6 +25228,78 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "97159138-c34b-416e-b079-5c952383a243": {
+      "name": "Mana Flare",
+      "oracleSha256": "287044350b451f87810ca984a729b3772b3db4e59dca21b45351ea3e693d0730",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+          "implementation": [
+            "manaActivationRider rule static over every land (no controller filter): a triggered mana ability (CR 605.1b) that adds one more mana of a type the land produced, to the player who tapped it, as the land's {T} mana ability resolves"
+          ],
+          "engineTestIds": [
+            "cards/mana-flare.test.ts::mana-flare-cast-doubles-land",
+            "cards/mana-flare.test.ts::mana-flare-opponent-gets-the-mana",
+            "batch15.test.ts::batch15-mana-flare"
+          ],
+          "viewerScenarioIds": ["mana-flare-cast-doubles-land", "mana-flare-opponent-gets-the-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "163ece8a-0479-4bb2-b559-581985d1898b": {
+      "name": "Sunbond",
+      "oracleSha256": "3ed699c330065e00901a5b362e5f8410d1fdcebe69a067711ff038e63f2c8d9b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["Aura targeting a creature as it is cast (CR 303.4a)"],
+          "engineTestIds": ["cards/sunbond.test.ts::sunbond-counters-for-life-gained"],
+          "viewerScenarioIds": ["sunbond-counters-for-life-gained"]
+        },
+        {
+          "oracleText": "Enchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\"",
+          "implementation": [
+            "granted gainsLife trigger (player you = the enchanted creature's controller); \"that many\" reads the life gained (damageDealt scope) into putCountersEach on the creature itself"
+          ],
+          "engineTestIds": [
+            "cards/sunbond.test.ts::sunbond-counters-for-life-gained",
+            "cards/sunbond.test.ts::sunbond-opponent-gain-does-nothing",
+            "batch15.test.ts::batch15-sunbond"
+          ],
+          "viewerScenarioIds": [
+            "sunbond-counters-for-life-gained",
+            "sunbond-opponent-gain-does-nothing"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "235bf0ba-658c-463f-b112-7478ba27bd7b": {
+      "name": "Captain Lannery Storm",
+      "oracleSha256": "6e683b4ccb492f52f38059f79ca4864b360d294ea1a2e55ea1a7a0aaf915d1f1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.",
+          "implementation": [
+            "sacrificed trigger whose subject is the Treasure artifact type (CR 205.3g) you controlled; +1/+0 to itself until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/captain-lannery-storm.test.ts::captain-lannery-storm-sacrifice-treasure",
+            "cards/captain-lannery-storm.test.ts::captain-lannery-storm-opponent-treasure",
+            "batch15.test.ts::batch15-lannery-storm"
+          ],
+          "viewerScenarioIds": [
+            "captain-lannery-storm-sacrifice-treasure",
+            "captain-lannery-storm-opponent-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

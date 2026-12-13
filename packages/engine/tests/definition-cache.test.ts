@@ -76,7 +76,8 @@ describe('definition cache', () => {
   });
 
   it('collects diagnostics on every call instead of reading the cache', () => {
-    const text = 'When ~ enters, you gain life equal to the number of Shrines you control.';
+    const text =
+      "When ~ enters, you gain life equal to the number of times you've cycled a card this game.";
     const shrineCard = { ...card, oracleText: text };
     interpretCard(shrineCard);
     const { definition, failures } = interpretCardWithDiagnostics(shrineCard);

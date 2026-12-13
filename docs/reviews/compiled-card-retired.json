@@ -128,6 +128,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the intervening-if is missing from the trigger, so it triggers when the condition is false. With four counters it still tutors."
     },
     {
+      "name": "Bag End Banquet",
+      "oracleId": "2522a9dd-bcf3-4b84-abff-52b9e6dbde34",
+      "patchSha256": "7ce2d98f1b4df4c29ce1ce79f9fd281d387eab245b5db5f72f35f91b1db289d0",
+      "batch": "chunk-011",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Battle Cry Goblin",
       "oracleId": "e74c4001-d958-4d2b-b57d-c3601f01580c",
       "patchSha256": "7d9703e4366e0c694031f7f929e8ffebfe5fb32adabd16033cf68f95619aca36",
@@ -324,6 +331,13 @@
       "reason": "Sweep 2026-11-19 (#95): a land's tapped-for-mana rider also augments its non-tap mana abilities, and attachedToSource never matches in a mana rider (same as Fertile Ground)."
     },
     {
+      "name": "Deadeye Quartermaster",
+      "oracleId": "40abba38-533b-4f51-99e9-a2b337d65171",
+      "patchSha256": "8d5f812d2740458e77c0ebf2421efeb86dbc115de634ddeb2229f6f928904fa2",
+      "batch": "chunk-011",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Delete",
       "oracleId": "01d0156f-c26a-4668-a3a4-15ee0790d1b6",
       "patchSha256": "cd60480aabce12bcde38329c673f2c7eac0edec2a607ddde6baa2e999e141533",
@@ -406,6 +420,13 @@
       "patchSha256": "0d0bc82ca5ecdf320db1e6958aa0510065ff0c2b0b22a04184d5a1615c9c2e18",
       "batch": "chunk-004",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Eivor, Battle-Ready",
+      "oracleId": "1b4a07bd-5345-4520-bd05-b5173e08135c",
+      "patchSha256": "9f9605de8b4e3fd546f859df8dace2656e0d212f11cea02c1a5cb20c5f551047",
+      "batch": "chunk-012",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
       "name": "Electroduplicate",
@@ -576,6 +597,13 @@
       "reason": "Two independent 'whenever' triggers merged into one anyOf trigger, so an entrant matching both triggers once (PR review)."
     },
     {
+      "name": "Go-Shintai of Boundless Vigor",
+      "oracleId": "183cfd35-c18a-4838-94e5-1ad66e6bd325",
+      "patchSha256": "ab3bf42d57b502619431835584842f996bc94eed71d511edd1f851c3baf01725",
+      "batch": "chunk-007",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Gods Willing",
       "oracleId": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
       "patchSha256": "3419eaffd5669d31ddb8902b0cc5cd6e6d5a67c451ef9f8435fb92a25e384ec4",
@@ -623,6 +651,13 @@
       "patchSha256": "97a5b2a79c3466bc94273467ee573470a04d6a4af1fef018dbf2a04a9e429335",
       "batch": "chunk-005",
       "reason": "Sweep 2026-11-19 (#95): a land's tapped-for-mana rider also augments its non-tap mana abilities (same as Mana Flare)."
+    },
+    {
+      "name": "Heliod's Pilgrim",
+      "oracleId": "0fe01c7d-f435-44c1-82f1-0ec2c47d4704",
+      "patchSha256": "f799c3afc405ddf900c118e8379360fdba09f84f453656d05637deeb573dfc32",
+      "batch": "chunk-004",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
       "name": "Helm of the Host",
@@ -842,6 +877,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
     },
     {
+      "name": "Master Piandao",
+      "oracleId": "e294d9d2-df91-4410-85d3-8ffb13fb2285",
+      "patchSha256": "04db9d5af00c98728899be0391b465f6f3802b1dadf824be93c70fed2c07573d",
+      "batch": "chunk-011",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Master's Rebuke",
       "oracleId": "e68ff836-6e51-4c3a-91e5-f0d649297245",
       "patchSha256": "6e1a255b33f9cd6620b40ef6b2f70b8a14422ad161a82218cb7888e820512b9e",
@@ -933,6 +975,20 @@
       "reason": "Owner review on PR #72, 2026-11-17: queues one trigger for several attackers."
     },
     {
+      "name": "Nuka-Cola Vending Machine",
+      "oracleId": "6cfb03e5-aca6-4fe2-a3f1-93e1f0cbf9e1",
+      "patchSha256": "27873bab8372661066e9571603e7965372491e56a344ffe17baefe8b78138f11",
+      "batch": "chunk-001",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Open the Armory",
+      "oracleId": "2ecf7771-8061-4710-ad2e-80b092ae0b4b",
+      "patchSha256": "2ac79f813cdbb23b7978b216d976c16bf533e20d072c71cd4b79f6dde1eb4d1a",
+      "batch": "chunk-001",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Ouroboroid",
       "oracleId": "50d6fd91-23d3-4d32-804f-6233e4386904",
       "patchSha256": "a52b507f6d127d93b69e6bf2bb574544b567758d7b278f8dcb49f62f9f8f8651",
@@ -987,6 +1043,13 @@
       "patchSha256": "efe226a033ada28591fd0d02fcd866843cfb79be54acefb76afc22c0bf1593b8",
       "batch": "chunk-010",
       "reason": "A battlefield selfOnly activation cost reduction is never applied (chunk 012)."
+    },
+    {
+      "name": "Power Fist",
+      "oracleId": "bdfcf7df-8c06-4abe-af41-eccabb9fc2c8",
+      "patchSha256": "01402543e1d30a0208a18238ee8e3afc46bf9941ae769cf8109ba1ae3145357e",
+      "batch": "chunk-002",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
       "name": "Primal Empathy",
@@ -1206,6 +1269,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Shrine Steward",
+      "oracleId": "993a91fa-84ed-4688-9884-e03cbad6c791",
+      "patchSha256": "06784e8745b206c704e60a25acdf8f9e3b229ab1827f43ddced8f8df1a6fd77c",
+      "batch": "chunk-014",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Sigarda, Font of Blessings",
       "oracleId": "5fe07a76-f261-4f16-8a15-571bed707261",
       "patchSha256": "8d7ff4632484b7d35e238dd596d0e9b56b33647c0f5960cafc12ad632f1be114",
@@ -1332,6 +1402,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
     },
     {
+      "name": "Steelshaper's Gift",
+      "oracleId": "d9abda7e-6ca2-42ea-ab24-c542e57014f1",
+      "patchSha256": "9f6bb0c6660953445e5c390ec96d5c4a1462a8a4ae67de5658fa73058dff7268",
+      "batch": "chunk-001",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
       "name": "Stew the Coneys",
       "oracleId": "f6f1b8da-5e7c-4121-9b0f-fd6678b04991",
       "patchSha256": "2779f086484e3f35e1449f91b33c6506b2e134b21b0594ccd5f8945adeddb7d8",
@@ -1393,6 +1470,13 @@
       "patchSha256": "3496fb51f3f66b74bb8e9be19472dea6f752920a36b4993a2b92c2993a032bb2",
       "batch": "chunk-002",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Three Dreams",
+      "oracleId": "b3f9da94-c822-49b8-a1fc-be82189206af",
+      "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
+      "batch": "chunk-012",
+      "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
       "name": "Tormod's Crypt",

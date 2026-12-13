@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Sunbond",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sunbond-counters-for-life-gained",
+      "title": "Sunbond: cast it on a creature, then gain 3 life: three +1/+1 counters",
+      "clauses": [2],
+      "instructions": ["Cast Sunbond on Scenario Bear, then cast Scenario Salve."],
+      "expectedOutcome": "You gain 3 life (43), and Scenario Bear gets three +1/+1 counters and is 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Sunbond", "Scenario Salve"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sunbond/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "sunbond-opponent-gain-does-nothing",
+      "title": "Sunbond: an opponent gaining life puts no counters on your creature",
+      "clauses": [2],
+      "instructions": ["On P2's turn, P2 casts Scenario Salve."],
+      "expectedOutcome": "P2 goes to 43; your Scenario Bear stays 2/2 with no counters.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            { "card": "Sunbond", "attachedTo": { "player": "P1", "card": "Scenario Bear" } }
+          ]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1130,7 +1130,23 @@ function manaSources(
       // from a tapped, summoning-sick creature. Availability is per ability, not per permanent.
       .filter((a) => canPayNonManaCosts(ctx, perm, a.costs ?? TAP_COST));
 
-    for (const entry of statics) {
+    // Riders that read what the land produced go first, then independent fixed bonuses, so the
+    // order of the permanents on the battlefield never changes what a payment may make.
+    const riderOrder = [
+      ...statics.filter(
+        (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind !== 'fixed',
+      ),
+      ...statics.filter(
+        (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind === 'fixed',
+      ),
+    ];
+    // How many units each ability made before any rider added to it: "one mana of any type that
+    // land produced" reads the land's own mana, never another trigger's bonus (CR 605.1b, each
+    // triggered mana ability resolves on its own).
+    const baseUnits = new Map<object, number>();
+    const baseOf = (ability: { units: ManaUnit[] }): number =>
+      baseUnits.get(ability) ?? ability.units.length;
+    for (const entry of riderOrder) {
       const rider = entry.static;
       if (rider.kind !== 'manaActivationRider') continue;
       const riderSource = ctx.state.battlefield.find(
@@ -1170,41 +1186,100 @@ function manaSources(
             ability.linked === true || index === first ? [color] : unit,
           );
           const without = ability.units.map((unit) => unit.filter((symbol) => symbol !== color));
+          const base = baseOf(ability);
+          const withBonus = {
+            ...fixedProduction,
+            stateDependentProduction: true as const,
+            units: [...withColor, [color]],
+          };
+          baseUnits.set(withBonus, base);
           return [
-            {
-              ...fixedProduction,
-              stateDependentProduction: true as const,
-              units: [...withColor, [color]],
-            },
+            withBonus,
             ...(without.every((unit) => unit.length > 0)
-              ? [{ ...fixedProduction, stateDependentProduction: true as const, units: without }]
+              ? [
+                  ((next) => {
+                    baseUnits.set(next, base);
+                    return next;
+                  })({
+                    ...fixedProduction,
+                    stateDependentProduction: true as const,
+                    units: without,
+                  }),
+                ]
               : []),
           ];
         });
         continue;
       }
       const add = rider.add;
-      abilities = abilities.map((ability) => {
-        if (!riderApplies(ability)) return ability;
+      abilities = abilities.flatMap((ability) => {
+        if (!riderApplies(ability)) return [ability];
         const { productionSpec: _productionSpec, ...fixedProduction } = ability;
-        if (add.kind === 'fixed') {
-          return {
-            ...fixedProduction,
-            stateDependentProduction: true as const,
-            units: [...ability.units, ...add.units],
-          };
-        }
-        const producedTypes = [...new Set(ability.units.flat())];
-        if (producedTypes.length === 0)
-          return { ...fixedProduction, stateDependentProduction: true as const };
-        return {
-          ...fixedProduction,
-          stateDependentProduction: true as const,
-          units: [...ability.units, producedTypes],
-          ...(ability.linked === true || ability.units.length === 1
-            ? { linked: true as const }
-            : {}),
+        const base = baseOf(ability);
+        const keep = <T extends { units: ManaUnit[] }>(next: T): T => {
+          baseUnits.set(next, base);
+          return next;
         };
+        if (add.kind === 'fixed') {
+          // An independent bonus: its own units, chosen apart from the land's. A land whose own
+          // mana is linked ("two mana of any one color") keeps that link to its own units only,
+          // so each color it can make becomes a fixed alternative (one {T}, so only one is ever
+          // used) and the bonus stays free.
+          if (ability.linked === true && ability.units.some((unit) => unit.length > 1)) {
+            const { linked: _linked, ...unlinked } = fixedProduction;
+            const own = ability.units.slice(0, base);
+            const added = ability.units.slice(base);
+            const symbols = [...new Set(own.flat())].filter((symbol) =>
+              own.every((unit) => unit.includes(symbol)),
+            );
+            return symbols.map((symbol) =>
+              keep({
+                ...unlinked,
+                stateDependentProduction: true as const,
+                units: [...own.map(() => [symbol]), ...added, ...add.units],
+              }),
+            );
+          }
+          return [
+            keep({
+              ...fixedProduction,
+              stateDependentProduction: true as const,
+              units: [...ability.units, ...add.units],
+            }),
+          ];
+        }
+        const own = ability.units.slice(0, base);
+        const added = ability.units.slice(base);
+        if (own.length === 0)
+          return [keep({ ...fixedProduction, stateDependentProduction: true as const })];
+        // The land's own mana is fixed: the bonus is any one of the types it made.
+        if (own.every((unit) => unit.length === 1))
+          return [
+            keep({
+              ...fixedProduction,
+              stateDependentProduction: true as const,
+              units: [...ability.units, [...new Set(own.flat())]],
+            }),
+          ];
+        // The land's own mana is a choice: the bonus follows the choice, so each outcome is an
+        // alternative (one {T}, so only one is ever used) with its mana fixed, and any other
+        // bonus keeps its own independent choice.
+        const outcomes: ManaUnit[][] =
+          ability.linked === true || own.length === 1
+            ? [...new Set(own.flat())].map((symbol) => own.map(() => [symbol]))
+            : own.reduce<ManaUnit[][]>(
+                (partial, unit) =>
+                  partial.flatMap((prefix) => unit.map((symbol) => [...prefix, [symbol]])),
+                [[]],
+              );
+        const { linked: _linked, ...unlinked } = fixedProduction;
+        return outcomes.map((outcome) =>
+          keep({
+            ...unlinked,
+            stateDependentProduction: true as const,
+            units: [...outcome, ...added, [...new Set(outcome.flat())]],
+          }),
+        );
       });
     }
     if (abilities.length === 0) continue;

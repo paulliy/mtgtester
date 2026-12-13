@@ -87677,7 +87677,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control",
+        "description": "At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.",
         "effects": [
           {
             "amount": {
@@ -87687,12 +87687,12 @@
                 "kind": "allOf",
                 "of": [
                   {
-                    "kind": "subtype",
-                    "value": "Aura"
-                  },
-                  {
                     "kind": "controller",
                     "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Aura"
                   }
                 ]
               }
@@ -87707,12 +87707,12 @@
                 "kind": "allOf",
                 "of": [
                   {
-                    "kind": "subtype",
-                    "value": "Aura"
-                  },
-                  {
                     "kind": "controller",
                     "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Aura"
                   }
                 ]
               }
@@ -87721,6 +87721,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "player": "you",

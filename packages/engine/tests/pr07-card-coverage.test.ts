@@ -3016,9 +3016,11 @@ describe('Eriette of the Charmed Apple', () => {
       kind: 'countPermanents',
       selector: {
         kind: 'allOf',
+        // The interpreter's reading since coverage batch 15 (artifact and enchantment types as
+        // subjects); the override keeps only the attack restriction.
         of: [
-          { kind: 'subtype', value: 'Aura' },
           { kind: 'controller', who: 'you' },
+          { kind: 'subtype', value: 'Aura' },
         ],
       },
       scope: 'you',
