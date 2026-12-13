@@ -24,7 +24,8 @@ type Helpers = {
  * enchanted creature, "that player sacrifices" at each upkeep, "deals damage" triggers, damage to an
  * opponent of an Aura's controller, predefined tokens, an extra turn that ends in a loss, the Pact
  * upkeep payment, doubling a life total, an either-or additional cost, a "discard a creature card"
- * activation cost, "for each creature destroyed this way", and a countered spell's controller).
+ * activation cost, "for each creature destroyed this way", a countered spell's controller, and three
+ * cards the card compiler's API run compiled: Culling Ritual, Aetherflux Reservoir and The Reaver Cleaver).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -1886,6 +1887,77 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(hand(page, 'Scenario Book')).toHaveCount(1);
       await expect(logLines(page, /discards/)).toHaveCount(0);
+    },
+    'culling-ritual-mana-per-destroyed': async (page) => {
+      await startCast(page, 'Culling Ritual');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const black = page.getByRole('button', { name: /^Distribute 2 mana \(allowed: \{B\}/ });
+      await passStackUntil(page, black);
+      await black.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Culling Ritual'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'culling-ritual-survivor-not-counted': async (page) => {
+      await startCast(page, 'Culling Ritual');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const green = page.getByRole('button', { name: /^Distribute 1 mana \(allowed: \{G\}/ });
+      await passStackUntil(page, green);
+      await green.click();
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P2', 'Scenario Wall')).toHaveCount(1);
+    },
+    'aetherflux-reservoir-counts-the-turn': async (page) => {
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await startCast(page, 'Aetherflux Reservoir');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Aetherflux Reservoir'));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await startCast(page, 'Scenario Review');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'aetherflux-reservoir-not-its-own-cast': async (page) => {
+      await startCast(page, 'Aetherflux Reservoir');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Aetherflux Reservoir'));
+      await settled(page);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'reaver-cleaver-treasures-per-damage': async (page) => {
+      await startCast(page, 'The Reaver Cleaver');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const cleaver = permanent(page, 'P1', 'The Reaver Cleaver').first();
+      await passStackUntil(page, cleaver.and(actionable(page)));
+      await cleaver.click();
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await expect(bear).toHaveClass(/targetable|actionable/);
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure').first());
+      await expect(
+        permanent(page, 'P1', 'Treasure').first().locator('.stack-count-badge'),
+      ).toHaveText(/3/);
+    },
+    'reaver-cleaver-blocked-no-treasure': async (page) => {
+      const cleaver = permanent(page, 'P1', 'The Reaver Cleaver').first();
+      await passUntil(page, cleaver.and(actionable(page)));
+      await cleaver.click();
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await expect(bear).toHaveClass(/targetable|actionable/);
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      // P2's block of the Bear with Scenario Wall comes from the scenario script.
+      await decide(page, 'All 3 damage to Scenario Wall');
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Wall'));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
     },
     'fumigate-gains-per-creature': async (page) => {
       await cast(page, 'Fumigate', /Fumigate[^]*resolves/);

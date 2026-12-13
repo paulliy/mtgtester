@@ -31,10 +31,10 @@
             "normal cast, priority, attack declaration and triggered ability resolution"
           ],
           "engineTestIds": [
-            "Drakuseth \u2014 'Drakuseth deals' fixed and other targets > deals 4 to the fixed target and 3 to each of up to two OTHER targets, excluding the fixed pick",
-            "Drakuseth \u2014 'it deals' fixed and other targets > deals 4 to the fixed target and 3 to each of up to two OTHER targets, excluding the fixed pick",
-            "Drakuseth \u2014 'Drakuseth deals' fixed and other targets > stops early when the controller declines further \"other\" targets",
-            "Drakuseth \u2014 'it deals' fixed and other targets > stops early when the controller declines further \"other\" targets",
+            "Drakuseth — 'Drakuseth deals' fixed and other targets > deals 4 to the fixed target and 3 to each of up to two OTHER targets, excluding the fixed pick",
+            "Drakuseth — 'it deals' fixed and other targets > deals 4 to the fixed target and 3 to each of up to two OTHER targets, excluding the fixed pick",
+            "Drakuseth — 'Drakuseth deals' fixed and other targets > stops early when the controller declines further \"other\" targets",
+            "Drakuseth — 'it deals' fixed and other targets > stops early when the controller declines further \"other\" targets",
             "drakuseth-wording-viewer-three-targets casts, attacks, and resolves the printed damage",
             "drakuseth-wording-viewer-decline-others casts, attacks, and resolves the printed damage"
           ],
@@ -121,7 +121,7 @@
       "implementationStatus": "implemented-reviewed",
       "clauses": [
         {
-          "oracleText": "Ward\u2014Pay 2 life.",
+          "oracleText": "Ward—Pay 2 life.",
           "implementation": ["structured life-payment ward cost"],
           "engineTestIds": [
             "gev-ward-pay-life",
@@ -395,7 +395,7 @@
       "clauses": [
         {
           "id": "aether-channeler-enters-modes",
-          "oracleText": "When this creature enters, choose one \u2014",
+          "oracleText": "When this creature enters, choose one —",
           "implementation": [
             "enters trigger on self; modal, one mode, chosen as the trigger is put on the stack (CR 700.2a)",
             "a mode whose target cannot be chosen is not offered; targetless modes declare targetSlots: []"
@@ -457,8 +457,8 @@
             "cytoplast-pinned-oracle-supported",
             "cytoplast-normal-cast-graft",
             "cytoplast-cast-cost-and-timing",
-            "cytoplast-graft-transfer \u2014 another creature controlled by P1 receives a counter through the optional trigger",
-            "cytoplast-graft-transfer \u2014 another creature controlled by P2 receives a counter through the optional trigger",
+            "cytoplast-graft-transfer — another creature controlled by P1 receives a counter through the optional trigger",
+            "cytoplast-graft-transfer — another creature controlled by P2 receives a counter through the optional trigger",
             "cytoplast-graft-decline",
             "cytoplast-last-graft-dies"
           ],
@@ -480,8 +480,8 @@
             "cytoplast-activation-costs",
             "cytoplast-counter-removed-before-resolution",
             "cytoplast-source-control-changes-pending",
-            "cytoplast-source-gone-at-resolution \u2014 missing source gives no control even when it blinked=false",
-            "cytoplast-source-gone-at-resolution \u2014 missing source gives no control even when it blinked=true",
+            "cytoplast-source-gone-at-resolution — missing source gives no control even when it blinked=false",
+            "cytoplast-source-gone-at-resolution — missing source gives no control even when it blinked=true",
             "cytoplast-target-blink",
             "cytoplast-source-phases"
           ],
@@ -917,7 +917,7 @@
           "id": "sage-of-fables-remove-counter-draw",
           "oracleText": "{2}, Remove a +1/+1 counter from a creature you control: Draw a card.",
           "implementation": [
-            "interpreted activated ability: costs [mana {2}, new removeCountersFromAmong(+1/+1, 1, your creatures)] \u2014 the counter comes off any creature you control (the Sage included), chosen while paying when there is more than one; effect draw(1)"
+            "interpreted activated ability: costs [mana {2}, new removeCountersFromAmong(+1/+1, 1, your creatures)] — the counter comes off any creature you control (the Sage included), chosen while paying when there is more than one; effect draw(1)"
           ],
           "engineTestIds": [
             "sage-of-fables-pinned-oracle-supported",
@@ -1321,7 +1321,7 @@
       "clauses": [
         {
           "id": "lich-death-distinct-modes",
-          "oracleText": "When this creature dies, choose one or more. Each mode must target a different player.\n\u2022 Target opponent sacrifices a creature of their choice.\n\u2022 Target opponent discards two cards.\n\u2022 Target opponent loses 5 life.",
+          "oracleText": "When this creature dies, choose one or more. Each mode must target a different player.\n• Target opponent sacrifices a creature of their choice.\n• Target opponent discards two cards.\n• Target opponent loses 5 life.",
           "implementation": [
             "exact onDies trigger with last-known controller; nonrepeatable choose one to three modes, each with a different opponent target",
             "sacrificeTargetPlayerCreature, discardTarget count2, loseLifeTarget amount5; individual illegal modes skip and all-illegal targets fizzle"
@@ -1576,7 +1576,7 @@
       "gameplayAiScenarioIds": []
     },
     "e6f2ba06-2c92-48b7-a95f-ea6bf35aa0fe": {
-      "name": "Ol\u00f3rin's Searing Light",
+      "name": "Olórin's Searing Light",
       "oracleSha256": "74b48c19f85169bedb91b2a35f8d7d0315725b1c5e5f74d820366ace70a43641",
       "implementationStatus": "implemented-reviewed",
       "clauses": [
@@ -1598,7 +1598,7 @@
         },
         {
           "id": "olorin-spell-mastery-damage",
-          "oracleText": "Spell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, Ol\u00f3rin's Searing Light deals damage to each opponent equal to the power of the creature they exiled.",
+          "oracleText": "Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Olórin's Searing Light deals damage to each opponent equal to the power of the creature they exiled.",
           "implementation": [
             "damageIfGraveyardSpellsAtLeast: count instant/sorcery cards after exile; damage based on pre-exile power, with simultaneous player damage observations"
           ],
@@ -1811,7 +1811,7 @@
           "oracleText": "Enchanted creature gets +10/+10 and has trample",
           "implementation": [
             "interpreted Aura spell (enchant creature) plus a layer 7d +10/+10 and a layer 6 trample grant on the creature this Aura is attached to (attachedToSource); only the enchanted creature changes and an unattached Aura grants nothing",
-            "the Kindred card type (CR 308) is accepted only on Auras, so Eldrazi Conscription is cast and resolves as a Kindred Enchantment \u2014 Eldrazi Aura, while another Kindred card, such as a Kindred instant, stays unmodeled"
+            "the Kindred card type (CR 308) is accepted only on Auras, so Eldrazi Conscription is cast and resolves as a Kindred Enchantment — Eldrazi Aura, while another Kindred card, such as a Kindred instant, stays unmodeled"
           ],
           "engineTestIds": [
             "eldrazi-conscription-pinned-oracle-supported",
@@ -2083,7 +2083,7 @@
           "oracleText": "Bestow {2}{W}{W}",
           "implementation": [
             "interpreted bestow alternative cost (CR 702.103a): a second way to cast the card, offered only when its cost can be paid and a creature can be enchanted, whose spell is an Aura spell with enchant creature (CR 702.103b) that targets the creature it will enchant, so Aura-spell cast triggers see it; cast for its mana cost it is an ordinary creature spell",
-            "a bestowed Eidolon enters attached as a noncreature Enchantment \u2014 Aura through a type-changing effect; if its target is illegal on resolution it resolves as a creature (CR 702.103e), and when the enchanted creature leaves or the host is one it may not enchant, such as a creature with protection from white, it becomes an unattached creature instead of going to the graveyard (CR 702.103f)"
+            "a bestowed Eidolon enters attached as a noncreature Enchantment — Aura through a type-changing effect; if its target is illegal on resolution it resolves as a creature (CR 702.103e), and when the enchanted creature leaves or the host is one it may not enchant, such as a creature with protection from white, it becomes an unattached creature instead of going to the graveyard (CR 702.103f)"
           ],
           "engineTestIds": [
             "eidolon-of-countless-battles-pinned-oracle-supported",
@@ -2706,15 +2706,15 @@
           "implementation": ["dynamic commander color-identity life payment"],
           "engineTestIds": [
             "war-room-commander-identity-life-cost",
-            "war-room-dynamic-life-identity-matrix \u2014 charges the mono-color identity exactly and draws once",
-            "war-room-dynamic-life-identity-matrix \u2014 charges the two-color identity exactly and draws once",
-            "war-room-dynamic-life-identity-matrix \u2014 charges the three-color identity exactly and draws once",
-            "war-room-dynamic-life-identity-matrix \u2014 charges the four-color identity exactly and draws once",
-            "war-room-dynamic-life-identity-matrix \u2014 charges the five-color identity exactly and draws once",
-            "war-room-dynamic-life-partner-identity-union \u2014 disjoint partners pay the union, not the sum",
-            "war-room-dynamic-life-partner-identity-union \u2014 overlapping partners pay the union, not the sum",
-            "war-room-dynamic-life-partner-identity-union \u2014 identical partners pay the union, not the sum",
-            "war-room-dynamic-life-partner-identity-union \u2014 colorless plus a mono partner pay the union, not the sum",
+            "war-room-dynamic-life-identity-matrix — charges the mono-color identity exactly and draws once",
+            "war-room-dynamic-life-identity-matrix — charges the two-color identity exactly and draws once",
+            "war-room-dynamic-life-identity-matrix — charges the three-color identity exactly and draws once",
+            "war-room-dynamic-life-identity-matrix — charges the four-color identity exactly and draws once",
+            "war-room-dynamic-life-identity-matrix — charges the five-color identity exactly and draws once",
+            "war-room-dynamic-life-partner-identity-union — disjoint partners pay the union, not the sum",
+            "war-room-dynamic-life-partner-identity-union — overlapping partners pay the union, not the sum",
+            "war-room-dynamic-life-partner-identity-union — identical partners pay the union, not the sum",
+            "war-room-dynamic-life-partner-identity-union — colorless plus a mono partner pay the union, not the sum",
             "war-room-dynamic-life-commander-zone-independent",
             "war-room-dynamic-life-insufficient-life",
             "war-room-dynamic-life-colorless-identity-zero",
@@ -2792,8 +2792,8 @@
           ],
           "engineTestIds": [
             "comeuppance-pinned-oracle-supported",
-            "comeuppance-creature-source \u2014 combat damage from a creature is prevented and Comeuppance deals that much to that creature, not to its controller",
-            "comeuppance-creature-source \u2014 noncombat damage from a creature ability is prevented and reflected to that creature too, and a creature that has left takes nothing and its controller is not hurt instead",
+            "comeuppance-creature-source — combat damage from a creature is prevented and Comeuppance deals that much to that creature, not to its controller",
+            "comeuppance-creature-source — noncombat damage from a creature ability is prevented and reflected to that creature too, and a creature that has left takes nothing and its controller is not hurt instead",
             "comeuppance-order-choice"
           ],
           "viewerScenarioIds": ["comeuppance-viewer-prevent-and-reflect"]
@@ -3134,8 +3134,8 @@
             "humble-defector-normal-cast-unavailable-without-red",
             "humble-defector-normal-cast-rejects-wrong-turn-main-and-combat",
             "humble-defector-activates-after-ready-cast-and-transfers-to-p3",
-            "humble-defector-pending-ability-retains-original-controller-and-target \u2014 temporary controller P2 does not replace the pending ability controller or mask the permanent transfer",
-            "humble-defector-pending-ability-retains-original-controller-and-target \u2014 temporary controller P3 does not replace the pending ability controller or mask the permanent transfer",
+            "humble-defector-pending-ability-retains-original-controller-and-target — temporary controller P2 does not replace the pending ability controller or mask the permanent transfer",
+            "humble-defector-pending-ability-retains-original-controller-and-target — temporary controller P3 does not replace the pending ability controller or mask the permanent transfer",
             "humble-defector-gain-control-target-recipient-preserves-until-eot-and-same-controller"
           ],
           "viewerScenarioIds": ["humble-defector-viewer-draw-then-opponent-takes-control"]
@@ -3192,9 +3192,9 @@
           ],
           "engineTestIds": [
             "selfless-squire-pinned-oracle-supported",
-            "selfless-squire-counters \u2014 each prevented source puts that many +1/+1 counters on the Squire, once per source: two attackers make two triggers",
-            "selfless-squire-counters \u2014 the trigger belongs to the Squire alone: with no shield, a Fog-style combat shield to you still counts, and damage to someone else or to your creature does not",
-            "selfless-squire-counters \u2014 Gisela's \"prevent half that damage, rounded up\" is prevention too: with no shield, 3 damage to you is 2 prevented and counted, 1 dealt",
+            "selfless-squire-counters — each prevented source puts that many +1/+1 counters on the Squire, once per source: two attackers make two triggers",
+            "selfless-squire-counters — the trigger belongs to the Squire alone: with no shield, a Fog-style combat shield to you still counts, and damage to someone else or to your creature does not",
+            "selfless-squire-counters — Gisela's \"prevent half that damage, rounded up\" is prevention too: with no shield, 3 damage to you is 2 prevented and counted, 1 dealt",
             "selfless-squire-order-choice"
           ],
           "viewerScenarioIds": ["selfless-squire-viewer-prevent-and-grow"]
@@ -3245,7 +3245,7 @@
           "id": "weathered-wayfarer-conditional-search",
           "oracleText": "{W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you.",
           "implementation": [
-            "interpreted activated ability: costs [mana {W}, tap], effects searchLibrary(Land \u2192 hand, reveal) then shuffle",
+            "interpreted activated ability: costs [mana {W}, tap], effects searchLibrary(Land → hand, reveal) then shuffle",
             "the generic search grammar now keeps 'reveal it' as reveal: true, so searchFound is public (CR 701.16a)",
             "condition opponentControlsMore(Land) from the 'Activate only if' grammar: some single opponent controls more lands than you (not opponents pooled)"
           ],
@@ -3487,9 +3487,9 @@
           ],
           "engineTestIds": [
             "deflecting-palm-pinned-oracle-supported",
-            "deflecting-palm-chosen-source \u2014 the chosen creature's combat damage to you is prevented and Deflecting Palm deals that much to its controller, after the combat damage and as itself",
-            "deflecting-palm-chosen-source \u2014 damage from a different source is not prevented, and the shield is still there for the chosen one",
-            "deflecting-palm-chosen-source \u2014 a chosen spell on the stack is prevented and reflected to its controller, and the choice also offers permanents",
+            "deflecting-palm-chosen-source — the chosen creature's combat damage to you is prevented and Deflecting Palm deals that much to its controller, after the combat damage and as itself",
+            "deflecting-palm-chosen-source — damage from a different source is not prevented, and the shield is still there for the chosen one",
+            "deflecting-palm-chosen-source — a chosen spell on the stack is prevented and reflected to its controller, and the choice also offers permanents",
             "deflecting-palm-one-shot",
             "deflecting-palm-this-turn",
             "deflecting-palm-new-object",
@@ -3505,9 +3505,9 @@
           ],
           "engineTestIds": [
             "deflecting-palm-pinned-oracle-supported",
-            "deflecting-palm-chosen-source \u2014 the chosen creature's combat damage to you is prevented and Deflecting Palm deals that much to its controller, after the combat damage and as itself",
-            "deflecting-palm-chosen-source \u2014 damage from a different source is not prevented, and the shield is still there for the chosen one",
-            "deflecting-palm-chosen-source \u2014 a chosen spell on the stack is prevented and reflected to its controller, and the choice also offers permanents",
+            "deflecting-palm-chosen-source — the chosen creature's combat damage to you is prevented and Deflecting Palm deals that much to its controller, after the combat damage and as itself",
+            "deflecting-palm-chosen-source — damage from a different source is not prevented, and the shield is still there for the chosen one",
+            "deflecting-palm-chosen-source — a chosen spell on the stack is prevented and reflected to its controller, and the choice also offers permanents",
             "deflecting-palm-reflection-target",
             "deflecting-palm-order-choice"
           ],
@@ -3647,7 +3647,7 @@
         },
         {
           "id": "shadrix-combat-distinct-modes",
-          "oracleText": "At the beginning of combat on your turn, you may choose two. Each mode must target a different player.\n\u2022 Target player creates a 2/1 white and black Inkling creature token with flying.\n\u2022 Target player draws a card and loses 1 life.\n\u2022 Target player puts a +1/+1 counter on each creature they control.",
+          "oracleText": "At the beginning of combat on your turn, you may choose two. Each mode must target a different player.\n• Target player creates a 2/1 white and black Inkling creature token with flying.\n• Target player draws a card and loses 1 life.\n• Target player puts a +1/+1 counter on each creature they control.",
           "implementation": [
             "optional nonrepeatable choose-two modes announced at beginning of your combat",
             "differentPlayerTargetSlots: sequential ordinary player choices with joint mode feasibility",
@@ -3834,9 +3834,9 @@
             "Faithful authored behavior for Promise of Loyalty: Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it."
           ],
           "engineTestIds": [
-            "white-black-control-curse-promise.test.ts::promise-loyalty-c01 \u2014 normal cast gets APNAP choices from every creature player before counters or sacrifices change the board",
-            "white-black-control-curse-promise.test.ts::promise-loyalty-c02 \u2014 vow creature attack restriction excludes caster and their planeswalker but allows another opponent",
-            "white-black-control-curse-promise.test.ts::promise-loyalty-c02 \u2014 restriction follows a control change, ends with vow counter removal, and does not transfer to a blinked object"
+            "white-black-control-curse-promise.test.ts::promise-loyalty-c01 — normal cast gets APNAP choices from every creature player before counters or sacrifices change the board",
+            "white-black-control-curse-promise.test.ts::promise-loyalty-c02 — vow creature attack restriction excludes caster and their planeswalker but allows another opponent",
+            "white-black-control-curse-promise.test.ts::promise-loyalty-c02 — restriction follows a control change, ends with vow counter removal, and does not transfer to a blinked object"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-curse-promise.test.ts"],
           "viewerScenarioIds": ["promise-of-loyalty-viewer-apnap-vow-and-sacrifice"]
@@ -3887,11 +3887,11 @@
       "clauses": [
         {
           "id": "mob-rule-mode-announcement",
-          "oracleText": "Choose one \u2014",
+          "oracleText": "Choose one —",
           "implementation": ["announcement-time modal selection"],
           "engineTestIds": [
-            "mob-rule-normal-cast-modes \u2014 mode 0 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
-            "mob-rule-normal-cast-modes \u2014 mode 1 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
+            "mob-rule-normal-cast-modes — mode 0 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
+            "mob-rule-normal-cast-modes — mode 1 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
             "mob-rule-cost-and-timing"
           ],
           "viewerScenarioIds": ["mob-rule-viewer-large", "mob-rule-viewer-small"]
@@ -3907,8 +3907,8 @@
             "shared cleanup expiry"
           ],
           "engineTestIds": [
-            "mob-rule-normal-cast-modes \u2014 mode 0 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
-            "mob-rule-normal-cast-modes \u2014 mode 1 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
+            "mob-rule-normal-cast-modes — mode 0 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
+            "mob-rule-normal-cast-modes — mode 1 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
             "mob-rule-cost-and-timing",
             "mob-rule-frozen-set"
           ],
@@ -3925,8 +3925,8 @@
             "shared cleanup expiry"
           ],
           "engineTestIds": [
-            "mob-rule-normal-cast-modes \u2014 mode 0 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
-            "mob-rule-normal-cast-modes \u2014 mode 1 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
+            "mob-rule-normal-cast-modes — mode 0 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
+            "mob-rule-normal-cast-modes — mode 1 steals exactly its power range, untaps your own creatures too, and expires at cleanup",
             "mob-rule-cost-and-timing",
             "mob-rule-frozen-set"
           ],
@@ -4044,7 +4044,7 @@
         },
         {
           "id": "psychomancer-harbinger-of-despair",
-          "oracleText": "Harbinger of Despair \u2014 Whenever this creature or another nontoken artifact you control is put into a graveyard from the battlefield or is put into exile from the battlefield, target opponent loses 1 life and you gain 1 life.",
+          "oracleText": "Harbinger of Despair — Whenever this creature or another nontoken artifact you control is put into a graveyard from the battlefield or is put into exile from the battlefield, target opponent loses 1 life and you gain 1 life.",
           "implementation": [
             "interpreted leavesBattlefield trigger watching anyOf(self, other nontoken artifact you control) with leavesTo [graveyard, exile], read with last-known information",
             "target player (opponent) slot; loseLifeTarget 1, then gainLife 1"
@@ -4222,7 +4222,7 @@
       "clauses": [
         {
           "id": "canoptek-wraith-unblockable",
-          "oracleText": "Wraith Form \u2014 This creature can't be blocked.",
+          "oracleText": "Wraith Form — This creature can't be blocked.",
           "implementation": [
             "static layer 6 setCantBeBlocked on self (authored because an executable override disables generic ability-label stripping)"
           ],
@@ -4234,7 +4234,7 @@
         },
         {
           "id": "canoptek-wraith-scout-search",
-          "oracleText": "Transdimensional Scout \u2014 When this creature deals combat damage to a player, you may pay {3} and sacrifice it. If you do, choose a land you control. Then search your library for up to two basic land cards which have the same name as the chosen land, put them onto the battlefield tapped, then shuffle.",
+          "oracleText": "Transdimensional Scout — When this creature deals combat damage to a player, you may pay {3} and sacrifice it. If you do, choose a land you control. Then search your library for up to two basic land cards which have the same name as the chosen land, put them onto the battlefield tapped, then shuffle.",
           "implementation": [
             "dealsCombatDamageToPlayer trigger on self",
             "mayPayManaAndSacrificeSource({3}): offered only while the Wraith is on the battlefield and {3} is payable",
@@ -4306,7 +4306,7 @@
           "oracleText": "{2}, {T}: Draw a card. Activate only if you control three or more lands with the same name.",
           "implementation": [
             "interpreted activated ability: costs [mana {2}, tap], effect draw(1)",
-            "generic 'Activate only if <condition>' grammar (CR 602.5b) \u2192 condition controlsLandsWithSameName(3): some name shared by three lands you control, tapped or not; checked when the activation is offered and when it is paid"
+            "generic 'Activate only if <condition>' grammar (CR 602.5b) → condition controlsLandsWithSameName(3): some name shared by three lands you control, tapped or not; checked when the activation is offered and when it is paid"
           ],
           "engineTestIds": [
             "endless-atlas-pinned-oracle-supported",
@@ -4379,7 +4379,7 @@
       "clauses": [
         {
           "id": "imotekh-phaeron",
-          "oracleText": "Phaeron \u2014 Whenever one or more artifact cards leave your graveyard, create two 2/2 black Necron Warrior artifact creature tokens.",
+          "oracleText": "Phaeron — Whenever one or more artifact cards leave your graveyard, create two 2/2 black Necron Warrior artifact creature tokens.",
           "implementation": [
             "interpreted leavesGraveyard trigger, subject allOf(type Artifact, controller you), aggregate: one trigger per simultaneous batch of cards leaving your graveyard (CR 603.2c)",
             "createToken: two 2/2 black Necron Warrior artifact creature tokens"
@@ -4394,7 +4394,7 @@
         },
         {
           "id": "imotekh-grand-strategist",
-          "oracleText": "Grand Strategist \u2014 At the beginning of combat on your turn, another target artifact creature you control gets +2/+2 and gains menace until end of turn.",
+          "oracleText": "Grand Strategist — At the beginning of combat on your turn, another target artifact creature you control gets +2/+2 and gains menace until end of turn.",
           "implementation": [
             "interpreted beginningOfCombat trigger (your turn), target creature you control filtered allOf(other, type Artifact)",
             "pump +2/+2 and grant menace until end of turn; with no legal target the trigger is removed"
@@ -4435,7 +4435,7 @@
             "grouped basic-land search enforces a shared land type and permits up to two results"
           ],
           "engineTestIds": [
-            "myriad-landscape-shared-land-type-search \u2014 offers exactly the legal zero-, one-, and two-card grouped choices",
+            "myriad-landscape-shared-land-type-search — offers exactly the legal zero-, one-, and two-card grouped choices",
             "myriad-landscape-search-zero",
             "myriad-landscape-search-one",
             "myriad-landscape-search-two",
@@ -4565,7 +4565,7 @@
         },
         {
           "id": "dread-return-flashback",
-          "oracleText": "Flashback\u2014Sacrifice three creatures.",
+          "oracleText": "Flashback—Sacrifice three creatures.",
           "implementation": [
             "interpreted graveyard nonMana alternativeCast: mana cost {0}, sacrificeOther count 3 of your creatures paid while casting, sorcery timing, exileOnResolution (CR 702.34a); exactly three candidates are sacrificed without a prompt"
           ],
@@ -4665,7 +4665,7 @@
           "id": "sceptre-of-eternal-glory-three-of-one-color",
           "oracleText": "{T}: Add three mana of any one color. Activate only if you control three or more lands with the same name.",
           "implementation": [
-            "interpreted mana ability: three [WUBRG] units, linked (all one color) \u2014 new 'Add N mana of any one color' grammar",
+            "interpreted mana ability: three [WUBRG] units, linked (all one color) — new 'Add N mana of any one color' grammar",
             "condition controlsLandsWithSameName(3) from the generic mana 'Activate only if <condition>' grammar, evaluated when mana sources are listed"
           ],
           "engineTestIds": [
@@ -4697,7 +4697,7 @@
         },
         {
           "id": "shard-of-the-void-dragon-spear",
-          "oracleText": "Spear of the Void Dragon \u2014 Whenever this creature attacks, each opponent sacrifices a nonland permanent of their choice.",
+          "oracleText": "Spear of the Void Dragon — Whenever this creature attacks, each opponent sacrifices a nonland permanent of their choice.",
           "implementation": [
             "interpreted attacks trigger on self; sacrificeOneEachOpponent nonland: each opponent chooses one of their nonland permanents, then all are sacrificed together"
           ],
@@ -4709,7 +4709,7 @@
         },
         {
           "id": "shard-of-the-void-dragon-matter-absorption",
-          "oracleText": "Matter Absorption \u2014 Whenever an artifact is put into a graveyard from the battlefield or is put into exile from the battlefield, put two +1/+1 counters on this creature.",
+          "oracleText": "Matter Absorption — Whenever an artifact is put into a graveyard from the battlefield or is put into exile from the battlefield, put two +1/+1 counters on this creature.",
           "implementation": [
             "interpreted leavesBattlefield trigger watching any artifact (any controller, tokens included) with leavesTo [graveyard, exile]; putCountersEach self +1/+1 x2"
           ],
@@ -4742,21 +4742,21 @@
         },
         {
           "id": "pr11b-the-war-in-heaven-clause-2",
-          "oracleText": "I \u2014 You draw three cards and you lose 3 life.",
+          "oracleText": "I — You draw three cards and you lose 3 life.",
           "implementation": ["TriggerHead.countersPut.chapter", "Effect.draw", "Effect.loseLife"],
           "engineTestIds": ["war-c01-positive"],
           "viewerScenarioIds": ["pr11b-the-war-in-heaven-viewer-chapter-one"]
         },
         {
           "id": "pr11b-the-war-in-heaven-clause-3",
-          "oracleText": "II \u2014 Mill three cards.",
+          "oracleText": "II — Mill three cards.",
           "implementation": ["TriggerHead.countersPut.chapter", "Effect.mill"],
           "engineTestIds": ["war-c02-positive"],
           "viewerScenarioIds": ["pr11b-the-war-in-heaven-viewer-chapter-two"]
         },
         {
           "id": "pr11b-the-war-in-heaven-clause-4",
-          "oracleText": "III \u2014 Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.",
+          "oracleText": "III — Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.",
           "implementation": [
             "TargetSpec.totalManaValueAtMost",
             "Effect.reanimateEachChosen",
@@ -5074,7 +5074,7 @@
         },
         {
           "id": "pr10-trazyn-the-infinite-clause-2",
-          "oracleText": "Prismatic Gallery \u2014 As long as Trazyn is on the battlefield, it has all activated abilities of all artifact cards in your graveyard.",
+          "oracleText": "Prismatic Gallery — As long as Trazyn is on the battlefield, it has all activated abilities of all artifact cards in your graveyard.",
           "implementation": [
             "StaticEffect.grantAbilitiesOf artifact cards in your graveyard",
             "activated and mana abilities"
@@ -5140,13 +5140,13 @@
           "engineTestIds": [
             "arcane-denial-pinned-oracle-and-alias",
             "arcane-denial-normal-cast-priority-stack",
-            "arcane-denial-both-draws-fire-at-first-next-upkeep \u2014 both triggers fire at P2 upkeep",
-            "arcane-denial-both-draws-fire-at-first-next-upkeep \u2014 both triggers fire at P3 upkeep",
-            "arcane-denial-both-draws-fire-at-first-next-upkeep \u2014 both triggers fire at P4 upkeep",
+            "arcane-denial-both-draws-fire-at-first-next-upkeep — both triggers fire at P2 upkeep",
+            "arcane-denial-both-draws-fire-at-first-next-upkeep — both triggers fire at P3 upkeep",
+            "arcane-denial-both-draws-fire-at-first-next-upkeep — both triggers fire at P4 upkeep",
             "arcane-denial-fires-once-at-the-first-upkeep-only",
-            "arcane-denial-affected-player-chooses-zero-one-or-two \u2014 routes draw-0 to the targeted spell controller",
-            "arcane-denial-affected-player-chooses-zero-one-or-two \u2014 routes draw-1 to the targeted spell controller",
-            "arcane-denial-affected-player-chooses-zero-one-or-two \u2014 routes draw-2 to the targeted spell controller",
+            "arcane-denial-affected-player-chooses-zero-one-or-two — routes draw-0 to the targeted spell controller",
+            "arcane-denial-affected-player-chooses-zero-one-or-two — routes draw-1 to the targeted spell controller",
+            "arcane-denial-affected-player-chooses-zero-one-or-two — routes draw-2 to the targeted spell controller",
             "arcane-denial-short-library-retains-zero-one-two-choice",
             "arcane-denial-illegal-target-schedules-nothing",
             "arcane-denial-uncounterable-target-still-schedules-draws",
@@ -5166,9 +5166,9 @@
           ],
           "engineTestIds": [
             "arcane-denial-schedules-same-next-upkeep-caster-mandatory-draw",
-            "arcane-denial-both-draws-fire-at-first-next-upkeep \u2014 both triggers fire at P2 upkeep",
-            "arcane-denial-both-draws-fire-at-first-next-upkeep \u2014 both triggers fire at P3 upkeep",
-            "arcane-denial-both-draws-fire-at-first-next-upkeep \u2014 both triggers fire at P4 upkeep",
+            "arcane-denial-both-draws-fire-at-first-next-upkeep — both triggers fire at P2 upkeep",
+            "arcane-denial-both-draws-fire-at-first-next-upkeep — both triggers fire at P3 upkeep",
+            "arcane-denial-both-draws-fire-at-first-next-upkeep — both triggers fire at P4 upkeep",
             "arcane-denial-fires-once-at-the-first-upkeep-only",
             "arcane-denial-delayed-routing-clone-hash-hidden-info",
             "arcane-denial-prepared-scenario-deterministic-replay"
@@ -5192,7 +5192,7 @@
         },
         {
           "id": "aetheric-amplifier-modal-double",
-          "oracleText": "{4}, {T}: Choose one. Activate only as a sorcery.\n\u2022 Double the number of each kind of counter on target permanent.\n\u2022 Double the number of each kind of counter you have.",
+          "oracleText": "{4}, {T}: Choose one. Activate only as a sorcery.\n• Double the number of each kind of counter on target permanent.\n• Double the number of each kind of counter you have.",
           "implementation": [
             "interpreted as one sorcery-speed activated ability with a choose-one mode block (CR 700.2) costing {4} and tapping it, offered once per mode, so the mode is chosen as the ability is activated",
             "the permanent mode takes one permanent target and its doubleCountersTarget effect adds as many counters of each kind as are already there; the player mode has no target and its doublePlayerCounters effect doubles only your own counters (energy, poison and so on), never an opponent's"
@@ -5223,7 +5223,7 @@
         },
         {
           "id": "canoptek-spyder-artifact-creature-or-vehicle-draw",
-          "oracleText": "Fabricator Claw Array \u2014 Whenever another nontoken artifact creature or Vehicle you control enters, draw a card.",
+          "oracleText": "Fabricator Claw Array — Whenever another nontoken artifact creature or Vehicle you control enters, draw a card.",
           "implementation": [
             "enters trigger on permanent matching other + yours + nontoken + (Artifact and Creature, or subtype Vehicle)",
             "draw(1)"
@@ -5262,7 +5262,7 @@
           "id": "peema-trailblazer-combat-energy",
           "oracleText": "Whenever this creature deals combat damage to a player, you get that many {E}",
           "implementation": [
-            "authored trigger dealsCombatDamageToPlayer(self): gainEnergy(damage dealt) \u2014 trample excess counts"
+            "authored trigger dealsCombatDamageToPlayer(self): gainEnergy(damage dealt) — trample excess counts"
           ],
           "engineTestIds": [
             "peema-trailblazer-combat-damage-energy",
@@ -5272,9 +5272,9 @@
         },
         {
           "id": "peema-trailblazer-exhaust",
-          "oracleText": "Exhaust \u2014 Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control.",
+          "oracleText": "Exhaust — Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control.",
           "implementation": [
-            "authored activated ability: cost payEnergy(6) only (no {T}), new ActivatedAbility.exhaust (CR 702.177) \u2014 recorded per permanent at activation, never reset, cleared only by becoming a new object",
+            "authored activated ability: cost payEnergy(6) only (no {T}), new ActivatedAbility.exhaust (CR 702.177) — recorded per permanent at activation, never reset, cleared only by becoming a new object",
             "effects: putCounters(self, +1/+1, 2), then draw(greatest power among creatures you control, counted on resolution after the counters)"
           ],
           "engineTestIds": [
@@ -5351,7 +5351,7 @@
         },
         {
           "id": "pr10-saheeli-sublime-artificer-clause-2",
-          "oracleText": "\u22122: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.",
+          "oracleText": "−2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.",
           "implementation": [
             "loyaltyAbility -2",
             "Effect.becomeCopyOfTarget untilEot",
@@ -5380,7 +5380,7 @@
           "id": "attune-with-aether-search-reveal-energy",
           "oracleText": "Search your library for a basic land card, reveal it, put it into your hand, then shuffle. You get {E}{E}",
           "implementation": [
-            "searchLibrary(filter=Basic Land, destination=hand, allowFailToFind=true, reveal=true) \u2014 searchFound carries revealed=true, so every view shows the card (CR 701.16a)",
+            "searchLibrary(filter=Basic Land, destination=hand, allowFailToFind=true, reveal=true) — searchFound carries revealed=true, so every view shows the card (CR 701.16a)",
             "shuffle",
             "gainEnergy(2)"
           ],
@@ -5438,7 +5438,7 @@
       "clauses": [
         {
           "id": "pr10-duplicant-clause-1",
-          "oracleText": "Imprint \u2014 When this creature enters, you may exile target nontoken creature.",
+          "oracleText": "Imprint — When this creature enters, you may exile target nontoken creature.",
           "implementation": [
             "TriggerSpec.etb optional",
             "TargetSpec.permanent nontoken creature",
@@ -5522,7 +5522,7 @@
           "id": "soul-guide-lantern-exile-graveyards",
           "oracleText": "{T}, Sacrifice this artifact: Exile each opponent's graveyard.",
           "implementation": [
-            "authored activated ability (appended): costs [tap, sacrificeSelf] \u2014 no mana \u2014 effect exileEachOpponentGraveyard"
+            "authored activated ability (appended): costs [tap, sacrificeSelf] — no mana — effect exileEachOpponentGraveyard"
           ],
           "engineTestIds": [
             "soul-guide-lantern-pinned-oracle-supported",
@@ -5535,7 +5535,7 @@
           "id": "soul-guide-lantern-draw",
           "oracleText": "{1}, {T}, Sacrifice this artifact: Draw a card.",
           "implementation": [
-            "interpreted activated ability: costs [mana {1}, tap, sacrificeSelf], effect draw(1) \u2014 kept because extendCard appends instead of replacing"
+            "interpreted activated ability: costs [mana {1}, tap, sacrificeSelf], effect draw(1) — kept because extendCard appends instead of replacing"
           ],
           "engineTestIds": [
             "soul-guide-lantern-pinned-oracle-supported",
@@ -5594,7 +5594,7 @@
           "id": "bespoke-battlewagon-animate",
           "oracleText": "Pay {E}{E}{E}{E}: This Vehicle becomes an artifact creature until end of turn.",
           "implementation": [
-            "authored activated ability: costs [payEnergy(4)], effect becomeArtifactCreature \u2014 the crew layer-4 becomeCreature effect at printed 5/6 without crewing it (CR 702.122b)"
+            "authored activated ability: costs [payEnergy(4)], effect becomeArtifactCreature — the crew layer-4 becomeCreature effect at printed 5/6 without crewing it (CR 702.122b)"
           ],
           "engineTestIds": [
             "bespoke-battlewagon-animate",
@@ -5607,7 +5607,7 @@
           "id": "bespoke-battlewagon-crew",
           "oracleText": "Crew 4",
           "implementation": [
-            "interpreted Crew 4 (tapCreaturesTotalPower 4 \u2192 crewVehicle), kept because extendCard appends instead of replacing activatedAbilities"
+            "interpreted Crew 4 (tapCreaturesTotalPower 4 → crewVehicle), kept because extendCard appends instead of replacing activatedAbilities"
           ],
           "engineTestIds": [
             "bespoke-battlewagon-pinned-oracle-supported",
@@ -5701,7 +5701,7 @@
         },
         {
           "id": "kairi-the-swirling-sky-dies-modes",
-          "oracleText": "When Kairi dies, choose one \u2014",
+          "oracleText": "When Kairi dies, choose one —",
           "implementation": [
             "dies trigger on self; modal, exactly one mode, chosen as the trigger is put on the stack (CR 700.2a); the bounce mode's target slot is active only when that mode is chosen"
           ],
@@ -5825,7 +5825,7 @@
           "oracleText": "{T}: Draw a card. Activate only if you created a token this turn.",
           "implementation": [
             "interpreted activated ability: costs [tap], effect draw(1)",
-            "condition createdTokenThisTurn from the 'Activate only if' grammar \u2014 set by token creation under your control, cleared after each untap step; checked when offered and when paid"
+            "condition createdTokenThisTurn from the 'Activate only if' grammar — set by token creation under your control, cleared after each untap step; checked when offered and when paid"
           ],
           "engineTestIds": [
             "idol-of-oblivion-pinned-oracle-supported",
@@ -5840,7 +5840,7 @@
           "id": "idol-of-oblivion-eldrazi",
           "oracleText": "{8}, {T}, Sacrifice this artifact: Create a 10/10 colorless Eldrazi creature token.",
           "implementation": [
-            "interpreted activated ability: costs [mana {8}, tap, sacrificeSelf], effect createToken(Eldrazi 10/10 colorless creature \u2014 not an artifact)"
+            "interpreted activated ability: costs [mana {8}, tap, sacrificeSelf], effect createToken(Eldrazi 10/10 colorless creature — not an artifact)"
           ],
           "engineTestIds": [
             "idol-of-oblivion-pinned-oracle-supported",
@@ -6035,7 +6035,7 @@
         },
         {
           "id": "dragonkin-berserker-boast",
-          "oracleText": "Boast \u2014 {4}{R}: Create a 5/5 red Dragon creature token with flying.",
+          "oracleText": "Boast — {4}{R}: Create a 5/5 red Dragon creature token with flying.",
           "implementation": [
             "interpreted activated ability with requiresAttackedThisTurn and oncePerTurn (Boast, CR 702.142a)"
           ],
@@ -6213,7 +6213,7 @@
       "clauses": [
         {
           "id": "return-to-nature-choose-one",
-          "oracleText": "Choose one \u2014",
+          "oracleText": "Choose one —",
           "implementation": [
             "modal spell, exactly one mode chosen at cast time; each mode announces only its own target (targetSlots), so a mode without a legal target is not offered and the spell is castable when any mode is"
           ],
@@ -6333,7 +6333,7 @@
         },
         {
           "id": "frontier-siege-khans",
-          "oracleText": "Khans \u2014 At the beginning of each of your main phases, add {G}{G}.",
+          "oracleText": "Khans — At the beginning of each of your main phases, add {G}{G}.",
           "implementation": [
             "mainPhase trigger, player you, condition chosenOptionIs Khans; addMana {G}{G}",
             "fires in each of your main phases and never on another player's turn"
@@ -6347,7 +6347,7 @@
         },
         {
           "id": "frontier-siege-dragons",
-          "oracleText": "Dragons \u2014 Whenever a creature you control with flying enters, you may have it fight target creature you don't control.",
+          "oracleText": "Dragons — Whenever a creature you control with flying enters, you may have it fight target creature you don't control.",
           "implementation": [
             "enters trigger for creatures you control with flying, condition chosenOptionIs Dragons",
             "target creature an opponent controls (none: no trigger, CR 603.3d); optional on resolution (CR 603.5)",
@@ -6399,7 +6399,7 @@
         },
         {
           "id": "pr10-sarkhan-the-dragonspeaker-clause-2",
-          "oracleText": "\u22123: Sarkhan deals 4 damage to target creature.",
+          "oracleText": "−3: Sarkhan deals 4 damage to target creature.",
           "implementation": [
             "loyaltyAbility -3",
             "Effect.dealDamage",
@@ -6410,7 +6410,7 @@
         },
         {
           "id": "pr10-sarkhan-the-dragonspeaker-clause-3",
-          "oracleText": "\u22126: You get an emblem with \"At the beginning of your draw step, draw two additional cards\" and \"At the beginning of your end step, discard your hand.\"",
+          "oracleText": "−6: You get an emblem with \"At the beginning of your draw step, draw two additional cards\" and \"At the beginning of your end step, discard your hand.\"",
           "implementation": [
             "loyaltyAbility -6",
             "Effect.createEmblem",
@@ -6565,13 +6565,13 @@
           "engineTestIds": [
             "druid-pinned-oracle-supported",
             "druid-all-menus-and-decline",
-            "druid-turn-order \u2014 a nonactive controller starts the choices, departed P4=false",
-            "druid-turn-order \u2014 a nonactive controller starts the choices, departed P4=true",
+            "druid-turn-order — a nonactive controller starts the choices, departed P4=false",
+            "druid-turn-order — a nonactive controller starts the choices, departed P4=true",
             "druid-no-eligible-permanents",
             "druid-duplicate-choice-once",
             "druid-public-choices",
-            "druid-nontargeting \u2014 Shroud does not prevent choosing and destroying the permanent",
-            "druid-nontargeting \u2014 Hexproof does not prevent choosing and destroying the permanent",
+            "druid-nontargeting — Shroud does not prevent choosing and destroying the permanent",
+            "druid-nontargeting — Hexproof does not prevent choosing and destroying the permanent",
             "druid-indestructible",
             "druid-regeneration",
             "druid-protection-before-departure",
@@ -6705,7 +6705,7 @@
           "id": "nullmage-shepherd-tap-four-destroy",
           "oracleText": "Tap four untapped creatures you control: Destroy target artifact or enchantment.",
           "implementation": [
-            "interpreted activated ability: cost tapOthers(your creatures, count 4, allowSelf) \u2014 the source may be one of the four, and a summoning-sick Shepherd can be tapped because the cost has no {T} symbol (CR 302.6); selfMayTap keeps the source out only when the same cost also has {T}",
+            "interpreted activated ability: cost tapOthers(your creatures, count 4, allowSelf) — the source may be one of the four, and a summoning-sick Shepherd can be tapped because the cost has no {T} symbol (CR 302.6); selfMayTap keeps the source out only when the same cost also has {T}",
             "target artifactOrEnchantment, effect destroy"
           ],
           "engineTestIds": [
@@ -6745,7 +6745,7 @@
           "id": "retrofitter-foundry-servo",
           "oracleText": "{2}, {T}: Create a 1/1 colorless Servo artifact creature token.",
           "implementation": [
-            "interpreted activated ability: costs [mana {2}, tap], effect createToken(Servo 1/1 colorless artifact creature) \u2014 no override replaces the parsed list any more"
+            "interpreted activated ability: costs [mana {2}, tap], effect createToken(Servo 1/1 colorless artifact creature) — no override replaces the parsed list any more"
           ],
           "engineTestIds": [
             "retrofitter-foundry-pinned-oracle-supported",
@@ -7900,7 +7900,7 @@
       "clauses": [
         {
           "id": "kogla-and-yidaro-enters-modes",
-          "oracleText": "When Kogla and Yidaro enters, choose one \u2014\n\u2022 It gains trample and haste until end of turn.\n\u2022 It fights target creature you don't control.",
+          "oracleText": "When Kogla and Yidaro enters, choose one —\n• It gains trample and haste until end of turn.\n• It fights target creature you don't control.",
           "implementation": [
             "coverage-pr02 override: modal enters trigger on self; mode 1 grants trample and haste to the source until end of turn",
             "mode 2 fights (source, slot 0) with a creature an opponent controls; with no such creature the mode is not offered"
@@ -7963,7 +7963,7 @@
         },
         {
           "id": "pr12-sivitri-dragon-master-clause-2",
-          "oracleText": "\u22123: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
+          "oracleText": "−3: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.",
           "implementation": [
             "ActivatedAbility.loyalty -3",
             "Effect.searchLibrary Dragon card to hand, reveal",
@@ -7974,7 +7974,7 @@
         },
         {
           "id": "pr12-sivitri-dragon-master-clause-3",
-          "oracleText": "\u22127: Destroy all non-Dragon creatures.",
+          "oracleText": "−7: Destroy all non-Dragon creatures.",
           "implementation": [
             "ActivatedAbility.loyalty -7",
             "Effect.destroyEach non-Dragon creature"
@@ -8306,7 +8306,7 @@
           ]
         },
         {
-          "oracleText": "Ferocious \u2014 If you control a creature with power 4 or greater, counter that spell instead.",
+          "oracleText": "Ferocious — If you control a creature with power 4 or greater, counter that spell instead.",
           "implementation": [
             "controller-neutral spell target legality",
             "noncreature restriction",
@@ -8483,8 +8483,8 @@
           "engineTestIds": [
             "damn-overload-destroys-each-creature-without-regeneration",
             "damn-normal-targets-one-creature-and-prevents-regeneration",
-            "damn-simultaneous-indestructible \u2014 is independent of battlefield order false",
-            "damn-simultaneous-indestructible \u2014 is independent of battlefield order true"
+            "damn-simultaneous-indestructible — is independent of battlefield order false",
+            "damn-simultaneous-indestructible — is independent of battlefield order true"
           ],
           "viewerScenarioIds": ["damn-viewer-normal", "damn-viewer-overload"]
         },
@@ -8540,8 +8540,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["gift-of-the-fae-viewer-normal-face"]
@@ -8569,8 +8569,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["oaken-boon-viewer-normal-face"]
@@ -8632,8 +8632,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["twice-the-rage-viewer-normal-face"]
@@ -8678,12 +8678,12 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana",
-            "free-face \u2014 normal stack resolves the printed alternate of Foulmire Knight",
-            "free-face \u2014 Cascade limit 2 excludes Profane Insight even though its front qualifies",
-            "free-face \u2014 Cascade limit 3 excludes Profane Insight even though its front qualifies",
+            "free-face — normal stack resolves the printed alternate of Foulmire Knight",
+            "free-face — Cascade limit 2 excludes Profane Insight even though its front qualifies",
+            "free-face — Cascade limit 3 excludes Profane Insight even though its front qualifies",
             "face-impulse-permission",
             "face-impulse-lab"
           ],
@@ -8830,8 +8830,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["at-the-door-viewer-normal-face"]
@@ -8859,8 +8859,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["desperate-parry-viewer-normal-face"]
@@ -8922,8 +8922,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["shields-might-viewer-normal-face"]
@@ -8951,8 +8951,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["mage-siege-viewer-normal-face"]
@@ -9014,8 +9014,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["scan-the-clouds-viewer-normal-face"]
@@ -9043,8 +9043,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["train-troops-viewer-normal-face"]
@@ -9072,8 +9072,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["battle-display-viewer-normal-face"]
@@ -9149,7 +9149,7 @@
       "gameplayAiScenarioIds": []
     },
     "6505a53b-00db-44c4-8eaa-09a1a01451a4": {
-      "name": "Gl\u00f3in the Mighty // Easy Pickings",
+      "name": "Glóin the Mighty // Easy Pickings",
       "oracleSha256": "1a3fa5186e45225f7060aa55ad0db47276957869b58714f870f621af6f4915ad",
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
@@ -9168,8 +9168,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana",
             "face-commander-tax"
           ],
@@ -9235,8 +9235,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["usher-to-safety-viewer-normal-face"]
@@ -9298,8 +9298,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana",
             "free-face",
             "face-impulse-permission",
@@ -9347,8 +9347,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["on-alert-viewer-normal-face"]
@@ -9393,8 +9393,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["bring-back-viewer-normal-face"]
@@ -9422,8 +9422,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["cast-off-viewer-normal-face"]
@@ -9519,8 +9519,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["blow-off-steam-viewer-normal-face"]
@@ -9632,8 +9632,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["rider-in-need-viewer-normal-face"]
@@ -9661,8 +9661,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["entropic-cloud-viewer-normal-face"]
@@ -9707,8 +9707,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["ysgards-call-viewer-normal-face"]
@@ -9770,8 +9770,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["ride-the-rails-viewer-normal-face"]
@@ -9835,8 +9835,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["treats-to-share-viewer-normal-face"]
@@ -9898,8 +9898,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["puny-snack-viewer-normal-face"]
@@ -9944,8 +9944,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["take-a-glance-viewer-normal-face"]
@@ -9973,8 +9973,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["spew-flame-viewer-normal-face"]
@@ -10036,8 +10036,8 @@
             "face-restricted-mana",
             "face-reduction",
             "face-cast-triggers",
-            "face-copy \u2014 copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
-            "face-copy \u2014 copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyTargetSpell retains original spell characteristics after a differently colored spell copies it",
+            "face-copy — copyEachTargetedSpell retains original spell characteristics after a differently colored spell copies it",
             "face-canonical-no-mana"
           ],
           "viewerScenarioIds": ["sand-augury-viewer-normal-face"]
@@ -10377,7 +10377,7 @@
         },
         {
           "id": "pr12-black-bolt-inhuman-king-clause-3",
-          "oracleText": "Lethal Voice \u2014 Whenever Black Bolt becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.",
+          "oracleText": "Lethal Voice — Whenever Black Bolt becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.",
           "implementation": [
             "TriggerSpec.becomesTarget (source, by an opponent's spell or ability)",
             "eventPlayerId binds the targeting spell or ability's controller",
@@ -10509,7 +10509,7 @@
           "id": "marchesa-first-public-destination",
           "oracleText": "Whenever a creature you control with a +1/+1 counter on it dies, return that card to the battlefield under your control at the beginning of the next end step.",
           "implementation": [
-            "Exact first public destination for a controlled creature dying with a +1/+1 counter; one-shot end-step return from any owner\u2019s graveyard; no tracking through intervening exile or a later incarnation"
+            "Exact first public destination for a controlled creature dying with a +1/+1 counter; one-shot end-step return from any owner’s graveyard; no tracking through intervening exile or a later incarnation"
           ],
           "engineTestIds": [
             "marchesa-viewer-first-zone-own",
@@ -10517,8 +10517,8 @@
             "marchesa-viewer-first-zone-no-counter",
             "marchesa-viewer-first-zone-opponent-controlled",
             "marchesa-viewer-first-zone-exiled",
-            "batch-death-first-destination \u2014 preserves separate identities after stayed",
-            "batch-death-first-destination \u2014 preserves separate identities after after registration",
+            "batch-death-first-destination — preserves separate identities after stayed",
+            "batch-death-first-destination — preserves separate identities after after registration",
             "marchesa-viewer-simultaneous-deaths"
           ],
           "viewerScenarioIds": [
@@ -10534,7 +10534,7 @@
           "id": "marchesa-dethrone",
           "oracleText": "Dethrone",
           "implementation": [
-            "Attack-event-only most-life qualification for Marchesa\u2019s own dethrone; counter placement through the normal stack path"
+            "Attack-event-only most-life qualification for Marchesa’s own dethrone; counter placement through the normal stack path"
           ],
           "engineTestIds": [
             "marchesa-viewer-dethrone-response",
@@ -10601,7 +10601,7 @@
         },
         {
           "id": "keeper-of-secrets-symphony-of-pain",
-          "oracleText": "Symphony of Pain \u2014 Whenever you cast a spell from anywhere other than your hand, this creature deals damage equal to that spell's mana value to target opponent.",
+          "oracleText": "Symphony of Pain — Whenever you cast a spell from anywhere other than your hand, this creature deals damage equal to that spell's mana value to target opponent.",
           "implementation": [
             "interpreted castsSpell trigger, caster you, with castFrom notHand: the spell card's cast record names a zone other than the hand (graveyard, exile, library or command zone)",
             "dealDamage to a target player (opponent) slot, amount spellManaValue captured as the spell is cast, with Keeper as the source"
@@ -10792,7 +10792,7 @@
         },
         {
           "id": "venser-minus-one",
-          "oracleText": "\u22121: Creatures can't be blocked this turn.",
+          "oracleText": "−1: Creatures can't be blocked this turn.",
           "implementation": [
             "creaturesCantBeBlockedThisTurn sets a turn-scoped rule flag read by block legality; it changes no characteristics, so creatures that arrive later this turn are covered too (CR 611.2c); reset at the next untap step"
           ],
@@ -10805,7 +10805,7 @@
         },
         {
           "id": "venser-minus-eight",
-          "oracleText": "\u22128: You get an emblem with \"Whenever you cast a spell, exile target permanent.\"",
+          "oracleText": "−8: You get an emblem with \"Whenever you cast a spell, exile target permanent.\"",
           "implementation": [
             "createEmblem with the quoted ability parsed as a trigger line: castsSpell caster you, target permanent, exile",
             "emblem cast triggers are scanned by queueCastTriggers (CR 114.4), controlled by the emblem's owner; an opponent's spell does not trigger it"
@@ -10861,8 +10861,8 @@
             "the creature is a choice made on resolution, not a target: a unique least-toughness creature is picked without a prompt, a tie lets the controller choose, and Elite Scaleguard itself is a candidate (it bolsters itself when alone or least tough)"
           ],
           "engineTestIds": [
-            "elite-scaleguard-pinned-oracle-supported \u2014 the interpreter models bolster 2 and the defending-player tap trigger",
-            "elite-scaleguard-pinned-oracle-supported \u2014 \"one or more creatures attack\" has no single defending player, so it is not read",
+            "elite-scaleguard-pinned-oracle-supported — the interpreter models bolster 2 and the defending-player tap trigger",
+            "elite-scaleguard-pinned-oracle-supported — \"one or more creatures attack\" has no single defending player, so it is not read",
             "elite-scaleguard-bolster-least-toughness",
             "elite-scaleguard-bolster-tie-is-a-choice",
             "elite-scaleguard-bolster-itself"
@@ -10877,8 +10877,8 @@
             "the tap target is a creature controlled by the player the attacker is attacking (defendingPlayerIsEventPlayer, target controller eventPlayer), and each such attacker triggers once"
           ],
           "engineTestIds": [
-            "elite-scaleguard-pinned-oracle-supported \u2014 the interpreter models bolster 2 and the defending-player tap trigger",
-            "elite-scaleguard-pinned-oracle-supported \u2014 \"one or more creatures attack\" has no single defending player, so it is not read",
+            "elite-scaleguard-pinned-oracle-supported — the interpreter models bolster 2 and the defending-player tap trigger",
+            "elite-scaleguard-pinned-oracle-supported — \"one or more creatures attack\" has no single defending player, so it is not read",
             "elite-scaleguard-attack-taps-defenders-creature",
             "elite-scaleguard-attack-needs-a-counter",
             "elite-scaleguard-attack-each-attacker"
@@ -10915,8 +10915,8 @@
           ],
           "engineTestIds": [
             "forgotten-ancient-upkeep-divides",
-            "forgotten-ancient-may-move-none \u2014 stopping at once moves nothing, and stopping early keeps the rest",
-            "forgotten-ancient-may-move-none \u2014 with no counters, the upkeep asks nothing at all",
+            "forgotten-ancient-may-move-none — stopping at once moves nothing, and stopping early keeps the rest",
+            "forgotten-ancient-may-move-none — with no counters, the upkeep asks nothing at all",
             "forgotten-ancient-other-creatures-only",
             "forgotten-ancient-moves-together",
             "forgotten-ancient-your-upkeep-only"
@@ -10997,8 +10997,8 @@
           "oracleText": "Trample",
           "implementation": ["keyword trample (interpreted)"],
           "engineTestIds": [
-            "the-thing-pinned-oracle-supported \u2014 the combat counters and the paid reflexive double are modeled",
-            "the-thing-pinned-oracle-supported \u2014 a \"when you do\" followed by another sentence stays unmodeled rather than guessing which ability owns it"
+            "the-thing-pinned-oracle-supported — the combat counters and the paid reflexive double are modeled",
+            "the-thing-pinned-oracle-supported — a \"when you do\" followed by another sentence stays unmodeled rather than guessing which ability owns it"
           ],
           "viewerScenarioIds": ["the-thing-viewer-counters-and-double"]
         },
@@ -11009,8 +11009,8 @@
             "interpreted beginning-of-combat trigger on its controller's turn with an intervening-if that its controller has cast at least one noncreature spell this turn (checked on trigger and on resolution, CR 603.4); the effect puts four +1/+1 counters on The Thing, and nothing happens on a turn with only creature spells or none"
           ],
           "engineTestIds": [
-            "the-thing-pinned-oracle-supported \u2014 the combat counters and the paid reflexive double are modeled",
-            "the-thing-pinned-oracle-supported \u2014 a \"when you do\" followed by another sentence stays unmodeled rather than guessing which ability owns it",
+            "the-thing-pinned-oracle-supported — the combat counters and the paid reflexive double are modeled",
+            "the-thing-pinned-oracle-supported — a \"when you do\" followed by another sentence stays unmodeled rather than guessing which ability owns it",
             "the-thing-combat-counters"
           ],
           "viewerScenarioIds": ["the-thing-viewer-counters-and-double"]
@@ -11023,8 +11023,8 @@
             "the reflexive trigger lets its controller choose any number (including none) of permanents they control one at a time, never an opponent's, then doubles every kind of counter on each chosen permanent through the counter-adding path so replacements apply"
           ],
           "engineTestIds": [
-            "the-thing-pinned-oracle-supported \u2014 the combat counters and the paid reflexive double are modeled",
-            "the-thing-pinned-oracle-supported \u2014 a \"when you do\" followed by another sentence stays unmodeled rather than guessing which ability owns it",
+            "the-thing-pinned-oracle-supported — the combat counters and the paid reflexive double are modeled",
+            "the-thing-pinned-oracle-supported — a \"when you do\" followed by another sentence stays unmodeled rather than guessing which ability owns it",
             "the-thing-pay-then-double",
             "the-thing-decline-no-trigger",
             "the-thing-cannot-pay"
@@ -11095,7 +11095,7 @@
       "clauses": [
         {
           "id": "rumor-gatherer-alliance",
-          "oracleText": "Alliance \u2014 Whenever another creature you control enters, scry 1. If this is the second time this ability has resolved this turn, draw a card instead.",
+          "oracleText": "Alliance — Whenever another creature you control enters, scry 1. If this is the second time this ability has resolved this turn, draw a card instead.",
           "implementation": [
             "interpreted enters trigger for another creature its controller controls (Rumor Gatherer entering itself, or an opponent's creature, never triggers it); one effect branches on how many times this ability has resolved this turn, counting the current resolution",
             "the second resolution draws a card instead of scrying (no scry prompt is shown for it); every other resolution scries 1, so the first and third each scry"
@@ -11131,9 +11131,9 @@
           ],
           "engineTestIds": [
             "crystal-inhuman-princess-pinned-oracle-supported",
-            "crystal-inhuman-princess-colors-of-spell \u2014 a two-color instant deals 2 to each opponent, a three-color one 3",
-            "crystal-inhuman-princess-colors-of-spell \u2014 with lifelink, her damage to each opponent gains you that much life",
-            "crystal-inhuman-princess-colors-of-spell \u2014 with infect, her damage gives poison counters instead of life loss",
+            "crystal-inhuman-princess-colors-of-spell — a two-color instant deals 2 to each opponent, a three-color one 3",
+            "crystal-inhuman-princess-colors-of-spell — with lifelink, her damage to each opponent gains you that much life",
+            "crystal-inhuman-princess-colors-of-spell — with infect, her damage gives poison counters instead of life loss",
             "crystal-inhuman-princess-colorless",
             "crystal-inhuman-princess-noncreature-yours"
           ],
@@ -11221,24 +11221,24 @@
           ],
           "engineTestIds": [
             "unbreakable-formation-pinned-oracle-supported",
-            "unbreakable-formation-main-phase \u2014 cast in your main phase, your creatures also get a counter and vigilance; an opponent\u2019s get nothing",
-            "unbreakable-formation-main-phase \u2014 a copy was never cast, so it gets no Addendum even in your main phase",
-            "unbreakable-formation-main-phase \u2014 the cast phase is what counts, not the phase it resolves in",
+            "unbreakable-formation-main-phase — cast in your main phase, your creatures also get a counter and vigilance; an opponent’s get nothing",
+            "unbreakable-formation-main-phase — a copy was never cast, so it gets no Addendum even in your main phase",
+            "unbreakable-formation-main-phase — the cast phase is what counts, not the phase it resolves in",
             "unbreakable-formation-not-main-phase"
           ],
           "viewerScenarioIds": ["unbreakable-formation-viewer-addendum-main-phase"]
         },
         {
           "id": "unbreakable-formation-addendum",
-          "oracleText": "Addendum \u2014 If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vigilance until end of turn.",
+          "oracleText": "Addendum — If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vigilance until end of turn.",
           "implementation": [
             "interpreted conditional on the spell having been cast during its controller's own main phase (recorded when it is cast, so a copy, a cast on an opponent's turn and a cast in combat do not qualify); when it holds, the same creatures get a +1/+1 counter each and vigilance until end of turn"
           ],
           "engineTestIds": [
             "unbreakable-formation-pinned-oracle-supported",
-            "unbreakable-formation-main-phase \u2014 cast in your main phase, your creatures also get a counter and vigilance; an opponent\u2019s get nothing",
-            "unbreakable-formation-main-phase \u2014 a copy was never cast, so it gets no Addendum even in your main phase",
-            "unbreakable-formation-main-phase \u2014 the cast phase is what counts, not the phase it resolves in",
+            "unbreakable-formation-main-phase — cast in your main phase, your creatures also get a counter and vigilance; an opponent’s get nothing",
+            "unbreakable-formation-main-phase — a copy was never cast, so it gets no Addendum even in your main phase",
+            "unbreakable-formation-main-phase — the cast phase is what counts, not the phase it resolves in",
             "unbreakable-formation-not-main-phase"
           ],
           "viewerScenarioIds": ["unbreakable-formation-viewer-addendum-main-phase"]
@@ -11361,7 +11361,7 @@
         },
         {
           "id": "captain-america-skybound-battalion",
-          "oracleText": "Battalion \u2014 Whenever Captain America and at least two other creatures attack, put a +1/+1 counter on each attacking creature. They gain indestructible until end of turn.",
+          "oracleText": "Battalion — Whenever Captain America and at least two other creatures attack, put a +1/+1 counter on each attacking creature. They gain indestructible until end of turn.",
           "implementation": [
             "interpreted attacks trigger on Captain America that fires only when at least two other creatures are attacking with it (withOtherAttackers 2), so it does not fire with one other attacker, nor when others attack without it",
             "the effect puts one +1/+1 counter on each attacking creature and grants those same creatures indestructible until end of turn; a creature that stayed home gets neither"
@@ -11432,13 +11432,13 @@
           ],
           "engineTestIds": [
             "guard-gomazoa-pinned-oracle-supported",
-            "guard-gomazoa-combat-prevented \u2014 it takes no combat damage when it blocks, in the first-strike step and again in the regular step, while a creature beside it takes damage",
-            "guard-gomazoa-combat-prevented \u2014 deathtouch combat damage to it is prevented as well, so it does not die",
+            "guard-gomazoa-combat-prevented — it takes no combat damage when it blocks, in the first-strike step and again in the regular step, while a creature beside it takes damage",
+            "guard-gomazoa-combat-prevented — deathtouch combat damage to it is prevented as well, so it does not die",
             "guard-gomazoa-noncombat-damage",
             "guard-gomazoa-loses-abilities",
-            "damage-modifiers-order-choice \u2014 two replacements that change the outcome ask the damaged player, and each order gives its own amount",
-            "damage-modifiers-order-choice \u2014 a choice that cannot change the outcome is not asked: even damage, two doublers, a doubler and a plain prevention, and two plain preventions",
-            "damage-modifiers-order-choice \u2014 a prevention with a follow-up counts as a different outcome: a token shield and a halving ask the player, and each order creates its own tokens"
+            "damage-modifiers-order-choice — two replacements that change the outcome ask the damaged player, and each order gives its own amount",
+            "damage-modifiers-order-choice — a choice that cannot change the outcome is not asked: even damage, two doublers, a doubler and a plain prevention, and two plain preventions",
+            "damage-modifiers-order-choice — a prevention with a follow-up counts as a different outcome: a token shield and a halving ask the player, and each order creates its own tokens"
           ],
           "viewerScenarioIds": ["guard-gomazoa-viewer-blocks-and-takes-no-damage"]
         }
@@ -11598,8 +11598,8 @@
             "Faithful authored behavior for Mother of Runes: {T}: Target creature you control gains protection from the color of your choice until end of turn."
           ],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::mother-of-runes-c01/c02-positive \u2014 cast, summoning sickness, own/self targeting, tap cost, and resolution-time color choice",
-            "white-black-control-protection-stack.test.ts::mother-of-runes-c03/c04-positive \u2014 protection prevents white damage/targeting, survives source departure, blinks away, and expires at cleanup"
+            "white-black-control-protection-stack.test.ts::mother-of-runes-c01/c02-positive — cast, summoning sickness, own/self targeting, tap cost, and resolution-time color choice",
+            "white-black-control-protection-stack.test.ts::mother-of-runes-c03/c04-positive — protection prevents white damage/targeting, survives source departure, blinks away, and expires at cleanup"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11621,9 +11621,9 @@
             "Faithful authored behavior for Rebuff the Wicked: Counter target spell that targets a permanent you control."
           ],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::rebuff-the-wicked-c01/c02-positive \u2014 targets spells aimed at an ordinary or counted permanent you control",
-            "white-black-control-protection-stack.test.ts::rebuff-the-wicked-c03/c04-negative \u2014 ignores player/opponent-permanent/targetless spells and fizzles after control changes",
-            "white-black-control-protection-stack.test.ts::rebuff-the-wicked-c05-positive \u2014 uncounterable spells remain legal targets but cannot be countered"
+            "white-black-control-protection-stack.test.ts::rebuff-the-wicked-c01/c02-positive — targets spells aimed at an ordinary or counted permanent you control",
+            "white-black-control-protection-stack.test.ts::rebuff-the-wicked-c03/c04-negative — ignores player/opponent-permanent/targetless spells and fizzles after control changes",
+            "white-black-control-protection-stack.test.ts::rebuff-the-wicked-c05-positive — uncounterable spells remain legal targets but cannot be countered"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11645,8 +11645,8 @@
             "Faithful authored behavior for Reprieve: Return target spell to its owner's hand."
           ],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::reprieve-c01/c02-positive \u2014 returns its owner\u2019s own spell, draws one, and removes a copy without making a card",
-            "white-black-control-protection-stack.test.ts::reprieve-c03/c04-negative \u2014 a gone target fizzles without drawing, but an uncounterable own spell is still returnable"
+            "white-black-control-protection-stack.test.ts::reprieve-c01/c02-positive — returns its owner’s own spell, draws one, and removes a copy without making a card",
+            "white-black-control-protection-stack.test.ts::reprieve-c03/c04-negative — a gone target fizzles without drawing, but an uncounterable own spell is still returnable"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11657,8 +11657,8 @@
           "oracleText": "Draw a card.",
           "implementation": ["Faithful authored behavior for Reprieve: Draw a card."],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::reprieve-c01/c02-positive \u2014 returns its owner\u2019s own spell, draws one, and removes a copy without making a card",
-            "white-black-control-protection-stack.test.ts::reprieve-c03/c04-negative \u2014 a gone target fizzles without drawing, but an uncounterable own spell is still returnable"
+            "white-black-control-protection-stack.test.ts::reprieve-c01/c02-positive — returns its owner’s own spell, draws one, and removes a copy without making a card",
+            "white-black-control-protection-stack.test.ts::reprieve-c03/c04-negative — a gone target fizzles without drawing, but an uncounterable own spell is still returnable"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11680,7 +11680,7 @@
             "Faithful authored behavior for Sejiri Shelter // Sejiri Glacier: Target creature you control gains protection from the color of your choice until end of turn."
           ],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::sejiri-shelter-c01-positive \u2014 the normal spell targets only your creature and chooses color on resolution"
+            "white-black-control-protection-stack.test.ts::sejiri-shelter-c01-positive — the normal spell targets only your creature and chooses color on resolution"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11693,7 +11693,7 @@
             "Faithful authored behavior for Sejiri Shelter // Sejiri Glacier: This land enters tapped."
           ],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::sejiri-shelter-c02-positive \u2014 plays the tapped Glacier face without exceeding the land-play limit"
+            "white-black-control-protection-stack.test.ts::sejiri-shelter-c02-positive — plays the tapped Glacier face without exceeding the land-play limit"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11706,7 +11706,7 @@
             "Faithful authored behavior for Sejiri Shelter // Sejiri Glacier: {T}: Add {W}."
           ],
           "engineTestIds": [
-            "white-black-control-protection-stack.test.ts::sejiri-shelter-c02-positive \u2014 plays the tapped Glacier face without exceeding the land-play limit"
+            "white-black-control-protection-stack.test.ts::sejiri-shelter-c02-positive — plays the tapped Glacier face without exceeding the land-play limit"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-protection-stack.test.ts"
@@ -11807,7 +11807,7 @@
             "Faithful authored behavior for Library of Leng: You have no maximum hand size."
           ],
           "engineTestIds": [
-            "white-black-control-library.test.ts::library-leng-c01-positive \u2014 casts normally and preserves more than seven cards through the real cleanup step"
+            "white-black-control-library.test.ts::library-leng-c01-positive — casts normally and preserves more than seven cards through the real cleanup step"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-library.test.ts"],
           "viewerScenarioIds": ["library-of-leng-viewer-no-maximum-hand-size"]
@@ -11818,16 +11818,16 @@
             "Faithful authored behavior for Library of Leng: If an effect causes you to discard a card, discard it, but you may put it on top of your library instead of into your graveyard."
           ],
           "engineTestIds": [
-            "white-black-control-library.test.ts::library-leng-c02-positive \u2014 an effect discard may go to the top, stays private, and still counts as a discard",
-            "white-black-control-library.test.ts::library-leng-c02-negative \u2014 the affected player may decline, and another player cannot use your Library",
-            "white-black-control-library.test.ts::library-leng-c03-positive \u2014 random and multi-card effect discards ask separately for each card",
-            "white-black-control-library.test.ts::library-leng-c04-negative \u2014 costs, cycling, and cleanup discards cannot redirect to the library",
-            "white-black-control-library.test.ts::library-leng-c05-positive \u2014 hidden discards still trigger generic discard watchers but not type-based effects",
-            "white-black-control-library.test.ts::library-leng-c06-negative \u2014 hidden land identity does not produce Waste Not mana",
-            "white-black-control-library.test.ts::library-leng-c07-negative \u2014 hidden nonland discard does not draw through Waste Not",
-            "white-black-control-library.test.ts::library-leng-c08-negative \u2014 an effect discard cannot use Library after it leaves the battlefield",
-            "white-black-control-library.test.ts::library-leng-c09-positive \u2014 Library can keep a card out of a graveyard replacement, while declining still counts as a discard",
-            "white-black-control-library.test.ts::library-leng-c10-positive \u2014 a connive discard redirected to the library has unknown characteristics and adds no counter"
+            "white-black-control-library.test.ts::library-leng-c02-positive — an effect discard may go to the top, stays private, and still counts as a discard",
+            "white-black-control-library.test.ts::library-leng-c02-negative — the affected player may decline, and another player cannot use your Library",
+            "white-black-control-library.test.ts::library-leng-c03-positive — random and multi-card effect discards ask separately for each card",
+            "white-black-control-library.test.ts::library-leng-c04-negative — costs, cycling, and cleanup discards cannot redirect to the library",
+            "white-black-control-library.test.ts::library-leng-c05-positive — hidden discards still trigger generic discard watchers but not type-based effects",
+            "white-black-control-library.test.ts::library-leng-c06-negative — hidden land identity does not produce Waste Not mana",
+            "white-black-control-library.test.ts::library-leng-c07-negative — hidden nonland discard does not draw through Waste Not",
+            "white-black-control-library.test.ts::library-leng-c08-negative — an effect discard cannot use Library after it leaves the battlefield",
+            "white-black-control-library.test.ts::library-leng-c09-positive — Library can keep a card out of a graveyard replacement, while declining still counts as a discard",
+            "white-black-control-library.test.ts::library-leng-c10-positive — a connive discard redirected to the library has unknown characteristics and adds no counter"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-library.test.ts"],
           "viewerScenarioIds": ["library-of-leng-viewer-effect-discard-and-draw"]
@@ -11847,10 +11847,10 @@
             "Faithful authored behavior for Leyline of the Void: If this card is in your opening hand, you may begin the game with it on the battlefield."
           ],
           "engineTestIds": [
-            "white-black-control-leyline.test.ts::leyline-c01 \u2014 pins the exact Oracle hash and models both printed clauses",
-            "white-black-control-leyline.test.ts::leyline-c05 \u2014 the opening-hand battlefield choice can be accepted or declined after mulligans",
-            "white-black-control-leyline.test.ts::leyline-c06 \u2014 opening-hand actions follow APNAP order and each player decides independently",
-            "white-black-control-leyline.test.ts::leyline-c07 \u2014 London mulligan keeps the seven-card hand and still offers Leyline afterward"
+            "white-black-control-leyline.test.ts::leyline-c01 — pins the exact Oracle hash and models both printed clauses",
+            "white-black-control-leyline.test.ts::leyline-c05 — the opening-hand battlefield choice can be accepted or declined after mulligans",
+            "white-black-control-leyline.test.ts::leyline-c06 — opening-hand actions follow APNAP order and each player decides independently",
+            "white-black-control-leyline.test.ts::leyline-c07 — London mulligan keeps the seven-card hand and still offers Leyline afterward"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-leyline.test.ts"],
           "viewerScenarioIds": ["leyline-of-the-void-viewer-opening-hand-and-destruction"]
@@ -11861,10 +11861,10 @@
             "Faithful authored behavior for Leyline of the Void: If a card would be put into an opponent's graveyard from anywhere, exile it instead."
           ],
           "engineTestIds": [
-            "white-black-control-leyline.test.ts::leyline-c02 \u2014 normal cast resolves and affects opponent-owned cards from hand, library, and stack",
-            "white-black-control-leyline.test.ts::leyline-c03 \u2014 replacement follows owner, and leaves its controller\u2019s own cards alone",
-            "white-black-control-leyline.test.ts::leyline-c04 \u2014 tokens are not exiled by this card\u2019s replacement",
-            "white-black-control-leyline.test.ts::leyline-c08 \u2014 removing Leyline ends its replacement effect"
+            "white-black-control-leyline.test.ts::leyline-c02 — normal cast resolves and affects opponent-owned cards from hand, library, and stack",
+            "white-black-control-leyline.test.ts::leyline-c03 — replacement follows owner, and leaves its controller’s own cards alone",
+            "white-black-control-leyline.test.ts::leyline-c04 — tokens are not exiled by this card’s replacement",
+            "white-black-control-leyline.test.ts::leyline-c08 — removing Leyline ends its replacement effect"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-leyline.test.ts"],
           "viewerScenarioIds": ["leyline-of-the-void-viewer-opening-hand-and-destruction"]
@@ -11884,30 +11884,30 @@
             "Faithful authored behavior for Liliana of the Veil: +1: Each player discards a card."
           ],
           "engineTestIds": [
-            "white-black-control-liliana.test.ts::liliana-veil-c01 \u2014 normal cast, +1 pays loyalty on announcement, and blocks all other loyalty abilities this turn",
-            "white-black-control-liliana.test.ts::liliana-veil-c02 \u2014 +1 has every player choose, including the controller"
+            "white-black-control-liliana.test.ts::liliana-veil-c01 — normal cast, +1 pays loyalty on announcement, and blocks all other loyalty abilities this turn",
+            "white-black-control-liliana.test.ts::liliana-veil-c02 — +1 has every player choose, including the controller"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-liliana.test.ts"],
           "viewerScenarioIds": ["liliana-of-the-veil-viewer-each-player-discards"]
         },
         {
-          "oracleText": "\u22122: Target player sacrifices a creature.",
+          "oracleText": "−2: Target player sacrifices a creature.",
           "implementation": [
-            "Faithful authored behavior for Liliana of the Veil: \u22122: Target player sacrifices a creature."
+            "Faithful authored behavior for Liliana of the Veil: −2: Target player sacrifices a creature."
           ],
           "engineTestIds": [
-            "white-black-control-liliana.test.ts::liliana-veil-c03 \u2014 -2 has the targeted player choose among creatures and ignores noncreatures"
+            "white-black-control-liliana.test.ts::liliana-veil-c03 — -2 has the targeted player choose among creatures and ignores noncreatures"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-liliana.test.ts"],
           "viewerScenarioIds": ["liliana-of-the-veil-viewer-targeted-sacrifice"]
         },
         {
-          "oracleText": "\u22126: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.",
+          "oracleText": "−6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.",
           "implementation": [
-            "Faithful authored behavior for Liliana of the Veil: \u22126: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice."
+            "Faithful authored behavior for Liliana of the Veil: −6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice."
           ],
           "engineTestIds": [
-            "white-black-control-liliana.test.ts::liliana-veil-c04 \u2014 -6 partitions every target permanent, lets that player choose, and sacrifices one batch"
+            "white-black-control-liliana.test.ts::liliana-veil-c04 — -6 partitions every target permanent, lets that player choose, and sacrifices one batch"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-liliana.test.ts"],
           "viewerScenarioIds": ["liliana-of-the-veil-viewer-ultimate-piles"]
@@ -11927,30 +11927,30 @@
             "Faithful authored behavior for Liliana, Waker of the Dead: +1: Each player discards a card. Each opponent who can't loses 3 life."
           ],
           "engineTestIds": [
-            "white-black-control-liliana.test.ts::liliana-waker-c01 \u2014 +1 charges opponents who cannot discard, but never charges its controller"
+            "white-black-control-liliana.test.ts::liliana-waker-c01 — +1 charges opponents who cannot discard, but never charges its controller"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-liliana.test.ts"],
           "viewerScenarioIds": ["liliana-waker-of-the-dead-viewer-discard-life-loss"]
         },
         {
-          "oracleText": "\u22123: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.",
+          "oracleText": "−3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.",
           "implementation": [
-            "Faithful authored behavior for Liliana, Waker of the Dead: \u22123: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard."
+            "Faithful authored behavior for Liliana, Waker of the Dead: −3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard."
           ],
           "engineTestIds": [
-            "white-black-control-liliana.test.ts::liliana-waker-c02 \u2014 -3 counts all own graveyard cards at resolution and expires at cleanup"
+            "white-black-control-liliana.test.ts::liliana-waker-c02 — -3 counts all own graveyard cards at resolution and expires at cleanup"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-liliana.test.ts"],
           "viewerScenarioIds": ["liliana-waker-of-the-dead-viewer-graveyard-scaled-removal"]
         },
         {
-          "oracleText": "\u22127: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\"",
+          "oracleText": "−7: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\"",
           "implementation": [
-            "Faithful authored behavior for Liliana, Waker of the Dead: \u22127: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\""
+            "Faithful authored behavior for Liliana, Waker of the Dead: −7: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\""
           ],
           "engineTestIds": [
-            "white-black-control-liliana.test.ts::liliana-waker-c03 \u2014 -7 emblem triggers on its controller\u2019s combat, reanimates a creature from any graveyard with haste, and outlives Liliana",
-            "white-black-control-liliana.test.ts::liliana-waker-c04 \u2014 emblem cannot target a noncreature and fizzles if its target leaves the graveyard"
+            "white-black-control-liliana.test.ts::liliana-waker-c03 — -7 emblem triggers on its controller’s combat, reanimates a creature from any graveyard with haste, and outlives Liliana",
+            "white-black-control-liliana.test.ts::liliana-waker-c04 — emblem cannot target a noncreature and fizzles if its target leaves the graveyard"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-liliana.test.ts"],
           "viewerScenarioIds": ["liliana-waker-of-the-dead-viewer-ultimate-emblem-reanimation"]
@@ -12031,7 +12031,7 @@
           "oracleText": "Enchant player",
           "implementation": ["Faithful authored behavior for Curse of Disturbance: Enchant player"],
           "engineTestIds": [
-            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 \u2014 normal enchant-player cast and multiple attackers create one Zombie for the controller and each attacking opponent"
+            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 — normal enchant-player cast and multiple attackers create one Zombie for the controller and each attacking opponent"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-curse-promise.test.ts"],
           "viewerScenarioIds": ["curse-of-disturbance-viewer-two-attackers-one-zombie"]
@@ -12042,10 +12042,10 @@
             "Faithful authored behavior for Curse of Disturbance: Whenever enchanted player is attacked, create a 2/2 black Zombie creature token. Each opponent attacking that player does the same."
           ],
           "engineTestIds": [
-            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 \u2014 normal enchant-player cast and multiple attackers create one Zombie for the controller and each attacking opponent",
-            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 \u2014 the curse controller attacking enchanted player gets only the controller Zombie",
-            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 \u2014 attacks on another player or the enchanted player\u2019s planeswalker do not trigger it",
-            "white-black-control-curse-promise.test.ts::curse-disturbance-c02 \u2014 the attack trigger resolves after its aura source leaves"
+            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 — normal enchant-player cast and multiple attackers create one Zombie for the controller and each attacking opponent",
+            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 — the curse controller attacking enchanted player gets only the controller Zombie",
+            "white-black-control-curse-promise.test.ts::curse-disturbance-c01 — attacks on another player or the enchanted player’s planeswalker do not trigger it",
+            "white-black-control-curse-promise.test.ts::curse-disturbance-c02 — the attack trigger resolves after its aura source leaves"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-curse-promise.test.ts"],
           "viewerScenarioIds": ["curse-of-disturbance-viewer-two-attackers-one-zombie"]
@@ -12089,7 +12089,7 @@
           ],
           "engineTestIds": [
             "white-black-control-hand.test.ts::casts Thoughtseize and loses two life even when the target has no nonland card",
-            "white-black-control-hand.test.ts::Thoughtseize can choose and discard a creature from the target player\u2019s hand",
+            "white-black-control-hand.test.ts::Thoughtseize can choose and discard a creature from the target player’s hand",
             "white-black-control-hand.test.ts::Thoughtseize may target its controller and discard from their own hand"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-hand.test.ts"],
@@ -12110,7 +12110,7 @@
             "Faithful authored behavior for Rule of Law: Each player can't cast more than one spell each turn."
           ],
           "engineTestIds": [
-            "spell-cast-limit-contract.test.ts::casts the pinned Rule of Law and then blocks the same player\u2019s second spell"
+            "spell-cast-limit-contract.test.ts::casts the pinned Rule of Law and then blocks the same player’s second spell"
           ],
           "engineTestSource": ["packages/engine/tests/spell-cast-limit-contract.test.ts"],
           "viewerScenarioIds": ["rule-of-law-viewer-single-spell-limit"]
@@ -12170,7 +12170,7 @@
             "Faithful authored behavior for Bottomless Pit: At the beginning of each player's upkeep, that player discards a card at random."
           ],
           "engineTestIds": [
-            "white-black-control-discard.test.ts::Bottomless Pit triggers only for the active player\u2019s upkeep and discards as printed"
+            "white-black-control-discard.test.ts::Bottomless Pit triggers only for the active player’s upkeep and discards as printed"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard.test.ts"],
           "viewerScenarioIds": ["bottomless-pit-viewer-next-upkeep-random-discard"]
@@ -12190,7 +12190,7 @@
             "Faithful authored behavior for Necrogen Mists: At the beginning of each player's upkeep, that player discards a card."
           ],
           "engineTestIds": [
-            "white-black-control-discard.test.ts::Necrogen Mists triggers only for the active player\u2019s upkeep and discards as printed"
+            "white-black-control-discard.test.ts::Necrogen Mists triggers only for the active player’s upkeep and discards as printed"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard.test.ts"],
           "viewerScenarioIds": ["necrogen-mists-viewer-next-upkeep-discard-choice"]
@@ -12241,7 +12241,7 @@
             "Faithful authored behavior for Oppression: Whenever a player casts a spell, that player discards a card."
           ],
           "engineTestIds": [
-            "white-black-control-discard.test.ts::Oppression triggers on an opponent\u2019s cast and has that caster discard"
+            "white-black-control-discard.test.ts::Oppression triggers on an opponent’s cast and has that caster discard"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard.test.ts"],
           "viewerScenarioIds": ["oppression-viewer-opponent-cast-discard"]
@@ -12354,7 +12354,7 @@
           "oracleText": "Flying",
           "implementation": ["Faithful authored behavior for Archon of Emeria: Flying"],
           "engineTestIds": [
-            "white-black-control-entry.test.ts::Archon of Emeria normally casts, preserves flying, limits each player, and taps only opponents\u2019 nonbasic lands"
+            "white-black-control-entry.test.ts::Archon of Emeria normally casts, preserves flying, limits each player, and taps only opponents’ nonbasic lands"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-entry.test.ts"],
           "viewerScenarioIds": ["archon-of-emeria-viewer-opponent-nonbasic-land-entry"]
@@ -12365,7 +12365,7 @@
             "Faithful authored behavior for Archon of Emeria: Each player can't cast more than one spell each turn."
           ],
           "engineTestIds": [
-            "white-black-control-entry.test.ts::Archon of Emeria normally casts, preserves flying, limits each player, and taps only opponents\u2019 nonbasic lands"
+            "white-black-control-entry.test.ts::Archon of Emeria normally casts, preserves flying, limits each player, and taps only opponents’ nonbasic lands"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-entry.test.ts"],
           "viewerScenarioIds": ["archon-of-emeria-viewer-single-spell-limit"]
@@ -12376,7 +12376,7 @@
             "Faithful authored behavior for Archon of Emeria: Nonbasic lands your opponents control enter tapped."
           ],
           "engineTestIds": [
-            "white-black-control-entry.test.ts::Archon of Emeria normally casts, preserves flying, limits each player, and taps only opponents\u2019 nonbasic lands"
+            "white-black-control-entry.test.ts::Archon of Emeria normally casts, preserves flying, limits each player, and taps only opponents’ nonbasic lands"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-entry.test.ts"],
           "viewerScenarioIds": ["archon-of-emeria-viewer-opponent-nonbasic-land-entry"]
@@ -12525,9 +12525,9 @@
             "Faithful authored behavior for Painful Quandary: Whenever an opponent casts a spell, that player loses 5 life unless they discard a card."
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::painful-quandary-c01-positive \u2014 an opponent may discard to avoid the five-life loss",
-            "white-black-control-discard-choices.test.ts::painful-quandary-c01-positive \u2014 declining costs five life and two copies ask separately",
-            "white-black-control-discard-choices.test.ts::painful-quandary-c01-negative \u2014 own casts do not trigger it, and an empty opponent hand loses five"
+            "white-black-control-discard-choices.test.ts::painful-quandary-c01-positive — an opponent may discard to avoid the five-life loss",
+            "white-black-control-discard-choices.test.ts::painful-quandary-c01-positive — declining costs five life and two copies ask separately",
+            "white-black-control-discard-choices.test.ts::painful-quandary-c01-negative — own casts do not trigger it, and an empty opponent hand loses five"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": ["painful-quandary-viewer-opponent-cast-choice"]
@@ -12547,20 +12547,20 @@
             "Faithful authored behavior for Rankle, Master of Pranks: Flying, haste"
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive \u2014 casts normally with flying and haste and offers zero, one, or all modes",
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative \u2014 noncombat damage does not trigger the combat-damage modes"
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive — casts normally with flying and haste and offers zero, one, or all modes",
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative — noncombat damage does not trigger the combat-damage modes"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": ["rankle-master-of-pranks-viewer-all-three-modes"]
         },
         {
-          "oracleText": "Whenever Rankle deals combat damage to a player, choose any number \u2014",
+          "oracleText": "Whenever Rankle deals combat damage to a player, choose any number —",
           "implementation": [
-            "Faithful authored behavior for Rankle, Master of Pranks: Whenever Rankle deals combat damage to a player, choose any number \u2014"
+            "Faithful authored behavior for Rankle, Master of Pranks: Whenever Rankle deals combat damage to a player, choose any number —"
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive \u2014 casts normally with flying and haste and offers zero, one, or all modes",
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative \u2014 noncombat damage does not trigger the combat-damage modes"
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive — casts normally with flying and haste and offers zero, one, or all modes",
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative — noncombat damage does not trigger the combat-damage modes"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": [
@@ -12569,13 +12569,13 @@
           ]
         },
         {
-          "oracleText": "\u2022 Each player discards a card.",
+          "oracleText": "• Each player discards a card.",
           "implementation": [
-            "Faithful authored behavior for Rankle, Master of Pranks: \u2022 Each player discards a card."
+            "Faithful authored behavior for Rankle, Master of Pranks: • Each player discards a card."
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive \u2014 casts normally with flying and haste and offers zero, one, or all modes",
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative \u2014 noncombat damage does not trigger the combat-damage modes"
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive — casts normally with flying and haste and offers zero, one, or all modes",
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative — noncombat damage does not trigger the combat-damage modes"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": [
@@ -12584,13 +12584,13 @@
           ]
         },
         {
-          "oracleText": "\u2022 Each player loses 1 life and draws a card.",
+          "oracleText": "• Each player loses 1 life and draws a card.",
           "implementation": [
-            "Faithful authored behavior for Rankle, Master of Pranks: \u2022 Each player loses 1 life and draws a card."
+            "Faithful authored behavior for Rankle, Master of Pranks: • Each player loses 1 life and draws a card."
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive \u2014 casts normally with flying and haste and offers zero, one, or all modes",
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative \u2014 noncombat damage does not trigger the combat-damage modes"
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive — casts normally with flying and haste and offers zero, one, or all modes",
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative — noncombat damage does not trigger the combat-damage modes"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": [
@@ -12599,13 +12599,13 @@
           ]
         },
         {
-          "oracleText": "\u2022 Each player sacrifices a creature of their choice.",
+          "oracleText": "• Each player sacrifices a creature of their choice.",
           "implementation": [
-            "Faithful authored behavior for Rankle, Master of Pranks: \u2022 Each player sacrifices a creature of their choice."
+            "Faithful authored behavior for Rankle, Master of Pranks: • Each player sacrifices a creature of their choice."
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive \u2014 casts normally with flying and haste and offers zero, one, or all modes",
-            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative \u2014 noncombat damage does not trigger the combat-damage modes"
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c01/c02-positive — casts normally with flying and haste and offers zero, one, or all modes",
+            "white-black-control-discard-choices.test.ts::rankle-master-of-pranks-c02-negative — noncombat damage does not trigger the combat-damage modes"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": ["rankle-master-of-pranks-viewer-all-three-modes"]
@@ -12625,8 +12625,8 @@
             "Faithful authored behavior for Vicious Rumors: Vicious Rumors deals 1 damage to each opponent. Each opponent discards a card, then mills a card. You gain 1 life."
           ],
           "engineTestIds": [
-            "white-black-control-discard-choices.test.ts::vicious-rumors-c01-positive \u2014 damages opponents, then discards, mills, and gains one life",
-            "white-black-control-discard-choices.test.ts::vicious-rumors-c01-negative \u2014 empty hands and libraries are safe; mills do not trigger discard"
+            "white-black-control-discard-choices.test.ts::vicious-rumors-c01-positive — damages opponents, then discards, mills, and gains one life",
+            "white-black-control-discard-choices.test.ts::vicious-rumors-c01-negative — empty hands and libraries are safe; mills do not trigger discard"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-discard-choices.test.ts"],
           "viewerScenarioIds": ["vicious-rumors-viewer-cast-results"]
@@ -12646,10 +12646,10 @@
             "Faithful authored behavior for Rest in Peace: When this enchantment enters, exile all graveyards."
           ],
           "engineTestIds": [
-            "white-black-control-graveyard.test.ts::rest-in-peace-c01-positive \u2014 normal cast resolves its enters trigger and exiles every graveyard",
-            "white-black-control-graveyard.test.ts::rest-in-peace-c02-positive \u2014 replaces hand discard, mill, spell resolution, and battlefield deaths",
-            "white-black-control-graveyard.test.ts::rest-in-peace-c03-positive/c04-negative \u2014 tokens cease, and simultaneous departure does not turn off replacement early",
-            "white-black-control-graveyard.test.ts::rest-in-peace-c05-negative \u2014 losing abilities or leaving the battlefield ends replacement coverage"
+            "white-black-control-graveyard.test.ts::rest-in-peace-c01-positive — normal cast resolves its enters trigger and exiles every graveyard",
+            "white-black-control-graveyard.test.ts::rest-in-peace-c02-positive — replaces hand discard, mill, spell resolution, and battlefield deaths",
+            "white-black-control-graveyard.test.ts::rest-in-peace-c03-positive/c04-negative — tokens cease, and simultaneous departure does not turn off replacement early",
+            "white-black-control-graveyard.test.ts::rest-in-peace-c05-negative — losing abilities or leaving the battlefield ends replacement coverage"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-graveyard.test.ts"],
           "viewerScenarioIds": ["rest-in-peace-viewer"]
@@ -12660,10 +12660,10 @@
             "Faithful authored behavior for Rest in Peace: If a card or token would be put into a graveyard from anywhere, exile it instead."
           ],
           "engineTestIds": [
-            "white-black-control-graveyard.test.ts::rest-in-peace-c01-positive \u2014 normal cast resolves its enters trigger and exiles every graveyard",
-            "white-black-control-graveyard.test.ts::rest-in-peace-c02-positive \u2014 replaces hand discard, mill, spell resolution, and battlefield deaths",
-            "white-black-control-graveyard.test.ts::rest-in-peace-c03-positive/c04-negative \u2014 tokens cease, and simultaneous departure does not turn off replacement early",
-            "white-black-control-graveyard.test.ts::rest-in-peace-c05-negative \u2014 losing abilities or leaving the battlefield ends replacement coverage"
+            "white-black-control-graveyard.test.ts::rest-in-peace-c01-positive — normal cast resolves its enters trigger and exiles every graveyard",
+            "white-black-control-graveyard.test.ts::rest-in-peace-c02-positive — replaces hand discard, mill, spell resolution, and battlefield deaths",
+            "white-black-control-graveyard.test.ts::rest-in-peace-c03-positive/c04-negative — tokens cease, and simultaneous departure does not turn off replacement early",
+            "white-black-control-graveyard.test.ts::rest-in-peace-c05-negative — losing abilities or leaving the battlefield ends replacement coverage"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-graveyard.test.ts"],
           "viewerScenarioIds": ["rest-in-peace-viewer"]
@@ -12683,10 +12683,10 @@
             "Faithful authored behavior for Stone of Erech: If a creature an opponent controls would die, exile it instead."
           ],
           "engineTestIds": [
-            "white-black-control-graveyard.test.ts::stone-of-erech-c01-positive/c02-negative \u2014 applies to opponent-controlled current creatures only",
-            "white-black-control-graveyard.test.ts::stone-of-erech-c03-positive/c04-negative \u2014 paid activation exiles any player graveyard, then draws",
-            "white-black-control-graveyard.test.ts::stone-of-erech-c05-positive \u2014 self is a legal target, including when its graveyard is empty",
-            "white-black-control-graveyard.test.ts::stone-of-erech-c06-positive \u2014 its death replacement sees its own simultaneous departure"
+            "white-black-control-graveyard.test.ts::stone-of-erech-c01-positive/c02-negative — applies to opponent-controlled current creatures only",
+            "white-black-control-graveyard.test.ts::stone-of-erech-c03-positive/c04-negative — paid activation exiles any player graveyard, then draws",
+            "white-black-control-graveyard.test.ts::stone-of-erech-c05-positive — self is a legal target, including when its graveyard is empty",
+            "white-black-control-graveyard.test.ts::stone-of-erech-c06-positive — its death replacement sees its own simultaneous departure"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-graveyard.test.ts"],
           "viewerScenarioIds": ["stone-of-erech-viewer-opponent-creature-death"]
@@ -12697,10 +12697,10 @@
             "Faithful authored behavior for Stone of Erech: {2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card."
           ],
           "engineTestIds": [
-            "white-black-control-graveyard.test.ts::stone-of-erech-c01-positive/c02-negative \u2014 applies to opponent-controlled current creatures only",
-            "white-black-control-graveyard.test.ts::stone-of-erech-c03-positive/c04-negative \u2014 paid activation exiles any player graveyard, then draws",
-            "white-black-control-graveyard.test.ts::stone-of-erech-c05-positive \u2014 self is a legal target, including when its graveyard is empty",
-            "white-black-control-graveyard.test.ts::stone-of-erech-c06-positive \u2014 its death replacement sees its own simultaneous departure"
+            "white-black-control-graveyard.test.ts::stone-of-erech-c01-positive/c02-negative — applies to opponent-controlled current creatures only",
+            "white-black-control-graveyard.test.ts::stone-of-erech-c03-positive/c04-negative — paid activation exiles any player graveyard, then draws",
+            "white-black-control-graveyard.test.ts::stone-of-erech-c05-positive — self is a legal target, including when its graveyard is empty",
+            "white-black-control-graveyard.test.ts::stone-of-erech-c06-positive — its death replacement sees its own simultaneous departure"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-graveyard.test.ts"],
           "viewerScenarioIds": ["stone-of-erech-viewer-activation"]
@@ -12780,9 +12780,9 @@
           "viewerScenarioIds": ["whispers-of-emrakul-viewer-delirium-random-discard"]
         },
         {
-          "oracleText": "Delirium \u2014 If there are four or more card types among cards in your graveyard, that player discards two cards at random instead.",
+          "oracleText": "Delirium — If there are four or more card types among cards in your graveyard, that player discards two cards at random instead.",
           "implementation": [
-            "Faithful authored behavior for Whispers of Emrakul: Delirium \u2014 If there are four or more card types among cards in your graveyard, that player discards two cards at random instead."
+            "Faithful authored behavior for Whispers of Emrakul: Delirium — If there are four or more card types among cards in your graveyard, that player discards two cards at random instead."
           ],
           "engineTestIds": [
             "white-black-control-payoffs.test.ts::casts Whispers normally and uses one random discard below delirium despite opponent types and the resolving spell",
@@ -12924,9 +12924,9 @@
           ]
         },
         {
-          "oracleText": "\u2022 Cure \u2014 {0} \u2014 Target permanent gains hexproof and indestructible until end of turn.",
+          "oracleText": "• Cure — {0} — Target permanent gains hexproof and indestructible until end of turn.",
           "implementation": [
-            "Faithful authored behavior for Restoration Magic: \u2022 Cure \u2014 {0} \u2014 Target permanent gains hexproof and indestructible until end of turn."
+            "Faithful authored behavior for Restoration Magic: • Cure — {0} — Target permanent gains hexproof and indestructible until end of turn."
           ],
           "engineTestIds": [
             "white-black-control-imp-restoration.test.ts::binds both exact Oracle hashes and parses each authored replacement",
@@ -12936,9 +12936,9 @@
           "viewerScenarioIds": ["restoration-magic-viewer-cure"]
         },
         {
-          "oracleText": "\u2022 Cura \u2014 {1} \u2014 Target permanent gains hexproof and indestructible until end of turn. You gain 3 life.",
+          "oracleText": "• Cura — {1} — Target permanent gains hexproof and indestructible until end of turn. You gain 3 life.",
           "implementation": [
-            "Faithful authored behavior for Restoration Magic: \u2022 Cura \u2014 {1} \u2014 Target permanent gains hexproof and indestructible until end of turn. You gain 3 life."
+            "Faithful authored behavior for Restoration Magic: • Cura — {1} — Target permanent gains hexproof and indestructible until end of turn. You gain 3 life."
           ],
           "engineTestIds": [
             "white-black-control-imp-restoration.test.ts::binds both exact Oracle hashes and parses each authored replacement",
@@ -12949,13 +12949,13 @@
           "viewerScenarioIds": ["restoration-magic-viewer"]
         },
         {
-          "oracleText": "\u2022 Curaga \u2014 {3}{W} \u2014 Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life.",
+          "oracleText": "• Curaga — {3}{W} — Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life.",
           "implementation": [
-            "Faithful authored behavior for Restoration Magic: \u2022 Curaga \u2014 {3}{W} \u2014 Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life."
+            "Faithful authored behavior for Restoration Magic: • Curaga — {3}{W} — Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life."
           ],
           "engineTestIds": [
             "white-black-control-imp-restoration.test.ts::binds both exact Oracle hashes and parses each authored replacement",
-            "white-black-control-imp-restoration.test.ts::pays Curaga\u2019s exact {3}{W} tier, protects its fixed controller set, and gains six life"
+            "white-black-control-imp-restoration.test.ts::pays Curaga’s exact {3}{W} tier, protects its fixed controller set, and gains six life"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-imp-restoration.test.ts"],
           "viewerScenarioIds": ["restoration-magic-viewer-curaga"]
@@ -12970,9 +12970,9 @@
       "referenceAliases": ["oracle-reluctant-role-model"],
       "clauses": [
         {
-          "oracleText": "Survival \u2014 At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.",
+          "oracleText": "Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.",
           "implementation": [
-            "Faithful authored behavior for Reluctant Role Model: Survival \u2014 At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it."
+            "Faithful authored behavior for Reluctant Role Model: Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it."
           ],
           "engineTestIds": [
             "white-black-control-role-model.test.ts::pins and models the exact Oracle text; its normal cast does not grant printed flying or lifelink",
@@ -13114,7 +13114,7 @@
             "Faithful authored behavior for Bandit's Talent: At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand."
           ],
           "engineTestIds": [
-            "white-black-control-bandit.test.ts::Level 3 draws once per opponent at one card or fewer at resolution and only on its controller\u2019s draw step"
+            "white-black-control-bandit.test.ts::Level 3 draws once per opponent at one card or fewer at resolution and only on its controller’s draw step"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-bandit.test.ts"],
           "viewerScenarioIds": ["bandit-s-talent-viewer-level-three-extra-draw"]
@@ -13300,7 +13300,7 @@
         },
         {
           "oracleText": "You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
-          "implementation": ["Gift card draw occurs before the spell\u2019s protection effects"],
+          "implementation": ["Gift card draw occurs before the spell’s protection effects"],
           "engineTestIds": [
             "white-black-control-gifts.test.ts::Dawn draws for the promised recipient before granting hexproof and gifted indestructible to a fixed set",
             "white-black-control-gifts.test.ts::Dawn still grants own hexproof when Gift is declined, without indestructible",
@@ -13328,7 +13328,7 @@
             "white-black-control-perch.test.ts::declining leaves the four Birds on the battlefield and does not phase or shield",
             "white-black-control-perch.test.ts::queues multiple promised extra turns most-recent-first",
             "white-black-control-perch.test.ts::runs extra turns in order, then resumes the interrupted normal turn rotation",
-            "white-black-control-perch.test.ts::skips an eliminated promised recipient without consuming the next recipient\u2019s extra turn"
+            "white-black-control-perch.test.ts::skips an eliminated promised recipient without consuming the next recipient’s extra turn"
           ],
           "engineTestSource": ["packages/engine/tests/white-black-control-perch.test.ts"],
           "viewerScenarioIds": ["perch-protection-viewer-gift-phaseout-next-turn"]
@@ -13345,7 +13345,7 @@
             "white-black-control-perch.test.ts::makes the shielded player an illegal target for every player source, including their own",
             "white-black-control-perch.test.ts::prevents an opponent lifelink attacker from dealing damage or gaining life, while still allowing the attack",
             "white-black-control-perch.test.ts::allows untargeted discard and filters positive pay-life activations while retaining zero-pay activations",
-            "white-black-control-perch.test.ts::turns off a phased source\u2019s global static effect and discard trigger while it is away"
+            "white-black-control-perch.test.ts::turns off a phased source’s global static effect and discard trigger while it is away"
           ],
           "engineTestSource": [
             "packages/engine/tests/white-black-control-perch.test.ts",
@@ -13617,7 +13617,7 @@
       "clauses": [
         {
           "id": "galactus-insatiable-hunger",
-          "oracleText": "Insatiable Hunger \u2014 Galactus attacks an opponent with the most life among your opponents each combat if able unless you control a creature named Silver Surfer, Galactus's Herald.",
+          "oracleText": "Insatiable Hunger — Galactus attacks an opponent with the most life among your opponents each combat if able unless you control a creature named Silver Surfer, Galactus's Herald.",
           "implementation": [
             "authored attackRequirement rule static of Galactus itself (lost with its abilities): as attackers are declared, the opponents of its controller with the most life are read (any of them on a tie, players who left the game excluded) and attacking one of those players obeys the requirement; a planeswalker never does, and a restriction wins (CR 508.1c), so when Galactus cannot attack such a player nothing is required of it (CR 508.1d); the requirement does not apply while its controller controls a creature named Silver Surfer, Galactus's Herald (an opponent's, or one with a similar name, does not lift it); the exile trigger and the keywords are read by the interpreter"
           ],
@@ -13810,9 +13810,9 @@
         },
         {
           "id": "teyo-minus-two-direction",
-          "oracleText": "\u22122: Choose left or right. Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.",
+          "oracleText": "−2: Choose left or right. Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.",
           "implementation": [
-            "authored \u22122 loyalty ability: a resolution-time left or right choice that records an attack-direction limit in game state until its controller's next turn begins; a newer \u22122 from the same card replaces the older entry so only the last choice applies; the combat restriction choke point allows only the nearest opponent in that direction (skipping players who left) and that opponent's planeswalkers, and it composes with Pramikon's static, possibly leaving no legal attack; the limit ends if its controller leaves the game"
+            "authored −2 loyalty ability: a resolution-time left or right choice that records an attack-direction limit in game state until its controller's next turn begins; a newer −2 from the same card replaces the older entry so only the last choice applies; the combat restriction choke point allows only the nearest opponent in that direction (skipping players who left) and that opponent's planeswalkers, and it composes with Pramikon's static, possibly leaving no legal attack; the limit ends if its controller leaves the game"
           ],
           "engineTestIds": [
             "teyo-minus-two-direction",
@@ -13837,7 +13837,7 @@
       "clauses": [
         {
           "id": "triarch-stalker-choose-opponent",
-          "oracleText": "Targeting Relay \u2014 At the beginning of combat on your turn, choose an opponent.",
+          "oracleText": "Targeting Relay — At the beginning of combat on your turn, choose an opponent.",
           "implementation": [
             "authored beginning-of-combat trigger (your turn only) with chooseOpponentForSource: its controller chooses an opponent as the trigger resolves, stored on the Stalker as its chosen option so each new choice replaces the last"
           ],
@@ -14309,7 +14309,7 @@
         },
         {
           "id": "alicia-masters-end-step-each-player-reclaims-own-creatures",
-          "oracleText": "Sense the Good \u2014 At the beginning of your end step, each player gains control of all creatures they own.",
+          "oracleText": "Sense the Good — At the beginning of your end step, each player gains control of all creatures they own.",
           "implementation": [
             "onEndStep you captures original ability controller; regainControlOfOwnCreatures freezes current creatures and grants fresh permanent control to each living owner, including already-controlled creatures; no noncreature or future-arrival sweep"
           ],
@@ -14447,7 +14447,7 @@
       "clauses": [
         {
           "id": "councils-judgment-public-voting",
-          "oracleText": "Will of the council \u2014 Starting with you, each player votes for a nonland permanent you don't control.",
+          "oracleText": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control.",
           "implementation": [
             "normal {1}{W}{W} sorcery cast without targets; voteAndExileMost fixes the source-relative nonland opponent-controlled pool and asks every living player in turn order starting with the original ability controller; votes are mandatory, public and bind exact object IDs; hexproof, shroud and protection do not restrict votes"
           ],
@@ -14457,9 +14457,9 @@
             "councils-judgment-turn-order",
             "councils-judgment-candidate-pool",
             "councils-judgment-control-not-ownership",
-            "councils-judgment-nontargeting \u2014 Hexproof never removes a vote option",
-            "councils-judgment-nontargeting \u2014 Shroud never removes a vote option",
-            "councils-judgment-nontargeting \u2014 Protection from spells never removes a vote option",
+            "councils-judgment-nontargeting — Hexproof never removes a vote option",
+            "councils-judgment-nontargeting — Shroud never removes a vote option",
+            "councils-judgment-nontargeting — Protection from spells never removes a vote option",
             "councils-judgment-no-candidates",
             "councils-judgment-no-targets",
             "councils-judgment-public-votes",
@@ -14601,7 +14601,7 @@
       "clauses": [
         {
           "id": "boseiju-channel-target-search",
-          "oracleText": "Channel \u2014 {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
+          "oracleText": "Channel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
           "implementation": [
             "hand activation: printed channel/discard cost and opposing target",
             "destroyTargetAndControllerMaySearchBasicTypedLand: pre-destruction controller may search by basic subtype, enters normally, shuffles only if searched"
@@ -15149,7 +15149,7 @@
         },
         {
           "id": "pr09-szarekh-the-silent-king-clause-2",
-          "oracleText": "My Will Be Done \u2014 Whenever Szarekh attacks, mill three cards. You may put an artifact creature card or Vehicle card from among the cards milled this way into your hand.",
+          "oracleText": "My Will Be Done — Whenever Szarekh attacks, mill three cards. You may put an artifact creature card or Vehicle card from among the cards milled this way into your hand.",
           "implementation": [
             "Effect.millAndChooseArtifact",
             "TriggerSpec.attacks",
@@ -16043,7 +16043,7 @@
       "clauses": [
         {
           "id": "pr09-grenzo-havoc-raiser-clause-1",
-          "oracleText": "Whenever a creature you control deals combat damage to a player, choose one \u2014",
+          "oracleText": "Whenever a creature you control deals combat damage to a player, choose one —",
           "implementation": ["TriggerSpec.dealsCombatDamageToPlayer"],
           "engineTestIds": ["pr09-grenzo-actual-damage-modes"],
           "viewerScenarioIds": [
@@ -16054,14 +16054,14 @@
         },
         {
           "id": "pr09-grenzo-havoc-raiser-clause-2",
-          "oracleText": "\u2022 Goad target creature that player controls.",
+          "oracleText": "• Goad target creature that player controls.",
           "implementation": ["Effect.goad", "Ability.modes", "TargetSpec.creature"],
           "engineTestIds": ["pr09-grenzo-goad-only-damaged-player"],
           "viewerScenarioIds": ["pr09-grenzo-havoc-raiser-viewer-goad"]
         },
         {
           "id": "pr09-grenzo-havoc-raiser-clause-3",
-          "oracleText": "\u2022 Exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.",
+          "oracleText": "• Exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.",
           "implementation": ["Effect.exileLibraryTop", "Ability.modes"],
           "engineTestIds": [
             "pr09-grenzo-exile-mode-no-targets",
@@ -16373,7 +16373,7 @@
       "clauses": [
         {
           "id": "pr10-scute-swarm-clause-1",
-          "oracleText": "Landfall \u2014 Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
+          "oracleText": "Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
           "implementation": [
             "TriggerSpec.landEnters you",
             "Effect.createToken Insect",
@@ -16575,14 +16575,14 @@
         },
         {
           "id": "pr10-rowan-kenrith-clause-2",
-          "oracleText": "\u22122: Rowan Kenrith deals 3 damage to each tapped creature target player controls.",
+          "oracleText": "−2: Rowan Kenrith deals 3 damage to each tapped creature target player controls.",
           "implementation": ["loyaltyAbility -2", "Effect.damageEach tapped creatures"],
           "engineTestIds": ["pr10-rowan-kenrith-minus-two"],
           "viewerScenarioIds": ["pr10-rowan-kenrith-viewer-minus-two"]
         },
         {
           "id": "pr10-rowan-kenrith-clause-3",
-          "oracleText": "\u22128: Target player gets an emblem with \"Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.\"",
+          "oracleText": "−8: Target player gets an emblem with \"Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.\"",
           "implementation": [
             "loyaltyAbility -8",
             "Effect.createEmblem for target player",
@@ -16666,7 +16666,7 @@
       "clauses": [
         {
           "id": "pr11-chrome-mox-clause-1",
-          "oracleText": "Imprint \u2014 When this artifact enters, you may exile a nonartifact, nonland card from your hand.",
+          "oracleText": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.",
           "implementation": [
             "TriggerSpec.entersBattlefield",
             "Effect.exileFromHandWithSource",
@@ -17081,14 +17081,14 @@
         },
         {
           "id": "pr11b-urza-s-saga-clause-2",
-          "oracleText": "I \u2014 This Saga gains \"{T}: Add {C}.\"",
+          "oracleText": "I — This Saga gains \"{T}: Add {C}.\"",
           "implementation": ["Effect.sourceGainsAbility.manaAbility"],
           "engineTestIds": ["urza-c01-positive"],
           "viewerScenarioIds": ["pr11b-urza-s-saga-viewer-construct"]
         },
         {
           "id": "pr11b-urza-s-saga-clause-3",
-          "oracleText": "II \u2014 This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
+          "oracleText": "II — This Saga gains \"{2}, {T}: Create a 0/0 colorless Construct artifact creature token with 'This token gets +1/+1 for each artifact you control.'\"",
           "implementation": [
             "Effect.sourceGainsAbility.activatedAbility",
             "Effect.createToken",
@@ -17099,7 +17099,7 @@
         },
         {
           "id": "pr11b-urza-s-saga-clause-4",
-          "oracleText": "III \u2014 Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
+          "oracleText": "III — Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.",
           "implementation": ["Effect.searchLibrary", "Selector.manaCostIs"],
           "engineTestIds": ["urza-c03-positive"],
           "viewerScenarioIds": ["pr11b-urza-s-saga-viewer-chapter-three"]
@@ -17185,8 +17185,8 @@
             "room-c01-negative-planeswalker",
             "room-c01-multiplayer",
             "room-c01-multiplayer-toy",
-            "room-c01-graveyard \u2014 Muldrotha casts Dollmaker's Shop and spends only the enchantment budget",
-            "room-c01-graveyard \u2014 Muldrotha casts Porcelain Gallery and spends only the enchantment budget"
+            "room-c01-graveyard — Muldrotha casts Dollmaker's Shop and spends only the enchantment budget",
+            "room-c01-graveyard — Muldrotha casts Porcelain Gallery and spends only the enchantment budget"
           ],
           "viewerScenarioIds": [
             "pr11b-dollmaker-s-shop-viewer-toy-attack",
@@ -17262,7 +17262,7 @@
         },
         {
           "id": "pr11b-mila-crafty-companion-clause-4",
-          "oracleText": "Lukka \u22122: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of your next upkeep.",
+          "oracleText": "Lukka −2: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of your next upkeep.",
           "implementation": [
             "LoyaltyAbility",
             "Effect.reanimateTargetHasteExileAtYourNextEndStep.exileAt"
@@ -17272,7 +17272,7 @@
         },
         {
           "id": "pr11b-mila-crafty-companion-clause-5",
-          "oracleText": "Lukka \u22127: You get an emblem with \"Whenever a creature you control enters, it deals damage equal to its power to any target.\"",
+          "oracleText": "Lukka −7: You get an emblem with \"Whenever a creature you control enters, it deals damage equal to its power to any target.\"",
           "implementation": ["LoyaltyAbility", "Effect.createEmblem", "Effect.dealDamage"],
           "engineTestIds": ["lukka-c05-positive"],
           "viewerScenarioIds": ["pr11b-mila-crafty-companion-viewer-lukka-emblem"]
@@ -17362,7 +17362,7 @@
           "implementation": [
             "spell target: artifact or creature",
             "Effect.gainEnergy 4",
-            "Effect.mayPayEnergy equal to the target\u2019s mana value; paying 0 is a payment (CR 118.5)",
+            "Effect.mayPayEnergy equal to the target’s mana value; paying 0 is a payment (CR 118.5)",
             "Effect.gainControlTarget when paid"
           ],
           "engineTestIds": [
@@ -17425,7 +17425,7 @@
       "clauses": [
         {
           "id": "pr13-rakdos-charm-clause-1",
-          "oracleText": "Choose one \u2014",
+          "oracleText": "Choose one —",
           "implementation": ["SpellAbility.modes choose one"],
           "engineTestIds": [
             "rakdos-charm-exiles-target-graveyard",
@@ -17436,7 +17436,7 @@
         },
         {
           "id": "pr13-rakdos-charm-clause-4",
-          "oracleText": "\u2022 Each creature deals 1 damage to its controller.",
+          "oracleText": "• Each creature deals 1 damage to its controller.",
           "implementation": [
             "Effect.damageEachCreatureController: each creature is the source of 1 damage to its controller, dealt simultaneously (CR 120.3)",
             "creature lifelink and infect apply"
@@ -17664,7 +17664,7 @@
           "viewerScenarioIds": ["takenuma-tap-for-black"]
         },
         {
-          "oracleText": "Channel \u2014 {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.",
+          "oracleText": "Channel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.",
           "implementation": [
             "channel: activated from hand, costs {3}{B} and discardSelf; mill 3, then returnCardFromGraveyardToHand (creature or planeswalker, chosen on resolution)",
             "card-level activation discount: {1} per legendary creature you control (generic only)"
@@ -18009,7 +18009,7 @@
           "implementation": ["parser: flash keyword"],
           "engineTestIds": [
             "cards/pilot-new/orcish-bowmasters.test.ts::bowmasters-flash",
-            "clause 1: with flash, it can be cast on an opponent\u2019s turn"
+            "clause 1: with flash, it can be cast on an opponent’s turn"
           ]
         },
         {
@@ -18028,8 +18028,8 @@
             "cards/pilot-new/orcish-bowmasters.test.ts::bowmasters-existing-army",
             "clause 2: the enter trigger takes any target, a player or a creature",
             "clause 2: nothing is left to answer after each trigger is targeted",
-            "clause 2: an opponent\u2019s second draw in its own draw step triggers it",
-            "clause 2: another opponent\u2019s draw during someone else\u2019s draw step triggers it",
+            "clause 2: an opponent’s second draw in its own draw step triggers it",
+            "clause 2: another opponent’s draw during someone else’s draw step triggers it",
             "clause 2, negative: an opponent's first draw in their draw step asks nothing",
             "clause 2, negative: your own draw asks nothing after the spell"
           ]
@@ -18175,7 +18175,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Choose one \u2014",
+          "oracleText": "Choose one —",
           "implementation": [
             "modal spell, minChoices 1 maxChoices 1; each mode names only its own target slot"
           ],
@@ -18192,7 +18192,7 @@
           ]
         },
         {
-          "oracleText": "\u2022 Destroy target artifact.",
+          "oracleText": "• Destroy target artifact.",
           "implementation": ["destroy, artifact target slot"],
           "engineTestIds": [
             "untimely-malfunction-modes",
@@ -18201,13 +18201,13 @@
           "viewerScenarioIds": ["pilot-current-untimely-malfunction-viewer-destroy-artifact"]
         },
         {
-          "oracleText": "\u2022 Change the target of target spell or ability with a single target.",
+          "oracleText": "• Change the target of target spell or ability with a single target.",
           "implementation": ["changeSingleTarget on a stackObject slot with spellHasSingleTarget"],
           "engineTestIds": ["pilot-current-untimely-malfunction-viewer-redirect"],
           "viewerScenarioIds": ["pilot-current-untimely-malfunction-viewer-redirect"]
         },
         {
-          "oracleText": "\u2022 One or two target creatures can't block this turn.",
+          "oracleText": "• One or two target creatures can't block this turn.",
           "implementation": [
             "cantBlockEachChosenThisTurn over a creature count slot (1-2): a block restriction that expires in the cleanup step"
           ],
@@ -18853,7 +18853,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Will of the council \u2014 Starting with you, each player votes for time or knowledge. If time gets more votes, take an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards.",
+          "oracleText": "Will of the council — Starting with you, each player votes for time or knowledge. If time gets more votes, take an extra turn after this one. If knowledge gets more votes or the vote is tied, draw three cards.",
           "implementation": [
             "Effect.councilVote (new, CR 701.38): each player votes once, in turn order starting with the controller; votes are public events; `more` on a strict majority for the first choice, otherwise on any other result (ties included)",
             "Effect.takeExtraTurn (new, CR 500.7)",
@@ -19440,7 +19440,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Landfall \u2014 Whenever a land you control enters, add one mana of any color.",
+          "oracleText": "Landfall — Whenever a land you control enters, add one mana of any color.",
           "implementation": [
             "landfall: enters trigger on a land you control; Effect.addMana one mana, colors any, as a resolving effect (CR 605.1b), via the add-one-mana production"
           ],
@@ -19851,7 +19851,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Enrage \u2014 Whenever this creature is dealt damage, draw a card.",
+          "oracleText": "Enrage — Whenever this creature is dealt damage, draw a card.",
           "implementation": [
             "trigger dealtDamage on self (\"is dealt damage\" head); Effect.draw 1"
           ],
@@ -19903,9 +19903,9 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Landfall \u2014 Whenever a land you control enters, you may pay {2}. If you do, draw a card.",
+          "oracleText": "Landfall — Whenever a land you control enters, you may pay {2}. If you do, draw a card.",
           "implementation": [
-            "trigger enters land you control; conditionalEffect mayPayMana {2} then draw 1 (the \"you may pay \u2026 If you do\" production, CR 608.2c)"
+            "trigger enters land you control; conditionalEffect mayPayMana {2} then draw 1 (the \"you may pay … If you do\" production, CR 608.2c)"
           ],
           "engineTestIds": [
             "cards/seers-sundial.test.ts::seers-sundial-pay-draw",
@@ -20049,7 +20049,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Constellation \u2014 Whenever this creature or another enchantment you control enters, exile target player's graveyard.",
+          "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, exile target player's graveyard.",
           "implementation": [
             "Enters-battlefield trigger on this or another enchantment you control with a target-player slot whose effect exiles every card in that player's graveyard (CR 603.2, CR 400.7, CR 701.13)"
           ],
@@ -20305,7 +20305,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Metalcraft \u2014 This spell costs {1} less to cast if you control three or more artifacts.",
+          "oracleText": "Metalcraft — This spell costs {1} less to cast if you control three or more artifacts.",
           "implementation": [
             "Self cost reduction applied when the spell's total cost is determined, only while its controller controls three or more artifacts (CR 601.2f, CR 118.7, CR 207.2c)"
           ],
@@ -21217,7 +21217,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Venom Blast \u2014 Artifacts and creatures your opponents control enter tapped.",
+          "oracleText": "Venom Blast — Artifacts and creatures your opponents control enter tapped.",
           "implementation": [
             "rule-static replacement making opponents' artifacts and creatures enter tapped (CR 614.1d)"
           ],
@@ -21466,7 +21466,7 @@
       "gameplayAiScenarioIds": []
     },
     "222fd9fc-7af4-4269-bbb9-cd7b8ac029bd": {
-      "name": "Troll of Khazad-d\u00fbm",
+      "name": "Troll of Khazad-dûm",
       "oracleSha256": "cc03f7c3d3e5a1aa4c01dcffe6d22dd48d8ab27350e8e6a00b37cb10f7415919",
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
@@ -22579,7 +22579,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Raid \u2014 {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.",
+          "oracleText": "Raid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.",
           "implementation": [
             "graveyard activated ability (zone graveyard) with op returnSelfFromGraveyardToBattlefield; mana costs only; the stack source is the graveyard object, so a card that left the graveyard before resolution does nothing (CR 400.7)",
             "activation condition youAttackedThisTurn, read from attackedThisTurnPlayers, which combat sets when attackers are declared and the turn clears"
@@ -23300,7 +23300,7 @@
           ]
         },
         {
-          "oracleText": "\u22122: Create a 4/4 red Dragon creature token with flying.",
+          "oracleText": "−2: Create a 4/4 red Dragon creature token with flying.",
           "implementation": [
             "parsed: loyalty -2 activated ability -> createToken 4/4 red Dragon with flying"
           ],
@@ -23310,7 +23310,7 @@
           ]
         },
         {
-          "oracleText": "\u22128: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
+          "oracleText": "−8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.",
           "implementation": [
             "override (extendCard, appended to the parsed +1/-2): loyalty -8 -> searchLibraryAnyNumber (new op; one pick at a time, chosen cards move together) filter Creature+Dragon to battlefield, then shuffle"
           ],
@@ -23330,7 +23330,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Domain \u2014 This spell costs {2} less to cast for each basic land type among lands you control.",
+          "oracleText": "Domain — This spell costs {2} less to cast for each basic land type among lands you control.",
           "implementation": [
             "parser: self costReduction {2} times basicLandTypesAmongLandsYouControl (new Value kind, Domain)"
           ],
@@ -23920,7 +23920,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Raid \u2014 At the beginning of your end step, if you attacked this turn, create a 1/1 red Goblin creature token.",
+          "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, create a 1/1 red Goblin creature token.",
           "implementation": [
             "your end-step trigger with intervening-if youAttackedThisTurn; creates a 1/1 red Goblin creature token"
           ],
@@ -23991,7 +23991,7 @@
       "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
-          "oracleText": "Revolt \u2014 At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo artifact creature token.",
+          "oracleText": "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo artifact creature token.",
           "implementation": [
             "revolt end-step trigger; condition turnHistoryHappened permanentLeftBattlefield; createToken Servo"
           ],
@@ -24877,7 +24877,7 @@
           "viewerScenarioIds": []
         },
         {
-          "oracleText": "Ward\u2014Pay 7 life.",
+          "oracleText": "Ward—Pay 7 life.",
           "implementation": [
             "ward with a life cost: an opponent's spell or ability targeting it is countered unless that player pays 7 life (CR 702.21a, CR 119.4)"
           ],
@@ -25706,6 +25706,89 @@
             "batch18.test.ts::batch18-didnt-say-please"
           ],
           "viewerScenarioIds": ["didnt-say-please-opponent-mills", "didnt-say-please-own-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "15e5136e-ed15-49a8-b027-e09436673fb4": {
+      "name": "Culling Ritual",
+      "oracleSha256": "aea038429fb734f8e8ca6be219be2f055e1a26980d3995a08f335aa8f576c2b7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
+          "implementation": [
+            "compiled patch (card compiler API run, trial api-01; Haiku compile, audited by the main thread)",
+            "destroyEach nonland permanents with mana value 2 or less; addMana {B}/{G} split, amount destroyedThisWay (only permanents the destroy put into a graveyard)"
+          ],
+          "engineTestIds": [
+            "cards/culling-ritual.test.ts::culling-ritual-mana-per-destroyed",
+            "cards/culling-ritual.test.ts::culling-ritual-survivor-not-counted"
+          ],
+          "viewerScenarioIds": [
+            "culling-ritual-mana-per-destroyed",
+            "culling-ritual-survivor-not-counted"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f15125e-ae89-471e-b055-226a783bc7c1": {
+      "name": "Aetherflux Reservoir",
+      "oracleSha256": "bad9fee9040d98225112c87811b126580eaf09dc5147ea4c5d004ca337011eab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
+          "implementation": [
+            "compiled patch (card compiler API run, trial api-01; Haiku compile, audited by the main thread)",
+            "castsSpell (you) trigger; gainLife spellsCastThisTurn read at resolution"
+          ],
+          "engineTestIds": [
+            "cards/aetherflux-reservoir.test.ts::aetherflux-reservoir-counts-the-turn",
+            "cards/aetherflux-reservoir.test.ts::aetherflux-reservoir-not-its-own-cast"
+          ],
+          "viewerScenarioIds": [
+            "aetherflux-reservoir-counts-the-turn",
+            "aetherflux-reservoir-not-its-own-cast"
+          ]
+        },
+        {
+          "oracleText": "Pay 50 life: This artifact deals 50 damage to any target.",
+          "implementation": ["interpreter: pay 50 life activation cost; 50 damage to any target"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "37a2a31d-51e6-4c07-b4c2-b206ad40eb42": {
+      "name": "The Reaver Cleaver",
+      "oracleSha256": "7642adba4906643ce49b640c1aecef6660c0f844cf97b5beb0d12f67054d1325",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"",
+          "implementation": [
+            "compiled patch (card compiler API run, trial api-01; Haiku compile, audited by the main thread)",
+            "attachedToSource +1/+1 (7d), trample and a granted dealsCombatDamageToPlayerOrPlaneswalker trigger creating damageDealt Treasure tokens (layer 6)"
+          ],
+          "engineTestIds": [
+            "cards/the-reaver-cleaver.test.ts::reaver-cleaver-treasures-per-damage",
+            "cards/the-reaver-cleaver.test.ts::reaver-cleaver-blocked-no-treasure"
+          ],
+          "viewerScenarioIds": [
+            "reaver-cleaver-treasures-per-damage",
+            "reaver-cleaver-blocked-no-treasure"
+          ]
+        },
+        {
+          "oracleText": "Equip {3}",
+          "implementation": ["interpreter: equip {3}"],
+          "engineTestIds": [
+            "cards/the-reaver-cleaver.test.ts::reaver-cleaver-treasures-per-damage"
+          ],
+          "viewerScenarioIds": ["reaver-cleaver-treasures-per-damage"]
         }
       ],
       "gameplayAiScenarioIds": []
