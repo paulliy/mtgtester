@@ -267,14 +267,22 @@ function applyAttachedControl(ctx: GameContext): void {
     )
   )
     return;
-  const active = gatherRuleStatics(ctx).flatMap((entry) => {
-    if (entry.static.kind !== 'controlsAttached') return [];
-    const source = s.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
-    return source === undefined
-      ? []
-      : [{ sourceObjectId: source.id, controllerId: entry.controllerId }];
-  });
-  syncAttachedControl(ctx, active);
+  // One control effect can change who controls another's source (Confiscate on Control Magic),
+  // so settle them to a fixed point before anyone gets priority (CR 613.8 chains of control). A
+  // cycle (two Auras stealing each other's hosts) cannot oscillate past the bound.
+  const controllers = (): string => s.battlefield.map((perm) => perm.controllerId).join();
+  for (let round = 0; round <= s.battlefield.length; round++) {
+    const before = controllers();
+    const active = gatherRuleStatics(ctx).flatMap((entry) => {
+      if (entry.static.kind !== 'controlsAttached') return [];
+      const source = s.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+      return source === undefined
+        ? []
+        : [{ sourceObjectId: source.id, controllerId: source.controllerId }];
+    });
+    syncAttachedControl(ctx, active);
+    if (controllers() === before) return;
+  }
 }
 
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {

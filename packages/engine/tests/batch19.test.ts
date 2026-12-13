@@ -147,6 +147,25 @@ describe('batch 19: you control enchanted creature', () => {
     expect(second.controllerId).toBe('P1');
   });
 
+  it('batch19-confiscate-control-magic-chain', () => {
+    // Confiscate takes Control Magic; the creature Control Magic grants follows it at once.
+    const ctx = pod('b19-chain', 3);
+    const host = spawn(ctx, 'P3', ogre);
+    const magic = enchant(ctx, 'P2', host);
+    settle(ctx);
+    expect(host.controllerId).toBe('P2');
+    const confiscate = spawn(ctx, 'P1', pinned('Confiscate'));
+    confiscate.attachedTo = magic.id;
+    settle(ctx);
+    expect(magic.controllerId).toBe('P1');
+    expect(host.controllerId).toBe('P1');
+    // Confiscate leaves: both go back in one check.
+    ctx.state.battlefield = ctx.state.battlefield.filter((perm) => perm.id !== confiscate.id);
+    settle(ctx);
+    expect(magic.controllerId).toBe('P2');
+    expect(host.controllerId).toBe('P2');
+  });
+
   it('batch19-own-creature-unchanged', () => {
     const ctx = pod('b19-own');
     const host = spawn(ctx, 'P1', bear());
