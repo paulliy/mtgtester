@@ -44,6 +44,7 @@ import {
   refreshControlEffects,
   retainAttackDefender,
   returnExiledUntilLeaves,
+  syncAttachedControl,
 } from '../state/objects';
 import {
   gatherRuleStatics,
@@ -244,9 +245,42 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
  * One full SBA pass (CR 704.5 subset per brief §5.6). Returns true if anything happened.
  * A generator: the legend rule and CR 903.9a command-zone returns are player choices.
  */
+/**
+ * Apply every static "you control enchanted creature" (CR 613.1b) before the checks read who
+ * controls what. Statics apply continuously; this is the engine's point of applying them, and it
+ * runs before any player gets priority (CR 704.3) and before a trigger is put on the stack.
+ */
+function applyAttachedControl(ctx: GameContext): void {
+  const s = ctx.state;
+  const hasStatic = (perm: EnginePermanent): boolean => {
+    const def = ctx.defs.get(perm.oracleId);
+    if (def === undefined) return false;
+    return [...def.ruleStatics, ...(def.backFace?.ruleStatics ?? [])].some(
+      (rule) => rule.kind === 'controlsAttached',
+    );
+  };
+  if (
+    !s.battlefield.some(
+      (perm) =>
+        hasStatic(perm) ||
+        (perm.controlChanges ?? []).some((c) => c.duration.kind === 'whileAttachedSource'),
+    )
+  )
+    return;
+  const active = gatherRuleStatics(ctx).flatMap((entry) => {
+    if (entry.static.kind !== 'controlsAttached') return [];
+    const source = s.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+    return source === undefined
+      ? []
+      : [{ sourceObjectId: source.id, controllerId: entry.controllerId }];
+  });
+  syncAttachedControl(ctx, active);
+}
+
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
   const s = ctx.state;
   let acted = false;
+  applyAttachedControl(ctx);
 
   // CR 704.5e: copies of cards can be cast during the creating effect, then cease if
   // they remain in exile or have left the stack. This is not a zone change.

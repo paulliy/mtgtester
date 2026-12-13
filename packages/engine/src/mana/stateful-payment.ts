@@ -576,7 +576,9 @@ export function searchPayment(
     premise &&
     !ctx.state.battlefield.some((permanent) =>
       (permanent.controlChanges ?? []).some(
-        (change) => change.duration.kind === 'whileSourceOnBattlefield',
+        (change) =>
+          change.duration.kind === 'whileSourceOnBattlefield' ||
+          change.duration.kind === 'whileAttachedSource',
       ),
     ) &&
     leavingPermanentsKeepProduction(definitionsInPlay(ctx), true) &&

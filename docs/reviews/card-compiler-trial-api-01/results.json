@@ -11,9 +11,7 @@
     "cases": 10,
     "pending": [],
     "missed": [],
-    "falseAlarms": [
-      "horrific-assault"
-    ]
+    "falseAlarms": ["horrific-assault"]
   },
   "cards": [
     {
@@ -109,9 +107,7 @@
     {
       "name": "Aetherflux Reservoir",
       "rank": 359,
-      "lines": [
-        "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
-      ],
+      "lines": ["Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."],
       "outcome": "compiled-checked",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -151,9 +147,7 @@
     {
       "name": "Mistrise Village",
       "rank": 362,
-      "lines": [
-        "{U}, {T}: The next spell you cast this turn can't be countered."
-      ],
+      "lines": ["{U}, {T}: The next spell you cast this turn can't be countered."],
       "outcome": "inexpressible",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -226,16 +220,12 @@
         }
       ],
       "backTranslation": "{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Search your library for a basic land card and put it onto the battlefield. Then shuffle.",
-      "differences": [
-        "judge answer was not JSON"
-      ]
+      "differences": ["judge answer was not JSON"]
     },
     {
       "name": "Silence",
       "rank": 391,
-      "lines": [
-        "Your opponents can't cast spells this turn."
-      ],
+      "lines": ["Your opponents can't cast spells this turn."],
       "outcome": "meaning-differs",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -426,9 +416,7 @@
       "outcome": "inexpressible",
       "compileRounds": 2,
       "validatorIssues": [
-        [
-          "override.def: Capability IR: unclassified field card.activatedAbilities[0].description"
-        ]
+        ["override.def: Capability IR: unclassified field card.activatedAbilities[0].description"]
       ],
       "inexpressibleReason": "No effect adds a card type (Artifact) to a target permanent until end of turn; the until-end-of-turn type-adding effects only add subtypes or make a creature."
     },
@@ -483,9 +471,7 @@
         }
       ],
       "backTranslation": "Equipped creature gets +1/+1 and has trample.\nEquipped creature has \"Whenever this creature deals combat damage to a player or planeswalker, create a number of Treasure tokens equal to the damage dealt.\"",
-      "differences": [
-        "judge answer was not JSON"
-      ]
+      "differences": ["judge answer was not JSON"]
     },
     {
       "name": "Ripples of Undeath",
@@ -512,9 +498,7 @@
     {
       "name": "Second Harvest",
       "rank": 553,
-      "lines": [
-        "For each token you control, create a token that's a copy of that permanent."
-      ],
+      "lines": ["For each token you control, create a token that's a copy of that permanent."],
       "outcome": "inexpressible",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -598,9 +582,7 @@
     {
       "name": "Thespian's Stage",
       "rank": 579,
-      "lines": [
-        "{2}, {T}: ~ becomes a copy of target land, except it has this ability."
-      ],
+      "lines": ["{2}, {T}: ~ becomes a copy of target land, except it has this ability."],
       "outcome": "inexpressible",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -655,15 +637,11 @@
     {
       "name": "Access Tunnel",
       "rank": 592,
-      "lines": [
-        "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
-      ],
+      "lines": ["{3}, {T}: Target creature with power 3 or less can't be blocked this turn."],
       "outcome": "compiled-checked",
       "compileRounds": 2,
       "validatorIssues": [
-        [
-          "override.def: Capability IR: unclassified field card.activatedAbilities[0].description"
-        ]
+        ["override.def: Capability IR: unclassified field card.activatedAbilities[0].description"]
       ],
       "smoke": [
         {
@@ -802,9 +780,7 @@
     {
       "name": "Gravecrawler",
       "rank": 641,
-      "lines": [
-        "You may cast this card from your graveyard as long as you control a Zombie."
-      ],
+      "lines": ["You may cast this card from your graveyard as long as you control a Zombie."],
       "outcome": "inexpressible",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -813,9 +789,7 @@
     {
       "name": "Rite of Flame",
       "rank": 642,
-      "lines": [
-        "Add {R}{R}, then add {R} for each card named ~ in each graveyard."
-      ],
+      "lines": ["Add {R}{R}, then add {R} for each card named ~ in each graveyard."],
       "outcome": "meaning-differs",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -843,16 +817,12 @@
         }
       ],
       "backTranslation": "Add {R}{R}. Add {R} for each card named Rite of Flame in all graveyards.",
-      "differences": [
-        "judge answer was not JSON"
-      ]
+      "differences": ["judge answer was not JSON"]
     },
     {
       "name": "Distant Melody",
       "rank": 656,
-      "lines": [
-        "Choose a creature type. Draw a card for each permanent you control of that type."
-      ],
+      "lines": ["Choose a creature type. Draw a card for each permanent you control of that type."],
       "outcome": "compiled-checked",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -896,9 +866,7 @@
     {
       "name": "Starting Town",
       "rank": 676,
-      "lines": [
-        "~ enters tapped unless it's your first, second, or third turn of the game."
-      ],
+      "lines": ["~ enters tapped unless it's your first, second, or third turn of the game."],
       "outcome": "inexpressible",
       "compileRounds": 1,
       "validatorIssues": [],
@@ -1008,16 +976,12 @@
         }
       ],
       "backTranslation": "Whenever enchanted player is attacked, you create a Gold token. Then the attacking player creates a Gold token. (Each Gold token is an artifact with \"Sacrifice this artifact: Add one mana of any color.\")\n\nCorrection to keep it precise: \n\nWhenever enchanted player is attacked, create a Gold token. Then that event's player creates a Gold token, for opponents only. Each Gold token is a colorless Gold artifact token with \"Sacrifice this artifact: Add {W}{U}{B}{R}{G}.\"",
-      "differences": [
-        "judge answer was not JSON"
-      ]
+      "differences": ["judge answer was not JSON"]
     },
     {
       "name": "Reflections of Littjara",
       "rank": 693,
-      "lines": [
-        "Whenever you cast a spell of the chosen type, copy that spell."
-      ],
+      "lines": ["Whenever you cast a spell of the chosen type, copy that spell."],
       "outcome": "compiled-checked",
       "compileRounds": 1,
       "validatorIssues": [],

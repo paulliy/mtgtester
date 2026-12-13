@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Aegis of the Gods",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aegis-of-the-gods-you-can-target-yourself",
+      "title": "Aegis of the Gods: hexproof stops only opponents, so you may still target yourself",
+      "clauses": [1],
+      "instructions": ["With Aegis of the Gods out, cast Scenario Shock targeting yourself."],
+      "expectedOutcome": "Scenario Shock resolves and you lose 2 life, to 38.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Mountain", "Aegis of the Gods"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Scenario Shock/", "targets": ["P1"] }],
+      "expect": [{ "life": { "player": "P1", "equals": 38 } }]
+    },
+    {
+      "id": "aegis-of-the-gods-cast-normally",
+      "title": "Aegis of the Gods: cast it, and you have hexproof",
+      "clauses": [1],
+      "instructions": ["Cast Aegis of the Gods."],
+      "expectedOutcome": "Aegis of the Gods enters; your opponents' spells and abilities can no longer target you.",
+      "seats": {
+        "P1": {
+          "hand": ["Aegis of the Gods"],
+          "battlefield": ["Plains", "Plains"]
+        }
+      },
+      "script": [{ "player": "P1", "choose": "/^Cast Aegis of the Gods/" }],
+      "expect": [
+        { "zone": { "player": "P1", "zone": "battlefield", "has": ["Aegis of the Gods"] } }
+      ]
+    }
+  ]
+}

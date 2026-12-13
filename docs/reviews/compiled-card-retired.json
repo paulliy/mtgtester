@@ -1136,6 +1136,13 @@
       "reason": "interpreter now parses the top-card if-it's-a-<type> put line (batch 12)"
     },
     {
+      "name": "Rally of Wings",
+      "oracleId": "984336a7-85bd-4549-9771-03a0c2367db0",
+      "patchSha256": "0faf6263ca4ef93e6b97c4ca9c7083d388cfd6ce6c2a88a68942945fdcc9f577",
+      "batch": "chunk-009",
+      "reason": "The grammar now reads keyword-qualified subjects (\"creatures you control with flying\"), batch 19"
+    },
+    {
       "name": "Rampaging Ceratops",
       "oracleId": "91d01119-9b3e-4629-8cf0-bbca2c19a7cc",
       "patchSha256": "e1b26e637a29e4a34e2a3f0b728c9b3ae099f91470eec8e1362c043996f57157",
@@ -1456,6 +1463,13 @@
       "patchSha256": "0c076ccd072b3aaed4e593f98d2d5b198ac6d94845febad5782b021e0687e616",
       "batch": "chunk-009",
       "reason": "Its Map token's explore threw in an activated ability (chunk 009 fuzz)."
+    },
+    {
+      "name": "Steel-Plume Marshal",
+      "oracleId": "e7ed9c56-c388-4188-98e2-307d35ca3088",
+      "patchSha256": "845bc866f08a0eb78e6e1422d231a5d32e9cfca29818d9143da2645a9540130b",
+      "batch": "chunk-009",
+      "reason": "The grammar now reads keyword-qualified subjects (\"creatures you control with flying\"), batch 19"
     },
     {
       "name": "Steelburr Champion",

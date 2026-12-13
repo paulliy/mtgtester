@@ -1,6 +1,6 @@
 import { playerProtectedFromEverything } from '../state/phasing';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
-import { spellDefinitionOf } from '../state/queries';
+import { playerHasHexproofStatic, spellDefinitionOf } from '../state/queries';
 import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
@@ -255,7 +255,8 @@ export function targetIsLegal(
       !(
         context.targeting !== false &&
         player.id !== controllerId &&
-        ctx.state.playerHexproofTurn?.[player.id] === ctx.state.turnNumber
+        (ctx.state.playerHexproofTurn?.[player.id] === ctx.state.turnNumber ||
+          playerHasHexproofStatic(ctx, player.id))
       ) &&
       matchesController(player.id) &&
       (filter === undefined || playerFilterAlwaysTrue(filter))

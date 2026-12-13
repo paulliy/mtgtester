@@ -8,8 +8,12 @@ name: Card compiler API batch
 # It runs when a push changes .github/card-compiler-run.json, whose `trial` names the
 # trial directory, or by hand. Bump its `attempt` to run it again. `mode: "recheck"` redoes the
 # meaning check of a trial already run, and `judgeModel` answers back and judge on another model. It spends money: a 50-card trial is on the order of a dollar.
+# It never runs on main: merging a pull request that changed the run file must not run (and pay for)
+# the trial again or push to main.
 on:
   push:
+    branches-ignore:
+      - main
     paths:
       - .github/card-compiler-run.json
   workflow_dispatch:
@@ -101,6 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bunx prettier --write "$T/results.json" || true
           git add -A "$T"
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "Card compiler API run: $T"

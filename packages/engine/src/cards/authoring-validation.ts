@@ -6,7 +6,7 @@ import {
 import { supportsAdditionalXAnnouncement } from './cost-contracts';
 import { spellFaceOf } from './spell-faces';
 import type { AlternativeCast, DynamicManaKind } from './ability';
-import { selectorIsEventOnly } from './selector';
+import { selectorIsEventOnlyInLayer } from './selector';
 import { validateIRGraph } from './ir-graph';
 import { validateManaRiders } from './mana-riders';
 import { validateCardIRFields } from './capabilities';
@@ -1217,7 +1217,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     validateExpression('selector', record['affects'], `${path}.affects`, issues);
     if (
       before === issues.length &&
-      selectorIsEventOnly(record['affects'] as import('./selector').Selector)
+      selectorIsEventOnlyInLayer(
+        record['affects'] as import('./selector').Selector,
+        typeof (record['op'] as { layer?: unknown }).layer === 'number'
+          ? (record['op'] as { layer: number }).layer
+          : 0,
+      )
     )
       issues.push({
         path: `${path}.affects`,

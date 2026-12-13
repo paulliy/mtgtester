@@ -25,7 +25,10 @@ type Helpers = {
  * opponent of an Aura's controller, predefined tokens, an extra turn that ends in a loss, the Pact
  * upkeep payment, doubling a life total, an either-or additional cost, a "discard a creature card"
  * activation cost, "for each creature destroyed this way", a countered spell's controller, and three
- * cards the card compiler's API run compiled: Culling Ritual, Aetherflux Reservoir and The Reaver Cleaver).
+ * cards the card compiler's API run compiled: Culling Ritual, Aetherflux Reservoir and The Reaver Cleaver,
+ * "you control enchanted creature", an anthem for creatures with flying, a target "that was dealt
+ * damage this turn", shuffling a graveyard into a library, "you can't cast creature spells" and
+ * "you have hexproof").
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -1987,6 +1990,89 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(hand(page, 'Deadly Alliance')).not.toHaveClass(/actionable/);
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'control-magic-steals-creature': async (page) => {
+      await castAt(page, 'Control Magic', ['P2', 'Scenario Ogre'], /Control Magic[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre').first());
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'control-magic-ends-when-aura-leaves': async (page) => {
+      await castAt(page, 'Control Magic', ['P2', 'Scenario Ogre'], /Control Magic[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre').first());
+      await castAt(
+        page,
+        'Scenario Disenchant',
+        ['P1', 'Control Magic'],
+        /Scenario Disenchant[^]*resolves/,
+      );
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Ogre').first());
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Control Magic')).toHaveCount(1);
+    },
+    'empyrean-eagle-pumps-fliers': async (page) => {
+      await startCast(page, 'Empyrean Eagle');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const sparrow = permanent(page, 'P1', 'Scenario Sparrow').first();
+      await passStackUntil(page, sparrow.locator('.pt').filter({ hasText: '2/2' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').first().locator('.pt')).toHaveText('2/2');
+      await expect(permanent(page, 'P1', 'Empyrean Eagle').first().locator('.pt')).toHaveText(
+        '2/3',
+      );
+    },
+    'empyrean-eagle-granted-flying-counts': async (page) => {
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await expect(bear.locator('.pt')).toHaveText('2/2');
+      await castAt(page, 'Scenario Wings', ['P1', 'Scenario Bear'], /Scenario Wings[^]*resolves/);
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+    },
+    'you-are-already-dead-damaged-creature': async (page) => {
+      await castAt(page, 'Scenario Spark', ['P2', 'Scenario Ogre'], /Scenario Spark[^]*resolves/);
+      await castAt(
+        page,
+        'You Are Already Dead',
+        ['P2', 'Scenario Ogre'],
+        /You Are Already Dead[^]*resolves/,
+      );
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+    },
+    'you-are-already-dead-needs-damage': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'You Are Already Dead')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'clear-the-mind-opponent-graveyard': async (page) => {
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Relic')).toHaveCount(2);
+      await castAtSeat(page, 'Clear the Mind', 'P2');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Clear the Mind'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Relic')).toHaveCount(0);
+    },
+    'clear-the-mind-own-graveyard': async (page) => {
+      await castAtSeat(page, 'Clear the Mind', 'P1');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Clear the Mind'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Relic')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Relic')).toHaveCount(1);
+    },
+    'steel-golem-noncreature-allowed': async (page) => {
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+      await settled(page);
+      await expect(hand(page, 'Scenario Bear')).not.toHaveClass(/actionable/);
+    },
+    'steel-golem-no-creature-spells': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Bear')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
+    },
+    'aegis-of-the-gods-you-can-target-yourself': async (page) => {
+      await castAtSeat(page, 'Scenario Shock', 'P1');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+    },
+    'aegis-of-the-gods-cast-normally': async (page) => {
+      await startCast(page, 'Aegis of the Gods');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Aegis of the Gods').first());
     },
   };
 }

@@ -559,6 +559,12 @@ export function refreshControlEffects(
         const { sourceObjectId } = entry.duration;
         return ctx.state.battlefield.some((p) => p.id === sourceObjectId);
       }
+      case 'whileAttachedSource': {
+        const { sourceObjectId } = entry.duration;
+        return ctx.state.battlefield.some(
+          (p) => p.id === sourceObjectId && p.attachedTo === perm.id,
+        );
+      }
       case 'untilEndOfTurn':
         return !(opts?.expireEndOfTurn ?? false);
     }
@@ -582,7 +588,8 @@ export function expireSourceControlEffects(ctx: GameContext, sourceObjectId: Obj
     if (
       !perm.controlChanges?.some(
         (entry) =>
-          entry.duration.kind === 'whileSourceOnBattlefield' &&
+          (entry.duration.kind === 'whileSourceOnBattlefield' ||
+            entry.duration.kind === 'whileAttachedSource') &&
           entry.duration.sourceObjectId === sourceObjectId,
       )
     )
@@ -4976,4 +4983,77 @@ export function queuePlayerTriggersForEvent(
       }
     }
   });
+}
+
+/**
+ * Keep every static "you control enchanted creature" (RuleStatic `controlsAttached`) in step with
+ * the board (CR 613.1b, 611.3a): each such source that is attached to a permanent gives its
+ * current controller control of that permanent, and nothing else. A record is added when the
+ * source becomes attached (or gains the ability), moved to the source's new controller when that
+ * changes, and dropped when the source leaves, becomes unattached, moves to another permanent or
+ * loses the ability. The record keeps the source's timestamp (CR 613.7a, 613.7e), so it sits in
+ * timestamp order among the other control effects and a later steal still beats it.
+ *
+ * `active` lists the sources whose ability currently applies, as `{ sourceObjectId, controllerId }`.
+ */
+export function syncAttachedControl(
+  ctx: GameContext,
+  active: ReadonlyArray<{ sourceObjectId: ObjectId; controllerId: PlayerId }>,
+): void {
+  const wanted = new Map<ObjectId, Array<{ source: EnginePermanent; controllerId: PlayerId }>>();
+  for (const { sourceObjectId, controllerId } of active) {
+    const source = ctx.state.battlefield.find((p) => p.id === sourceObjectId);
+    if (source === undefined || source.attachedTo === null) continue;
+    const host = ctx.state.battlefield.find((p) => p.id === source.attachedTo);
+    if (host === undefined) continue;
+    const list = wanted.get(host.id) ?? [];
+    list.push({ source, controllerId });
+    wanted.set(host.id, list);
+  }
+  for (const perm of ctx.state.battlefield) {
+    const want = wanted.get(perm.id) ?? [];
+    const records = perm.controlChanges ?? [];
+    const attachedRecords = records.filter((r) => r.duration.kind === 'whileAttachedSource');
+    if (want.length === 0 && attachedRecords.length === 0) continue;
+    let changed = false;
+    const kept: ControlChange[] = [];
+    for (const record of records) {
+      if (record.duration.kind !== 'whileAttachedSource') {
+        kept.push(record);
+        continue;
+      }
+      const { sourceObjectId } = record.duration;
+      const match = want.find((w) => w.source.id === sourceObjectId);
+      if (match === undefined) {
+        changed = true;
+        continue;
+      }
+      if (record.controllerId !== match.controllerId) changed = true;
+      kept.push({ ...record, controllerId: match.controllerId });
+    }
+    for (const { source, controllerId } of want) {
+      if (
+        kept.some(
+          (r) =>
+            r.duration.kind === 'whileAttachedSource' && r.duration.sourceObjectId === source.id,
+        )
+      )
+        continue;
+      changed = true;
+      const record: ControlChange = {
+        controllerId,
+        timestamp: source.timestamp,
+        duration: { kind: 'whileAttachedSource', sourceObjectId: source.id },
+      };
+      // Records are kept in timestamp order: the newest surviving one decides control.
+      const at = kept.findIndex((r) => r.timestamp > record.timestamp);
+      if (at < 0) kept.push(record);
+      else kept.splice(at, 0, record);
+    }
+    if (!changed) continue;
+    // An empty list still goes through the refresh, which drops it and falls back to the
+    // controller the permanent entered under.
+    perm.controlChanges = kept;
+    refreshControlEffects(ctx, perm);
+  }
 }

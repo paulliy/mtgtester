@@ -1397,42 +1397,6 @@
     },
     {
       "rank": 33,
-      "feature": "Selector predicates in targets and statics",
-      "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 47727,
-      "slotShare": 0.00005677,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Adept Watershaper",
-          "rank": 6128,
-          "decks": 24922,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The affected set needs 'tapped creatures', but the tapped selector is event-only and a continuous static effect cannot read tapped-ness."
-        },
-        {
-          "name": "Thunderclap Wyvern",
-          "rank": 9615,
-          "decks": 13060,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The 'with flying' qualifier is an event-only selector (hasKeyword) that a continuous static cannot read, because flying can itself be granted in layer 6."
-        },
-        {
-          "name": "Break Through the Line",
-          "rank": 11395,
-          "decks": 9745,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The restriction 'power 2 or less' can only be written as powerAtMost, which the schema marks event-only, so it cannot restrict a target."
-        }
-      ]
-    },
-    {
-      "rank": 34,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1468,7 +1432,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1496,7 +1460,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 3,
@@ -1533,7 +1497,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 2,
@@ -1561,7 +1525,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 3,
@@ -1598,7 +1562,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Incubate",
       "description": "Add an incubate effect creating an Incubator token with X +1/+1 counters and its {2} transform into a 0/0 artifact creature.",
       "cards": 3,
@@ -1634,7 +1598,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1658,6 +1622,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no way to split the top five cards into two piles for an opponent to choose between."
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "feature": "Selector predicates in targets and statics",
+      "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 34667,
+      "slotShare": 0.00004123,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Adept Watershaper",
+          "rank": 6128,
+          "decks": 24922,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The affected set needs 'tapped creatures', but the tapped selector is event-only and a continuous static effect cannot read tapped-ness."
+        },
+        {
+          "name": "Break Through the Line",
+          "rank": 11395,
+          "decks": 9745,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The restriction 'power 2 or less' can only be written as powerAtMost, which the schema marks event-only, so it cannot restrict a target."
         }
       ]
     },
@@ -2236,6 +2228,10 @@
     },
     {
       "name": "Thud",
+      "by": "modeled"
+    },
+    {
+      "name": "Thunderclap Wyvern",
       "by": "modeled"
     },
     {

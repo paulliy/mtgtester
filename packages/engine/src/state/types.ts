@@ -233,7 +233,13 @@ export interface EngineObject extends GameObject {
 export type ControlChangeDuration =
   | { kind: 'permanent' }
   | { kind: 'untilEndOfTurn' }
-  | { kind: 'whileSourceOnBattlefield'; sourceObjectId: ObjectId };
+  | { kind: 'whileSourceOnBattlefield'; sourceObjectId: ObjectId }
+  /**
+   * A static "you control enchanted creature" (RuleStatic `controlsAttached`): lasts while that
+   * exact source is on the battlefield attached to this permanent and has the ability. Kept in
+   * step by `syncAttachedControl`, which also moves it to the source's current controller.
+   */
+  | { kind: 'whileAttachedSource'; sourceObjectId: ObjectId };
 
 /** One recorded control-changing effect, timestamped so ordering and expiry stay decidable. */
 export interface ControlChange {
@@ -307,6 +313,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   blocking: ObjectId | null;
   /** For attackers: blockers in damage-assignment order (CR 509.2). */
   blockedByOrdered: ObjectId[];
+  /** The turn this object was last dealt damage ("was dealt damage this turn"); a new object has none. */
+  dealtDamageTurn?: number;
   /** True once a deathtouch source has damaged this creature this turn (CR 704.5h). */
   damagedByDeathtouch: boolean;
   /** One-shot "next time this would be destroyed this turn" regeneration shields (CR 701.19a). */

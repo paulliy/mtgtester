@@ -2423,6 +2423,9 @@ function parseTappedTargetNoun(noun: string, card: OracleCard): Selector | null 
 }
 
 function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | null {
+  // "You control enchanted creature." (Control Magic) / "enchanted permanent" (Confiscate).
+  if (lower === 'you control enchanted creature' || lower === 'you control enchanted permanent')
+    return [{ kind: 'controlsAttached' }];
   {
     const parsed =
       parseCastAsThoughFlash(lower, card) ??
@@ -2777,6 +2780,11 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       return [{ kind: 'cantBeCountered', ...(filter !== ANY_SPELL ? { filter } : {}) }];
     }
   }
+  // "You have hexproof" (Aegis of the Gods, Teyo, the Shieldmage), CR 702.11b.
+  if (lower === 'you have hexproof') return [{ kind: 'controllerHexproof' }];
+  // "You can't cast creature spells" (Steel Golem, Grid Monitor).
+  if (lower === "you can't cast creature spells")
+    return [{ kind: 'cantCastSpells', who: 'you', yourTurnOnly: false, creatureSpellsOnly: true }];
   // Basandra, Battle Seraph. "PLAYERS" — its own controller included, unlike Marisi's
   // opponents-only wording immediately below.
   if (
