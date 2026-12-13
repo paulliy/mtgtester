@@ -1,0 +1,5 @@
+Text A triggers only on creatures you control. Text B says "a creature that entered the battlefield this turn" with no control restriction, so it would also trigger for creatures an opponent controls. That changes what happens in a game.
+
+The two texts also differ in when the "entered this turn" condition is checked. A uses an intervening "if", so the condition must hold both when the ability triggers and when it resolves. B puts the condition in the trigger itself, so it is checked only at trigger time. This is a minor difference and not the main one.
+
+{"verdict":"different","differences":["Text B drops the 'you control' restriction, so it would trigger on any creature that entered this turn, including opponents' creatures; Text A triggers only for creatures you control.","Text A has an intervening 'if' clause (the creature must have entered this turn when the ability triggers and when it resolves); Text B puts the condition in the trigger itself, so it is not rechecked on resolution."]}

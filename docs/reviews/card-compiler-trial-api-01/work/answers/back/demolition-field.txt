@@ -1,1 +1,1 @@
-{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Then search your library for a basic land card, put it onto the battlefield, then shuffle.
+{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Search your library for a basic land card and put it onto the battlefield. Then shuffle.

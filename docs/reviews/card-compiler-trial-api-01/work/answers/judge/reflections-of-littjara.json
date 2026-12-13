@@ -1,5 +1,5 @@
-Text B matches the lines under test: the same trigger and the same copy effect. The reminder text, "A copy of a permanent spell becomes a token", only restates the standard rule for copying a permanent spell. It adds no token with special abilities or types, so omitting it changes nothing in a game.
+Text B gives the same trigger and the same effect as the line under test. It omits the reminder text, "A copy of a permanent spell becomes a token." That reminder describes standard rules behavior of copying a permanent spell, and the effect "copy that spell" already carries it. The reminder text only needs to be reflected when a token B creates must have specific abilities or types. B creates no token, so the omission changes nothing in the game.
 
-B also does not mention the "choose a creature type" replacement-style line. That line is outside the lines under test, so leaving it out is not a difference. B still refers to "the chosen type", which is the same reference A uses.
+The chosen-type clause is not part of the lines under test. B refers to "the chosen type" just as A does.
 
 {"verdict":"same"}

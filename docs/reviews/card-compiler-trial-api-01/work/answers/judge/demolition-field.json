@@ -1,11 +1,17 @@
 Differences between A and B:
 
-1. In A, the land's controller puts the basic land onto the battlefield (tapped status unspecified, so it enters untapped by default), then shuffles. B says "untapped," which matches the default, so that is not a difference. B omits the shuffle for the opponent, though. The opponent's search in B has no "then shuffle," so their library isn't shuffled.
+1. In A, the destroyed land's controller may search, put the basic land onto the battlefield, then shuffle. In B, the land comes in untapped, and the shuffle is not clearly part of that player's search. B says "Then shuffle" only once, at the end, so it may be read as applying to you only. A's text doesn't say the land enters untapped, so it enters untapped by default, which is the same. The shuffle placement is the real issue: the opponent's library may not get shuffled in B.
 
-2. In A, "You may search" is optional for the ability's controller. In B, "Then search your library for a basic land card" is mandatory, with no "may." Searching is mandatory only in the sense that a player can fail to find, but the choice to search at all differs. In practice, a mandatory search can still fail to find, but it would force a shuffle and a land to be put onto the battlefield if one is available.
+2. In A, "You may search your library" is optional. In B, "Search your library for a basic land card and put it onto the battlefield" is mandatory, with no "may".
 
-3. Text B's mandatory search would also put a land onto the battlefield, where A lets the player decline.
+3. In A, the basic land you fetch is put onto the battlefield, tapped status unspecified, so it enters untapped. B is the same here, so no difference.
 
-**Verdict:** different.
+Differences 1 and 2 would change what happens in a game.
 
-{"verdict":"different","differences":["B omits the shuffle after the opponent (the land's controller) searches their library.","In B the ability controller's search is mandatory ('Then search...'), whereas in A it is optional ('You may search...')."]}
+```json
+{"verdict":"different","differences":["B makes your own search mandatory, while A says you may search.","B places the shuffle only after your search, so the opponent's library is not clearly shuffled after their optional search, whereas A has each search followed by a shuffle."]}
+```
+
+Final answer:
+
+{"verdict":"different","differences":["B makes your own search mandatory, while A says you may search.","B places the shuffle only after your search, so the opponent's library is not clearly shuffled after their search, whereas A has each search followed by a shuffle."]}

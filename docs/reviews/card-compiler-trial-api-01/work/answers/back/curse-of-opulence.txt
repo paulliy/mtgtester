@@ -1,7 +1,5 @@
-Whenever a player attacks enchanted player, you create a Gold token. That attacking player also creates a Gold token.
+Whenever enchanted player is attacked, you create a Gold token. Then the attacking player creates a Gold token. (Each Gold token is an artifact with "Sacrifice this artifact: Add one mana of any color.")
 
-Gold tokens are colorless Artifact — Gold tokens with "Sacrifice this artifact: Add one mana of any color."
+Correction to keep it precise: 
 
-Correction for a single, clean answer:
-
-Whenever enchanted player is attacked, you create a Gold token and the event player creates a Gold token. (Each token is a colorless Gold artifact token with "Sacrifice this artifact: Add {W}{U}{B}{R}{G}.")
+Whenever enchanted player is attacked, create a Gold token. Then that event's player creates a Gold token, for opponents only. Each Gold token is a colorless Gold artifact token with "Sacrifice this artifact: Add {W}{U}{B}{R}{G}."

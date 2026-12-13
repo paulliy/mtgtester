@@ -1,0 +1,7 @@
+Text A has one triggered ability that fires when a creature of the chosen type enters or attacks. Text B splits this into two separate triggers, one for entering and one for attacking.
+
+Could the split change anything in a game? A creature cannot enter and attack at the same moment, so each event fires exactly one trigger either way. Each event still draws one card. The two versions behave the same.
+
+Text B does not mention choosing a creature type as the enchantment enters. That line is outside the lines under test, so its absence is not a difference.
+
+{"verdict":"same"}

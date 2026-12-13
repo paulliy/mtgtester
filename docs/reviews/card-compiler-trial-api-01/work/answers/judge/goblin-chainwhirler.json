@@ -1,7 +1,5 @@
-Text A: 1 damage to each opponent and each creature and planeswalker they control. Text B: 1 damage to each opponent, and also 1 damage to each creature and planeswalker your opponents control. In a multiplayer game, "they" means each opponent, so the sets match.
+Text A: one damage to each opponent, and to each creature and planeswalker they control. Text B: 1 damage to each opponent, and 1 damage to each creature and planeswalker your opponents control. Same effect. The two-step split is simultaneous in A, but in B the damage is dealt sequentially as two separate instructions within one ability. The difference is negligible, since a creature dying from the first step would not matter: the first step only hurts players, and the second hurts permanents. The order does not matter, because the damage to players does not affect creatures.
 
-The ordering is the same, but A deals the damage simultaneously as a single event, while B uses two sentences that would happen sequentially. That could matter in rare cases, such as a creature dying or a damage-replacement effect, but both pieces of damage come from the same ability and the targets are different objects. Sequential application would not change the outcome except for odd interactions, such as lifelink timing, which is not relevant here. Treat them as the same.
-
-The first strike line is outside the lines under test, so its absence from B is not a difference.
+The one possible difference is that A deals all the damage simultaneously, which matters for something like lifelink or damage-triggered effects. Here the source is a creature with first strike only, so there is no real impact. Triggers on damage would trigger in one batch versus two, but that is a negligible difference, so I treat it as the same.
 
 {"verdict":"same"}

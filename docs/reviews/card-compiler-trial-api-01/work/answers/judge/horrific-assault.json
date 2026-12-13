@@ -1,5 +1,7 @@
-Differences to check: "you don't control" vs "an opponent controls". In a multiplayer game, "you don't control" includes permanents controlled by no one else... in practice, all permanents are controlled by some player, so "you don't control" = controlled by an opponent (in a two-player or multiplayer game, other players are all opponents, except in Two-Headed Giant where teammates are not opponents). In Two-Headed Giant, a teammate's creature is "you don't control" but not "an opponent controls". This is a rare edge case, but it is technically a difference. Still, such differences are generally considered wording-level equivalences in this kind of comparison. I'd say same.
+Differences to consider: "you don't control" vs "an opponent controls". In a two-player game these are the same, but in multiplayer, "you don't control" includes permanents controlled by anyone other than you — which are all opponents, since other players are opponents (except in Two-Headed Giant, where teammates are not opponents but also don't count as "you"). In Two-Headed Giant, a teammate's creature is "you don't control" but not "an opponent controls". Also, a rules difference exists in that case, though it is an edge case. The strict comparison is about what would change in a game: in Two-Headed Giant, A could target a teammate's creature while B could not. So they differ.
 
-The rest: the source creature deals damage to the other target; same. The life gain condition is checked on resolution in both.
+Other aspects: "The creature you control deals damage ... to the other target" matches. The Eldrazi condition is the same, and the life gain is the same.
 
-{"verdict":"same"}
+The target restriction differs, so I'd mark it different.
+
+{"verdict":"different","differences":["Text A's second target is a creature or planeswalker \"you don't control\", while Text B restricts it to one \"an opponent controls\". These differ in games with teammates (e.g. Two-Headed Giant), where a teammate's permanent is legal under A but not under B."]}

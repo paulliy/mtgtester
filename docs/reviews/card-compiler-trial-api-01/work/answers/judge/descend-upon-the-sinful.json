@@ -1,1 +1,1 @@
-{"verdict":"different","differences":["The graveyard threshold differs: A requires four or more card types among cards in your graveyard, while B requires only three or more, so B creates the Angel token in cases where A would not."]}
+{"verdict":"different","differences":["The threshold differs: Text A requires four or more card types among cards in your graveyard, while Text B requires only three or more, so B creates the Angel token in cases where A does not."]}

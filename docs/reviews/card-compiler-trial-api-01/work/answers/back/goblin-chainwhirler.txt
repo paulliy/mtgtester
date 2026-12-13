@@ -1,1 +1,1 @@
-When this enters, it deals 1 damage to each opponent. It also deals 1 damage to each creature and planeswalker your opponents control.
+When this enters, it deals 1 damage to each opponent. It deals 1 damage to each creature and planeswalker your opponents control.

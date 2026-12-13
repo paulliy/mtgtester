@@ -1,11 +1,13 @@
-Text A: Whenever enchanted player is attacked (one trigger per combat's attack declaration, not per attacking player), the Aura's controller creates a Gold token, and each opponent (of the controller) who is attacking that player also creates one.
+Text A: the Aura's controller creates a Gold token, and each opponent attacking that player also creates one. Each attacking opponent (possibly several) creates one.
 
-Text B: the first version triggers whenever "a player attacks enchanted player", which could trigger once per attacking player, and the attacking player creates a token. In A the trigger fires once when the player is attacked, and each attacking opponent creates a token. If two opponents attack, A gives one trigger: the controller gets 1 and each attacker gets 1. In B it triggers per attacker, so the controller gets 2. This differs. Also, "the event player" in the correction is vague, and if the attacker is not an opponent of the controller (a teammate), A excludes them.
+Text B: the controller creates a Gold token, then "the attacking player" creates one. The attacking player is singular, so this may not cover every attacking opponent. The correction adds "for opponents only", which is ambiguous.
 
-The correction also changes the mana ability: "Add {W}{U}{B}{R}{G}" gives all five colors, rather than one mana of any color. That is a clear difference.
+The mana ability differs more clearly. The correction says "Add {W}{U}{B}{R}{G}", which produces five mana, one of each color. A's token adds one mana of any color. That changes what happens in a game.
 
-Also, in B the attacker could be the controller themself, in which case the controller would get two tokens. In A, "each opponent" excludes the controller.
+The first version of B says "one mana of any color", which matches A, but the correction overrides it with the five-color version.
+
+"Each opponent attacking that player" is also not the same as "the attacking player". If several opponents attack, A gives each a token, while B gives only one attacker a token. It's also unclear whether the attacker must be an opponent of the Aura's controller, or whether the controller attacking the enchanted player would be handled correctly. In A, the controller creates a token, and an attacking opponent also does. In B, if the controller is the attacker, they might get two tokens.
 
 <br>
 
-{"verdict":"different","differences":["B's final version makes the Gold token's ability add {W}{U}{B}{R}{G} (five mana) instead of one mana of any color","B's trigger fires per attacking player (\"whenever a player attacks enchanted player\"), so the controller gets a token for each attacker; in A it triggers once when the player is attacked","B says \"the event player\"/\"that attacking player\" creates a token, without limiting this to opponents of the controller as A does, so it could include the controller or other non-opponents, who would get an extra or unwarranted token","B gives the token creation to the attacking player as a single one, whereas A has each attacking opponent create one"]}
+{"verdict":"different","differences":["B's corrected Gold token adds {W}{U}{B}{R}{G} (five mana, one of each color) instead of one mana of any color","B gives a token to \"the attacking player\" (singular) rather than to each opponent attacking the enchanted player, so multiple attackers are not covered","B does not clearly restrict to opponents of the Aura's controller; the Aura's controller attacking could be handled differently than in A","B makes the attacker's token creation sequential (\"Then\") from a single event player, not each attacking opponent doing the same"]}

@@ -1,1 +1,3 @@
-Players can't cast spells this turn.
+This spell has an effect that prohibits spells this turn, but the data gives no details about whose spells or which ones.
+
+Spells can't be cast this turn.

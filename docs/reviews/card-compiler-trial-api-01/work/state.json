@@ -559,11 +559,10 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Then search your library for a basic land card, put it onto the battlefield, then shuffle.",
+    "backTranslation": "{2}, {T}, Sacrifice this: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card and put it onto the battlefield untapped. Search your library for a basic land card and put it onto the battlefield. Then shuffle.",
     "verdict": "different",
     "differences": [
-      "B omits the shuffle after the opponent (the land's controller) searches their library.",
-      "In B the ability controller's search is mandatory ('Then search...'), whereas in A it is optional ('You may search...')."
+      "judge answer was not JSON"
     ]
   },
   {
@@ -690,10 +689,11 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Players can't cast spells this turn.",
+    "backTranslation": "This spell has an effect that prohibits spells this turn, but the data gives no details about whose spells or which ones.\n\nSpells can't be cast this turn.",
     "verdict": "different",
     "differences": [
-      "Text A only stops your opponents from casting spells; Text B stops all players, including you (the controller), from casting spells."
+      "Text A only stops your opponents from casting spells; you can still cast spells. Text B says spells can't be cast this turn by anyone, including you.",
+      "Text B is also vague about whose spells are affected, while Text A specifies opponents only."
     ]
   },
   {
@@ -2640,7 +2640,7 @@
       }
     ],
     "textCheck": "model",
-    "backTranslation": "Whenever a player attacks enchanted player, you create a Gold token. That attacking player also creates a Gold token.\n\nGold tokens are colorless Artifact — Gold tokens with \"Sacrifice this artifact: Add one mana of any color.\"\n\nCorrection for a single, clean answer:\n\nWhenever enchanted player is attacked, you create a Gold token and the event player creates a Gold token. (Each token is a colorless Gold artifact token with \"Sacrifice this artifact: Add {W}{U}{B}{R}{G}.\")",
+    "backTranslation": "Whenever enchanted player is attacked, you create a Gold token. Then the attacking player creates a Gold token. (Each Gold token is an artifact with \"Sacrifice this artifact: Add one mana of any color.\")\n\nCorrection to keep it precise: \n\nWhenever enchanted player is attacked, create a Gold token. Then that event's player creates a Gold token, for opponents only. Each Gold token is a colorless Gold artifact token with \"Sacrifice this artifact: Add {W}{U}{B}{R}{G}.\"",
     "verdict": "different",
     "differences": [
       "judge answer was not JSON"
@@ -2834,10 +2834,10 @@
       "id": "descend-upon-the-sinful~const-n-n",
       "expected": "different"
     },
-    "backTranslation": "Exile each creature. Then if there are three or more card types among cards in your graveyard, create a 4/4 white Angel creature token with flying.",
+    "backTranslation": "Exile all creatures. Then if there are three or more card types among cards in your graveyard, create a 4/4 white Angel creature token with flying.",
     "verdict": "different",
     "differences": [
-      "The graveyard threshold differs: A requires four or more card types among cards in your graveyard, while B requires only three or more, so B creates the Angel token in cases where A would not."
+      "The threshold differs: Text A requires four or more card types among cards in your graveyard, while Text B requires only three or more, so B creates the Angel token in cases where A does not."
     ]
   },
   {
@@ -2856,7 +2856,7 @@
     "backTranslation": "Whenever a Knight deals combat damage to a player, put a +1/+1 counter on it and create a Blood token. The token is an artifact with the subtype Blood and has \"{1}, {T}, Discard a card, Sacrifice this artifact: Draw a card.\"",
     "verdict": "different",
     "differences": [
-      "Text B triggers on any Knight dealing combat damage to a player, including opponents' Knights; Text A only triggers for Knights you control."
+      "Text B's trigger applies to any Knight, including Knights controlled by opponents, while Text A only triggers for Knights you control."
     ]
   },
   {
@@ -2872,7 +2872,7 @@
       "id": "goblin-chainwhirler",
       "expected": "same"
     },
-    "backTranslation": "When this enters, it deals 1 damage to each opponent. It also deals 1 damage to each creature and planeswalker your opponents control.",
+    "backTranslation": "When this enters, it deals 1 damage to each opponent. It deals 1 damage to each creature and planeswalker your opponents control.",
     "verdict": "same",
     "differences": []
   },
@@ -2892,7 +2892,7 @@
     "backTranslation": "Whenever a creature becomes the target of a spell or ability, you may destroy that creature.",
     "verdict": "different",
     "differences": [
-      "Text A's destroy is mandatory, while Text B makes it optional (\"you may destroy that creature\")."
+      "Text A's destroy is mandatory; Text B makes it optional (\"you may destroy that creature\")."
     ]
   },
   {
@@ -2909,8 +2909,10 @@
       "expected": "same"
     },
     "backTranslation": "Choose target creature you control and target creature or planeswalker an opponent controls. The creature you control deals damage equal to its power to the other target. If you control an Eldrazi, you gain 3 life.",
-    "verdict": "same",
-    "differences": []
+    "verdict": "different",
+    "differences": [
+      "Text A's second target is a creature or planeswalker \"you don't control\", while Text B restricts it to one \"an opponent controls\". These differ in games with teammates (e.g. Two-Headed Giant), where a teammate's permanent is legal under A but not under B."
+    ]
   },
   {
     "name": "Planar Engineering",
@@ -2928,8 +2930,7 @@
     "backTranslation": "Sacrifice a land you control. Sacrifice a land you control. Search your library for up to four basic land cards, put them onto the battlefield tapped, then shuffle.",
     "verdict": "different",
     "differences": [
-      "A sacrifices two lands as one simultaneous choice; B sacrifices a land twice in sequence, which the task treats as different",
-      "A searches for exactly four basic land cards; B says \"up to four\", allowing fewer even when four are available"
+      "A sacrifices two lands as a single instruction, while B sacrifices a land and then sacrifices a land as two separate steps."
     ]
   },
   {
@@ -2948,8 +2949,7 @@
     "backTranslation": "Whenever a creature that entered the battlefield this turn deals combat damage to a player, draw a card.",
     "verdict": "different",
     "differences": [
-      "Text B drops the 'you control' restriction, so it would trigger on any creature that entered this turn, including opponents' creatures; Text A triggers only for creatures you control.",
-      "Text A has an intervening 'if' clause (the creature must have entered this turn when the ability triggers and when it resolves); Text B puts the condition in the trigger itself, so it is not rechecked on resolution."
+      "B omits the 'you control' restriction: it triggers on any creature that entered this turn (including opponents' creatures) dealing combat damage to a player, whereas A triggers only for creatures you control."
     ]
   },
   {
@@ -2965,7 +2965,7 @@
       "id": "thundering-raiju",
       "expected": "same"
     },
-    "backTranslation": "Whenever this attacks, put a +1/+1 counter on target creature you control. Then this deals damage to each opponent equal to the number of other creatures you control that have a counter on them, are enchanted by an Aura you control, or are equipped.",
+    "backTranslation": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this deals damage to each opponent equal to the number of other creatures you control that have a counter on them, are enchanted by an Aura you control, or are equipped.",
     "verdict": "same",
     "differences": []
   },
@@ -2985,7 +2985,7 @@
     "backTranslation": "When this enters, target creature you control gets +X/+X until end of turn, where X is the number of creatures you control.",
     "verdict": "different",
     "differences": [
-      "Text A also gives the target creature vigilance until end of turn; Text B omits the vigilance grant."
+      "Text A also gives the target creature vigilance until end of turn; Text B omits the vigilance grant and only gives +X/+X."
     ]
   }
 ]

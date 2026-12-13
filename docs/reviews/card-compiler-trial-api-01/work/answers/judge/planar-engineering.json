@@ -1,8 +1,8 @@
-Two differences, one of which is a rule-level distinction the task calls out explicitly.
+Two differences:
 
-1. **Sacrifice wording.** Text A says "Sacrifice two lands," which is a single choice of two lands. Text B says "Sacrifice a land. Sacrifice a land." as two separate sacrifices. The task says these differ.
-2. **"Up to".** Text A requires searching for four basic land cards. Text B says "up to four," which lets the player find fewer. In A, the player must find four if the library has them, so the two texts differ on whether the search is mandatory.
+1. "Sacrifice two lands" is a single instruction. B instead says "sacrifice a land" twice in sequence, and the task statement treats these as different.
+2. A searches for four basic land cards, while B searches for "up to four". Under the rules, a player searching a library for cards with a specific quality may find fewer than the full number even in A. That is the case for basic land cards, since the quality is a stated characteristic and not hidden information. So "up to" is not a real change in what is allowed.
 
-(Searching a library can always fail to find a card, but A still requires the player to find all four when four are available.)
+The first difference is enough on its own to make the texts different.
 
-{"verdict":"different","differences":["A sacrifices two lands as one simultaneous choice; B sacrifices a land twice in sequence, which the task treats as different","A searches for exactly four basic land cards; B says \"up to four\", allowing fewer even when four are available"]}
+{"verdict":"different","differences":["A sacrifices two lands as a single instruction, while B sacrifices a land and then sacrifices a land as two separate steps."]}
