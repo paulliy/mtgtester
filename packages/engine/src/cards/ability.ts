@@ -1233,7 +1233,8 @@ export type Effect =
       counter: string;
       count: Value | number;
     }
-  | { op: 'doubleCountersTarget'; target: EffectRef }
+  /** Double each kind of counter on the target, or only `counter` ("double the number of +1/+1 counters"). */
+  | { op: 'doubleCountersTarget'; target: EffectRef; counter?: string }
   | { op: 'doublePlayerCountersTarget'; target: EffectRef }
   | { op: 'doubleCountersEach'; selector: Selector }
   | { op: 'giveTargetPoisonCounters'; target: EffectRef | 'eachOpponent'; count: Value | number }
@@ -1796,7 +1797,15 @@ export type Effect =
   /** "Put target card from your graveyard on the bottom of your library" (Mistveil Plains). */
   | { op: 'graveyardToLibraryBottom'; target: EffectRef }
   /** "Return target creature to its owner's hand" — the general permanent-to-hand bounce. */
-  | { op: 'returnToHand'; target: EffectRef }
+  | {
+      op: 'returnToHand';
+      target: EffectRef;
+      /**
+       * "If you controlled that permanent, draw a card" (Boomerang Basics): run when the returned
+       * permanent was controlled by this ability's controller as it left.
+       */
+      ifYouControlled?: Effect[];
+    }
   /** Return one permanent matching a selector; used by bounce lands' mandatory ETB. */
   | { op: 'returnOneToHand'; selector: Selector }
   /**
@@ -1823,6 +1832,8 @@ export type Effect =
       /** "with mana value less than or equal to that damage" (Broodcaller). Omitted ⇒ unbounded. */
       maxManaValue?: Value;
       count: 'one' | 'any';
+      /** "…onto the battlefield tapped" (Lessons from Life). */
+      tapped?: true;
     }
   /**
    * "Look at the top eight cards of your library. You may put a Dragon creature card from among
@@ -2533,11 +2544,22 @@ export type Effect =
       count: Value;
       castOnly?: true;
       /**
+       * "Until the end of your next turn, you may play those cards" (Reckless Impulse): the grant
+       * survives cleanup until the controller's next turn ends.
+       */
+      throughNextTurn?: true;
+      /**
        * "Exile the top card of that player's library" (Ragavan): the event player's library, not
        * the controller's. The controller may still cast the card; its owner keeps it.
        */
       library?: 'eventPlayer';
     }
+  /**
+   * "Each creature deals damage to itself equal to its power." (Wave of Reckoning, Solar Blaze):
+   * every creature is the source of the damage it deals to itself (lifelink, deathtouch and infect
+   * are its own), with powers read before any is dealt (CR 120.3, 608.2h).
+   */
+  | { op: 'eachCreatureDamagesItself' }
   | { op: 'noOp' };
 
 /**

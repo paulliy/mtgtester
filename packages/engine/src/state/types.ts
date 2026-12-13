@@ -501,6 +501,11 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * which player may cast this exiled card, and only until the cleanup step clears the grant.
    */
   playableUntilEotBy?: PlayerId;
+  /**
+   * "Until the end of your next turn" (Reckless Impulse): cleanup keeps the `playableUntilEotBy`
+   * grant until a cleanup in a later turn of `playerId` than `grantedTurn`.
+   */
+  playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number };
   /** A temporary cast permission never permits playing a land face. */
   castOnlyUntilEot?: true;
   /** Grenzo: only mana spent casting this exact exiled object receives this permission. */

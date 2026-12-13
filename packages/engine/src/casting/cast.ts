@@ -847,7 +847,14 @@ function* proposeCast(
   }
 
   const tax = payload.fromCommand ? 2 * (player.commanderCastCount[obj.cardId] ?? 0) : 0;
-  const reduction = costReductionFor(ctx, player.id, obj.oracleId, obj.cardId, printedSpellDef);
+  const reduction = costReductionFor(
+    ctx,
+    player.id,
+    obj.oracleId,
+    obj.cardId,
+    printedSpellDef,
+    obj.zone,
+  );
   const applyRed = (c: ParsedManaCost): ParsedManaCost => {
     let base = c;
     if (reduction.colored !== undefined) {

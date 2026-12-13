@@ -25951,6 +25951,214 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "2c1d288a-22ea-482c-947e-f3ab04172da0": {
+      "name": "Gravebreaker Lamia",
+      "oracleSha256": "a0935e71a0462d4ed3b1189f4c096f25a0c9694daa8f46788fd1087533574e3d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, search your library for a card, put it into your graveyard, then shuffle.",
+          "implementation": [
+            "interpreter: enters trigger, search library for a card into the graveyard, shuffle"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Spells you cast from your graveyard cost {1} less to cast.",
+          "implementation": [
+            "interpreter: costReduction {1} with fromGraveyard (the zone the cast started from, CR 601.2a)"
+          ],
+          "engineTestIds": [
+            "cards/gravebreaker-lamia.test.ts::gravebreaker-lamia-graveyard-cast-costs-less",
+            "cards/gravebreaker-lamia.test.ts::gravebreaker-lamia-hand-cast-full-price",
+            "batch20.test.ts::batch20-graveyard-reduction-only-from-graveyard"
+          ],
+          "viewerScenarioIds": [
+            "gravebreaker-lamia-graveyard-cast-costs-less",
+            "gravebreaker-lamia-hand-cast-full-price"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "411b9158-e427-4099-bd30-3fbb22edb553": {
+      "name": "Geyser Drake",
+      "oracleSha256": "1bd16532b9ff0f3822a2b5e4d93c9cd834cad1219f45aeed2ffc207b2df0051e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "During turns other than yours, spells you cast cost {1} less to cast.",
+          "implementation": ["interpreter: costReduction {1} with notYourTurnOnly"],
+          "engineTestIds": [
+            "cards/geyser-drake.test.ts::geyser-drake-cheaper-on-opponent-turn",
+            "cards/geyser-drake.test.ts::geyser-drake-full-price-on-your-turn",
+            "batch20.test.ts::batch20-other-turn-reduction"
+          ],
+          "viewerScenarioIds": [
+            "geyser-drake-cheaper-on-opponent-turn",
+            "geyser-drake-full-price-on-your-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9575d7ce-f26d-4b90-87a3-6329e9799572": {
+      "name": "Abandoned Air Temple",
+      "oracleSha256": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a basic land.",
+          "implementation": [
+            "interpreter: entersTappedUnless countPermanents(basic land, you) >= 1"
+          ],
+          "engineTestIds": [
+            "cards/abandoned-air-temple.test.ts::abandoned-air-temple-untapped-with-basic",
+            "cards/abandoned-air-temple.test.ts::abandoned-air-temple-tapped-without-basic"
+          ],
+          "viewerScenarioIds": [
+            "abandoned-air-temple-untapped-with-basic",
+            "abandoned-air-temple-tapped-without-basic"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {W}.",
+          "implementation": ["interpreter: {T}: add {W}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+          "implementation": [
+            "interpreter: {3}{W}, {T}: put a +1/+1 counter on each creature you control"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "51df0203-578d-47e1-a9f7-a13445f597d7": {
+      "name": "Lessons from Life",
+      "oracleSha256": "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw three cards. You may put a land card from your hand onto the battlefield tapped.",
+          "implementation": [
+            "interpreter: draw 3; handToBattlefield land, count one, tapped (optional pick)"
+          ],
+          "engineTestIds": [
+            "cards/lessons-from-life.test.ts::lessons-from-life-land-enters-tapped",
+            "cards/lessons-from-life.test.ts::lessons-from-life-may-decline"
+          ],
+          "viewerScenarioIds": [
+            "lessons-from-life-land-enters-tapped",
+            "lessons-from-life-may-decline"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1efd6082-15a8-4322-892d-02d01e381e2a": {
+      "name": "Growth Curve",
+      "oracleSha256": "b3f5650b3e43a7ca89d7066dc7cef3bd43d699e320a819c4204885923bf3af1a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on that creature.",
+          "implementation": [
+            "interpreter: putCounters +1/+1 on the target, then doubleCountersTarget with counter +1/+1 on the same target"
+          ],
+          "engineTestIds": [
+            "cards/growth-curve.test.ts::growth-curve-doubles-after-adding",
+            "cards/growth-curve.test.ts::growth-curve-no-counters-yet"
+          ],
+          "viewerScenarioIds": ["growth-curve-doubles-after-adding", "growth-curve-no-counters-yet"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "584cf0fd-112a-4ca6-9c0e-1f3228a7d325": {
+      "name": "Reckless Impulse",
+      "oracleSha256": "138889d629b8beaad0055e395741896d1f4a611a7c3774246f6eed8b8fc4b2d3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.",
+          "implementation": [
+            "interpreter: exileTopNPlayableUntilEot 2 with throughNextTurn (grant kept until a cleanup in a later turn of its controller)"
+          ],
+          "engineTestIds": [
+            "cards/reckless-impulse.test.ts::reckless-impulse-play-exiled-land",
+            "cards/reckless-impulse.test.ts::reckless-impulse-exiled-not-drawn",
+            "batch20.test.ts::batch20-impulse-through-next-turn"
+          ],
+          "viewerScenarioIds": [
+            "reckless-impulse-play-exiled-land",
+            "reckless-impulse-exiled-not-drawn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "acd881eb-f3b4-4174-9fc2-e3c7c213886b": {
+      "name": "Boomerang Basics",
+      "oracleSha256": "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
+          "implementation": [
+            "interpreter: returnToHand target nonland permanent; ifYouControlled (controller as it left) draw 1"
+          ],
+          "engineTestIds": [
+            "cards/boomerang-basics.test.ts::boomerang-basics-own-permanent-draws",
+            "cards/boomerang-basics.test.ts::boomerang-basics-opponent-permanent-no-draw"
+          ],
+          "viewerScenarioIds": [
+            "boomerang-basics-own-permanent-draws",
+            "boomerang-basics-opponent-permanent-no-draw"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "24f7143c-d43a-4120-baa0-0235b15d8186": {
+      "name": "Wave of Reckoning",
+      "oracleSha256": "d57473924aa76d6115c3dfda49978a5286faa8d3daf7934f1c7f67360fd5867f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each creature deals damage to itself equal to its power.",
+          "implementation": [
+            "interpreter: eachCreatureDamagesItself (each creature is the source; powers read first)"
+          ],
+          "engineTestIds": [
+            "cards/wave-of-reckoning.test.ts::wave-of-reckoning-power-at-least-toughness-dies",
+            "cards/wave-of-reckoning.test.ts::wave-of-reckoning-creature-is-the-source"
+          ],
+          "viewerScenarioIds": [
+            "wave-of-reckoning-power-at-least-toughness-dies",
+            "wave-of-reckoning-creature-is-the-source"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

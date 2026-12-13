@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Growth Curve",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "growth-curve-doubles-after-adding",
+      "title": "Growth Curve: add one, then double",
+      "clauses": [1],
+      "instructions": ["Cast Growth Curve on your Scenario Bear, which has one +1/+1 counter."],
+      "expectedOutcome": "The Bear ends with four +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Growth Curve"],
+          "battlefield": [
+            "Forest",
+            "Island",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Growth Curve/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-curve-no-counters-yet",
+      "title": "Growth Curve: a creature with no counters ends with two",
+      "clauses": [1],
+      "instructions": ["Cast Growth Curve on a Scenario Bear with no counters."],
+      "expectedOutcome": "The Bear ends with two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Growth Curve"],
+          "battlefield": ["Forest", "Island", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Growth Curve/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}

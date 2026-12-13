@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "card": "Reckless Impulse",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reckless-impulse-play-exiled-land",
+      "title": "Reckless Impulse: play an exiled land this turn",
+      "clauses": [1],
+      "instructions": ["Cast Reckless Impulse.", "Play the exiled Forest."],
+      "expectedOutcome": "The top two cards are exiled; the Forest is played from exile and the Bear stays exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Reckless Impulse"],
+          "battlefield": ["Mountain", "Mountain"],
+          "libraryTop": ["Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reckless Impulse/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear", "Forest"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reckless-impulse-exiled-not-drawn",
+      "title": "Reckless Impulse: the cards are exiled, not drawn",
+      "clauses": [1],
+      "instructions": ["Cast Reckless Impulse and play nothing."],
+      "expectedOutcome": "Both cards stay in exile; neither goes to your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Reckless Impulse"],
+          "battlefield": ["Mountain", "Mountain"],
+          "libraryTop": ["Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reckless Impulse/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Forest", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Forest", "Scenario Bear"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

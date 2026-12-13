@@ -35,10 +35,11 @@ const targetFields = {
   stackKind: 'unsupported',
   differentFromSlots: 'unsupported',
 } satisfies Record<keyof TargetSpec, FieldRole>;
-const returnFields = { op: 'lower', target: 'lower' } satisfies Record<
-  keyof Extract<Effect, { op: 'returnToHand' }>,
-  FieldRole
->;
+const returnFields = {
+  op: 'lower',
+  target: 'lower',
+  ifYouControlled: 'unsupported',
+} satisfies Record<keyof Extract<Effect, { op: 'returnToHand' }>, FieldRole>;
 const destroyFields = { op: 'lower', target: 'lower', cantRegenerate: 'copy' } satisfies Record<
   keyof Extract<Effect, { op: 'destroy' }>,
   FieldRole

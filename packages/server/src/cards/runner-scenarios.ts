@@ -51,6 +51,19 @@ const scenarioFile = (name: string, text: string): CardScenarioFile =>
  */
 export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScenarioFile }> = [
   {
+    name: 'abandoned-air-temple.json',
+    file: scenarioFile(
+      'abandoned-air-temple.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/abandoned-air-temple.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'aberrant.json',
     file: scenarioFile(
       'aberrant.json',
@@ -550,6 +563,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/bontus-monument.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'boomerang-basics.json',
+    file: scenarioFile(
+      'boomerang-basics.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/boomerang-basics.json',
           import.meta.url,
         ),
         'utf8',
@@ -1489,6 +1515,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'geyser-drake.json',
+    file: scenarioFile(
+      'geyser-drake.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/geyser-drake.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ghoultree.json',
     file: scenarioFile(
       'ghoultree.json',
@@ -1610,6 +1646,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'gravebreaker-lamia.json',
+    file: scenarioFile(
+      'gravebreaker-lamia.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/gravebreaker-lamia.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'greater-sandwurm.json',
     file: scenarioFile(
       'greater-sandwurm.json',
@@ -1641,6 +1690,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'grim-monolith.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/grim-monolith.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'growth-curve.json',
+    file: scenarioFile(
+      'growth-curve.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/growth-curve.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1963,6 +2022,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'languish.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/languish.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'lessons-from-life.json',
+    file: scenarioFile(
+      'lessons-from-life.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/lessons-from-life.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2716,6 +2788,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/reassembling-skeleton.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'reckless-impulse.json',
+    file: scenarioFile(
+      'reckless-impulse.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/reckless-impulse.json',
           import.meta.url,
         ),
         'utf8',
@@ -3799,6 +3884,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'wasteland.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/wasteland.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'wave-of-reckoning.json',
+    file: scenarioFile(
+      'wave-of-reckoning.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/wave-of-reckoning.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

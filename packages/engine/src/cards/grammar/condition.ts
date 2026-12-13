@@ -217,6 +217,11 @@ function parseEntersUnlessClauseUntraced(clause: string, card: OracleCard): Cond
       for (const noun of nouns) {
         // Printed capitalized on the card ("a Mountain"), but `clause` is lowercased; match
         // against the land subtypes this card itself can check for.
+        // "you control a basic land" (Abandoned Air Temple): any land with the basic supertype.
+        if (noun === 'basic land') {
+          selectors.push(allOf(ofSupertype('Basic'), ofType('Land')));
+          continue;
+        }
         const subtype = LAND_SUBTYPES.find((s) => s.toLowerCase() === noun);
         if (subtype === undefined) return null;
         selectors.push(ofSubtype(subtype));

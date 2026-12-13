@@ -104,6 +104,10 @@ export type RuleStatic =
       excludesSelf?: boolean;
       /** "During your turn" (Temur Battlecrier) — inactive on any other player's turn. */
       yourTurnOnly?: boolean;
+      /** "During turns other than yours" (Geyser Drake) — inactive on its controller's turn. */
+      notYourTurnOnly?: true;
+      /** "Spells you cast from your graveyard" (Gravebreaker Lamia): only a cast from a graveyard. */
+      fromGraveyard?: true;
       /** Eminence (CR 702.114): active from the command zone too, not just the battlefield. */
       alsoFromCommandZone?: boolean;
       /** Affinity-style reduction printed on the spell itself, not granted from the battlefield. */

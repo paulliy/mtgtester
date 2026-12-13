@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "names": {
+    "Abandoned Air Temple": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
     "Aberrant": "9585bd9575e0f3f9929ec5775c6734b3038ba3d334e1a290d3b4a86cac55d18a",
     "Abraded Bluffs": "355b49ef950c5e48265c91e69cf794ee00039ac10068a31500f5cb4d653d9552",
     "Academy Manufactor": "16dc5dc9fb1e0b295a8de67ee15d44b85a304a9bb87e2cb96679a4329c7a0dea",
@@ -102,6 +103,7 @@
     "Bonders' Enclave": "99a43cae0ad52170dac191b8ff2663160ea1de10543727ea177fc7fe67557e7b",
     "Bone Shards": "32236651e7211052e7c9d68763cb0fff7e69601627a9530f62d28c03d0f7a1b8",
     "Bontu's Monument": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
+    "Boomerang Basics": "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b",
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
     "Bottomless Pit": "3e70a3db7bc2437db19f3e7479ebb4eb3a3de4e96aed439d799fc53b2a858d93",
     "Braids, Arisen Nightmare": "dabca9c4b2522112d857cb7103573005d1735aabf628bcbaadc0858f2e7ef2b5",
@@ -315,6 +317,7 @@
     "Genesis Ultimatum": "4e63fe81fc6953ad87c5b9a63b600f8854de58debbd9701cf4e53ddc11250573",
     "Geth's Grimoire": "5b69db18aafa89cd067bbe5be9d0b6397b00200abe381fbfea927a3d6e682a91",
     "Gev, Scaled Scorch": "b88ee58232045a057e42ccdce70c6a115048e5ce37d2dbd00eeb37c87ee36997",
+    "Geyser Drake": "1bd16532b9ff0f3822a2b5e4d93c9cd834cad1219f45aeed2ffc207b2df0051e",
     "Ghost Ark": "bd5d0a53132a9b86c3ced3f9f31a6856b362023b2b014b354c27ffdf92d12ffc",
     "Ghoulish Impetus": "b0089bf388f7bbd729e9d11a028905de8849348049dff454e450cbd4183d9fdd",
     "Ghoultree": "a2422145a492c43c7e6824692f9f4e0689387f6ad575f437ccbb7f3f0b8f6de1",
@@ -338,12 +341,14 @@
     "Gonti, Lord of Luxury": "3d75366c1dcf191f0384f54341c49d028a78c577a69518e0180cc825da1040e1",
     "Grateful Apparition": "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e",
     "Grave Pact": "95b1368f1aaf0c60f22dc006f5ffaf16c914c304264770543b7f60cd522b105a",
+    "Gravebreaker Lamia": "a0935e71a0462d4ed3b1189f4c096f25a0c9694daa8f46788fd1087533574e3d",
     "Great Ugly-Looking Goblin // Clap! Snap!": "6d89104f9c19a53bdce3b26d7bd675305cd296e5d138be404ee0c8e9c9cf955a",
     "Greater Sandwurm": "31be19872de43b2a58d83e029849eb4d854a2a98fe33cc1b64cbd57a95e4bc4c",
     "Green Sun's Zenith": "79d2e7e9822553afa5ececb040822e5d9b575f96291744c722fcd032b0d229e9",
     "Grenzo, Havoc Raiser": "5414ea7f762d778522e75b0ee59ad593e5e325900812c02509fba7a40603cb58",
     "Grim Haruspex": "a82c1aeef591b7eaeb584f94d66076ac45cfafde3a65de88cdb36f4ae14866ef",
     "Grim Monolith": "4af9be2430222103074c75495f96eb8eee6979fb403fa94993ef6b8770a07617",
+    "Growth Curve": "b3f5650b3e43a7ca89d7066dc7cef3bd43d699e320a819c4204885923bf3af1a",
     "Gruesome Fate": "9ea5034e3a0969f98e1707a0c20024d5136d51a0e6059f91b680993e05efff9c",
     "Guard Gomazoa": "c74c28c601c8f2f0527f10baab04b1fe96da7dd1ebac4bff48d4909fffb22eeb",
     "Gudul Lurker": "2c3eaaf1c2f4d3949f482585cf60eec4ee5ad195f5724d20c4fb0cb4dd2471bf",
@@ -425,6 +430,7 @@
     "Languish": "088fcbb735a2d2634e91ad90a0a0eb5bf3f5f38abe54e000e27eec8eee21c902",
     "Leaping Ambush": "0ceaf5dd626757903c087aacc1c4ebf9ace2633c6aa0183b8d80c9b4966cb319",
     "Legion's Landing // Adanto, the First Fort": "5d88da81550d51ce2fbf34bdeaafbfb9958fe87cf30749d041660cdb0e6bdb49",
+    "Lessons from Life": "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e",
     "Leyline of the Void": "5b00b3e4eeb4eeac75b37fd67a7bb074f6cf1b6771d27f30b39cdb4cea7da74d",
     "Library of Leng": "f31e4191d9a77e591944db00ae0e1ba6ed3809c0a66f3287bd97be79ddfe5571",
     "Life from the Loam": "4eb8338e19689447e5b699835c10e5472fb90ca45a6a51a36b185a363d5ed789",
@@ -582,6 +588,7 @@
     "Realmwalker": "59baf5f2019432286f5b748bd74a26ea8ed30be08a9872db34232a41591480a2",
     "Reassembling Skeleton": "edd9602c1ce6d7ea533de8c08c9feb60f99b43a607d2df9e5b674d9946b61630",
     "Rebuff the Wicked": "e071417dfbbacce2cd007719b51c66433b5cb3fbf85cd829a9f3cc366e9a237e",
+    "Reckless Impulse": "138889d629b8beaad0055e395741896d1f4a611a7c3774246f6eed8b8fc4b2d3",
     "Redemption Arc": "c7576127ac9961bc64db1cf2b1cb4072c6d6e9944b6fa4c88f77c01e96d67638",
     "Reins of Power": "d83ab9041af563dfad9ec6940c985c7a25de35b0ecfc955793da7577e2c591c2",
     "Reiver Demon": "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c",
@@ -824,6 +831,7 @@
     "Wasteland": "df341dbf1ab987564ed412036700ef50407b811a5a591ff20aadb0b9d3fe924e",
     "Wastes": "b0d2d6d24b2e98197ae59fe7fbc3b91b1fcf2c62da819afbd683f755f81b2e19",
     "Watcher for Tomorrow": "02360583993a6941a09046d20aefacec8e53d3acaa1cc092eee1f67eff3f2e57",
+    "Wave of Reckoning": "d57473924aa76d6115c3dfda49978a5286faa8d3daf7934f1c7f67360fd5867f",
     "Weaponcraft Enthusiast": "3ec7c5defecb0c3b01093efbc010956cedd1a614ef869004405b192fcf3cc890",
     "Wear // Tear": "fe984b8abf1ac010710964b66352478f43b6cb9de73b93cf0baa4b179a1e091f",
     "Weathered Wayfarer": "42ef11f806b155602ccdd9ce54d2cd2e123a4df1d42d90c83dcedad110cfaafd",
@@ -3050,6 +3058,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "138889d629b8beaad0055e395741896d1f4a611a7c3774246f6eed8b8fc4b2d3": {
+      "oracleId": "584cf0fd-112a-4ca6-9c0e-1f3228a7d325",
+      "scryfallId": "5bca43d8-7c69-47f4-8f82-48dd2b6a7cba",
+      "name": "Reckless Impulse",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "138e84680c701ef319c07022067fb1476e248e7bde9df9becb5039cf835a0e18": {
       "oracleId": "b6689782-08d8-48e1-a05d-cd040dfe85bc",
       "scryfallId": "2f497641-b73a-4399-bc89-5274c42e17cc",
@@ -3882,6 +3918,38 @@
       "defense": null,
       "keywords": [
         "Fight"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1bd16532b9ff0f3822a2b5e4d93c9cd834cad1219f45aeed2ffc207b2df0051e": {
+      "oracleId": "411b9158-e427-4099-bd30-3fbb22edb553",
+      "scryfallId": "b270377b-33eb-4e5e-9d14-0da2876da74f",
+      "name": "Geyser Drake",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Drake",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Drake"
+      ],
+      "oracleText": "Flying\nDuring turns other than yours, spells you cast cost {1} less to cast.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -11463,6 +11531,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e": {
+      "oracleId": "51df0203-578d-47e1-a9f7-a13445f597d7",
+      "scryfallId": "0f886117-aff3-4db7-9cf5-7cbe94c8cd02",
+      "name": "Lessons from Life",
+      "manaCost": "{2}{G}{U}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Draw three cards. You may put a land card from your hand onto the battlefield tapped.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "63a689cdc880b92b9c729e38b25e18cdb455d1c284bbd306e20cdb6e8fa787c7": {
       "oracleId": "9b40faad-1b96-4461-89d8-9a207b58e832",
       "scryfallId": "fccfa714-7fa0-4846-88c9-570f13683aa4",
@@ -12322,6 +12420,36 @@
         "Treasure",
         "Haste"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b": {
+      "oracleId": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+      "scryfallId": "17ab958a-abc6-472e-ad6a-97c731d89c74",
+      "name": "Boomerang Basics",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery — Lesson",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [
+        "Lesson"
+      ],
+      "oracleText": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -17188,6 +17316,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a0935e71a0462d4ed3b1189f4c096f25a0c9694daa8f46788fd1087533574e3d": {
+      "oracleId": "2c1d288a-22ea-482c-947e-f3ab04172da0",
+      "scryfallId": "408a2073-d068-44bc-b596-5a3a3a446ee1",
+      "name": "Gravebreaker Lamia",
+      "manaCost": "{4}{B}",
+      "cmc": 5,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Enchantment Creature — Snake Lamia",
+      "supertypes": [],
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Snake",
+        "Lamia"
+      ],
+      "oracleText": "Lifelink\nWhen this creature enters, search your library for a card, put it into your graveyard, then shuffle.\nSpells you cast from your graveyard cost {1} less to cast.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Lifelink"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a0dd60a0a8645d5608fe54d10928eff5a3c3758a7180fbb2854067117417c621": {
       "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
       "scryfallId": "ab9dbf0b-2c1d-463c-b675-ff711c282e56",
@@ -19567,6 +19729,38 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "b3f5650b3e43a7ca89d7066dc7cef3bd43d699e320a819c4204885923bf3af1a": {
+      "oracleId": "1efd6082-15a8-4322-892d-02d01e381e2a",
+      "scryfallId": "1675a445-86ae-413b-b95a-a1c254a7f252",
+      "name": "Growth Curve",
+      "manaCost": "{G}{U}",
+      "cmc": 2,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on that creature.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Double"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "b445c981ffd178750599e6946504455d41381cd879cfadeef6e0c85eeb031f5a": {
       "oracleId": "3a6f886b-2043-47e9-9c0f-f7913a6fa67d",
@@ -23105,6 +23299,34 @@
       ],
       "subtypes": [],
       "oracleText": "Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d57473924aa76d6115c3dfda49978a5286faa8d3daf7934f1c7f67360fd5867f": {
+      "oracleId": "24f7143c-d43a-4120-baa0-0235b15d8186",
+      "scryfallId": "7be0c25a-5e65-48e1-9560-9391111bb912",
+      "name": "Wave of Reckoning",
+      "manaCost": "{4}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each creature deals damage to itself equal to its power.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -27331,6 +27553,32 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b": {
+      "oracleId": "9575d7ce-f26d-4b90-87a3-6329e9799572",
+      "scryfallId": "9c0433f9-8f1e-4a19-a83f-a41925f1b1a9",
+      "name": "Abandoned Air Temple",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "This land enters tapped unless you control a basic land.\n{T}: Add {W}.\n{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "f91221e3d2d8a8761c35115ed9e63e8bf90737cb6ac40a697aed18fb15a93af5": {
       "oracleId": "c6639b52-b51d-46e7-a83c-c4621b1cecaa",

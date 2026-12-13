@@ -551,6 +551,7 @@ const effectExpressions = {
   putCountersEach: { selector: selector, count: numericExpression },
   putCountersOnCreaturesTargetPlayerControls: { count: numericExpression },
   doubleCountersTarget: {},
+  eachCreatureDamagesItself: {},
   doublePlayerCountersTarget: {},
   doubleCountersEach: { selector: selector },
   giveTargetPoisonCounters: { count: numericExpression },

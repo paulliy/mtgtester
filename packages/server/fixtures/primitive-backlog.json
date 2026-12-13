@@ -1071,51 +1071,6 @@
     },
     {
       "rank": 24,
-      "feature": "Conditional spell cost modification",
-      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
-      "cards": 4,
-      "weightedCards": 3.5,
-      "weightedDecks": 86403,
-      "slotShare": 0.00010277,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Gravebreaker Lamia",
-          "rank": 3772,
-          "decks": 43564,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The costReduction static has no way to limit it to spells cast from a graveyard; its filter selects spells by printed characteristics only."
-        },
-        {
-          "name": "Jubilant Skybonder",
-          "rank": 6019,
-          "decks": 25472,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot grant a cast-tax rule static (spells that target this creature cost {2} more) to flying creatures through a layer-6 effect, and targetLifeTax charges life rather than mana."
-        },
-        {
-          "name": "Commander Liara Portyr",
-          "rank": 7968,
-          "decks": 17375,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
-        },
-        {
-          "name": "Academy Loremaster",
-          "rank": 12055,
-          "decks": 8679,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
-        }
-      ]
-    },
-    {
-      "rank": 25,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -1143,7 +1098,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -1171,7 +1126,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -1207,7 +1162,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -1243,7 +1198,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Sacrificed cost object's power/mana value",
       "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
       "cards": 3,
@@ -1279,7 +1234,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -1323,7 +1278,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1368,7 +1323,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -1396,7 +1351,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1432,7 +1387,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1456,6 +1411,43 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no way to grant retrace to Merfolk and Druid cards in your graveyard."
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "feature": "Conditional spell cost modification",
+      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
+      "cards": 3,
+      "weightedCards": 2.5,
+      "weightedDecks": 42839,
+      "slotShare": 0.00005095,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Jubilant Skybonder",
+          "rank": 6019,
+          "decks": 25472,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot grant a cast-tax rule static (spells that target this creature cost {2} more) to flying creatures through a layer-6 effect, and targetLifeTax charges life rather than mana."
+        },
+        {
+          "name": "Commander Liara Portyr",
+          "rank": 7968,
+          "decks": 17375,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
+        },
+        {
+          "name": "Academy Loremaster",
+          "rank": 12055,
+          "decks": 8679,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
         }
       ]
     },
@@ -2168,6 +2160,10 @@
     },
     {
       "name": "Grand Arbiter Augustin IV",
+      "by": "modeled"
+    },
+    {
+      "name": "Gravebreaker Lamia",
       "by": "modeled"
     },
     {

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Lessons from Life",
+  "supportCards": [
+    {
+      "name": "Scenario Note",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lessons-from-life-land-enters-tapped",
+      "title": "Lessons from Life: draw three, then put a land onto the battlefield tapped",
+      "clauses": [1],
+      "instructions": [
+        "Cast Lessons from Life and put the Plains from your hand onto the battlefield."
+      ],
+      "expectedOutcome": "You draw three cards and the Plains enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Lessons from Life", "Plains"],
+          "battlefield": ["Forest", "Forest", "Island", "Island"],
+          "libraryTop": ["Scenario Note", "Scenario Note", "Scenario Note"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lessons from Life/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Put Plains onto the battlefield/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "draw",
+            "count": 3
+          }
+        },
+        {
+          "tapped": {
+            "card": "Plains",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "lessons-from-life-may-decline",
+      "title": "Lessons from Life: the land is optional",
+      "clauses": [1],
+      "instructions": ["Cast Lessons from Life and decline to put a land onto the battlefield."],
+      "expectedOutcome": "You draw three cards and the Plains stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Lessons from Life", "Plains"],
+          "battlefield": ["Forest", "Forest", "Island", "Island"],
+          "libraryTop": ["Scenario Note", "Scenario Note", "Scenario Note"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lessons from Life/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put none of them"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "draw",
+            "count": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

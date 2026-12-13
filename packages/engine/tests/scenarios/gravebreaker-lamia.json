@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Gravebreaker Lamia",
+  "supportCards": [
+    {
+      "name": "Scenario Recollection",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}{U}",
+      "oracleText": "Draw a card.\nFlashback {3}{U}"
+    },
+    {
+      "name": "Scenario Heavy Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gravebreaker-lamia-graveyard-cast-costs-less",
+      "title": "Gravebreaker Lamia: a flashback cast costs {1} less",
+      "clauses": [3],
+      "instructions": [
+        "With three Islands, cast Scenario Recollection from your graveyard with flashback ({3}{U})."
+      ],
+      "expectedOutcome": "It costs {2}{U}, resolves and you draw a card.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Gravebreaker Lamia", "Island", "Island", "Island"],
+          "graveyard": ["Scenario Recollection"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Recollection/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Recollection"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravebreaker-lamia-hand-cast-full-price",
+      "title": "Gravebreaker Lamia: a spell from your hand pays full price",
+      "clauses": [3],
+      "instructions": [
+        "With three Islands, try to cast Scenario Heavy Study ({3}{U}) from your hand."
+      ],
+      "expectedOutcome": "It can't be cast: the reduction is only for graveyard casts.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Heavy Study"],
+          "battlefield": ["Gravebreaker Lamia", "Island", "Island", "Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Heavy Study"]
+          }
+        }
+      ]
+    }
+  ]
+}
