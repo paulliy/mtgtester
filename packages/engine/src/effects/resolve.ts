@@ -1231,14 +1231,20 @@ function* discardCards(
   excludeCardId?: string,
   canDiscard?: (card: EngineCardObject, ordinal: number) => boolean,
   cause: 'effect' | 'cost' = 'effect',
+  /** Only these cards may be chosen ("discard a creature card"); the choice is still asked. */
+  eligible?: (card: EngineCardObject) => boolean,
 ): GameGen<{ card: EngineCardObject; characteristicsKnown: boolean }[]> {
   const discarded: { card: EngineCardObject; characteristicsKnown: boolean }[] = [];
   for (let i = 0; i < count; i++) {
     const cards = player.hand.filter(
-      (card) => card.cardId !== excludeCardId && (canDiscard?.(card, i) ?? true),
+      (card) =>
+        card.cardId !== excludeCardId &&
+        (canDiscard?.(card, i) ?? true) &&
+        (eligible?.(card) ?? true),
     );
     if (cards.length === 0) {
-      if (canDiscard !== undefined) throw new Error('prepared discard cost became unpayable');
+      if (canDiscard !== undefined || eligible !== undefined)
+        throw new Error('prepared discard cost became unpayable');
       break;
     }
     const chosen =
@@ -3821,10 +3827,20 @@ function* executeAbilityEffects(
           }
         }
         // An umbra armor replacement later in the loop may already have destroyed one of these.
-        yield* movePermanentsToGraveyard(
-          ctx,
-          destroyed.filter((perm) => ctx.state.battlefield.includes(perm)),
-        );
+        const moving = destroyed.filter((perm) => ctx.state.battlefield.includes(perm));
+        const facts = moving.map((perm) => ({
+          id: perm.id,
+          controllerId: perm.controllerId,
+          token: perm.isToken,
+          creature: computeCharacteristics(ctx, perm).types.includes('Creature'),
+        }));
+        yield* movePermanentsToGraveyard(ctx, moving);
+        // "Destroyed this way": those the destruction put into a graveyard (a regenerated or
+        // replaced one was not destroyed), as they last were on the battlefield (CR 608.2h). A
+        // token goes to the graveyard before it ceases to exist (CR 111.7), so it counts.
+        scope.destroyedThisWay = facts
+          .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
+          .map(({ controllerId, token, creature }) => ({ controllerId, token, creature }));
         break;
       }
       case 'exileTargetPlayerGraveyard': {
@@ -13378,15 +13394,27 @@ export function* payAbilityCosts(
         emit(ctx, 'unattach', { equipment: perm.name, from: hostName }, player.id);
         break;
       }
-      case 'discardCard':
-        if (cost.selector !== undefined)
-          throw new UnmodeledCardError(
-            perm.name,
-            ['a "discard a <quality> card" activation cost'],
-            'paying an activation cost',
-          );
-        yield* discardCards(ctx, player, cost.count ?? 1, undefined, undefined, 'cost');
+      case 'discardCard': {
+        // "Discard a creature card" (Survival of the Fittest): the controller chooses among the
+        // matching cards in hand only.
+        const selector = cost.selector;
+        yield* discardCards(
+          ctx,
+          player,
+          cost.count ?? 1,
+          undefined,
+          undefined,
+          'cost',
+          selector === undefined
+            ? undefined
+            : (card) =>
+                selectMatches(cardZoneCandidate(ctx, card, player.id), selector, {
+                  cardId: perm.cardId,
+                  controllerId: player.id,
+                }),
+        );
         break;
+      }
       case 'exileCardFromHand':
         throw new Error('engine bug: exileCardFromHand is only supported for spell costs');
       case 'discardSelf':

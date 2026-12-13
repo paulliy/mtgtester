@@ -508,6 +508,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'bone-shards.json',
+    file: scenarioFile(
+      'bone-shards.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/bone-shards.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'bontus-monument.json',
     file: scenarioFile(
       'bontus-monument.json',
@@ -950,6 +960,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'didnt-say-please.json',
+    file: scenarioFile(
+      'didnt-say-please.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/didnt-say-please.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dimir-infiltrator.json',
     file: scenarioFile(
       'dimir-infiltrator.json',
@@ -1359,6 +1382,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'frozen-aether.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/frozen-aether.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'fumigate.json',
+    file: scenarioFile(
+      'fumigate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/fumigate.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3213,6 +3246,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'sunder-shaman.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/sunder-shaman.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'survival-of-the-fittest.json',
+    file: scenarioFile(
+      'survival-of-the-fittest.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/survival-of-the-fittest.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

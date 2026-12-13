@@ -777,6 +777,8 @@ describe('independent selected spell face contracts', () => {
     'Threadbind Clique // Rip the Seams',
     // The amass sentence grammar reads "Amass Goblins 2."; tests/amass.test.ts casts it.
     'Great Ugly-Looking Goblin // Clap! Snap!',
+    // Batch 18 reads "Counter target spell with mana value 3 or less."; tests/batch18.test.ts.
+    'Hypnotic Sprite // Mesmeric Glare',
   ];
 
   it.each(

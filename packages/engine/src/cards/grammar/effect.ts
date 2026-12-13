@@ -1547,6 +1547,8 @@ function parseEffectSentenceUntraced(
     lastTargetHere?: boolean;
     /** The previous sentence's one player target, which "that player" and "they" name. */
     lastPlayerTarget?: number;
+    /** The previous sentence's one spell target, whose controller "its controller" may name. */
+    lastSpellTarget?: number;
     /** Every head is this object leaving the battlefield: its last-known facts are the event's. */
     departedSelf?: boolean;
     departedTriggerObject?: boolean;
@@ -3151,6 +3153,16 @@ function parseEffectSentenceUntraced(
       }
     }
   }
+  // "Counter target spell with mana value 4 or greater" (Disdainful Stroke, Annul's kin): a spell
+  // target bounded by the mana value of the spell on the stack (CR 202.3).
+  {
+    const m = s.match(/^counter target spell with mana value (\d+) or (less|greater)$/);
+    if (m !== null) {
+      const filter = parseSpellFilter(`spell with mana value ${m[1]} or ${m[2]}`, card);
+      if (filter === null) return null;
+      return [{ op: 'counter', target: alloc('spell', filter) }];
+    }
+  }
   // "Counter target instant or sorcery spell unless its controller pays {1}" (Flusterstorm),
   // "Counter target creature spell" (Essence Scatter): a spell target narrowed by the spell
   // filter slot, read from the spell as it is on the stack.
@@ -4533,6 +4545,13 @@ export function parseEffectSentence(
       parseDamageSentence(lower, args[1], args[2], args[3]);
     if (bound === null) noteSlotFailure('effect', args[0]);
     return bound;
+  }
+  // "For each nontoken creature destroyed this way, you create a tapped Treasure token" (Blood
+  // Money): the same instruction as "you create … for each …", with the count fronted.
+  const fronted = lower.match(/^for each ([^,]+ destroyed this way), (.+)$/);
+  if (fronted !== null) {
+    const rewritten = `${fronted[2] as string} for each ${fronted[1] as string}`;
+    return parseEffectSentence(rewritten, args[1], args[2], args[3]);
   }
   const result =
     parseEffectSentenceUntraced(...args) ??

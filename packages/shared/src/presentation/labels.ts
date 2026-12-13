@@ -91,6 +91,9 @@ function primaryActionLabel(action: LegalAction): string {
     if (typeof count === 'number' && count > 0 && typeof mechanic === 'string') {
       return `Cast with ${mechanic} ${count}`;
     }
+    // "Sacrifice a creature or discard a card" (Bone Shards): one option per additional cost.
+    const choice = data(action, 'additionalCostLabel');
+    if (typeof choice === 'string') return `Cast — ${choice}`;
     return 'Cast';
   }
   // Combat actions (attack/block) land here: falling back to `action.type` renders every

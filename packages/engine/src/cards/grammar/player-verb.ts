@@ -30,6 +30,11 @@ export interface PlayerVerbOptions {
   lastTarget?: number;
   /** The previous sentence's one player target, which "that player" and "they" name. */
   lastPlayerTarget?: number;
+  /**
+   * The previous sentence's one spell target ("Counter target spell. Its controller mills three
+   * cards."), whose controller "its controller" names when no permanent target does.
+   */
+  lastSpellTarget?: number;
 }
 
 /**
@@ -47,7 +52,7 @@ export function knowsX(card: OracleCard, opts: { xBound?: boolean }): boolean {
 }
 
 const SUBJECT_RE =
-  /^(you|target player|target opponent|each player|each opponent|that player|they|its controller|that creature's controller|that permanent's controller) (.+)$/;
+  /^(you|target player|target opponent|each player|each opponent|that player|they|its controller|that creature's controller|that permanent's controller|that spell's controller) (.+)$/;
 
 function parseScope(
   phrase: string,
@@ -75,8 +80,15 @@ function parseScope(
     case "that creature's controller":
     case "that permanent's controller":
       return opts.lastTarget === undefined
-        ? null
+        ? phrase === 'its controller' && opts.lastSpellTarget !== undefined
+          ? { kind: 'one', ref: { controllerOf: opts.lastSpellTarget } }
+          : null
         : { kind: 'one', ref: { controllerOf: opts.lastTarget } };
+    // The countered spell's controller, as last known (CR 608.2h).
+    case "that spell's controller":
+      return opts.lastSpellTarget === undefined
+        ? null
+        : { kind: 'one', ref: { controllerOf: opts.lastSpellTarget } };
     default:
       return null;
   }

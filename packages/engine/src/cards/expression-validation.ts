@@ -193,6 +193,11 @@ const valueShapes = {
   treasureManaSpent: {},
   energyPaid: {},
   dieRolled: {},
+  destroyedThisWay: {
+    controlledByYou: optional(flag),
+    nontoken: optional(flag),
+    creature: optional(flag),
+  },
   energyAvailable: {},
   stationPower: {},
   sacrificedPower: {},

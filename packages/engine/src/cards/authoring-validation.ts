@@ -79,7 +79,9 @@ function checkReference(
 ): void {
   if (value === undefined && contract.optional === true) return;
   if (value !== null && typeof value === 'object') {
-    // "Controller of target N": the player who controls the permanent in an ordinary slot.
+    // "Controller of target N": the player who controls the permanent or spell in an ordinary
+    // slot, as last known when the resolution began ("Counter target spell. Its controller
+    // mills three cards."; CR 608.2h).
     const inner = (value as { controllerOf?: unknown }).controllerOf;
     if (!contract.domains.includes('player'))
       issues.push({
@@ -90,7 +92,7 @@ function checkReference(
       checkReference(
         inner,
         `${path}.controllerOf`,
-        { domains: ['permanent'], selection: 'ordinary' },
+        { domains: ['permanent', 'spell'], selection: 'ordinary' },
         scope,
         issues,
       );
@@ -512,6 +514,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
         currentScope = {
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'dieRolled']),
+        };
+      // A mass destroy records what it destroyed, for "for each creature destroyed this way".
+      if (effect['op'] === 'destroyEach')
+        currentScope = {
+          ...currentScope,
+          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'destroyedThisWay']),
         };
       if (
         ['commandZoneToBattlefield', 'graveyardToBattlefield'].includes(String(effect['op'])) &&

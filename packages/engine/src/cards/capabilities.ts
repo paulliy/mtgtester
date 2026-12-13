@@ -678,6 +678,9 @@ const shapes = {
     commanderFreeCast: leaf,
     cantBeCopied: leaf,
     spellAdditionalCosts: { array: { node: 'AbilityCost' } },
+    spellAdditionalCostChoices: {
+      array: { object: { description: leaf, costs: { array: { node: 'AbilityCost' } } } },
+    },
     gift: leaf,
     announcesX: leaf,
     optionalAdditionalCost: {
@@ -761,6 +764,9 @@ const shapes = {
     mechanic: leaf,
     counter: leaf,
     player: leaf,
+    controlledByYou: leaf,
+    nontoken: leaf,
+    creature: leaf,
   } satisfies Fields<Objects<Value>>,
   Condition: {
     kind: leaf,
@@ -1552,6 +1558,7 @@ const families = {
       treasureManaSpent: true,
       energyPaid: true,
       dieRolled: true,
+      destroyedThisWay: true,
       energyAvailable: true,
       stationPower: true,
       sacrificedPower: true,

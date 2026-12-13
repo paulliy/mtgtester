@@ -58,7 +58,7 @@ function scopedPermanents(
  * only where a trigger head, cast path or cost provides the field, so an absent one is an engine
  * bug, not a zero.
  */
-function scopeFact(scope: ValueScope, field: ScopeField): number {
+function scopeFact(scope: ValueScope, field: Exclude<ScopeField, 'destroyedThisWay'>): number {
   const fact = scope[field];
   if (fact === undefined)
     throw new EngineInvariantError(
@@ -245,6 +245,20 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'energyPaid');
     case 'dieRolled':
       return scopeFact(scope, 'dieRolled');
+    case 'destroyedThisWay': {
+      const destroyed = scope.destroyedThisWay;
+      if (destroyed === undefined)
+        throw new EngineInvariantError(
+          'values.destroyedThisWay',
+          'the destroyedThisWay value was read from a scope that does not carry it',
+        );
+      return destroyed.filter(
+        (fact) =>
+          (value.controlledByYou !== true || fact.controllerId === scope.controllerId) &&
+          (value.nontoken !== true || !fact.token) &&
+          (value.creature !== true || fact.creature),
+      ).length;
+    }
     case 'energyAvailable':
       return ctx.state.players.find((p) => p.id === scope.controllerId)?.energy ?? 0;
     case 'stationPower':

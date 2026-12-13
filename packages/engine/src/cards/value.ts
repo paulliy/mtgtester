@@ -85,6 +85,8 @@ export interface ValueScope {
   energyPaid?: number;
   /** The result of a `rollDie` earlier in this same resolution (CR 706). */
   dieRolled?: number;
+  /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
+  destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
   stationPower?: number;
   /**
    * The power and toughness the permanent sacrificed to pay this spell's or ability's one
@@ -281,6 +283,13 @@ export type Value =
   | { kind: 'energyPaid' }
   /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
   | { kind: 'dieRolled' }
+  /**
+   * "For each creature destroyed this way" (Fumigate): the permanents a `destroyEach` earlier in
+   * this resolution put into a graveyard, optionally only those its controller controlled
+   * ("creatures you controlled that were destroyed this way", Kaya's Wrath) or nontoken ones
+   * (Blood Money), as they last existed on the battlefield (CR 608.2h).
+   */
+  | { kind: 'destroyedThisWay'; controlledByYou?: true; nontoken?: true; creature?: true }
   | { kind: 'energyAvailable' }
   /** Power of the creature tapped to pay a Station activation cost, captured at announcement. */
   | { kind: 'stationPower' }
@@ -390,6 +399,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'treasureManaSpent':
     case 'energyPaid':
     case 'dieRolled':
+    case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
     case 'sacrificedPower':
@@ -528,6 +538,7 @@ export function needsScope(value: Value): boolean {
     case 'treasureManaSpent':
     case 'energyPaid':
     case 'dieRolled':
+    case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
     case 'sacrificedPower':
@@ -762,6 +773,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'treasureManaSpent':
     case 'energyPaid':
     case 'dieRolled':
+    case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
     case 'sacrificedPower':

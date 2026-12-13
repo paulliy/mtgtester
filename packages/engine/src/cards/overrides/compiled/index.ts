@@ -33575,56 +33575,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7635fb35-7ac8-4e61-8a52-6b0c14cd88b8',
-    name: 'Lodestone Myr',
-    handledLines: ['Tap an untapped artifact you control: ~ gets +1/+1 until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'pumpUntilEot',
-                target: 'source',
-                power: 1,
-                toughness: 1,
-              },
-            ],
-            description:
-              'Tap an untapped artifact you control: This creature gets +1/+1 until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'fcffe1f67f21eca965335665bc91325517a06c9d0c08dc34f7606fdc21f275eb',
-    behaviorSha256: '623ba4eed7dbb5e4ba3e9d9dc937c5d1aa54da76913387f6879ba511bca134c2',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f823b122-94ac-42ba-b511-9e54d64db112',
     name: 'Mindwhisker',
     handledLines: [

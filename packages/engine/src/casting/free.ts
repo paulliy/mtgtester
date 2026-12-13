@@ -9,6 +9,7 @@ import {
   maxChoicesFor,
   modalSelections,
   modeAdditionalCosts,
+  additionalCostChoiceCosts,
   selectedModeTargetSlots,
   targetLifeTaxFor,
 } from '../actions/legal';
@@ -37,6 +38,8 @@ interface FreeCastSelection {
   altIndex?: number;
   modes?: number[];
   optionalCostCount: number;
+  /** The "<A> or <B>" additional cost paid (CR 601.2b), when the spell has one. */
+  additionalCostChoice?: number;
   targets: Map<number, ObjectId>;
 }
 
@@ -146,72 +149,80 @@ function legalFreeCastSelections(
         });
       }
       const optional = definition.optionalAdditionalCost;
-      for (
-        let optionalCostCount = 0;
-        optionalCostCount <= (optional === undefined ? 0 : optional.repeatable === true ? 100 : 1);
-        optionalCostCount++
-      ) {
-        const costs: AbilityCost[] = [
-          ...(definition.spellAdditionalCosts ?? []),
-          ...modeAdditionalCosts(definition, modes),
-          ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
-          ...(manaInstead === undefined ? [] : [{ kind: 'mana' as const, cost: manaInstead }]),
-        ];
-        for (let i = 0; i < optionalCostCount; i++)
-          costs.push({ kind: 'mana', cost: optional!.cost });
-        const commanderTax =
-          card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;
-        let mana = addGeneric(
-          manaPortionOf(costs),
-          commanderTax +
-            spellCostIncreaseFor(preview, controllerId, card.zone, {
-              def: definition,
-              cardId: card.cardId,
-            }),
-        );
-        if (reduction.colored !== undefined) mana = subtractColored(mana, reduction.colored);
-        mana = subtractGeneric(mana, reduction.generic);
-        for (const targets of targetAssignments) {
-          const ordinary: ObjectId[] = [];
-          for (const [slot, id] of targets) ordinary[slot] = id;
-          if (
-            countTargetsCanComplete(
-              preview,
-              definition.spellAbility ?? { kind: 'spell', targets: [], effects: [] },
-              {
-                controllerId,
-                sourceCardId: card.cardId,
-                ...targetingSourceFields(targetingFromDefinition(definition, 'spell')),
-                chosenTargets: ordinary,
-                x: 0,
-              },
-              {},
-              active,
-              (counted) =>
-                planSpellPayment(preview, previewPlayer, {
-                  mana,
-                  costs,
+      // Each "<A> or <B>" additional-cost choice is its own selection, paid with the rest.
+      const choiceIndexes: Array<number | undefined> = definition.spellAdditionalCostChoices?.map(
+        (_, index) => index,
+      ) ?? [undefined];
+      for (const additionalCostChoice of choiceIndexes)
+        for (
+          let optionalCostCount = 0;
+          optionalCostCount <=
+          (optional === undefined ? 0 : optional.repeatable === true ? 100 : 1);
+          optionalCostCount++
+        ) {
+          const costs: AbilityCost[] = [
+            ...(definition.spellAdditionalCosts ?? []),
+            ...additionalCostChoiceCosts(definition, additionalCostChoice),
+            ...modeAdditionalCosts(definition, modes),
+            ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
+            ...(manaInstead === undefined ? [] : [{ kind: 'mana' as const, cost: manaInstead }]),
+          ];
+          for (let i = 0; i < optionalCostCount; i++)
+            costs.push({ kind: 'mana', cost: optional!.cost });
+          const commanderTax =
+            card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;
+          let mana = addGeneric(
+            manaPortionOf(costs),
+            commanderTax +
+              spellCostIncreaseFor(preview, controllerId, card.zone, {
+                def: definition,
+                cardId: card.cardId,
+              }),
+          );
+          if (reduction.colored !== undefined) mana = subtractColored(mana, reduction.colored);
+          mana = subtractGeneric(mana, reduction.generic);
+          for (const targets of targetAssignments) {
+            const ordinary: ObjectId[] = [];
+            for (const [slot, id] of targets) ordinary[slot] = id;
+            if (
+              countTargetsCanComplete(
+                preview,
+                definition.spellAbility ?? { kind: 'spell', targets: [], effects: [] },
+                {
+                  controllerId,
                   sourceCardId: card.cardId,
-                  sourceOracleId: card.oracleId,
-                  sourceIsCommander: card.isCommander,
-                  spellDefinition: definition,
+                  ...targetingSourceFields(targetingFromDefinition(definition, 'spell')),
+                  chosenTargets: ordinary,
                   x: 0,
-                  targetLifeTax: targetLifeTaxFor(preview, controllerId, [
-                    ...targets.values(),
-                    ...Object.values(counted).flat(),
-                  ]),
-                }) !== null,
+                },
+                {},
+                active,
+                (counted) =>
+                  planSpellPayment(preview, previewPlayer, {
+                    mana,
+                    costs,
+                    sourceCardId: card.cardId,
+                    sourceOracleId: card.oracleId,
+                    sourceIsCommander: card.isCommander,
+                    spellDefinition: definition,
+                    x: 0,
+                    targetLifeTax: targetLifeTaxFor(preview, controllerId, [
+                      ...targets.values(),
+                      ...Object.values(counted).flat(),
+                    ]),
+                  }) !== null,
+              )
             )
-          )
-            selections.push({
-              definition,
-              ...variant,
-              ...(modes === undefined ? {} : { modes }),
-              optionalCostCount,
-              targets,
-            });
+              selections.push({
+                definition,
+                ...variant,
+                ...(modes === undefined ? {} : { modes }),
+                optionalCostCount,
+                ...(additionalCostChoice === undefined ? {} : { additionalCostChoice }),
+                targets,
+              });
+          }
         }
-      }
     }
   }
   return selections;
@@ -256,6 +267,7 @@ function freeCastXChoices(
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
   const costs: AbilityCost[] = [
     ...(definition.spellAdditionalCosts ?? []),
+    ...additionalCostChoiceCosts(definition, selection.additionalCostChoice),
     ...modeAdditionalCosts(definition, selection.modes),
     ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
   ];
@@ -323,7 +335,10 @@ export function* resolveFreeCard(
               .join('; ')) +
         (selection.optionalCostCount === 0
           ? ''
-          : ` — ${selection.definition.optionalAdditionalCost?.mechanic} ${selection.optionalCostCount}`),
+          : ` — ${selection.definition.optionalAdditionalCost?.mechanic} ${selection.optionalCostCount}`) +
+        (selection.additionalCostChoice === undefined
+          ? ''
+          : ` — ${selection.definition.spellAdditionalCostChoices?.[selection.additionalCostChoice]?.description}`),
       ...(selection.targets.size === 0
         ? {}
         : { targets: [...selection.targets].map(([slot, id]) => ({ slot, options: [id] })) }),
@@ -372,6 +387,9 @@ export function* resolveFreeCard(
       ...(selection.optionalCostCount === 0
         ? {}
         : { optionalCostCount: selection.optionalCostCount }),
+      ...(selection.additionalCostChoice === undefined
+        ? {}
+        : { additionalCostChoice: selection.additionalCostChoice }),
       ...(selection.definition.manaCost?.x !== undefined || selection.definition.announcesX === true
         ? { x }
         : {}),

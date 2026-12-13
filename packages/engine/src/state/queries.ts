@@ -956,9 +956,19 @@ export function canPayNonManaCosts(
       }
       case 'discardCard': {
         const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
-        // A filtered discard ("discard a land card") is a spell cost only (fail closed).
-        if (cost.selector !== undefined) return false;
-        if (controller === undefined || controller.hand.length < (cost.count ?? 1)) return false;
+        if (controller === undefined) return false;
+        // "Discard a creature card" (Survival of the Fittest): only matching hand cards count.
+        const selector = cost.selector;
+        const discardable =
+          selector === undefined
+            ? controller.hand.length
+            : controller.hand.filter((card) =>
+                selectMatches(cardZoneCandidate(ctx, card, controller.id), selector, {
+                  cardId: perm.cardId,
+                  controllerId: controller.id,
+                }),
+              ).length;
+        if (discardable < (cost.count ?? 1)) return false;
         break;
       }
       case 'discardHand':

@@ -201,6 +201,10 @@ interface Draft {
   attackers: string[];
   /** The damage the trigger's event dealt, for a "that much" amount (`damageDealt`). */
   damageDealt?: number;
+  /** The card's own types, so a mass effect the draft arranges never takes the card itself. */
+  sourceTypes: readonly string[];
+  /** What a `destroyEach` destroyed: P2's arranged nontoken permanents, by whether a creature. */
+  destroyed?: { count: number; creature: boolean };
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -325,6 +329,14 @@ function addEffect(
       ? { slot: ref, spec: ability.targets[ref]! }
       : null;
   const amountOf = (value: Value | number | undefined): number | null => {
+    // "For each creature destroyed this way": the arranged permanents an earlier `destroyEach`
+    // destroyed, all P2's and nontoken; a count of none would show nothing, so it is refused.
+    if (typeof value === 'object' && value !== null && value.kind === 'destroyedThisWay') {
+      const destroyed = draft.destroyed;
+      if (destroyed === undefined || value.controlledByYou === true) return null;
+      if (value.creature === true && !destroyed.creature) return null;
+      return destroyed.count;
+    }
     const n = constant(value);
     return n === null || n < 0 ? null : n;
   };
@@ -672,6 +684,34 @@ function addEffect(
       draft.outcome.push(
         `P1 finds ${found} and puts it ${destination!.zone === 'hand' ? 'into their hand' : `onto the battlefield${destination!.tapped === true ? ' tapped' : ''}`}`,
       );
+      return null;
+    }
+    case 'destroyEach': {
+      // One P2 permanent of the selector's type, which the mass destroy must put into P2's
+      // graveyard; the card itself must be out of its reach.
+      const selector = e['selector'] as { kind: string; value?: string };
+      if (e['cantRegenerate'] !== undefined || selector.kind !== 'type')
+        return 'a mass destroy the draft cannot arrange';
+      const type = selector.value as string;
+      const isSpell = draft.sourceTypes.some((t) => t === 'Instant' || t === 'Sorcery');
+      if (!isSpell && draft.sourceTypes.includes(type))
+        return 'a mass destroy that would take the card itself';
+      const spec: SupportCardSpec | null =
+        type === 'Creature'
+          ? creatureSpec(`${FOE} 1`, 1)
+          : type === 'Artifact' || type === 'Enchantment'
+            ? { name: `Scaffold ${type}`, typeLine: type, manaCost: '{1}' }
+            : null;
+      if (spec === null) return `a mass destroy of ${type}s`;
+      if (draft.destroyed !== undefined) return 'two mass destroys';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P2.battlefield ??= []).push(spec.name);
+      draft.destroyed = { count: 1, creature: type === 'Creature' };
+      draft.expect.push(
+        { zone: { player: 'P2', zone: 'graveyard', has: [spec.name] } },
+        { zone: { player: 'P2', zone: 'battlefield', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`P2's ${spec.name} is destroyed`);
       return null;
     }
     case 'createToken': {
@@ -1219,6 +1259,7 @@ function emptyDraft(): Draft {
     prefer: [],
     avoid: new Set(),
     attackers: [],
+    sourceTypes: [],
   };
 }
 
@@ -1255,6 +1296,7 @@ function draftPart(
   const draft = emptyDraft();
   draft.sourcePower = card.power;
   draft.sourceToughness = card.toughness;
+  draft.sourceTypes = definition.types;
   // A search must not find a basic the draft pays with, or the expectations could not tell them apart.
   const payCost =
     part.start === 'activate'
