@@ -77,7 +77,7 @@ describe('buildSupportedPool', () => {
     const pool = buildSupportedPool([
       card({ name: 'Vanilla' }),
       card({ name: 'Banned Thing', commanderLegality: 'banned' }),
-      card({ name: 'Unmodeled Thing', oracleText: 'Sacrifice a goat: Win the game.' }),
+      card({ name: 'Unmodeled Thing', oracleText: 'Sacrifice a goat: Gain control of the moon.' }),
       basic('Forest', 'G'),
     ]);
 
