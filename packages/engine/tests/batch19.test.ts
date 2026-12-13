@@ -229,6 +229,20 @@ describe('batch 19: you control enchanted creature', () => {
     expect(host.controllerId).toBe('P2');
   });
 
+  it('batch19-aura-phases-in-alone', () => {
+    // Only Control Magic phases out: the host returns to P2, then is P1's again as soon as the
+    // Aura phases in, before P1's untap step reads controllers (CR 502.1, 502.3).
+    const ctx = pod('b19-aura-phasing');
+    const host = spawn(ctx, 'P2', ogre);
+    const magic = enchant(ctx, 'P1', host);
+    settle(ctx);
+    phaseOutPermanents(ctx, [magic.id], 'P1');
+    settle(ctx);
+    expect(host.controllerId).toBe('P2');
+    phaseInAtUntap(ctx, 'P1');
+    expect(host.controllerId).toBe('P1');
+  });
+
   it('batch19-own-creature-unchanged', () => {
     const ctx = pod('b19-own');
     const host = spawn(ctx, 'P1', bear());
