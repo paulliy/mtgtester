@@ -21,9 +21,9 @@ import { computeCharacteristics } from '../src/effects/continuous';
 import { createGame } from '../src/state/game';
 import { castingSpellsBlockedFor } from '../src/state/queries';
 import { targetIsLegal } from '../src/targets/legality';
-import { changeController, refreshControlEffects } from '../src/state/objects';
+import { changeController, moveObject, refreshControlEffects } from '../src/state/objects';
 import type { EnginePermanent, GameContext } from '../src/state/types';
-import { bear, copies, gameConfig, island, oracle, pumpStrict, spawn } from './fixtures';
+import { bear, conjure, copies, gameConfig, island, oracle, pumpStrict, spawn } from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/batch19-oracle.json', import.meta.url), 'utf8'),
@@ -164,6 +164,25 @@ describe('batch 19: you control enchanted creature', () => {
     settle(ctx);
     expect(magic.controllerId).toBe('P2');
     expect(host.controllerId).toBe('P2');
+  });
+
+  it('batch19-stolen-permanent-sees-the-aura-enter', () => {
+    // Confiscate enters attached to P2's Ajani's Chosen: Chosen is P1's as Confiscate enters
+    // (its static applies at once), so Chosen triggers for P1's enchantment entering.
+    const ctx = pod('b19-chosen');
+    const chosen = spawn(ctx, 'P2', pinned("Ajani's Chosen"));
+    settle(ctx);
+    const aura = conjure(ctx, 'P1', pinned('Confiscate'), 'hand');
+    pumpStrict(
+      moveObject(ctx, aura, {
+        zone: 'battlefield',
+        controllerId: 'P1',
+        attachedTo: chosen.id,
+      }),
+    );
+    expect(chosen.controllerId).toBe('P1');
+    const triggers = ctx.state.pendingTriggers.filter((t) => t.sourceCardId === chosen.cardId);
+    expect(triggers.map((t) => t.controllerId)).toEqual(['P1']);
   });
 
   it('batch19-own-creature-unchanged', () => {

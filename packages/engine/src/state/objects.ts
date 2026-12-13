@@ -3317,6 +3317,7 @@ export function queueTriggersForEvent(
   when: ObjectTriggerWhen,
   subjects: TriggerEventSubject[],
 ): void {
+  if (when === 'enters' && subjects.length > 0) applyAttachedControl(ctx);
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
   withReadScope(ctx, () => queueObjectEventTriggers(ctx, when, subjects));
 }
@@ -4983,6 +4984,48 @@ export function queuePlayerTriggersForEvent(
       }
     }
   });
+}
+
+/**
+ * Apply every static "you control enchanted creature" (CR 613.1b) before the checks read who
+ * controls what. Statics apply continuously; this is the engine's point of applying them, and it
+ * runs before any player gets priority (CR 704.3) and before an enters event's triggers are
+ * collected, so a permanent an entering Aura steals triggers for its new controller (Confiscate on
+ * Ajani's Chosen).
+ */
+export function applyAttachedControl(ctx: GameContext): void {
+  const s = ctx.state;
+  const hasStatic = (perm: EnginePermanent): boolean => {
+    const def = ctx.defs.get(perm.oracleId);
+    if (def === undefined) return false;
+    return [...def.ruleStatics, ...(def.backFace?.ruleStatics ?? [])].some(
+      (rule) => rule.kind === 'controlsAttached',
+    );
+  };
+  if (
+    !s.battlefield.some(
+      (perm) =>
+        hasStatic(perm) ||
+        (perm.controlChanges ?? []).some((c) => c.duration.kind === 'whileAttachedSource'),
+    )
+  )
+    return;
+  // One control effect can change who controls another's source (Confiscate on Control Magic),
+  // so settle them to a fixed point before anyone gets priority (CR 613.8 chains of control). A
+  // cycle (two Auras stealing each other's hosts) cannot oscillate past the bound.
+  const controllers = (): string => s.battlefield.map((perm) => perm.controllerId).join();
+  for (let round = 0; round <= s.battlefield.length; round++) {
+    const before = controllers();
+    const active = gatherRuleStatics(ctx).flatMap((entry) => {
+      if (entry.static.kind !== 'controlsAttached') return [];
+      const source = s.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+      return source === undefined
+        ? []
+        : [{ sourceObjectId: source.id, controllerId: source.controllerId }];
+    });
+    syncAttachedControl(ctx, active);
+    if (controllers() === before) return;
+  }
 }
 
 /**

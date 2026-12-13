@@ -757,15 +757,17 @@ describe('mass damage and event-only keyword selectors', () => {
       toughness: null,
     });
     const perm = spawn(ctx, 'P1', card);
-    // "Creatures with flying get +1/+1" would let one layer-6 grant change a layer-7d effect's
-    // affected set, which is precisely what the event-only ban exists to prevent. The text
-    // grammar cannot produce this — the guard catches a modeling mistake, not a card.
+    // "Creatures with flying have first strike" would let one layer-6 grant change another
+    // layer-6 effect's affected set, a dependency (CR 613.8) the layer engine does not order. A
+    // layer 7 effect may read keywords (layer 6 is done by then: Empyrean Eagle), so only an
+    // effect in layer 6 or earlier is refused. The text grammar refuses these lines; the guard
+    // catches a modeling mistake, not a card.
     registerCustomDef(ctx, {
       ...interpretCard(card),
       staticEffects: [
         {
           affects: { kind: 'hasKeyword', keyword: 'flying' },
-          op: { layer: 7, sublayer: 'd', power: 1, toughness: 1 },
+          op: { layer: 6, addKeyword: 'first strike' },
         },
       ],
     });

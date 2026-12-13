@@ -44,7 +44,7 @@ import {
   refreshControlEffects,
   retainAttackDefender,
   returnExiledUntilLeaves,
-  syncAttachedControl,
+  applyAttachedControl,
 } from '../state/objects';
 import {
   gatherRuleStatics,
@@ -245,46 +245,6 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
  * One full SBA pass (CR 704.5 subset per brief §5.6). Returns true if anything happened.
  * A generator: the legend rule and CR 903.9a command-zone returns are player choices.
  */
-/**
- * Apply every static "you control enchanted creature" (CR 613.1b) before the checks read who
- * controls what. Statics apply continuously; this is the engine's point of applying them, and it
- * runs before any player gets priority (CR 704.3) and before a trigger is put on the stack.
- */
-function applyAttachedControl(ctx: GameContext): void {
-  const s = ctx.state;
-  const hasStatic = (perm: EnginePermanent): boolean => {
-    const def = ctx.defs.get(perm.oracleId);
-    if (def === undefined) return false;
-    return [...def.ruleStatics, ...(def.backFace?.ruleStatics ?? [])].some(
-      (rule) => rule.kind === 'controlsAttached',
-    );
-  };
-  if (
-    !s.battlefield.some(
-      (perm) =>
-        hasStatic(perm) ||
-        (perm.controlChanges ?? []).some((c) => c.duration.kind === 'whileAttachedSource'),
-    )
-  )
-    return;
-  // One control effect can change who controls another's source (Confiscate on Control Magic),
-  // so settle them to a fixed point before anyone gets priority (CR 613.8 chains of control). A
-  // cycle (two Auras stealing each other's hosts) cannot oscillate past the bound.
-  const controllers = (): string => s.battlefield.map((perm) => perm.controllerId).join();
-  for (let round = 0; round <= s.battlefield.length; round++) {
-    const before = controllers();
-    const active = gatherRuleStatics(ctx).flatMap((entry) => {
-      if (entry.static.kind !== 'controlsAttached') return [];
-      const source = s.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
-      return source === undefined
-        ? []
-        : [{ sourceObjectId: source.id, controllerId: source.controllerId }];
-    });
-    syncAttachedControl(ctx, active);
-    if (controllers() === before) return;
-  }
-}
-
 function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
   const s = ctx.state;
   let acted = false;
