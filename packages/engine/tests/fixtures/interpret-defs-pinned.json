@@ -930,6 +930,7 @@
       },
       {
         "addition": 0,
+        "effectsOnly": true,
         "filter": {
           "kind": "controller",
           "who": "you"
@@ -40425,48 +40426,76 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "ETB behold Treasure",
+        "description": "ETB behold a Dragon: Treasure",
         "effects": [
           {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "manaAbilities": [
+            "condition": {
+              "kind": "anyOf",
+              "of": [
                 {
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "units": [
-                    [
-                      "W",
-                      "U",
-                      "B",
-                      "R",
-                      "G"
-                    ]
+                  "cmp": ">=",
+                  "kind": "countPermanents",
+                  "n": 1,
+                  "scope": "you",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Dragon"
+                  }
+                },
+                {
+                  "behold": true,
+                  "kind": "mayRevealCardFromHand",
+                  "subtypes": [
+                    "Dragon"
                   ]
                 }
-              ],
-              "name": "Treasure",
-              "power": null,
-              "subtypes": [
-                "Treasure"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Treasure",
-              "types": [
-                "Artifact"
               ]
-            }
+            },
+            "else": [],
+            "op": "conditionalEffect",
+            "then": [
+              {
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "op": "createToken",
+                "spec": {
+                  "colors": [],
+                  "manaAbilities": [
+                    {
+                      "costs": [
+                        {
+                          "kind": "tap"
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ],
+                      "units": [
+                        [
+                          "W",
+                          "U",
+                          "B",
+                          "R",
+                          "G"
+                        ]
+                      ]
+                    }
+                  ],
+                  "name": "Treasure",
+                  "power": null,
+                  "subtypes": [
+                    "Treasure"
+                  ],
+                  "toughness": null,
+                  "typeLine": "Artifact — Treasure",
+                  "types": [
+                    "Artifact"
+                  ]
+                }
+              }
+            ]
           }
         ],
         "kind": "triggered",

@@ -46,7 +46,7 @@ const lore = (saga: EnginePermanent): number => saga.counters['lore'] ?? 0;
 
 /** The lore counter of P1's precombat main phase (CR 714.3b), its chapter left on the stack. */
 function nextChapter(ctx: GameContext): void {
-  addSagaLoreCounters(ctx, 'P1');
+  pump(addSagaLoreCounters(ctx, 'P1'));
   checkpoint(ctx);
 }
 

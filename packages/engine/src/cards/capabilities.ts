@@ -784,6 +784,7 @@ const shapes = {
     event: leaf,
     who: leaf,
     stat: leaf,
+    behold: leaf,
   } satisfies Fields<Objects<Condition>>,
   RuleStatic: {
     scope: leaf,
@@ -854,6 +855,7 @@ const shapes = {
     permanentSource: leaf,
     factor: leaf,
     plus: leaf,
+    effectsOnly: leaf,
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,

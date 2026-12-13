@@ -587,7 +587,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   // Precombat main.
   ctx.state.mainPhasesStartedThisTurn = 1;
   setPhase(ctx, 'precombatMain', null);
-  addSagaLoreCounters(ctx, ap.id);
+  yield* addSagaLoreCounters(ctx, ap.id);
   queueStepTriggers(ctx, 'mainPhase');
   // "your first main phase" is the precombat one specifically, so it gets its own event
   // alongside the both-mains `mainPhase` above rather than replacing it.

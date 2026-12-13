@@ -44,6 +44,7 @@ import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { plainOption } from '../present';
 import { chooseCard } from '../effects/choose';
+import { chooseCounterReplacementOrder } from '../effects/counter-replacement-order';
 import { evaluateValueIn } from '../effects/values';
 import {
   candidateOf,
@@ -56,15 +57,17 @@ import { debug, emit } from '../log/log';
 import { manaCostTextOf } from '../mana/cost';
 import {
   cardZoneCandidate,
-  counterAmountAfterReplacements,
-  counterAmountAfterReplacementsForCandidate,
+  counterReplacementsForCandidate,
+  applyCounterReplacementOrder,
+  defaultCounterReplacementOrder,
+  counterReplacementsFor,
+  type CounterReplacement,
   colorsOf,
   damageKeywordsOf,
   getDefByOracleId,
   gatherRuleStatics,
   hasProtectionFrom,
   opponentsOf,
-  tokenCreationMultiplierFor,
   triggersOf,
 } from './queries';
 import type {
@@ -608,6 +611,51 @@ export function unlockRoomDoor(ctx: GameContext, perm: EnginePermanent, door: Ro
   return true;
 }
 
+/** How `makePermanent` orders its entering-counter replacements (CR 616.1). */
+export interface EnteringCounterChoice {
+  totals?: Record<string, number>;
+  collect?: { counter: string; amount: number; replacements: CounterReplacement[] }[];
+}
+
+/**
+ * The entering-counter totals `controllerId` chooses for `obj` as it would enter (CR 614.12,
+ * 616.1): a probe build lists each counter kind whose replacements' order changes the total,
+ * and the controller orders each. Undefined when nothing is left to choose.
+ */
+export function* chooseEnteringCounterTotals(
+  ctx: GameContext,
+  obj: EngineObject,
+  controllerId: PlayerId,
+  faceDown = false,
+  entryCounters: Record<string, number> = {},
+): GameGen<Record<string, number> | undefined> {
+  // Only two or more counter replacements can disagree on order: skip the probe build unless the
+  // battlefield prints that many (a cheap scan of definitions, no layer pass).
+  let printed = 0;
+  for (const perm of ctx.state.battlefield)
+    for (const rule of ctx.defs.get(perm.oracleId)?.ruleStatics ?? [])
+      if (rule.kind === 'counterPlacementReplacement') printed++;
+  if (printed < 2) return undefined;
+  const collect: NonNullable<EnteringCounterChoice['collect']> = [];
+  const { nextObjectNum, nextTimestamp } = ctx.state;
+  makePermanent(ctx, obj, controllerId, undefined, faceDown, entryCounters, { collect });
+  ctx.state.nextObjectNum = nextObjectNum;
+  ctx.state.nextTimestamp = nextTimestamp;
+  const totals: Record<string, number> = {};
+  for (const { counter, amount, replacements } of collect) {
+    if (replacements.length < 2) continue;
+    totals[counter] = yield* chooseCounterReplacementOrder(
+      ctx,
+      controllerId,
+      obj.name,
+      counter,
+      amount,
+      replacements,
+    );
+  }
+  return Object.keys(totals).length === 0 ? undefined : totals;
+}
+
 /** What a face-down permanent is called while face down (CR 708.2a). */
 export const FACE_DOWN_PERMANENT_NAME = 'Face-down permanent';
 
@@ -625,6 +673,12 @@ export function makePermanent(
   faceDown = false,
   /** Counters a moving effect puts on it as it enters (`MoveDestination.withCounters`). */
   entryCounters: Record<string, number> = {},
+  /**
+   * The CR 616.1 order of its entering-counter replacements, which this function cannot ask
+   * for: `totals` are the counts its controller chose (`chooseEnteringCounterTotals`), and
+   * `collect` gathers the placements that offer a choice. Unset: the default order.
+   */
+  counterChoice?: EnteringCounterChoice,
 ): EnginePermanent {
   const def = selectedPermanentDefinition(
     getDefByOracleId(ctx, obj.oracleId, obj.name),
@@ -725,10 +779,15 @@ export function makePermanent(
     }
   }
   for (const [counter, amount] of Object.entries(counters)) {
+    if (amount <= 0) continue;
+    const replacements = counterReplacementsForCandidate(ctx, incoming, counter);
+    if (replacements.length === 0) continue;
+    counterChoice?.collect?.push({ counter, amount, replacements });
     setCounterCount(
       counters,
       counter,
-      counterAmountAfterReplacementsForCandidate(ctx, incoming, counter, amount),
+      counterChoice?.totals?.[counter] ??
+        applyCounterReplacementOrder(amount, defaultCounterReplacementOrder(counter, replacements)),
     );
   }
   const externallyTapped = gatherRuleStatics(ctx).some(
@@ -1461,6 +1520,13 @@ export function* moveObject(
             ...(target.face === 'back' ? { face: 'back' as const } : {}),
             ...(unlockedDoors === undefined ? {} : { unlockedDoors }),
           };
+    const counterTotals = yield* chooseEnteringCounterTotals(
+      ctx,
+      incoming,
+      controllerId,
+      target.faceDown,
+      target.withCounters,
+    );
     const perm = makePermanent(
       ctx,
       incoming,
@@ -1468,6 +1534,7 @@ export function* moveObject(
       entersTappedOverride,
       target.faceDown,
       target.withCounters,
+      counterTotals === undefined ? undefined : { totals: counterTotals },
     );
     perm.attachedTo = target.attachedTo ?? null;
     if (target.bestowed === true && perm.attachedTo !== null) perm.bestowed = true;
@@ -1520,7 +1587,14 @@ export function* moveObject(
         });
         emit(ctx, 'grantKeyword', { source: 'Riot', target: perm.name, keyword: 'haste' });
       } else {
-        const count = counterAmountAfterReplacements(ctx, perm, '+1/+1', 1);
+        const count = yield* chooseCounterReplacementOrder(
+          ctx,
+          perm.controllerId,
+          perm.name,
+          '+1/+1',
+          1,
+          counterReplacementsFor(ctx, perm, '+1/+1'),
+        );
         perm.counters['+1/+1'] = (perm.counters['+1/+1'] ?? 0) + count;
         emit(ctx, 'putCounter', { target: perm.name, counter: '+1/+1', count });
       }
@@ -1593,11 +1667,13 @@ export function* moveObject(
           const counter = copiedTypes.includes('Planeswalker')
             ? config.addCounterByType.planeswalkerCounter
             : config.addCounterByType.creatureCounter;
-          const count = counterAmountAfterReplacements(
+          const count = yield* chooseCounterReplacementOrder(
             ctx,
-            perm,
+            perm.controllerId,
+            perm.name,
             counter,
             config.addCounterByType.count,
+            counterReplacementsFor(ctx, perm, counter),
           );
           setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
         }
@@ -2105,30 +2181,26 @@ export function createToken(
   queueEvent = true,
   queueEntersEvent = true,
   entersTapped = false,
+  /** The CR 616.1 order its controller chose (`chooseTokenReplacementOrder`); else the default. */
+  order?: readonly string[],
 ): EnginePermanent {
   if (applyTokenReplacements) {
-    const multiplier = tokenCreationMultiplierFor(ctx, controllerId);
-    const created: EnginePermanent[] = [];
-    // The caller asked for `spec`: hand back one of those, not a Clue a replacement added.
-    let first: EnginePermanent | undefined;
-    for (const plan of clueFoodTreasurePlan(ctx, spec, multiplier, controllerId))
-      for (let i = 0; i < plan.count; i++) {
-        // "Create a tapped Food" is an instruction of the creation event the replacement modifies
-        // (CR 614.1), so every token it creates instead enters tapped (Academy Manufactor).
-        const token = createToken(ctx, plan.spec, controllerId, false, false, false, entersTapped);
-        created.push(token);
-        if (plan.named) first ??= token;
-      }
+    // The caller asked for `spec`: hand back one of those, not a token a replacement added.
+    const { created, named } = createPlannedTokens(
+      ctx,
+      planTokenCreation(ctx, spec, 1, controllerId, order),
+      controllerId,
+      entersTapped,
+    );
     // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
     // enter simultaneously with the rest and every observer sees one event.
-    const entered = [...created];
-    applyTokenCreationReplacements(ctx, spec, controllerId, entered);
-    queueTokenCreatedEvent(ctx, entered);
+    queueTokenCreatedEvent(ctx, created);
     queueTriggersForEvent(
       ctx,
       'enters',
-      entered.map((permanent) => ({ permanent })),
+      created.map((permanent) => ({ permanent })),
     );
+    const first = named[0];
     if (first === undefined) throw new Error('engine bug: token multiplier created no token');
     return first;
   }
@@ -2190,55 +2262,300 @@ export function createToken(
   emit(ctx, 'tokenCreated', { name: spec.name, controller: controllerId, cardId: perm.cardId });
   debug(ctx, 'zoneChange', `token created: ${spec.name} under ${controllerId}`);
   if (queueEntersEvent) queueTriggersForObject(ctx, 'enters', perm);
-  if (applyTokenReplacements) applyTokenCreationReplacements(ctx, spec, controllerId);
   return perm;
 }
 
 /**
- * "If one or more <kind> tokens would be created under your control, those tokens plus an
- * additional <token> are created instead" — Queen Allenal of Ruadach, Stridehangar Automaton.
- *
- * Applied once per token-creation EVENT, not once per token (CR 614.1c/616.1): the printed
- * trigger condition is "one or more", so creating three Soldiers in one resolution adds one
- * Soldier, not three. That is why this is a separate function rather than a tail on
- * `createToken` — `createTokens` runs it once for a whole batch. The extra tokens are themselves
- * created with replacements OFF, so one replacement can never feed another.
+ * One replacement that modifies a token-creation event under its controller (CR 614.1a):
+ * "twice that many" (Doubling Season, Parallel Lives) or "those tokens plus an additional
+ * <token>" (Queen Allenal of Ruadach for creature tokens, Stridehangar Automaton for artifact
+ * tokens). `id` is unique per source instance, so two Stridehangars are two replacements.
+ */
+export type TokenReplacement = { id: string; sourceCardId: string } & (
+  | { kind: 'multiply'; multiplier: number }
+  | { kind: 'add'; extra: TokenSpec; requires: 'Creature' | 'Artifact' }
+);
+
+/** The tokens of one creation event after its replacements, grouped by spec. */
+export interface TokenGroup {
+  spec: TokenSpec;
+  count: number;
+  /** The kind the creating effect named, rather than one a replacement made instead or added. */
+  named: boolean;
+  /** An additional token a "those tokens plus" replacement added. */
+  added?: true;
+}
+
+export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): TokenReplacement[] {
+  const replacements: TokenReplacement[] = [];
+  const perCard = new Map<string, number>();
+  const nextId = (cardId: string): string => {
+    const n = perCard.get(cardId) ?? 0;
+    perCard.set(cardId, n + 1);
+    return `${cardId}:${n}`;
+  };
+  for (const entry of gatherRuleStatics(ctx)) {
+    if (entry.controllerId !== controllerId) continue;
+    if (entry.static.kind === 'tokenCountMultiplier')
+      replacements.push({
+        id: nextId(entry.sourceCardId),
+        sourceCardId: entry.sourceCardId,
+        kind: 'multiply',
+        multiplier: entry.static.multiplier,
+      });
+    else if (entry.static.kind === 'artifactTokenCreatesThopter')
+      replacements.push({
+        id: nextId(entry.sourceCardId),
+        sourceCardId: entry.sourceCardId,
+        kind: 'add',
+        extra: THOPTER_1_1_FLYING,
+        requires: 'Artifact',
+      });
+  }
+  for (const candidate of ctx.state.battlefield) {
+    if (candidate.controllerId !== controllerId) continue;
+    const extra = ctx.defs.get(candidate.oracleId)?.tokenCreationReplacement;
+    if (extra !== undefined)
+      replacements.push({
+        id: nextId(candidate.cardId),
+        sourceCardId: candidate.cardId,
+        kind: 'add',
+        extra,
+        requires: 'Creature',
+      });
+  }
+  return replacements;
+}
+
+function tokenReplacementApplies(groups: readonly TokenGroup[], replacement: TokenReplacement) {
+  if (replacement.kind === 'multiply') return groups.some((group) => group.count > 0);
+  return groups.some((group) => group.count > 0 && group.spec.types.includes(replacement.requires));
+}
+
+function applyTokenReplacement(
+  groups: readonly TokenGroup[],
+  replacement: TokenReplacement,
+): TokenGroup[] {
+  return replacement.kind === 'multiply'
+    ? groups.map((group) => ({ ...group, count: group.count * replacement.multiplier }))
+    : [...groups, { spec: replacement.extra, count: 1, named: false, added: true }];
+}
+
+/**
+ * The order applied where the controller is not asked: additions before doublers, the most
+ * tokens (what a player picks in practice). `chooseTokenReplacementOrder` asks instead.
+ */
+function defaultTokenReplacement(applicable: readonly TokenReplacement[]): TokenReplacement {
+  return applicable.find((replacement) => replacement.kind === 'add') ?? applicable[0]!;
+}
+
+/**
+ * Apply the replacements to one creation event of `count` `spec` tokens (CR 616.1): each applies
+ * once (616.1f), and one that did not apply yet is checked again after each, so a Thopter added
+ * for an artifact token lets Queen Allenal add a Soldier. `pick` chooses among those that apply.
+ */
+function replaceTokenEvent(
+  spec: TokenSpec,
+  count: number,
+  replacements: readonly TokenReplacement[],
+  pick: (
+    applicable: readonly TokenReplacement[],
+    groups: readonly TokenGroup[],
+  ) => TokenReplacement,
+): TokenGroup[] {
+  let groups: TokenGroup[] = [{ spec, count, named: true }];
+  let pending = [...replacements];
+  for (;;) {
+    const applicable = pending.filter((replacement) =>
+      tokenReplacementApplies(groups, replacement),
+    );
+    if (applicable.length === 0) return groups;
+    const next = applicable.length === 1 ? applicable[0]! : pick(applicable, groups);
+    groups = applyTokenReplacement(groups, next);
+    pending = pending.filter((replacement) => replacement !== next);
+  }
+}
+
+/** A tally of an outcome, to tell orders apart: how many tokens of each spec. */
+function tokenOutcomeKey(groups: readonly TokenGroup[]): string {
+  const tally = new Map<string, number>();
+  for (const group of groups)
+    tally.set(group.spec.name, (tally.get(group.spec.name) ?? 0) + group.count);
+  return [...tally]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, n]) => `${name}:${n}`)
+    .join(',');
+}
+
+/**
+ * The tokens `controllerId` creates when an effect would create `count` `spec` tokens, after
+ * every replacement: `order` is the order its controller chose (replacement ids); absent, the
+ * default order. Academy Manufactor applies last; it commutes with every other replacement here.
+ */
+export function planTokenCreation(
+  ctx: GameContext,
+  spec: TokenSpec,
+  count: number,
+  controllerId: PlayerId,
+  order?: readonly string[],
+): TokenGroup[] {
+  if (count <= 0) return [];
+  // Reads only: one layer digest serves the replacement scan and the Manufactor scan.
+  return withReadScope(ctx, () => planTokenCreationIn(ctx, spec, count, controllerId, order));
+}
+
+function planTokenCreationIn(
+  ctx: GameContext,
+  spec: TokenSpec,
+  count: number,
+  controllerId: PlayerId,
+  order?: readonly string[],
+): TokenGroup[] {
+  const groups = replaceTokenEvent(
+    spec,
+    count,
+    tokenReplacementsFor(ctx, controllerId),
+    (applicable) => {
+      for (const id of order ?? []) {
+        const chosen = applicable.find((replacement) => replacement.id === id);
+        if (chosen !== undefined) return chosen;
+      }
+      return defaultTokenReplacement(applicable);
+    },
+  );
+  return groups.flatMap((group) =>
+    clueFoodTreasurePlan(ctx, group.spec, group.count, controllerId).map((plan) => ({
+      spec: plan.spec,
+      count: plan.count,
+      named: group.named && plan.named,
+      ...(group.added === true ? { added: true as const } : {}),
+    })),
+  );
+}
+
+/**
+ * Ask `controllerId` the CR 616.1 order of the replacements to creating `count` `spec` tokens,
+ * one choice at a time, only while the order changes what is created. Returns the chosen ids for
+ * `planTokenCreation` (an empty list when nothing was asked).
+ */
+export function* chooseTokenReplacementOrder(
+  ctx: GameContext,
+  spec: TokenSpec,
+  count: number,
+  controllerId: PlayerId,
+): GameGen<string[]> {
+  const chosen: string[] = [];
+  if (count <= 0) return chosen;
+  const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId));
+  if (!all.some((r) => r.kind === 'add') || !all.some((r) => r.kind === 'multiply')) return chosen;
+  const outcomeAfter = (groups: readonly TokenGroup[], first: TokenReplacement): string => {
+    const rest = all.filter((r) => r !== first && !chosen.includes(r.id));
+    let next = applyTokenReplacement(groups, first);
+    let pending = rest;
+    for (;;) {
+      const applicable = pending.filter((r) => tokenReplacementApplies(next, r));
+      if (applicable.length === 0) return tokenOutcomeKey(next);
+      const pick = defaultTokenReplacement(applicable);
+      next = applyTokenReplacement(next, pick);
+      pending = pending.filter((r) => r !== pick);
+    }
+  };
+  const asked: TokenReplacement[] = [];
+  const picker = function* (
+    applicable: readonly TokenReplacement[],
+    groups: readonly TokenGroup[],
+  ): GameGen<TokenReplacement> {
+    const outcomes = new Set(applicable.map((first) => outcomeAfter(groups, first)));
+    if (outcomes.size <= 1) return applicable[0]!;
+    const outcome = yield {
+      decisionType: 'general',
+      player: controllerId,
+      prompt: `Choose which effect applies first to creating ${count} ${spec.name} token${count === 1 ? '' : 's'}`,
+      options: applicable.map((replacement) => {
+        const source = ctx.state.battlefield.find(
+          (perm) => perm.cardId === replacement.sourceCardId,
+        );
+        const name = source?.name ?? replacement.sourceCardId;
+        const description =
+          replacement.kind === 'multiply'
+            ? `${name}: ${replacement.multiplier === 2 ? 'twice' : `${replacement.multiplier} times`} that many tokens`
+            : `${name}: those tokens plus a ${replacement.extra.name} token`;
+        return plainOption({ type: 'tokenReplacement', description, verb: description });
+      }),
+    };
+    const pick = optionAt(applicable, outcome, 'chooseTokenReplacementOrder');
+    asked.push(pick);
+    return pick;
+  };
+  let groups: TokenGroup[] = [{ spec, count, named: true }];
+  let pending = [...all];
+  for (;;) {
+    const applicable = pending.filter((r) => tokenReplacementApplies(groups, r));
+    if (applicable.length === 0) break;
+    const next = applicable.length === 1 ? applicable[0]! : yield* picker(applicable, groups);
+    chosen.push(next.id);
+    groups = applyTokenReplacement(groups, next);
+    pending = pending.filter((r) => r !== next);
+  }
+  return asked.length === 0 ? [] : chosen;
+}
+
+/**
+ * Create every token of a planned creation event, without replacements and without events (the
+ * caller queues one event for all of them). Everything the creating effect specified ("tapped")
+ * applies to a replacement's extra tokens too (Stridehangar Automaton and Doubling Season
+ * rulings). Returns all of them, and those of the kind the effect named.
+ */
+function createPlannedTokens(
+  ctx: GameContext,
+  groups: readonly TokenGroup[],
+  controllerId: PlayerId,
+  entersTapped: boolean,
+): { created: EnginePermanent[]; named: EnginePermanent[]; effects: EnginePermanent[] } {
+  const created: EnginePermanent[] = [];
+  const named: EnginePermanent[] = [];
+  const effects: EnginePermanent[] = [];
+  for (const group of groups)
+    for (let i = 0; i < group.count; i++) {
+      const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
+      created.push(token);
+      if (group.named) named.push(token);
+      if (group.added !== true) effects.push(token);
+    }
+  return { created, named, effects };
+}
+
+/**
+ * Add the extra tokens of the "those tokens plus an additional <token>" replacements (Queen
+ * Allenal, Stridehangar Automaton) to a creation event whose doublers the caller already applied
+ * itself. Only the few creation paths that build their own tokens use this; they apply doublers
+ * first. Each replacement source adds its own token (CR 616.1f), and the extras enter tapped
+ * when the others did.
  */
 export function applyTokenCreationReplacements(
   ctx: GameContext,
   spec: TokenSpec,
   controllerId: PlayerId,
   deferredEvents?: EnginePermanent[],
+  entersTapped = false,
 ): void {
-  const createAdditional = (additional: TokenSpec): void => {
+  let groups: TokenGroup[] = [{ spec, count: 1, named: true }];
+  for (const replacement of tokenReplacementsFor(ctx, controllerId)) {
+    if (replacement.kind !== 'add' || !tokenReplacementApplies(groups, replacement)) continue;
+    groups = applyTokenReplacement(groups, replacement);
+  }
+  for (const group of groups) {
+    if (group.named) continue;
     const token = createToken(
       ctx,
-      additional,
+      group.spec,
       controllerId,
       false,
       deferredEvents === undefined,
       deferredEvents === undefined,
+      entersTapped,
     );
     deferredEvents?.push(token);
-  };
-  if (spec.types.includes('Creature')) {
-    const replacements = ctx.state.battlefield
-      .filter((candidate) => candidate.controllerId === controllerId)
-      .flatMap((candidate) => {
-        const def = ctx.defs.get(candidate.oracleId);
-        return def?.tokenCreationReplacement === undefined ? [] : [def.tokenCreationReplacement];
-      });
-    for (const replacement of replacements) createAdditional(replacement);
-  }
-  if (
-    spec.types.includes('Artifact') &&
-    ctx.state.battlefield.some((candidate) => {
-      if (candidate.controllerId !== controllerId) return false;
-      const def = ctx.defs.get(candidate.oracleId);
-      return def?.ruleStatics.some((rs) => rs.kind === 'artifactTokenCreatesThopter') ?? false;
-    })
-  ) {
-    createAdditional(THOPTER_1_1_FLYING);
   }
 }
 
@@ -2336,29 +2653,41 @@ export function createTokens(
   entersTapped = false,
   /** `count` already includes the doublers' extra tokens (the caller applied them). */
   countIncludesMultiplier = false,
+  /** The CR 616.1 order its controller chose (`chooseTokenReplacementOrder`); else the default. */
+  order?: readonly string[],
 ): EnginePermanent[] {
-  const created: EnginePermanent[] = [];
-  const multiplier = countIncludesMultiplier ? 1 : tokenCreationMultiplierFor(ctx, controllerId);
-  for (const plan of clueFoodTreasurePlan(ctx, spec, count * multiplier, controllerId))
-    for (let i = 0; i < plan.count; i++)
-      created.push(
-        // Every token of the modified creation event enters tapped, not only the one named.
-        createToken(ctx, plan.spec, controllerId, false, false, false, entersTapped),
-      );
+  if (count <= 0) return [];
+  let created: EnginePermanent[];
+  let effects: EnginePermanent[];
+  if (countIncludesMultiplier) {
+    ({ created, effects } = createPlannedTokens(
+      ctx,
+      clueFoodTreasurePlan(ctx, spec, count, controllerId),
+      controllerId,
+      entersTapped,
+    ));
+    applyTokenCreationReplacements(ctx, spec, controllerId, created, entersTapped);
+  } else {
+    ({ created, effects } = createPlannedTokens(
+      ctx,
+      planTokenCreation(ctx, spec, count, controllerId, order),
+      controllerId,
+      entersTapped,
+    ));
+  }
   if (created.length > 0) {
     // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
     // enter simultaneously with the rest and every observer sees one event. The return value
-    // stays the tokens the effect named; callers find the extras on the battlefield.
-    const entered = [...created];
-    applyTokenCreationReplacements(ctx, spec, controllerId, entered);
-    queueTokenCreatedEvent(ctx, entered);
+    // stays the tokens the effect made (doubled, or made instead); callers find the additional
+    // tokens on the battlefield.
+    queueTokenCreatedEvent(ctx, created);
     queueTriggersForEvent(
       ctx,
       'enters',
-      entered.map((permanent) => ({ permanent })),
+      created.map((permanent) => ({ permanent })),
     );
   }
-  return created;
+  return effects;
 }
 
 /** Multiple players create tokens simultaneously (CR 101.4), with ownership per creator. */
@@ -2372,16 +2701,10 @@ export function createTokensForPlayers(
   // token-created observation, including additional tokens from the existing replacements.
   const plans = [...new Set(creators)]
     .filter((id) => ctx.state.players.some((player) => player.id === id && !player.hasLost))
-    .map((id) => ({ id, count: count * tokenCreationMultiplierFor(ctx, id) }));
+    .map((id) => ({ id, groups: planTokenCreation(ctx, spec, count, id) }));
   const created: EnginePermanent[] = [];
-  for (const plan of plans) {
-    for (const kind of clueFoodTreasurePlan(ctx, spec, plan.count, plan.id))
-      for (let index = 0; index < kind.count; index++)
-        created.push(createToken(ctx, kind.spec, plan.id, false, false, false));
-  }
-  for (const plan of plans) {
-    if (plan.count > 0) applyTokenCreationReplacements(ctx, spec, plan.id, created);
-  }
+  for (const plan of plans)
+    created.push(...createPlannedTokens(ctx, plan.groups, plan.id, false).created);
   queueTokenCreatedEvent(ctx, created);
   queueTriggersForEvent(
     ctx,

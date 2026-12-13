@@ -74,7 +74,8 @@ describe('independent multiplayer token creation contracts', () => {
     registerCustomDef(ctx, { ...interpretCard(card), tokenCreationReplacement: SOLDIER_1_1 });
     spawn(ctx, 'P3', card);
     const tokens = cast(ctx, 2);
-    expect(tokens.map((p) => p.controllerId)).toEqual(['P2', 'P2', 'P3', 'P3', 'P4', 'P4', 'P3']);
+    // P3's additional Soldier is created with P3's own tokens, all in the one event.
+    expect(tokens.map((p) => p.controllerId)).toEqual(['P2', 'P2', 'P3', 'P3', 'P3', 'P4', 'P4']);
   });
   it.each([0, 1, 2])(
     'multiplayer-token-count-%i — each living opponent creates the requested number through a normal cast',

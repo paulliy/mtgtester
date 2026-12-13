@@ -15,6 +15,7 @@ import {
   atResolutionDepth,
   createTokens,
   makePermanent,
+  chooseEnteringCounterTotals,
   moveObject,
   paysEntersUnlessDiscard,
   queueTriggersForObject,
@@ -406,7 +407,16 @@ function* putPermanentSpellCopyOntoBattlefield(
   // Its own entry replacements apply as it would enter (Mox Diamond's discard, CR 614.1c). Put
   // anywhere else instead, a copy of a spell ceases to exist (CR 707.10a).
   if (!(yield* paysEntersUnlessDiscard(ctx, entering, spell.controllerId))) return;
-  const perm = makePermanent(ctx, entering, spell.controllerId);
+  const counterTotals = yield* chooseEnteringCounterTotals(ctx, entering, spell.controllerId);
+  const perm = makePermanent(
+    ctx,
+    entering,
+    spell.controllerId,
+    undefined,
+    false,
+    {},
+    counterTotals === undefined ? undefined : { totals: counterTotals },
+  );
   if (def.subtypes.includes('Aura')) perm.attachedTo = spell.targets[0] ?? null;
   // A copy of a bestowed Aura spell is one too (CR 702.103c), and becomes a bestowed Aura.
   if (spell.alternativeCastKind === 'bestow') {
