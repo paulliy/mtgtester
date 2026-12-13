@@ -8732,19 +8732,18 @@
     "1f9efad1-9f51-47aa-a5a7-9c8103435a01": {
       "name": "Hypnotic Sprite // Mesmeric Glare",
       "oracleSha256": "7e2a0716669c18aa4a333053d947377e29279e27ac99cba374b396b5d9016ebc",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Counter target spell with mana value 3 or less. (Then exile this card. You may cast the creature later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Mesmeric Glare: unrecognized rules text: \"Counter target spell with mana value 3 or less.\""
+            "adventure face: counter target spell filtered manaValueAtMost 3 (read from the spell on the stack)"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch18.test.ts::batch18-parse"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Mesmeric Glare: unrecognized rules text: \"Counter target spell with mana value 3 or less.\""
+      "gameplayAiScenarioIds": []
     },
     "22d82f4c-2896-477e-8d20-8fe43acd4ba2": {
       "name": "Picklock Prankster // Free the Fae",
