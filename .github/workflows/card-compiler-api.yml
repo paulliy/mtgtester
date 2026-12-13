@@ -91,6 +91,8 @@ jobs:
           run check "$T"
           run report "$T"
           echo "wall clock: $(( $(date +%s) - start ))s" | tee -a "$T/api-run.log"
+      # Only the trial is committed. `report` also lists refusals in the primitive backlog;
+      # whether they belong there is decided by hand, with the hill-climb refusal metric.
       - name: Commit the results to the branch
         if: always()
         shell: bash
@@ -99,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "$T" docs/plans packages/server/fixtures || true
+          git add -A "$T"
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "Card compiler API run: $T"
           for attempt in 1 2 3; do
