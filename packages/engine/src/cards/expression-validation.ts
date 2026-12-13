@@ -397,6 +397,7 @@ const effectExpressions = {
   returnCardFromGraveyardToHand: { filter: selector },
   pumpUntilEot: { power: numericExpression, toughness: numericExpression },
   grantKeywordUntilEot: {},
+  addSubtypesUntilEot: { subtypes: arrayOf(text) },
   cantBeBlockedUntilEot: {},
   creaturesCantBeBlockedThisTurn: {},
   chooseOne: {},

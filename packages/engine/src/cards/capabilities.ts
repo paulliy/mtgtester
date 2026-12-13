@@ -1006,6 +1006,7 @@ const families = {
       returnCardFromGraveyardToHand: true,
       pumpUntilEot: true,
       grantKeywordUntilEot: true,
+      addSubtypesUntilEot: true,
       cantBeBlockedUntilEot: true,
       creaturesCantBeBlockedThisTurn: true,
       chooseOne: true,

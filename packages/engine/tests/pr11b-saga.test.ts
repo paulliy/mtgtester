@@ -9,7 +9,7 @@ import { computeCharacteristics } from '../src/effects/continuous';
 import { addSagaLoreCounters } from '../src/effects/resolve';
 import { moveObject } from '../src/state/objects';
 import type { EnginePermanent, GameContext } from '../src/state/types';
-import { bear, conjure, oracle, pump, spawn } from './fixtures';
+import { bear, conjure, oracle, pump, pumpStrict, spawn } from './fixtures';
 import {
   activate,
   anyMana,
@@ -46,7 +46,7 @@ const lore = (saga: EnginePermanent): number => saga.counters['lore'] ?? 0;
 
 /** The lore counter of P1's precombat main phase (CR 714.3b), its chapter left on the stack. */
 function nextChapter(ctx: GameContext): void {
-  pump(addSagaLoreCounters(ctx, 'P1'));
+  pumpStrict(addSagaLoreCounters(ctx, 'P1'));
   checkpoint(ctx);
 }
 

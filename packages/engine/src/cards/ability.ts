@@ -713,6 +713,12 @@ export type Effect =
   | { op: 'returnCardFromGraveyardToHand'; filter: Selector }
   | { op: 'pumpUntilEot'; target: EffectRef; power: Value | number; toughness: Value | number }
   | { op: 'grantKeywordUntilEot'; target: EffectRef; keyword: KeywordAbility }
+  /**
+   * "Until end of turn, Sarkhan becomes a Dragon in addition to its other types" (Sarkhan, Dragon
+   * Ascendant): a layer-4 subtype grant on one permanent, tied to that object (CR 400.7), with
+   * its power, toughness and other types untouched.
+   */
+  | { op: 'addSubtypesUntilEot'; target: EffectRef; subtypes: string[] }
   /** Target creature cannot be blocked this turn. */
   | { op: 'cantBeBlockedUntilEot'; target: EffectRef }
   /** "Creatures can't be blocked this turn" — every creature, including later arrivals. */

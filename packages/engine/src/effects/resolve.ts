@@ -2836,6 +2836,23 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'addSubtypesUntilEot': {
+        const t = ref(effect.target);
+        if (t === null) break;
+        const perm = findPermanent(ctx, t);
+        if (perm === undefined) break;
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: `${perm.name} becomes ${effect.subtypes.join(' ')} in addition to its other types until end of turn`,
+          targetCardIds: [perm.cardId],
+          targetObjectIds: [perm.id],
+          kind: 'addTypes',
+          addSubtypes: [...effect.subtypes],
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        break;
+      }
       case 'pumpEachUntilEot': {
         const except =
           effect.exceptTriggerObject === true

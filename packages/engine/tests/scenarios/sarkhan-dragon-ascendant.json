@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "card": "Sarkhan, Dragon Ascendant",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{4}{R}{R}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sarkhan-dragon-ascendant-behold-by-revealing",
+      "title": "Sarkhan, Dragon Ascendant: behold a Dragon by revealing one from your hand, and get a Treasure",
+      "clauses": [1],
+      "instructions": ["Cast Sarkhan. When it enters, reveal Scenario Drake from your hand."],
+      "expectedOutcome": "You get one Treasure, and Scenario Drake stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Sarkhan, Dragon Ascendant", "Scenario Drake"],
+          "battlefield": ["Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sarkhan, Dragon Ascendant/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/use this ability/",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "prompt": "/behold a Dragon/",
+          "choose": "/^Reveal/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Treasure",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Drake"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-dragon-ascendant-decline-behold",
+      "title": "Sarkhan, Dragon Ascendant: decline to reveal and control no Dragon, so no Treasure",
+      "clauses": [1],
+      "instructions": ["Cast Sarkhan. When it enters, don't reveal Scenario Drake."],
+      "expectedOutcome": "No Treasure is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Sarkhan, Dragon Ascendant", "Scenario Drake"],
+          "battlefield": ["Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sarkhan, Dragon Ascendant/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/use this ability/",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "prompt": "/behold a Dragon/",
+          "choose": "/^Don't reveal/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Treasure",
+            "count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkhan-dragon-ascendant-dragon-enters",
+      "title": "Sarkhan, Dragon Ascendant: a Dragon you control enters, so Sarkhan gets a counter and becomes a flying Dragon",
+      "clauses": [2],
+      "instructions": ["With Sarkhan on the battlefield, cast Scenario Drake."],
+      "expectedOutcome": "Sarkhan gets a +1/+1 counter (3/3) and has flying until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Drake"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Sarkhan, Dragon Ascendant"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Drake/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Sarkhan, Dragon Ascendant",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Sarkhan, Dragon Ascendant",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Sarkhan, Dragon Ascendant",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

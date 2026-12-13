@@ -3010,7 +3010,7 @@
         }
       },
       {
-        "description": "Dragon ETB counter",
+        "description": "Dragon ETB: counter, becomes a flying Dragon until end of turn",
         "effects": [
           {
             "count": 1,
@@ -3019,6 +3019,18 @@
             "selector": {
               "kind": "self"
             }
+          },
+          {
+            "op": "addSubtypesUntilEot",
+            "subtypes": [
+              "Dragon"
+            ],
+            "target": "source"
+          },
+          {
+            "keyword": "flying",
+            "op": "grantKeywordUntilEot",
+            "target": "source"
           }
         ],
         "kind": "triggered",

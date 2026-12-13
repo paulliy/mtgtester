@@ -10,6 +10,7 @@ import { constant } from '../src/cards/value';
 import { TREASURE } from '../src/cards/tokens';
 import { executeAbility, payAbilityCosts, permanentSource } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
+import { computeCharacteristics } from '../src/effects/continuous';
 import { createToken, createTokens, moveObject } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
 import { bear, conjure, copies, forest, gameConfig, oracle, pick, pump, spawn } from './fixtures';
@@ -118,6 +119,7 @@ describe('counter replacement order (CR 616.1, Hardened Scales ruling)', () => {
     const { decisions } = pump(
       executeAbility(ctx, permanentSource(target), putOneCounter, []),
       (decision) => pick(decision, 'Hardened Scales'),
+      { strict: true },
     );
     expect(decisions.map((decision) => decision.player)).toEqual(['P1']);
     expect(target.counters['+1/+1']).toBe(4);
@@ -128,8 +130,10 @@ describe('counter replacement order (CR 616.1, Hardened Scales ruling)', () => {
     spawn(ctx, 'P1', hardenedScales());
     spawn(ctx, 'P1', doublingSeason());
     const target = spawn(ctx, 'P1', bear());
-    pump(executeAbility(ctx, permanentSource(target), putOneCounter, []), (decision) =>
-      pick(decision, 'Doubling Season'),
+    pump(
+      executeAbility(ctx, permanentSource(target), putOneCounter, []),
+      (decision) => pick(decision, 'Doubling Season'),
+      { strict: true },
     );
     expect(target.counters['+1/+1']).toBe(3);
   });
@@ -139,7 +143,11 @@ describe('counter replacement order (CR 616.1, Hardened Scales ruling)', () => {
     spawn(ctx, 'P1', doublingSeason());
     spawn(ctx, 'P1', doublingSeason());
     const target = spawn(ctx, 'P1', bear());
-    const { decisions } = pump(executeAbility(ctx, permanentSource(target), putOneCounter, []));
+    const { decisions } = pump(
+      executeAbility(ctx, permanentSource(target), putOneCounter, []),
+      undefined,
+      { strict: true },
+    );
     expect(decisions).toHaveLength(0);
     expect(target.counters['+1/+1']).toBe(4);
   });
@@ -161,8 +169,10 @@ describe('counter replacement order (CR 616.1, Hardened Scales ruling)', () => {
       }),
       'hand',
     );
-    const { decisions } = pump(moveObject(ctx, hydra, { zone: 'battlefield' }), (decision) =>
-      pick(decision, 'Doubling Season'),
+    const { decisions } = pump(
+      moveObject(ctx, hydra, { zone: 'battlefield' }),
+      (decision) => pick(decision, 'Doubling Season'),
+      { strict: true },
     );
     expect(
       decisions.some((decision) => /Choose which effect applies first/.test(decision.prompt)),
@@ -188,7 +198,9 @@ describe('counter replacement order (CR 616.1, Hardened Scales ruling)', () => {
     );
     expect(walker.counters['loyalty']).toBe(6);
     const player = ctx.state.players.find((candidate) => candidate.id === 'P1')!;
-    pump(payAbilityCosts(ctx, player, walker, [{ kind: 'loyalty', delta: 1 }], 'tap'));
+    pump(payAbilityCosts(ctx, player, walker, [{ kind: 'loyalty', delta: 1 }], 'tap'), undefined, {
+      strict: true,
+    });
     expect(walker.counters['loyalty']).toBe(7);
   });
 });
@@ -198,8 +210,10 @@ describe('token replacement order (CR 616.1, Stridehangar Automaton ruling)', ()
     const ctx = pod('stride-first');
     spawn(ctx, 'P1', doublingSeason());
     const source = spawn(ctx, 'P1', stridehangar());
-    pump(executeAbility(ctx, permanentSource(source), createOneTreasure, []), (decision) =>
-      pick(decision, 'Stridehangar Automaton'),
+    pump(
+      executeAbility(ctx, permanentSource(source), createOneTreasure, []),
+      (decision) => pick(decision, 'Stridehangar Automaton'),
+      { strict: true },
     );
     expect(named(ctx, 'Treasure')).toHaveLength(2);
     expect(named(ctx, 'Thopter')).toHaveLength(2);
@@ -209,8 +223,10 @@ describe('token replacement order (CR 616.1, Stridehangar Automaton ruling)', ()
     const ctx = pod('season-first-tokens');
     spawn(ctx, 'P1', doublingSeason());
     const source = spawn(ctx, 'P1', stridehangar());
-    pump(executeAbility(ctx, permanentSource(source), createOneTreasure, []), (decision) =>
-      pick(decision, 'Doubling Season'),
+    pump(
+      executeAbility(ctx, permanentSource(source), createOneTreasure, []),
+      (decision) => pick(decision, 'Doubling Season'),
+      { strict: true },
     );
     expect(named(ctx, 'Treasure')).toHaveLength(2);
     expect(named(ctx, 'Thopter')).toHaveLength(1);
@@ -258,7 +274,7 @@ describe('Sarkhan, Dragon Ascendant beholds a Dragon (CR 701.4a)', () => {
   it('makes no Treasure with no Dragon to behold', () => {
     const ctx = pod('sarkhan-none');
     const source = spawn(ctx, 'P1', sarkhan());
-    pump(executeAbility(ctx, permanentSource(source), etb(), []));
+    pump(executeAbility(ctx, permanentSource(source), etb(), []), undefined, { strict: true });
     expect(named(ctx, 'Treasure')).toHaveLength(0);
   });
 
@@ -266,7 +282,7 @@ describe('Sarkhan, Dragon Ascendant beholds a Dragon (CR 701.4a)', () => {
     const ctx = pod('sarkhan-control');
     const source = spawn(ctx, 'P1', sarkhan());
     spawn(ctx, 'P1', testDragon());
-    pump(executeAbility(ctx, permanentSource(source), etb(), []));
+    pump(executeAbility(ctx, permanentSource(source), etb(), []), undefined, { strict: true });
     expect(named(ctx, 'Treasure')).toHaveLength(1);
   });
 
@@ -274,18 +290,36 @@ describe('Sarkhan, Dragon Ascendant beholds a Dragon (CR 701.4a)', () => {
     const ctx = pod('sarkhan-reveal');
     const source = spawn(ctx, 'P1', sarkhan());
     conjure(ctx, 'P1', testDragon(), 'hand');
-    pump(executeAbility(ctx, permanentSource(source), etb(), []), (decision) =>
-      pick(decision, 'Reveal a Dragon card'),
+    pump(
+      executeAbility(ctx, permanentSource(source), etb(), []),
+      (decision) => pick(decision, 'Reveal a Dragon card'),
+      { strict: true },
     );
     expect(named(ctx, 'Treasure')).toHaveLength(1);
 
     const declined = pod('sarkhan-decline');
     const again = spawn(declined, 'P1', sarkhan());
     conjure(declined, 'P1', testDragon(), 'hand');
-    pump(executeAbility(declined, permanentSource(again), etb(), []), (decision) =>
-      pick(decision, "Don't reveal"),
+    pump(
+      executeAbility(declined, permanentSource(again), etb(), []),
+      (decision) => pick(decision, "Don't reveal"),
+      { strict: true },
     );
     expect(named(declined, 'Treasure')).toHaveLength(0);
+  });
+
+  it('a Dragon entering gives Sarkhan a counter, and makes it a flying Dragon until end of turn', () => {
+    const ctx = pod('sarkhan-dragon-enters');
+    const source = spawn(ctx, 'P1', sarkhan());
+    const dragonEnters = interpretCard(sarkhan()).triggers[1]!;
+    pump(executeAbility(ctx, permanentSource(source), dragonEnters, []), undefined, {
+      strict: true,
+    });
+    const chars = computeCharacteristics(ctx, source);
+    expect(source.counters['+1/+1']).toBe(1);
+    expect(chars.subtypes).toEqual(expect.arrayContaining(['Human', 'Druid', 'Dragon']));
+    expect(chars.keywords).toContain('flying');
+    expect([chars.power, chars.toughness]).toEqual([3, 3]);
   });
 });
 
@@ -311,9 +345,11 @@ describe('"exile until this leaves" follows the exiled object (CR 400.7, 610.3)'
       }),
     );
     const victim = spawn(ctx, 'P2', bear());
-    pump(executeAbility(ctx, permanentSource(source), exileUntil, [victim.id]));
+    pump(executeAbility(ctx, permanentSource(source), exileUntil, [victim.id]), undefined, {
+      strict: true,
+    });
     expect(ctx.state.exile.some((card) => card.cardId === victim.cardId)).toBe(true);
-    pump(moveObject(ctx, source, { zone: 'graveyard' }));
+    pump(moveObject(ctx, source, { zone: 'graveyard' }), undefined, { strict: true });
     expect(ctx.state.battlefield.some((perm) => perm.cardId === victim.cardId)).toBe(true);
   });
 
@@ -332,11 +368,15 @@ describe('"exile until this leaves" follows the exiled object (CR 400.7, 610.3)'
       }),
     );
     const victim = spawn(ctx, 'P2', bear());
-    pump(executeAbility(ctx, permanentSource(source), exileUntil, [victim.id]));
+    pump(executeAbility(ctx, permanentSource(source), exileUntil, [victim.id]), undefined, {
+      strict: true,
+    });
     const exiled = ctx.state.exile.find((card) => card.cardId === victim.cardId)!;
-    const inHand = pump(moveObject(ctx, exiled, { zone: 'hand' })).value!;
-    pump(moveObject(ctx, inHand, { zone: 'exile' }));
-    pump(moveObject(ctx, source, { zone: 'graveyard' }));
+    const inHand = pump(moveObject(ctx, exiled, { zone: 'hand' }), undefined, {
+      strict: true,
+    }).value!;
+    pump(moveObject(ctx, inHand, { zone: 'exile' }), undefined, { strict: true });
+    pump(moveObject(ctx, source, { zone: 'graveyard' }), undefined, { strict: true });
     expect(ctx.state.battlefield.some((perm) => perm.cardId === victim.cardId)).toBe(false);
     expect(ctx.state.exile.some((card) => card.cardId === victim.cardId)).toBe(true);
   });

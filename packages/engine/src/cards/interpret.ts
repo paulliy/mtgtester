@@ -3611,8 +3611,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         description: 'ETB behold a Dragon: Treasure',
       }),
       triggered(whenEnters(allOf(ofSubtype('Dragon'), YOURS)), {
-        effects: [{ op: 'putCountersEach', selector: SELF, counter: '+1/+1', count: 1 }],
-        description: 'Dragon ETB counter',
+        // "Put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in
+        // addition to its other types and gains flying."
+        effects: [
+          { op: 'putCountersEach', selector: SELF, counter: '+1/+1', count: 1 },
+          { op: 'addSubtypesUntilEot', target: 'source', subtypes: ['Dragon'] },
+          { op: 'grantKeywordUntilEot', target: 'source', keyword: 'flying' },
+        ],
+        description: 'Dragon ETB: counter, becomes a flying Dragon until end of turn',
       }),
     );
     reasons.length = 0;
