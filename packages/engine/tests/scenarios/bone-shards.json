@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Bone Shards",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Book",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bone-shards-sacrifice",
+      "title": "Bone Shards: sacrifice a creature as the additional cost, then destroy target creature",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Bone Shards choosing to sacrifice Scenario Wolf, targeting P2's Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Wolf is sacrificed and Scenario Bear is destroyed; Scenario Book stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Bone Shards", "Scenario Book"],
+          "battlefield": ["Swamp", "Scenario Wolf"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bone Shards \\(\\{B\\}\\) — sacrifice a creature/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Wolf", "Bone Shards"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Book"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bone-shards-discard",
+      "title": "Bone Shards: discarding a card instead leaves your creature alone",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Bone Shards choosing to discard Scenario Book, targeting P2's Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Book is discarded, Scenario Bear is destroyed, and your Scenario Wolf stays on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Bone Shards", "Scenario Book"],
+          "battlefield": ["Swamp", "Scenario Wolf"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bone Shards \\(\\{B\\}\\) — discard a card/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Book", "Bone Shards"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Wolf"]
+          }
+        }
+      ]
+    }
+  ]
+}

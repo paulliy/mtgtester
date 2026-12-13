@@ -25517,6 +25517,96 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a": {
+      "name": "Bone Shards",
+      "oracleSha256": "32236651e7211052e7c9d68763cb0fff7e69601627a9530f62d28c03d0f7a1b8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice a creature or discard a card.",
+          "implementation": [
+            "spellAdditionalCostChoices: sacrifice a creature, or discard a card; one cast option per choice (CR 601.2b), the chosen cost paid with the others (CR 601.2h)"
+          ],
+          "engineTestIds": [
+            "cards/bone-shards.test.ts::bone-shards-sacrifice",
+            "cards/bone-shards.test.ts::bone-shards-discard",
+            "batch18.test.ts::batch18-bone-shards",
+            "batch18.test.ts::batch18-choice-unpayable"
+          ],
+          "viewerScenarioIds": ["bone-shards-sacrifice", "bone-shards-discard"]
+        },
+        {
+          "oracleText": "Destroy target creature or planeswalker.",
+          "implementation": ["destroy target creature or planeswalker"],
+          "engineTestIds": [
+            "cards/bone-shards.test.ts::bone-shards-sacrifice",
+            "cards/bone-shards.test.ts::bone-shards-discard"
+          ],
+          "viewerScenarioIds": ["bone-shards-sacrifice", "bone-shards-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "119d719d-e965-45b4-9bc9-ac03211b10c2": {
+      "name": "Survival of the Fittest",
+      "oracleSha256": "8b5faf09cc59b4cf1e4fa24d8910ab627fb23f4664fdffbcbd8a8079bbccacc1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{G}, Discard a creature card: Search your library for a creature card, reveal that card, put it into your hand, then shuffle.",
+          "implementation": [
+            "activated: {G} and discardCard with a Creature selector (only creature cards in hand pay it); searchLibrary for a creature card to hand, reveal, shuffle"
+          ],
+          "engineTestIds": [
+            "cards/survival-of-the-fittest.test.ts::survival-tutors-creature",
+            "cards/survival-of-the-fittest.test.ts::survival-noncreature-cannot-pay",
+            "batch18.test.ts::batch18-survival-typed-discard"
+          ],
+          "viewerScenarioIds": ["survival-tutors-creature", "survival-noncreature-cannot-pay"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b17ea905-0696-4e58-b564-557e87236e27": {
+      "name": "Fumigate",
+      "oracleSha256": "b3bee43aa7dc2281f59aa027c20a9102fe85b99e9f4fdfc45fb2f938ff0e9216",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures. You gain 1 life for each creature destroyed this way.",
+          "implementation": [
+            "destroyEach creatures; gainLife destroyedThisWay (creatures the destroy put into a graveyard, as last known; an indestructible survivor is not counted)"
+          ],
+          "engineTestIds": [
+            "cards/fumigate.test.ts::fumigate-gains-per-creature",
+            "cards/fumigate.test.ts::fumigate-survivor-not-counted",
+            "batch18.test.ts::batch18-fumigate"
+          ],
+          "viewerScenarioIds": ["fumigate-gains-per-creature", "fumigate-survivor-not-counted"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b90bc464-a95a-42e4-9d9a-4b0882eb57ba": {
+      "name": "Didn't Say Please",
+      "oracleSha256": "299ab3050e1f81a754bf8563d3ab6e8a258ea2682110e34f0828ebb5166799fa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. Its controller mills three cards.",
+          "implementation": [
+            "counter target spell; millTargetPlayer 3 for controllerOf the countered spell, as last known when the resolution began (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/didnt-say-please.test.ts::didnt-say-please-opponent-mills",
+            "cards/didnt-say-please.test.ts::didnt-say-please-own-spell",
+            "batch18.test.ts::batch18-didnt-say-please"
+          ],
+          "viewerScenarioIds": ["didnt-say-please-opponent-mills", "didnt-say-please-own-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -175,6 +175,17 @@ describe('scaffoldCard', () => {
     });
   });
 
+  it('arranges one P2 permanent for a mass destroy, and counts it for "destroyed this way"', () => {
+    const { file, units } = scaffold('Fumigate');
+    expect(units[0]).toMatchObject({ part: 'spellAbility', status: 'scaffolded' });
+    const [scenario] = file.scenarios;
+    expect(scenario!.seats.P2!.battlefield).toEqual(['Scaffold Foe 1']);
+    expect(scenario!.expect).toContainEqual({
+      zone: { player: 'P2', zone: 'graveyard', has: ['Scaffold Foe 1'] },
+    });
+    expect(scenario!.expect).toContainEqual({ life: { player: 'P1', equals: 41 } });
+  });
+
   it('bottoms a scried card so the draw after it shows the scry happened', () => {
     const { file } = scaffoldPool('Opt');
     const [scenario] = file.scenarios;

@@ -127,6 +127,13 @@ export const ACTION_DATA_KEYS: Readonly<Record<string, ActionDataKeyInfo>> = {
     types: ['string'],
     consumers: ['presentation'],
   },
+  additionalCostLabel: {
+    meaning:
+      'The "<A> or <B>" additional cost this cast option pays ("sacrifice a creature"), as Oracle text.',
+    types: ['string'],
+    consumers: ['presentation'],
+    rare: true,
+  },
   targetReductionSlot: {
     meaning: 'Target slot whose chosen count reduces the cost (Killian-style).',
     types: ['number'],

@@ -110,5 +110,8 @@ export function xFamily(action: LegalAction): { key: string; x: number } | null 
     const mechanic = actionData(action, 'optionalMechanic');
     key += `|optional:${typeof mechanic === 'string' ? mechanic : ''}:${count}`;
   }
+  // Each "<A> or <B>" additional cost is its own family too.
+  const choice = actionData(action, 'additionalCostLabel');
+  if (typeof choice === 'string') key += `|cost:${choice}`;
   return { key, x };
 }

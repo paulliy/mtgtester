@@ -1619,6 +1619,13 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     ...(tax > 0 ? { commanderTax: tax } : {}),
                     ...(xSymbols > 0 || announcesAdditionalX ? { x } : {}),
                     ...(modeLabel !== undefined ? { modeLabel } : {}),
+                    ...(variant.additionalCostChoice !== undefined
+                      ? {
+                          additionalCostLabel:
+                            castingDef.spellAdditionalCostChoices?.[variant.additionalCostChoice]
+                              ?.description,
+                        }
+                      : {}),
                     ...(optionalCostCount > 0
                       ? { optionalCostCount, optionalMechanic: optional?.mechanic }
                       : {}),

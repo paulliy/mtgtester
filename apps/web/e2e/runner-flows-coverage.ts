@@ -23,7 +23,8 @@ type Helpers = {
  * subjects, land mana riders, "that many" counters, "you win the game", counters on the
  * enchanted creature, "that player sacrifices" at each upkeep, "deals damage" triggers, damage to an
  * opponent of an Aura's controller, predefined tokens, an extra turn that ends in a loss, the Pact
- * upkeep payment, and doubling a life total).
+ * upkeep payment, doubling a life total, an either-or additional cost, a "discard a creature card"
+ * activation cost, "for each creature destroyed this way", and a countered spell's controller).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -1723,6 +1724,80 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castAtSeat(page, 'Beacon of Immortality', 'P2');
       await passStackUntil(page, life(page, 'P2').filter({ hasText: '30' }));
       await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'bone-shards-sacrifice': async (page) => {
+      await startCastMode(page, 'Bone Shards', /sacrifice a creature/);
+      const victim = permanent(page, 'P2', 'Scenario Bear').first();
+      await expect(victim).toHaveClass(/targetable|actionable/);
+      await victim.click();
+      await confirmButton(page).click();
+      await passStackUntil(page, logLine(page, /Bone Shards[^]*resolves/));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Wolf')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Book')).toHaveCount(1);
+    },
+    'bone-shards-discard': async (page) => {
+      await startCastMode(page, 'Bone Shards', /discard a card/);
+      const victim = permanent(page, 'P2', 'Scenario Bear').first();
+      await expect(victim).toHaveClass(/targetable|actionable/);
+      await victim.click();
+      await confirmButton(page).click();
+      // The discard is chosen as the cost is paid: Scenario Book is the only other card.
+      const book = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: /Scenario Book/ })
+        .first()
+        .or(hand(page, 'Scenario Book').and(page.locator('.actionable, .targetable')));
+      if (await visibleSoon(book)) {
+        await book.click();
+        const confirm = confirmButton(page);
+        if (await visibleSoon(confirm)) await confirm.click();
+      }
+      await passStackUntil(page, logLine(page, /Bone Shards[^]*resolves/));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Book')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Wolf')).toHaveCount(1);
+    },
+    'survival-tutors-creature': async (page) => {
+      await cast(page, 'Survival of the Fittest', /Survival of the Fittest[^]*resolves/);
+      await activateOnly(page, 'Survival of the Fittest');
+      await keepChoosing(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Wolf')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Book')).toHaveCount(1);
+    },
+    'survival-noncreature-cannot-pay': async (page) => {
+      await cast(page, 'Survival of the Fittest', /Survival of the Fittest[^]*resolves/);
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Survival of the Fittest').first()).not.toHaveClass(
+        /actionable/,
+      );
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Book')).toHaveCount(1);
+      await expect(logLines(page, /discards/)).toHaveCount(0);
+    },
+    'fumigate-gains-per-creature': async (page) => {
+      await cast(page, 'Fumigate', /Fumigate[^]*resolves/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'fumigate-survivor-not-counted': async (page) => {
+      await cast(page, 'Fumigate', /Fumigate[^]*resolves/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(permanent(page, 'P2', 'Scenario Wall')).toHaveCount(1);
+    },
+    'didnt-say-please-opponent-mills': async (page) => {
+      await counterOnStack(page, "Didn't Say Please", 'Scenario Bear');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Page 1')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Page 3')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Page 4')).toHaveCount(0);
+    },
+    'didnt-say-please-own-spell': async (page) => {
+      await startCast(page, 'Scenario Bear');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await counterOnStack(page, "Didn't Say Please", 'Scenario Bear');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Page 1')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Page 3')).toHaveCount(1);
     },
     'deadly-alliance-no-party': async (page) => {
       await settled(page);
