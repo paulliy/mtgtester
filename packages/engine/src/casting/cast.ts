@@ -75,6 +75,7 @@ import {
   manaPortionOf,
   maxChoicesFor,
   modeAdditionalCosts,
+  additionalCostChoiceCosts,
   selectedModeTargetSlots,
   targetLifeTaxFor,
   targetMatchesReduction,
@@ -425,7 +426,12 @@ function* proposeCast(
     throw new Error('invalid casting source flag');
   if (flags.filter((flag) => flag === true).length > 1)
     throw new Error('conflicting casting source zones');
-  for (const value of [payload.x, payload.optionalCostCount, payload.altIndex]) {
+  for (const value of [
+    payload.x,
+    payload.optionalCostCount,
+    payload.altIndex,
+    payload.additionalCostChoice,
+  ]) {
     if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) {
       throw new Error('invalid casting configuration');
     }
@@ -1005,6 +1011,10 @@ function* proposeCast(
     for (let i = 0; i < optionalCostCount; i++)
       castingAdditionalCosts.push({ kind: 'mana', cost: optional.cost });
   }
+  // "<A> or <B>" as an additional cost: the choice announced with the spell (CR 601.2b).
+  castingAdditionalCosts.push(
+    ...additionalCostChoiceCosts(abilityDef, payload.additionalCostChoice),
+  );
   let ability = resolveCastAbility(
     abilityDef,
     selectedModes,

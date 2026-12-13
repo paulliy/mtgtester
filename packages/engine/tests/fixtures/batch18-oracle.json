@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "f0626e1190772a4be7a2bc90b6e86fe27bda10dbd51ec06652381c73e3c5f429",
+      "card": {
+        "oracleId": "c11e84a1-dbda-429b-8cd6-fd0deaefc689",
+        "scryfallId": "eca092fc-7c67-4a73-989e-5297bbaaea76",
+        "name": "Demand Answers",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or discard a card.\nDraw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8ae785932fcffaee92546c11f751fc730daec3f94d6eaaa7c1ba27156e3ba03b",
+      "card": {
+        "oracleId": "776341cb-d2ec-423f-9250-92dc8bd8d503",
+        "scryfallId": "cfe118f0-f727-41a6-aaaf-9638fe1dad49",
+        "name": "Bitter Triumph",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, discard a card or pay 3 life.\nDestroy target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b3bee43aa7dc2281f59aa027c20a9102fe85b99e9f4fdfc45fb2f938ff0e9216",
+      "card": {
+        "oracleId": "b17ea905-0696-4e58-b564-557e87236e27",
+        "scryfallId": "976f6850-e646-4b51-a103-25240658672d",
+        "name": "Fumigate",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures. You gain 1 life for each creature destroyed this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab6220fd597a9130426715e8f858c995ae7ed2fbd9bff05443779995fe5728a6",
+      "card": {
+        "oracleId": "51f9a6cc-8eb2-44ed-a2d9-913ac514ad67",
+        "scryfallId": "54c98a43-d358-4bb5-ba65-dff25c2f12ea",
+        "name": "Bane of Progress",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "When this creature enters, destroy all artifacts and enchantments. Put a +1/+1 counter on this creature for each permanent destroyed this way.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "232d705668f9a9c9bfbe4bbe208da16d9376321a8119d2ac4ddaa222295dd902",
+      "card": {
+        "oracleId": "35b8fa77-4e85-418b-b335-cd1af127075c",
+        "scryfallId": "b8b906eb-3223-474c-9b74-eda2c280f9c5",
+        "name": "Fauna Shaman",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Shaman"
+        ],
+        "oracleText": "{G}, {T}, Discard a creature card: Search your library for a creature card, reveal it, put it into your hand, then shuffle.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6555a712053c2ad40d0a802b01b3f8f0e7f4641a969a7de392d01451ec250503",
+      "card": {
+        "oracleId": "fa9dfcf7-069c-4441-9ea0-133de47ecada",
+        "scryfallId": "1754b92b-d6f9-4503-af01-dee03f72a048",
+        "name": "Tortured Existence",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{B}, Discard a creature card: Return target creature card from your graveyard to your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "95eafd519a824ad0d609890d7d4716f5af12f35cface7e2213d075548a0933d4",
+      "card": {
+        "oracleId": "75f5d372-4ff9-430c-8302-72472439e0d2",
+        "scryfallId": "bbbc5c9d-110a-44cd-a2c9-8bad7dac4b5f",
+        "name": "Blood Money",
+        "manaCost": "{5}{B}{B}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7ca907dd46245f4c7743acbbefe0b9b8a547a2a6502875d1ff460c23df954b29",
+      "card": {
+        "oracleId": "11e02134-7b1a-46a4-a89e-7539dd1efada",
+        "scryfallId": "588c6217-c460-417e-98bf-de5475780baf",
+        "name": "Disdainful Stroke",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell with mana value 4 or greater.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b5faf09cc59b4cf1e4fa24d8910ab627fb23f4664fdffbcbd8a8079bbccacc1",
+      "card": {
+        "oracleId": "119d719d-e965-45b4-9bc9-ac03211b10c2",
+        "scryfallId": "4ef0d7f9-ddb9-4e83-a9bf-09bec22fc80d",
+        "name": "Survival of the Fittest",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{G}, Discard a creature card: Search your library for a creature card, reveal that card, put it into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "32236651e7211052e7c9d68763cb0fff7e69601627a9530f62d28c03d0f7a1b8",
+      "card": {
+        "oracleId": "6e760cfe-45b9-4a3f-b2e2-4ca6ec2bd13a",
+        "scryfallId": "1ee98955-4c47-4d45-9377-608dfa755337",
+        "name": "Bone Shards",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature or discard a card.\nDestroy target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e043988c252d707f4af873cbf431583baa7544c167987c0f1ea915bea535cf96",
+      "card": {
+        "oracleId": "d437ecc2-2fd3-4ad3-b23e-217f55e58dae",
+        "scryfallId": "143d278d-d99b-42da-9fbd-9ab70526d53a",
+        "name": "Eaten Alive",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.\nExile target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ded96fb46171eed6e7cc523fe46e90b6a6daeaa47ff2794cd925ff4fea70a6b9",
+      "card": {
+        "oracleId": "6df620b8-1e54-4f63-8556-12c75e5679af",
+        "scryfallId": "f99f864e-a10f-47f4-94c5-4571b5c11b3b",
+        "name": "Countersquall",
+        "manaCost": "{U}{B}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target noncreature spell. Its controller loses 2 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "299ab3050e1f81a754bf8563d3ab6e8a258ea2682110e34f0828ebb5166799fa",
+      "card": {
+        "oracleId": "b90bc464-a95a-42e4-9d9a-4b0882eb57ba",
+        "scryfallId": "77500b53-0852-4d6a-bfe3-b1e8ef5a12cd",
+        "name": "Didn't Say Please",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Its controller mills three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89f0218e91dace2b23b0a17f9b8a2e3f02a4f2771ee0a9a8c39511625694593f",
+      "card": {
+        "oracleId": "bc8de6c7-c69d-4add-8f25-825d945874f9",
+        "scryfallId": "20adee32-2144-44ad-a70c-ebfbda0900ec",
+        "name": "Kaya's Wrath",
+        "manaCost": "{W}{W}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ddf1f563f66dda906a06a48a737756dd0cfaff2b4ae5f60c24aac408eaea9775",
+      "card": {
+        "oracleId": "c5843d13-855f-41dd-ac13-3c7f7e18bb39",
+        "scryfallId": "daca6a57-38b7-4547-9174-a7f548ea1258",
+        "name": "Dream Fracture",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Its controller draws a card.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a7c2f24e93c7501699f0781649fba98e4ba47a45f77de4ab1fecbea376d3a1be",
+      "card": {
+        "oracleId": "6a265af8-448d-402b-b728-b7ed64521842",
+        "scryfallId": "0a932a37-a1db-4df9-9b65-27ee7b46957d",
+        "name": "Thought Collapse",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Its controller mills three cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fdd279ccb9f507fcd5f7efdba40d5bef4c654ba3f713d6fd1fb9bfe4e01101ee",
+      "card": {
+        "oracleId": "6bcfe240-c165-49f2-a90a-be05c05498a1",
+        "scryfallId": "a23735a3-8ec8-48ae-8bd0-3b6b782690c8",
+        "name": "Undermine",
+        "manaCost": "{U}{U}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Its controller loses 3 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d5a5201f4ff05e9a3c82e9759e8f0477e0ad0a9509758ef3291d5ce77c98b241",
+      "card": {
+        "oracleId": "6a9031b6-3f4d-4a36-90e1-ac77b8518cee",
+        "scryfallId": "991ea0b7-0368-4e21-b941-ec5c7103798f",
+        "name": "Magmatic Insight",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, discard a land card.\nDraw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "218a79547232cfb5cc5999837afee24a8b1285f6d5b80308b8c7a2fc37a46b96",
+      "card": {
+        "oracleId": "4ca3306b-06f7-4a09-b904-f5540d11ddf1",
+        "scryfallId": "053ab598-06a4-43ae-b9fd-c291bd05642c",
+        "name": "Disruption Protocol",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, tap an untapped artifact you control or pay {1}.\nCounter target spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b92e30a51b00dcc0dde51d06d352c221b3320f03eaea780c7406167335af4772",
+      "card": {
+        "oracleId": "53d5d961-d6a3-49b1-b335-2c2b49972008",
+        "scryfallId": "57cfa420-306d-4d2c-8e83-fa9b46f2aa27",
+        "name": "Whiptongue Hydra",
+        "manaCost": "{5}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Lizard Hydra",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lizard",
+          "Hydra"
+        ],
+        "oracleText": "Reach\nWhen this creature enters, destroy all creatures with flying. Put a +1/+1 counter on this creature for each creature destroyed this way.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "82dc81c1df5bd676d0138f9b66ebe516a38263a73426b978ef0685de2fd7e97a",
+      "card": {
+        "oracleId": "81b90905-fbc0-426a-a084-c3300533abb4",
+        "scryfallId": "90911c79-24c3-4566-b72c-02ccde083f1b",
+        "name": "Lightning Axe",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, discard a card or pay {5}.\nLightning Axe deals 5 damage to target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9752427cd68d684bf960313184b61052150f1a253f9f3f8431b0c72950ed2cae",
+      "card": {
+        "oracleId": "66499407-3ad2-464b-bbfe-95d860f53616",
+        "scryfallId": "812fee97-e145-4458-b495-bc6ad227335b",
+        "name": "Lash of the Balrog",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature or pay {4}.\nDestroy target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b36ab9e99b4ba171b33ad08b9e00c2c1bdfb2ccd05a9884809f2fd4b0c797b37",
+      "card": {
+        "oracleId": "53e86135-3b24-4618-bcc0-af4d81e672dd",
+        "scryfallId": "1faab43d-587d-44f6-9516-c8e3965bbc20",
+        "name": "Death Begets Life",
+        "manaCost": "{5}{B}{G}{U}",
+        "cmc": 8,
+        "colors": [
+          "B",
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures and enchantments. Draw a card for each permanent destroyed this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eaf6885c6207015488dd3a7ed6e5792e665be0cbe194857f2a700f67ba0ccae1",
+      "card": {
+        "oracleId": "a75087aa-41bd-4e0f-a118-61b5209356f5",
+        "scryfallId": "be5d0b95-ec12-4e8e-99a0-7aca457f9107",
+        "name": "Annihilating Glare",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature.\nDestroy target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7c9fc21ecc18249987d38a23f62956837537f9c478c9a30c7814da12f4527d5a",
+      "card": {
+        "oracleId": "120fa67e-e5e0-4c23-9a78-d6171d357aee",
+        "scryfallId": "57e5d7c9-36f7-4312-ada0-b6c2757487c8",
+        "name": "Trade Routes",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}: Return target land you control to its owner's hand.\n{1}, Discard a land card: Draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4bb3598f639591656412987d67b0dac442bb996c79e9cbf8315b92ed708ccb47",
+      "card": {
+        "oracleId": "25d955e3-2b98-4a75-bb51-6072000111be",
+        "scryfallId": "1b9296ca-39a8-4aad-be92-0a56c704e950",
+        "name": "Ayula's Influence",
+        "manaCost": "{G}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Discard a land card: Create a 2/2 green Bear creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "07ec62e9c0d6e2dd7c8d8568537386d7e2c2666a39df27077572d77a80d5cc51",
+      "card": {
+        "oracleId": "17694111-5623-48b3-8c54-c383418e8d2b",
+        "scryfallId": "0d87927c-80a6-4146-92a5-58c510ce7958",
+        "name": "Psychic Strike",
+        "manaCost": "{1}{U}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Its controller mills two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e1b263b639cb95b2f43deaa91a5d07e7ead4906e5f284b472edf1c4dab3576ae",
+      "card": {
+        "oracleId": "d23ca3d2-0731-4df4-a3c6-69ddf0c58601",
+        "scryfallId": "4661daf6-d960-4278-8946-70948efaf99d",
+        "name": "Deadly Precision",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature.\nDestroy target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ec80a6b28e044446a471ebf239a54e098a6dead947e6bcc701dbfd01cc9a47c3",
+      "card": {
+        "oracleId": "25756e33-25e5-4976-8cce-a39fa2c4b007",
+        "scryfallId": "e4d42177-dd1b-482c-a549-6f563b3f3249",
+        "name": "Spark Harvest",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.\nDestroy target creature or planeswalker.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "decda4749e1af0f970f465357418c813222b0a3688ea1c728f0a917974f668a3",
+      "card": {
+        "oracleId": "be14b10a-7cac-47fc-a954-685091990291",
+        "scryfallId": "abe37c88-afd7-45ac-9f84-f4bd881a1462",
+        "name": "Artificer's Intuition",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{U}, Discard an artifact card: Search your library for an artifact card with mana value 1 or less, reveal it, put it into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2f882a5583b426eef9586dd6825f1be296bae640bb1cb57d9e644c27eaf9fec1",
+      "card": {
+        "oracleId": "7635fb35-7ac8-4e61-8a52-6b0c14cd88b8",
+        "scryfallId": "617ddf01-3678-470d-b009-003d6a561dbf",
+        "name": "Lodestone Myr",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Myr",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Myr"
+        ],
+        "oracleText": "Trample\nTap an untapped artifact you control: This creature gets +1/+1 until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

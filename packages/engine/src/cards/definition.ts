@@ -238,6 +238,12 @@ export interface CardDefinition {
   cantBeCopied?: true;
   /** Additional costs paid while announcing a spell (CR 601.2h), apart from its mana cost. */
   spellAdditionalCosts?: AbilityCost[];
+  /**
+   * "As an additional cost to cast this spell, <A> or <B>" (Bone Shards): the caster chooses one
+   * while announcing the spell (CR 601.2b) and pays it with the other costs (CR 601.2h). Each
+   * choice is its own cast option, like a mode.
+   */
+  spellAdditionalCostChoices?: Array<{ description: string; costs: AbilityCost[] }>;
   /** A promise made during announcement, fulfilled before resolving spell effects. */
   gift?: 'treasure' | 'card' | 'extraTurn';
   /** The spell announces an X used by an additional cost even though its mana cost has no X. */

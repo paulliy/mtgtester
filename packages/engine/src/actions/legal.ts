@@ -145,6 +145,8 @@ export type PriorityActionPayload =
       modes?: number[];
       /** Number of times the card's optional additional cost was paid. */
       optionalCostCount?: number;
+      /** Which of `spellAdditionalCostChoices` the caster pays (CR 601.2b). */
+      additionalCostChoice?: number;
       alternativeCast?:
         | 'mdfc'
         | 'overload'
@@ -261,6 +263,24 @@ export function modeAdditionalCosts(
   for (let i = 1; i < selectedModes.length; i++) costs.push(...escalate);
   return costs;
 }
+/**
+ * The costs of the additional-cost choice a cast names (CR 601.2b): none for a card without
+ * choices, and an error for a missing or out-of-range choice on a card that has them.
+ */
+export function additionalCostChoiceCosts(
+  def: CardDefinition,
+  choice: number | undefined,
+): AbilityCost[] {
+  const choices = def.spellAdditionalCostChoices;
+  if (choices === undefined) {
+    if (choice !== undefined) throw new Error('invalid additional-cost choice');
+    return [];
+  }
+  if (choice === undefined || choices[choice] === undefined)
+    throw new Error('missing additional-cost choice');
+  return choices[choice]!.costs;
+}
+
 export function selectedModeTargetSlots(
   def: CardDefinition,
   selectedModes: number[] | undefined,
@@ -1173,6 +1193,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
 
     // One configuration/target/payment loop for each permitted mana-cost alternative.
     // Alternative costs replace only the printed mana cost, never modes or additional costs.
+    // A spell with an "<A> or <B>" additional cost is offered once per choice (CR 601.2b).
     const offerCast = (
       baseCost: ParsedManaCost,
       spellAdditionalCosts: readonly AbilityCost[],
@@ -1182,6 +1203,43 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       energyCost = 0,
       familyInstantSpeed = instantSpeed,
       castName = obj.name,
+    ): void => {
+      const choices = castingDef.spellAdditionalCostChoices;
+      if (choices === undefined) {
+        offerCastWith(
+          baseCost,
+          spellAdditionalCosts,
+          castingDef,
+          variant,
+          variantLabel,
+          energyCost,
+          familyInstantSpeed,
+          castName,
+        );
+        return;
+      }
+      choices.forEach((choice, index) =>
+        offerCastWith(
+          baseCost,
+          [...spellAdditionalCosts, ...choice.costs],
+          castingDef,
+          { ...variant, additionalCostChoice: index },
+          `${variantLabel} — ${choice.description}`,
+          energyCost,
+          familyInstantSpeed,
+          castName,
+        ),
+      );
+    };
+    const offerCastWith = (
+      baseCost: ParsedManaCost,
+      spellAdditionalCosts: readonly AbilityCost[],
+      castingDef: CardDefinition,
+      variant: Partial<Extract<PriorityActionPayload, { kind: 'castSpell' }>>,
+      variantLabel: string,
+      energyCost: number,
+      familyInstantSpeed: boolean,
+      castName: string,
     ): void => {
       if ((plotCast || !familyInstantSpeed) && !sorcerySpeed) return;
       if (

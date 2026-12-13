@@ -45,6 +45,20 @@ function parseDynamicCountValueUntraced(
   // Scryfall prints the typographic apostrophe; every literal below is written with the
   // straight one, and "~’s power" would otherwise miss.
   const text = clause.trim().toLowerCase().replace(/’/g, "'");
+  // "For each creature destroyed this way" (Fumigate), "the number of creatures you controlled
+  // that were destroyed this way" (Kaya's Wrath): what an earlier mass destroy of the same
+  // resolution destroyed. Validation refuses it without one (`destroyedThisWay` scope).
+  const destroyed = text.match(
+    /^the number of (nontoken )?(creature|permanent)s?(?: (you controlled) that (?:were|was))? destroyed this way$/,
+  );
+  if (destroyed !== null) {
+    return {
+      kind: 'destroyedThisWay',
+      ...(destroyed[1] !== undefined ? { nontoken: true } : {}),
+      ...(destroyed[2] === 'creature' ? { creature: true } : {}),
+      ...(destroyed[3] !== undefined ? { controlledByYou: true } : {}),
+    };
+  }
   const totalPower = text.match(/^the total power of (.+)$/);
   if (totalPower !== null) {
     const selector = parseSubject(totalPower[1] as string, card);

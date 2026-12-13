@@ -18,6 +18,7 @@ export type ScopeField =
   | 'treasureManaSpent'
   | 'energyPaid'
   | 'dieRolled'
+  | 'destroyedThisWay'
   | 'stationPower'
   | 'sacrificedPower'
   | 'sacrificedToughness'
@@ -61,6 +62,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   treasureManaSpent: 'treasureManaSpent',
   energyPaid: 'energyPaid',
   dieRolled: 'dieRolled',
+  destroyedThisWay: 'destroyedThisWay',
   energyAvailable: null,
   stationPower: 'stationPower',
   sacrificedPower: 'sacrificedPower',

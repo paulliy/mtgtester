@@ -52,6 +52,7 @@ import {
   parseGraveyardAlternativeCosts,
   parseNonManaAlternativeCost,
   parseSpellAdditionalCost,
+  parseSpellAdditionalCostChoices,
   splitActivation,
 } from './grammar/cost';
 import {
@@ -3468,6 +3469,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let protectionFrom: ProtectionQuality[] | undefined;
   let spellCantBeCountered = false;
   const spellAdditionalCosts: AbilityCost[] = [];
+  let spellAdditionalCostChoices: CardDefinition['spellAdditionalCostChoices'];
   let commanderFreeCast = false;
   let spellModes: NonNullable<Ability['modes']> | undefined;
   let announcesX = false;
@@ -3852,6 +3854,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     }
     if (isSpell) {
+      const costChoices = parseSpellAdditionalCostChoices(lower);
+      if (costChoices !== null && spellAdditionalCostChoices === undefined) {
+        spellAdditionalCostChoices = costChoices;
+        continue;
+      }
       const additionalCosts = parseSpellAdditionalCost(lower);
       if (additionalCosts !== null) {
         spellAdditionalCosts.push(...additionalCosts);
@@ -5686,6 +5693,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       let allParsed = sentences.length > 0;
       let lastTarget: number | undefined;
       let lastPlayerTarget: number | undefined;
+      let lastSpellTarget: number | undefined;
       for (const sentence of sentences) {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
@@ -5694,6 +5702,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             ? {}
             : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),
           ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
+          ...(lastSpellTarget === undefined ? {} : { lastSpellTarget }),
         });
         if (parsed === null) {
           allParsed = false;
@@ -5709,6 +5718,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         lastTarget = local === undefined ? undefined : base + local;
         const localPlayer = solePlayerTargetSince(lineTargets, slotsBefore);
         lastPlayerTarget = localPlayer === undefined ? undefined : base + localPlayer;
+        // A sentence that chose exactly one spell ("Counter target spell.") hands its controller
+        // to the next sentence's "its controller"; any other new target ends that.
+        if (lineTargets.length !== slotsBefore)
+          lastSpellTarget =
+            lineTargets.length === slotsBefore + 1 &&
+            ['spell', 'noncreatureSpell'].includes(lineTargets[slotsBefore]!.kind)
+              ? base + slotsBefore
+              : undefined;
       }
       if (allParsed && ordinaryAfterCount) allParsed = false;
       // Without a "chosen type" for the choice to bind, the line does not say what it seemed to.
@@ -5857,6 +5874,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(spellCantBeCountered ? { spellCantBeCountered: true } : {}),
       ...(commanderFreeCast ? { commanderFreeCast: true } : {}),
       ...(spellAdditionalCosts.length > 0 ? { spellAdditionalCosts } : {}),
+      ...(spellAdditionalCostChoices !== undefined ? { spellAdditionalCostChoices } : {}),
       triggers,
       staticEffects,
       ruleStatics,

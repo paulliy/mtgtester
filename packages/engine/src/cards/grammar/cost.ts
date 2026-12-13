@@ -59,6 +59,10 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'tapOther', selector: allOf(ofType('Creature'), YOURS), allowSelf: true });
       continue;
     }
+    if (part === 'tap an untapped artifact you control') {
+      costs.push({ kind: 'tapOther', selector: allOf(ofType('Artifact'), YOURS), allowSelf: true });
+      continue;
+    }
     const tapOthers = part.match(/^tap (two|three|four) untapped (.+) you control$/);
     if (tapOthers !== null) {
       const count = parseAmount(tapOthers[1] as string) as number;
@@ -160,6 +164,13 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       const count = parseAmount(discard[1] as string);
       if (count === null) return null;
       costs.push({ kind: 'discardCard', ...(count > 1 ? { count } : {}) });
+      continue;
+    }
+    // "Discard a land card" (Magmatic Insight): one card of that type from your hand.
+    const discardTyped = part.match(/^discard an? (land|creature|artifact|enchantment) card$/);
+    if (discardTyped !== null) {
+      const type = (discardTyped[1] as string).replace(/^./, (c) => c.toUpperCase());
+      costs.push({ kind: 'discardCard', selector: ofType(type as 'Land') });
       continue;
     }
     const payLife = part.match(/^pay (\d+) life$/);
@@ -302,6 +313,46 @@ function parseSpellAdditionalCostUntraced(line: string): AbilityCost[] | null {
   // while casting (CR 601.2h). The caller marks the spell as announcing X.
   if (m[1] === 'pay x life') return [{ kind: 'payLifeValue', amount: { kind: 'xValue' } }];
   return parseActivationCosts(m[1] as string);
+}
+
+/**
+ * "As an additional cost to cast this spell, <A> or <B>" (Bone Shards, Eaten Alive): one of two
+ * costs, chosen while announcing the spell (CR 601.2b). Each side is an ordinary activation cost
+ * or a mana payment ("pay {3}{B}"). Null when the line is not of this shape or a side is not a
+ * cost this parser reads; "sacrifice an artifact or creature" is one cost, so the split needs a
+ * cost verb after the "or".
+ */
+export function parseSpellAdditionalCostChoices(
+  line: string,
+): Array<{ description: string; costs: AbilityCost[] }> | null {
+  const m = line.match(/^as an additional cost to cast this spell, (.+)$/i);
+  if (m === null) return null;
+  const split = (m[1] as string).match(
+    /^(.+?) or ((?:pay|discard|sacrifice|exile|tap|return|reveal|remove) .+)$/,
+  );
+  if (split === null) return null;
+  const choices: Array<{ description: string; costs: AbilityCost[] }> = [];
+  for (const side of [split[1] as string, split[2] as string]) {
+    const mana = side.match(/^pay ((?:\{[^}]+\})+)$/);
+    if (mana !== null) {
+      const parsed = parseManaCost((mana[1] as string).toUpperCase() as never);
+      if (parsed.cost === null || parsed.cost.x !== undefined) return null;
+      choices.push({
+        description: `pay ${(mana[1] as string).toUpperCase()}`,
+        costs: [{ kind: 'mana', cost: parsed.cost }],
+      });
+      continue;
+    }
+    const costs = parseActivationCostsUntraced(side);
+    if (costs === null || costs.length === 0) return null;
+    // Only costs a spell can pay: nothing that taps or sacrifices the spell itself.
+    if (
+      costs.some((cost) => ['tap', 'sacrificeSelf', 'exileSelf', 'discardSelf'].includes(cost.kind))
+    )
+      return null;
+    choices.push({ description: side, costs });
+  }
+  return choices;
 }
 
 /** `parseActivationCostsUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */
