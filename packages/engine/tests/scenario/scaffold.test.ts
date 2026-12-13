@@ -198,6 +198,31 @@ describe('scaffoldCard', () => {
     });
   });
 
+  it('drafts put-from-hand, counter doubling, self-damage and impulse effects', () => {
+    for (const name of [
+      'Lessons from Life',
+      'Growth Curve',
+      'Wave of Reckoning',
+      'Reckless Impulse',
+    ])
+      expect(
+        scaffoldPool(name).units.map((unit) => unit.status),
+        name,
+      ).toEqual(['scaffolded']);
+    expect(scaffoldPool('Lessons from Life').file.scenarios[0]!.expect).toContainEqual(
+      expect.objectContaining({ tapped: expect.objectContaining({ equals: true }) }),
+    );
+    expect(scaffoldPool('Growth Curve').file.scenarios[0]!.expect).toContainEqual({
+      counters: { card: 'Scaffold Ally', counter: '+1/+1', equals: 2, player: 'P1' },
+    });
+    expect(scaffoldPool('Wave of Reckoning').file.scenarios[0]!.expect).toContainEqual({
+      zone: { player: 'P2', zone: 'graveyard', has: ['Scaffold Foe 1'] },
+    });
+    expect(scaffoldPool('Reckless Impulse').file.scenarios[0]!.expect).toContainEqual({
+      zone: { player: 'P1', zone: 'exile', has: ['Scaffold Page 1', 'Scaffold Page 2'] },
+    });
+  });
+
   it('expects the exact power and toughness a pump gives its target', () => {
     const { file } = scaffoldPool('Giant Growth');
     expect(file.scenarios[0]!.expect).toContainEqual({

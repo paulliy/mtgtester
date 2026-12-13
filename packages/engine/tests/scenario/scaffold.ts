@@ -652,6 +652,79 @@ function addEffect(
       }
       return null;
     }
+    case 'doubleCountersTarget': {
+      // Doubles what an earlier effect of the same ability put on the same target (Growth Curve).
+      const target = targetSlot(e['target']);
+      const name = target === null ? undefined : draft.slotChoice.get(target.slot);
+      if (name === undefined) return 'a doubling with no earlier counters on its target';
+      const counter = e['counter'] as string | undefined;
+      const entries = draft.expect.filter(
+        (entry): entry is Extract<typeof entry, { counters: unknown }> =>
+          'counters' in entry &&
+          entry.counters.card === name &&
+          (counter === undefined || entry.counters.counter === counter),
+      );
+      if (entries.length === 0) return 'a doubling with no earlier counters on its target';
+      for (const entry of entries) entry.counters.equals *= 2;
+      draft.outcome.push(
+        `the counters${counter === undefined ? '' : ` (${counter})`} on ${name} double`,
+      );
+      return null;
+    }
+    case 'eachCreatureDamagesItself': {
+      // One P2 creature of power 1 and toughness 1 deals 1 damage to itself and dies; the card
+      // itself must be a spell, or it would hit itself too.
+      if (!draft.sourceTypes.some((t) => t === 'Instant' || t === 'Sorcery'))
+        return 'self-damage on a permanent that would take the card itself';
+      if ([...draft.support.values()].some((spec) => spec.typeLine.includes('Creature')))
+        return 'self-damage with other creatures arranged';
+      const spec = creatureSpec(`${FOE} 1`, 1);
+      draft.support.set(spec.name, spec);
+      (draft.seats.P2.battlefield ??= []).push(spec.name);
+      draft.expect.push(
+        { zone: { player: 'P2', zone: 'graveyard', has: [spec.name] } },
+        { zone: { player: 'P2', zone: 'battlefield', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`P2's 1/1 ${spec.name} deals 1 damage to itself and dies`);
+      return null;
+    }
+    case 'exileTopNPlayableUntilEot': {
+      // Exiles the top N of P1's library; the extra page below them stays put.
+      if (e['library'] !== undefined) return "an impulse from another player's library";
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'an impulse of a non-constant count';
+      if (draft.libraryUsed) return 'two library effects in one ability';
+      const pages = takePages(draft, n);
+      draft.lastLibrary = null;
+      draft.expect.push({ zone: { player: 'P1', zone: 'exile', has: pages } });
+      draft.expect.push({
+        zone: { player: 'P1', zone: 'exile', lacks: [PAGE(draft.pagesTaken + 1)] },
+      });
+      draft.outcome.push(`P1 exiles the top ${n} card(s) of their library, playable for a while`);
+      return null;
+    }
+    case 'handToBattlefield': {
+      // A basic the filter takes, in P1's hand, which P1 puts onto the battlefield.
+      if (e['maxManaValue'] !== undefined) return 'a put from hand with a mana value bound';
+      const found = Object.keys(BASIC_TYPES).find(
+        (basic) =>
+          !draft.avoid.has(basic) &&
+          !draft.prefer.includes(basic) &&
+          basicMatches(e['filter'] as Record<string, unknown>, basic) === true,
+      );
+      if (found === undefined) return 'a put from hand the generator cannot satisfy with a basic';
+      (draft.seats.P1.hand ??= []).push(found);
+      draft.prefer.push(found);
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'battlefield', has: [found] } },
+        { zone: { player: 'P1', zone: 'hand', lacks: [found] } },
+        { tapped: { card: found, equals: e['tapped'] === true, player: 'P1' } },
+      );
+      draft.outcome.push(
+        `P1 puts ${found} from their hand onto the battlefield${e['tapped'] === true ? ' tapped' : ''}`,
+      );
+      return null;
+    }
     case 'shuffle':
       // Nothing to see in a seeded library; a search before it carries the expectations.
       return ability.effects.some((other) => other.op === 'searchLibrary')
@@ -1336,7 +1409,7 @@ function draftPart(
     const lands = landsFor(definition.manaCost, definition.colors);
     if (lands === null) return { gap: `the mana cost ${card.manaCost ?? ''}` };
     const isLand = definition.types.includes('Land');
-    p1.hand = [card.name];
+    p1.hand = [card.name, ...(p1.hand ?? [])];
     p1.battlefield = [...(isLand ? [] : lands), ...(p1.battlefield ?? [])];
     intent = isLand
       ? { match: (description) => description.startsWith(`Play ${card.name}`) }
@@ -1359,7 +1432,7 @@ function draftPart(
   } else if (part.start === 'watch') {
     const watcher = part.watch!;
     p1.battlefield = [card.name, ...watcher.lands, ...(p1.battlefield ?? [])];
-    p1.hand = [watcher.spec.name];
+    p1.hand = [watcher.spec.name, ...(p1.hand ?? [])];
     draft.support.set(watcher.spec.name, watcher.spec);
     for (const land of watcher.lands) draft.avoid.add(land);
     draft.lifeDelta.P4 += watcher.p4Life;
@@ -1441,7 +1514,7 @@ function draftPart(
   } else if (part.start === 'die') {
     if (!definition.types.includes('Creature')) return { gap: 'a dies trigger on a noncreature' };
     p1.battlefield = [card.name, 'Swamp', ...(p1.battlefield ?? [])];
-    p1.hand = [SNUFF.name];
+    p1.hand = [SNUFF.name, ...(p1.hand ?? [])];
     draft.support.set(SNUFF.name, SNUFF);
     intent = {
       match: (description, type) =>
@@ -1469,7 +1542,7 @@ function draftPart(
     if (lands === null)
       return { gap: 'an activation mana cost with X, hybrid or Phyrexian symbols' };
     if (zone === 'hand') {
-      p1.hand = [card.name];
+      p1.hand = [card.name, ...(p1.hand ?? [])];
       p1.battlefield = [...lands, ...(p1.battlefield ?? [])];
     } else p1.battlefield = [card.name, ...lands, ...(p1.battlefield ?? [])];
     const index = definition.activatedAbilities.indexOf(activated);
