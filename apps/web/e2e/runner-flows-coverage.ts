@@ -327,6 +327,39 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await named.click();
   }
 
+  /** Answer a pending choice by its button `name`, in the decision panel or the quick actions. */
+  async function decide(page: Page, name: string): Promise<void> {
+    const button = page
+      .locator('.decision-panel, .quick-actions')
+      .getByRole('button', { name, exact: true })
+      .first();
+    await passStackUntil(page, button);
+    await button.click();
+  }
+
+  /** Answer a replacement-order question by applying `source`'s effect first. */
+  async function applyFirst(page: Page, source: string): Promise<void> {
+    const choice = cardChoice(page, source, 'Apply first');
+    await passStackUntil(page, choice);
+    await choice.click();
+  }
+
+  /** Cast a hand card at one [seat, name] permanent target, without waiting for it to resolve. */
+  async function castTargeting(page: Page, name: string, target: [string, string]): Promise<void> {
+    await startCast(page, name);
+    const chosen = permanent(page, target[0], target[1]).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    await confirmButton(page).click();
+  }
+
+  /** Cast a hand card with no targets, without waiting for it to resolve. */
+  async function castOnly(page: Page, name: string): Promise<void> {
+    await startCast(page, name);
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
   /** Click a hand card and pick the Cast row whose text matches `mode`, when it offers several. */
   async function startCastMode(page: Page, name: string, mode: RegExp): Promise<void> {
     const source = hand(page, name);
@@ -485,6 +518,84 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P1').filter({ hasText: '38' }));
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ember')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Mana Flare')).toHaveCount(1);
+    },
+    'hardened-scales-applied-first': async (page) => {
+      await cast(page, 'Hardened Scales', /Hardened Scales[^]*resolves/);
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Scenario Bear']);
+      await applyFirst(page, 'Hardened Scales');
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '6/6' }));
+      await expect(bear.locator('.counters')).toContainText('×4');
+    },
+    'hardened-scales-applied-second': async (page) => {
+      await cast(page, 'Hardened Scales', /Hardened Scales[^]*resolves/);
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Scenario Bear']);
+      await applyFirst(page, 'Doubling Season');
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '5/5' }));
+      await expect(bear.locator('.counters')).toContainText('×3');
+    },
+    'stridehangar-automaton-thopter-before-doubling': async (page) => {
+      await cast(page, 'Stridehangar Automaton', /Stridehangar Automaton[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Stridehangar Automaton'));
+      await castOnly(page, 'Scenario Hoard');
+      await decide(page, 'Stridehangar Automaton: those tokens plus a Thopter token');
+      await passStackUntil(page, permanent(page, 'P1', 'Thopter').first());
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Thopter').locator('.stack-count-badge')).toHaveText('×2');
+      await expect(permanent(page, 'P1', 'Treasure').locator('.stack-count-badge')).toHaveText(
+        '×2',
+      );
+    },
+    'stridehangar-automaton-doubling-first': async (page) => {
+      await cast(page, 'Stridehangar Automaton', /Stridehangar Automaton[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Stridehangar Automaton'));
+      await castOnly(page, 'Scenario Hoard');
+      await decide(page, 'Doubling Season: twice that many tokens');
+      await passStackUntil(page, permanent(page, 'P1', 'Thopter').first());
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Thopter')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Thopter').locator('.stack-count-badge')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Thopter').locator('.pt')).toHaveText('2/2');
+      await expect(permanent(page, 'P1', 'Treasure').locator('.stack-count-badge')).toHaveText(
+        '×2',
+      );
+    },
+    'sarkhan-dragon-ascendant-behold-by-revealing': async (page) => {
+      await cast(page, 'Sarkhan, Dragon Ascendant', /Sarkhan, Dragon Ascendant[^]*resolves/);
+      await decide(page, 'Yes');
+      await decide(page, 'Reveal a Dragon card');
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure').first());
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Drake')).toHaveCount(1);
+    },
+    'sarkhan-dragon-ascendant-decline-behold': async (page) => {
+      await cast(page, 'Sarkhan, Dragon Ascendant', /Sarkhan, Dragon Ascendant[^]*resolves/);
+      await decide(page, 'Yes');
+      await decide(page, "Don't reveal");
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+      await expect(hand(page, 'Scenario Drake')).toHaveCount(1);
+    },
+    'sarkhan-dragon-ascendant-dragon-enters': async (page) => {
+      await cast(page, 'Scenario Drake', /Scenario Drake[^]*resolves/);
+      const sarkhan = permanent(page, 'P1', 'Sarkhan, Dragon Ascendant');
+      await passStackUntil(page, sarkhan.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(sarkhan.locator('.counters')).toContainText('×1');
+    },
+    'banisher-priest-returns-exiled-creature': async (page) => {
+      await cast(page, 'Banisher Priest', /Banisher Priest[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await castAt(page, 'Scenario Smite', ['P1', 'Banisher Priest'], /Scenario Smite[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Banisher Priest')).toHaveCount(1);
+    },
+    'banisher-priest-keeps-creature-exiled': async (page) => {
+      await cast(page, 'Banisher Priest', /Banisher Priest[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await settled(page);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
     },
     'sunbond-counters-for-life-gained': async (page) => {
       await castAt(page, 'Sunbond', ['P1', 'Scenario Bear'], /Sunbond[^]*resolves/);

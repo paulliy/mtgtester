@@ -43,7 +43,7 @@ test("dragging Wasteland onto an opponent's land name targets that land", async 
   await expect(dual).toHaveClass(/chosen-target/);
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();
 
-  await passUntil(page, p2.locator('.foot-label', { hasText: /^Lands 1 ·/ }));
+  await passUntil(page, p2.locator('.foot-label', { hasText: /^\s*Lands 1 ·/ }));
   await expect(dual).toHaveCount(0);
   await expect(p2.locator('.land-name', { hasText: 'Forest' })).toHaveCount(1);
 });

@@ -2554,7 +2554,15 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     return [{ kind: 'tokenCountMultiplier', multiplier: 2 }];
   }
   if (COUNTER_COUNT_DOUBLED_RE.test(lower)) {
-    return [{ kind: 'counterPlacementReplacement', filter: YOURS, multiplier: 2, addition: 0 }];
+    return [
+      {
+        kind: 'counterPlacementReplacement',
+        filter: YOURS,
+        multiplier: 2,
+        addition: 0,
+        effectsOnly: true,
+      },
+    ];
   }
   if (PLUS_COUNTER_ADDITION_RE.test(lower)) {
     return [
@@ -3582,18 +3590,37 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     reasons.length = 0;
   } else if (card.name === 'Sarkhan, Dragon Ascendant') {
     triggers.push(
-      // TODO(phase-N): "behold a Dragon" (CR 701.4a) is simplified to a bare yes/no — the
-      // engine has no primitive yet for "reveal a card from hand or choose a permanent you
-      // control" (behold's actual choice), so this never asks which Dragon, and offers the
-      // Treasure even with none to behold.
+      // "You may behold a Dragon. If you do, create a Treasure" (CR 701.4a): behold means choosing
+      // a Dragon you control or revealing a Dragon card from your hand, so with neither there is
+      // nothing to behold and no Treasure. Which Dragon is beheld changes nothing here, so a
+      // Dragon you control is enough without asking which; otherwise you may reveal one.
       triggered(onEtb(), {
         optional: true,
-        effects: [{ op: 'createToken', count: constant(1), spec: TREASURE }],
-        description: 'ETB behold Treasure',
+        effects: [
+          {
+            op: 'conditionalEffect',
+            condition: {
+              kind: 'anyOf',
+              of: [
+                countPermanents(ofSubtype('Dragon'), 'you', '>=', 1),
+                { kind: 'mayRevealCardFromHand', subtypes: ['Dragon'], behold: true },
+              ],
+            },
+            then: [{ op: 'createToken', count: constant(1), spec: TREASURE }],
+            else: [],
+          },
+        ],
+        description: 'ETB behold a Dragon: Treasure',
       }),
       triggered(whenEnters(allOf(ofSubtype('Dragon'), YOURS)), {
-        effects: [{ op: 'putCountersEach', selector: SELF, counter: '+1/+1', count: 1 }],
-        description: 'Dragon ETB counter',
+        // "Put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in
+        // addition to its other types and gains flying."
+        effects: [
+          { op: 'putCountersEach', selector: SELF, counter: '+1/+1', count: 1 },
+          { op: 'addSubtypesUntilEot', target: 'source', subtypes: ['Dragon'] },
+          { op: 'grantKeywordUntilEot', target: 'source', keyword: 'flying' },
+        ],
+        description: 'Dragon ETB: counter, becomes a flying Dragon until end of turn',
       }),
     );
     reasons.length = 0;
