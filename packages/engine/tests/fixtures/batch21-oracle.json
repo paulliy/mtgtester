@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "a8c6973080b590e1aa460d1eae2e8ded9931d92986721c18ee90d8afba90467d",
+      "card": {
+        "oracleId": "1f91297a-ec2b-4ea8-9198-aa1daac20ff8",
+        "scryfallId": "2623640e-51bb-4aba-a31f-1b6d170f58f6",
+        "name": "Metallic Mimic",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nEach other creature you control of the chosen type enters with an additional +1/+1 counter on it.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1910b67e81241c413eeb3fe441aa3fc5938f4aa6d494e73f22825788f366ce8d",
+      "card": {
+        "oracleId": "53c730c6-2f8c-4af8-b400-b9d573a71e60",
+        "scryfallId": "e35e614c-51a9-4d5c-b7fa-1a0a87108785",
+        "name": "Adaptive Automaton",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Construct",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Construct"
+        ],
+        "oracleText": "As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nOther creatures you control of the chosen type get +1/+1.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bc24ded3f86b3d96262ca48d1dc4a4a5eefac227b40ceba109fa39ec293bba67",
+      "card": {
+        "oracleId": "e6ad1be9-f13d-4590-b3db-e2d0fff46f03",
+        "scryfallId": "060f9675-4921-4cbb-bae2-54c85c679fd4",
+        "name": "Waterlogged Teachings // Inundated Archive",
+        "manaCost": "{3}{U/B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Inundated Archive",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {U} or {B}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "86f138459dd3ec490ad510495a3773386260aa96f84c0540787cfc94616f4a9b",
+      "card": {
+        "oracleId": "81d72511-88b4-45ec-a5a9-e722caf55577",
+        "scryfallId": "3f88eacf-5c7b-4a35-86f0-af3b0516d4c2",
+        "name": "Mystical Teachings",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle.\nFlashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flashback"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "152262ec424c9ecf3bcc03d781baa6fdb437452e47b0059436bbdd66e9b047ad",
+      "card": {
+        "oracleId": "9ac57a10-3402-4656-9079-f713884cde35",
+        "scryfallId": "ad840567-c3ac-4e14-b398-0d11c88931bc",
+        "name": "Pyrohemia",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{R}: This enchantment deals 1 damage to each creature and each player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "33e295867ac94797ca8c941c1e6eb3f761330e0417f9675b5eeaac15f6cc0c76",
+      "card": {
+        "oracleId": "dafe63ef-f3d6-45e7-877a-573da92ba85e",
+        "scryfallId": "29d852c4-bd53-4a3b-b1e2-896917cbc27f",
+        "name": "Pestilence",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "63c153896f67b2ed1e19986103bbfb28de008ace62c9fa94649fab70f87b7f74",
+      "card": {
+        "oracleId": "b92e9854-4527-4133-8615-e282a213e7e3",
+        "scryfallId": "4a639687-d9e3-46a8-bc9f-6ca3912c46ab",
+        "name": "Glimmervoid",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of the end step, if you control no artifacts, sacrifice this land.\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8acb835781fb0daddcc762212949f502baf1f337e19ab84a569f4bea4348e4e8",
+      "card": {
+        "oracleId": "7485cf25-eb41-4397-be13-7f0b8c10c70a",
+        "scryfallId": "5f27dbf0-6818-40ea-832d-10686b4c2900",
+        "name": "Ball Lightning",
+        "manaCost": "{R}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nHaste (This creature can attack and {T} as soon as it comes under your control.)\nAt the beginning of the end step, sacrifice this creature.",
+        "power": "6",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790",
+      "card": {
+        "oracleId": "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336",
+        "scryfallId": "66f17263-b916-40f4-b175-fcfd5630103d",
+        "name": "Maelstrom Pulse",
+        "manaCost": "{1}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target nonland permanent and all other permanents with the same name as that permanent.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b97a23105c0e98b9bea977012c7e2a14ad1561fa4798615e11cb91ef3e2257f0",
+      "card": {
+        "oracleId": "ef100544-3e6d-4661-a1d1-8b02e58c059c",
+        "scryfallId": "5d987d26-c8e8-4edf-8ac0-6a2980265710",
+        "name": "Echoing Truth",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target nonland permanent and all other permanents with the same name as that permanent to their owners' hands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3591677fd919273b6dee36d0eed3b3a96710b662d8ab5620780bd5e7d819ba32",
+      "card": {
+        "oracleId": "359db1e6-bed9-412f-9e7c-f827ff6f2229",
+        "scryfallId": "04367e72-3f8c-4cba-8bdf-5a1ba9c9f01f",
+        "name": "Echoing Courage",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature and all other creatures with the same name as that creature get +2/+2 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f171273e56e209d7147a0e1dfcb653332c6e632c9f66178930b2639a8db4511b",
+      "card": {
+        "oracleId": "0dd95516-893d-477e-a38c-3cc37c6e7ae0",
+        "scryfallId": "3ca11057-e50a-4817-924a-5bb504d0780f",
+        "name": "Bile Blight",
+        "manaCost": "{B}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature and all other creatures with the same name as that creature get -3/-3 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "91582019a34a21c6bb24fcf8714a6d5526d7858a4d913865f6f92ca353cbe417",
+      "card": {
+        "oracleId": "55765934-07be-4f03-a2e8-8292c0b601ae",
+        "scryfallId": "7e4becff-8280-4e29-a370-bf82fb6734d5",
+        "name": "Fatestitcher",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Zombie Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Wizard"
+        ],
+        "oracleText": "{T}: You may tap or untap another target permanent.\nUnearth {U} ({U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Unearth"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed77aef0288a9851c44b3bbf6ddc038581a325ebeba8c5429fb0cb4a7173e210",
+      "card": {
+        "oracleId": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "scryfallId": "1b25858a-ab2d-441a-a3fe-6d5ecd7f05be",
+        "name": "Twiddle",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You may tap or untap target artifact, creature, or land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c6da40220d4848979059fed9d03c8882b956920a7fbf99ad20c7376fae3d6586",
+      "card": {
+        "oracleId": "321fd970-a259-448d-bd98-e85e386174f9",
+        "scryfallId": "6c47db5b-7cc4-446f-b96c-e0c69ed9f0b0",
+        "name": "Twitch",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You may tap or untap target artifact, creature, or land.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c903c2c7f0250124980d49d6e65b870c501e5799986e4318c59611e05c807d38",
+      "card": {
+        "oracleId": "6b7e6ae4-2ee1-44bf-ac93-79fc87494515",
+        "scryfallId": "6ae8ea86-46c3-4855-92e9-7906e554becb",
+        "name": "Merrow Reejerey",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Soldier"
+        ],
+        "oracleText": "Other Merfolk creatures you control get +1/+1.\nWhenever you cast a Merfolk spell, you may tap or untap target permanent.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fec3ce79f9a2383b4bf35a174ad94fc2215e54de3914243b09b9034cfbe97889",
+      "card": {
+        "oracleId": "eb810d5c-903e-4ab4-874c-e49a686ca367",
+        "scryfallId": "53e0bb82-c64a-4ae6-962a-7a0c45329159",
+        "name": "Puppet Strings",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}, {T}: You may tap or untap target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "68b4d06967a060a130c4eb6479b9b3d62c8a9ea5441ea7a2682eee91e72aff69",
+      "card": {
+        "oracleId": "656afde2-cdf3-4907-a0fc-7ac93f5d3e03",
+        "scryfallId": "6e091dd6-149f-46ea-bae0-224e79e3aacb",
+        "name": "Mind Over Matter",
+        "manaCost": "{2}{U}{U}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Discard a card: You may tap or untap target artifact, creature, or land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b12c587c99038aa7576b7cd036a0dead33a355f7af8f4f8072de2f1a76e4e940",
+      "card": {
+        "oracleId": "846887e4-744f-44ce-9110-d09680b11e95",
+        "scryfallId": "c2776694-6183-498d-9a38-e4c5c9e78179",
+        "name": "Tolarian Kraken",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Kraken",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kraken"
+        ],
+        "oracleText": "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature.",
+        "power": "4",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ccb33d148ae9f3c80b4b3b175f7df8e0784d4a8898cbbce4c26a01b15ba8c4c",
+      "card": {
+        "oracleId": "83cf4235-eb4e-4c55-839a-f2740d41ed5e",
+        "scryfallId": "b58a6a63-c7d8-4f2f-acaf-b0a871eb5a7c",
+        "name": "Pestermite",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Rogue"
+        ],
+        "oracleText": "Flash\nFlying\nWhen this creature enters, you may tap or untap target permanent.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fdec6b2e8164c072d83d23cff95093051c9134c13a7c6a4f72068432d7dc2231",
+      "card": {
+        "oracleId": "25c83d45-581f-48ba-b6bb-feb66e8a65c7",
+        "scryfallId": "ab47a37b-b66d-4f70-9bf0-4d5ed6b518f3",
+        "name": "Sewer-veillance Cam",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Flash\nWhen this artifact enters or leaves the battlefield, you may tap or untap target creature.\n{3}{U}, Sacrifice this artifact: Draw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0e8d3f5950c9e0188d416adc24a8abb6b713021ab09b216c2f614f6a2aa25cc8",
+      "card": {
+        "oracleId": "eea4feef-2595-4ed2-92a0-11ccb3e7d40e",
+        "scryfallId": "18e8c013-1a56-4894-a4f5-6ec564bcbe9b",
+        "name": "Coercive Portal",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Will of the council — At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Will of the council"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "674bcaf89c880d9d21f3f603a3a10d54bce3e103c444c47476ca6fbc33ed3026",
+      "card": {
+        "oracleId": "cf0799f3-ef64-4fcc-924a-5265e52c9727",
+        "scryfallId": "44497303-9686-4810-bf0f-876dd9696cab",
+        "name": "Impending Disaster",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, if there are seven or more lands on the battlefield, sacrifice this enchantment and destroy all lands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

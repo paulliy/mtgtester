@@ -162,6 +162,13 @@ export interface MdfcLandFace {
 }
 
 /** The `{T}` cost every mana ability has unless it says otherwise. */
+/**
+ * "And all other creatures/permanents with the same name as that one": the others on the
+ * battlefield sharing the target's name as the effect resolves, the face-down excluded (a
+ * face-down permanent has no name, CR 708.2a), all affected together with the target.
+ */
+export type SameNameAlso = 'creatures' | 'permanents';
+
 export const TAP_COST: readonly AbilityCost[] = [{ kind: 'tap' }];
 
 /**
@@ -713,7 +720,14 @@ export type Effect =
    * same ability just put there; mandatory whenever one exists.
    */
   | { op: 'returnCardFromGraveyardToHand'; filter: Selector }
-  | { op: 'pumpUntilEot'; target: EffectRef; power: Value | number; toughness: Value | number }
+  | {
+      op: 'pumpUntilEot';
+      target: EffectRef;
+      power: Value | number;
+      toughness: Value | number;
+      /** "Target creature and all other creatures with the same name as that creature get …". */
+      sameNameAlso?: SameNameAlso;
+    }
   | { op: 'grantKeywordUntilEot'; target: EffectRef; keyword: KeywordAbility }
   /**
    * "Until end of turn, Sarkhan becomes a Dragon in addition to its other types" (Sarkhan, Dragon
@@ -807,7 +821,13 @@ export type Effect =
    * which is why it needs its own op rather than composing with an existing one.
    */
   | { op: 'dealDamageUnlessSacrifice'; target: EffectRef; amount: Value }
-  | { op: 'destroy'; target: EffectRef; cantRegenerate?: boolean } // target creature
+  | {
+      op: 'destroy';
+      target: EffectRef;
+      cantRegenerate?: boolean;
+      /** "…and all other permanents with the same name as that permanent" (Maelstrom Pulse). */
+      sameNameAlso?: SameNameAlso;
+    }
   /** Create one "next destruction this turn" replacement shield (CR 701.19a). */
   | { op: 'regenerate'; target: EffectRef }
   | { op: 'destroyAndCreateTokenForController'; target: EffectRef; spec: TokenSpec; count: Value }
@@ -1805,6 +1825,8 @@ export type Effect =
        * permanent was controlled by this ability's controller as it left.
        */
       ifYouControlled?: Effect[];
+      /** "…and all other permanents with the same name as that permanent" (Echoing Truth). */
+      sameNameAlso?: SameNameAlso;
     }
   /** Return one permanent matching a selector; used by bounce lands' mandatory ETB. */
   | { op: 'returnOneToHand'; selector: Selector }

@@ -26159,6 +26159,152 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "1f91297a-ec2b-4ea8-9198-aa1daac20ff8": {
+      "name": "Metallic Mimic",
+      "oracleSha256": "a8c6973080b590e1aa460d1eae2e8ded9931d92986721c18ee90d8afba90467d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As this creature enters, choose a creature type.",
+          "implementation": [
+            "interpreter: entersChoosingOption creatureType (as-enters choice, CR 614.1c)"
+          ],
+          "engineTestIds": [
+            "cards/metallic-mimic.test.ts::metallic-mimic-chosen-type-is-its-type",
+            "cards/metallic-mimic.test.ts::metallic-mimic-other-type-not-an-elf"
+          ],
+          "viewerScenarioIds": [
+            "metallic-mimic-chosen-type-is-its-type",
+            "metallic-mimic-other-type-not-an-elf"
+          ]
+        },
+        {
+          "oracleText": "This creature is the chosen type in addition to its other types.",
+          "implementation": ["interpreter: layer-4 static on itself, addChosenSubtype"],
+          "engineTestIds": [
+            "cards/metallic-mimic.test.ts::metallic-mimic-chosen-type-is-its-type",
+            "cards/metallic-mimic.test.ts::metallic-mimic-other-type-not-an-elf"
+          ],
+          "viewerScenarioIds": [
+            "metallic-mimic-chosen-type-is-its-type",
+            "metallic-mimic-other-type-not-an-elf"
+          ]
+        },
+        {
+          "oracleText": "Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: additionalCountersOnEntry +1/+1 for other creatures you control of the chosen type"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "773ad2ef-5acc-49ea-8d85-056330e87039": {
+      "name": "Twiddle",
+      "oracleSha256": "ed77aef0288a9851c44b3bbf6ddc038581a325ebeba8c5429fb0cb4a7173e210",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may tap or untap target artifact, creature, or land.",
+          "implementation": [
+            "interpreter: target artifact, creature, or land; chooseOne tap it / untap it / leave it as it is (\"you may\")"
+          ],
+          "engineTestIds": [
+            "cards/twiddle.test.ts::twiddle-tap-opponent-creature",
+            "cards/twiddle.test.ts::twiddle-untap-own-land",
+            "cards/twiddle.test.ts::twiddle-may-leave-it",
+            "batch21.test.ts::batch21-tap-or-untap-may-leave"
+          ],
+          "viewerScenarioIds": [
+            "twiddle-tap-opponent-creature",
+            "twiddle-untap-own-land",
+            "twiddle-may-leave-it"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336": {
+      "name": "Maelstrom Pulse",
+      "oracleSha256": "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target nonland permanent and all other permanents with the same name as that permanent.",
+          "implementation": [
+            "interpreter: destroy target nonland permanent with sameNameAlso permanents (one simultaneous destruction; face-down permanents have no name, CR 708.2a)"
+          ],
+          "engineTestIds": [
+            "cards/maelstrom-pulse.test.ts::maelstrom-pulse-destroys-same-name",
+            "cards/maelstrom-pulse.test.ts::maelstrom-pulse-other-names-survive",
+            "batch21.test.ts::batch21-same-name-destroy-skips-face-down"
+          ],
+          "viewerScenarioIds": [
+            "maelstrom-pulse-destroys-same-name",
+            "maelstrom-pulse-other-names-survive"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dafe63ef-f3d6-45e7-877a-573da92ba85e": {
+      "name": "Pestilence",
+      "oracleSha256": "33e295867ac94797ca8c941c1e6eb3f761330e0417f9675b5eeaac15f6cc0c76",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.",
+          "implementation": [
+            "interpreter: endStep trigger (each player) with intervening-if countPermanents(creature, all) <= 0; sacrifice source"
+          ],
+          "engineTestIds": [
+            "cards/pestilence.test.ts::pestilence-sacrificed-with-no-creatures",
+            "cards/pestilence.test.ts::pestilence-stays-with-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "pestilence-sacrificed-with-no-creatures",
+            "pestilence-stays-with-a-creature"
+          ]
+        },
+        {
+          "oracleText": "{B}: This enchantment deals 1 damage to each creature and each player.",
+          "implementation": ["interpreter: {B}: 1 damage to each creature and each player"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81d72511-88b4-45ec-a5a9-e722caf55577": {
+      "name": "Mystical Teachings",
+      "oracleSha256": "86f138459dd3ec490ad510495a3773386260aa96f84c0540787cfc94616f4a9b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle.",
+          "implementation": [
+            "interpreter: searchLibrary anyOf(instant, hasKeyword flash) to hand, reveal; shuffle"
+          ],
+          "engineTestIds": [
+            "cards/mystical-teachings.test.ts::mystical-teachings-finds-flash-card",
+            "cards/mystical-teachings.test.ts::mystical-teachings-no-plain-creature-or-sorcery"
+          ],
+          "viewerScenarioIds": [
+            "mystical-teachings-finds-flash-card",
+            "mystical-teachings-no-plain-creature-or-sorcery"
+          ]
+        },
+        {
+          "oracleText": "Flashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback {5}{B}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

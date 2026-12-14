@@ -39,11 +39,14 @@ const returnFields = {
   op: 'lower',
   target: 'lower',
   ifYouControlled: 'unsupported',
+  sameNameAlso: 'unsupported',
 } satisfies Record<keyof Extract<Effect, { op: 'returnToHand' }>, FieldRole>;
-const destroyFields = { op: 'lower', target: 'lower', cantRegenerate: 'copy' } satisfies Record<
-  keyof Extract<Effect, { op: 'destroy' }>,
-  FieldRole
->;
+const destroyFields = {
+  op: 'lower',
+  target: 'lower',
+  cantRegenerate: 'copy',
+  sameNameAlso: 'unsupported',
+} satisfies Record<keyof Extract<Effect, { op: 'destroy' }>, FieldRole>;
 const exileSearchFields = { op: 'lower', target: 'lower' } satisfies Record<
   keyof Extract<Effect, { op: 'exileCreatureAndControllerSearchBasicLand' }>,
   FieldRole

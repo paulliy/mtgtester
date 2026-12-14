@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Mystical Teachings",
+  "supportCards": [
+    {
+      "name": "Scenario Flash Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flash"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mystical-teachings-finds-flash-card",
+      "title": "Mystical Teachings: find a card with flash",
+      "clauses": [1],
+      "instructions": [
+        "Cast Mystical Teachings and find Scenario Flash Bear (a creature with flash)."
+      ],
+      "expectedOutcome": "Scenario Flash Bear goes to your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Mystical Teachings"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Bear", "Scenario Flash Bear", "Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mystical Teachings/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Flash Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Flash Bear"],
+            "lacks": ["Scenario Bear", "Scenario Study"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mystical-teachings-no-plain-creature-or-sorcery",
+      "title": "Mystical Teachings: a creature without flash or a sorcery can't be found",
+      "clauses": [1],
+      "instructions": [
+        "Cast Mystical Teachings with only Scenario Bear (no flash) and Scenario Study (a sorcery) in your library."
+      ],
+      "expectedOutcome": "Neither card qualifies, so nothing goes to your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Mystical Teachings"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Bear", "Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mystical Teachings/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear", "Scenario Study"]
+          }
+        }
+      ]
+    }
+  ]
+}

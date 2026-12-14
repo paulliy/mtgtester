@@ -692,6 +692,12 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
             : manaValueAtLeast(n);
     return allOf(base, bound);
   }
+  // "an instant card or a card with flash" (Mystical Teachings): either branch qualifies.
+  const orKeyword = phrase.match(/^(an? .+? card) or a card with ([a-z ]+)$/);
+  if (orKeyword !== null && KEYWORD_SET.has(orKeyword[2] as string)) {
+    const base = parseSearchFilter(orKeyword[1] as string, card);
+    return base === null ? null : anyOf(base, withKeyword(orKeyword[2] as string));
+  }
   // "a creature card with defender" (Shield-Wall Sentinel).
   const keywordQualified = phrase.match(/^(.+? cards?) with ([a-z ]+)$/);
   if (keywordQualified !== null && KEYWORD_SET.has(keywordQualified[2] as string)) {

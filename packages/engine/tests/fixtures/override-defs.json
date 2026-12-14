@@ -11457,100 +11457,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "25c83d45-581f-48ba-b6bb-feb66e8a65c7",
-    "name": "Sewer-veillance Cam",
-    "handledLines": [
-      "When this artifact enters or leaves the battlefield, you may tap or untap target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this artifact enters, you may tap or untap target creature.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target creature.",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target creature.",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When this artifact leaves the battlefield, you may tap or untap target creature.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target creature.",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target creature.",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "leavesBattlefield"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "25c983e0-a8c9-4784-91a4-8fe04c6df882",
     "name": "Tocasia's Welcome",
     "handledLines": [
@@ -16668,8 +16574,7 @@
     "oracleId": "3640c29b-1534-4952-b297-619ade948431",
     "name": "Roaming Throne",
     "handledLines": [
-      "If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
-      "~ is the chosen type in addition to its other types."
+      "If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time."
     ],
     "def": {
       "ruleStatics": [
@@ -16688,17 +16593,6 @@
             ]
           },
           "kind": "triggerAdditionalTime"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "op": {
-            "addChosenSubtype": true,
-            "layer": 4
-          }
         }
       ]
     }
@@ -30865,79 +30759,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "656afde2-cdf3-4907-a0fc-7ac93f5d3e03",
-    "name": "Mind Over Matter",
-    "handledLines": [
-      "Discard a card: You may tap or untap target artifact, creature, or land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Discard a card: You may tap or untap target artifact, creature, or land.",
-            "effects": [
-              {
-                "op": "chooseOne",
-                "options": [
-                  {
-                    "description": "Tap target artifact, creature, or land.",
-                    "effects": [
-                      {
-                        "op": "tapTarget",
-                        "target": 0
-                      }
-                    ]
-                  },
-                  {
-                    "description": "Untap target artifact, creature, or land.",
-                    "effects": [
-                      {
-                        "op": "untapTarget",
-                        "target": 0
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "kind": "activated",
-            "optional": true,
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "count": 1,
-              "kind": "discardCard"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "65756e6d-9825-4ed6-91c4-79f1e3bd4ae5",
     "name": "Supernatural Stamina",
     "handledLines": [
@@ -31901,61 +31722,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "6b7e6ae4-2ee1-44bf-ac93-79fc87494515",
-    "name": "Merrow Reejerey",
-    "handledLines": [
-      "Whenever you cast a Merfolk spell, you may tap or untap target permanent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a Merfolk spell, you may tap or untap target permanent.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target permanent",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target permanent",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "subtype",
-              "value": "Merfolk"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -38288,59 +38054,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "83cf4235-eb4e-4c55-839a-f2740d41ed5e",
-    "name": "Pestermite",
-    "handledLines": [
-      "When this creature enters, you may tap or untap target permanent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may tap or untap target permanent.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target permanent.",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target permanent.",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8430ae03-2d4c-4031-aa29-4d53815ded78",
     "name": "Negative Zone Portal",
     "handledLines": [
@@ -38448,79 +38161,6 @@
               "kind": "self"
             },
             "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "846887e4-744f-44ce-9110-d09680b11e95",
-    "name": "Tolarian Kraken",
-    "handledLines": [
-      "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature.",
-          "effects": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "op": "mayPayManaThenReflexive",
-              "then": {
-                "description": "When you do, you may tap or untap target creature.",
-                "effects": [
-                  {
-                    "op": "chooseOne",
-                    "options": [
-                      {
-                        "description": "Tap target creature.",
-                        "effects": [
-                          {
-                            "op": "tapTarget",
-                            "target": 0
-                          }
-                        ]
-                      },
-                      {
-                        "description": "Untap target creature.",
-                        "effects": [
-                          {
-                            "op": "untapTarget",
-                            "target": 0
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "kind": "triggered",
-                "optional": true,
-                "targets": [
-                  {
-                    "kind": "creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "drawsCard"
           }
         }
       ]
@@ -60857,51 +60497,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "cf0799f3-ef64-4fcc-924a-5265e52c9727",
-    "name": "Impending Disaster",
-    "handledLines": [
-      "At the beginning of your upkeep, if there are seven or more lands on the battlefield, sacrifice this enchantment and destroy all lands."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, if there are seven or more lands on the battlefield, sacrifice this enchantment and destroy all lands.",
-          "effects": [
-            {
-              "op": "sacrifice",
-              "target": "source"
-            },
-            {
-              "op": "destroyEach",
-              "selector": {
-                "kind": "type",
-                "value": "Land"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 7,
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Land"
-              }
-            },
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "cf0936ea-2741-43a4-ad6a-a1258b54945b",
     "name": "Aura Thief",
     "handledLines": [
@@ -70830,75 +70425,6 @@
     }
   },
   {
-    "oracleId": "eb810d5c-903e-4ab4-874c-e49a686ca367",
-    "name": "Puppet Strings",
-    "handledLines": [
-      "{2}, {T}: You may tap or untap target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: You may tap or untap target creature.",
-            "effects": [
-              {
-                "op": "chooseOne",
-                "options": [
-                  {
-                    "description": "Tap target creature.",
-                    "effects": [
-                      {
-                        "op": "tapTarget",
-                        "target": 0
-                      }
-                    ]
-                  },
-                  {
-                    "description": "Untap target creature.",
-                    "effects": [
-                      {
-                        "op": "untapTarget",
-                        "target": 0
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "kind": "activated",
-            "optional": true,
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ebd6a3a0-ae8d-44e6-8d0b-048da6dd1f03",
     "name": "Uglúk of the White Hand",
     "handledLines": [
@@ -72137,62 +71663,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "eea4feef-2595-4ed2-92a0-11ccb3e7d40e",
-    "name": "Coercive Portal",
-    "handledLines": [
-      "At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card.",
-          "effects": [
-            {
-              "choices": [
-                "carnage",
-                "homage"
-              ],
-              "more": [
-                {
-                  "op": "sacrifice",
-                  "target": "source"
-                },
-                {
-                  "op": "destroyEach",
-                  "selector": {
-                    "kind": "not",
-                    "of": {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  }
-                }
-              ],
-              "op": "councilVote",
-              "otherwise": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "draw"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "eeb6f5eb-0e16-468e-9dfe-6ec8d8172f86",
@@ -89638,62 +89108,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-coercive-portal",
-    "name": "Coercive Portal",
-    "handledLines": [
-      "At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card.",
-          "effects": [
-            {
-              "choices": [
-                "carnage",
-                "homage"
-              ],
-              "more": [
-                {
-                  "op": "sacrifice",
-                  "target": "source"
-                },
-                {
-                  "op": "destroyEach",
-                  "selector": {
-                    "kind": "not",
-                    "of": {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  }
-                }
-              ],
-              "op": "councilVote",
-              "otherwise": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "draw"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-collective-effort",
@@ -111141,51 +110555,6 @@
     }
   },
   {
-    "oracleId": "oracle-impending-disaster",
-    "name": "Impending Disaster",
-    "handledLines": [
-      "At the beginning of your upkeep, if there are seven or more lands on the battlefield, sacrifice this enchantment and destroy all lands."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, if there are seven or more lands on the battlefield, sacrifice this enchantment and destroy all lands.",
-          "effects": [
-            {
-              "op": "sacrifice",
-              "target": "source"
-            },
-            {
-              "op": "destroyEach",
-              "selector": {
-                "kind": "type",
-                "value": "Land"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 7,
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Land"
-              }
-            },
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-improvisation-capstone",
     "name": "Improvisation Capstone",
     "handledLines": [
@@ -119659,61 +119028,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-merrow-reejerey",
-    "name": "Merrow Reejerey",
-    "handledLines": [
-      "Whenever you cast a Merfolk spell, you may tap or untap target permanent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a Merfolk spell, you may tap or untap target permanent.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target permanent",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target permanent",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "subtype",
-              "value": "Merfolk"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-meteor-crater",
     "name": "Meteor Crater",
     "handledLines": [
@@ -120276,79 +119590,6 @@
             "minAttackers": 2,
             "when": "attackDeclared"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-mind-over-matter",
-    "name": "Mind Over Matter",
-    "handledLines": [
-      "Discard a card: You may tap or untap target artifact, creature, or land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Discard a card: You may tap or untap target artifact, creature, or land.",
-            "effects": [
-              {
-                "op": "chooseOne",
-                "options": [
-                  {
-                    "description": "Tap target artifact, creature, or land.",
-                    "effects": [
-                      {
-                        "op": "tapTarget",
-                        "target": 0
-                      }
-                    ]
-                  },
-                  {
-                    "description": "Untap target artifact, creature, or land.",
-                    "effects": [
-                      {
-                        "op": "untapTarget",
-                        "target": 0
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "kind": "activated",
-            "optional": true,
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "count": 1,
-              "kind": "discardCard"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -127201,59 +126442,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-pestermite",
-    "name": "Pestermite",
-    "handledLines": [
-      "When this creature enters, you may tap or untap target permanent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may tap or untap target permanent.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target permanent.",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target permanent.",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-phyrexian-delver",
     "name": "Phyrexian Delver",
     "handledLines": [
@@ -128964,75 +128152,6 @@
             {
               "count": 2,
               "kind": "discardCard"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-puppet-strings",
-    "name": "Puppet Strings",
-    "handledLines": [
-      "{2}, {T}: You may tap or untap target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: You may tap or untap target creature.",
-            "effects": [
-              {
-                "op": "chooseOne",
-                "options": [
-                  {
-                    "description": "Tap target creature.",
-                    "effects": [
-                      {
-                        "op": "tapTarget",
-                        "target": 0
-                      }
-                    ]
-                  },
-                  {
-                    "description": "Untap target creature.",
-                    "effects": [
-                      {
-                        "op": "untapTarget",
-                        "target": 0
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "kind": "activated",
-            "optional": true,
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
             }
           ],
           "timing": "any"
@@ -132096,8 +131215,7 @@
     "oracleId": "oracle-roaming-throne",
     "name": "Roaming Throne",
     "handledLines": [
-      "If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
-      "~ is the chosen type in addition to its other types."
+      "If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time."
     ],
     "def": {
       "ruleStatics": [
@@ -132116,17 +131234,6 @@
             ]
           },
           "kind": "triggerAdditionalTime"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "op": {
-            "addChosenSubtype": true,
-            "layer": 4
-          }
         }
       ]
     }
@@ -135375,100 +134482,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-sewer-veillance-cam",
-    "name": "Sewer-veillance Cam",
-    "handledLines": [
-      "When this artifact enters or leaves the battlefield, you may tap or untap target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this artifact enters, you may tap or untap target creature.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target creature.",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target creature.",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When this artifact leaves the battlefield, you may tap or untap target creature.",
-          "effects": [
-            {
-              "op": "chooseOne",
-              "options": [
-                {
-                  "description": "Tap target creature.",
-                  "effects": [
-                    {
-                      "op": "tapTarget",
-                      "target": 0
-                    }
-                  ]
-                },
-                {
-                  "description": "Untap target creature.",
-                  "effects": [
-                    {
-                      "op": "untapTarget",
-                      "target": 0
-                    }
-                  ]
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "leavesBattlefield"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-shadrix-silverquill",
@@ -146519,79 +145532,6 @@
               }
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-tolarian-kraken",
-    "name": "Tolarian Kraken",
-    "handledLines": [
-      "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target creature.",
-          "effects": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "op": "mayPayManaThenReflexive",
-              "then": {
-                "description": "When you do, you may tap or untap target creature.",
-                "effects": [
-                  {
-                    "op": "chooseOne",
-                    "options": [
-                      {
-                        "description": "Tap target creature.",
-                        "effects": [
-                          {
-                            "op": "tapTarget",
-                            "target": 0
-                          }
-                        ]
-                      },
-                      {
-                        "description": "Untap target creature.",
-                        "effects": [
-                          {
-                            "op": "untapTarget",
-                            "target": 0
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "kind": "triggered",
-                "optional": true,
-                "targets": [
-                  {
-                    "kind": "creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "drawsCard"
           }
         }
       ]

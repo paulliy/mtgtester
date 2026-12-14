@@ -450,6 +450,7 @@
     "Luminous Rebuke": "c5f5c1d4766a1f7e01bbe05ab261e9a437a819a617e5d272b99fdc6316f72980",
     "Lurking Predators": "c8e0377f7eee329c48107ab2ea4931f08562c81696cbdf6470863fa619c848d1",
     "Madame Null, Power Broker": "3fd679e8d950b507d99a4a070fcc8d785e9eaae1ffc54f74694a0460a67e32ed",
+    "Maelstrom Pulse": "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790",
     "Magister of Worth": "451bf4625ff0897b90c9916de15185ef9e81de89f0bc1be1fcfb170f7d77c653",
     "Mahadi, Emporium Master": "a30b4eb0457c37784311162d42413ea17546cc3f1b4ac7864fecb5e721713fd2",
     "Malakir Rebirth // Malakir Mire": "e0707453e36b4abf8fa1bdc6bb1870907515b78f1a6deab2881d497ca1431b7f",
@@ -475,6 +476,7 @@
     "Memory Lapse": "89105211e02754548ad3ca6c8cfbd46c249dd13f2ede05050d02c982cae07b5c",
     "Merchant of the Vale // Haggle": "ee78ac8b837ae0db0dd0a3b940baa65a9bfb9ca289850a43a0d8e72463b4d6b5",
     "Merrow Harbinger": "d877bde7c67944e31a57d6657921e7734ce19c8ef9387d20becbef8f6b69b38a",
+    "Metallic Mimic": "a8c6973080b590e1aa460d1eae2e8ded9931d92986721c18ee90d8afba90467d",
     "Michelangelo, Mutant BFF": "0418633d293728d93d10480206f14f8228b73987887f92b07db5df260282a6d7",
     "Michiko Konda, Truth Seeker": "cb2ada5b8d71925822fca64f34bed81777cfff96d71c183470213cb575282a47",
     "Midgar, City of Mako // Reactor Raid": "3ff3a77164f4eefb79fd5179b7f8ab1405381c8ea0b66f5409e3166918d8a3b9",
@@ -509,6 +511,7 @@
     "Mystic Forge": "cf9d7ad93231927235c7773cf421c5d1865449e1166b7c23272cbce063d989dc",
     "Mystic Remora": "1d1cc6e3169c56b64038ea4a887b0ebe7e3898aadf6fb5b35221630fe12d04a0",
     "Mystic Sanctuary": "e893509bf714c1d47fb25d292a62e3a3c8a39c7d40915c5f97d1fcabea94688e",
+    "Mystical Teachings": "86f138459dd3ec490ad510495a3773386260aa96f84c0540787cfc94616f4a9b",
     "Namor, Atlantean King": "8f49c3a3c5992e8672714ddeb6cefbc9c87a0c1fed6b80e0272eda3883f643fa",
     "Nantuko Vigilante": "cefc5c5d355546425c93640efb61b3ee3ddd9c5b918a48ec7a943a05c1d6722e",
     "Nature's Claim": "1f276473b4050a3071164147d33d22aab8c40231908542f4673b0a9424de1fdc",
@@ -549,6 +552,7 @@
     "Pensive Professor": "d1bbff061cf9949664fef0a0f27c26aae1413e512e17fc6b85db90ca429500e8",
     "Perch Protection": "e9adf2313e4738116e684727c9ebc9efc4d3a1e85ee65f91f9040d618252c80d",
     "Persistent Specimen": "15b86a2ebc05f3da0938006160d54345e16f50bc1ec0a0b2e8ccfbd0d773146f",
+    "Pestilence": "33e295867ac94797ca8c941c1e6eb3f761330e0417f9675b5eeaac15f6cc0c76",
     "Phyrexian Metamorph": "db37c1301b7b7e3a6f2e48e3ac6f446b39e2aafaae415fb01d5e63f82b129a12",
     "Phyrexian Tower": "a7c3b5164f1d8387cf0508abed41b57dedd73a2e831e98327d32155adb566321",
     "Picklock Prankster // Free the Fae": "8978c741c951dc259bb2025586aa8bff8167e754b21d92f04a5ef62dbd001951",
@@ -788,6 +792,7 @@
     "Trumpeting Carnosaur": "0c5ea13210c3c4da02b3f6f89c624884f25632d6e12ccba9a5cad4e39a73f2d3",
     "Tuinvale Treefolk // Oaken Boon": "7544b8308d45410e86f6f9c14d264a7033c5a0eb6b2536915a7be277e4491b07",
     "Turn Aside": "3586ee18736c33528f0feace2e40aca09f603e25cd5390487c5630eab702e575",
+    "Twiddle": "ed77aef0288a9851c44b3bbf6ddc038581a325ebeba8c5429fb0cb4a7173e210",
     "Twilight Diviner": "8cb9a3f6392ac36ec4284df171a42f02873b495754ca2f156053cb4478cf43a4",
     "Twinflame Tyrant": "8e42b54004bd00d48845c1e46c0e29b657bb7224723966d1bb6175f68315e3eb",
     "Twining Twins // Swift Spiral": "f11ba0e7da5bb2a6cde3005674f15eddd0fc5f3f7199c2ca7bc7b40628f15186",
@@ -6528,6 +6533,34 @@
       "oracleText": "Willie Lumpkin can't be blocked.\nWhenever Willie Lumpkin deals combat damage to an opponent, you draw a card and that player may draw a card. If they do, that player can't attack you or permanents you control during their next turn.",
       "power": "1",
       "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "33e295867ac94797ca8c941c1e6eb3f761330e0417f9675b5eeaac15f6cc0c76": {
+      "oracleId": "dafe63ef-f3d6-45e7-877a-573da92ba85e",
+      "scryfallId": "29d852c4-bd53-4a3b-b1e2-896917cbc27f",
+      "name": "Pestilence",
+      "manaCost": "{2}{B}{B}",
+      "cmc": 4,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -14873,6 +14906,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790": {
+      "oracleId": "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336",
+      "scryfallId": "66f17263-b916-40f4-b175-fcfd5630103d",
+      "name": "Maelstrom Pulse",
+      "manaCost": "{1}{B}{G}",
+      "cmc": 3,
+      "colors": [
+        "B",
+        "G"
+      ],
+      "colorIdentity": [
+        "B",
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy target nonland permanent and all other permanents with the same name as that permanent.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "866376c3fcc7989d21904612c55ec4a25368530757e448e7f197553cf76d4cdd": {
       "oracleId": "bccb06f1-8839-4104-9ffa-c79a817f8378",
       "scryfallId": "d423365c-a32c-4060-b178-3221e3200387",
@@ -14921,6 +14984,37 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "86f138459dd3ec490ad510495a3773386260aa96f84c0540787cfc94616f4a9b": {
+      "oracleId": "81d72511-88b4-45ec-a5a9-e722caf55577",
+      "scryfallId": "3f88eacf-5c7b-4a35-86f0-af3b0516d4c2",
+      "name": "Mystical Teachings",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle.\nFlashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -18182,6 +18276,33 @@
       "keywords": [
         "Overload"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a8c6973080b590e1aa460d1eae2e8ded9931d92986721c18ee90d8afba90467d": {
+      "oracleId": "1f91297a-ec2b-4ea8-9198-aa1daac20ff8",
+      "scryfallId": "2623640e-51bb-4aba-a31f-1b6d170f58f6",
+      "name": "Metallic Mimic",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Shapeshifter",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter"
+      ],
+      "oracleText": "As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nEach other creature you control of the chosen type enters with an additional +1/+1 counter on it.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -26212,6 +26333,34 @@
       "keywords": [
         "Paradigm"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ed77aef0288a9851c44b3bbf6ddc038581a325ebeba8c5429fb0cb4a7173e210": {
+      "oracleId": "773ad2ef-5acc-49ea-8d85-056330e87039",
+      "scryfallId": "1b25858a-ab2d-441a-a3fe-6d5ecd7f05be",
+      "name": "Twiddle",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "You may tap or untap target artifact, creature, or land.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

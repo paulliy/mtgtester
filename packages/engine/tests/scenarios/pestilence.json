@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Pestilence",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pestilence-sacrificed-with-no-creatures",
+      "title": "Pestilence: sacrificed at the end step when no creatures are on the battlefield",
+      "clauses": [1],
+      "instructions": [
+        "Cast Pestilence with no creatures on the battlefield, then pass to the end step."
+      ],
+      "expectedOutcome": "Pestilence's end step trigger sacrifices it.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Pestilence"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pestilence/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Pestilence"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Pestilence"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pestilence-stays-with-a-creature",
+      "title": "Pestilence: stays while a creature is on the battlefield",
+      "clauses": [1],
+      "instructions": [
+        "Cast Pestilence while P2 controls Scenario Bear, then pass to the end step."
+      ],
+      "expectedOutcome": "The trigger's condition fails, so Pestilence stays.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Pestilence"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pestilence/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Pestilence"]
+          }
+        }
+      ]
+    }
+  ]
+}

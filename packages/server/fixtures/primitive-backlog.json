@@ -1864,14 +1864,6 @@
       "reason": "The schema has no primitive that lets you target opponents and their hexproof creatures as though they lacked hexproof until end of turn."
     },
     {
-      "name": "Maelstrom Pulse",
-      "rank": 3623,
-      "decks": 45384,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No selector matches permanents with the same name as the chosen target; sameNameAsSource reads the source's name, not the target's."
-    },
-    {
       "name": "Bucknard's Everfull Purse",
       "rank": 3733,
       "decks": 43983,
@@ -2180,6 +2172,10 @@
     },
     {
       "name": "Luminous Rebuke",
+      "by": "modeled"
+    },
+    {
+      "name": "Maelstrom Pulse",
       "by": "modeled"
     },
     {

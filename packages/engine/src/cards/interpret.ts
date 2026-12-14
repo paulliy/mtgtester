@@ -4857,6 +4857,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       chosenCreatureType = true;
       continue;
     }
+    // "This creature is the chosen type in addition to its other types." (Metallic Mimic,
+    //     Adaptive Automaton): a layer-4 addition of the type chosen as it entered.
+    if (chosenCreatureType && lower === '~ is the chosen type in addition to its other types') {
+      staticEffects.push({ affects: SELF, op: { layer: 4, addChosenSubtype: true } });
+      continue;
+    }
     // 3b. "~ enters with three +1/+1 counters on it" â€” a replacement effect (CR 614.1c),
     //     applied in `makePermanent`, never a trigger. See `CardDefinition.entersWithCounters`.
     {

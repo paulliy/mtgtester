@@ -4644,6 +4644,69 @@ function parseBatch4Forms(
       return listed.keywords.map((keyword) => ({ op: 'grantKeywordUntilEot', target, keyword }));
     }
   }
+  // "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this
+  // enchantment." (Pestilence): the source itself, only while its controller still controls it
+  // (CR 701.21a). A spell is never on the battlefield, so it has no such sentence.
+  if (
+    /^sacrifice (?:~|this (?:artifact|creature|enchantment|land|permanent))$/.test(s) &&
+    !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
+  )
+    return [{ op: 'sacrifice', target: 'source' }];
+  // "You may tap or untap target artifact, creature, or land." (Twiddle, Twitch): the choice is
+  // made on resolution; "you may" adds leaving it as it is.
+  {
+    const m = s.match(/^(you may )?tap or untap (another )?target (.+)$/);
+    const clause = m === null ? null : parseTargetClause(`${m[2] ?? ''}${m[3] as string}`);
+    if (m !== null && clause !== null && clause.kind !== 'player' && clause.kind !== 'spell') {
+      const target = alloc(clause.kind, clause.filter, clause.controller);
+      return [
+        {
+          op: 'chooseOne',
+          options: [
+            { effects: [{ op: 'tapTarget', target }], description: 'Tap it' },
+            { effects: [{ op: 'untapTarget', target }], description: 'Untap it' },
+            ...(m[1] === undefined ? [] : [{ effects: [], description: 'Leave it as it is' }]),
+          ],
+        },
+      ];
+    }
+  }
+  // "Destroy target nonland permanent and all other permanents with the same name as that
+  // permanent" (Maelstrom Pulse), "Return … to their owners' hands" (Echoing Truth), "Target
+  // creature and all other creatures with the same name as that creature get +2/+2 until end of
+  // turn" (Echoing Courage): the target and the others matching the noun share one event.
+  {
+    const m =
+      s.match(
+        /^(destroy|return) target (.+?) and all other (creatures|permanents) with the same name as that (?:creature|permanent)( to their owners' hands)?$/,
+      ) ??
+      s.match(
+        /^()target (.+?) and all other (creatures|permanents) with the same name as that (?:creature|permanent) get ([+-]\d+)\/([+-]\d+) until end of turn$/,
+      );
+    const clause = m === null ? null : parseTargetClause(m[2] as string);
+    const verb = m?.[1];
+    if (
+      m !== null &&
+      clause !== null &&
+      clause.kind !== 'player' &&
+      clause.kind !== 'spell' &&
+      (verb === 'destroy' ? m[4] === undefined : verb === 'return' ? m[4] !== undefined : true)
+    ) {
+      const target = alloc(clause.kind, clause.filter, clause.controller);
+      const sameNameAlso = m[3] as 'creatures' | 'permanents';
+      if (verb === 'destroy') return [{ op: 'destroy', target, sameNameAlso }];
+      if (verb === 'return') return [{ op: 'returnToHand', target, sameNameAlso }];
+      return [
+        {
+          op: 'pumpUntilEot',
+          target,
+          power: constant(Number(m[4])),
+          toughness: constant(Number(m[5])),
+          sameNameAlso,
+        },
+      ];
+    }
+  }
   // "Untap target Forest" (Arbor Elf) / "Tap target permanent" / "untap target legendary
   // permanent" (Minamo): any target noun the target grammar reads, never a player.
   {

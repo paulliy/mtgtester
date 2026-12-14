@@ -2190,6 +2190,92 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, permanent(page, 'P1', 'Plains').first());
       await expect(tapBadge(page, 'P1', 'Plains')).toHaveCount(1);
     },
+    'metallic-mimic-chosen-type-is-its-type': async (page) => {
+      await cast(page, 'Metallic Mimic', /Metallic Mimic/);
+      const elf = page.locator('.decision-panel').getByRole('button', { name: 'Elf', exact: true });
+      await passStackUntil(page, elf);
+      await elf.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Metallic Mimic'));
+      await expect(permanent(page, 'P1', 'Metallic Mimic').locator('.pt')).toHaveText('3/2');
+    },
+    'metallic-mimic-other-type-not-an-elf': async (page) => {
+      await cast(page, 'Metallic Mimic', /Metallic Mimic/);
+      const goblin = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: 'Goblin', exact: true });
+      await passStackUntil(page, goblin);
+      await goblin.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Metallic Mimic'));
+      await expect(permanent(page, 'P1', 'Metallic Mimic').locator('.pt')).toHaveText('2/1');
+    },
+    'twiddle-tap-opponent-creature': async (page) => {
+      await startCast(page, 'Twiddle');
+      await permanent(page, 'P2', 'Scenario Bear').first().click();
+      await confirmButton(page).click();
+      const tap = page.getByRole('button', { name: 'Tap it', exact: true });
+      await passStackUntil(page, tap);
+      await tap.click();
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'twiddle-untap-own-land': async (page) => {
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(1);
+      await startCast(page, 'Twiddle');
+      await permanent(page, 'P1', 'Forest').first().click();
+      await confirmButton(page).click();
+      const untap = page.getByRole('button', { name: 'Untap it', exact: true });
+      await passStackUntil(page, untap);
+      await untap.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Twiddle'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(0);
+    },
+    'twiddle-may-leave-it': async (page) => {
+      await startCast(page, 'Twiddle');
+      await permanent(page, 'P2', 'Scenario Bear').first().click();
+      await confirmButton(page).click();
+      const leave = page.getByRole('button', { name: 'Leave it as it is', exact: true });
+      await passStackUntil(page, leave);
+      await leave.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Twiddle'));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'maelstrom-pulse-destroys-same-name': async (page) => {
+      await castAt(page, 'Maelstrom Pulse', ['P2', 'Scenario Bear'], /Maelstrom Pulse[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P3', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'maelstrom-pulse-other-names-survive': async (page) => {
+      await castAt(page, 'Maelstrom Pulse', ['P2', 'Scenario Ogre'], /Maelstrom Pulse[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await expect(permanent(page, 'P2', 'Scenario Bear').first()).toBeVisible();
+    },
+    'pestilence-sacrificed-with-no-creatures': async (page) => {
+      await cast(page, 'Pestilence', /Pestilence[^]*resolves/);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Pestilence'));
+      await expect(permanent(page, 'P1', 'Pestilence')).toHaveCount(0);
+    },
+    'pestilence-stays-with-a-creature': async (page) => {
+      await cast(page, 'Pestilence', /Pestilence[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Pestilence')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Pestilence')).toHaveCount(0);
+    },
+    'mystical-teachings-finds-flash-card': async (page) => {
+      await cast(page, 'Mystical Teachings', /Mystical Teachings/);
+      const flash = searchChoice(page, 'Scenario Flash Bear');
+      await passStackUntil(page, flash);
+      await expect(searchChoice(page, 'Scenario Bear')).toHaveCount(0);
+      await expect(searchChoice(page, 'Scenario Study')).toHaveCount(0);
+      await flash.click();
+      await passStackUntil(page, hand(page, 'Scenario Flash Bear'));
+    },
+    'mystical-teachings-no-plain-creature-or-sorcery': async (page) => {
+      await cast(page, 'Mystical Teachings', /Mystical Teachings/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+      await expect(hand(page, 'Scenario Study')).toHaveCount(0);
+    },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
