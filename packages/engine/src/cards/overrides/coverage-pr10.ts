@@ -292,16 +292,14 @@ export function registerPr10AbilityStackOverrides(): void {
 
 /** PR10.18, 10.24: triggered abilities that trigger an additional time. */
 export function registerPr10TriggerDoublingOverrides(): void {
-  // PR10.18: ward and the creature type choice are interpreted; the type is the one chosen for it.
+  // PR10.18: ward, the creature type choice and the chosen type are interpreted.
   replaceCard(
     '3640c29b-1534-4952-b297-619ade948431',
     'Roaming Throne',
     [
-      '~ is the chosen type in addition to its other types.',
       'If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.',
     ],
     {
-      staticEffects: [{ affects: SELF, op: { layer: 4, addChosenSubtype: true } }],
       ruleStatics: [
         {
           kind: 'triggerAdditionalTime',

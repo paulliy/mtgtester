@@ -2115,6 +2115,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'maelstrom-pulse.json',
+    file: scenarioFile(
+      'maelstrom-pulse.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/maelstrom-pulse.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'malcator-purity-overseer.json',
     file: scenarioFile(
       'malcator-purity-overseer.json',
@@ -2232,6 +2245,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/merrow-harbinger.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'metallic-mimic.json',
+    file: scenarioFile(
+      'metallic-mimic.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/metallic-mimic.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2367,6 +2390,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'myr-retriever.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/myr-retriever.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mystical-teachings.json',
+    file: scenarioFile(
+      'mystical-teachings.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mystical-teachings.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2567,6 +2603,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/persistent-specimen.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'pestilence.json',
+    file: scenarioFile(
+      'pestilence.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/pestilence.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3769,6 +3815,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'turn-aside.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/turn-aside.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'twiddle.json',
+    file: scenarioFile(
+      'twiddle.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/twiddle.json', import.meta.url),
         'utf8',
       ),
     ),

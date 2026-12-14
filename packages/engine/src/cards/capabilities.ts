@@ -365,6 +365,7 @@ const shapes = {
     total: { node: 'Value' },
     else: { array: { node: 'Effect' } },
     ifYouControlled: { array: { node: 'Effect' } },
+    sameNameAlso: leaf,
     throughNextTurn: leaf,
     onWin: { array: { node: 'Effect' } },
     onLose: { array: { node: 'Effect' } },

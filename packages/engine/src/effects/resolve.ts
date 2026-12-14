@@ -124,7 +124,12 @@ import { withoutReserved } from '../mana/activation';
 import type { ParsedManaCost, PaymentPlan } from '../mana/cost';
 import type { SpellPaymentChoice } from '../mana/spell-payment';
 import { addMana, removeMana, selectEntriesToSpend } from '../mana/pool';
-import type { GainControlIRDuration, ManaEntry, PaymentPurpose } from '../cards/ability';
+import type {
+  GainControlIRDuration,
+  ManaEntry,
+  PaymentPurpose,
+  SameNameAlso,
+} from '../cards/ability';
 import { debug, emit } from '../log/log';
 import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
@@ -317,6 +322,65 @@ function* destroyPermanent(
   emit(ctx, 'destroy', { target: perm.name, source: source.name });
   yield* moveObject(ctx, perm, { zone: 'graveyard' });
   return true;
+}
+
+/**
+ * The target and every other battlefield permanent (or creature) sharing its name, read now. A
+ * face-down permanent has no name (CR 708.2a), so it neither shares one nor lends its own.
+ */
+function sameNameGroup(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  also: SameNameAlso | undefined,
+): EnginePermanent[] {
+  if (also === undefined || perm.faceDown === true) return [perm];
+  return [
+    perm,
+    ...ctx.state.battlefield.filter(
+      (other) =>
+        other !== perm &&
+        other.faceDown !== true &&
+        other.name === perm.name &&
+        (also === 'permanents' || isCreaturePermanent(ctx, other)),
+    ),
+  ];
+}
+
+/**
+ * Destroys these permanents as one event (CR 701.7): indestructibility is read before any of
+ * them leaves, and death watchers see one simultaneous departure. Returns what each destroyed
+ * one was as it left, for "destroyed this way".
+ */
+function* destroySimultaneously(
+  ctx: GameContext,
+  source: EffectSource,
+  affected: readonly EnginePermanent[],
+  cantRegenerate: boolean,
+): GameGen<{ id: string; controllerId: string; token: boolean; creature: boolean }[]> {
+  const protectedIds = new Set(
+    affected.filter((perm) => hasKeyword(ctx, perm, 'indestructible')).map((perm) => perm.id),
+  );
+  const destroyed: EnginePermanent[] = [];
+  for (const perm of affected) {
+    // An umbra armor replacement earlier in this loop may already have destroyed it.
+    if (!ctx.state.battlefield.includes(perm)) continue;
+    if (protectedIds.has(perm.id)) {
+      emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
+    } else if (!(yield* replaceDestruction(ctx, perm, cantRegenerate))) {
+      emit(ctx, 'destroy', { target: perm.name, source: source.name });
+      destroyed.push(perm);
+    }
+  }
+  // An umbra armor replacement later in the loop may already have destroyed one of these.
+  const moving = destroyed.filter((perm) => ctx.state.battlefield.includes(perm));
+  const facts = moving.map((perm) => ({
+    id: perm.id,
+    controllerId: perm.controllerId,
+    token: perm.isToken,
+    creature: computeCharacteristics(ctx, perm).types.includes('Creature'),
+  }));
+  yield* movePermanentsToGraveyard(ctx, moving);
+  return facts;
 }
 
 /** Any engine object with this stable object id, in whatever zone it currently occupies. */
@@ -2838,29 +2902,31 @@ function* executeAbilityEffects(
       case 'pumpUntilEot': {
         const t = ref(effect.target);
         if (t === null) break;
-        const perm = findPermanent(ctx, t);
-        if (perm === undefined) break;
+        const target = findPermanent(ctx, t);
+        if (target === undefined) break;
         const power = amountOf(effect.power);
         const toughness = amountOf(effect.toughness);
-        ctx.state.effects.push({
-          id: `eff-${ctx.state.nextObjectNum++}`,
-          sourceId: source.cardId,
-          description: `${perm.name} gets ${signed(power)}/${signed(toughness)} until end of turn`,
-          targetCardIds: [perm.cardId],
-          kind: 'ptDelta',
-          power,
-          toughness,
-          timestamp: ctx.state.nextTimestamp++,
-        });
-        const pt = effectivePT(ctx, perm);
-        emit(ctx, 'pump', {
-          source: source.name,
-          target: perm.name,
-          power,
-          toughness,
-          nowPower: pt.power,
-          nowToughness: pt.toughness,
-        });
+        for (const perm of sameNameGroup(ctx, target, effect.sameNameAlso)) {
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: `${perm.name} gets ${signed(power)}/${signed(toughness)} until end of turn`,
+            targetCardIds: [perm.cardId],
+            kind: 'ptDelta',
+            power,
+            toughness,
+            timestamp: ctx.state.nextTimestamp++,
+          });
+          const pt = effectivePT(ctx, perm);
+          emit(ctx, 'pump', {
+            source: source.name,
+            target: perm.name,
+            power,
+            toughness,
+            nowPower: pt.power,
+            nowToughness: pt.toughness,
+          });
+        }
         break;
       }
       case 'creaturesCantBeBlockedThisTurn': {
@@ -3774,6 +3840,15 @@ function* executeAbilityEffects(
         if (t === null) break;
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
+        if (effect.sameNameAlso !== undefined) {
+          yield* destroySimultaneously(
+            ctx,
+            source,
+            sameNameGroup(ctx, perm, effect.sameNameAlso),
+            effect.cantRegenerate === true,
+          );
+          break;
+        }
         yield* destroyPermanent(ctx, source, perm, effect.cantRegenerate === true);
         break;
       }
@@ -3832,29 +3907,12 @@ function* executeAbilityEffects(
         // CR 701.7: evaluate indestructibility before any static-granting permanent leaves.
         // Replacements and all death watchers likewise see one simultaneous departure event.
         const affected = affectedBy(ctx, source, effect.selector, extraScope?.eventPlayerId);
-        const protectedIds = new Set(
-          affected.filter((perm) => hasKeyword(ctx, perm, 'indestructible')).map((perm) => perm.id),
+        const facts = yield* destroySimultaneously(
+          ctx,
+          source,
+          affected,
+          effect.cantRegenerate === true,
         );
-        const destroyed: EnginePermanent[] = [];
-        for (const perm of affected) {
-          // An umbra armor replacement earlier in this loop may already have destroyed it.
-          if (!ctx.state.battlefield.includes(perm)) continue;
-          if (protectedIds.has(perm.id)) {
-            emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
-          } else if (!(yield* replaceDestruction(ctx, perm, effect.cantRegenerate === true))) {
-            emit(ctx, 'destroy', { target: perm.name, source: source.name });
-            destroyed.push(perm);
-          }
-        }
-        // An umbra armor replacement later in the loop may already have destroyed one of these.
-        const moving = destroyed.filter((perm) => ctx.state.battlefield.includes(perm));
-        const facts = moving.map((perm) => ({
-          id: perm.id,
-          controllerId: perm.controllerId,
-          token: perm.isToken,
-          creature: computeCharacteristics(ctx, perm).types.includes('Creature'),
-        }));
-        yield* movePermanentsToGraveyard(ctx, moving);
         // "Destroyed this way": those the destruction put into a graveyard (a regenerated or
         // replaced one was not destroyed), as they last were on the battlefield (CR 608.2h). A
         // token goes to the graveyard before it ceases to exist (CR 111.7), so it counts.
@@ -8468,6 +8526,13 @@ function* executeAbilityEffects(
         const t = ref(effect.target);
         if (t === null) break;
         const perm = findPermanent(ctx, t);
+        if (perm !== undefined && effect.sameNameAlso !== undefined) {
+          const group = sameNameGroup(ctx, perm, effect.sameNameAlso);
+          for (const each of group)
+            emit(ctx, 'returnToHand', { target: each.name, source: source.name });
+          yield* moveObjects(ctx, group, { zone: 'hand' });
+          break;
+        }
         if (perm !== undefined) {
           const controlled = perm.controllerId === controller.id;
           emit(ctx, 'returnToHand', { target: perm.name, source: source.name });

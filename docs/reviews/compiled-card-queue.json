@@ -14782,9 +14782,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads 'sacrifice this <permanent>' (batch 21)"
       }
     },
     {

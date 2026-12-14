@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "card": "Metallic Mimic",
+  "supportCards": [
+    {
+      "name": "Scenario Elf Lord",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{1}{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Other Elf creatures you control get +1/+1."
+    },
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "metallic-mimic-chosen-type-is-its-type",
+      "title": "Metallic Mimic: choosing Elf makes it an Elf",
+      "clauses": [1, 2],
+      "instructions": [
+        "With Scenario Elf Lord (other Elves you control get +1/+1) out, cast Metallic Mimic and choose Elf."
+      ],
+      "expectedOutcome": "Metallic Mimic is an Elf as well, so the lord makes it 3/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Metallic Mimic"],
+          "battlefield": ["Scenario Elf Lord", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Metallic Mimic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Elf"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Metallic Mimic"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Metallic Mimic",
+            "power": 3,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "metallic-mimic-other-type-not-an-elf",
+      "title": "Metallic Mimic: choosing Goblin does not make it an Elf",
+      "clauses": [1, 2],
+      "instructions": ["With Scenario Elf Lord out, cast Metallic Mimic and choose Goblin."],
+      "expectedOutcome": "Metallic Mimic is a Goblin, not an Elf, so it stays 2/1.",
+      "seats": {
+        "P1": {
+          "hand": ["Metallic Mimic"],
+          "battlefield": ["Scenario Elf Lord", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Metallic Mimic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Goblin"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Metallic Mimic",
+            "power": 2,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

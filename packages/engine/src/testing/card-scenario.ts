@@ -61,7 +61,8 @@ export interface SeatSpec {
 
 /**
  * One scripted decision. `choose` names one legal action by its description, as a substring or a
- * `/pattern/flags` string; `targets` names each target slot's choice, a seat or a card name.
+ * `/pattern/flags` string; `targets` names each target slot's choice, a seat or a card name
+ * ("P2:Scenario Bear" for the one P2 controls when several permanents share the name).
  */
 export interface ScenarioStep {
   player: Seat;
@@ -621,8 +622,17 @@ export function scenarioTargets(
     );
   const names = namesById(state);
   return slots.map((slot, index) => {
-    const want = step.targets![index]!;
-    const matching = slot.options.filter((option) => option === want || names.get(option) === want);
+    // "P2:Scenario Bear": the permanent of that name P2 controls, when several share the name.
+    const qualified = step.targets![index]!.match(/^(P[1-4]):(.+)$/);
+    const want = qualified === null ? step.targets![index]! : (qualified[2] as string);
+    const controlledBy = (option: string): boolean =>
+      qualified === null ||
+      state.battlefield.some(
+        (permanent) => permanent.id === option && permanent.controllerId === qualified[1],
+      );
+    const matching = slot.options.filter(
+      (option) => (option === want || names.get(option) === want) && controlledBy(option),
+    );
     if (matching.length !== 1)
       throw new Error(
         `target ${index + 1} of "${step.choose}" names "${want}", which matches ${matching.length} of: ${slot.options

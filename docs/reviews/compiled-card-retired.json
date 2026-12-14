@@ -296,6 +296,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the reward follows even when the counter removal fails (source destroyed in response)."
     },
     {
+      "name": "Coercive Portal",
+      "oracleId": "eea4feef-2595-4ed2-92a0-11ccb3e7d40e",
+      "patchSha256": "60b4e8a90fd7de47f085aac80f6c1fc95c6034c1aaf2681afc8a8b8d3b93a164",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads 'sacrifice this <permanent>' (batch 21)"
+    },
+    {
       "name": "Combat Tutorial",
       "oracleId": "2a483d95-ff99-40b4-9071-6e78585090d5",
       "patchSha256": "5019b3c97909669f1ee3dfae976bc647147ec90cbc7ec20e62e3ca7b40b0e882",
@@ -730,6 +737,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: multi-card blink is sequential, not simultaneous (exile together, return together)."
     },
     {
+      "name": "Impending Disaster",
+      "oracleId": "cf0799f3-ef64-4fcc-924a-5265e52c9727",
+      "patchSha256": "3f48dee1fd8b8f41e32422344ecd57334d2e3d87010d4fcc79ff0dd988c53a50",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads 'sacrifice this <permanent>' (batch 21)"
+    },
+    {
       "name": "Imposing Sovereign",
       "oracleId": "4bba3663-7f3c-4589-88aa-cf0bfe36b171",
       "patchSha256": "190cc896e4484bb4183b465406bad48b34ea6ddaa52019512b9e80bbc8380d2b",
@@ -940,11 +954,25 @@
       "reason": "Owner review on PR #72, 2026-11-17: the reward follows even when the counter removal fails (source destroyed in response)."
     },
     {
+      "name": "Merrow Reejerey",
+      "oracleId": "6b7e6ae4-2ee1-44bf-ac93-79fc87494515",
+      "patchSha256": "4218feb22e54f396d2bf67dd30cb96fd58d9eb86e80016ef10836066f4641308",
+      "batch": "chunk-005",
+      "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
+    },
+    {
       "name": "Merry, Warden of Isengard",
       "oracleId": "1b600345-2b89-45bc-98c8-609fdd08a5fd",
       "patchSha256": "e532de5154546c3546f701086f05664108ab31586dc306473e60e0c2f4e4cca4",
       "batch": "chunk-007",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Mind Over Matter",
+      "oracleId": "656afde2-cdf3-4907-a0fc-7ac93f5d3e03",
+      "patchSha256": "163715b31c0382d5e9f9e1976bf10eadf39eedf40e24ec0c8f65a9ed831f0f90",
+      "batch": "chunk-009",
+      "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
       "name": "Mirrorworks",
@@ -1059,6 +1087,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Pestermite",
+      "oracleId": "83cf4235-eb4e-4c55-839a-f2740d41ed5e",
+      "patchSha256": "40cdc8883e80b9b33368292461242c7e4b49fca0162bc60c38b072942257711d",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
+    },
+    {
       "name": "Phantom Train",
       "oracleId": "a0c4eb78-bee0-42c6-ab1e-64bacde87960",
       "patchSha256": "a19a8204a87db252714c576272be03c55d513f0b85cb3fa00fd93f3f398a7f92",
@@ -1120,6 +1155,13 @@
       "patchSha256": "215ac809e61beca415c97bf8beeb9971c21f72b231ec84217f5aa0998235c348",
       "batch": "chunk-006",
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
+    },
+    {
+      "name": "Puppet Strings",
+      "oracleId": "eb810d5c-903e-4ab4-874c-e49a686ca367",
+      "patchSha256": "bd02d3d5f82f8573047473493f61d74e802ed0f2f60ad90dc0c0aba769b1f7a7",
+      "batch": "chunk-012",
+      "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
       "name": "Rage into the Valley",
@@ -1323,6 +1365,13 @@
       "patchSha256": "2a90a06fe9f16c1521b928a8da8defad838669d84f2c84dc0220bc6efb559b53",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: its damage is dealt in two events, not simultaneously."
+    },
+    {
+      "name": "Sewer-veillance Cam",
+      "oracleId": "25c83d45-581f-48ba-b6bb-feb66e8a65c7",
+      "patchSha256": "87ee3dda8284ce0741253e7c496e1913e38ff26fb96e3b421539b2ec5208af2a",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
       "name": "Shadow-Rite Priest",
@@ -1554,6 +1603,13 @@
       "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
       "batch": "chunk-012",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Tolarian Kraken",
+      "oracleId": "846887e4-744f-44ce-9110-d09680b11e95",
+      "patchSha256": "e635c85d6b2919e0f0b99539ee5732557e8388f84927a1b154bec44a991ab606",
+      "batch": "chunk-012",
+      "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
       "name": "Tormod's Crypt",
