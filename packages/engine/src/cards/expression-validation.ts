@@ -724,6 +724,7 @@ const effectExpressions = {
   chooseAttackersAndBlockers: {},
   addAttackRequirement: { selector: optional(selector) },
   cantBlockEach: { selector: selector },
+  cantBlockThisTurnRule: { selector: selector },
   limitAttacksToNearestOpponent: {},
   attackLifeTaxUntilYourNextTurn: {},
   chooseOpponentForSource: {},

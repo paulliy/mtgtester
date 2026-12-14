@@ -8776,6 +8776,18 @@ function* executeAbilityEffects(
         emit(ctx, 'combatChoice', { source: source.name }, controller.id);
         break;
       }
+      case 'cantBlockThisTurnRule': {
+        (ctx.state.blockRestrictions ??= []).push({
+          id: `br-${ctx.state.nextObjectNum++}`,
+          controllerId: controller.id,
+          objectIds: [],
+          selector: effect.selector,
+          sourceCardId: source.cardId,
+          expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
+        });
+        emit(ctx, 'cantBlockThisTurn', { source: source.name });
+        break;
+      }
       case 'cantBlockEach': {
         const objectIds = selectPermanents(ctx, effect.selector, {
           cardId: source.cardId,
@@ -10204,7 +10216,14 @@ function* executeAbilityEffects(
           ability: {
             kind: 'triggered',
             targets: [],
-            effects: [{ op: 'returnExiledTriggerObject', returnUnder: effect.returnUnder }],
+            effects: [
+              {
+                op: 'returnExiledTriggerObject',
+                returnUnder: effect.returnUnder,
+                ...(effect.tapped === true && { tapped: true as const }),
+                ...(effect.withCounter !== undefined && { withCounter: effect.withCounter }),
+              },
+            ],
             description: `Return ${exiled.name} to the battlefield`,
           },
           // Survives a cleanup it has not reached yet: an end step that already began (this
@@ -10220,6 +10239,8 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, card, {
           zone: 'battlefield',
           controllerId: effect.returnUnder === 'owner' ? card.ownerId : source.controllerId,
+          ...(effect.tapped === true && { entersTapped: true }),
+          ...(effect.withCounter !== undefined && { withCounters: { [effect.withCounter]: 1 } }),
         });
         break;
       }

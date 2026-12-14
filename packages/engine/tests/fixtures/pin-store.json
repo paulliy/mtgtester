@@ -358,6 +358,7 @@
     "Harvest Season": "3f013020bdf1351d15c88eff85e1030be7f07537aff30256a911ba95125b7c9f",
     "Hateful Eidolon": "e7a12e590277e4c921c0476669518070e7a0b69b7d0050cdac1b521499b42c72",
     "Haunt of the Dead Marshes": "b0e0bfecb2883ae735f246fe918d959e9ca565b41e720f9e92b01c8c377bb01c",
+    "Hazardous Blast": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
     "Herald of Amity": "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9",
     "Herald of Secret Streams": "6b4d444a6d00b905def277af0d239e2d03b82ed76db22978a02e438eee9d2e0b",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
@@ -416,6 +417,7 @@
     "Keeper of Secrets": "4ef53442c20bda37718ff851155d979ab82ef135f39dc7da1f7076c9a88bdc5a",
     "Killian, Decisive Mentor": "9fb904773a37d5dfc96613bda4ee5769f97846fda7dc3370f6e501fdf12d4b0f",
     "Killian, Ink Duelist": "dc5a598c8b1bda5db8590ef9abe9f717f4d02dd5b97c0900aeec62a96e21e1e2",
+    "Kindred Discovery": "4bc775120ae92c64f8981ac834e7c8aff99b9e73fb2628cb0a728577f94b1ddc",
     "Kindred Dominance": "3285a6eb4d248d89a5dca0303e3511f29b97b41d132c7c5e3edef18f25fc81a1",
     "Kinjalli's Sunwing": "b8a926d267c638283af92a4c73e210717cb257ea222697c8621878b4f3dbac99",
     "Kismet": "bc3eccefaca6d6791b078c4652cf164d9f3b55be5894552eb6d427662de3da13",
@@ -537,6 +539,7 @@
     "Ophiomancer": "e917a95119e377d732e553e35c825961242422954d58747b95b6d551413670fa",
     "Oppression": "94486b101e3ab95e200fe5b1839ee3513fe9a59cb0e0184d17e77992ddf5465d",
     "Orcish Bowmasters": "3c4bc104923da2a3c0badd8e6b2afa236c76ca356d66962ada12c5f3dfde4b99",
+    "Otherworldly Journey": "36556fb4e104d2a0464de07f35e322f36bc3a6fc7ddf588465ace7eaaee2de7b",
     "Out of the Tombs": "8d816e435c5897d424a7ac741fafa1b74a906e68f1e06201b0c9a853940fe0ff",
     "Overwhelming Instinct": "36384c4717eb98cb0c4b0d99f53f8926e38be5eaf929cc46a2d73fc78583599b",
     "Overwhelming Remorse": "c68bf6eb8b507928d7d2ec977a5535cd4bb279792b1acf7e8347464297c87c23",
@@ -808,9 +811,11 @@
     "Urabrask the Hidden": "160e18f9c18750116529000fc367caed7de28c31e7f4855c19ed6562eae38993",
     "Urza's Incubator": "b3c2b488d20fba1c17600e29bf2aa6d817d4deb4dfbc342bf10c72193c501678",
     "Urza's Saga": "af2957876fc1d3287eaf3740e9ebd11d65924f1b62859fb62ceafb570f68d339",
+    "Uthros Psionicist": "53ce4897043831e824e5b0746c900f3e85c87a0ae107fb808182e4aeced6874d",
     "Valakut Awakening // Valakut Stoneforge": "2e683a7ba9875b006532bca335c30b7a298b97b5f42738a0c93a6e1149953c7c",
     "Vampire Cutthroat": "45aa4c537d62ec06a1aa9d2d68a554c6e8a11c1e2833833979f691e23777770a",
     "Vandalblast": "939b8ed66d5dbaf542fffb63c75bf1731472c8b7a57754627419c4e7c35b25e9",
+    "Vanquisher's Banner": "ba82997680c3c64ca236a059475b9b2bc5fa9083ab1287a7f1c4a464bfc5fad9",
     "Vapor Snag": "acbc865ea503c35840cb18f4ad4595734210ed22082aa2e3dceeb9379bcbd4ca",
     "Varchild, Betrayer of Kjeldor": "04ba70c67014069858dcb1361c33002279471f1afe6a57438689d248a8df0b68",
     "Vastwood Surge": "5922182fae289ab48ae49f025ac55977e4bf45975284d4d5b0663666de3fd5f5",
@@ -6816,6 +6821,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "36556fb4e104d2a0464de07f35e322f36bc3a6fc7ddf588465ace7eaaee2de7b": {
+      "oracleId": "4a080242-412d-4968-ad57-2667dab977f5",
+      "scryfallId": "5cd220e4-2e2a-437e-aa4e-1007247c8e4d",
+      "name": "Otherworldly Journey",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant — Arcane",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [
+        "Arcane"
+      ],
+      "oracleText": "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3673b01c86f2953d46be78a773f7905753470278bcea100a46bec827bba77496": {
       "oracleId": "8ba36878-0816-44c7-b543-8ebfc28c2ecd",
       "scryfallId": "a588b610-86bb-4a18-b54e-a12f7d7d15c8",
@@ -9172,6 +9207,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4bc775120ae92c64f8981ac834e7c8aff99b9e73fb2628cb0a728577f94b1ddc": {
+      "oracleId": "005ee549-1bf5-478f-bc3f-3e791bd7eecf",
+      "scryfallId": "19bdedb2-768b-4adf-8193-917a10c8f729",
+      "name": "Kindred Discovery",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "As this enchantment enters, choose a creature type.\nWhenever a creature you control of the chosen type enters or attacks, draw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4bccbf1da7acacbac2989fce0b90717e43625a905d3a3a50b389cf8b0d732543": {
       "oracleId": "c03ca2e6-fcce-4018-952f-1c451ab92cfd",
       "scryfallId": "527e930b-b233-432c-a0dc-73c68ea3f686",
@@ -9812,6 +9875,37 @@
         "Flying",
         "Fabricator Claw Array"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "53ce4897043831e824e5b0746c900f3e85c87a0ae107fb808182e4aeced6874d": {
+      "oracleId": "7f51aede-fb86-4b7e-9027-2ba8be62b567",
+      "scryfallId": "e23cc5fd-afe4-480c-8858-ed80a082584e",
+      "name": "Uthros Psionicist",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Jellyfish Scientist",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Jellyfish",
+        "Scientist"
+      ],
+      "oracleText": "The second spell you cast each turn costs {2} less to cast.",
+      "power": "2",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -13381,6 +13475,34 @@
       "keywords": [
         "Flying"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595": {
+      "oracleId": "ffd666c7-a8ca-4467-8733-878efb127268",
+      "scryfallId": "0380a4c9-a5d3-465f-8584-e546b54f91e0",
+      "name": "Hazardous Blast",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Hazardous Blast deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -20538,6 +20660,30 @@
       "oracleText": "When Jirina enters, exile target player's graveyard.\nSacrifice Jirina: Humans you control gain hexproof and indestructible until end of turn.",
       "power": "2",
       "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ba82997680c3c64ca236a059475b9b2bc5fa9083ab1287a7f1c4a464bfc5fad9": {
+      "oracleId": "8cf38025-5821-45a0-9483-266353b7e82d",
+      "scryfallId": "efa6944e-b5e2-4584-ae37-f5b59a8ec75e",
+      "name": "Vanquisher's Banner",
+      "manaCost": "{5}",
+      "cmc": 5,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\nWhenever you cast a creature spell of the chosen type, draw a card.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],

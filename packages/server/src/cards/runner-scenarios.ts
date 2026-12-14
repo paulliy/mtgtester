@@ -1751,6 +1751,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hazardous-blast.json',
+    file: scenarioFile(
+      'hazardous-blast.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/hazardous-blast.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hidden-stockpile.json',
     file: scenarioFile(
       'hidden-stockpile.json',
@@ -1950,6 +1963,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'keep-safe.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/keep-safe.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'kindred-discovery.json',
+    file: scenarioFile(
+      'kindred-discovery.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kindred-discovery.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2529,6 +2555,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/orcish-bowmasters.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'otherworldly-journey.json',
+    file: scenarioFile(
+      'otherworldly-journey.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/otherworldly-journey.json',
           import.meta.url,
         ),
         'utf8',
@@ -3859,6 +3898,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/urzas-incubator.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'uthros-psionicist.json',
+    file: scenarioFile(
+      'uthros-psionicist.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/uthros-psionicist.json',
           import.meta.url,
         ),
         'utf8',

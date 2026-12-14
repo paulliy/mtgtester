@@ -502,6 +502,12 @@ export function costReductionFor(
     if (entry.static.yourTurnOnly === true && ctx.state.currentTurnPlayer !== casterId) continue;
     if (entry.static.notYourTurnOnly === true && ctx.state.currentTurnPlayer === casterId) continue;
     if (entry.static.fromGraveyard === true && fromZone !== 'graveyard') continue;
+    if (
+      entry.static.nthSpellOfTurn !== undefined &&
+      (ctx.state.players.find((p) => p.id === casterId)?.spellsCastThisTurn ?? 0) !==
+        entry.static.nthSpellOfTurn - 1
+    )
+      continue;
     if (entry.static.excludesSelf === true && entry.sourceCardId === castCardId) continue;
     // "This spell costs {3} less to cast if you control a creature with power 4 or greater"
     // (Bolt Bend): checked as the total cost is determined (CR 601.2f).
@@ -592,6 +598,12 @@ export function targetedCostReductionFor(
     if (entry.static.notYourTurnOnly === true && ctx.state.currentTurnPlayer === casterId) continue;
     // Target-dependent reductions are never graveyard-only; one that were would need the zone.
     if (entry.static.fromGraveyard === true) continue;
+    if (
+      entry.static.nthSpellOfTurn !== undefined &&
+      (ctx.state.players.find((p) => p.id === casterId)?.spellsCastThisTurn ?? 0) !==
+        entry.static.nthSpellOfTurn - 1
+    )
+      continue;
     const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
     result.push({
       generic: Math.max(

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Hazardous Blast",
+  "supportCards": [
+    {
+      "name": "Scenario Mite",
+      "typeLine": "Creature — Insect",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hazardous-blast-hits-only-opponents",
+      "title": "Hazardous Blast: 1 damage to each creature your opponents control, none to yours",
+      "clauses": [1],
+      "instructions": [
+        "Cast Hazardous Blast. P2 and P3 each control a 1/1 Scenario Mite; P1 controls one too."
+      ],
+      "expectedOutcome": "The opponents' Mites die; P1's Mite survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Hazardous Blast"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Mite"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Mite"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Mite"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hazardous Blast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Mite"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Mite"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Mite"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hazardous-blast-opponents-cant-block",
+      "title": "Hazardous Blast: creatures your opponents control can't block this turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Hazardous Blast, then attack P2 with Scenario Ogre. P2's Scenario Ogre survives the 1 damage but can't block."
+      ],
+      "expectedOutcome": "P2 can't block, so P2 takes 3 combat damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Hazardous Blast"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Ogre"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hazardous Blast/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

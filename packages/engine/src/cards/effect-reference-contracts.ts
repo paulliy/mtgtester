@@ -390,6 +390,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   addAttackRequirement: { target: optionalRef(permanent), relativeToPlayer: optionalRef(player) },
   targetPlayerMaySearchNamed: { target: player },
   cantBlockEach: {},
+  cantBlockThisTurnRule: {},
   limitAttacksToNearestOpponent: {},
   attackLifeTaxUntilYourNextTurn: {},
   chooseOpponentForSource: {},

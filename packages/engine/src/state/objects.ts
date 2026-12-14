@@ -3236,6 +3236,8 @@ function queueCardZoneTriggers(
           objectId: source.id,
           ...(source.lastKnownFacts === undefined ? {} : { sourceFacts: source.lastKnownFacts }),
           controllerId: source.controllerId,
+          // "Of the chosen type" (Kindred Discovery, Vanquisher's Banner): the watcher's own choice.
+          ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
           attachedToCardId:
             source.attachedTo === null
               ? null
@@ -3392,6 +3394,8 @@ function queueObjectEventTriggers(
         objectId: source.id,
         ...(source.lastKnownFacts === undefined ? {} : { sourceFacts: source.lastKnownFacts }),
         controllerId: source.controllerId,
+        // "Of the chosen type" (Kindred Discovery, Vanquisher's Banner): the watcher's own choice.
+        ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
         // "When enchanted creature dies" looks back (CR 603.10a): the dying permanent has left
         // the battlefield, but the Aura is still attached to it until state-based actions run.
         attachedToCardId:
@@ -3993,6 +3997,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           cardId: source.cardId,
           objectId: source.id,
           controllerId: source.controllerId,
+          // "Of the chosen type" (Kindred Discovery, Vanquisher's Banner): the watcher's own choice.
+          ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
           eventPlayerId: spell.controllerId,
           ...(spell.triggerScope?.manaSpent !== undefined
             ? { manaSpent: spell.triggerScope.manaSpent }

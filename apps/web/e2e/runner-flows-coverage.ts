@@ -2276,6 +2276,70 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
       await expect(hand(page, 'Scenario Study')).toHaveCount(0);
     },
+    'otherworldly-journey-returns-with-counter': async (page) => {
+      await castAt(
+        page,
+        'Otherworldly Journey',
+        ['P1', 'Scenario Bear'],
+        /Otherworldly Journey[^]*resolves/,
+      );
+      await passUntil(page, permanent(page, 'P1', 'Scenario Bear').locator('.counters'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('3/3');
+    },
+    'otherworldly-journey-returns-to-owner': async (page) => {
+      await castAt(
+        page,
+        'Otherworldly Journey',
+        ['P2', 'Scenario Bear'],
+        /Otherworldly Journey[^]*resolves/,
+      );
+      await passUntil(page, permanent(page, 'P2', 'Scenario Bear').locator('.counters'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'hazardous-blast-hits-only-opponents': async (page) => {
+      await cast(page, 'Hazardous Blast', /Hazardous Blast[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Mite'));
+      await expect(inZone(page, 'P3', 'Graveyard', 'Scenario Mite')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Mite')).toHaveCount(1);
+    },
+    'hazardous-blast-opponents-cant-block': async (page) => {
+      await cast(page, 'Hazardous Blast', /Hazardous Blast[^]*resolves/);
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'kindred-discovery-chosen-type-enters-draws': async (page) => {
+      await cast(page, 'Kindred Discovery', /Kindred Discovery/);
+      const elf = page.locator('.decision-panel').getByRole('button', { name: 'Elf', exact: true });
+      await passStackUntil(page, elf);
+      await elf.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Kindred Discovery'));
+      await cast(page, 'Scenario Elf', /Scenario Elf/);
+      await passStackUntil(page, hand(page, 'Scenario Page'));
+      await expect(permanent(page, 'P1', 'Scenario Elf')).toHaveCount(1);
+    },
+    'kindred-discovery-other-type-no-draw': async (page) => {
+      await cast(page, 'Kindred Discovery', /Kindred Discovery/);
+      const elf = page.locator('.decision-panel').getByRole('button', { name: 'Elf', exact: true });
+      await passStackUntil(page, elf);
+      await elf.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Kindred Discovery'));
+      await cast(page, 'Scenario Mite', /Scenario Mite/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Mite')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Page')).toHaveCount(0);
+    },
+    'uthros-psionicist-second-spell-costs-less': async (page) => {
+      await cast(page, 'Scenario Quick Study', /Scenario Quick Study[^]*resolves/);
+      await cast(page, 'Scenario Heavy Study', /Scenario Heavy Study[^]*resolves/);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Heavy Study')).toHaveCount(1);
+    },
+    'uthros-psionicist-first-spell-full-price': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Heavy Study')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Heavy Study')).toHaveCount(1);
+    },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();

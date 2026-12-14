@@ -815,6 +815,23 @@ function parseExileTopPlayableSpellBlock(
   return effects === null ? null : { targets: [], effects };
 }
 
+/** "Exile target creature. At the beginning of the next end step, return that card…" on a spell (Otherworldly Journey). */
+function parseExileReturnAtNextEndStepSpellBlock(
+  text: string,
+): { targets: TargetSpec[]; effects: Effect[] } | null {
+  const targets: TargetSpec[] = [];
+  const effects = parseExileReturnAtNextEndStepBlock(
+    text.trim().toLowerCase().replace(/\s+/g, ' '),
+    (kind, filter, controller) =>
+      targets.push({
+        kind,
+        ...(filter !== undefined ? { filter } : {}),
+        ...(controller !== undefined ? { controller } : {}),
+      }) - 1,
+  );
+  return effects === null ? null : { targets, effects };
+}
+
 function parseVictimizeBlock(text: string): { targets: TargetSpec[]; effects: Effect[] } | null {
   const match = text
     .trim()
@@ -2759,6 +2776,14 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           notYourTurnOnly: true,
         } as RuleStatic,
       ];
+    // "The second spell you cast each turn costs {2} less to cast." (Uthros Psionicist).
+    const second = lower.match(
+      /^the second spell you cast each turn costs \{(\d+)\} less to cast$/,
+    );
+    if (second !== null)
+      return [
+        { ...costReductionFor(undefined, Number(second[1])), nthSpellOfTurn: 2 } as RuleStatic,
+      ];
   }
   // "Instant and sorcery spells you cast cost {1} less to cast." (Goblin Electromancer) â€” a
   // plain, unconditional, fixed reduction: no Eminence "as long as" wrapper, no Temur
@@ -3826,6 +3851,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             parseVictimizeBlock(spellBlockText) ??
             parseBounceThenDrawIfControlledBlock(spellBlockText) ??
             parseExileTopPlayableSpellBlock(spellBlockText) ??
+            parseExileReturnAtNextEndStepSpellBlock(spellBlockText) ??
             parseAddendumMassBlock(spellBlockText) ??
             (() => {
               // Praetor's Grasp: a face-down exile its caster may play (CR 406.3).
