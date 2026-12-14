@@ -69,6 +69,7 @@ import {
   parseExileWithTimeCountersBlock,
   parseKeywordLine,
   parseExileFaceDownPlayableBlock,
+  parseExileTopPlayableBlock,
   parseLookAtTopBlock,
   parseManaSpendClause,
   parseModalSpellBlock,
@@ -784,6 +785,36 @@ function parseLivingDeathBlock(text: string): { targets: TargetSpec[]; effects: 
  * the chosen cards to the battlefield tapped." (Victimize): the targets are chosen on cast, the
  * sacrifice is mandatory when possible, and only a completed sacrifice returns the cards.
  */
+/**
+ * "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a
+ * card." (Boomerang Basics, Geistwave): the second sentence asks who controlled the target as it
+ * left (its last-known controller), so the two sentences are one op.
+ */
+function parseBounceThenDrawIfControlledBlock(
+  text: string,
+): { targets: TargetSpec[]; effects: Effect[] } | null {
+  const body = text.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '');
+  if (
+    body !==
+    "return target nonland permanent to its owner's hand. if you controlled that permanent, draw a card"
+  )
+    return null;
+  return {
+    targets: [{ kind: 'nonlandPermanent' }],
+    effects: [
+      { op: 'returnToHand', target: 0, ifYouControlled: [{ op: 'draw', count: constant(1) }] },
+    ],
+  };
+}
+
+/** An impulse draw printed on a spell (Reckless Impulse): no targets. */
+function parseExileTopPlayableSpellBlock(
+  text: string,
+): { targets: TargetSpec[]; effects: Effect[] } | null {
+  const effects = parseExileTopPlayableBlock(text.trim().toLowerCase().replace(/\s+/g, ' '));
+  return effects === null ? null : { targets: [], effects };
+}
+
 function parseVictimizeBlock(text: string): { targets: TargetSpec[]; effects: Effect[] } | null {
   const match = text
     .trim()
@@ -2707,6 +2738,28 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       return [{ kind: 'costReduction', amount: constant(Number(m[2])), targetFilter }];
     }
   }
+  // "Spells you cast from your graveyard cost {1} less to cast." (Gravebreaker Lamia, Patrician
+  // Geist) and "During turns other than yours, spells you cast cost {1} less to cast." (Geyser
+  // Drake, Naiad of Hidden Coves).
+  {
+    const graveyard = lower.match(
+      /^spells you cast from your graveyard cost \{(\d+)\} less to cast$/,
+    );
+    if (graveyard !== null)
+      return [
+        { ...costReductionFor(undefined, Number(graveyard[1])), fromGraveyard: true } as RuleStatic,
+      ];
+    const otherTurns = lower.match(
+      /^during turns other than yours, spells you cast cost \{(\d+)\} less to cast$/,
+    );
+    if (otherTurns !== null)
+      return [
+        {
+          ...costReductionFor(undefined, Number(otherTurns[1])),
+          notYourTurnOnly: true,
+        } as RuleStatic,
+      ];
+  }
   // "Instant and sorcery spells you cast cost {1} less to cast." (Goblin Electromancer) â€” a
   // plain, unconditional, fixed reduction: no Eminence "as long as" wrapper, no Temur
   // Battlecrier-style per-permanent scaling.
@@ -3771,6 +3824,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             parseDestroyThenLoseLifeEqualToManaValueBlock(spellBlockText, card) ??
             parseLivingDeathBlock(spellBlockText) ??
             parseVictimizeBlock(spellBlockText) ??
+            parseBounceThenDrawIfControlledBlock(spellBlockText) ??
+            parseExileTopPlayableSpellBlock(spellBlockText) ??
             parseAddendumMassBlock(spellBlockText) ??
             (() => {
               // Praetor's Grasp: a face-down exile its caster may play (CR 406.3).

@@ -460,6 +460,8 @@ export function costReductionFor(
   castOracleId: OracleId,
   castCardId: string,
   spellDefinition?: CardDefinition,
+  /** The zone the spell is cast from, for "spells you cast from your graveyard" (CR 601.2a). */
+  fromZone?: string,
 ): CostReductionResult {
   const def = spellDefinition ?? getDefByOracleId(ctx, castOracleId, castOracleId);
   const candidate: SelectorCandidate = {
@@ -498,6 +500,8 @@ export function costReductionFor(
     if (entry.static.targetFilter !== undefined) continue;
     if (entry.controllerId !== casterId && entry.static.allPlayers !== true) continue;
     if (entry.static.yourTurnOnly === true && ctx.state.currentTurnPlayer !== casterId) continue;
+    if (entry.static.notYourTurnOnly === true && ctx.state.currentTurnPlayer === casterId) continue;
+    if (entry.static.fromGraveyard === true && fromZone !== 'graveyard') continue;
     if (entry.static.excludesSelf === true && entry.sourceCardId === castCardId) continue;
     // "This spell costs {3} less to cast if you control a creature with power 4 or greater"
     // (Bolt Bend): checked as the total cost is determined (CR 601.2f).
@@ -585,6 +589,9 @@ export function targetedCostReductionFor(
     if ((entry.static.appliesTo ?? 'cast') !== 'cast') continue;
     if (entry.controllerId !== casterId) continue;
     if (entry.static.yourTurnOnly === true && ctx.state.currentTurnPlayer !== casterId) continue;
+    if (entry.static.notYourTurnOnly === true && ctx.state.currentTurnPlayer === casterId) continue;
+    // Target-dependent reductions are never graveyard-only; one that were would need the zone.
+    if (entry.static.fromGraveyard === true) continue;
     const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
     result.push({
       generic: Math.max(
@@ -1269,6 +1276,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           obj.oracleId,
           obj.cardId,
           castingDef,
+          obj.zone,
         );
 
         const additionalManaCost = manaPortionOf(spellAdditionalCosts);

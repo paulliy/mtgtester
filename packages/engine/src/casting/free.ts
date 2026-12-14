@@ -124,6 +124,7 @@ function legalFreeCastSelections(
       card.oracleId,
       card.cardId,
       definition,
+      card.zone,
     );
     for (const modes of modalSelections(
       definition,

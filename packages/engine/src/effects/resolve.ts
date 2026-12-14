@@ -2785,6 +2785,25 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'eachCreatureDamagesItself': {
+        const creatures = ctx.state.battlefield.filter((perm) => isCreaturePermanent(ctx, perm));
+        const amounts = creatures.map((perm) => ({
+          perm,
+          power: effectivePT(ctx, perm).power,
+          traits: combatDamageTraits(ctx, perm),
+        }));
+        for (const { perm, power, traits } of amounts) {
+          if (power <= 0 || !ctx.state.battlefield.includes(perm)) continue;
+          yield* dealDamageToCreature(ctx, permanentSource(perm), perm, power, {
+            combat: false,
+            sourceHasDeathtouch: traits.deathtouch,
+            sourceHasLifelink: traits.lifelink,
+            sourceHasInfect: traits.infect,
+            sourceTraits: traits,
+          });
+        }
+        break;
+      }
       case 'fight': {
         const firstId = ref(effect.first);
         const secondId = ref(effect.second);
@@ -4732,6 +4751,7 @@ function* executeAbilityEffects(
         const perm = t === null ? undefined : findPermanent(ctx, t);
         if (perm === undefined) break;
         for (const [counter, count] of Object.entries(perm.counters)) {
+          if (effect.counter !== undefined && counter !== effect.counter) continue;
           if (count > 0) yield* addCounters(ctx, source, perm, counter, count);
         }
         break;
@@ -8449,8 +8469,20 @@ function* executeAbilityEffects(
         if (t === null) break;
         const perm = findPermanent(ctx, t);
         if (perm !== undefined) {
+          const controlled = perm.controllerId === controller.id;
           emit(ctx, 'returnToHand', { target: perm.name, source: source.name });
           yield* moveObject(ctx, perm, { zone: 'hand' });
+          if (controlled && effect.ifYouControlled !== undefined)
+            yield* executeAbility(
+              ctx,
+              source,
+              { ...ability, effects: effect.ifYouControlled },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+              countTargets,
+              divisionAmounts,
+            );
           break;
         }
         const stackIndex = ctx.state.stack.findIndex(
@@ -8550,7 +8582,15 @@ function* executeAbilityEffects(
       }
       case 'handToBattlefield': {
         const maxMv = effect.maxManaValue === undefined ? undefined : amountOf(effect.maxManaValue);
-        yield* handToBattlefield(ctx, source, controller, effect.filter, maxMv, effect.count);
+        yield* handToBattlefield(
+          ctx,
+          source,
+          controller,
+          effect.filter,
+          maxMv,
+          effect.count,
+          effect.tapped === true,
+        );
         break;
       }
       case 'addMana':
@@ -10535,6 +10575,11 @@ function* executeAbilityEffects(
           if (moved !== null) {
             moved.playableUntilEotBy = controller.id;
             if (effect.castOnly === true) moved.castOnlyUntilEot = true;
+            if (effect.throughNextTurn === true)
+              moved.playableThroughNextTurn = {
+                playerId: controller.id,
+                grantedTurn: ctx.state.turnNumber,
+              };
           }
         }
         break;
@@ -11407,6 +11452,7 @@ function* handToBattlefield(
   filter: Selector,
   maxManaValue: number | undefined,
   count: 'one' | 'any',
+  tapped = false,
 ): GameGen<void> {
   for (;;) {
     const eligible = handToBattlefieldCandidates(ctx, source, player, filter, maxManaValue);
@@ -11429,7 +11475,11 @@ function* handToBattlefield(
 
     const chosen = eligible[outcome.index] as EngineCardObject;
     emit(ctx, 'handToBattlefield', { player: player.id, name: chosen.name });
-    yield* moveObject(ctx, chosen, { zone: 'battlefield', controllerId: player.id });
+    yield* moveObject(ctx, chosen, {
+      zone: 'battlefield',
+      controllerId: player.id,
+      ...(tapped ? { entersTapped: true } : {}),
+    });
     if (count === 'one') break;
   }
 }
@@ -12710,6 +12760,16 @@ export function endUntilEotEffects(ctx: GameContext): void {
   }
   for (const card of ctx.state.exile) {
     if (card.playableWhileExiled === true) continue;
+    // "Until the end of your next turn" ends only at a cleanup of that player's later turn.
+    const through = card.playableThroughNextTurn;
+    if (through !== undefined) {
+      if (
+        ctx.state.currentTurnPlayer !== through.playerId ||
+        ctx.state.turnNumber <= through.grantedTurn
+      )
+        continue;
+      delete card.playableThroughNextTurn;
+    }
     if (card.playableUntilEotBy !== undefined) delete card.playableUntilEotBy;
     delete card.castOnlyUntilEot;
     delete card.spendAsAnyColorUntilEot;

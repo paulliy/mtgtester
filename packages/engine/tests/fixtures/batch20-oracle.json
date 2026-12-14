@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
+      "card": {
+        "oracleId": "9575d7ce-f26d-4b90-87a3-6329e9799572",
+        "scryfallId": "9c0433f9-8f1e-4a19-a83f-a41925f1b1a9",
+        "name": "Abandoned Air Temple",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped unless you control a basic land.\n{T}: Add {W}.\n{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "37358ac087d6e0144c367778e707a5447be015e7cd2fafb35a8d0c54ddad78b5",
+      "card": {
+        "oracleId": "59a82f57-fe2f-4834-a4ee-4b948eef1e12",
+        "scryfallId": "5ae3a9c8-194e-421b-b77d-9c8784442651",
+        "name": "Horizon of Progress",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Pay 1 life: Add one mana of any type that a land you control could produce.\n{3}, {T}: You may put a land card from your hand onto the battlefield tapped.\n{1}, {T}, Sacrifice this land: Draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "138889d629b8beaad0055e395741896d1f4a611a7c3774246f6eed8b8fc4b2d3",
+      "card": {
+        "oracleId": "584cf0fd-112a-4ca6-9c0e-1f3228a7d325",
+        "scryfallId": "5bca43d8-7c69-47f4-8f82-48dd2b6a7cba",
+        "name": "Reckless Impulse",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8004d9afe79ada9df79978f836a044bc96cd2871bc5054b8cdcb0f7fbfa0180d",
+      "card": {
+        "oracleId": "d18a0815-59d3-4667-b52b-9acda741215e",
+        "scryfallId": "9eb7b2ae-a364-485b-ae75-10dbb0af5541",
+        "name": "Arboreal Grazer",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Sloth Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sloth",
+          "Beast"
+        ],
+        "oracleText": "Reach\nWhen this creature enters, you may put a land card from your hand onto the battlefield tapped.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d1bee0282b2787b46de1ded3fda3b4f859a72ab164127e779767c9436730d73",
+      "card": {
+        "oracleId": "a7d8c99c-cd44-4bad-82e6-7c7cff9bd89f",
+        "scryfallId": "9a47999c-12d5-4e1a-a9c1-40a1757007f1",
+        "name": "Wrenn's Resolve",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dcbec7a9d9d3c513722c87302aed5ee1427ff47563eba6dd5fff9e8c92bbc533",
+      "card": {
+        "oracleId": "22d0a848-2126-48f0-9050-38daaf93b1d0",
+        "scryfallId": "6b885829-a323-4f7d-87c9-aa4615dcbe5c",
+        "name": "Agna Qel'a",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped unless you control a basic land.\n{T}: Add {U}.\n{2}{U}, {T}: Draw a card, then discard a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "723bae844c23a5f68bb9c76c39f56db0e71a0b6947b912695bae477a43217f9d",
+      "card": {
+        "oracleId": "5daac63a-1534-4194-8cb7-506508e364f4",
+        "scryfallId": "531e1fc0-a3aa-4b57-87b2-79a31af5c922",
+        "name": "Invigorating Surge",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a0935e71a0462d4ed3b1189f4c096f25a0c9694daa8f46788fd1087533574e3d",
+      "card": {
+        "oracleId": "2c1d288a-22ea-482c-947e-f3ab04172da0",
+        "scryfallId": "408a2073-d068-44bc-b596-5a3a3a446ee1",
+        "name": "Gravebreaker Lamia",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment Creature — Snake Lamia",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake",
+          "Lamia"
+        ],
+        "oracleText": "Lifelink\nWhen this creature enters, search your library for a card, put it into your graveyard, then shuffle.\nSpells you cast from your graveyard cost {1} less to cast.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b",
+      "card": {
+        "oracleId": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
+        "scryfallId": "17ab958a-abc6-472e-ad6a-97c731d89c74",
+        "name": "Boomerang Basics",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "40976a0a5534d9f93d3164ccd7abac617a76e574716cd8409710a36aba4b6728",
+      "card": {
+        "oracleId": "5a060788-a601-4c01-8341-73398b497a85",
+        "scryfallId": "e5cf1f9f-2e35-49b1-af47-75fbe11f7b7e",
+        "name": "On the Trail",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you draw your second card each turn, you may put a land card from your hand onto the battlefield tapped.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d57473924aa76d6115c3dfda49978a5286faa8d3daf7934f1c7f67360fd5867f",
+      "card": {
+        "oracleId": "24f7143c-d43a-4120-baa0-0235b15d8186",
+        "scryfallId": "7be0c25a-5e65-48e1-9560-9391111bb912",
+        "name": "Wave of Reckoning",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each creature deals damage to itself equal to its power.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e",
+      "card": {
+        "oracleId": "51df0203-578d-47e1-a9f7-a13445f597d7",
+        "scryfallId": "0f886117-aff3-4db7-9cf5-7cbe94c8cd02",
+        "name": "Lessons from Life",
+        "manaCost": "{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw three cards. You may put a land card from your hand onto the battlefield tapped.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6a4876b4afa94943eb362a2f8fbcd9692b7b190504707b4744b5f2417e858e9e",
+      "card": {
+        "oracleId": "393ff8c5-4da0-4290-b498-222cc0244026",
+        "scryfallId": "3496d0d4-3fab-4ea4-8986-afe5a7155ec6",
+        "name": "H.E.R.B.I.E. Scout Unit",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Robot Scout",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Robot",
+          "Scout"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, draw a card, then you may put a land card from your hand onto the battlefield tapped.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1bd16532b9ff0f3822a2b5e4d93c9cd834cad1219f45aeed2ffc207b2df0051e",
+      "card": {
+        "oracleId": "411b9158-e427-4099-bd30-3fbb22edb553",
+        "scryfallId": "b270377b-33eb-4e5e-9d14-0da2876da74f",
+        "name": "Geyser Drake",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Drake",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Drake"
+        ],
+        "oracleText": "Flying\nDuring turns other than yours, spells you cast cost {1} less to cast.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "53cd71cb768665cfe5b8e0d22f3d1aad4e8b98ecda6bb593a833c64b37250063",
+      "card": {
+        "oracleId": "b9110be0-3f0c-449b-8baf-689e92fdb8f0",
+        "scryfallId": "c0cf5e0f-3668-46f2-850d-d91a538e8ead",
+        "name": "Embrace the Paradox",
+        "manaCost": "{3}{G}{U}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw three cards. You may put a land card from your hand onto the battlefield tapped.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b3f5650b3e43a7ca89d7066dc7cef3bd43d699e320a819c4204885923bf3af1a",
+      "card": {
+        "oracleId": "1efd6082-15a8-4322-892d-02d01e381e2a",
+        "scryfallId": "1675a445-86ae-413b-b95a-a1c254a7f252",
+        "name": "Growth Curve",
+        "manaCost": "{G}{U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fa2f94b46ce719e949adfd147687201f87f14b3e48984d4a1252622ca56bb058",
+      "card": {
+        "oracleId": "14d5ed90-0aa7-48f0-9017-83912b9e89d1",
+        "scryfallId": "f0e3d1ac-bec2-4bba-a6cf-a823996dde2d",
+        "name": "Geistwave",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "35398b118813c44c58169904eccb884e50b0cf4d66c58531393025aea33d5f22",
+      "card": {
+        "oracleId": "1f65c853-5262-4b75-b324-1fe0c165170d",
+        "scryfallId": "de2b0c63-c929-42ec-aada-dddb2a26550c",
+        "name": "Patrician Geist",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Spirit Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit",
+          "Knight"
+        ],
+        "oracleText": "Flying\nOther Spirits you control get +1/+1.\nSpells you cast from your graveyard cost {1} less to cast.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "055f57838bf2a5c5d5a0ff2bbb043cc08e4e5012abf3e9a705d073e3272e6a53",
+      "card": {
+        "oracleId": "38b4798d-47cc-4ffd-8b0b-e90b5da2ee2d",
+        "scryfallId": "dc6ae489-658b-4c12-b204-f7b58ce84375",
+        "name": "Naiad of Hidden Coves",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment Creature — Nymph",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Nymph"
+        ],
+        "oracleText": "During turns other than yours, spells you cast cost {1} less to cast.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7e3fbd9c85ce10fb4c232bfaf756afe1d6dde7e0125f7d68e5029d13ca080f0b",
+      "card": {
+        "oracleId": "424f3d53-47e7-4212-8267-53279ea8900a",
+        "scryfallId": "eb72ba0f-ab3a-41e6-906d-a84039efa0af",
+        "name": "Solar Blaze",
+        "manaCost": "{2}{R}{W}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each creature deals damage to itself equal to its power.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

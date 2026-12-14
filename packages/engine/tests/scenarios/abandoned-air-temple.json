@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Abandoned Air Temple",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {G}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abandoned-air-temple-untapped-with-basic",
+      "title": "Abandoned Air Temple: enters untapped with a basic land",
+      "clauses": [1],
+      "instructions": ["With a Plains out, play Abandoned Air Temple."],
+      "expectedOutcome": "It enters untapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Abandoned Air Temple"],
+          "battlefield": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Abandoned Air Temple/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Abandoned Air Temple"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Abandoned Air Temple",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "abandoned-air-temple-tapped-without-basic",
+      "title": "Abandoned Air Temple: enters tapped with no basic land",
+      "clauses": [1],
+      "instructions": ["With only a nonbasic land out, play Abandoned Air Temple."],
+      "expectedOutcome": "It enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Abandoned Air Temple"],
+          "battlefield": ["Scenario Grove"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Abandoned Air Temple/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Abandoned Air Temple",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

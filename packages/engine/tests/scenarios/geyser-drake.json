@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Geyser Drake",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Instant",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "geyser-drake-cheaper-on-opponent-turn",
+      "title": "Geyser Drake: spells cost {1} less on other players' turns",
+      "clauses": [2],
+      "instructions": ["On P2's turn, cast Scenario Insight ({1}{U}) with one Island."],
+      "expectedOutcome": "It costs {U}, resolves and you draw a card.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Geyser Drake", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Insight"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "geyser-drake-full-price-on-your-turn",
+      "title": "Geyser Drake: no reduction on your own turn",
+      "clauses": [2],
+      "instructions": ["On your own turn, try to cast Scenario Insight with one Island."],
+      "expectedOutcome": "It can't be cast and stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Geyser Drake", "Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Insight"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,10 @@ type Helpers = {
  * cards the card compiler's API run compiled: Culling Ritual, Aetherflux Reservoir and The Reaver Cleaver,
  * "you control enchanted creature", an anthem for creatures with flying, a target "that was dealt
  * damage this turn", shuffling a graveyard into a library, "you can't cast creature spells" and
- * "you have hexproof").
+ * "you have hexproof", an impulse draw that lasts through your next turn, a bounce that draws if you
+ * controlled the permanent, adding a counter then doubling, "unless you control a basic land",
+ * cost reductions for graveyard casts and other players' turns, creatures damaging themselves, and
+ * putting a land from your hand onto the battlefield tapped).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -2073,6 +2076,128 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await startCast(page, 'Aegis of the Gods');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, permanent(page, 'P1', 'Aegis of the Gods').first());
+    },
+    'reckless-impulse-play-exiled-land': async (page) => {
+      await cast(page, 'Reckless Impulse', /Reckless Impulse[^]*resolves/);
+      const play = page
+        .locator('.playable-now')
+        .getByRole('button', { name: /Forest/ })
+        .first();
+      await passUntil(page, play);
+      await play.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, permanent(page, 'P1', 'Forest').first());
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bear')).toHaveCount(1);
+    },
+    'reckless-impulse-exiled-not-drawn': async (page) => {
+      await cast(page, 'Reckless Impulse', /Reckless Impulse[^]*resolves/);
+      await expect(inZone(page, 'P1', 'Exile', 'Forest')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'boomerang-basics-own-permanent-draws': async (page) => {
+      await castAt(
+        page,
+        'Boomerang Basics',
+        ['P1', 'Scenario Bear'],
+        /Boomerang Basics[^]*resolves/,
+      );
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(logLines(page, /draws/)).not.toHaveCount(0);
+    },
+    'boomerang-basics-opponent-permanent-no-draw': async (page) => {
+      await castAt(
+        page,
+        'Boomerang Basics',
+        ['P2', 'Scenario Bear'],
+        /Boomerang Basics[^]*resolves/,
+      );
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(logLines(page, /P1[^]*draws/)).toHaveCount(0);
+    },
+    'growth-curve-doubles-after-adding': async (page) => {
+      const counters = permanent(page, 'P1', 'Scenario Bear').locator('.counters');
+      await castAt(page, 'Growth Curve', ['P1', 'Scenario Bear'], /Growth Curve[^]*resolves/);
+      await passStackUntil(page, counters.filter({ hasText: '4' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('6/6');
+    },
+    'growth-curve-no-counters-yet': async (page) => {
+      await castAt(page, 'Growth Curve', ['P1', 'Scenario Bear'], /Growth Curve[^]*resolves/);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').locator('.pt').filter({ hasText: '4/4' }),
+      );
+    },
+    'abandoned-air-temple-untapped-with-basic': async (page) => {
+      const land = hand(page, 'Abandoned Air Temple');
+      await passUntil(page, land.and(actionable(page)));
+      await land.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, permanent(page, 'P1', 'Abandoned Air Temple'));
+      await expect(tapBadge(page, 'P1', 'Abandoned Air Temple')).toHaveCount(0);
+    },
+    'abandoned-air-temple-tapped-without-basic': async (page) => {
+      const land = hand(page, 'Abandoned Air Temple');
+      await passUntil(page, land.and(actionable(page)));
+      await land.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, permanent(page, 'P1', 'Abandoned Air Temple'));
+      await expect(tapBadge(page, 'P1', 'Abandoned Air Temple')).toHaveCount(1);
+    },
+    'gravebreaker-lamia-graveyard-cast-costs-less': async (page) => {
+      const offer = page
+        .locator('.playable-now')
+        .getByRole('button', { name: /Scenario Recollection/ })
+        .first();
+      await passUntil(page, offer);
+      await offer.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Recollection'));
+    },
+    'gravebreaker-lamia-hand-cast-full-price': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Heavy Study')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Heavy Study')).toHaveCount(1);
+    },
+    'geyser-drake-cheaper-on-opponent-turn': async (page) => {
+      await cast(page, 'Scenario Insight', /Scenario Insight[^]*resolves/);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Insight')).toHaveCount(1);
+    },
+    'geyser-drake-full-price-on-your-turn': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Insight')).not.toHaveClass(/actionable/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Insight')).toHaveCount(1);
+    },
+    'wave-of-reckoning-power-at-least-toughness-dies': async (page) => {
+      await cast(page, 'Wave of Reckoning', /Wave of Reckoning[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Brute'));
+      await expect(permanent(page, 'P2', 'Scenario Wall')).toHaveCount(1);
+    },
+    'wave-of-reckoning-creature-is-the-source': async (page) => {
+      await cast(page, 'Wave of Reckoning', /Wave of Reckoning[^]*resolves/);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '42' }));
+      await expect(permanent(page, 'P2', 'Scenario Cleric')).toHaveCount(1);
+    },
+    'lessons-from-life-land-enters-tapped': async (page) => {
+      await startCast(page, 'Lessons from Life');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const none = page.getByRole('button', { name: 'Put none of them' });
+      await passStackUntil(page, none);
+      await hand(page, 'Plains').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, permanent(page, 'P1', 'Plains').first());
+      await expect(tapBadge(page, 'P1', 'Plains')).toHaveCount(1);
+    },
+    'lessons-from-life-may-decline': async (page) => {
+      await startCast(page, 'Lessons from Life');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const none = page.getByRole('button', { name: 'Put none of them' });
+      await passStackUntil(page, none);
+      await none.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Lessons from Life'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
     },
   };
 }

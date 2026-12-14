@@ -6,26 +6,26 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2227 | 10.16% |
-| line | 1625 | 8.84% |
-| subject | 1049 | 5.06% |
+| effect | 2210 | 10.07% |
+| line | 1644 | 8.95% |
+| subject | 1049 | 5.07% |
 | trigger event | 338 | 1.34% |
 | cost | 276 | 1.10% |
-| target | 145 | 0.62% |
+| target | 143 | 0.62% |
 | amount | 123 | 0.53% |
-| condition | 101 | 0.47% |
-| card filter | 22 | 0.07% |
+| condition | 99 | 0.44% |
+| card filter | 24 | 0.08% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2227)
+## effect (2210)
 
 - 42 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 18 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
 - 16 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
-- 12 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Reckless Impulse)
 - 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
+- 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Dragonhawk, Fate's Tempest)
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 9 × `exile it` (Patron of the Vein, Greenwarden of Murasa, Undead Butler)
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1625)
+## line (1644)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
 - 2 × `n+ | {m}, {m}` (Evendo, Waking Haven, Uthros, Titanic Godcore)
 
-## target (145)
+## target (143)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
@@ -121,11 +121,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `creature for as long as you control this creature` (Roil Elemental, Mind Flayer)
-- 2 × `creature you control, then double the number of +n/+n counters on that creature` (Invigorating Surge, Growth Curve)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature defending player controls` (Conformer Shuriken, Sensational Spider-Man)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
 ## amount (123)
 
@@ -145,12 +145,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 
-## condition (101)
+## condition (99)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
-- 2 × `you control a basic land` (Abandoned Air Temple, Agna Qel'a)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
 - 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
@@ -162,10 +161,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `it's the first combat phase of the turn` (Genji Glove)
 - 1 × `you control a legendary creature` (The Shire)
+- 1 × `no mana was spent to cast it` (Vexing Bauble)
 
-## card filter (22)
+## card filter (24)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
+- 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 2 × `instant and/or sorcery` (Scholar of the Ages, Divergent Equation)
 - 1 × `artifact and enchantment` (Brilliant Restoration)
 - 1 × `historic` (Samwise Gamgee)
@@ -179,7 +180,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `activate abilities` (Cryptic Trilobite)
 - 1 × `card that shares a creature type with that creature` (Conjurer's Mantle)
 - 1 × `artifact creature` (Scarecrone)
-- 1 × `basic land` (Groundskeeper)
 
 ## spell filter (11)
 

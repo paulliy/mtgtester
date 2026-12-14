@@ -230,6 +230,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   putCountersEach: {},
   putCountersOnCreaturesTargetPlayerControls: { target: player },
   doubleCountersTarget: { target: permanent },
+  eachCreatureDamagesItself: {},
   doublePlayerCountersTarget: { target: player },
   doubleCountersEach: {},
   giveTargetPoisonCounters: { target: player },

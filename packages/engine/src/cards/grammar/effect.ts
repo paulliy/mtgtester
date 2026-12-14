@@ -760,8 +760,23 @@ export function parseAddManaTriggerBlock(lower: string, card: OracleCard): Effec
 export const EXILE_TOP_PLAYABLE_RE =
   /^exile the top (\w+) cards? of your library\. you may play (?:them|it) this turn$/;
 
+/**
+ * "Exile the top two cards of your library. Until the end of your next turn, you may play those
+ * cards." (Reckless Impulse, Wrenn's Resolve): the same impulse draw, but the permission lasts
+ * through the cleanup of the controller's next turn.
+ */
+const EXILE_TOP_PLAYABLE_NEXT_TURN_RE =
+  /^exile the top (\w+|card) cards? of your library\. until the end of your next turn, you may play (?:those cards|that card|them|it)$/;
+
 export function parseExileTopPlayableBlock(lower: string): Effect[] | null {
-  const m = lower.replace(/\.$/, '').match(EXILE_TOP_PLAYABLE_RE);
+  const body = lower.replace(/\.$/, '');
+  const next = body.match(EXILE_TOP_PLAYABLE_NEXT_TURN_RE);
+  if (next !== null) {
+    const count = next[1] === 'card' ? 1 : parseAmount(next[1] as string);
+    if (count === null || count <= 0) return null;
+    return [{ op: 'exileTopNPlayableUntilEot', count: constant(count), throughNextTurn: true }];
+  }
+  const m = body.match(EXILE_TOP_PLAYABLE_RE);
   if (m === null) return null;
   const count = parseAmount(m[1] as string);
   if (count === null || count <= 0) return null;
@@ -1575,6 +1590,22 @@ function parseEffectSentenceUntraced(
     )
   ) {
     return [{ op: 'transformSelf' }];
+  }
+  if (s === 'each creature deals damage to itself equal to its power')
+    return [{ op: 'eachCreatureDamagesItself' }];
+  // "Put a +1/+1 counter on target creature you control, then double the number of +1/+1
+  // counters on that creature." (Invigorating Surge, Growth Curve): the second half acts on the
+  // first half's target, counting the counter it just got.
+  {
+    const m = s.match(
+      /^(put .+ counters? on target .+?), then double the number of (\S+) counters on (?:that creature|it)$/,
+    );
+    if (m !== null) {
+      const put = parseEffectSentence(m[1] as string, alloc, card, opts);
+      const only = put?.length === 1 ? put[0] : undefined;
+      if (only?.op === 'putCounters' && only.counter === m[2])
+        return [only, { op: 'doubleCountersTarget', target: only.target, counter: only.counter }];
+    }
   }
   // "Then if it has no ice counters on it, transform it." (Thing in the Ice) — a check made on
   // RESOLUTION, after the earlier sentences of the same ability have already run. Not CR 603.4's
@@ -3474,11 +3505,20 @@ function parseEffectSentenceUntraced(
   // offers a decline option, so the "you may" needs no ability-level `optional` flag; it is
   // read here only so the sentence is not rejected as unrecognized.
   {
-    const m = s.match(/^(?:you may )?put (?:a|an) (.+) from your hand onto the battlefield$/);
+    const m = s.match(
+      /^(?:you may )?put (?:a|an) (.+) from your hand onto the battlefield( tapped)?$/,
+    );
     if (m) {
       const filter = parseCardFilterPhrase(m[1] as string, card);
       if (filter === null) return null;
-      return [{ op: 'handToBattlefield', filter, count: 'one' }];
+      return [
+        {
+          op: 'handToBattlefield',
+          filter,
+          count: 'one',
+          ...(m[2] === undefined ? {} : { tapped: true as const }),
+        },
+      ];
     }
   }
   // "When this Aura is put into a graveyard from the battlefield, return it to its owner's hand"
