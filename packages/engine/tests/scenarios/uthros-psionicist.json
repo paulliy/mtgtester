@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Uthros Psionicist",
+  "supportCards": [
+    {
+      "name": "Scenario Quick Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Heavy Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "uthros-psionicist-second-spell-costs-less",
+      "title": "Uthros Psionicist: the second spell each turn costs {2} less",
+      "clauses": [1],
+      "instructions": [
+        "With Uthros Psionicist and three Islands, cast Scenario Quick Study ({U}), then Scenario Heavy Study ({3}{U}) for {1}{U}."
+      ],
+      "expectedOutcome": "Both spells resolve: the second costs {2} less.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Quick Study", "Scenario Heavy Study"],
+          "battlefield": ["Uthros Psionicist", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quick Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Heavy Study/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Quick Study", "Scenario Heavy Study"]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "uthros-psionicist-first-spell-full-price",
+      "title": "Uthros Psionicist: the first spell each turn pays full price",
+      "clauses": [1],
+      "instructions": [
+        "With Uthros Psionicist and three Islands, Scenario Heavy Study ({3}{U}) is the first spell and can't be cast."
+      ],
+      "expectedOutcome": "Scenario Heavy Study stays in hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Heavy Study"],
+          "battlefield": ["Uthros Psionicist", "Island", "Island", "Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Heavy Study"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -646,12 +646,26 @@ function* payAttackTax(
 }
 
 /** Evasion check: may `blocker` block `attacker`? (flying/reach, protection — CR 509.1b.) */
-function canBlock(ctx: GameContext, blocker: EnginePermanent, attacker: EnginePermanent): boolean {
+export function canBlock(
+  ctx: GameContext,
+  blocker: EnginePermanent,
+  attacker: EnginePermanent,
+): boolean {
   if (blocker.tapped || blocker.cantBlock === true || attacker.cantBeBlocked === true) return false;
   if (computeCharacteristics(ctx, attacker).cantBeBlocked) return false;
   if (ctx.state.creaturesCantBeBlockedThisTurn) return false;
   // "Those creatures can't block" until a player's next turn (Taunt from the Rampart).
-  if ((ctx.state.blockRestrictions ?? []).some((entry) => entry.objectIds.includes(blocker.id)))
+  if (
+    (ctx.state.blockRestrictions ?? []).some(
+      (entry) =>
+        entry.objectIds.includes(blocker.id) ||
+        (entry.selector !== undefined &&
+          matchesSelector(ctx, blocker, entry.selector, {
+            cardId: entry.sourceCardId ?? '',
+            controllerId: entry.controllerId,
+          })),
+    )
+  )
     return false;
   // "Creatures with power less than this creature's power can't block creatures you control"
   // (Champion of Lambholt): a rule static of the source, read against its CURRENT power.

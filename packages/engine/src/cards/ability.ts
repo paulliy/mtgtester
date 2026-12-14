@@ -2164,6 +2164,12 @@ export type Effect =
    */
   | { op: 'cantBlockEach'; selector: Selector; duration: 'untilYourNextTurn' }
   /**
+   * "Creatures your opponents control can't block this turn" (Hazardous Blast), "Creatures
+   * without flying can't block this turn" (Fire of Orthanc): a rule for the rest of the turn that
+   * also covers creatures arriving later (CR 611.2c), unlike a locked set.
+   */
+  | { op: 'cantBlockThisTurnRule'; selector: Selector }
+  /**
    * "Until your next turn, each player may attack only the nearest opponent in the last chosen
    * direction and planeswalkers controlled by that opponent" (Teyo's −2, after its left/right
    * choice). It replaces any earlier effect of the same card.
@@ -2490,9 +2496,18 @@ export type Effect =
       op: 'exileTargetReturnAtNextEndStep';
       target: EffectRef;
       returnUnder: 'owner' | 'sourceController';
+      /** "Return it to the battlefield tapped" (Mystifying Maze). */
+      tapped?: true;
+      /** "…with a +1/+1 counter on it" (Otherworldly Journey): on it as it enters (CR 614.1c). */
+      withCounter?: string;
     }
   /** The delayed half of `exileTargetReturnAtNextEndStep`: the remembered card, if still exiled. */
-  | { op: 'returnExiledTriggerObject'; returnUnder: 'owner' | 'sourceController' }
+  | {
+      op: 'returnExiledTriggerObject';
+      returnUnder: 'owner' | 'sourceController';
+      tapped?: true;
+      withCounter?: string;
+    }
   /**
    * "Put target creature card from an opponent's graveyard onto the battlefield under your
    * control. It gains haste. At the beginning of your next end step, exile it." (Puppeteer

@@ -56295,37 +56295,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '631f04d6-5693-4414-a378-fd839c3b6f6d',
-    name: 'Turn to Mist',
-    handledLines: [
-      "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'exileTargetReturnAtNextEndStep',
-            target: 0,
-            returnUnder: 'owner',
-          },
-        ],
-        description:
-          "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: 'fe00313cb6a770c120e036e935b0710f95359a811e94d1759dac7f694fca0e53',
-    behaviorSha256: '808dc3774bb2d075ca9b475d026ad2ec09c253142d76f89b60c2c0ff2f97ee7e',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '391fdf1e-e489-410e-9f33-b674fd98d0fc',
     name: 'Turntimber Ranger',
     handledLines: [

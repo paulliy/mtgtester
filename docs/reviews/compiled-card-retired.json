@@ -1647,6 +1647,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Turn to Mist",
+      "oracleId": "631f04d6-5693-4414-a378-fd839c3b6f6d",
+      "patchSha256": "fe00313cb6a770c120e036e935b0710f95359a811e94d1759dac7f694fca0e53",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads the spell-level exile-and-return-at-next-end-step block (batch 22)"
+    },
+    {
       "name": "Uncivil Unrest",
       "oracleId": "bd655e8b-f192-4635-9e23-357b6f89ef8f",
       "patchSha256": "20b20bb6fb31951916d0fefaaa07bd957c0c0abb46ba86ee4fd1812498daf453",

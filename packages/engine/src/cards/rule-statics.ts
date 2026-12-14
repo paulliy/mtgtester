@@ -108,6 +108,12 @@ export type RuleStatic =
       notYourTurnOnly?: true;
       /** "Spells you cast from your graveyard" (Gravebreaker Lamia): only a cast from a graveyard. */
       fromGraveyard?: true;
+      /**
+       * "The second spell you cast each turn" (Uthros Psionicist): only while the caster has cast
+       * exactly `n - 1` spells this turn. The spell being cast is counted once it becomes cast
+       * (CR 601.2i), after its total cost was determined (CR 601.2f).
+       */
+      nthSpellOfTurn?: number;
       /** Eminence (CR 702.114): active from the command zone too, not just the battlefield. */
       alsoFromCommandZone?: boolean;
       /** Affinity-style reduction printed on the spell itself, not granted from the battlefield. */

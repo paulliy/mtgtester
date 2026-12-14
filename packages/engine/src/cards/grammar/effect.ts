@@ -1419,25 +1419,39 @@ export function parseExileReturnAtNextEndStepBlock(
     .trim()
     .replace(/\.$/, '')
     .match(
-      /^exile (another )?target (permanent|creature|nonland permanent)( you own| you control)?\. return (?:that card|it) to the battlefield under (its owner's|your) control at the beginning of the next end step$/,
+      /^exile (another )?target (permanent|creature|nonland permanent|attacking creature an opponent controls)( you own| you control)?\. (?:return (?:that card|it) to the battlefield under (its owner's|your) control at the beginning of the next end step|at the beginning of the next end step, return (?:that card|it) to the battlefield( tapped)? under (its owner's|your) control( with a \+1\/\+1 counter on it)?)$/,
     );
   if (m === null) return null;
+  const under = m[4] ?? m[6];
   const parts: Selector[] = [];
   if (m[1] !== undefined) parts.push(OTHER);
   if (m[3] === ' you own') parts.push({ kind: 'owner', who: 'you' });
-  const filter = parts.length === 0 ? undefined : parts.length === 1 ? parts[0] : allOf(...parts);
+  // "target attacking creature an opponent controls" (Mystifying Maze).
+  if (m[2] === 'attacking creature an opponent controls') {
+    if (m[3] !== undefined) return null;
+    parts.push({ kind: 'combatRole', role: 'attacking' });
+  }
   const kind: TargetKind =
-    m[2] === 'creature'
+    m[2] === 'creature' || m[2] === 'attacking creature an opponent controls'
       ? 'creature'
       : m[2] === 'nonland permanent'
         ? 'nonlandPermanent'
         : 'permanent';
-  const target = alloc(kind, filter, m[3] === ' you control' ? 'you' : undefined);
+  const filter = parts.length === 0 ? undefined : parts.length === 1 ? parts[0] : allOf(...parts);
+  const controller =
+    m[3] === ' you control'
+      ? 'you'
+      : m[2] === 'attacking creature an opponent controls'
+        ? 'opponent'
+        : undefined;
+  const target = alloc(kind, filter, controller);
   return [
     {
       op: 'exileTargetReturnAtNextEndStep',
       target,
-      returnUnder: m[4] === 'your' ? 'sourceController' : 'owner',
+      returnUnder: under === 'your' ? 'sourceController' : 'owner',
+      ...(m[5] !== undefined && { tapped: true as const }),
+      ...(m[7] !== undefined && { withCounter: '+1/+1' }),
     },
   ];
 }
@@ -4652,6 +4666,13 @@ function parseBatch4Forms(
     !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
   )
     return [{ op: 'sacrifice', target: 'source' }];
+  // "Creatures your opponents control can't block this turn." (Hazardous Blast), "Creatures
+  // without flying can't block this turn." (Fire of Orthanc): a rule for the turn (CR 611.2c).
+  {
+    const m = s.match(/^(creatures(?: .+)?) can't block this turn$/);
+    const selector = m === null ? null : parseSubject(m[1] as string, card);
+    if (selector !== null) return [{ op: 'cantBlockThisTurnRule', selector }];
+  }
   // "You may tap or untap target artifact, creature, or land." (Twiddle, Twitch): the choice is
   // made on resolution; "you may" adds leaving it as it is.
   {

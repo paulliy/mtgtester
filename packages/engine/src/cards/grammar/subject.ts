@@ -382,6 +382,17 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
 function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector | null {
   // Aura/Equipment combat triggers refer to the permanent attached to this source.
   if (/^(equipped|enchanted) creature$/.test(phrase)) return { kind: 'attachedToSource' };
+  // "Whenever a creature you control of the chosen type enters or attacks" (Kindred Discovery):
+  // the type the source chose as it entered (`entersChoosingOption`).
+  {
+    const chosen =
+      phrase.match(/^(.+?)( you control)? of the chosen type$/) ??
+      phrase.match(/^(.+?) of the chosen type( you control)$/);
+    if (chosen !== null) {
+      const rest = parseTriggerSubject(`${chosen[1] as string}${chosen[2] ?? ''}`, card);
+      return rest === null ? null : allOf(rest, CHOSEN_SUBTYPE);
+    }
+  }
   const selfOrOther = phrase.match(
     /^(?:~|this (?:creature|artifact|enchantment|land|permanent)) or another (.+)$/,
   );

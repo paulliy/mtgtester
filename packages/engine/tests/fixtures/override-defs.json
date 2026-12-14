@@ -29713,32 +29713,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "631f04d6-5693-4414-a378-fd839c3b6f6d",
-    "name": "Turn to Mist",
-    "handledLines": [
-      "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
-        "effects": [
-          {
-            "op": "exileTargetReturnAtNextEndStep",
-            "returnUnder": "owner",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "6336401f-4e2d-4ebe-8c5b-24aa6f516abf",
     "name": "Fleeting Flight",
     "handledLines": [
@@ -147269,32 +147243,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-turn-to-mist",
-    "name": "Turn to Mist",
-    "handledLines": [
-      "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
-        "effects": [
-          {
-            "op": "exileTargetReturnAtNextEndStep",
-            "returnUnder": "owner",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
       }
     },
     "compose": "append"

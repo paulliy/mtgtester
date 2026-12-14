@@ -26305,6 +26305,109 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "4a080242-412d-4968-ad57-2667dab977f5": {
+      "name": "Otherworldly Journey",
+      "oracleSha256": "36556fb4e104d2a0464de07f35e322f36bc3a6fc7ddf588465ace7eaaee2de7b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: exileTargetReturnAtNextEndStep creature, returnUnder owner, withCounter +1/+1 (delayed trigger bound to the exiled card)"
+          ],
+          "engineTestIds": [
+            "cards/otherworldly-journey.test.ts::otherworldly-journey-returns-with-counter",
+            "cards/otherworldly-journey.test.ts::otherworldly-journey-returns-to-owner"
+          ],
+          "viewerScenarioIds": [
+            "otherworldly-journey-returns-with-counter",
+            "otherworldly-journey-returns-to-owner"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ffd666c7-a8ca-4467-8733-878efb127268": {
+      "name": "Hazardous Blast",
+      "oracleSha256": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hazardous Blast deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this turn.",
+          "implementation": [
+            "interpreter: damageEach 1 to creatures your opponents control; cantBlockThisTurnRule for creatures your opponents control (a rule for the turn, CR 611.2c)"
+          ],
+          "engineTestIds": [
+            "cards/hazardous-blast.test.ts::hazardous-blast-hits-only-opponents",
+            "cards/hazardous-blast.test.ts::hazardous-blast-opponents-cant-block",
+            "batch22.test.ts::batch22-cant-block-covers-later-creatures"
+          ],
+          "viewerScenarioIds": [
+            "hazardous-blast-hits-only-opponents",
+            "hazardous-blast-opponents-cant-block"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "005ee549-1bf5-478f-bc3f-3e791bd7eecf": {
+      "name": "Kindred Discovery",
+      "oracleSha256": "4bc775120ae92c64f8981ac834e7c8aff99b9e73fb2628cb0a728577f94b1ddc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As this enchantment enters, choose a creature type.",
+          "implementation": ["interpreter: entersChoosingOption creatureType"],
+          "engineTestIds": [
+            "cards/kindred-discovery.test.ts::kindred-discovery-chosen-type-enters-draws",
+            "cards/kindred-discovery.test.ts::kindred-discovery-other-type-no-draw"
+          ],
+          "viewerScenarioIds": [
+            "kindred-discovery-chosen-type-enters-draws",
+            "kindred-discovery-other-type-no-draw"
+          ]
+        },
+        {
+          "oracleText": "Whenever a creature you control of the chosen type enters or attacks, draw a card.",
+          "implementation": [
+            "interpreter: enters and attacks triggers on creatures you control of the chosen subtype (the watcher's chosenOption); draw 1"
+          ],
+          "engineTestIds": [
+            "cards/kindred-discovery.test.ts::kindred-discovery-chosen-type-enters-draws",
+            "cards/kindred-discovery.test.ts::kindred-discovery-other-type-no-draw",
+            "batch22.test.ts::batch22-chosen-type-cast-trigger"
+          ],
+          "viewerScenarioIds": [
+            "kindred-discovery-chosen-type-enters-draws",
+            "kindred-discovery-other-type-no-draw"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f51aede-fb86-4b7e-9027-2ba8be62b567": {
+      "name": "Uthros Psionicist",
+      "oracleSha256": "53ce4897043831e824e5b0746c900f3e85c87a0ae107fb808182e4aeced6874d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The second spell you cast each turn costs {2} less to cast.",
+          "implementation": [
+            "interpreter: costReduction {2} with nthSpellOfTurn 2 (caster has cast exactly one spell this turn)"
+          ],
+          "engineTestIds": [
+            "cards/uthros-psionicist.test.ts::uthros-psionicist-second-spell-costs-less",
+            "cards/uthros-psionicist.test.ts::uthros-psionicist-first-spell-full-price",
+            "batch22.test.ts::batch22-second-spell-reduction"
+          ],
+          "viewerScenarioIds": [
+            "uthros-psionicist-second-spell-costs-less",
+            "uthros-psionicist-first-spell-full-price"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

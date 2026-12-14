@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "4bc775120ae92c64f8981ac834e7c8aff99b9e73fb2628cb0a728577f94b1ddc",
+      "card": {
+        "oracleId": "005ee549-1bf5-478f-bc3f-3e791bd7eecf",
+        "scryfallId": "19bdedb2-768b-4adf-8193-917a10c8f729",
+        "name": "Kindred Discovery",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "As this enchantment enters, choose a creature type.\nWhenever a creature you control of the chosen type enters or attacks, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1413d8bebf6bcc233320a677d7a6d1ac400ea3ec659a879888ffb82bd34a1ed4",
+      "card": {
+        "oracleId": "51d6d164-6e5f-4be3-8f09-433e0b8d4c6b",
+        "scryfallId": "73f2d0bb-f6d6-4073-8959-31643f3b2bb6",
+        "name": "Bloodline Pretender",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "Changeling (This card is every creature type.)\nAs this creature enters, choose a creature type.\nWhenever another creature you control of the chosen type enters, put a +1/+1 counter on this creature.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Changeling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0c47de6325c20b19c9d33e2556680b11e760021bdb2d94ec9cfc4e5e1181caa3",
+      "card": {
+        "oracleId": "51feda69-0ae8-4df3-bb50-a4bb9deb965d",
+        "scryfallId": "bb2cbf12-7f35-4162-b1a0-89a1632728c7",
+        "name": "Species Specialist",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "As this creature enters, choose a creature type.\nWhenever a creature of the chosen type dies, you may draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "24c89582c52a767ca7dd421053049f3a2949d6b798927b0cdaa0504dc80e03cf",
+      "card": {
+        "oracleId": "58bd67a8-1833-4827-aa33-1c141568f481",
+        "scryfallId": "faeeb2f8-0aa1-4f3e-848d-f4233996055b",
+        "name": "Mystifying Maze",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}, {T}: Exile target attacking creature an opponent controls. At the beginning of the next end step, return it to the battlefield tapped under its owner's control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "36556fb4e104d2a0464de07f35e322f36bc3a6fc7ddf588465ace7eaaee2de7b",
+      "card": {
+        "oracleId": "4a080242-412d-4968-ad57-2667dab977f5",
+        "scryfallId": "5cd220e4-2e2a-437e-aa4e-1007247c8e4d",
+        "name": "Otherworldly Journey",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant — Arcane",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [
+          "Arcane"
+        ],
+        "oracleText": "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "53ce4897043831e824e5b0746c900f3e85c87a0ae107fb808182e4aeced6874d",
+      "card": {
+        "oracleId": "7f51aede-fb86-4b7e-9027-2ba8be62b567",
+        "scryfallId": "e23cc5fd-afe4-480c-8858-ed80a082584e",
+        "name": "Uthros Psionicist",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Jellyfish Scientist",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Jellyfish",
+          "Scientist"
+        ],
+        "oracleText": "The second spell you cast each turn costs {2} less to cast.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a5ef44c5d0a3ee1a6e7df5bb461388748684dc4e154d32b4b386a0f48994c0a4",
+      "card": {
+        "oracleId": "a8f53018-c496-41f3-bc3f-3c4703b9e4e1",
+        "scryfallId": "504698a9-1512-4288-b5ef-392d41ebcd05",
+        "name": "Long Road Home",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
+      "card": {
+        "oracleId": "ffd666c7-a8ca-4467-8733-878efb127268",
+        "scryfallId": "0380a4c9-a5d3-465f-8584-e546b54f91e0",
+        "name": "Hazardous Blast",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Hazardous Blast deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d1a8f4bccea0d688ca1bd18736c808cd8026b2e81def7b8b0c74ab8c7c6bec5e",
+      "card": {
+        "oracleId": "6d2d250b-cdce-4075-8724-b52ad31664fb",
+        "scryfallId": "e75dccf7-2894-4c4a-b516-3eee73acddd3",
+        "name": "Highspire Bell-Ringer",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Djinn Monk",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Djinn",
+          "Monk"
+        ],
+        "oracleText": "Flying\nThe second spell you cast each turn costs {1} less to cast.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c97d566fd04a8245892ff46f0b325bb580d68f8d1660926d94d787626c878074",
+      "card": {
+        "oracleId": "079ac521-9414-46c1-acd9-2ff2ff047d22",
+        "scryfallId": "ab898473-5e46-489c-97c7-94058f2f6b5d",
+        "name": "Cosmotronic Wave",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Cosmotronic Wave deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9e3dfb279704e94ebf2aa3a183938b6d0360286a5559cc3995a7db173c8db288",
+      "card": {
+        "oracleId": "407021e2-4072-4961-95be-f9309c341677",
+        "scryfallId": "be2cf51a-11c6-4d52-85f9-9518133ba201",
+        "name": "Fire of Orthanc",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target artifact or land. Creatures without flying can't block this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "072ea80f35457f94879e095f2c764e7b935ab074748038f02e88202cde6cc5f8",
+      "card": {
+        "oracleId": "631f04d6-5693-4414-a378-fd839c3b6f6d",
+        "scryfallId": "8be0076c-3f9c-4120-b768-4e8985ee6a7c",
+        "name": "Turn to Mist",
+        "manaCost": "{1}{W/U}",
+        "cmc": 2,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ba82997680c3c64ca236a059475b9b2bc5fa9083ab1287a7f1c4a464bfc5fad9",
+      "card": {
+        "oracleId": "8cf38025-5821-45a0-9483-266353b7e82d",
+        "scryfallId": "efa6944e-b5e2-4584-ae37-f5b59a8ec75e",
+        "name": "Vanquisher's Banner",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\nWhenever you cast a creature spell of the chosen type, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

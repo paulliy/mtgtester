@@ -137,6 +137,13 @@ export interface BlockRestrictionEntry {
   id: string;
   controllerId: PlayerId;
   objectIds: ObjectId[];
+  /**
+   * "Creatures your opponents control can't block this turn" (Hazardous Blast): a rule, not a
+   * characteristic, so it covers creatures that arrive later too (CR 611.2c). Read against the
+   * entry's controller and source.
+   */
+  selector?: import('../cards/selector').Selector;
+  sourceCardId?: string;
   expires: EffectExpiry;
 }
 
