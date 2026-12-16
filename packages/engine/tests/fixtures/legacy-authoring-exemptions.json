@@ -748,11 +748,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "c5d067322d931742c6298ca10be4afae275e1bb29ee0246892097ddc885e1f98",
-      "description": "Mentor of the Meek"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "a5c8997781e1f9910a202a86b1028d37f57da5e1e5a46f1c6beef600a1c6a470",
       "description": "Voice of Many"
     },

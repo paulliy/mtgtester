@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 22,
+      "uniqueOracleIds": 21,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7082,6 +7082,13 @@
       "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties.ts",
       "restoredIn": "coverage-mass-subjects",
       "note": "The shadowed unimplemented() registration was deleted along with the defineCard in necron-dynasties-remaining.ts; the interpreter now models the card."
+    },
+    {
+      "oracleId": "b9f4f96b-6e54-4fe6-8df7-623e0fc72409",
+      "name": "Mentor of the Meek",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-batch23",
+      "note": "Registration deleted: the interpreter reads \"another creature you control with power 2 or less\" (event-time powerAtMost) and the may-pay-{1} draw as the same IR the override authored; its tests in packages/engine/tests/batch2-overrides.test.ts still pass."
     }
   ]
 }
