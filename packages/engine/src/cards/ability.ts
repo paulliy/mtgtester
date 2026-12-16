@@ -821,6 +821,13 @@ export type Effect =
    * which is why it needs its own op rather than composing with an existing one.
    */
   | { op: 'dealDamageUnlessSacrifice'; target: EffectRef; amount: Value }
+  /**
+   * "…deals 1 damage to the player or planeswalker that creature is attacking" (Hellrider, Raid
+   * Bombardment): the trigger object's attack as it stood when the ability triggered, so a
+   * creature that left still names it (Raid Bombardment ruling). `source` defaults to the
+   * ability's source; `triggerObject` makes the attacker itself deal it (Mage Slayer).
+   */
+  | { op: 'dealDamageToAttackedDefender'; amount: Value; source?: EffectRef }
   | {
       op: 'destroy';
       target: EffectRef;
@@ -852,7 +859,11 @@ export type Effect =
   | { op: 'controllerProtectionFromEverythingUntilNextTurn' }
   /** Clever Concealment: each chosen permanent phases out until its controller's next turn. */
   | { op: 'phaseOutEachChosen'; targetSlot: number }
-  | { op: 'prohibitSpellsThisTurn' }
+  /**
+   * No player can cast spells this turn; with `who: 'opponents'`, only the controller's opponents
+   * as the effect resolves ("Your opponents can't cast spells this turn", Silence).
+   */
+  | { op: 'prohibitSpellsThisTurn'; who?: 'opponents' }
   | { op: 'controllerHexproofUntilEot' }
   | { op: 'exileSpellAndPlot'; target: EffectRef }
   | { op: 'sacrificeNonlandOrDiscardOrLoseLife'; target: EffectRef; amount: Value }
@@ -2086,6 +2097,8 @@ export type Effect =
       restriction?: ManaRestriction;
       /** "Until end of turn, you don't lose this mana as steps and phases end." */
       persistent?: boolean;
+      /** "that player adds {G}{G}" (Eladamri's Vineyard): the trigger's event player gets it. */
+      player?: 'eventPlayer';
     }
   | {
       op: 'registerDelayedTrigger';
@@ -2571,6 +2584,12 @@ export type Effect =
   | { op: 'reanimateEachChosen'; targetSlot: number; counter?: string; addTypes?: string[] }
   /** "Return up to N target … cards from your graveyard to your hand": each chosen card still there. */
   | { op: 'graveyardToHandEachChosen'; targetSlot: number }
+  /**
+   * "Put any number of target … cards from your graveyard on top of your library" (Gravepurge) /
+   * "Shuffle any number of target cards from your graveyard into your library" (Perpetual
+   * Timepiece): each chosen card still there. On top, its owner orders them (CR 401.4).
+   */
+  | { op: 'graveyardToLibraryEachChosen'; targetSlot: number; position: 'top' | 'shuffle' }
   /**
    * "Exile that many cards from the top of your library. Until end of turn, you may cast
    * spells from among those exiled cards" (Dream Pillager) — an impulse-draw of a DYNAMIC

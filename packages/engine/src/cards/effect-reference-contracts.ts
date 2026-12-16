@@ -476,6 +476,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   reanimateEachChosenTapped: { targetSlot: many(graveyard) },
   reanimateEachChosen: { targetSlot: many(graveyard) },
   graveyardToHandEachChosen: { targetSlot: many(graveyard) },
+  graveyardToLibraryEachChosen: { targetSlot: many(graveyard) },
+  dealDamageToAttackedDefender: { source: optionalRef(permanent) },
   connive: {},
   exileTopNPlayableUntilEot: {},
   noOp: {},

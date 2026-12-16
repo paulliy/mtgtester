@@ -441,9 +441,14 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
 
   // "…with power 4 or greater" is the outermost clause, so it comes off before the control
   // suffix it wraps. Event-only — see `powerAtLeast` in `cards/selector.ts`.
-  const powerMatch = noun.match(/^(.+) with power (\d+) or greater$/);
+  // "…with power 2 or less" (Raid Bombardment) is the same event-time check, bounded above.
+  const powerMatch = noun.match(/^(.+) with power (\d+) or (greater|less)$/);
   if (powerMatch !== null) {
-    parts.push(powerAtLeast(Number(powerMatch[2])));
+    parts.push(
+      powerMatch[3] === 'less'
+        ? powerAtMost(Number(powerMatch[2]))
+        : powerAtLeast(Number(powerMatch[2])),
+    );
     noun = powerMatch[1] as string;
   }
 

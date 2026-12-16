@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "card": "Gravepurge",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gravepurge-orders-chosen-cards-on-top",
+      "title": "Gravepurge: any number of creature cards go on top in the order you choose, then you draw",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Gravepurge targeting Scenario Bear and Scenario Ogre in your graveyard, choose a new top order with Scenario Ogre first, then draw."
+      ],
+      "expectedOutcome": "Both cards leave the graveyard; Scenario Ogre is on top, so the draw puts it in hand and Scenario Bear stays on top of the library.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Gravepurge"
+          ],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": [
+            "Scenario Bear",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gravepurge/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose a new top order"
+        },
+        {
+          "player": "P1",
+          "choose": "Put Scenario Ogre next on the top"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": [
+              "Scenario Bear",
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravepurge-choosing-none-just-draws",
+      "title": "Gravepurge: choosing no targets leaves the graveyard alone and still draws",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Gravepurge and choose no targets."
+      ],
+      "expectedOutcome": "Both creature cards stay in the graveyard; P1 draws one card.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Gravepurge"
+          ],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": [
+            "Scenario Bear",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gravepurge/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear",
+              "Scenario Ogre"
+            ]
+          }
+        },
+        {
+          "event": {
+            "type": "draw",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

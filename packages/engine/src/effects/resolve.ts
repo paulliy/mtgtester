@@ -3236,6 +3236,18 @@ function* executeAbilityEffects(
         );
         break;
       case 'prohibitSpellsThisTurn':
+        if (effect.who === 'opponents') {
+          // The affected players are fixed as it resolves (CR 611.2c).
+          const prohibited = { ...(ctx.state.spellsProhibitedPlayers ?? {}) };
+          for (const opponent of opponentsOf(ctx, controller.id))
+            prohibited[opponent.id] = ctx.state.turnNumber;
+          ctx.state.spellsProhibitedPlayers = prohibited;
+          emit(ctx, 'spellCastingProhibited', {
+            turn: ctx.state.turnNumber,
+            players: opponentsOf(ctx, controller.id).map((opponent) => opponent.id),
+          });
+          break;
+        }
         ctx.state.spellsProhibitedTurn = ctx.state.turnNumber;
         emit(ctx, 'spellCastingProhibited', { turn: ctx.state.turnNumber });
         break;
@@ -3282,6 +3294,27 @@ function* executeAbilityEffects(
         const damageSource = effect.source === undefined ? source : damageSourceOf(effect.source);
         if (damageSource === undefined) break;
         yield* dealDamageToObject(ctx, damageSource, t, amountOf(effect.amount));
+        break;
+      }
+      case 'dealDamageToAttackedDefender': {
+        // The attack as it stood when the ability triggered (captured in the trigger scope), even
+        // if the attacker has since left combat or the battlefield (Raid Bombardment ruling).
+        const attacked = scope.attackDefender;
+        if (attacked === undefined) break;
+        const damageSource =
+          effect.source === undefined ? source : damageSourceOf(effect.source);
+        if (damageSource === undefined) break;
+        const amount = amountOf(effect.amount);
+        if (attacked.planeswalkerId !== undefined) {
+          // Attacking a planeswalker is not attacking its controller (CR 506.2): one that has
+          // left the battlefield is dealt nothing (CR 400.7).
+          if (findPermanent(ctx, attacked.planeswalkerId) === undefined) break;
+          yield* dealDamageToObject(ctx, damageSource, attacked.planeswalkerId, amount);
+          break;
+        }
+        const defender = ctx.state.players.find((player) => player.id === attacked.playerId);
+        if (defender === undefined || defender.hasLost) break;
+        yield* dealDamageToObject(ctx, damageSource, defender.id, amount);
         break;
       }
       case 'dealDamageUnlessSacrifice': {
@@ -8658,9 +8691,15 @@ function* executeAbilityEffects(
         );
         break;
       }
-      case 'addMana':
-        yield* addManaFromAbility(ctx, source, controller, effect, amountOf(effect.amount));
+      case 'addMana': {
+        const recipient =
+          effect.player === 'eventPlayer'
+            ? ctx.state.players.find((player) => player.id === scope.eventPlayerId)
+            : controller;
+        if (recipient === undefined || recipient.hasLost) break;
+        yield* addManaFromAbility(ctx, source, recipient, effect, amountOf(effect.amount));
         break;
+      }
       case 'goad': {
         const t = ref(effect.target);
         if (t !== null) {
@@ -10427,6 +10466,34 @@ function* executeAbilityEffects(
           return card === undefined ? [] : [card];
         });
         yield* moveObjects(ctx, cards, { zone: 'hand' });
+        break;
+      }
+      case 'graveyardToLibraryEachChosen': {
+        // Each chosen card still in its graveyard (CR 608.2b); choosing none is legal (CR 115.1d).
+        const cards = chosenReferents(effect.targetSlot).flatMap((cardId) => {
+          const card = ctx.state.players
+            .flatMap((player) => player.graveyard)
+            .find((candidate) => candidate.id === cardId);
+          return card === undefined ? [] : [card];
+        });
+        if (cards.length === 0) break;
+        if (effect.position === 'shuffle') {
+          yield* moveObjects(ctx, cards, { zone: 'library', libraryPosition: 'top' });
+          const owners = new Set(cards.map((card) => card.ownerId));
+          for (const owner of ctx.state.players) if (owners.has(owner.id)) shuffleLibrary(ctx, owner);
+          break;
+        }
+        // CR 401.4: cards put on top of a library together go in the order their owner chooses.
+        // The first card chosen ends on top, so it moves last.
+        for (const owner of ctx.state.players) {
+          const owned = cards.filter((card) => card.ownerId === owner.id);
+          if (owned.length === 0) continue;
+          const ordered = yield* orderForLibrary(ctx, source, owner, owned, 'top');
+          yield* moveObjects(ctx, [...ordered].reverse(), {
+            zone: 'library',
+            libraryPosition: 'top',
+          });
+        }
         break;
       }
       case 'reanimateEachChosenTapped': {
@@ -12788,6 +12855,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.playerHexproofTurn;
   delete ctx.state.flashPermissionTurn;
   delete ctx.state.spellsProhibitedTurn;
+  delete ctx.state.spellsProhibitedPlayers;
   const expiring = ctx.state.effects.filter((effect) => effect.duration !== 'permanent');
   if (expiring.length > 0) {
     debug(ctx, 'effect', `ending ${expiring.length} until-end-of-turn effect(s)`);

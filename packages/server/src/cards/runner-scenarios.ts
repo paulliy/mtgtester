@@ -1216,6 +1216,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'eladamris-vineyard.json',
+    file: scenarioFile(
+      'eladamris-vineyard.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/eladamris-vineyard.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'electrickery.json',
     file: scenarioFile(
       'electrickery.json',
@@ -1654,6 +1664,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/gravebreaker-lamia.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'gravepurge.json',
+    file: scenarioFile(
+      'gravepurge.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gravepurge.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2634,6 +2654,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'perpetual-timepiece.json',
+    file: scenarioFile(
+      'perpetual-timepiece.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/perpetual-timepiece.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'persistent-specimen.json',
     file: scenarioFile(
       'persistent-specimen.json',
@@ -2780,6 +2810,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/ragavan-nimble-pilferer.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'raid-bombardment.json',
+    file: scenarioFile(
+      'raid-bombardment.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/raid-bombardment.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3220,6 +3260,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/shizo-deaths-storehouse.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'silence.json',
+    file: scenarioFile(
+      'silence.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/silence.json', import.meta.url),
         'utf8',
       ),
     ),

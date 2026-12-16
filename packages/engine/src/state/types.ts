@@ -1067,6 +1067,8 @@ export interface EngineState extends GameState {
   /** The turn number during which each player can't lose the game (Angel's Grace, CR 104.3a). */
   cantLoseTurn?: Record<PlayerId, number>;
   spellsProhibitedTurn?: number;
+  /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
+  spellsProhibitedPlayers?: Record<PlayerId, number>;
   playerHexproofTurn?: Record<PlayerId, number>;
   /**
    * The turn number during which each player may cast spells as though they had flash (Borne

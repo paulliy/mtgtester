@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-14",
+  "cards": [
+    {
+      "sha256": "51f05c62541226b2ddef75c22ff819dcd223bbaddb748669f604a023cded2f7e",
+      "card": {
+        "oracleId": "cc94462f-a207-4fdb-8704-aa979c244cab",
+        "scryfallId": "b5bf549c-799f-456f-85d5-8a7302bc729d",
+        "name": "Gravepurge",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Put any number of target creature cards from your graveyard on top of your library.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "91d50481103d5e8c9b77b37efc0352fee43bb6e64909ad79bdbbd6838519c551",
+      "card": {
+        "oracleId": "31f32afa-5b2a-4218-ae7b-642e1cac3911",
+        "scryfallId": "7873c1f9-572c-4740-82f8-cf3cbc7318d0",
+        "name": "Forever Young",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Put any number of target creature cards from your graveyard on top of your library.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2211c4561f46295d25854a57648887824825db1a4b48edb423fa7bf4deda43c0",
+      "card": {
+        "oracleId": "0a35df9d-80a0-4b6f-91d5-dad980af47e1",
+        "scryfallId": "1584404b-c086-4734-89e5-8a10c3f29504",
+        "name": "Footbottom Feast",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Put any number of target creature cards from your graveyard on top of your library.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e2f5597aa98cacd4c9d0825d0db341f4abe86307eeca6609edc2055e0159d6f3",
+      "card": {
+        "oracleId": "17b4778b-82b1-4845-ad08-00f3ff66877b",
+        "scryfallId": "6edbedf9-273f-4d7f-80a2-705858bd4d6d",
+        "name": "Perpetual Timepiece",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Mill two cards. (Put the top two cards of your library into your graveyard.)\n{2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d8161f4068ebf45efe8c56cb3f5bdb97c764df58660596ab2a162eb1e9e4a069",
+      "card": {
+        "oracleId": "fcb0c7db-bd07-4c25-b7f8-b6c207e4f6be",
+        "scryfallId": "0ac3fb08-741a-49e5-9fae-b26819677d24",
+        "name": "Brago, King Eternal",
+        "manaCost": "{2}{W}{U}",
+        "cmc": 4,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Spirit Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit",
+          "Noble"
+        ],
+        "oracleText": "Flying\nWhenever Brago deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5edc82aa25e6400f933f324f2736369aa5d8a96b154c0693fa679a946da0d630",
+      "card": {
+        "oracleId": "6f8bf968-0571-4582-8c04-9791e44d5df0",
+        "scryfallId": "26c4c471-f79f-4ca4-acc7-852cdc14e726",
+        "name": "Nyx Weaver",
+        "manaCost": "{1}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Enchantment Creature — Spider",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Spider"
+        ],
+        "oracleText": "Reach\nAt the beginning of your upkeep, mill two cards. (Put the top two cards of your library into your graveyard.)\n{1}{B}{G}, Exile this creature: Return target card from your graveyard to your hand.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5b5206c5140b39d95f2ec38bb7b8061f69113334194d3fdeb7f97d3b951fe226",
+      "card": {
+        "oracleId": "6ff4ff67-ad08-447f-a112-1a071c1474a4",
+        "scryfallId": "7676deeb-b80d-49c9-b810-5ed0a68fa618",
+        "name": "Hanged Executioner",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, create a 1/1 white Spirit creature token with flying.\n{3}{W}, Exile this creature: Exile target creature.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6f0aa9117f549191c6b7e531212c868b867566c7b1a3d02372926f3318afdaaf",
+      "card": {
+        "oracleId": "9b884dfd-59f4-45c0-bf1e-6ad9f5b58895",
+        "scryfallId": "026f55c3-8e65-4520-b26d-6208344f73b2",
+        "name": "Feldon's Cane",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Exile this artifact: Shuffle your graveyard into your library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d095dad6b530b9b390dde8897c4d1a9ecf1000359663de9c53ba964040b6a717",
+      "card": {
+        "oracleId": "7acd7ef5-0e26-436d-962a-1a391f81c2e8",
+        "scryfallId": "3f747fa8-515c-4c79-8d2e-f1bbab2e4602",
+        "name": "Perilous Vault",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{5}, {T}, Exile this artifact: Exile all nonland permanents.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386",
+      "card": {
+        "oracleId": "f02557b0-f422-48cb-875e-2c814c39967d",
+        "scryfallId": "7bbfd905-8c71-4389-9174-6e84bcbcf05c",
+        "name": "Hellrider",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Devil",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Devil"
+        ],
+        "oracleText": "Haste\nWhenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d",
+      "card": {
+        "oracleId": "1734e777-d34a-4526-ae24-ef034f147cc5",
+        "scryfallId": "ca75d458-4947-4075-89b6-e93936c67370",
+        "name": "Raid Bombardment",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control with power 2 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9c3ef93509bbdcb128513d867a84c307be8a9c2768bc920ab144eb02bdb28411",
+      "card": {
+        "oracleId": "e29be33c-e5b0-428d-a057-b1cd61127557",
+        "scryfallId": "8a81e889-490b-4aeb-8e84-ea9a390bb8fe",
+        "name": "Cavalcade of Calamity",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control with power 1 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6a95d3b7a4f3d3264e2bad12f1b5333c4a3b0a36cb56b1be4efb8a359aa1f93e",
+      "card": {
+        "oracleId": "db444262-c40f-4c80-9d14-265c32f77cf1",
+        "scryfallId": "e3226808-493e-4df2-9446-cb7cb47aaf2c",
+        "name": "Mage Slayer",
+        "manaCost": "{1}{R}{G}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever equipped creature attacks, it deals damage equal to its power to the player or planeswalker it's attacking.\nEquip {3}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea",
+      "card": {
+        "oracleId": "faa085c3-705f-465d-9290-0e22276ad06d",
+        "scryfallId": "d8531643-5657-44b6-89d1-9cdf67ed09c4",
+        "name": "Eladamri's Vineyard",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each player's first main phase, that player adds {G}{G}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "77f312afd8fb5fcad0cbd342b8196203f88b387253468e94263b550d09c8672f",
+      "card": {
+        "oracleId": "e6788809-6b34-4701-89af-b422ba35efb2",
+        "scryfallId": "63005c92-fc0b-45dc-b488-489350527453",
+        "name": "Magus of the Vineyard",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "At the beginning of each player's first main phase, that player adds {G}{G}.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "21cf1f7bee0de0a1247352a4d1e1ed5752b411799963ff0f1b44e7b16b80a8f4",
+      "card": {
+        "oracleId": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+        "scryfallId": "1c2b13b1-31f0-4676-88a7-53f3a190e9a2",
+        "name": "Silence",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Your opponents can't cast spells this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

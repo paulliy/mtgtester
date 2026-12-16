@@ -113,6 +113,11 @@ export interface ValueScope {
   /** `attackDeclared` with `perDefender`: the attacked player this firing is about (Breena). */
   attackedPlayerId?: PlayerId;
   /**
+   * `attacks` of a watched creature (Hellrider): the player or planeswalker that creature was
+   * attacking when the ability triggered, kept even if it leaves combat or the battlefield.
+   */
+  attackDefender?: { playerId: PlayerId; planeswalkerId?: string };
+  /**
    * `attackDeclared`: whether any creature of the declaring player's whole attack was attacking
    * the watcher itself (not its planeswalkers) when declared — a fact about the declaration.
    */
@@ -170,6 +175,7 @@ export type TriggerScope = Pick<
   | 'eventGroupFacts'
   | 'blockedObjectId'
   | 'attackedPlayerId'
+  | 'attackDefender'
   | 'attackedWatcher'
   | 'stationPower'
   | 'sacrificedPower'

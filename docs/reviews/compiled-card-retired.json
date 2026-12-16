@@ -1458,6 +1458,13 @@
       "reason": "returnDepartedSourceToBattlefield from a graveyard-functioning trigger looks for leftBattlefieldObjectId equal to the graveyard card's own id, which never matches, so the card never returns"
     },
     {
+      "name": "Snarling Gorehound",
+      "oracleId": "d2b1c5eb-06f0-4ec4-9446-791faac099a7",
+      "patchSha256": "20fd3a48c1f714ded661621e402d82e4203dffbc9caf0ccc6f5828d2ccdd6e44",
+      "batch": "chunk-006",
+      "reason": "interpreter now reads 'with power N or less' trigger subjects"
+    },
+    {
       "name": "Spectral Denial",
       "oracleId": "f8536726-993b-4100-918c-e3c7177d4c65",
       "patchSha256": "13af96a25a640b9fdde1ffb48a37026b085df5c98e3ab57ce0f29b68134d971a",
