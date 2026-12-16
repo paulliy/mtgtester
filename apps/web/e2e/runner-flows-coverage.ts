@@ -2360,7 +2360,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       const source = permanent(page, 'P1', 'Perpetual Timepiece').first();
       await passUntil(page, source.and(actionable(page)));
       await source.click();
-      await page.getByRole('button', { name: /Shuffle any number/ }).first().click();
+      await page
+        .getByRole('button', { name: /Shuffle any number/ })
+        .first()
+        .click();
       await chooseUpTo(page, ['Scenario Bear'], true);
       await passStackUntil(page, logLine(page, /Perpetual Timepiece[^]*resolves/));
       await expect(permanent(page, 'P1', 'Perpetual Timepiece')).toHaveCount(0);

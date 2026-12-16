@@ -53878,77 +53878,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b9f4f96b-6e54-4fe6-8df7-623e0fc72409",
-    "name": "Mentor of the Meek",
-    "handledLines": [
-      "Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature with power 2 or less enters under your control, you may pay {1}. If you do, draw a card.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 1
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "draw"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "ba08b4cf-9a13-40fd-8522-9504d2ff1a19",
     "name": "Spider-Suit",
     "handledLines": [
@@ -61921,56 +61850,6 @@
               "value": "Creature"
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d2b1c5eb-06f0-4ec4-9446-791faac099a7",
-    "name": "Snarling Gorehound",
-    "handledLines": [
-      "Whenever another creature you control with power 2 or less enters, surveil 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature you control with power 2 or less enters, surveil 1.",
-          "effects": [
-            {
-              "count": 1,
-              "op": "surveil"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -118798,77 +118677,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-mentor-of-the-meek",
-    "name": "Mentor of the Meek",
-    "handledLines": [
-      "Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature with power 2 or less enters under your control, you may pay {1}. If you do, draw a card.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 1
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "draw"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-merfolk-sovereign",
     "name": "Merfolk Sovereign",
     "handledLines": [
@@ -136982,56 +136790,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-snarling-gorehound",
-    "name": "Snarling Gorehound",
-    "handledLines": [
-      "Whenever another creature you control with power 2 or less enters, surveil 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature you control with power 2 or less enters, surveil 1.",
-          "effects": [
-            {
-              "count": 1,
-              "op": "surveil"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-soaring-lightbringer",

@@ -1220,7 +1220,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'eladamris-vineyard.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/eladamris-vineyard.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/eladamris-vineyard.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2658,7 +2661,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'perpetual-timepiece.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/perpetual-timepiece.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/perpetual-timepiece.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2819,7 +2825,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'raid-bombardment.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/raid-bombardment.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/raid-bombardment.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

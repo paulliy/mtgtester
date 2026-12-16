@@ -22,9 +22,7 @@
     {
       "id": "eladamris-vineyard-gives-active-player-gg",
       "title": "Eladamri's Vineyard: each player's first main phase gives that player {G}{G}",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "P1 controls Eladamri's Vineyard. Pass to P2's turn; at P2's first main phase P2 adds {G}{G} and casts Scenario Green Bear with it."
       ],
@@ -34,14 +32,10 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Eladamri's Vineyard"
-          ]
+          "battlefield": ["Eladamri's Vineyard"]
         },
         "P2": {
-          "hand": [
-            "Scenario Green Bear"
-          ]
+          "hand": ["Scenario Green Bear"]
         }
       },
       "script": [
@@ -55,9 +49,7 @@
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Green Bear"
-            ]
+            "has": ["Scenario Green Bear"]
           }
         }
       ]
@@ -65,9 +57,7 @@
     {
       "id": "eladamris-vineyard-not-for-controller",
       "title": "Eladamri's Vineyard: the controller gets nothing on another player's turn",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "P1 controls Eladamri's Vineyard and holds Scenario Flash Bear but no lands. Pass to P2's first main phase."
       ],
@@ -77,17 +67,11 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Eladamri's Vineyard"
-          ],
-          "hand": [
-            "Scenario Flash Bear"
-          ]
+          "battlefield": ["Eladamri's Vineyard"],
+          "hand": ["Scenario Flash Bear"]
         },
         "P2": {
-          "hand": [
-            "Scenario Green Bear"
-          ]
+          "hand": ["Scenario Green Bear"]
         }
       },
       "script": [
@@ -101,18 +85,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Flash Bear"
-            ]
+            "has": ["Scenario Flash Bear"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Green Bear"
-            ]
+            "has": ["Scenario Green Bear"]
           }
         }
       ]

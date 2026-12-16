@@ -2429,7 +2429,10 @@ function parseEffectSentenceUntraced(
     const m =
       s.match(
         /^put any number of target (?:(.+?) )?cards from your graveyard on top of your library$/,
-      ) ?? s.match(/^shuffle any number of target (?:(.+?) )?cards from your graveyard into your library$/);
+      ) ??
+      s.match(
+        /^shuffle any number of target (?:(.+?) )?cards from your graveyard into your library$/,
+      );
     if (m !== null && opts.allocCount !== undefined) {
       const typePhrase = m[1];
       const filter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);

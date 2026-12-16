@@ -21,22 +21,15 @@
     {
       "id": "raid-bombardment-small-attacker-pings-defender",
       "title": "Raid Bombardment: a power-2-or-less attacker deals 1 to the player it attacks",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "With Raid Bombardment, attack P2 with Scenario Goblin (1/1)."
-      ],
+      "clauses": [1],
+      "instructions": ["With Raid Bombardment, attack P2 with Scenario Goblin (1/1)."],
       "expectedOutcome": "Raid Bombardment deals 1 damage to P2, then the Goblin deals 1 combat damage: P2 goes to 38.",
       "continue": {
         "throughCombat": true
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Raid Bombardment",
-            "Scenario Goblin"
-          ]
+          "battlefield": ["Raid Bombardment", "Scenario Goblin"]
         },
         "P2": {}
       },
@@ -44,9 +37,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -61,22 +52,15 @@
     {
       "id": "raid-bombardment-big-attacker-no-ping",
       "title": "Raid Bombardment: an attacker with power 3 doesn't trigger it",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "With Raid Bombardment, attack P2 with Scenario Ogre (3/3)."
-      ],
+      "clauses": [1],
+      "instructions": ["With Raid Bombardment, attack P2 with Scenario Ogre (3/3)."],
       "expectedOutcome": "Only the 3 combat damage: P2 goes to 37, not 36.",
       "continue": {
         "throughCombat": true
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Raid Bombardment",
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Raid Bombardment", "Scenario Ogre"]
         },
         "P2": {}
       },
@@ -84,9 +68,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

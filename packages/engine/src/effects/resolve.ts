@@ -3301,8 +3301,7 @@ function* executeAbilityEffects(
         // if the attacker has since left combat or the battlefield (Raid Bombardment ruling).
         const attacked = scope.attackDefender;
         if (attacked === undefined) break;
-        const damageSource =
-          effect.source === undefined ? source : damageSourceOf(effect.source);
+        const damageSource = effect.source === undefined ? source : damageSourceOf(effect.source);
         if (damageSource === undefined) break;
         const amount = amountOf(effect.amount);
         if (attacked.planeswalkerId !== undefined) {
@@ -10480,7 +10479,8 @@ function* executeAbilityEffects(
         if (effect.position === 'shuffle') {
           yield* moveObjects(ctx, cards, { zone: 'library', libraryPosition: 'top' });
           const owners = new Set(cards.map((card) => card.ownerId));
-          for (const owner of ctx.state.players) if (owners.has(owner.id)) shuffleLibrary(ctx, owner);
+          for (const owner of ctx.state.players)
+            if (owners.has(owner.id)) shuffleLibrary(ctx, owner);
           break;
         }
         // CR 401.4: cards put on top of a library together go in the order their owner chooses.

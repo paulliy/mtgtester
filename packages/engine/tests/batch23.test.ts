@@ -153,12 +153,18 @@ describe('batch 23', () => {
         schemaVersion: 1,
         card: 'Hellrider',
         supportCards: [
-          { name: 'Scenario Walker', typeLine: 'Planeswalker — Test', manaCost: '{2}', loyalty: '5' },
+          {
+            name: 'Scenario Walker',
+            typeLine: 'Planeswalker — Test',
+            manaCost: '{2}',
+            loyalty: '5',
+          },
         ],
         scenarios: [
           {
             id: 'hellrider-pings-attacked-planeswalker',
-            title: 'Hellrider: a creature attacking a planeswalker pings the planeswalker, not its controller',
+            title:
+              'Hellrider: a creature attacking a planeswalker pings the planeswalker, not its controller',
             clauses: [2],
             instructions: ["Attack P2's Scenario Walker with Hellrider."],
             expectedOutcome:
