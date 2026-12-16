@@ -16,7 +16,6 @@ import {
   ofType,
   allOf,
   anyOf,
-  powerAtMost,
   IN_COMBAT,
   toughnessAtLeast,
 } from '../selector';
