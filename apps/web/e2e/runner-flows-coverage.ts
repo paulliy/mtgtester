@@ -2340,6 +2340,71 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(hand(page, 'Scenario Heavy Study')).toHaveCount(1);
     },
+    'gravepurge-orders-chosen-cards-on-top': async (page) => {
+      await castChoosing(page, 'Gravepurge', ['Scenario Bear', 'Scenario Ogre'], false);
+      const reorder = page.getByRole('button', { name: /Choose a new (top )?order/ }).first();
+      await passStackUntil(page, reorder);
+      await reorder.click();
+      await cardChoice(page, 'Scenario Ogre', 'Put next on the top').click();
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'gravepurge-choosing-none-just-draws': async (page) => {
+      await castChoosing(page, 'Gravepurge', [], true);
+      await passStackUntil(page, logLine(page, /Gravepurge[^]*resolves/));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'perpetual-timepiece-exiles-itself-and-shuffles-targets': async (page) => {
+      const source = permanent(page, 'P1', 'Perpetual Timepiece').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click();
+      await page.getByRole('button', { name: /Shuffle any number/ }).first().click();
+      await chooseUpTo(page, ['Scenario Bear'], true);
+      await passStackUntil(page, logLine(page, /Perpetual Timepiece[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Perpetual Timepiece')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'perpetual-timepiece-mills-two': async (page) => {
+      const source = permanent(page, 'P1', 'Perpetual Timepiece').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click();
+      const mill = page.getByRole('button', { name: /Mill two/ }).first();
+      if (await visibleSoon(mill)) await mill.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ogre'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Perpetual Timepiece')).toHaveCount(1);
+    },
+    'raid-bombardment-small-attacker-pings-defender': async (page) => {
+      await attack(page, [['Scenario Goblin', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'raid-bombardment-big-attacker-no-ping': async (page) => {
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('37');
+    },
+    'eladamris-vineyard-gives-active-player-gg': async (page) => {
+      await passUntil(page, permanent(page, 'P2', 'Scenario Green Bear'));
+    },
+    'eladamris-vineyard-not-for-controller': async (page) => {
+      await passUntil(page, permanent(page, 'P2', 'Scenario Green Bear'));
+      await expect(hand(page, 'Scenario Flash Bear')).toHaveCount(1);
+    },
+    'silence-controller-still-casts': async (page) => {
+      await cast(page, 'Silence', /Silence[^]*resolves/);
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+    },
+    'silence-ends-at-end-of-turn': async (page) => {
+      await cast(page, 'Silence', /Silence[^]*resolves/);
+      await passUntil(page, permanent(page, 'P2', 'Scenario Flash Bear'));
+    },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
