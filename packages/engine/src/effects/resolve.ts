@@ -10475,14 +10475,17 @@ function* executeAbilityEffects(
             .find((candidate) => candidate.id === cardId);
           return card === undefined ? [] : [card];
         });
-        if (cards.length === 0) break;
         if (effect.position === 'shuffle') {
-          yield* moveObjects(ctx, cards, { zone: 'library', libraryPosition: 'top' });
-          const owners = new Set(cards.map((card) => card.ownerId));
+          // "Shuffle … from your graveyard into your library": your library is shuffled even
+          // when no cards were chosen (CR 701.24d).
+          if (cards.length > 0)
+            yield* moveObjects(ctx, cards, { zone: 'library', libraryPosition: 'top' });
+          const owners = new Set([controller.id, ...cards.map((card) => card.ownerId)]);
           for (const owner of ctx.state.players)
-            if (owners.has(owner.id)) shuffleLibrary(ctx, owner);
+            if (owners.has(owner.id) && !owner.hasLost) shuffleLibrary(ctx, owner);
           break;
         }
+        if (cards.length === 0) break;
         // CR 401.4: cards put on top of a library together go in the order their owner chooses.
         // The first card chosen ends on top, so it moves last.
         for (const owner of ctx.state.players) {

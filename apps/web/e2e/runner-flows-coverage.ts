@@ -2370,6 +2370,20 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
     },
+    'perpetual-timepiece-no-targets-still-shuffles': async (page) => {
+      const source = permanent(page, 'P1', 'Perpetual Timepiece').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click();
+      await page
+        .getByRole('button', { name: /Shuffle any number/ })
+        .first()
+        .click();
+      await chooseUpTo(page, [], true);
+      await passStackUntil(page, logLine(page, /Perpetual Timepiece[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Perpetual Timepiece')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
     'perpetual-timepiece-mills-two': async (page) => {
       const source = permanent(page, 'P1', 'Perpetual Timepiece').first();
       await passUntil(page, source.and(actionable(page)));

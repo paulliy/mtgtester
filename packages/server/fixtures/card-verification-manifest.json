@@ -26457,12 +26457,16 @@
         {
           "oracleText": "{2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.",
           "implementation": [
-            "interpreter: activated cost {2} + exileSelf; graveyardToLibraryEachChosen position shuffle over a 0..any cardInGraveyard count slot"
+            "interpreter: activated cost {2} + exileSelf; graveyardToLibraryEachChosen position shuffle over a 0..any cardInGraveyard count slot; your library is shuffled even with no targets (CR 701.24d)"
           ],
           "engineTestIds": [
-            "cards/perpetual-timepiece.test.ts::perpetual-timepiece-exiles-itself-and-shuffles-targets"
+            "cards/perpetual-timepiece.test.ts::perpetual-timepiece-exiles-itself-and-shuffles-targets",
+            "cards/perpetual-timepiece.test.ts::perpetual-timepiece-no-targets-still-shuffles"
           ],
-          "viewerScenarioIds": ["perpetual-timepiece-exiles-itself-and-shuffles-targets"]
+          "viewerScenarioIds": [
+            "perpetual-timepiece-exiles-itself-and-shuffles-targets",
+            "perpetual-timepiece-no-targets-still-shuffles"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

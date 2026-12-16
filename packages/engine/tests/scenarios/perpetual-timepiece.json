@@ -72,6 +72,51 @@
       ]
     },
     {
+      "id": "perpetual-timepiece-no-targets-still-shuffles",
+      "title": "Perpetual Timepiece: choosing no targets still shuffles your library",
+      "clauses": [2],
+      "instructions": ["Activate Perpetual Timepiece's {2}, exile ability and choose no targets."],
+      "expectedOutcome": "Perpetual Timepiece is exiled, both creature cards stay in the graveyard, and P1 shuffles their library anyway (CR 701.24d).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Perpetual Timepiece", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Shuffle any number/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Perpetual Timepiece"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "perpetual-timepiece-mills-two",
       "title": "Perpetual Timepiece: {T} mills two cards",
       "clauses": [1],
