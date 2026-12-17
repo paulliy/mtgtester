@@ -3192,6 +3192,19 @@ function parseEffectSentenceUntraced(
       if (s === '~ deals damage equal to its power to that player') {
         return [{ op: 'dealDamage', target: 'eventPlayer', amount: { kind: 'powerOfSource' } }];
       }
+      // "Counter target spell. ~ deals 2 damage to that spell's controller." (Ionize): the
+      // countered spell's controller, as last known (CR 608.2h).
+      {
+        const toSpellController = s.match(/^~ deals (\d+) damage to that spell's controller$/);
+        if (toSpellController !== null && opts.lastSpellTarget !== undefined)
+          return [
+            {
+              op: 'dealDamage',
+              target: { controllerOf: opts.lastSpellTarget },
+              amount: constant(Number(toSpellController[1])),
+            },
+          ];
+      }
       if (s === "~ deals 2 damage to that creature's controller") {
         return [{ op: 'dealDamage', target: 'eventPlayer', amount: constant(2) }];
       }

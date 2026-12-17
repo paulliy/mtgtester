@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "card": "Damning Verdict",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "damning-verdict-spares-creatures-with-counters",
+      "title": "Damning Verdict: destroys creatures with no counters and spares ones with counters",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Damning Verdict. P2's Scenario Bear has no counters; P2's Scenario Ogre has a +1/+1 counter."
+      ],
+      "expectedOutcome": "Scenario Bear dies; Scenario Ogre survives.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Damning Verdict"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Scenario Ogre",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Damning Verdict/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "damning-verdict-any-counter-kind",
+      "title": "Damning Verdict: a -1/-1 counter protects a creature too",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Damning Verdict. P1's Scenario Ogre has a -1/-1 counter; P1's Scenario Bear has none."
+      ],
+      "expectedOutcome": "Scenario Bear dies; the Ogre (2/2 with its counter) survives.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Damning Verdict"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear",
+            {
+              "card": "Scenario Ogre",
+              "counters": {
+                "-1/-1": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Damning Verdict/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

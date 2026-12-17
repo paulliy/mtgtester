@@ -22,6 +22,7 @@ import {
   IS_ENCHANTED,
   IS_EQUIPPED,
   IS_MONOCOLORED,
+  HAS_ANY_COUNTER,
   IS_TOKEN,
   NONLAND,
   OPPONENTS,
@@ -519,6 +520,20 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   if (powerClause !== null) {
     parts.push(powerAtLeast(Number(powerClause[2])));
     noun = powerClause[1] as string;
+  }
+
+  // "destroy all creatures with no counters on them" (Damning Verdict): counters of any kind.
+  const noCounters = noun.match(/^(.+) with no counters on them$/i);
+  if (noCounters !== null) {
+    parts.push(not(HAS_ANY_COUNTER));
+    noun = noCounters[1] as string;
+  }
+
+  // "destroy all creatures you don't control" (Plague Wind): everyone else's, in any pod size.
+  const notYours = noun.match(/^(.+) you don't control$/i);
+  if (notYours !== null) {
+    parts.push(not(YOURS));
+    noun = notYours[1] as string;
   }
 
   // "destroy all creatures with mana value 3 or less" / "…4 or greater" (Austere Command).

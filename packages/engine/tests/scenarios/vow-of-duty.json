@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "card": "Vow of Duty",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vow-of-duty-pumps-with-vigilance",
+      "title": "Vow of Duty: enchanted creature gets +2/+2 and vigilance",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Vow of Duty on your Scenario Bear, then attack P2 with it."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4, deals 4 to P2 and stays untapped (vigilance).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Vow of Duty"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vow of Duty/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vow-of-duty-cant-attack-you",
+      "title": "Vow of Duty: the enchanted creature can't attack the Vow's controller",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Vow of Duty on P2's Scenario Bear, then pass. On P2's turn the Bear may attack P3 but not P1."
+      ],
+      "expectedOutcome": "P2's Scenario Bear attacks P3 for 4; P1's life is unchanged.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Vow of Duty"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear"
+          ]
+        },
+        "P3": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vow of Duty/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P3"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

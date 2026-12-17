@@ -286,7 +286,7 @@ const shapes = {
     atRandom: leaf,
     drawForDiscarded: leaf,
     cost: { union: [{ node: 'ParsedManaCost' }, { node: 'WardCost' }] },
-    player: leaf,
+    player: { union: [leaf, { object: { controllerOf: leaf } }] },
     anyOrder: leaf,
     name: leaf,
     abilities: { array: { node: 'Ability' } },

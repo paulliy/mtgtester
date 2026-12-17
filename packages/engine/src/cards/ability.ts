@@ -861,9 +861,10 @@ export type Effect =
   | { op: 'phaseOutEachChosen'; targetSlot: number }
   /**
    * No player can cast spells this turn; with `who: 'opponents'`, only the controller's opponents
-   * as the effect resolves ("Your opponents can't cast spells this turn", Silence).
+   * as the effect resolves ("Your opponents can't cast spells this turn", Silence); with
+   * `player`, only that player ("Its controller can't cast spells this turn", Render Silent).
    */
-  | { op: 'prohibitSpellsThisTurn'; who?: 'opponents' }
+  | { op: 'prohibitSpellsThisTurn'; who?: 'opponents'; player?: EffectRef }
   | { op: 'controllerHexproofUntilEot' }
   | { op: 'exileSpellAndPlot'; target: EffectRef }
   | { op: 'sacrificeNonlandOrDiscardOrLoseLife'; target: EffectRef; amount: Value }
