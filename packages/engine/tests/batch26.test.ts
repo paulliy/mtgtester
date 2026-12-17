@@ -160,10 +160,7 @@ describe('batch 26', () => {
               },
               P2: {},
             },
-            script: [
-              { player: 'P1', choose: 'Declare attackers', targets: ['P2'] },
-              { player: 'P1', choose: '/Exile Pirate/' },
-            ],
+            script: [{ player: 'P1', choose: 'Declare attackers', targets: ['P2'] }],
             expect: [
               { event: { type: 'tokenCreated', payload: 'Soldier', count: 1 } },
               { zone: { player: 'P1', zone: 'battlefield', lacks: ['Pirate', 'Soldier'] } },

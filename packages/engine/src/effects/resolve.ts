@@ -7731,26 +7731,34 @@ function* executeAbilityEffects(
         break;
       }
       case 'exileCreatedTokensAtNextEndStep': {
-        for (const token of createdThisResolutionEvent) {
-          if (!ctx.state.battlefield.includes(token)) continue;
-          ctx.state.delayedTriggers.push({
-            id: `dt-${ctx.state.nextObjectNum++}`,
-            sourceCardId: source.cardId,
-            sourceOracleId: source.oracleId as never,
-            controllerId: source.controllerId,
-            targetId: token.cardId,
-            targetObjectId: token.id,
-            when: 'endStep',
-            ability: {
-              kind: 'triggered',
-              targets: [],
-              effects: [{ op: 'exile', target: 'triggerObject' }],
-              description: `Exile ${token.name}`,
-            },
-            // An end step that already began (this resolved during it) is not "the next" one.
-            expiry: 'onFire',
-          });
-        }
+        // "Exile them at the beginning of the next end step" (Elemental Mastery): ONE delayed
+        // trigger for the whole group (CR 603.7), so the tokens leave together and a single
+        // counter to that ability saves them all.
+        const tokens = createdThisResolutionEvent.filter((token) =>
+          ctx.state.battlefield.includes(token),
+        );
+        if (tokens.length === 0) break;
+        ctx.state.delayedTriggers.push({
+          id: `dt-${ctx.state.nextObjectNum++}`,
+          sourceCardId: source.cardId,
+          sourceOracleId: source.oracleId as never,
+          controllerId: source.controllerId,
+          when: 'endStep',
+          ability: {
+            kind: 'triggered',
+            targets: [],
+            effects: [
+              {
+                op: 'removeCreatedObjects',
+                objectIds: [...new Set(tokens.map((token) => token.id))],
+                how: 'exile',
+              },
+            ],
+            description: tokens.length === 1 ? `Exile ${tokens[0]!.name}` : 'Exile the tokens',
+          },
+          // An end step that already began (this resolved during it) is not "the next" one.
+          expiry: 'onFire',
+        });
         break;
       }
       case 'grantCreatedTokensKeywordUntilEot': {
