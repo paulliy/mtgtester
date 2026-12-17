@@ -21,18 +21,12 @@
     {
       "id": "daydream-blinks-with-counter",
       "title": "Daydream: the creature returns as a new object with a +1/+1 counter",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Daydream on your tapped Scenario Bear."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Daydream on your tapped Scenario Bear."],
       "expectedOutcome": "Scenario Bear returns untapped (a new object) as a 3/3 with a +1/+1 counter.",
       "seats": {
         "P1": {
-          "hand": [
-            "Daydream"
-          ],
+          "hand": ["Daydream"],
           "battlefield": [
             "Plains",
             {
@@ -46,9 +40,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Daydream/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -80,34 +72,20 @@
     {
       "id": "daydream-flashback-from-graveyard",
       "title": "Daydream: flashback from the graveyard blinks again with a counter",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Daydream from your graveyard with flashback on Scenario Ogre."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Daydream from your graveyard with flashback on Scenario Ogre."],
       "expectedOutcome": "Scenario Ogre returns with one +1/+1 counter, and Daydream is exiled.",
       "seats": {
         "P1": {
-          "graveyard": [
-            "Daydream"
-          ],
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Scenario Ogre"
-          ]
+          "graveyard": ["Daydream"],
+          "battlefield": ["Plains", "Plains", "Plains", "Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Daydream/",
-          "targets": [
-            "Scenario Ogre"
-          ]
+          "targets": ["Scenario Ogre"]
         }
       ],
       "expect": [
@@ -123,9 +101,7 @@
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Daydream"
-            ]
+            "has": ["Daydream"]
           }
         }
       ]

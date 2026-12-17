@@ -123,7 +123,9 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   let eventCondition: Condition | undefined;
   // Eerie: "Whenever an enchantment you control enters and whenever you fully unlock a Room"
   // (CR 709.5i): the first head as written, plus the unlock event for the same ability.
-  const fullyUnlock = firstLine.match(/^(whenever .+?) and whenever you fully unlock a room, (.*)$/);
+  const fullyUnlock = firstLine.match(
+    /^(whenever .+?) and whenever you fully unlock a room, (.*)$/,
+  );
   if (fullyUnlock !== null) {
     const first = parseTriggerHeadUntraced(`${fullyUnlock[1]}, ${fullyUnlock[2]}`, card);
     if (first === null || first.implicitCondition !== undefined) return null;

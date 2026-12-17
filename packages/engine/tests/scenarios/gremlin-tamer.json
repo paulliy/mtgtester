@@ -6,18 +6,14 @@
     {
       "id": "gremlin-tamer-room-enters-and-fully-unlocks",
       "title": "Gremlin Tamer: a Room entering and then being fully unlocked each make a Gremlin",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Dollmaker's Shop (the Room enters: an enchantment you control entered), then pay {4}{W}{W} to unlock Porcelain Gallery (you fully unlocked a Room)."
       ],
       "expectedOutcome": "Two 1/1 red Gremlin tokens: one for the Room entering, one for fully unlocking it.",
       "seats": {
         "P1": {
-          "hand": [
-            "Dollmaker's Shop // Porcelain Gallery"
-          ],
+          "hand": ["Dollmaker's Shop // Porcelain Gallery"],
           "battlefield": [
             "Gremlin Tamer",
             "Plains",
@@ -53,9 +49,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Gremlin"
-            ]
+            "has": ["Gremlin"]
           }
         }
       ]
@@ -63,9 +57,7 @@
     {
       "id": "gremlin-tamer-opponent-unlock-no-gremlin",
       "title": "Gremlin Tamer: an opponent's Room entering or being fully unlocked makes nothing",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On P2's turn, P2 casts Dollmaker's Shop and unlocks Porcelain Gallery while P1 controls Gremlin Tamer."
       ],
@@ -75,14 +67,10 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Gremlin Tamer"
-          ]
+          "battlefield": ["Gremlin Tamer"]
         },
         "P2": {
-          "hand": [
-            "Dollmaker's Shop // Porcelain Gallery"
-          ],
+          "hand": ["Dollmaker's Shop // Porcelain Gallery"],
           "battlefield": [
             "Plains",
             "Plains",
@@ -110,9 +98,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "lacks": [
-              "Gremlin"
-            ]
+            "lacks": ["Gremlin"]
           }
         },
         {
