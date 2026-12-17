@@ -198,6 +198,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'akki-ronin.json',
+    file: scenarioFile(
+      'akki-ronin.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/akki-ronin.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'alpha-authority.json',
     file: scenarioFile(
       'alpha-authority.json',
@@ -967,6 +977,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'daydream.json',
+    file: scenarioFile(
+      'daydream.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/daydream.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'deadly-alliance.json',
     file: scenarioFile(
       'deadly-alliance.json',
@@ -1716,6 +1736,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/green-suns-zenith.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'gremlin-tamer.json',
+    file: scenarioFile(
+      'gremlin-tamer.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gremlin-tamer.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2488,6 +2518,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'natures-claim.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/natures-claim.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'nettle-guard.json',
+    file: scenarioFile(
+      'nettle-guard.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/nettle-guard.json', import.meta.url),
         'utf8',
       ),
     ),

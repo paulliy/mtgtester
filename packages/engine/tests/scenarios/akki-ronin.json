@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "card": "Akki Ronin",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "akki-ronin-attacks-alone-rummages",
+      "title": "Akki Ronin: a Samurai attacking alone lets you discard a card to draw one",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Attack P2 with Akki Ronin alone, then discard Scenario Study."
+      ],
+      "expectedOutcome": "Scenario Study is in your graveyard and you drew Scenario Ogre.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Study"
+          ],
+          "libraryTop": [
+            "Scenario Ogre"
+          ],
+          "battlefield": [
+            "Akki Ronin"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Scenario Study"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Study"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "akki-ronin-not-alone-no-rummage",
+      "title": "Akki Ronin: attacking alongside another creature doesn't trigger",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Attack P2 with Akki Ronin and Scenario Bear."
+      ],
+      "expectedOutcome": "No discard and no draw: Scenario Study stays in hand and Scenario Ogre stays on the library.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Study"
+          ],
+          "libraryTop": [
+            "Scenario Ogre"
+          ],
+          "battlefield": [
+            "Akki Ronin",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2",
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Study"
+            ],
+            "lacks": [
+              "Scenario Ogre"
+            ]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

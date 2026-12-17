@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Daydream",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "daydream-blinks-with-counter",
+      "title": "Daydream: the creature returns as a new object with a +1/+1 counter",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Daydream on your tapped Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear returns untapped (a new object) as a 3/3 with a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Daydream"
+          ],
+          "battlefield": [
+            "Plains",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Daydream/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "daydream-flashback-from-graveyard",
+      "title": "Daydream: flashback from the graveyard blinks again with a counter",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Daydream from your graveyard with flashback on Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre returns with one +1/+1 counter, and Daydream is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": [
+            "Daydream"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Daydream/",
+          "targets": [
+            "Scenario Ogre"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Daydream"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

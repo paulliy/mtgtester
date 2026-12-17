@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "card": "Nettle Guard",
+  "supportCards": [
+    {
+      "name": "Scenario Boost",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "Target creature gets +1/+0 until end of turn."
+    },
+    {
+      "name": "Scenario Lift",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "Target creature gets +1/+0 until end of turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nettle-guard-valiant-first-time-only",
+      "title": "Nettle Guard: valiant gives +0/+2 the first time you target it each turn, not the second",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Boost on Nettle Guard, then Scenario Lift on it."
+      ],
+      "expectedOutcome": "Nettle Guard is 5/3: +1/+0 twice, and +0/+2 only once.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Boost",
+            "Scenario Lift"
+          ],
+          "battlefield": [
+            "Nettle Guard",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": [
+            "Nettle Guard"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lift/",
+          "targets": [
+            "Nettle Guard"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Nettle Guard",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nettle-guard-opponent-target-no-valiant",
+      "title": "Nettle Guard: an opponent's spell targeting it doesn't trigger valiant",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "On P2's turn, P2 casts Scenario Boost on P1's Nettle Guard."
+      ],
+      "expectedOutcome": "Nettle Guard is 4/1: the +1/+0 only, no +0/+2.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Nettle Guard"
+          ]
+        },
+        "P2": {
+          "hand": [
+            "Scenario Boost"
+          ],
+          "battlefield": [
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": [
+            "Nettle Guard"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Nettle Guard",
+            "power": 4,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

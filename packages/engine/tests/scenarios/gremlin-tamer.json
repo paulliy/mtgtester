@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "card": "Gremlin Tamer",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "gremlin-tamer-room-enters-and-fully-unlocks",
+      "title": "Gremlin Tamer: a Room entering and then being fully unlocked each make a Gremlin",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Dollmaker's Shop (the Room enters: an enchantment you control entered), then pay {4}{W}{W} to unlock Porcelain Gallery (you fully unlocked a Room)."
+      ],
+      "expectedOutcome": "Two 1/1 red Gremlin tokens: one for the Room entering, one for fully unlocking it.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Dollmaker's Shop // Porcelain Gallery"
+          ],
+          "battlefield": [
+            "Gremlin Tamer",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dollmaker's Shop/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Unlock Porcelain Gallery/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Gremlin",
+            "count": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Gremlin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gremlin-tamer-opponent-unlock-no-gremlin",
+      "title": "Gremlin Tamer: an opponent's Room entering or being fully unlocked makes nothing",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "On P2's turn, P2 casts Dollmaker's Shop and unlocks Porcelain Gallery while P1 controls Gremlin Tamer."
+      ],
+      "expectedOutcome": "No Gremlin: the Room is an enchantment P2 controls, and P2 fully unlocked it, not you.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Gremlin Tamer"
+          ]
+        },
+        "P2": {
+          "hand": [
+            "Dollmaker's Shop // Porcelain Gallery"
+          ],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Dollmaker's Shop/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Unlock Porcelain Gallery/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": [
+              "Gremlin"
+            ]
+          }
+        },
+        {
+          "event": {
+            "type": "doorUnlocked",
+            "payload": "Porcelain Gallery",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}
