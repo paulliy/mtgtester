@@ -9564,19 +9564,18 @@
     "c075637a-e94c-4b8d-8a9e-20ee3dfa8fe7": {
       "name": "Fang Dragon // Forktail Sweep",
       "oracleSha256": "c659b8da42cc11db41431201cc87d9ba1b080fc31749f032b8d7008e5572e58e",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Forktail Sweep deals 1 damage to each creature you don't control. (Then exile this card. You may cast the creature later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Forktail Sweep: unrecognized rules text: \"~ deals 1 damage to each creature you don't control.\""
+            "adventure face: damageEach 1 to creatures that are not controlled by you"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch24.test.ts::batch24-parse"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Forktail Sweep: unrecognized rules text: \"~ deals 1 damage to each creature you don't control.\""
+      "gameplayAiScenarioIds": []
     },
     "c0abbed2-d213-47ef-8d6c-4a21efb9a55f": {
       "name": "Fae of Wishes // Granted",
