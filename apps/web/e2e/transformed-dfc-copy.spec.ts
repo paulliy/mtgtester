@@ -56,6 +56,11 @@ async function passUntil(
     .toBe(true);
 }
 
+const ONE_PIXEL_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+);
+
 for (const entry of TRANSFORMED_DFC_CASES) {
   test(`${entry.id}: copies the active face through the real viewer`, async ({ page }, info) => {
     const snapshots: (PlayerBoardState | SpectatorState)[] = [];
@@ -66,6 +71,11 @@ for (const entry of TRANSFORMED_DFC_CASES) {
           snapshots.push(frame.payload.state);
         if (frame.type === 'playerActionRequired') snapshots.push(frame.payload.state);
       }),
+    );
+    // The tile drops its <img> when the art fails to load, so the src check below would hang on
+    // the network: serve every Scryfall image as a 1x1 PNG. The asserted URL is unchanged.
+    await page.route('https://cards.scryfall.io/**', (route) =>
+      route.fulfill({ contentType: 'image/png', body: ONE_PIXEL_PNG }),
     );
     await page.goto('/card-test-lab');
     await expect(page.getByRole('heading', { name: 'Card Test Lab' })).toBeVisible();
