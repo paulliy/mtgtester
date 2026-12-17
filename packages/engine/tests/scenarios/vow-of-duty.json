@@ -14,27 +14,16 @@
     {
       "id": "vow-of-duty-pumps-with-vigilance",
       "title": "Vow of Duty: enchanted creature gets +2/+2 and vigilance",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Vow of Duty on your Scenario Bear, then attack P2 with it."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Vow of Duty on your Scenario Bear, then attack P2 with it."],
       "expectedOutcome": "Scenario Bear is 4/4, deals 4 to P2 and stays untapped (vigilance).",
       "continue": {
         "throughCombat": true
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Vow of Duty"
-          ],
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Scenario Bear"
-          ]
+          "hand": ["Vow of Duty"],
+          "battlefield": ["Plains", "Plains", "Plains", "Scenario Bear"]
         },
         "P2": {}
       },
@@ -42,16 +31,12 @@
         {
           "player": "P1",
           "choose": "/^Cast Vow of Duty/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -81,9 +66,7 @@
     {
       "id": "vow-of-duty-cant-attack-you",
       "title": "Vow of Duty: the enchanted creature can't attack the Vow's controller",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Vow of Duty on P2's Scenario Bear, then pass. On P2's turn the Bear may attack P3 but not P1."
       ],
@@ -96,19 +79,11 @@
       },
       "seats": {
         "P1": {
-          "hand": [
-            "Vow of Duty"
-          ],
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains"
-          ]
+          "hand": ["Vow of Duty"],
+          "battlefield": ["Plains", "Plains", "Plains"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Scenario Bear"]
         },
         "P3": {}
       },
@@ -116,16 +91,12 @@
         {
           "player": "P1",
           "choose": "/^Cast Vow of Duty/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P3"
-          ]
+          "targets": ["P3"]
         }
       ],
       "expect": [

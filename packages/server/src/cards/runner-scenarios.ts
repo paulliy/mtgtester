@@ -935,7 +935,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'damning-verdict.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/damning-verdict.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/damning-verdict.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

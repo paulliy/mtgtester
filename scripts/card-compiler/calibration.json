@@ -264,53 +264,6 @@
       }
     },
     {
-      "id": "damning-verdict",
-      "name": "Damning Verdict",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [
-            {
-              "op": "destroyEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "hasAnyCounter"
-                    }
-                  }
-                ]
-              }
-            }
-          ],
-          "description": "Destroy all creatures with no counters on them."
-        }
-      }
-    },
-    {
-      "id": "damning-verdict~drop-effect-n",
-      "name": "Damning Verdict",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: drop effect 0",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [],
-          "description": "Destroy all creatures with no counters on them."
-        }
-      }
-    },
-    {
       "id": "descend-upon-the-sinful",
       "name": "Descend upon the Sinful",
       "expected": "same",
@@ -575,10 +528,10 @@
       }
     },
     {
-      "id": "horobi-death-s-wail~flip-optional-to-true",
+      "id": "horobi-death-s-wail~drop-effect-n",
       "name": "Horobi, Death's Wail",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -593,14 +546,9 @@
                 }
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "destroy",
-                "target": "triggerObject"
-              }
-            ],
+            "effects": [],
             "description": "Whenever a creature becomes the target of a spell or ability, destroy that creature."
           }
         ]
@@ -1199,10 +1147,10 @@
       }
     },
     {
-      "id": "treeguard-duo~drop-effect-n",
+      "id": "treeguard-duo~flip-optional-to-true",
       "name": "Treeguard Duo",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -1213,7 +1161,7 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [
               {
                 "kind": "creature",
@@ -1221,6 +1169,11 @@
               }
             ],
             "effects": [
+              {
+                "op": "grantKeywordUntilEot",
+                "target": 0,
+                "keyword": "vigilance"
+              },
               {
                 "op": "pumpUntilEot",
                 "target": 0,
@@ -1294,10 +1247,10 @@
       }
     },
     {
-      "id": "wurmwall-sweeper~flip-optional-to-true",
+      "id": "wurmwall-sweeper~drop-effect-n",
       "name": "Wurmwall Sweeper",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -1308,14 +1261,9 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "surveil",
-                "count": 2
-              }
-            ],
+            "effects": [],
             "description": "When this Spacecraft enters, surveil 2."
           }
         ]

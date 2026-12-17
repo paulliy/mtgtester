@@ -21,25 +21,15 @@
     {
       "id": "damning-verdict-spares-creatures-with-counters",
       "title": "Damning Verdict: destroys creatures with no counters and spares ones with counters",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Damning Verdict. P2's Scenario Bear has no counters; P2's Scenario Ogre has a +1/+1 counter."
       ],
       "expectedOutcome": "Scenario Bear dies; Scenario Ogre survives.",
       "seats": {
         "P1": {
-          "hand": [
-            "Damning Verdict"
-          ],
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ]
+          "hand": ["Damning Verdict"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"]
         },
         "P2": {
           "battlefield": [
@@ -64,18 +54,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Ogre"
-            ]
+            "has": ["Scenario Ogre"]
           }
         }
       ]
@@ -83,18 +69,14 @@
     {
       "id": "damning-verdict-any-counter-kind",
       "title": "Damning Verdict: a -1/-1 counter protects a creature too",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Damning Verdict. P1's Scenario Ogre has a -1/-1 counter; P1's Scenario Bear has none."
       ],
       "expectedOutcome": "Scenario Bear dies; the Ogre (2/2 with its counter) survives.",
       "seats": {
         "P1": {
-          "hand": [
-            "Damning Verdict"
-          ],
+          "hand": ["Damning Verdict"],
           "battlefield": [
             "Plains",
             "Plains",
@@ -122,18 +104,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Ogre"
-            ]
+            "has": ["Scenario Ogre"]
           }
         }
       ]
