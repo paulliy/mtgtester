@@ -2422,6 +2422,42 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await cast(page, 'Silence', /Silence[^]*resolves/);
       await passUntil(page, permanent(page, 'P2', 'Scenario Flash Bear'));
     },
+    'render-silent-counters-and-silences-caster': async (page) => {
+      await counterOnStack(page, 'Render Silent', 'Scenario Bear');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Study')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'render-silent-caster-still-casts': async (page) => {
+      await counterOnStack(page, 'Render Silent', 'Scenario Bear');
+      await cast(page, 'Scenario Flash Bear', /Scenario Flash Bear/);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Flash Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'vow-of-duty-pumps-with-vigilance': async (page) => {
+      await castAt(page, 'Vow of Duty', ['P1', 'Scenario Bear'], /Vow of Duty[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Vow of Duty'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.tap-badge')).toHaveCount(0);
+    },
+    'vow-of-duty-cant-attack-you': async (page) => {
+      await castAt(page, 'Vow of Duty', ['P2', 'Scenario Bear'], /Vow of Duty[^]*resolves/);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '36' }));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'damning-verdict-spares-creatures-with-counters': async (page) => {
+      await cast(page, 'Damning Verdict', /Damning Verdict[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'damning-verdict-any-counter-kind': async (page) => {
+      await cast(page, 'Damning Verdict', /Damning Verdict[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+    },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();

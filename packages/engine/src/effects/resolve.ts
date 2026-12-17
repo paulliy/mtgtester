@@ -3236,6 +3236,20 @@ function* executeAbilityEffects(
         );
         break;
       case 'prohibitSpellsThisTurn':
+        if (effect.player !== undefined) {
+          const playerId = ref(effect.player);
+          const prohibitedPlayer = ctx.state.players.find((player) => player.id === playerId);
+          if (prohibitedPlayer === undefined || prohibitedPlayer.hasLost) break;
+          ctx.state.spellsProhibitedPlayers = {
+            ...(ctx.state.spellsProhibitedPlayers ?? {}),
+            [prohibitedPlayer.id]: ctx.state.turnNumber,
+          };
+          emit(ctx, 'spellCastingProhibited', {
+            turn: ctx.state.turnNumber,
+            players: [prohibitedPlayer.id],
+          });
+          break;
+        }
         if (effect.who === 'opponents') {
           // The affected players are fixed as it resolves (CR 611.2c).
           const prohibited = { ...(ctx.state.spellsProhibitedPlayers ?? {}) };

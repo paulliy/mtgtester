@@ -184,6 +184,7 @@
     "Cyclonic Rift": "e7bcda93b9a5eb7da57ef672cc3d98c8ef99ae5f56ffd1c15eeeb84d5cdace66",
     "Cytoplast Manipulator": "faac653c0a227cf33a3c44758770b9fed072d8d1fab969d7def6eb9d8c19f642",
     "Damn": "3ce31ea519774646789dc1b1d4327135f344b35248ec34024a4c7d3c594f1d6d",
+    "Damning Verdict": "8f245c1ea4bf75f2647a67ab7a67ff12b62d9d1c8d077d0b3703b42dd70b8fe3",
     "Dark Confidant": "5c863d76ea0fab57e7161cd133318e755931aeab32971b0985d9149b35b2346e",
     "Darksteel Colossus": "2f77fc8d5cf38b9fbc31d322725389e4e4c0f8490d8b62335175062c08c90111",
     "Dauthi Embrace": "6bcd1990759fcb30c0eebf66fca9b88852e9687b5f974bee414ba706b93e173f",
@@ -400,6 +401,7 @@
     "Into the Story": "c8195053914a4e72a63ab83205baa6f549ce509c07c75030e5d69f00c373f075",
     "Into the Time Vortex": "95e845342b47e8d0f475cb460c5bf62f12ce888cbb54353c514661f5f36d31b1",
     "Invisible Woman": "e669176870f40516af34d6c86e4ece9afc834da055d65e93f0331026408ddd2c",
+    "Ionize": "d09a6080998e900587d22250daa928f6aa1cfcb3785d0867b8aa60029d398cff",
     "Iron Apprentice": "46fcccb41b003c4e811243f737759ceade7e071cb7fc8852b48df71a94e0d680",
     "Ishgard, the Holy See // Faith & Grief": "ef44e30f600f256db46e08f62fb1105de5fff5f2affbfe630e424aee16b7f5fb",
     "Jet Medallion": "866376c3fcc7989d21904612c55ec4a25368530757e448e7f197553cf76d4cdd",
@@ -564,6 +566,7 @@
     "Phyrexian Tower": "a7c3b5164f1d8387cf0508abed41b57dedd73a2e831e98327d32155adb566321",
     "Picklock Prankster // Free the Fae": "8978c741c951dc259bb2025586aa8bff8167e754b21d92f04a5ef62dbd001951",
     "Pillar Launch": "f162418730ef90329bb2d144683d20b18a3b5cf53d6490f138478bb3202e7222",
+    "Plague Wind": "44596a027f2c1aff8ab4989606ba03e3d6bdd56c3bca4b62ce6e6f2e4e8ff203",
     "Planar Void": "146d72b8e678921fad84434578e02fd647a18c6cf2733a55c2df2d45080cf066",
     "Plasmancer": "0aedfcf7611280dfaf130e91c553dbc2a0bce3d94f087201255ccd6db34ea22e",
     "Plea for Power": "90bc766289228956478db3d2320cfc9e240f315526cc885d2f6c04685a5eec71",
@@ -607,6 +610,7 @@
     "Relic Retriever": "e695ab08f263cdb682798bbb4d42869c2617eb8af0cef9b6ed62001b5c0dcdd5",
     "Reluctant Role Model": "caa828b6f32adc5fd8882f6eac989c02e9a14c5b7d69d5e5946abe279ba88ac2",
     "Remorseful Cleric": "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea",
+    "Render Silent": "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e",
     "Reprieve": "619a7ea2fb69f1f2c07d5a2e0e1bffc1f5ef08ac77361f57e6483eccf439c443",
     "Rest in Peace": "9519ed723522e91ca26f35969166d20f2c1e764dc274282a377c52851a63d2a4",
     "Restoration Magic": "fe14aacd1b134c4f90f994409eb6d0a6852d23b46a9f486af258de9093058d22",
@@ -839,6 +843,7 @@
     "Vivid Creek": "367ba0735ca30fc563c630465bdad29fba936399ba9f92fd28bce8548c7fecc1",
     "Voice of Many": "63a689cdc880b92b9c729e38b25e18cdb455d1c284bbd306e20cdb6e8fa787c7",
     "Vorrac Battlehorns": "aa7bfbeb25e859b3bdfe71567a7955537625af015e43dabd938419fcaed8d7ff",
+    "Vow of Duty": "ce58d34c3fdfd172303ac5a84f4647f0ac2f7f0f397b23ce8b65e150afec248a",
     "Wall of Tears": "00f50e798f0e2fb5bc6f144abb87651c501e511007b14a3c2c99ad434e1aa9cd",
     "Wandering Archaic // Explore the Vastlands": "c94c5d90da630eecadefc1d848d8d6b5ff17143dcc0cc52e96628bf3172ab308",
     "War Room": "7014d3a7b8e20db7e2a12576165361775173e73cb28f1106afa40a659d6d0c74",
@@ -8458,6 +8463,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e": {
+      "oracleId": "3966bd03-a98e-43b6-a0c0-10d4d81c173c",
+      "scryfallId": "e3f3d6e4-0abe-4042-a7f6-0395683e8582",
+      "name": "Render Silent",
+      "manaCost": "{W}{U}{U}",
+      "cmc": 3,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Counter target spell. Its controller can't cast spells this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4410a1ddc1ddbf3bb730c42bba515a459c779bb2730e728ce48943bed711db61": {
       "oracleId": "a5ae93e9-0385-47fd-9d8f-306e9a6b7fe6",
       "scryfallId": "96fe8889-0ec8-421a-83a4-5d00ab4804db",
@@ -8525,6 +8560,34 @@
       "keywords": [
         "Flying"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "44596a027f2c1aff8ab4989606ba03e3d6bdd56c3bca4b62ce6e6f2e4e8ff203": {
+      "oracleId": "18ec721f-c1ac-4581-a61d-2f0b09d6bf92",
+      "scryfallId": "72d21d0d-7de7-4f03-8663-002c9290512f",
+      "name": "Plague Wind",
+      "manaCost": "{7}{B}{B}",
+      "cmc": 9,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy all creatures you don't control. They can't be regenerated.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -15998,6 +16061,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "8f245c1ea4bf75f2647a67ab7a67ff12b62d9d1c8d077d0b3703b42dd70b8fe3": {
+      "oracleId": "355ed7ef-bfa6-4538-99fb-a2d203eb7005",
+      "scryfallId": "5be40c34-6df0-4471-b99b-850ae2be9923",
+      "name": "Damning Verdict",
+      "manaCost": "{3}{W}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy all creatures with no counters on them.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "8f49c3a3c5992e8672714ddeb6cefbc9c87a0c1fed6b80e0272eda3883f643fa": {
       "oracleId": "171a0a09-4aee-466c-aebd-3b0d4c1f51b4",
       "scryfallId": "6b06f1aa-53f1-49e1-b9f7-e4b489ef7d55",
@@ -22952,6 +23043,38 @@
         "defense": null
       }
     },
+    "ce58d34c3fdfd172303ac5a84f4647f0ac2f7f0f397b23ce8b65e150afec248a": {
+      "oracleId": "1e7bddbd-e448-4aea-9d18-b44bd45837c5",
+      "scryfallId": "210920ef-917b-4e2c-a5da-1180baa37959",
+      "name": "Vow of Duty",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has vigilance, and can't attack you or planeswalkers you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "cea4ae4dcc82711da5c40323ee0c973e4af244d64b61625df5f4e3af66698c01": {
       "oracleId": "24d0f5e7-0d9e-4b76-900e-a7274e80312d",
       "scryfallId": "3de308cc-14ac-407e-99e7-568572ecd0e7",
@@ -23220,6 +23343,36 @@
       "oracleText": "When this creature dies, choose one or more. Each mode must target a different player.\n• Target opponent sacrifices a creature of their choice.\n• Target opponent discards two cards.\n• Target opponent loses 5 life.",
       "power": "4",
       "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d09a6080998e900587d22250daa928f6aa1cfcb3785d0867b8aa60029d398cff": {
+      "oracleId": "01da67a5-e3dc-44f4-8a93-513bfa4d8fbc",
+      "scryfallId": "f161f7d2-eaa1-4931-93f9-befa8b5df821",
+      "name": "Ionize",
+      "manaCost": "{1}{U}{R}",
+      "cmc": 3,
+      "colors": [
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Counter target spell. Ionize deals 2 damage to that spell's controller.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],

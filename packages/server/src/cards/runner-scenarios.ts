@@ -931,6 +931,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'damning-verdict.json',
+    file: scenarioFile(
+      'damning-verdict.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/damning-verdict.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'darksteel-colossus.json',
     file: scenarioFile(
       'darksteel-colossus.json',
@@ -2978,6 +2991,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'render-silent.json',
+    file: scenarioFile(
+      'render-silent.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/render-silent.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'retrofitted-transmogrant.json',
     file: scenarioFile(
       'retrofitted-transmogrant.json',
@@ -4041,6 +4064,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/vorrac-battlehorns.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'vow-of-duty.json',
+    file: scenarioFile(
+      'vow-of-duty.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/vow-of-duty.json', import.meta.url),
         'utf8',
       ),
     ),

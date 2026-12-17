@@ -779,6 +779,8 @@ describe('independent selected spell face contracts', () => {
     'Great Ugly-Looking Goblin // Clap! Snap!',
     // Batch 18 reads "Counter target spell with mana value 3 or less."; tests/batch18.test.ts.
     'Hypnotic Sprite // Mesmeric Glare',
+    // Batch 24 reads "each creature you don't control"; tests/batch24.test.ts.
+    'Fang Dragon // Forktail Sweep',
   ];
 
   it.each(

@@ -109,7 +109,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   grantChosenColorProtectionUntilEot: { target: permanent },
   returnSpellToOwnerHand: { target: spell },
   exileSpellAndPlot: { target: spell },
-  prohibitSpellsThisTurn: {},
+  prohibitSpellsThisTurn: { player: optionalRef(player) },
   phaseOutAndProtectControllerUntilNextTurn: {},
   controllerProtectionFromEverythingUntilNextTurn: {},
   phaseOutEachChosen: { targetSlot: many(permanent) },

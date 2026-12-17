@@ -5026,6 +5026,27 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // "Enchanted creature gets +2/+2, has vigilance, and can't attack you or planeswalkers you
+    // control" (the Vows): the anthem half as its own static, and an attack restriction on the
+    // creature this Aura is attached to, about attacks on the Aura's controller (CR 508.1c).
+    {
+      const vow = lower.match(
+        /^enchanted creature (gets [+-]\d+\/[+-]\d+)(?:, (has [a-z ]+),)? and can't attack you or planeswalkers you control$/,
+      );
+      if (vow !== null && card.subtypes.includes('Aura')) {
+        const rest = vow[2] === undefined ? vow[1] : `${vow[1]} and ${vow[2]}`;
+        const stat = parseStaticLine(`enchanted creature ${rest}`, card);
+        if (stat !== null) {
+          staticEffects.push(...stat);
+          ruleStatics.push({
+            kind: 'attackRestriction',
+            filter: { kind: 'attachedToSource' },
+            includePlaneswalkers: true,
+          });
+          continue;
+        }
+      }
+    }
     // 4b1. Rule-modifying statics (ADR 0010, Inc 13) â€” cost reduction, "can't be countered",
     //      "opponents can't cast spells", casting from a non-hand zone. Tried after the
     //      permanent-shaped statics above: none of these patterns overlap, but the ordering

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-17",
+  "cards": [
+    {
+      "sha256": "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e",
+      "card": {
+        "oracleId": "3966bd03-a98e-43b6-a0c0-10d4d81c173c",
+        "scryfallId": "e3f3d6e4-0abe-4042-a7f6-0395683e8582",
+        "name": "Render Silent",
+        "manaCost": "{W}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Its controller can't cast spells this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d09a6080998e900587d22250daa928f6aa1cfcb3785d0867b8aa60029d398cff",
+      "card": {
+        "oracleId": "01da67a5-e3dc-44f4-8a93-513bfa4d8fbc",
+        "scryfallId": "f161f7d2-eaa1-4931-93f9-befa8b5df821",
+        "name": "Ionize",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Ionize deals 2 damage to that spell's controller.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ce58d34c3fdfd172303ac5a84f4647f0ac2f7f0f397b23ce8b65e150afec248a",
+      "card": {
+        "oracleId": "1e7bddbd-e448-4aea-9d18-b44bd45837c5",
+        "scryfallId": "210920ef-917b-4e2c-a5da-1180baa37959",
+        "name": "Vow of Duty",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has vigilance, and can't attack you or planeswalkers you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b6811b39dd827b7ebf7d59ddf1b521adf0fefa77c458e2e2dc3a2a8f31312e75",
+      "card": {
+        "oracleId": "bfed67f3-70d2-49c2-8f25-16e4d10fa5be",
+        "scryfallId": "a0742d43-8a67-4485-b0ce-5a4e057fa915",
+        "name": "Vow of Lightning",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has first strike, and can't attack you or planeswalkers you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "db514afc0c53b3f0d34cb8722756de3312799ff70203a56f971304bd6ffe921e",
+      "card": {
+        "oracleId": "894bc28a-6627-43dd-9650-86300b6fe5e6",
+        "scryfallId": "c58a738c-3f39-4556-ae9a-90f240e3062b",
+        "name": "Vow of Malice",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has intimidate, and can't attack you or planeswalkers you control. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0ca29c656be5f4c33e347774fb78b224eed656ed23952882ed8e3394125feda6",
+      "card": {
+        "oracleId": "237b87f4-783b-40ac-9fcf-4ae76a33229d",
+        "scryfallId": "ae74624e-3850-4153-b682-d044272269c1",
+        "name": "Vow of Torment",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has menace, and can't attack you or planeswalkers you control. (It can't be blocked except by two or more creatures.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bee5b1238c5baa363c735498e70d68f55bc7512c7852136216bcdd5464dbc3c4",
+      "card": {
+        "oracleId": "569a65fb-e35f-4388-ab49-f57be46b4889",
+        "scryfallId": "764fa7f1-b92b-42cc-983e-e0b5457369a7",
+        "name": "Vow of Wildness",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +3/+3, has trample, and can't attack you or planeswalkers you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c176c5b8f0208c3c4b1e8c3d9688ae902fe0e884eab5603673f0b2602be6231e",
+      "card": {
+        "oracleId": "81fe554a-5257-446c-ad53-ee45bf5edb40",
+        "scryfallId": "c9887121-6206-44bb-a1b4-520f28a61a17",
+        "name": "Vow of Flight",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2, has flying, and can't attack you or planeswalkers you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8f245c1ea4bf75f2647a67ab7a67ff12b62d9d1c8d077d0b3703b42dd70b8fe3",
+      "card": {
+        "oracleId": "355ed7ef-bfa6-4538-99fb-a2d203eb7005",
+        "scryfallId": "5be40c34-6df0-4471-b99b-850ae2be9923",
+        "name": "Damning Verdict",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures with no counters on them.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "44596a027f2c1aff8ab4989606ba03e3d6bdd56c3bca4b62ce6e6f2e4e8ff203",
+      "card": {
+        "oracleId": "18ec721f-c1ac-4581-a61d-2f0b09d6bf92",
+        "scryfallId": "72d21d0d-7de7-4f03-8663-002c9290512f",
+        "name": "Plague Wind",
+        "manaCost": "{7}{B}{B}",
+        "cmc": 9,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures you don't control. They can't be regenerated.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

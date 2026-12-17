@@ -119,6 +119,14 @@ function parseVerb(
   card: OracleCard,
   opts: PlayerVerbOptions,
 ): Effect[] | null {
+  // "Counter target spell. Its controller can't cast spells this turn." (Render Silent): one
+  // player, fixed as the effect resolves, until the turn ends.
+  if (rest === "can't cast spells this turn") {
+    if (scope.kind === 'one') return [{ op: 'prohibitSpellsThisTurn', player: scope.ref }];
+    if (scope.kind === 'each' && scope.scope === 'opponents')
+      return [{ op: 'prohibitSpellsThisTurn', who: 'opponents' }];
+    return null;
+  }
   const m = rest.match(/^(gains?|loses?|draws?|discards?|mills?) (.+)$/);
   if (m === null) return null;
   const verb = (m[1] as string).replace(/s$/, '');

@@ -294,14 +294,20 @@ function attackRestrictionApplies(
   creature: EnginePermanent,
   defendingPlayerId: PlayerId,
 ): boolean {
-  return (
-    entry.static.kind === 'attackRestriction' &&
-    entry.controllerId === defendingPlayerId &&
-    matchesSelector(ctx, creature, entry.static.filter, {
-      cardId: entry.sourceCardId,
-      controllerId: entry.controllerId,
-    })
-  );
+  if (entry.static.kind !== 'attackRestriction' || entry.controllerId !== defendingPlayerId)
+    return false;
+  // "Enchanted creature can't attack you or planeswalkers you control" (the Vows): the creature
+  // this Aura is attached to, read off the source permanent.
+  const source = ctx.state.battlefield.find((candidate) => candidate.cardId === entry.sourceCardId);
+  const attachedToCardId =
+    source?.attachedTo == null
+      ? undefined
+      : ctx.state.battlefield.find((candidate) => candidate.id === source.attachedTo)?.cardId;
+  return matchesSelector(ctx, creature, entry.static.filter, {
+    cardId: entry.sourceCardId,
+    controllerId: entry.controllerId,
+    ...(attachedToCardId !== undefined ? { attachedToCardId } : {}),
+  });
 }
 
 /**
