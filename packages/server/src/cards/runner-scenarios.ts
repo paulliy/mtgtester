@@ -954,6 +954,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'daring-piracy.json',
+    file: scenarioFile(
+      'daring-piracy.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/daring-piracy.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'darksteel-colossus.json',
     file: scenarioFile(
       'darksteel-colossus.json',
@@ -1131,6 +1141,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'dolmen-gate.json',
+    file: scenarioFile(
+      'dolmen-gate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dolmen-gate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'donatellos-technique.json',
     file: scenarioFile(
       'donatellos-technique.json',
@@ -1139,6 +1159,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/donatellos-technique.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dont-make-a-sound.json',
+    file: scenarioFile(
+      'dont-make-a-sound.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dont-make-a-sound.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2091,6 +2121,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/kolaghan-the-storms-fury.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'krenko-baron-of-tin-street.json',
+    file: scenarioFile(
+      'krenko-baron-of-tin-street.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/krenko-baron-of-tin-street.json', import.meta.url),
         'utf8',
       ),
     ),

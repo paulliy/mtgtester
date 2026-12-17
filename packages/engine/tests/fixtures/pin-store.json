@@ -186,6 +186,7 @@
     "Cytoplast Manipulator": "faac653c0a227cf33a3c44758770b9fed072d8d1fab969d7def6eb9d8c19f642",
     "Damn": "3ce31ea519774646789dc1b1d4327135f344b35248ec34024a4c7d3c594f1d6d",
     "Damning Verdict": "8f245c1ea4bf75f2647a67ab7a67ff12b62d9d1c8d077d0b3703b42dd70b8fe3",
+    "Daring Piracy": "96ad9449c20b53ebd3b334fc89adf4e6f15e8f9b70fe276f8d5cd82af25fbe16",
     "Dark Confidant": "5c863d76ea0fab57e7161cd133318e755931aeab32971b0985d9149b35b2346e",
     "Darksteel Colossus": "2f77fc8d5cf38b9fbc31d322725389e4e4c0f8490d8b62335175062c08c90111",
     "Dauthi Embrace": "6bcd1990759fcb30c0eebf66fca9b88852e9687b5f974bee414ba706b93e173f",
@@ -215,6 +216,8 @@
     "Divinity of Pride": "06432fb0626a3a530337ca606996f08c3d17b433c67bc256ee15ea2e6162860e",
     "Dizzy Spell": "367867c5978ac2139dbd115ad62fe60e3685f2fa0db6f198fe0ec3f3d183e816",
     "Dollmaker's Shop // Porcelain Gallery": "1c35524e7fddd802fb1b0914bd1b6b10a1548ca20a8eaae70c839e1401173412",
+    "Dolmen Gate": "10d1094263d59de99d21f85d166e15997bfcb1478c8a2717ed7f734834a70605",
+    "Don't Make a Sound": "44c77db15c9f10e80ea3654b1b15e812dd67c0eb76efbb3bcf3316c4ec8db758",
     "Donatello's Technique": "fad541d300988d906cae005a838af21506ed3c487af35298b7ad7fe9543e7591",
     "Doom Blade": "8e330b184c842bf2eee624c22a034712dca95eab5bdbbe7e076806bd79e1eb10",
     "Doorkeeper Thrull": "34ad95ef1162e46cb2fe6e2bad6fe4dd85b3430a6eb1f42ca199079bca18383e",
@@ -295,6 +298,7 @@
     "Flusterstorm": "545deccdecdfa8ffa11609ba6900608e7cadb1283cce9892ae1ca9b0e6c27870",
     "Foe-Razer Regent": "538901867581226afa96f2206428146725bae81b91a1120ce5a42696a415e4ea",
     "Fog": "0608fd185825dafe5282c1195d57c6f2ba4ab73b724a60bc8e91edbe266302cf",
+    "Fog Bank": "741da73aa4ed37c754a845f5029326152782ac68e25ecfe76fb413660f7b562f",
     "Forbidden Alchemy": "765bb1b67d8a3ed38c8c7b6cc4aa271d7afd464c9859f4311e268bacce9b7dc8",
     "Forbidding Spirit": "a15c65a6ecf3766c5ab5a38ef6ed59680bbd503c8bb0098a1924f2cf7fe2e9fc",
     "Force of Negation": "b8a0dc17dcd160b416c672ab9e916b5615465e19a3d3a4a2bddcc23138561cf4",
@@ -433,6 +437,7 @@
     "Kogla, the Titan Ape": "b4db59d3f23bce59cddf085d47b283059f82bea48ef05cd4a0c110961f4f303d",
     "Kolaghan, the Storm's Fury": "bb67484b1c635c08119bad3d72b27e36e22d05f70054a26f5adfcb28911a533a",
     "Kor Spiritdancer": "fe2d712f87caa1e7143e351b698500710b9180a57c03e37f5ae721b2e19aeb35",
+    "Krenko, Baron of Tin Street": "a474398eb19d149f81d00ab23e40b8bf200c33202a4a49d39708da4cb2b01e82",
     "Krenko, Mob Boss": "49ca4d9654351833b0b825df840b85bf3646a813e334cd4949144502dcb4bfbf",
     "Kutzil, Malamet Exemplar": "57d13b3c3e5284079d246751145b8de3e74f83fb584b80df956a5b620956a242",
     "Lake-town Mariners // Gone Fishing": "2be9fa04105a999387ae3509ade1fc209111dbc8b9bdb0a6986e68c8ea77e1d4",
@@ -2919,6 +2924,30 @@
       "keywords": [
         "Madness"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "10d1094263d59de99d21f85d166e15997bfcb1478c8a2717ed7f734834a70605": {
+      "oracleId": "d53d000f-c92f-4d70-ae60-8be3791da8a2",
+      "scryfallId": "fdcbf10e-32f2-41c5-a7a2-5f24662892d2",
+      "name": "Dolmen Gate",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Prevent all combat damage that would be dealt to attacking creatures you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -8754,6 +8783,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "44c77db15c9f10e80ea3654b1b15e812dd67c0eb76efbb3bcf3316c4ec8db758": {
+      "oracleId": "f28a373b-4a8d-40a5-ace1-3bbd8489ad36",
+      "scryfallId": "b5f42e59-7315-41cb-9c41-346e44f0c5fb",
+      "name": "Don't Make a Sound",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Counter target spell unless its controller pays {2}. If they do, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Surveil"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "451bf4625ff0897b90c9916de15185ef9e81de89f0bc1be1fcfb170f7d77c653": {
       "oracleId": "0429d146-332f-4fb0-8273-c73679ca6d47",
       "scryfallId": "e32b7d4b-60ac-4970-9af0-8c50623f6d64",
@@ -13298,6 +13357,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "741da73aa4ed37c754a845f5029326152782ac68e25ecfe76fb413660f7b562f": {
+      "oracleId": "3a2bb47d-228d-499e-a34b-9e10d99e9b2c",
+      "scryfallId": "18748b1d-4161-482c-a726-8762b4c1819c",
+      "name": "Fog Bank",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Wall",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Wall"
+      ],
+      "oracleText": "Defender (This creature can't attack.)\nFlying\nPrevent all combat damage that would be dealt to and dealt by this creature.",
+      "power": "0",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Defender"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "744f8814523f5afb2e856eca6a4d7437b1bc0c61737c2a50995b2284f0a82733": {
       "oracleId": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6",
       "scryfallId": "f2b2f381-86a2-42ac-b694-dcde437d574f",
@@ -17029,6 +17121,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "96ad9449c20b53ebd3b334fc89adf4e6f15e8f9b70fe276f8d5cd82af25fbe16": {
+      "oracleId": "ae74efc6-4649-4783-a3a5-7a34d4667f64",
+      "scryfallId": "ec6ce176-a4f3-44dd-b66a-a23b6cf512e4",
+      "name": "Daring Piracy",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of combat on your turn, create a 1/1 red Pirate creature token with menace and haste. Exile it at the beginning of the next end step.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "9778d0c0a47ec527656f5c9551f1708cfbf65ce71b0636143efe86c288b3ba1a": {
       "oracleId": "4dcfd397-9d29-420c-8fd8-c7c2a99de122",
       "scryfallId": "c4a15a09-cf68-411a-a18d-aaad00d308c9",
@@ -18218,6 +18338,40 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a474398eb19d149f81d00ab23e40b8bf200c33202a4a49d39708da4cb2b01e82": {
+      "oracleId": "91b2520e-85b6-4e1f-88cf-a585feeb8e65",
+      "scryfallId": "5524b712-c67d-4d2e-9344-9e85a6ce3227",
+      "name": "Krenko, Baron of Tin Street",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Goblin",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin"
+      ],
+      "oracleText": "Haste\n{T}, Sacrifice an artifact: Put a +1/+1 counter on each Goblin you control.\nWhenever an artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, create a 1/1 red Goblin creature token. It gains haste until end of turn.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

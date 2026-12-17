@@ -26707,6 +26707,111 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "d53d000f-c92f-4d70-ae60-8be3791da8a2": {
+      "name": "Dolmen Gate",
+      "oracleSha256": "10d1094263d59de99d21f85d166e15997bfcb1478c8a2717ed7f734834a70605",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all combat damage that would be dealt to attacking creatures you control.",
+          "implementation": [
+            "interpreter: preventDamage rule static, recipientFilter attacking creatures you control, combatOnly (CR 615 prevention while Dolmen Gate has its abilities)"
+          ],
+          "engineTestIds": [
+            "cards/dolmen-gate.test.ts::dolmen-gate-attacker-survives-block",
+            "cards/dolmen-gate.test.ts::dolmen-gate-blocker-not-protected"
+          ],
+          "viewerScenarioIds": [
+            "dolmen-gate-attacker-survives-block",
+            "dolmen-gate-blocker-not-protected"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f28a373b-4a8d-40a5-ace1-3bbd8489ad36": {
+      "name": "Don't Make a Sound",
+      "oracleSha256": "44c77db15c9f10e80ea3654b1b15e812dd67c0eb76efbb3bcf3316c4ec8db758",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell unless its controller pays {2}. If they do, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+          "implementation": [
+            "interpreter: counterUnlessControllerPays {2} with ifPaid [surveil 2] (only when the payment was made, CR 608.2c)"
+          ],
+          "engineTestIds": [
+            "cards/dont-make-a-sound.test.ts::dont-make-a-sound-paid-surveils",
+            "cards/dont-make-a-sound.test.ts::dont-make-a-sound-unpaid-no-surveil"
+          ],
+          "viewerScenarioIds": [
+            "dont-make-a-sound-paid-surveils",
+            "dont-make-a-sound-unpaid-no-surveil"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ae74efc6-4649-4783-a3a5-7a34d4667f64": {
+      "name": "Daring Piracy",
+      "oracleSha256": "96ad9449c20b53ebd3b334fc89adf4e6f15e8f9b70fe276f8d5cd82af25fbe16",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, create a 1/1 red Pirate creature token with menace and haste. Exile it at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: beginningOfCombat you; createToken 1/1 red Pirate with menace and haste; exileCreatedTokensAtNextEndStep (delayed trigger per created token, by object)"
+          ],
+          "engineTestIds": [
+            "cards/daring-piracy.test.ts::daring-piracy-pirate-attacks-then-exiled",
+            "cards/daring-piracy.test.ts::daring-piracy-not-on-opponents-turn"
+          ],
+          "viewerScenarioIds": [
+            "daring-piracy-pirate-attacks-then-exiled",
+            "daring-piracy-not-on-opponents-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "91b2520e-85b6-4e1f-88cf-a585feeb8e65": {
+      "name": "Krenko, Baron of Tin Street",
+      "oracleSha256": "a474398eb19d149f81d00ab23e40b8bf200c33202a4a49d39708da4cb2b01e82",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: haste (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}, Sacrifice an artifact: Put a +1/+1 counter on each Goblin you control.",
+          "implementation": [
+            "interpreter: activated {T}, sacrifice an artifact: +1/+1 counter on each Goblin you control"
+          ],
+          "engineTestIds": [
+            "cards/krenko-baron-of-tin-street.test.ts::krenko-baron-of-tin-street-hasty-goblin"
+          ],
+          "viewerScenarioIds": ["krenko-baron-of-tin-street-hasty-goblin"]
+        },
+        {
+          "oracleText": "Whenever an artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, create a 1/1 red Goblin creature token. It gains haste until end of turn.",
+          "implementation": [
+            "interpreter: an artifact put into a graveyard from the battlefield; conditionalEffect mayPayMana {R}: createToken 1/1 red Goblin with grantHasteUntilEot"
+          ],
+          "engineTestIds": [
+            "cards/krenko-baron-of-tin-street.test.ts::krenko-baron-of-tin-street-hasty-goblin",
+            "cards/krenko-baron-of-tin-street.test.ts::krenko-baron-of-tin-street-declines",
+            "batch26.test.ts::batch26-parse"
+          ],
+          "viewerScenarioIds": [
+            "krenko-baron-of-tin-street-hasty-goblin",
+            "krenko-baron-of-tin-street-declines"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

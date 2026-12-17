@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Daring Piracy",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "daring-piracy-pirate-attacks-then-exiled",
+      "title": "Daring Piracy: a hasty menace Pirate attacks, then is exiled at the end step",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Go to combat: Daring Piracy makes a Pirate. Attack P2 with it, then pass to the end step."
+      ],
+      "expectedOutcome": "P2 takes 1, and the Pirate token is gone after the end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Daring Piracy"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": [
+              "Pirate"
+            ]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Pirate",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "daring-piracy-not-on-opponents-turn",
+      "title": "Daring Piracy: no Pirate at the beginning of combat on an opponent's turn",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Pass through P2's combat."
+      ],
+      "expectedOutcome": "No Pirate token is created.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Daring Piracy"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Pirate",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}
