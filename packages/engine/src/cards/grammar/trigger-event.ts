@@ -121,8 +121,24 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   let body: string;
   let implicitCondition: Condition | undefined;
   let eventCondition: Condition | undefined;
+  // Eerie: "Whenever an enchantment you control enters and whenever you fully unlock a Room"
+  // (CR 709.5i): the first head as written, plus the unlock event for the same ability.
+  const fullyUnlock = firstLine.match(
+    /^(whenever .+?) and whenever you fully unlock a room, (.*)$/,
+  );
+  if (fullyUnlock !== null) {
+    const first = parseTriggerHeadUntraced(`${fullyUnlock[1]}, ${fullyUnlock[2]}`, card);
+    if (first === null || first.implicitCondition !== undefined) return null;
+    if (first.eventCondition !== undefined) return null;
+    return { ...first, heads: [...first.heads, { when: 'fullyUnlocksRoom', player: 'you' }] };
+  }
   const enterAndCast = firstLine.match(
     /^when (.+?) enters and whenever (you|an opponent|a player) casts? (.+?), (.*)$/,
+  );
+  // Valiant: "Whenever this creature becomes the target of a spell or ability you control for
+  // the first time each turn" — the object's own first such targeting this turn.
+  const valiant = firstLine.match(
+    /^whenever (?:this creature|~) becomes the target of a spell or ability you control for the first time each turn, (.*)$/,
   );
   const becomesTargeted = firstLine.match(
     /^whenever (.+?) becomes the target of a spell or ability an opponent controls, (.*)$/,
@@ -174,7 +190,12 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const countersPutByYou = firstLine.match(
     /^whenever you put (?:a|one or more) counters? on (.+?), (.*)$/,
   );
-  if (countersPutByYou !== null) {
+  if (valiant !== null) {
+    heads = [
+      { when: 'becomesTargeted', subject: SELF_SUBJECT, targetedBy: 'yoursFirstTimeEachTurn' },
+    ];
+    body = valiant[1] as string;
+  } else if (countersPutByYou !== null) {
     const selector = parseTriggerSubject(countersPutByYou[1] as string, card);
     if (selector === null) return null;
     heads = [{ when: 'countersPut', subject: { kind: 'permanent', selector }, byYou: true }];

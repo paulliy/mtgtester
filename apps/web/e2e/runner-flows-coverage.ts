@@ -2458,6 +2458,74 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
       await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
     },
+    'gremlin-tamer-room-enters-and-fully-unlocks': async (page) => {
+      await startCastMode(page, "Dollmaker's Shop // Porcelain Gallery", /as Dollmaker's Shop/);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Gremlin'));
+      const room = permanent(page, 'P1', "Dollmaker's Shop").first();
+      await passUntil(page, room.and(actionable(page)));
+      await room.click();
+      const unlock = page.getByRole('button', { name: /Unlock Porcelain Gallery/ }).first();
+      if (await visibleSoon(unlock)) await unlock.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Gremlin').locator('.stack-count-badge').filter({ hasText: '×2' }),
+      );
+    },
+    'gremlin-tamer-opponent-unlock-no-gremlin': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', "Dollmaker's Shop // Porcelain Gallery")).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Gremlin')).toHaveCount(0);
+    },
+    'nettle-guard-valiant-first-time-only': async (page) => {
+      await castAt(page, 'Scenario Boost', ['P1', 'Nettle Guard'], /Scenario Boost[^]*resolves/);
+      await castAt(page, 'Scenario Lift', ['P1', 'Nettle Guard'], /Scenario Lift[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Nettle Guard').locator('.pt')).toHaveText('5/3');
+    },
+    'nettle-guard-opponent-target-no-valiant': async (page) => {
+      const guard = permanent(page, 'P1', 'Nettle Guard');
+      await passUntil(page, guard.locator('.pt').filter({ hasText: '4/1' }));
+      await expect(guard.locator('.pt')).toHaveText('4/1');
+    },
+    'akki-ronin-attacks-alone-rummages': async (page) => {
+      await attack(page, [['Akki Ronin', 'P2']]);
+      const discard = cardChoice(page, 'Scenario Study', 'Discard');
+      await passStackUntil(page, discard);
+      await discard.click();
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+    },
+    'akki-ronin-not-alone-no-rummage': async (page) => {
+      await attack(page, [
+        ['Akki Ronin', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(hand(page, 'Scenario Study')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
+    'daydream-blinks-with-counter': async (page) => {
+      await castAt(page, 'Daydream', ['P1', 'Scenario Bear'], /Daydream[^]*resolves/);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await expect(bear.locator('.pt')).toHaveText('3/3');
+      await expect(bear.locator('.counters')).toContainText('×1');
+      await expect(bear.locator('.tap-badge')).toHaveCount(0);
+    },
+    'daydream-flashback-from-graveyard': async (page) => {
+      const offer = page
+        .locator('.playable-now')
+        .getByRole('button', { name: /Daydream/ })
+        .first();
+      await passUntil(page, offer);
+      await offer.click();
+      const ogre = permanent(page, 'P1', 'Scenario Ogre').first();
+      await expect(ogre).toHaveClass(/targetable|actionable/);
+      await ogre.click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Daydream'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre').locator('.pt')).toHaveText('4/4');
+    },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();

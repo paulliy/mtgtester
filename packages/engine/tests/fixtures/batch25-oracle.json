@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-17",
+  "cards": [
+    {
+      "sha256": "a22edeb9be8f08d792666b02c32967d11c17ee97833e381f54abfea6f7032d41",
+      "card": {
+        "oracleId": "c9db5293-4866-46ec-9ae8-059d27bd50fc",
+        "scryfallId": "ae54d697-6d06-4af1-a617-8a47a6ab9c01",
+        "name": "Entity Tracker",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Scout"
+        ],
+        "oracleText": "Flash\nEerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash",
+          "Eerie"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a4ed228dbf11d2a973741b46d94846c9d683e4bd285ff81a2089e99601be5137",
+      "card": {
+        "oracleId": "a511772c-3739-469d-a5a2-5827b7ce9b5c",
+        "scryfallId": "f0621b32-95c5-4f70-96cf-d46d20efc85d",
+        "name": "Balemurk Leech",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Leech",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Leech"
+        ],
+        "oracleText": "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, each opponent loses 1 life.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Eerie"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1fdc4c5adc00a2bd9d037063e018c55e6ce07894e2de268a1d6d769d44c8ec82",
+      "card": {
+        "oracleId": "a4e34165-4e53-4c31-bf61-eb772bc3c054",
+        "scryfallId": "3593a222-21c5-4f91-bde1-763ea08071da",
+        "name": "Gremlin Tamer",
+        "manaCost": "{W}{U}",
+        "cmc": 2,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Creature — Human Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Scout"
+        ],
+        "oracleText": "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 1/1 red Gremlin creature token.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Eerie"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a6817033afafd71a69d97f28d7c8a5e3cfdc774ee33c45683386e66696c911d0",
+      "card": {
+        "oracleId": "2648559d-1d96-47d2-a769-cfa2cbca2be5",
+        "scryfallId": "3a9a0ec2-6f57-4218-a307-6e8d785a1693",
+        "name": "Spider-Gwen, Free Spirit",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Spider Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spider",
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Reach\nWhenever Spider-Gwen becomes tapped, you may discard a card. If you do, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e1814b20764f6f74b1fe62cb73cb09f81ed78c132cca003a718741fa2eea71a3",
+      "card": {
+        "oracleId": "0180c67b-c5c8-4a67-9562-d51f9e7ffff5",
+        "scryfallId": "9c72fc6f-6a96-420d-812d-b5cf0f57cc7f",
+        "name": "Optimistic Scavenger",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Scout"
+        ],
+        "oracleText": "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a +1/+1 counter on target creature.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Eerie"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1a27e540561a9e92a6912ed383907429f7d0da8689865e7b31fb4b23fbfd8756",
+      "card": {
+        "oracleId": "9ac2dcb6-dacc-4fcb-b820-9fc6744ec503",
+        "scryfallId": "8c9c3cc3-2aa2-453e-a17c-2baeeaabe0a9",
+        "name": "Nettle Guard",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Mouse Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Mouse",
+          "Soldier"
+        ],
+        "oracleText": "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, it gets +0/+2 until end of turn.\n{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Valiant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1666a436a4a0d414a5e6f412d7ec9516556fdb71f2284861c834375e678a9286",
+      "card": {
+        "oracleId": "1448489c-dfb8-43aa-ae3d-ed832381c1d9",
+        "scryfallId": "c1017b8e-e7fa-41de-8eb2-2e4a59db5117",
+        "name": "Scrabbling Skullcrab",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Crab Skeleton",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Crab",
+          "Skeleton"
+        ],
+        "oracleText": "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, target player mills two cards. (They put the top two cards of their library into their graveyard.)",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill",
+          "Eerie"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a31a83d5813b171b9eb8b8ee17e837967d5099ad9e7d4020b0161c22531dd18f",
+      "card": {
+        "oracleId": "f50bbe5e-a839-40e1-ba79-1e96f91bd218",
+        "scryfallId": "d21c3e41-0636-49a3-8c9c-384c5e5c9c3e",
+        "name": "Seedglaive Mentor",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Mouse Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Mouse",
+          "Soldier"
+        ],
+        "oracleText": "Vigilance, haste\nValiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Valiant",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f33dc4680d20470df355ff3f38bc2ac1fd195fb3605a2945cd14b5dc4c9670b",
+      "card": {
+        "oracleId": "4b4c76e1-c480-4d10-93d4-483ef2debc4b",
+        "scryfallId": "96f15754-1ca6-45b0-a7de-2fe507df2a1a",
+        "name": "Akki Ronin",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Samurai",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Samurai"
+        ],
+        "oracleText": "Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b38f8be4231d7727cf1ce244a8ff00675e0f2d14ac313576e7c61caf7ee5e794",
+      "card": {
+        "oracleId": "cb1e1acc-3805-418b-bed1-65838ddb1d62",
+        "scryfallId": "da653996-9bd4-40bd-afb4-48c7e070a269",
+        "name": "Whiskerquill Scribe",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Mouse Citizen",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Mouse",
+          "Citizen"
+        ],
+        "oracleText": "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, you may discard a card. If you do, draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Valiant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "be05595b051fd7ab309c888c802539520eb8cd2e6fb271849bab67fa0e3358e8",
+      "card": {
+        "oracleId": "5b0a4530-6e19-41a2-9ea6-e4c8cf85b6c4",
+        "scryfallId": "8ba1bc5a-03e7-44ec-893e-44042cbc02ef",
+        "name": "Mouse Trapper",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Mouse Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Mouse",
+          "Soldier"
+        ],
+        "oracleText": "Flash\nValiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, tap target creature an opponent controls.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Valiant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "13ab2730dc1004a883285aacfbe095997374263e17d0fea8c5cf0bd56b5e0827",
+      "card": {
+        "oracleId": "094c4486-6cae-4268-850e-ff0082e5ad10",
+        "scryfallId": "e2b16cb2-b8b2-45df-9695-3c16e9d89e28",
+        "name": "Daydream",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it.\nFlashback {2}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flashback"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "307068d5dfadac7d23acecb6bfd06170ef2f1c9725695276b08e1a6e41dd9b93",
+      "card": {
+        "oracleId": "a959a91a-3e1d-4bd4-9e14-5ee977540146",
+        "scryfallId": "9163cb04-ee28-4127-b53a-89c546996d7d",
+        "name": "Planar Incision",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target artifact or creature, then return it to the battlefield under its owner's control with a +1/+1 counter on it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0f925ef55bf6cae245cd76a4c50a4082580871273a95e7f97ab61982bb5fd74c",
+      "card": {
+        "oracleId": "20194297-f2a4-4473-95bc-7c6835e5b6b3",
+        "scryfallId": "64de7b1f-a03e-4407-91f1-e108a2f26735",
+        "name": "Lilysplash Mentor",
+        "manaCost": "{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Creature — Frog Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Frog",
+          "Druid"
+        ],
+        "oracleText": "Reach\n{1}{G}{U}: Exile another target creature you control, then return it to the battlefield under its owner's control with a +1/+1 counter on it. Activate only as a sorcery.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "683b2fb36ba57ca680ecade02b9a8de5727344beca387e1b7935207ab5253635",
+      "card": {
+        "oracleId": "bca0c136-3845-4cb9-8d80-f504a01ad50a",
+        "scryfallId": "7fed8df9-600c-4502-83a3-883724f2f7c6",
+        "name": "Quicksmith Genius",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Artificer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer"
+        ],
+        "oracleText": "Whenever an artifact you control enters, you may discard a card. If you do, draw a card.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

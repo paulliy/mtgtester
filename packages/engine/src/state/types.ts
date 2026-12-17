@@ -361,6 +361,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   attackedThisTurn?: boolean;
   /** How many times it was declared as an attacker this turn; tokens put onto the battlefield attacking never count. */
   timesAttackedThisTurn?: number;
+  /** A spell or ability its controller controlled targeted it this turn (Valiant). */
+  targetedByControllerThisTurn?: true;
   /**
    * Indices into this permanent's `activatedAbilities` used this turn, for "activate only once
    * each turn" (CR 602.5f).

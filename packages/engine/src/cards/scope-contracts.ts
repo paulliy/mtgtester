@@ -113,6 +113,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   castsSpell: ['spellManaValue', 'spellColorCount', 'manaSpent'],
   gainsLife: ['damageDealt'],
   commitsCrime: [],
+  fullyUnlocksRoom: [],
   losesLife: ['damageDealt'],
   drawsCard: [],
   foretells: [],

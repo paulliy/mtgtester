@@ -212,58 +212,6 @@
     },
     {
       "rank": 4,
-      "feature": "Enter-with-counters rider on blink, reanimation and copy",
-      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 199958,
-      "slotShare": 0.00023784,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Planar Incision",
-          "rank": 2234,
-          "decks": 74111,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The +1/+1 counter placed on the permanent as it returns cannot be stated: blinkTarget has no counter option, and no later effect can refer to the new object."
-        },
-        {
-          "name": "Altered Ego",
-          "rank": 3901,
-          "decks": 41962,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The copy enters with X additional +1/+1 counters, but addCounterByType takes a fixed number and no other field gives the copy a variable counter count."
-        },
-        {
-          "name": "Lilysplash Mentor",
-          "rank": 4778,
-          "decks": 33311,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The returned creature must enter with a +1/+1 counter, but the blink op cannot place counters on the new object and a counter effect aimed at the targeted creature would refer to the exiled object."
-        },
-        {
-          "name": "Valkyrie's Call",
-          "rank": 4937,
-          "decks": 32046,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
-        },
-        {
-          "name": "Recommission",
-          "rank": 7633,
-          "decks": 18528,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
-        }
-      ]
-    },
-    {
-      "rank": 5,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 6,
@@ -323,7 +271,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 8,
@@ -399,7 +347,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Another player's optional choice on resolution",
       "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
       "cards": 4,
@@ -443,7 +391,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -488,7 +436,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 6,
@@ -549,7 +497,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 6,
@@ -609,7 +557,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 2,
@@ -637,7 +585,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 2,
@@ -665,7 +613,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 3,
@@ -701,7 +649,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 3,
@@ -737,7 +685,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Global alternative cost for spells",
       "description": "Add a static alternative cost for all/some spells (pay WUBRG, pay {0} once per turn for colorless from hand).",
       "cards": 2,
@@ -765,7 +713,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 2,
@@ -793,7 +741,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 5,
@@ -846,7 +794,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 4,
@@ -890,7 +838,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 4,
@@ -934,7 +882,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -962,7 +910,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -990,7 +938,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 4,
@@ -1030,6 +978,42 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The check 'an opponent has eight or more cards in their graveyard' pools all opponents' graveyard cards (countCardsInZone with owner opponents) rather than testing each opponent, so it is not exact in multiplayer."
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "feature": "Enter-with-counters rider on blink, reanimation and copy",
+      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 92536,
+      "slotShare": 0.00011007,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Altered Ego",
+          "rank": 3901,
+          "decks": 41962,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The copy enters with X additional +1/+1 counters, but addCounterByType takes a fixed number and no other field gives the copy a variable counter count."
+        },
+        {
+          "name": "Valkyrie's Call",
+          "rank": 4937,
+          "decks": 32046,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
+        },
+        {
+          "name": "Recommission",
+          "rank": 7633,
+          "decks": 18528,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
         }
       ]
     },
@@ -2163,6 +2147,10 @@
       "by": "modeled"
     },
     {
+      "name": "Lilysplash Mentor",
+      "by": "modeled"
+    },
+    {
       "name": "Luminous Rebuke",
       "by": "modeled"
     },
@@ -2180,6 +2168,10 @@
     },
     {
       "name": "Ninja of the Deep Hours",
+      "by": "modeled"
+    },
+    {
+      "name": "Planar Incision",
       "by": "modeled"
     },
     {

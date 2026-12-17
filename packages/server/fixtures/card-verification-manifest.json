@@ -26606,6 +26606,107 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a4e34165-4e53-4c31-bf61-eb772bc3c054": {
+      "name": "Gremlin Tamer",
+      "oracleSha256": "1fdc4c5adc00a2bd9d037063e018c55e6ce07894e2de268a1d6d769d44c8ec82",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 1/1 red Gremlin creature token.",
+          "implementation": [
+            "interpreter: two triggers with one body: enters (an Enchantment you control) and fullyUnlocksRoom player you (CR 709.5i, queued when a Room with one door unlocked gets the other); createToken 1/1 red Gremlin"
+          ],
+          "engineTestIds": [
+            "cards/gremlin-tamer.test.ts::gremlin-tamer-room-enters-and-fully-unlocks",
+            "cards/gremlin-tamer.test.ts::gremlin-tamer-opponent-unlock-no-gremlin",
+            "batch25.test.ts::batch25-parse"
+          ],
+          "viewerScenarioIds": [
+            "gremlin-tamer-room-enters-and-fully-unlocks",
+            "gremlin-tamer-opponent-unlock-no-gremlin"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ac2dcb6-dacc-4fcb-b820-9fc6744ec503": {
+      "name": "Nettle Guard",
+      "oracleSha256": "1a27e540561a9e92a6912ed383907429f7d0da8689865e7b31fb4b23fbfd8756",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, it gets +0/+2 until end of turn.",
+          "implementation": [
+            "interpreter: becomesTargeted self targetedBy yoursFirstTimeEachTurn (per-object record, cleared at cleanup); \"it gets +0/+2\" is the source (pumpEachUntilEot self)"
+          ],
+          "engineTestIds": [
+            "cards/nettle-guard.test.ts::nettle-guard-valiant-first-time-only",
+            "cards/nettle-guard.test.ts::nettle-guard-opponent-target-no-valiant"
+          ],
+          "viewerScenarioIds": [
+            "nettle-guard-valiant-first-time-only",
+            "nettle-guard-opponent-target-no-valiant"
+          ]
+        },
+        {
+          "oracleText": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+          "implementation": [
+            "interpreter: activated {1}, sacrifice self: destroy target artifact or enchantment (existing grammar; not exercised by these scenarios)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4b4c76e1-c480-4d10-93d4-483ef2debc4b": {
+      "name": "Akki Ronin",
+      "oracleSha256": "7f33dc4680d20470df355ff3f38bc2ac1fd195fb3605a2945cd14b5dc4c9670b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card.",
+          "implementation": [
+            "interpreter: attacks alone (Samurai or Warrior you control); mayDiscardThenDraw count 1 (no discard, no draw)"
+          ],
+          "engineTestIds": [
+            "cards/akki-ronin.test.ts::akki-ronin-attacks-alone-rummages",
+            "cards/akki-ronin.test.ts::akki-ronin-not-alone-no-rummage",
+            "batch25.test.ts::batch25-rummage-empty-hand-draws-nothing"
+          ],
+          "viewerScenarioIds": [
+            "akki-ronin-attacks-alone-rummages",
+            "akki-ronin-not-alone-no-rummage"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "094c4486-6cae-4268-850e-ff0082e5ad10": {
+      "name": "Daydream",
+      "oracleSha256": "13ab2730dc1004a883285aacfbe095997374263e17d0fea8c5cf0bd56b5e0827",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: blinkTarget (creature you control) returnUnder owner withCounter +1/+1 (on it as it enters, CR 614.1c)"
+          ],
+          "engineTestIds": [
+            "cards/daydream.test.ts::daydream-blinks-with-counter",
+            "batch25.test.ts::batch25-daydream-only-your-creatures"
+          ],
+          "viewerScenarioIds": ["daydream-blinks-with-counter"]
+        },
+        {
+          "oracleText": "Flashback {2}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback {2}{W}"],
+          "engineTestIds": ["cards/daydream.test.ts::daydream-flashback-from-graveyard"],
+          "viewerScenarioIds": ["daydream-flashback-from-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

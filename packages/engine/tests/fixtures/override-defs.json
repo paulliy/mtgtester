@@ -54620,49 +54620,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "bca0c136-3845-4cb9-8d80-f504a01ad50a",
-    "name": "Quicksmith Genius",
-    "handledLines": [
-      "Whenever an artifact you control enters, you may discard a card. If you do, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact you control enters, you may discard a card. If you do, draw a card.",
-          "effects": [
-            {
-              "count": 1,
-              "op": "mayDiscardThenDraw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "bca9f65e-ea7a-4b8d-ab0f-c2672fa967f0",
     "name": "Mandibular Kite",
     "handledLines": [
@@ -128232,49 +128189,6 @@
           "op": {
             "addKeyword": "first strike",
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-quicksmith-genius",
-    "name": "Quicksmith Genius",
-    "handledLines": [
-      "Whenever an artifact you control enters, you may discard a card. If you do, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact you control enters, you may discard a card. If you do, draw a card.",
-          "effects": [
-            {
-              "count": 1,
-              "op": "mayDiscardThenDraw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]

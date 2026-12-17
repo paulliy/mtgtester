@@ -22,6 +22,7 @@
     "Agitator Ant": "02655069d32bb3566e265f4d4ee06a65e89067c753c393dcb57eca89f7cbb53a",
     "Ajani's Chosen": "a9b42ae4f91ea135006bd138f386a48952784159d1076b7493c83a96daef2d48",
     "Ajani's Pridemate": "d8971200d44affdca08b8c9595284c1ae463b828f5f33bff43b4e1e950b3381a",
+    "Akki Ronin": "7f33dc4680d20470df355ff3f38bc2ac1fd195fb3605a2945cd14b5dc4c9670b",
     "Akroan Horse": "83e907f8af52ee2b8de87ca43905d79928e624e451b4dce7b9ae752f7fb1954f",
     "Alexios, Deimos of Kosmos": "e32a494aba692a9dd95ad02e77a8f9a27744e1a0ed3bb7896c03f7691ca5c171",
     "Alicia Masters, Skilled Sculptor": "ec7af585cca0a36073614bba7446b7d7b2aaa339e874ced506af201a7f51c466",
@@ -189,6 +190,7 @@
     "Darksteel Colossus": "2f77fc8d5cf38b9fbc31d322725389e4e4c0f8490d8b62335175062c08c90111",
     "Dauthi Embrace": "6bcd1990759fcb30c0eebf66fca9b88852e9687b5f974bee414ba706b93e173f",
     "Dawn's Truce": "9b94a7f24557052e39ba56e4a491a924a83f664f8eea7d2f37ff14dcd488877b",
+    "Daydream": "13ab2730dc1004a883285aacfbe095997374263e17d0fea8c5cf0bd56b5e0827",
     "Deadly Alliance": "b2b2f064879268b60f05df41c6786b4a8ceca395b24039d44592afbb306b2a86",
     "Deafening Silence": "6a34ae14eb2e264035ad80521b0eca32dbe9b933dbc30b35a6cfd219e0f47bea",
     "Death's Shadow": "405025177941e44e7b90dd0c6c3ba4ef90c7c353ad51aa94b7b40e158fd3b84c",
@@ -348,6 +350,7 @@
     "Great Ugly-Looking Goblin // Clap! Snap!": "6d89104f9c19a53bdce3b26d7bd675305cd296e5d138be404ee0c8e9c9cf955a",
     "Greater Sandwurm": "31be19872de43b2a58d83e029849eb4d854a2a98fe33cc1b64cbd57a95e4bc4c",
     "Green Sun's Zenith": "79d2e7e9822553afa5ececb040822e5d9b575f96291744c722fcd032b0d229e9",
+    "Gremlin Tamer": "1fdc4c5adc00a2bd9d037063e018c55e6ce07894e2de268a1d6d769d44c8ec82",
     "Grenzo, Havoc Raiser": "5414ea7f762d778522e75b0ee59ad593e5e325900812c02509fba7a40603cb58",
     "Grim Haruspex": "a82c1aeef591b7eaeb584f94d66076ac45cfafde3a65de88cdb36f4ae14866ef",
     "Grim Monolith": "4af9be2430222103074c75495f96eb8eee6979fb403fa94993ef6b8770a07617",
@@ -526,6 +529,7 @@
     "Necron Deathmark": "9ea0d5feb506abd7f1b877e3898f5a1aa655060699a83b69ca1753ef2eb20ae6",
     "Negate": "95d0b259f772498940d17e63d82acb30a3774388579245c6b672d6c38572fc6e",
     "Negative Zone Portal": "d015ea8e449d67e43f8df5cb1aed6c4f87a53890174921279ea2c2aed8d0f5d3",
+    "Nettle Guard": "1a27e540561a9e92a6912ed383907429f7d0da8689865e7b31fb4b23fbfd8756",
     "Nevinyrral's Disk": "0f36f1edfdee86ac56cc523b839fe5cbe3fccb2431596e5461db7f0c328d1027",
     "New Generation's Technique": "32d98b4752c502f2ee74f386e387f64891b5776fdf80e3a924b17fc19a2dacde",
     "Nexus of Fate": "2c9116544de1212b24c3adbe818b9330ef5f83c1b3191573e2f8a41a1766dc9c",
@@ -3140,6 +3144,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "13ab2730dc1004a883285aacfbe095997374263e17d0fea8c5cf0bd56b5e0827": {
+      "oracleId": "094c4486-6cae-4268-850e-ff0082e5ad10",
+      "scryfallId": "e2b16cb2-b8b2-45df-9695-3c16e9d89e28",
+      "name": "Daydream",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control with a +1/+1 counter on it.\nFlashback {2}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "13ec34cf29e69f3cc44cf9c8d95e931ce380bfb01361c0e6778e12daf91a9578": {
       "oracleId": "5f3f68b5-8c6a-4181-bb8a-9c73967d198a",
       "scryfallId": "bd9af767-42da-46c7-a2b8-3957b2e3063f",
@@ -3859,6 +3893,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "1a27e540561a9e92a6912ed383907429f7d0da8689865e7b31fb4b23fbfd8756": {
+      "oracleId": "9ac2dcb6-dacc-4fcb-b820-9fc6744ec503",
+      "scryfallId": "8c9c3cc3-2aa2-453e-a17c-2baeeaabe0a9",
+      "name": "Nettle Guard",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Mouse Soldier",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Mouse",
+        "Soldier"
+      ],
+      "oracleText": "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, it gets +0/+2 until end of turn.\n{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+      "power": "3",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Valiant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "1a3ea33cc0a417228dcd76cf55f55186215b4f741905684aaeeae17e74d16996": {
       "oracleId": "d11e627b-8a48-411d-a261-2c9a02a758ba",
       "scryfallId": "599f87c8-643e-4224-93a5-853c0bd4e497",
@@ -4379,6 +4446,41 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1fdc4c5adc00a2bd9d037063e018c55e6ce07894e2de268a1d6d769d44c8ec82": {
+      "oracleId": "a4e34165-4e53-4c31-bf61-eb772bc3c054",
+      "scryfallId": "3593a222-21c5-4f91-bde1-763ea08071da",
+      "name": "Gremlin Tamer",
+      "manaCost": "{W}{U}",
+      "cmc": 2,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Creature — Human Scout",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Scout"
+      ],
+      "oracleText": "Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 1/1 red Gremlin creature token.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Eerie"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -14316,6 +14418,37 @@
       "oracleText": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "7f33dc4680d20470df355ff3f38bc2ac1fd195fb3605a2945cd14b5dc4c9670b": {
+      "oracleId": "4b4c76e1-c480-4d10-93d4-483ef2debc4b",
+      "scryfallId": "96f15754-1ca6-45b0-a7de-2fe507df2a1a",
+      "name": "Akki Ronin",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Goblin Samurai",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin",
+        "Samurai"
+      ],
+      "oracleText": "Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card.",
+      "power": "1",
+      "toughness": "3",
       "loyalty": null,
       "defense": null,
       "keywords": [],
