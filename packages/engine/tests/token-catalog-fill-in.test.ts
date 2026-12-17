@@ -36,9 +36,7 @@ describe('Thopter token catalog entry', () => {
   });
 
   it('is the same token wherever a card creates a Thopter', () => {
-    const cards = [
-      ['f82da236-e567-4221-a0bc-439a0c7e2b03', 'Whirler Virtuoso'],
-    ] as const;
+    const cards = [['f82da236-e567-4221-a0bc-439a0c7e2b03', 'Whirler Virtuoso']] as const;
     for (const [id, name] of cards) {
       const override = getOverride(id);
       expect(override, name).toBeDefined();

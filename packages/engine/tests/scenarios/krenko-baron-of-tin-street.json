@@ -12,10 +12,7 @@
     {
       "id": "krenko-baron-of-tin-street-hasty-goblin",
       "title": "Krenko, Baron of Tin Street: pay {R} when an artifact dies for a Goblin that can attack this turn",
-      "clauses": [
-        2,
-        3
-      ],
+      "clauses": [2, 3],
       "instructions": [
         "Activate Krenko, sacrificing Scenario Bauble. Pay {R} for the trigger. Attack P2 with the new Goblin."
       ],
@@ -25,11 +22,7 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Krenko, Baron of Tin Street",
-            "Scenario Bauble",
-            "Mountain"
-          ]
+          "battlefield": ["Krenko, Baron of Tin Street", "Scenario Bauble", "Mountain"]
         },
         "P2": {}
       },
@@ -45,9 +38,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -70,20 +61,12 @@
     {
       "id": "krenko-baron-of-tin-street-declines",
       "title": "Krenko, Baron of Tin Street: declining to pay makes no Goblin",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "Activate Krenko, sacrificing Scenario Bauble, and don't pay {R}."
-      ],
+      "clauses": [3],
+      "instructions": ["Activate Krenko, sacrificing Scenario Bauble, and don't pay {R}."],
       "expectedOutcome": "No Goblin token.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Krenko, Baron of Tin Street",
-            "Scenario Bauble",
-            "Mountain"
-          ]
+          "battlefield": ["Krenko, Baron of Tin Street", "Scenario Bauble", "Mountain"]
         },
         "P2": {}
       },
@@ -102,18 +85,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "lacks": [
-              "Goblin"
-            ]
+            "lacks": ["Goblin"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bauble"
-            ]
+            "has": ["Scenario Bauble"]
           }
         }
       ]

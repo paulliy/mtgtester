@@ -21,43 +21,30 @@
     {
       "id": "dolmen-gate-attacker-survives-block",
       "title": "Dolmen Gate: combat damage to your attacking creature is prevented",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Attack P2 with Scenario Bear; P2 blocks it with Scenario Ogre."
-      ],
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear; P2 blocks it with Scenario Ogre."],
       "expectedOutcome": "Scenario Bear survives (the Ogre's 3 damage is prevented); the Ogre takes 2 and survives.",
       "continue": {
         "throughCombat": true
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Dolmen Gate",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Dolmen Gate", "Scenario Bear"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P2",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -65,18 +52,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Ogre"
-            ]
+            "has": ["Scenario Ogre"]
           }
         }
       ]
@@ -84,9 +67,7 @@
     {
       "id": "dolmen-gate-blocker-not-protected",
       "title": "Dolmen Gate: your blocking creature isn't protected",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On P2's turn, P2's Scenario Ogre attacks P1; P1 blocks with Scenario Bear."
       ],
@@ -99,31 +80,22 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Dolmen Gate",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Dolmen Gate", "Scenario Bear"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Ogre"
-          ]
+          "targets": ["Scenario Ogre"]
         }
       ],
       "expect": [
@@ -131,9 +103,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

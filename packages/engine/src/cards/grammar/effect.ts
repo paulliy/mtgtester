@@ -2028,11 +2028,11 @@ function parseEffectSentenceUntraced(
   )
     return [{ op: 'exileCreatedTokensAtNextEndStep' }];
   if (opts.afterCreateToken === true) {
-    const m = s.match(/^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+) until end of turn$/);
+    const m = s.match(
+      /^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+) until end of turn$/,
+    );
     if (m !== null && KEYWORD_SET.has(m[1] as string))
-      return [
-        { op: 'grantCreatedTokensKeywordUntilEot', keyword: m[1] as KeywordAbility },
-      ];
+      return [{ op: 'grantCreatedTokensKeywordUntilEot', keyword: m[1] as KeywordAbility }];
   }
   if (s === 'it gains haste until end of turn') {
     // Right after "create a … token", "it" is the token, which no op here can name.

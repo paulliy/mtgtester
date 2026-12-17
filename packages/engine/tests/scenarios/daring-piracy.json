@@ -6,9 +6,7 @@
     {
       "id": "daring-piracy-pirate-attacks-then-exiled",
       "title": "Daring Piracy: a hasty menace Pirate attacks, then is exiled at the end step",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Go to combat: Daring Piracy makes a Pirate. Attack P2 with it, then pass to the end step."
       ],
@@ -20,9 +18,7 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Daring Piracy"
-          ]
+          "battlefield": ["Daring Piracy"]
         },
         "P2": {}
       },
@@ -30,9 +26,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -46,9 +40,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "lacks": [
-              "Pirate"
-            ]
+            "lacks": ["Pirate"]
           }
         },
         {
@@ -63,12 +55,8 @@
     {
       "id": "daring-piracy-not-on-opponents-turn",
       "title": "Daring Piracy: no Pirate at the beginning of combat on an opponent's turn",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Pass through P2's combat."
-      ],
+      "clauses": [1],
+      "instructions": ["Pass through P2's combat."],
       "expectedOutcome": "No Pirate token is created.",
       "turn": {
         "player": "P2"
@@ -78,9 +66,7 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Daring Piracy"
-          ]
+          "battlefield": ["Daring Piracy"]
         },
         "P2": {}
       },

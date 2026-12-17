@@ -36819,56 +36819,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "7f268b15-ac92-4e98-821b-78d15d9285d9",
-    "name": "Loyal Apprentice",
-    "handledLines": [
-      "At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Beginning of combat — if you control your commander, create a hasty Thopter",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "grantHasteUntilEot": true,
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Thopter",
-                "power": 1,
-                "subtypes": [
-                  "Thopter"
-                ],
-                "toughness": 1,
-                "typeLine": "Artifact Creature — Thopter",
-                "types": [
-                  "Artifact",
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "controlsYourCommander"
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "7f715f72-5444-4ab3-a6ca-3d5bfd0d4851",
     "name": "Airborne Aid",
     "handledLines": [
@@ -116641,56 +116591,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-loyal-apprentice",
-    "name": "Loyal Apprentice",
-    "handledLines": [
-      "At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Beginning of combat — if you control your commander, create a hasty Thopter",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "grantHasteUntilEot": true,
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Thopter",
-                "power": 1,
-                "subtypes": [
-                  "Thopter"
-                ],
-                "toughness": 1,
-                "typeLine": "Artifact Creature — Thopter",
-                "types": [
-                  "Artifact",
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "controlsYourCommander"
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-loyal-guardian",

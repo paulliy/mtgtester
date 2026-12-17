@@ -614,42 +614,6 @@
     },
     {
       "rank": 12,
-      "feature": "Damage prevention variants",
-      "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 124256,
-      "slotShare": 0.0001478,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Fog Bank",
-          "rank": 2706,
-          "decks": 61172,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has a static for combat damage dealt to this creature (preventCombatDamageToSelf) but no permanent static that prevents combat damage this creature deals, so the 'dealt by' half cannot be said."
-        },
-        {
-          "name": "Surge of Salvation",
-          "rank": 3042,
-          "decks": 54401,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The damage prevention cannot be limited to black or red sources, since createDamageShield has no color filter."
-        },
-        {
-          "name": "Emmara Tandris",
-          "rank": 12052,
-          "decks": 8683,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no static prevention effect over an arbitrary set of permanents (such as all creature tokens you control); damage shields and preventCombatDamageToSelf cover only one object, a player, or combat damage to the source itself."
-        }
-      ]
-    },
-    {
-      "rank": 13,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 3,
@@ -685,7 +649,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Global alternative cost for spells",
       "description": "Add a static alternative cost for all/some spells (pay WUBRG, pay {0} once per turn for colorless from hand).",
       "cards": 2,
@@ -713,7 +677,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 2,
@@ -741,7 +705,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 5,
@@ -794,7 +758,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 4,
@@ -838,7 +802,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 4,
@@ -882,7 +846,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -910,7 +874,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -938,7 +902,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 4,
@@ -982,7 +946,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 3,
@@ -1018,7 +982,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -1046,7 +1010,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -1074,7 +1038,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -1102,7 +1066,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -1138,7 +1102,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -1174,7 +1138,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Sacrificed cost object's power/mana value",
       "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
       "cards": 3,
@@ -1210,7 +1174,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -1254,7 +1218,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1295,6 +1259,26 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The Vibranium token's mana may not be spent to cast nonartifact spells, but a ManaRestriction filter also applies to abilities and cannot express that exactly."
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "feature": "Damage prevention variants",
+      "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 54401,
+      "slotShare": 0.00006471,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Surge of Salvation",
+          "rank": 3042,
+          "decks": 54401,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The damage prevention cannot be limited to black or red sources, since createDamageShield has no color filter."
         }
       ]
     },
@@ -2107,7 +2091,15 @@
       "by": "modeled"
     },
     {
+      "name": "Emmara Tandris",
+      "by": "modeled"
+    },
+    {
       "name": "Enterprising Scallywag",
+      "by": "modeled"
+    },
+    {
+      "name": "Fog Bank",
       "by": "modeled"
     },
     {

@@ -1168,7 +1168,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'dont-make-a-sound.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/dont-make-a-sound.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/dont-make-a-sound.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2130,7 +2133,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'krenko-baron-of-tin-street.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/krenko-baron-of-tin-street.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/krenko-baron-of-tin-street.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
