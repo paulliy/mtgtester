@@ -120,10 +120,11 @@ describe('Phase 4 batch 6: conditions and payments', () => {
       ),
     );
     expect(def.modeled).toBe(true);
-    expect(def.triggers[0]!.effects).toHaveLength(1);
-    expect(def.triggers[0]!.effects[0]).toMatchObject({
-      op: 'createToken',
-      spec: { grantHasteUntilEot: true },
+    expect(def.triggers[0]!.effects).toHaveLength(2);
+    expect(def.triggers[0]!.effects[0]).toMatchObject({ op: 'createToken' });
+    expect(def.triggers[0]!.effects[1]).toEqual({
+      op: 'grantCreatedTokensKeywordUntilEot',
+      keyword: 'haste',
     });
   });
 });

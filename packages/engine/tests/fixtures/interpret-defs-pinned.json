@@ -45021,7 +45021,6 @@
             "op": "createToken",
             "spec": {
               "colors": [],
-              "grantHasteUntilEot": true,
               "keywords": [
                 "flying"
               ],
@@ -45037,6 +45036,10 @@
                 "Creature"
               ]
             }
+          },
+          {
+            "keyword": "haste",
+            "op": "grantCreatedTokensKeywordUntilEot"
           }
         ],
         "kind": "triggered",

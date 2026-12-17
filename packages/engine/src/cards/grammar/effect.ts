@@ -195,18 +195,6 @@ export function appendSentenceEffects(effects: Effect[], sentence: string, parse
       }
     }
   }
-  // "Create a … token. That token gains haste until end of turn." (Loyal Apprentice): the haste
-  // rides on the token spec, as each token is created (`grantHasteUntilEot`).
-  const only = parsed.length === 1 ? parsed[0] : undefined;
-  const last = effects[effects.length - 1];
-  if (
-    only?.op === 'grantCreatedTokensKeywordUntilEot' &&
-    only.keyword === 'haste' &&
-    last?.op === 'createToken'
-  ) {
-    effects[effects.length - 1] = { ...last, spec: { ...last.spec, grantHasteUntilEot: true } };
-    return;
-  }
   effects.push(...parsed);
 }
 
