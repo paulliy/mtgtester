@@ -36,6 +36,20 @@ describe('batch 24', () => {
       const def = interpretCard(card);
       expect(def.unmodeledReasons, card.name).toEqual([]);
     }
+    // The adventure face of Fang Dragon reads the same "you don't control" mass subject.
+    const fang = (
+      JSON.parse(
+        readFileSync(
+          new URL('./fixtures/selected-spell-faces-oracle.json', import.meta.url),
+          'utf8',
+        ),
+      ) as { cards: { card: OracleCard }[] }
+    ).cards.find(({ card }) => card.name === 'Fang Dragon // Forktail Sweep')!.card;
+    const sweep = interpretCard(fang);
+    expect(sweep.modeled).toBe(true);
+    expect(JSON.stringify(sweep.alternativeCasts)).toContain(
+      '"op":"damageEach","selector":{"kind":"allOf","of":[{"kind":"not","of":{"kind":"controller","who":"you"}},{"kind":"type","value":"Creature"}]}',
+    );
   });
 
   it('batch24-render-silent-blocks-later-sorcery', () => {

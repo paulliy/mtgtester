@@ -65,7 +65,7 @@ describe('the baseline card', () => {
   });
 
   it('does not exist for a spell whose only line is the unparsed one', () => {
-    const target = targetOf('Damning Verdict');
+    const target = targetOf('Access Denied');
     expect(target.card.oracleText!.split('\n')).toHaveLength(1);
     expect(baselineCard(target)).toBeNull();
   });
