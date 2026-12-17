@@ -249,6 +249,31 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     });
   }
 
+  // "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen
+  // Gate): one prevention effect per static, read as the damage would be dealt (CR 615.1).
+  for (const entry of statics) {
+    const rule = entry.static;
+    if (rule.kind !== 'preventDamage') continue;
+    if (rule.combatOnly === true && !event.combat) continue;
+    const from: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
+    const toMatch =
+      rule.recipientFilter !== undefined &&
+      recipient.kind === 'permanent' &&
+      matchesSelector(ctx, recipient.permanent, rule.recipientFilter, from);
+    const byMatch =
+      rule.sourceFilter !== undefined &&
+      sourcePerm !== undefined &&
+      matchesSelector(ctx, sourcePerm, rule.sourceFilter, from);
+    if (!toMatch && !byMatch) continue;
+    modifiers.push({
+      kind: 'prevention',
+      id: idFor(entry.sourceCardId, rule.kind),
+      label: `${nameOf(entry.sourceCardId)}: prevent that damage`,
+      reason: 'preventDamage',
+      outcomeBearing: false,
+    });
+  }
+
   // Protection (CR 702.16e): damage from a source of a protected-from color is prevented.
   if (
     recipient.kind === 'permanent' &&

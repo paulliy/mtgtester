@@ -464,6 +464,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   putDepartedSourceIntoLibrary: {},
   returnDepartedSourceToHand: {},
   exileTargetReturnAtNextEndStep: { target: permanent },
+  exileCreatedTokensAtNextEndStep: {},
+  grantCreatedTokensKeywordUntilEot: {},
   returnExiledTriggerObject: {},
   reanimateTargetHasteExileAtYourNextEndStep: { target: graveyard },
   returnDiedTriggerObjectTapped: {},

@@ -7720,6 +7720,51 @@ function* executeAbilityEffects(
         );
         break;
       }
+      case 'exileCreatedTokensAtNextEndStep': {
+        for (const token of createdThisResolution) {
+          if (!ctx.state.battlefield.includes(token)) continue;
+          ctx.state.delayedTriggers.push({
+            id: `dt-${ctx.state.nextObjectNum++}`,
+            sourceCardId: source.cardId,
+            sourceOracleId: source.oracleId as never,
+            controllerId: source.controllerId,
+            targetId: token.cardId,
+            targetObjectId: token.id,
+            when: 'endStep',
+            ability: {
+              kind: 'triggered',
+              targets: [],
+              effects: [{ op: 'exile', target: 'triggerObject' }],
+              description: `Exile ${token.name}`,
+            },
+            // An end step that already began (this resolved during it) is not "the next" one.
+            expiry: 'onFire',
+          });
+        }
+        break;
+      }
+      case 'grantCreatedTokensKeywordUntilEot': {
+        const tokens = createdThisResolution.filter((token) =>
+          ctx.state.battlefield.includes(token),
+        );
+        if (tokens.length > 0)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: describeMassEffect(tokens, `gain ${effect.keyword}`),
+            targetCardIds: tokens.map((token) => token.cardId),
+            targetObjectIds: tokens.map((token) => token.id),
+            kind: 'grantKeyword',
+            keyword: effect.keyword,
+            timestamp: ctx.state.nextTimestamp++,
+          });
+        emit(ctx, 'grantKeyword', {
+          source: source.name,
+          targets: tokens.map((token) => token.name),
+          keyword: effect.keyword,
+        });
+        break;
+      }
       case 'reflexiveOnCreatedToken': {
         const tokens = createdThisResolution.filter((token) =>
           ctx.state.battlefield.includes(token),
@@ -9983,13 +10028,24 @@ function* executeAbilityEffects(
           effect.genericValue === undefined
             ? printed
             : addGeneric(printed, evaluateValueIn(ctx, effect.genericValue, scope));
-        yield* counterUnlessPays(
+        const paid = yield* counterUnlessPays(
           ctx,
           source,
           t,
           { kind: 'mana', cost: owed },
           effect.exileIfCountered === true,
         );
+        if (paid && effect.ifPaid !== undefined && effect.ifPaid.length > 0)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.ifPaid },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
         break;
       }
       case 'unlessPays': {
@@ -12016,13 +12072,13 @@ function* counterUnlessPays(
   stackObjectId: string,
   cost: WardCost,
   exileIfCountered = false,
-): GameGen<void> {
+): GameGen<boolean> {
   const index = ctx.state.stack.findIndex((s) => s.id === stackObjectId);
   const entry = ctx.state.stack[index];
-  if (entry === undefined) return;
+  if (entry === undefined) return false;
   // Uncounterable (CR 601): countering would have no effect either way, so there is nothing to
   // pay to prevent — the controller is never asked.
-  if (protectedFromCounter(ctx, entry)) return;
+  if (protectedFromCounter(ctx, entry)) return false;
 
   const controller = playerById(ctx, entry.controllerId);
   // A ward tax is neither casting nor activating (CR 106.6), so restricted mana cannot pay it —
@@ -12053,7 +12109,7 @@ function* counterUnlessPays(
       if (cost.kind === 'mana') yield* payManaCost(ctx, controller, cost.cost);
       else payLife(ctx, controller, cost.amount);
       emit(ctx, 'wardPaid', { source: source.name, spell: entry.description }, controller.id);
-      return;
+      return true;
     }
   }
 
@@ -12064,6 +12120,7 @@ function* counterUnlessPays(
     yield* moveObject(ctx, entry.card, {
       zone: exileIfCountered ? 'exile' : counteredCardZone(entry),
     });
+  return false;
 }
 
 /** Put a countered spell's card where its counterspell says, instead of its graveyard. */

@@ -37,7 +37,6 @@ describe('Thopter token catalog entry', () => {
 
   it('is the same token wherever a card creates a Thopter', () => {
     const cards = [
-      ['7f268b15-ac92-4e98-821b-78d15d9285d9', 'Loyal Apprentice'],
       ['f82da236-e567-4221-a0bc-439a0c7e2b03', 'Whirler Virtuoso'],
     ] as const;
     for (const [id, name] of cards) {
@@ -55,9 +54,9 @@ describe('Thopter token catalog entry', () => {
         )
         .map((effect) => (effect as { spec: unknown }).spec);
 
-      // Loyal Apprentice's Thopter enters hasty (`{ ...THOPTER_1_1_FLYING,
-      // grantHasteUntilEot: true }`) — a legitimate per-card spread, not a divergence — so
-      // compare on the catalog's own fields.
+      // A card may add per-card flags to the catalog Thopter (Loyal Apprentice's, now read by the
+      // interpreter, enters hasty with `grantHasteUntilEot`), so compare on the catalog's own
+      // fields.
       expect(specs.length, name).toBeGreaterThan(0);
       for (const spec of specs) expect(spec, name).toMatchObject(THOPTER_1_1_FLYING);
     }

@@ -358,6 +358,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'damageReplacement',
   'damageHalvedToYou',
   'preventCombatDamageToSelf',
+  'preventDamage',
   // Neither changes a source's production when it ends: a cost the opponents pay to target
   // (Terror of the Peaks, fuzz-26), rules for cards off the battlefield or not yet drawn, how a
   // token's or another permanent's entry is replaced (no fixed-capacity activation makes one), or
