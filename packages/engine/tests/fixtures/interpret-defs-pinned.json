@@ -65891,7 +65891,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Whenever another creature with power 2 or less enters under your control, you may pay {1}. If you do, draw a card.",
+        "description": "Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card.",
         "effects": [
           {
             "condition": {
@@ -65922,6 +65922,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -65930,19 +65931,19 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
+                  "kind": "other"
+                },
+                {
+                  "kind": "powerAtMost",
+                  "n": 2
                 },
                 {
                   "kind": "controller",
                   "who": "you"
                 },
                 {
-                  "kind": "other"
-                },
-                {
-                  "kind": "powerAtMost",
-                  "n": 2
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }

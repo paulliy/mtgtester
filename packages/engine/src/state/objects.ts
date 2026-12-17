@@ -3576,6 +3576,20 @@ function queueObjectEventTriggers(
               ? { blockedObjectId: first.blockedObjectId }
               : {}),
             ...(spec.subject.kind !== 'self' ? eventObjectScope(ctx, first.permanent) : {}),
+            // "…the player or planeswalker that creature is attacking" (Raid Bombardment): fixed
+            // as the ability triggers, so it holds after the attacker leaves (card ruling).
+            ...(when === 'attacks' &&
+            first.permanent.attacking !== null &&
+            ability.effects.some((effect) => effect.op === 'dealDamageToAttackedDefender')
+              ? {
+                  attackDefender: {
+                    playerId: first.permanent.attacking,
+                    ...(first.permanent.attackingPlaneswalker === null
+                      ? {}
+                      : { planeswalkerId: first.permanent.attackingPlaneswalker }),
+                  },
+                }
+              : {}),
             ...(amounts.length > 0
               ? { damageDealt: amounts.reduce((sum, s) => sum + (s.amount ?? 0), 0) }
               : {}),

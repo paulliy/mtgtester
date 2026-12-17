@@ -85,6 +85,12 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'unattachSelf' });
       continue;
     }
+    // "Exile this artifact" (Perpetual Timepiece): exiling the source from the battlefield.
+    const exiled = part.match(/^exile (.+)$/);
+    if (exiled !== null && SELF_OBJECT_RE.test(exiled[1] as string)) {
+      costs.push({ kind: 'exileSelf' });
+      continue;
+    }
     const sacrifice = part.match(/^sacrifice (.+)$/);
     if (sacrifice !== null) {
       // Only "sacrifice THIS": sacrificing something else is a choice, and a cost that asks a

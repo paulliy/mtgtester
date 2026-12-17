@@ -19821,59 +19821,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd2b1c5eb-06f0-4ec4-9446-791faac099a7',
-    name: 'Snarling Gorehound',
-    handledLines: ['Whenever another creature you control with power 2 or less enters, surveil 1.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'powerAtMost',
-                    n: 2,
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'surveil',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever another creature you control with power 2 or less enters, surveil 1.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '20fd3a48c1f714ded661621e402d82e4203dffbc9caf0ccc6f5828d2ccdd6e44',
-    behaviorSha256: '0f6370e533a1c958c484cc164f9cd0cee8490756c758761ccf763a1d8775d127',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '75b73eb2-dafd-43db-9e96-7e1995d9849f',
     name: 'Song of Creation',
     handledLines: ['At the beginning of your end step, discard your hand.'],

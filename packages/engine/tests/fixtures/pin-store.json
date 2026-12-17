@@ -239,6 +239,7 @@
     "Eidolon of Rhetoric": "04b3df73736dcb9a4a762fe66a170612fa78a1de5e93707948c29f82679ac2b6",
     "Eiganjo Dynastorian // Replenish": "6c4b262016dc94d02325fc2f0ae096b8169a558d8ce1bce59c14ba11d5447b2a",
     "Eladamri, Lord of Leaves": "8c7e05e1d2fb58de86954621641efae6526f42b7e7c3144ea22148fc03d50afe",
+    "Eladamri's Vineyard": "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea",
     "Eldrazi Conscription": "89260b61c79de7bbe5a6665d51c5798add420bea6cf7b8eb3510220bb8baeebe",
     "Electrickery": "ea68376ab3f57c56cfc902f12a38c8a3c0cf553648d70a22cf98d679391c41df",
     "Elite Scaleguard": "f6c49e6ad315acd29a654a4090c9a9344d977650d14a6b943eebf671015e5b96",
@@ -342,6 +343,7 @@
     "Grateful Apparition": "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e",
     "Grave Pact": "95b1368f1aaf0c60f22dc006f5ffaf16c914c304264770543b7f60cd522b105a",
     "Gravebreaker Lamia": "a0935e71a0462d4ed3b1189f4c096f25a0c9694daa8f46788fd1087533574e3d",
+    "Gravepurge": "51f05c62541226b2ddef75c22ff819dcd223bbaddb748669f604a023cded2f7e",
     "Great Ugly-Looking Goblin // Clap! Snap!": "6d89104f9c19a53bdce3b26d7bd675305cd296e5d138be404ee0c8e9c9cf955a",
     "Greater Sandwurm": "31be19872de43b2a58d83e029849eb4d854a2a98fe33cc1b64cbd57a95e4bc4c",
     "Green Sun's Zenith": "79d2e7e9822553afa5ececb040822e5d9b575f96291744c722fcd032b0d229e9",
@@ -359,6 +361,7 @@
     "Hateful Eidolon": "e7a12e590277e4c921c0476669518070e7a0b69b7d0050cdac1b521499b42c72",
     "Haunt of the Dead Marshes": "b0e0bfecb2883ae735f246fe918d959e9ca565b41e720f9e92b01c8c377bb01c",
     "Hazardous Blast": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
+    "Hellrider": "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386",
     "Herald of Amity": "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9",
     "Herald of Secret Streams": "6b4d444a6d00b905def277af0d239e2d03b82ed76db22978a02e438eee9d2e0b",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
@@ -554,6 +557,7 @@
     "Peema Trailblazer": "ac39b4f00910602a5d4f2038f9ed5a9c13f09de367d4c89bc66eaa8efc823f51",
     "Pensive Professor": "d1bbff061cf9949664fef0a0f27c26aae1413e512e17fc6b85db90ca429500e8",
     "Perch Protection": "e9adf2313e4738116e684727c9ebc9efc4d3a1e85ee65f91f9040d618252c80d",
+    "Perpetual Timepiece": "e2f5597aa98cacd4c9d0825d0db341f4abe86307eeca6609edc2055e0159d6f3",
     "Persistent Specimen": "15b86a2ebc05f3da0938006160d54345e16f50bc1ec0a0b2e8ccfbd0d773146f",
     "Pestilence": "33e295867ac94797ca8c941c1e6eb3f761330e0417f9675b5eeaac15f6cc0c76",
     "Phyrexian Metamorph": "db37c1301b7b7e3a6f2e48e3ac6f446b39e2aafaae415fb01d5e63f82b129a12",
@@ -581,6 +585,7 @@
     "Rabid Bite": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
+    "Raid Bombardment": "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d",
     "Rakdos Charm": "9a0e59d80b1bbc7de43858d5ed720217e11ecd7c85afc8c65ac96fae7e1f24e2",
     "Ramos, Dragon Engine": "0e847b704a5282c5944fac852454b44ab4d66d7db581262e697f8d1bca52c176",
     "Rampaging Ceratops": "62ba6582474ce1b8123a551afdb84d8bffdc5ed7f305ede09e36d857f4a36f08",
@@ -672,6 +677,7 @@
     "Shielded by Faith": "d2578f1927629d5684b6da7702f4465f5a18d70f92da7acb414b894f52510fc7",
     "Shifting Sliver": "895a2798289adc25e704e8e2988832695e5ed40469c1e788943eb0cf27954fb1",
     "Shizo, Death's Storehouse": "a6f8768e853f777cf675bfb89242acc8423dd0c15b3433ed8e9abf17c8793acb",
+    "Silence": "21cf1f7bee0de0a1247352a4d1e1ed5752b411799963ff0f1b44e7b16b80a8f4",
     "Silhana Ledgewalker": "0c2639efe9ebeec8bb85e84ac3c612e7abd83b646ee48e8222e0f71444946379",
     "Silumgar, the Drifting Death": "03312751b92249a32bac8d30ad9cf984105bb03f6c0868ac379f3f838b301cff",
     "Silver Surfer, Galactus's Herald": "76cfc351217a248650d6247412f17b37a4286ee0df779aacb1d91bcdb8ac3efb",
@@ -3498,6 +3504,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d": {
+      "oracleId": "1734e777-d34a-4526-ae24-ef034f147cc5",
+      "scryfallId": "ca75d458-4947-4075-89b6-e93936c67370",
+      "name": "Raid Bombardment",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Whenever a creature you control with power 2 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "16dc5dc9fb1e0b295a8de67ee15d44b85a304a9bb87e2cb96679a4329c7a0dea": {
       "oracleId": "f36d1d8b-8303-44a9-ab56-531931641ea2",
       "scryfallId": "76480f4d-ad6d-4ed6-82c6-fa12abc22557",
@@ -4493,6 +4527,34 @@
       "power": null,
       "toughness": null,
       "loyalty": "3",
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "21cf1f7bee0de0a1247352a4d1e1ed5752b411799963ff0f1b44e7b16b80a8f4": {
+      "oracleId": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+      "scryfallId": "1c2b13b1-31f0-4676-88a7-53f3a190e9a2",
+      "name": "Silence",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Your opponents can't cast spells this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
       "defense": null,
       "keywords": [],
       "layout": "normal",
@@ -9699,6 +9761,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "51f05c62541226b2ddef75c22ff819dcd223bbaddb748669f604a023cded2f7e": {
+      "oracleId": "cc94462f-a207-4fdb-8704-aa979c244cab",
+      "scryfallId": "b5bf549c-799f-456f-85d5-8a7302bc729d",
+      "name": "Gravepurge",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Put any number of target creature cards from your graveyard on top of your library.\nDraw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "52131ace2ac3cd83a8fc87e8061122dfd63e735f6502c41f45238b29658da13c": {
       "oracleId": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
       "scryfallId": "138f0e49-71d5-4582-92be-797e753f0f42",
@@ -10474,6 +10564,38 @@
       "keywords": [
         "Umbra armor",
         "Enchant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386": {
+      "oracleId": "f02557b0-f422-48cb-875e-2c814c39967d",
+      "scryfallId": "7bbfd905-8c71-4389-9174-6e84bcbcf05c",
+      "name": "Hellrider",
+      "manaCost": "{2}{R}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Devil",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Devil"
+      ],
+      "oracleText": "Haste\nWhenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -25441,6 +25563,32 @@
         "defense": null
       }
     },
+    "e2f5597aa98cacd4c9d0825d0db341f4abe86307eeca6609edc2055e0159d6f3": {
+      "oracleId": "17b4778b-82b1-4845-ad08-00f3ff66877b",
+      "scryfallId": "6edbedf9-273f-4d7f-80a2-705858bd4d6d",
+      "name": "Perpetual Timepiece",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Mill two cards. (Put the top two cards of your library into your graveyard.)\n{2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mill"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "e2ff60cbea5e62cfb5d1b04e119acb743e436e98567dd44420f3e0d4158a2c27": {
       "oracleId": "88bb91b5-2ccd-4ce9-8cd4-e54d63c12abf",
       "scryfallId": "dc2c1de0-6233-469a-be72-a050b97d2c8f",
@@ -27704,6 +27852,34 @@
       "oracleText": "Whenever this creature attacks or blocks, each player draws a card.",
       "power": "2",
       "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea": {
+      "oracleId": "faa085c3-705f-465d-9290-0e22276ad06d",
+      "scryfallId": "d8531643-5657-44b6-89d1-9cdf67ed09c4",
+      "name": "Eladamri's Vineyard",
+      "manaCost": "{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of each player's first main phase, that player adds {G}{G}.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],

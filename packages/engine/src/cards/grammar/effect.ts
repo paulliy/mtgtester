@@ -1201,6 +1201,9 @@ export function parseResolutionCountBlock(
  * its own targets, chosen as it goes on the stack (CR 603.3d), so it gets its own slot list —
  * ordinary slots first, then variable-count ones, as `pushTriggerOnStack` requires.
  */
+/** Sentinel object phrase for "the player or planeswalker that creature is attacking". */
+const ATTACKED_DEFENDER = 'zzattackeddefenderzz';
+
 export function parseReflexiveAbility(text: string, card: OracleCard): Ability | null {
   const targets: TargetSpec[] = [];
   let countSlotSeen = false;
@@ -2419,6 +2422,37 @@ function parseEffectSentenceUntraced(
     if (card.types.includes('Instant') || card.types.includes('Sorcery')) return null;
     return [{ op: 'untapTarget', target: 'source' }];
   }
+  // "Put any number of target creature cards from your graveyard on top of your library"
+  // (Gravepurge) / "Shuffle any number of target cards from your graveyard into your library"
+  // (Perpetual Timepiece): a 0..any variable-count graveyard slot (CR 115.1d).
+  {
+    const m =
+      s.match(
+        /^put any number of target (?:(.+?) )?cards from your graveyard on top of your library$/,
+      ) ??
+      s.match(
+        /^shuffle any number of target (?:(.+?) )?cards from your graveyard into your library$/,
+      );
+    if (m !== null && opts.allocCount !== undefined) {
+      const typePhrase = m[1];
+      const filter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
+      if (typePhrase === undefined || filter !== null) {
+        const targetSlot = opts.allocCount(
+          'cardInGraveyard',
+          { min: 0, max: Infinity },
+          undefined,
+          filter ?? undefined,
+        );
+        return [
+          {
+            op: 'graveyardToLibraryEachChosen',
+            targetSlot,
+            position: s.startsWith('put ') ? 'top' : 'shuffle',
+          },
+        ];
+      }
+    }
+  }
   if (s === 'put target artifact card from your graveyard on top of your library') {
     return [{ op: 'graveyardToLibraryTop', target: alloc('cardInGraveyard', ofType('Artifact')) }];
   }
@@ -3053,6 +3087,40 @@ function parseEffectSentenceUntraced(
       if (effects.length > 0) return effects;
     }
   }
+  // "this creature deals 1 damage to the player or planeswalker it's attacking" (Hellrider) /
+  // "it deals damage equal to its power to …" (Mage Slayer): the trigger-head rewrite in
+  // `parseTriggerBody` turns that object phrase into ATTACKED_DEFENDER only for a watched-creature
+  // attack head, whose trigger object is the attacker.
+  {
+    const m = s.match(
+      new RegExp(
+        `^(~|this (?:creature|enchantment|artifact)|it) deals (\\w+ damage|damage equal to its power) to ${ATTACKED_DEFENDER}$`,
+      ),
+    );
+    if (m !== null && opts.triggerObject === true) {
+      const byAttacker = m[1] === 'it';
+      if (m[2] === 'damage equal to its power') {
+        if (!byAttacker) return null;
+        return [
+          {
+            op: 'dealDamageToAttackedDefender',
+            amount: { kind: 'powerOfTriggerObject' },
+            source: 'triggerObject',
+          },
+        ];
+      }
+      // "it deals 1 damage" with no power reading names the attacker as source too.
+      const n = parseAmount((m[2] as string).replace(/ damage$/, ''));
+      if (n === null) return null;
+      return [
+        {
+          op: 'dealDamageToAttackedDefender',
+          amount: { kind: 'const', n },
+          ...(byAttacker ? { source: 'triggerObject' as const } : {}),
+        },
+      ];
+    }
+  }
   // "~ deals 3 damage to any target" / "… to target creature" / "… to each opponent"
   {
     if (
@@ -3254,6 +3322,26 @@ function parseEffectSentenceUntraced(
       if (symbols.length >= 2) return [{ op: 'addMana', amount: constant(1), colors: symbols }];
     }
   }
+  // "Your opponents can't cast spells this turn" (Silence).
+  if (s === "your opponents can't cast spells this turn")
+    return [{ op: 'prohibitSpellsThisTurn', who: 'opponents' }];
+  // "At the beginning of each player's first main phase, that player adds {G}{G}" (Eladamri's
+  // Vineyard): the mana goes to the trigger's event player, not the ability's controller.
+  {
+    const m = s.match(/^that player adds ((?:\{[wubrgc]\})+)$/);
+    if (m !== null && opts.eventPlayer === true && opts.lastPlayerTarget === undefined) {
+      const symbols = [...manaSymbols(m[1] as string)];
+      return [
+        {
+          op: 'addMana',
+          amount: constant(symbols.length),
+          colors: [],
+          fixedSymbols: symbols,
+          player: 'eventPlayer',
+        },
+      ];
+    }
+  }
   {
     const m = s.match(MANA_ABILITY_RE);
     if (m) {
@@ -3273,10 +3361,10 @@ function parseEffectSentenceUntraced(
   // under their owner's control" (Displace, Illusionist's Stratagem): a variable-count blink.
   {
     const m = s.match(
-      /^exile up to (\w+) target (.+?) you control, then return (?:it|that card|them|those cards) to the battlefield under (?:its|their) owners?'s? control$/,
+      /^exile (?:up to (\w+)|any number of) target (.+?) you control, then return (?:it|that card|them|those cards) to the battlefield under (?:its|their) owners?'s? control$/,
     );
     if (m !== null && opts.allocCount !== undefined) {
-      const max = parseAmount(m[1] as string);
+      const max = m[1] === undefined ? Infinity : parseAmount(m[1]);
       const singular = (m[2] as string).replace(/s$/, '');
       const clause = parseTargetClause(`${singular} you control`);
       if (max !== null && max > 0 && clause !== null) {
@@ -4292,6 +4380,25 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   ) {
     heads = heads.map((head) => ({ ...head, defendingPlayerIsEventPlayer: true as const }));
     body = body.replace(/ defending player controls\b/g, ' that player controls');
+  }
+  // "…deals 1 damage to the player or planeswalker that creature is attacking" (Raid
+  // Bombardment) / "…it's attacking" (Hellrider, Mage Slayer): the watched attacker's attack.
+  // Only a single-creature attack head (not self: its scope carries no trigger-object facts;
+  // not aggregate: a group has no single attack).
+  if (
+    / to the player or planeswalker (?:it's|that creature is) attacking\.?$/.test(body) &&
+    heads.every(
+      (head) =>
+        head.when === 'attacks' &&
+        'subject' in head &&
+        head.subject.kind === 'permanent' &&
+        head.aggregate === undefined,
+    )
+  ) {
+    body = body.replace(
+      / to the player or planeswalker (?:it's|that creature is) attacking(\.?)$/,
+      ` to ${ATTACKED_DEFENDER}$1`,
+    );
   }
   // "Whenever a creature dies, this artifact deals 2 damage to that creature's controller"
   // (Dingus Staff): the event player is the dying creature's controller as it last existed on

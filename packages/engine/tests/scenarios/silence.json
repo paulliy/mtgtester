@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Silence",
+  "supportCards": [
+    {
+      "name": "Scenario Flash Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flash"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "silence-controller-still-casts",
+      "title": "Silence: your opponents can't cast spells this turn, but you still can",
+      "clauses": [1],
+      "instructions": [
+        "Cast Silence, then cast Scenario Study. P2 holds Scenario Flash Bear with two Forests."
+      ],
+      "expectedOutcome": "Scenario Study resolves for P1 (P1 draws); P2's Flash Bear stays in hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Silence", "Scenario Study"],
+          "battlefield": ["Plains", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Flash Bear"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Silence/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Silence", "Scenario Study"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Flash Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "silence-ends-at-end-of-turn",
+      "title": "Silence: the prohibition ends with the turn",
+      "clauses": [1],
+      "instructions": ["Cast Silence, then pass. On P2's own turn P2 casts Scenario Flash Bear."],
+      "expectedOutcome": "Scenario Flash Bear enters on P2's turn.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Silence"],
+          "battlefield": ["Plains"]
+        },
+        "P2": {
+          "hand": ["Scenario Flash Bear"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Silence/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Flash Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Flash Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

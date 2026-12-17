@@ -16,7 +16,6 @@ import {
   ofType,
   allOf,
   anyOf,
-  powerAtMost,
   IN_COMBAT,
   toughnessAtLeast,
 } from '../selector';
@@ -187,39 +186,6 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
             description: 'Draw a card',
           },
         ),
-      ],
-    },
-  );
-  // Mentor of the Meek
-  defineCard(
-    'b9f4f96b-6e54-4fe6-8df7-623e0fc72409',
-    'Mentor of the Meek',
-    [
-      'Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card.',
-    ],
-    {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: allOf(ofType('Creature'), YOURS, OTHER, powerAtMost(2)),
-            },
-          },
-          targets: [],
-          effects: [
-            {
-              op: 'conditionalEffect',
-              condition: { kind: 'mayPayMana', cost: manaCost('{1}') },
-              then: [{ op: 'draw', count: constant(1) }],
-              else: [],
-            },
-          ],
-          description:
-            'Whenever another creature with power 2 or less enters under your control, you may pay {1}. If you do, draw a card.',
-        },
       ],
     },
   );

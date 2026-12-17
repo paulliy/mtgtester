@@ -470,6 +470,8 @@ const shapes = {
     sources: leaf,
     newTargets: leaf,
     oncePerTurn: leaf,
+    position: leaf,
+    who: leaf,
   } satisfies Fields<Objects<Effect>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table describing TokenSpec's own properties, not a token
   TokenSpec: {
@@ -1399,6 +1401,8 @@ const families = {
       reanimateEachChosenTapped: true,
       reanimateEachChosen: true,
       graveyardToHandEachChosen: true,
+      graveyardToLibraryEachChosen: true,
+      dealDamageToAttackedDefender: true,
       connive: true,
       exileTopNPlayableUntilEot: true,
       eachCreatureDamagesItself: true,

@@ -26408,6 +26408,136 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "cc94462f-a207-4fdb-8704-aa979c244cab": {
+      "name": "Gravepurge",
+      "oracleSha256": "51f05c62541226b2ddef75c22ff819dcd223bbaddb748669f604a023cded2f7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put any number of target creature cards from your graveyard on top of your library.",
+          "implementation": [
+            "interpreter: graveyardToLibraryEachChosen position top over a 0..any cardInGraveyard count slot (creature cards, your graveyard); owner orders them (CR 401.4)"
+          ],
+          "engineTestIds": [
+            "cards/gravepurge.test.ts::gravepurge-orders-chosen-cards-on-top",
+            "cards/gravepurge.test.ts::gravepurge-choosing-none-just-draws"
+          ],
+          "viewerScenarioIds": [
+            "gravepurge-orders-chosen-cards-on-top",
+            "gravepurge-choosing-none-just-draws"
+          ]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw 1"],
+          "engineTestIds": [
+            "cards/gravepurge.test.ts::gravepurge-orders-chosen-cards-on-top",
+            "cards/gravepurge.test.ts::gravepurge-choosing-none-just-draws"
+          ],
+          "viewerScenarioIds": [
+            "gravepurge-orders-chosen-cards-on-top",
+            "gravepurge-choosing-none-just-draws"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17b4778b-82b1-4845-ad08-00f3ff66877b": {
+      "name": "Perpetual Timepiece",
+      "oracleSha256": "e2f5597aa98cacd4c9d0825d0db341f4abe86307eeca6609edc2055e0159d6f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Mill two cards. (Put the top two cards of your library into your graveyard.)",
+          "implementation": ["interpreter: {T}: mill 2"],
+          "engineTestIds": ["cards/perpetual-timepiece.test.ts::perpetual-timepiece-mills-two"],
+          "viewerScenarioIds": ["perpetual-timepiece-mills-two"]
+        },
+        {
+          "oracleText": "{2}, Exile this artifact: Shuffle any number of target cards from your graveyard into your library.",
+          "implementation": [
+            "interpreter: activated cost {2} + exileSelf; graveyardToLibraryEachChosen position shuffle over a 0..any cardInGraveyard count slot; your library is shuffled even with no targets (CR 701.24d)"
+          ],
+          "engineTestIds": [
+            "cards/perpetual-timepiece.test.ts::perpetual-timepiece-exiles-itself-and-shuffles-targets",
+            "cards/perpetual-timepiece.test.ts::perpetual-timepiece-no-targets-still-shuffles"
+          ],
+          "viewerScenarioIds": [
+            "perpetual-timepiece-exiles-itself-and-shuffles-targets",
+            "perpetual-timepiece-no-targets-still-shuffles"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1734e777-d34a-4526-ae24-ef034f147cc5": {
+      "name": "Raid Bombardment",
+      "oracleSha256": "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control with power 2 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking.",
+          "implementation": [
+            "interpreter: attacks trigger on creatures you control with powerAtMost 2 (event-time); dealDamageToAttackedDefender 1 (defender captured in the trigger scope at trigger time)"
+          ],
+          "engineTestIds": [
+            "cards/raid-bombardment.test.ts::raid-bombardment-small-attacker-pings-defender",
+            "cards/raid-bombardment.test.ts::raid-bombardment-big-attacker-no-ping",
+            "batch23.test.ts::batch23-attacked-planeswalker-only",
+            "batch23.test.ts::batch23-attacked-planeswalker-gone-deals-nothing",
+            "batch23.test.ts::batch23-hellrider-attack-on-planeswalker"
+          ],
+          "viewerScenarioIds": [
+            "raid-bombardment-small-attacker-pings-defender",
+            "raid-bombardment-big-attacker-no-ping"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "faa085c3-705f-465d-9290-0e22276ad06d": {
+      "name": "Eladamri's Vineyard",
+      "oracleSha256": "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's first main phase, that player adds {G}{G}.",
+          "implementation": [
+            "interpreter: precombatMain trigger for each player; addMana {G}{G} to the event player"
+          ],
+          "engineTestIds": [
+            "cards/eladamris-vineyard.test.ts::eladamris-vineyard-gives-active-player-gg",
+            "cards/eladamris-vineyard.test.ts::eladamris-vineyard-not-for-controller",
+            "batch23.test.ts::batch23-vineyard-mana-to-event-player"
+          ],
+          "viewerScenarioIds": [
+            "eladamris-vineyard-gives-active-player-gg",
+            "eladamris-vineyard-not-for-controller"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8aed54cb-d1bb-45ad-adbe-38e55d84ff31": {
+      "name": "Silence",
+      "oracleSha256": "21cf1f7bee0de0a1247352a4d1e1ed5752b411799963ff0f1b44e7b16b80a8f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Your opponents can't cast spells this turn.",
+          "implementation": [
+            "interpreter: prohibitSpellsThisTurn who opponents (fixed as it resolves; cleared at cleanup)"
+          ],
+          "engineTestIds": [
+            "cards/silence.test.ts::silence-controller-still-casts",
+            "cards/silence.test.ts::silence-ends-at-end-of-turn",
+            "batch23.test.ts::batch23-silence-blocks-opponents-this-turn"
+          ],
+          "viewerScenarioIds": ["silence-controller-still-casts", "silence-ends-at-end-of-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

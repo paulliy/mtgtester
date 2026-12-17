@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "card": "Perpetual Timepiece",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "perpetual-timepiece-exiles-itself-and-shuffles-targets",
+      "title": "Perpetual Timepiece: exile it to shuffle the chosen graveyard cards into your library",
+      "clauses": [2],
+      "instructions": [
+        "Activate Perpetual Timepiece's {2}, exile ability targeting Scenario Bear, then choose no more targets."
+      ],
+      "expectedOutcome": "Perpetual Timepiece is exiled as a cost; Scenario Bear is shuffled into the library and Scenario Ogre stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Perpetual Timepiece", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Shuffle any number/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Perpetual Timepiece"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "perpetual-timepiece-no-targets-still-shuffles",
+      "title": "Perpetual Timepiece: choosing no targets still shuffles your library",
+      "clauses": [2],
+      "instructions": ["Activate Perpetual Timepiece's {2}, exile ability and choose no targets."],
+      "expectedOutcome": "Perpetual Timepiece is exiled, both creature cards stay in the graveyard, and P1 shuffles their library anyway (CR 701.24d).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Perpetual Timepiece", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Shuffle any number/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Perpetual Timepiece"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "perpetual-timepiece-mills-two",
+      "title": "Perpetual Timepiece: {T} mills two cards",
+      "clauses": [1],
+      "instructions": ["Activate Perpetual Timepiece's {T} ability."],
+      "expectedOutcome": "The top two cards of P1's library go to the graveyard and Perpetual Timepiece stays on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Perpetual Timepiece"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Mill two/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Perpetual Timepiece"]
+          }
+        }
+      ]
+    }
+  ]
+}

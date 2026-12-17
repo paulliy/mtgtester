@@ -702,58 +702,6 @@
     },
     {
       "rank": 14,
-      "feature": "Variable-count target slots and chosen-count value",
-      "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 121220,
-      "slotShare": 0.00014418,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Spawnbed Protector",
-          "rank": 3005,
-          "decks": 55098,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "\"Up to one target\" graveyard card needs a variable-count target slot, but no effect op consumes such a slot to return a card to hand (graveyardToHand only accepts an ordinary single-target slot, which would force a target and skip the token creation when none exists)."
-        },
-        {
-          "name": "Wheel and Deal",
-          "rank": 5781,
-          "decks": 26729,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot have each of any number of chosen opponents discard its own entire hand and then draw seven cards."
-        },
-        {
-          "name": "Forever Young",
-          "rank": 7757,
-          "decks": 18123,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect moves each of a variable number of chosen graveyard creature cards onto the top of the library; graveyardToLibraryTop takes a single target."
-        },
-        {
-          "name": "Invoke Justice",
-          "rank": 10540,
-          "decks": 11217,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema can distribute counters only from the source (distributeCountersFromSource), not divide four counters among any number of chosen creatures and Vehicles a target player controls."
-        },
-        {
-          "name": "Vengeful Regrowth",
-          "rank": 11198,
-          "decks": 10053,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value counting the cards chosen in a variable-count graveyard slot, so 'create that many' Plant Warrior tokens cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 15,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 3,
@@ -789,7 +737,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Global alternative cost for spells",
       "description": "Add a static alternative cost for all/some spells (pay WUBRG, pay {0} once per turn for colorless from hand).",
       "cards": 2,
@@ -817,7 +765,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 2,
@@ -845,7 +793,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 5,
@@ -898,7 +846,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 4,
@@ -938,6 +886,50 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The populate op has no repeat count, so 'populate X times' with X from the spell cannot be expressed."
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "feature": "Variable-count target slots and chosen-count value",
+      "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
+      "cards": 4,
+      "weightedCards": 4,
+      "weightedDecks": 103097,
+      "slotShare": 0.00012263,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Spawnbed Protector",
+          "rank": 3005,
+          "decks": 55098,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "\"Up to one target\" graveyard card needs a variable-count target slot, but no effect op consumes such a slot to return a card to hand (graveyardToHand only accepts an ordinary single-target slot, which would force a target and skip the token creation when none exists)."
+        },
+        {
+          "name": "Wheel and Deal",
+          "rank": 5781,
+          "decks": 26729,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot have each of any number of chosen opponents discard its own entire hand and then draw seven cards."
+        },
+        {
+          "name": "Invoke Justice",
+          "rank": 10540,
+          "decks": 11217,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema can distribute counters only from the source (distributeCountersFromSource), not divide four counters among any number of chosen creatures and Vehicles a target player controls."
+        },
+        {
+          "name": "Vengeful Regrowth",
+          "rank": 11198,
+          "decks": 10053,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no value counting the cards chosen in a variable-count graveyard slot, so 'create that many' Plant Warrior tokens cannot be stated."
         }
       ]
     },
@@ -2132,6 +2124,10 @@
     },
     {
       "name": "Enterprising Scallywag",
+      "by": "modeled"
+    },
+    {
+      "name": "Forever Young",
       "by": "modeled"
     },
     {
