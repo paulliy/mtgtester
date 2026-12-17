@@ -26538,6 +26538,75 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "3966bd03-a98e-43b6-a0c0-10d4d81c173c": {
+      "name": "Render Silent",
+      "oracleSha256": "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. Its controller can't cast spells this turn.",
+          "implementation": [
+            "interpreter: counter target spell; prohibitSpellsThisTurn player {controllerOf: the spell slot} (last known controller, CR 608.2h; cleared at cleanup)"
+          ],
+          "engineTestIds": [
+            "cards/render-silent.test.ts::render-silent-counters-and-silences-caster",
+            "cards/render-silent.test.ts::render-silent-caster-still-casts",
+            "batch24.test.ts::batch24-render-silent-blocks-later-sorcery"
+          ],
+          "viewerScenarioIds": [
+            "render-silent-counters-and-silences-caster",
+            "render-silent-caster-still-casts"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1e7bddbd-e448-4aea-9d18-b44bd45837c5": {
+      "name": "Vow of Duty",
+      "oracleSha256": "ce58d34c3fdfd172303ac5a84f4647f0ac2f7f0f397b23ce8b65e150afec248a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Aura enchant creature"],
+          "engineTestIds": ["cards/vow-of-duty.test.ts::vow-of-duty-pumps-with-vigilance"],
+          "viewerScenarioIds": ["vow-of-duty-pumps-with-vigilance"]
+        },
+        {
+          "oracleText": "Enchanted creature gets +2/+2, has vigilance, and can't attack you or planeswalkers you control.",
+          "implementation": [
+            "interpreter: attachedToSource gets +2/+2 (layer 7d) and vigilance (layer 6); attackRestriction filter attachedToSource including planeswalkers (attacks on the Aura controller only)"
+          ],
+          "engineTestIds": [
+            "cards/vow-of-duty.test.ts::vow-of-duty-pumps-with-vigilance",
+            "cards/vow-of-duty.test.ts::vow-of-duty-cant-attack-you",
+            "batch24.test.ts::batch24-vow-restricts-attacks-on-its-controller"
+          ],
+          "viewerScenarioIds": ["vow-of-duty-pumps-with-vigilance", "vow-of-duty-cant-attack-you"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "355ed7ef-bfa6-4538-99fb-a2d203eb7005": {
+      "name": "Damning Verdict",
+      "oracleSha256": "8f245c1ea4bf75f2647a67ab7a67ff12b62d9d1c8d077d0b3703b42dd70b8fe3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures with no counters on them.",
+          "implementation": ["interpreter: destroyEach creatures that are not hasAnyCounter"],
+          "engineTestIds": [
+            "cards/damning-verdict.test.ts::damning-verdict-spares-creatures-with-counters",
+            "cards/damning-verdict.test.ts::damning-verdict-any-counter-kind"
+          ],
+          "viewerScenarioIds": [
+            "damning-verdict-spares-creatures-with-counters",
+            "damning-verdict-any-counter-kind"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
