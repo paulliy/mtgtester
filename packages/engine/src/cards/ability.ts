@@ -2374,7 +2374,13 @@ export type Effect =
    * `returnUnder` it returns under the controller it had; "under its owner's control" (Ephemerate)
    * is `owner`, "under your control" (Cloudshift) is `you`, the ability's controller.
    */
-  | { op: 'blinkTarget'; target: EffectRef; returnUnder?: 'owner' | 'you' }
+  | {
+      op: 'blinkTarget';
+      target: EffectRef;
+      returnUnder?: 'owner' | 'you';
+      /** "…with a +1/+1 counter on it" (Daydream): on it as it enters (CR 614.1c). */
+      withCounter?: string;
+    }
   | { op: 'blinkOneCreatureYouControl' }
   | { op: 'untapTarget'; target: EffectRef }
   | { op: 'tapTarget'; target: EffectRef }
@@ -2788,8 +2794,10 @@ export type TriggerHead =
        * "Whenever this creature becomes the target of **a spell**" (Goldspan Dragon): any
        * player's spell, and only a spell — not "a spell or ability an opponent controls", which
        * is what a `becomesTargeted` head without this field means (CR 115.10, 603.2).
+       * `yoursFirstTimeEachTurn` (Valiant: "becomes the target of a spell or ability you control
+       * for the first time each turn"): only the first such targeting of this object each turn.
        */
-      targetedBy?: 'anySpell';
+      targetedBy?: 'anySpell' | 'yoursFirstTimeEachTurn';
       /**
        * "When this creature enters **from a graveyard**" (Triarch Praetorian) / "enters **from
        * your graveyard**" (Flayer of the Hatebound) — part of the enters event: the zone the
@@ -2910,6 +2918,8 @@ export type TriggerHead =
    * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
    */
   | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
+  /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
+  | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**
    * "Whenever you lose life" (CR 119.3): queued once per life-loss event, damage included, with
    * the amount actually lost. `firstTimeEachTurn`: "for the first time each turn" (Intermediate

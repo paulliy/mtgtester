@@ -1458,6 +1458,7 @@ const families = {
       secondMainPhase: true,
       gainsLife: true,
       commitsCrime: true,
+      fullyUnlocksRoom: true,
       losesLife: true,
       drawsCard: true,
       becomesCrewed: true,

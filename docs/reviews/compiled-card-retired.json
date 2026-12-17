@@ -1164,6 +1164,13 @@
       "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
+      "name": "Quicksmith Genius",
+      "oracleId": "bca0c136-3845-4cb9-8d80-f504a01ad50a",
+      "patchSha256": "14413fc8340abe52c54553bb0b44c2aeb226855bc85253a03c4b02d82846e83c",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads the optional rummage trigger (mayDiscardThenDraw), so the compiled patch's claimed line is no longer unparsed."
+    },
+    {
       "name": "Rage into the Valley",
       "oracleId": "8c7641b6-3a6c-4441-a98c-3b5d61d91f76",
       "patchSha256": "0f9bf86a0f1414eaf0ba0d63c2ebe967195ff5bb5a6cb53b04d19cdd07a16e54",

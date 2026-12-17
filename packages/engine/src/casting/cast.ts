@@ -193,12 +193,22 @@ export function queueBecomesTargetedTriggers(
   const subjects = [...new Set(targets)]
     .map((id) => ctx.state.battlefield.find((p) => p.id === id))
     .filter((p): p is EnginePermanent => p !== undefined)
-    .map((permanent) => ({
-      permanent,
-      sourceControllerId,
-      playerId: sourceControllerId,
-      targetingKind,
-    }));
+    .map((permanent) => {
+      // Valiant (CR 603.2): only the first time its controller's spell or ability targets this
+      // object in a turn. Recorded on the object, so a new object starts over (CR 400.7).
+      const first =
+        sourceControllerId === permanent.controllerId &&
+        permanent.targetedByControllerThisTurn !== true;
+      if (sourceControllerId === permanent.controllerId)
+        permanent.targetedByControllerThisTurn = true;
+      return {
+        permanent,
+        sourceControllerId,
+        playerId: sourceControllerId,
+        targetingKind,
+        ...(first ? { firstTargetingByControllerThisTurn: true as const } : {}),
+      };
+    });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
 }
 

@@ -34149,54 +34149,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'bca0c136-3845-4cb9-8d80-f504a01ad50a',
-    name: 'Quicksmith Genius',
-    handledLines: [
-      'Whenever an artifact you control enters, you may discard a card. If you do, draw a card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'mayDiscardThenDraw',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever an artifact you control enters, you may discard a card. If you do, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '14413fc8340abe52c54553bb0b44c2aeb226855bc85253a03c4b02d82846e83c',
-    behaviorSha256: '885d7e358d358916d7a1f419678b9042d6d53a9c9448c82a76a9f4dd4ce87378',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '077ae62d-ed94-4365-a8b7-97fd99cff028',
     name: 'Rabid Gnaw',
     handledLines: [

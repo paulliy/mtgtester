@@ -2974,6 +2974,8 @@ export interface TriggerEventSubject {
   sourceControllerId?: PlayerId;
   /** `becomesTargeted`: whether a spell or an ability made this permanent a target. */
   targetingKind?: 'spell' | 'ability';
+  /** `becomesTargeted`: its controller's first targeting of it this turn (Valiant). */
+  firstTargetingByControllerThisTurn?: true;
   /** `blocks`: the attacking creature this blocker blocked, by object. */
   blockedObjectId?: ObjectId;
   /** `leavesBattlefield`: the zone this permanent went to. */
@@ -3411,6 +3413,9 @@ function queueObjectEventTriggers(
         if (when === 'becomesTargeted') {
           if ('targetedBy' in spec && spec.targetedBy === 'anySpell') {
             if (s.targetingKind !== 'spell') return false;
+          } else if ('targetedBy' in spec && spec.targetedBy === 'yoursFirstTimeEachTurn') {
+            if (s.sourceControllerId !== source.controllerId) return false;
+            if (s.firstTargetingByControllerThisTurn !== true) return false;
           } else if (s.sourceControllerId === source.controllerId) return false;
         }
         if (!matchesEntryRestrictions(spec, s.permanent, source.controllerId)) return false;
@@ -4932,7 +4937,8 @@ export function queuePlayerTriggersForEvent(
     | 'foretells'
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'
-    | 'commitsCrime',
+    | 'commitsCrime'
+    | 'fullyUnlocksRoom',
   playerId: PlayerId,
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */

@@ -1714,7 +1714,7 @@ function parseEffectSentenceUntraced(
   // card is a new object (CR 400.7).
   {
     const blink = s.match(
-      /^exile (another )?target (.+?), then return (?:it|that card) to the battlefield under (its owner's|your) control$/,
+      /^exile (another )?target (.+?), then return (?:it|that card) to the battlefield under (its owner's|your) control(?: with an? ([+-]\d+\/[+-]\d+) counter on it)?$/,
     );
     const clause =
       blink === null ? null : parseTargetClause(`${blink[1] ?? ''}${blink[2] as string}`);
@@ -1726,6 +1726,7 @@ function parseEffectSentenceUntraced(
             op: 'blinkTarget',
             target: slot,
             returnUnder: blink[3] === 'your' ? 'you' : 'owner',
+            ...(blink[4] !== undefined ? { withCounter: blink[4] } : {}),
           },
         ];
     }
@@ -2673,6 +2674,11 @@ function parseEffectSentenceUntraced(
   // "Whenever this creature attacks, it gains double strike until end of turn" (the ability
   // Flaming Fist grants): with a self subject, "it" is the source itself.
   if (opts.selfSubject === true) {
+    // "Whenever this creature becomes the target …, it gets +0/+2 until end of turn" (Nettle
+    // Guard): the source itself, as "~ gets" reads it.
+    const pump = s.match(/^it gets ([+-]\d+\/[+-]\d+) until end of turn$/);
+    if (pump !== null)
+      return parseEffectSentence(`~ gets ${pump[1]} until end of turn`, alloc, card, opts);
     const m = s.match(/^it gains ([a-z ,]+) until end of turn$/);
     const listed = m === null ? null : parseKeywordLine(m[1] as string);
     if (
@@ -4529,6 +4535,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     reflexive === null &&
     paidCondition === null &&
     body.startsWith('you may ') &&
+    !RUMMAGE_RE.test(body) &&
     !body.startsWith('you may move any number of ');
   if (body.startsWith('you may have ')) {
     optional = true;
@@ -4656,7 +4663,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
         parseReanimateHasteExileAtEndStepBlock(body, alloc) ??
-        parseExileWithTimeCountersBlock(body, alloc))
+        parseExileWithTimeCountersBlock(body, alloc) ??
+        parseRummageBlock(body))
       : []);
   if (effects === null) {
     effects = [];
@@ -4710,6 +4718,16 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ...(modalBlock !== null ? { modes: modalBlock.modes } : {}),
     description: line,
   }));
+}
+
+/**
+ * "You may discard a card. If you do, draw a card." (Whiskerquill Scribe): the discard is chosen
+ * as the ability resolves, and only a card actually discarded draws (CR 608.2c). The choice is
+ * the op's own decline, so it is not also a "use this ability?" prompt.
+ */
+const RUMMAGE_RE = /^you may discard a card\. if you do, draw a card\.?$/;
+function parseRummageBlock(body: string): Effect[] | null {
+  return RUMMAGE_RE.test(body) ? [{ op: 'mayDiscardThenDraw', count: 1 }] : null;
 }
 
 /** `parseEffectSentenceUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */

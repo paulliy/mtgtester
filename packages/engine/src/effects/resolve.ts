@@ -9764,7 +9764,11 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, target, { zone: 'exile' });
         const exiled = ctx.state.exile.find((card) => card.cardId === targetCardId);
         if (exiled !== undefined)
-          yield* moveObject(ctx, exiled, { zone: 'battlefield', controllerId: targetController });
+          yield* moveObject(ctx, exiled, {
+            zone: 'battlefield',
+            controllerId: targetController,
+            ...(effect.withCounter !== undefined && { withCounters: { [effect.withCounter]: 1 } }),
+          });
         break;
       }
       case 'blinkOneCreatureYouControl': {

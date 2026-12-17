@@ -781,8 +781,12 @@ function* applyPriorityActionBody(
         throw new Error('illegal action: no locked door to unlock');
       }
       yield* payManaCost(ctx, player, way.cost);
+      const hadOneDoor = perm.unlockedDoors?.length === 1;
       unlockRoomDoor(ctx, perm, way.door);
       emit(ctx, 'doorUnlocked', { name: way.name, cardId: perm.cardId }, player.id);
+      // "Whenever you fully unlock a Room" (CR 709.5i): the Room had one door and got the other.
+      if (hadOneDoor && perm.unlockedDoors?.length === 2)
+        queuePlayerTriggersForEvent(ctx, 'fullyUnlocksRoom', player.id);
       return;
     }
 
