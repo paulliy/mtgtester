@@ -363,10 +363,6 @@ const aimAt =
 
 const handSize = (ctx: GameContext, playerId: string) => playerById(ctx, playerId).hand.length;
 
-/**
- * Run the normal priority loop with every player passing: pending triggers go on the stack and
- * resolve in order. Non-priority decisions go to `answer` (default: first option).
- */
 /** A settle yields this many decisions at most: a runaway trigger loop fails instead of hanging. */
 const SETTLE_DECISION_LIMIT = 2000;
 
@@ -383,12 +379,21 @@ function* bounded<T>(gen: GameGen<T>, limit: number): GameGen<T> {
   return step.value;
 }
 
+/**
+ * Run the normal priority loop with every player passing: pending triggers go on the stack and
+ * resolve in order. Non-priority decisions go to `answer` (default: first option).
+ */
 function settle(ctx: GameContext, answer?: Answer) {
-  return pump(bounded(runPrioritySequence(ctx), SETTLE_DECISION_LIMIT), (decision, count) => {
-    const pass = decision.options.findIndex((option) => option.type === 'pass');
-    if (pass >= 0) return { index: pass, targets: new Map() };
-    return answer?.(decision, count) ?? { index: 0, targets: new Map() };
-  });
+  return pump(
+    bounded(runPrioritySequence(ctx), SETTLE_DECISION_LIMIT),
+    (decision, count) => {
+      const pass = decision.options.findIndex((option) => option.type === 'pass');
+      if (pass >= 0) return { index: pass, targets: new Map() };
+      return answer?.(decision, count) ?? { index: 0, targets: new Map() };
+    },
+    // Every unforced decision gets an answer above, so strict never throws.
+    { strict: true },
+  );
 }
 
 /** It is `playerId`'s end step: its beginning-of-end-step triggers go on the stack and resolve. */
