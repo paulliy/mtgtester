@@ -194,6 +194,7 @@ const valueShapes = {
   treasureManaSpent: {},
   energyPaid: {},
   dieRolled: {},
+  damageDealtThisWay: {},
   destroyedThisWay: {
     controlledByYou: optional(flag),
     nontoken: optional(flag),
@@ -474,7 +475,7 @@ const effectExpressions = {
   millThenReturnMilledCard: { filter: selector },
   dealDamageNonbasicLands: {},
   sacrificeOneEachOpponent: { filter: selectorOr('creature', 'nonland') },
-  sacrificeEachPlayer: {},
+  sacrificeEachPlayer: { filter: selectorOr('creature', 'any') },
   eventPlayerSacrificesPermanents: { count: numericExpression },
   keepChosenSacrificeRest: { pool: selector },
   playersSearchLibrary: { filter: selector },

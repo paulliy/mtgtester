@@ -97,6 +97,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'accursed-marauder.json',
+    file: scenarioFile(
+      'accursed-marauder.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/accursed-marauder.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'adorned-pouncer.json',
     file: scenarioFile(
       'adorned-pouncer.json',
@@ -875,6 +888,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'creeping-bloodsucker.json',
+    file: scenarioFile(
+      'creeping-bloodsucker.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/creeping-bloodsucker.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cryogen-relic.json',
     file: scenarioFile(
       'cryogen-relic.json',
@@ -1313,6 +1339,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/elvish-champion.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'elvish-pioneer.json',
+    file: scenarioFile(
+      'elvish-pioneer.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/elvish-pioneer.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2697,6 +2733,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'ouroboroid.json',
+    file: scenarioFile(
+      'ouroboroid.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/ouroboroid.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'overwhelming-remorse.json',
     file: scenarioFile(
       'overwhelming-remorse.json',
@@ -2749,6 +2795,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/pearl-of-wisdom.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'perimeter-captain.json',
+    file: scenarioFile(
+      'perimeter-captain.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/perimeter-captain.json',
           import.meta.url,
         ),
         'utf8',
@@ -3522,6 +3581,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'spirit-link.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/spirit-link.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'spiteful-visions.json',
+    file: scenarioFile(
+      'spiteful-visions.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/spiteful-visions.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

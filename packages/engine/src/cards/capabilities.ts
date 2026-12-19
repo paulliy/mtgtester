@@ -1580,6 +1580,7 @@ const families = {
       treasureManaSpent: true,
       energyPaid: true,
       dieRolled: true,
+      damageDealtThisWay: true,
       destroyedThisWay: true,
       energyAvailable: true,
       stationPower: true,

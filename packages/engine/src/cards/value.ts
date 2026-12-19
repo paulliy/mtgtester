@@ -85,6 +85,8 @@ export interface ValueScope {
   energyPaid?: number;
   /** The result of a `rollDie` earlier in this same resolution (CR 706). */
   dieRolled?: number;
+  /** Noncombat damage this resolution's source has dealt so far in it ("dealt this way"). */
+  damageDealtThisWay?: number;
   /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
   destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
   stationPower?: number;
@@ -163,6 +165,7 @@ export type TriggerScope = Pick<
   | 'damageDealt'
   | 'energyPaid'
   | 'dieRolled'
+  | 'damageDealtThisWay'
   | 'lifePaid'
   | 'triggerCount'
   | 'spellManaValue'
@@ -289,6 +292,8 @@ export type Value =
   | { kind: 'energyPaid' }
   /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
   | { kind: 'dieRolled' }
+  /** "the damage dealt this way": damage an earlier instruction of this resolution dealt. */
+  | { kind: 'damageDealtThisWay' }
   /**
    * "For each creature destroyed this way" (Fumigate): the permanents a `destroyEach` earlier in
    * this resolution put into a graveyard, optionally only those its controller controlled
@@ -405,6 +410,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'treasureManaSpent':
     case 'energyPaid':
     case 'dieRolled':
+    case 'damageDealtThisWay':
     case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
@@ -544,6 +550,7 @@ export function needsScope(value: Value): boolean {
     case 'treasureManaSpent':
     case 'energyPaid':
     case 'dieRolled':
+    case 'damageDealtThisWay':
     case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
@@ -779,6 +786,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'treasureManaSpent':
     case 'energyPaid':
     case 'dieRolled':
+    case 'damageDealtThisWay':
     case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':

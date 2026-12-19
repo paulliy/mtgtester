@@ -935,7 +935,7 @@ export type Effect =
   | { op: 'millAndChooseArtifact' }
   | { op: 'dealDamageNonbasicLands'; target: EffectRef }
   | { op: 'sacrificeOneEachOpponent'; filter: 'creature' | 'nonland' | Selector }
-  | { op: 'sacrificeEachPlayer'; count: number; filter: 'creature' | 'any' }
+  | { op: 'sacrificeEachPlayer'; count: number; filter: 'creature' | 'any' | Selector }
   /**
    * Annihilator N (CR 702.86a): "defending player sacrifices N permanents" of their choice — the
    * attack trigger's event player, all at once.

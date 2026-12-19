@@ -515,6 +515,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'dieRolled']),
         };
+      // Damage records what it dealt, for "you gain life equal to the damage dealt this way".
+      if (/damage/i.test(String(effect['op'])))
+        currentScope = {
+          ...currentScope,
+          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'damageDealtThisWay']),
+        };
       // A mass destroy records what it destroyed, for "for each creature destroyed this way".
       if (effect['op'] === 'destroyEach')
         currentScope = {

@@ -1139,42 +1139,6 @@
     },
     {
       "rank": 27,
-      "feature": "Sacrificed cost object's power/mana value",
-      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 65582,
-      "slotShare": 0.00007801,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Broadside Bombardiers",
-          "rank": 5045,
-          "decks": 31356,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The damage is 2 plus the mana value of the permanent sacrificed as a cost, and no value reads the mana value of a sacrificed cost object."
-        },
-        {
-          "name": "Dina, Essence Brewer",
-          "rank": 7912,
-          "decks": 17563,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for the power of a creature sacrificed as a cost, so X cannot be bound to it."
-        },
-        {
-          "name": "Morbid Curiosity",
-          "rank": 8195,
-          "decks": 16663,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
-        }
-      ]
-    },
-    {
-      "rank": 28,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -1218,7 +1182,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1263,7 +1227,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -1283,7 +1247,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -1307,6 +1271,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No selector matches a card that shares a creature type with the source, so the kinship look-at-top filter cannot be expressed."
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "feature": "Sacrificed cost object's power/mana value",
+      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 48019,
+      "slotShare": 0.00005712,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Broadside Bombardiers",
+          "rank": 5045,
+          "decks": 31356,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The damage is 2 plus the mana value of the permanent sacrificed as a cost, and no value reads the mana value of a sacrificed cost object."
+        },
+        {
+          "name": "Morbid Curiosity",
+          "rank": 8195,
+          "decks": 16663,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
         }
       ]
     },
@@ -2072,6 +2064,10 @@
     },
     {
       "name": "Death Begets Life",
+      "by": "modeled"
+    },
+    {
+      "name": "Dina, Essence Brewer",
       "by": "modeled"
     },
     {

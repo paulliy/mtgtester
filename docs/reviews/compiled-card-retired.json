@@ -177,6 +177,13 @@
       "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
+      "name": "Black Sun's Zenith",
+      "oracleId": "038c0165-32b6-4e81-8180-604b49905207",
+      "patchSha256": "3f38c50f1c279d52173657bfa1be56ef987edd3191c970eb8c5de8e794587428",
+      "batch": "chunk-002",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Blade of the Bloodchief",
       "oracleId": "8985e545-07c3-45f9-9058-fe3c1f50de04",
       "patchSha256": "a212953d3b36687fa32f6ef9c34db4c57d1bc611d467fed1052908e26482fde1",
@@ -394,6 +401,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
     },
     {
+      "name": "Dictate of Kruphix",
+      "oracleId": "be74a4c1-d569-4203-b28a-3e2ac6a82990",
+      "patchSha256": "b9a5800c832ee6eab80c8fad0de2c87fa480c38f965e5c56d7aadb46490a56ce",
+      "batch": "chunk-002",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Dimir Infiltrator",
       "oracleId": "d215127b-5f1d-4d3c-935b-c228c9c7f874",
       "patchSha256": "7a75c93cbbedc9023c7a0599b4cc90fda6c242ce62e7e304daf3df3f297ec313",
@@ -513,6 +527,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Fanatic of Mogis",
+      "oracleId": "f19d06af-6caf-41d8-8d0a-d5d50bd67900",
+      "patchSha256": "09b865edd9d5141679f97652949ca3a1b733ffb2fcf3f6b56743e6c5ce1150ea",
+      "batch": "chunk-004",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Fear of Missing Out",
       "oracleId": "236ce592-1321-4a7c-b695-fd84496f8924",
       "patchSha256": "b2671f7fb7b7a495edeae8f42aebe807c5b0b8bb80cc81961279f734b9b3fefb",
@@ -560,6 +581,13 @@
       "patchSha256": "1b747d244e4b6f4f4d14f386150a653501284db1b863c0e3ad3c2cacb76417df",
       "batch": "chunk-015",
       "reason": "Owner review on PR #72, 2026-11-17: the copy path has no permanent-spell support; the copy trigger is consumed with no copy."
+    },
+    {
+      "name": "Font of Mythos",
+      "oracleId": "7194a262-5e7a-4c12-b271-2bc5e0799477",
+      "patchSha256": "6dbc4cb2359902f8d4eaf2c1cec904df2591146ca33c06cbd2f12929775e8d93",
+      "batch": "chunk-002",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Forth Eorlingas!",
@@ -639,6 +667,13 @@
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
+      "name": "Goblin War Strike",
+      "oracleId": "5944d5c7-65ab-425f-a453-ed5871ca3d73",
+      "patchSha256": "f522a9a64cc30d7fc803d4e84563e576bec5317514790212fbcfbe3686607aa5",
+      "batch": "chunk-005",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Gods Willing",
       "oracleId": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
       "patchSha256": "3419eaffd5669d31ddb8902b0cc5cd6e6d5a67c451ef9f8435fb92a25e384ec4",
@@ -674,11 +709,25 @@
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
     },
     {
+      "name": "Groundskeeper",
+      "oracleId": "f2c19fba-9b06-461f-bb5e-e827ba41204d",
+      "patchSha256": "f8385574e5a39a93816e28fb1f96358c1afe1c96860ce283e6c4754c34262d44",
+      "batch": "chunk-011",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Gutterbones",
       "oracleId": "76ae3779-c821-4cd3-8d0f-8c42d1206ce4",
       "patchSha256": "67cef0a153031b7acadba7ee51c70c1d796ca88cd8a8ca8f5d2eeecf562aabe0",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: the graveyard activation's condition (your turn, an opponent lost life) is never evaluated by the graveyard loop in legal.ts."
+    },
+    {
+      "name": "Hamletback Goliath",
+      "oracleId": "ae45b04e-c52d-45e1-a752-0b76f64d7c8d",
+      "patchSha256": "3ed8be67138319b5f570fb3eb93cf981cf2ca4549efcc0f3bbfd1b6909ee9c4d",
+      "batch": "chunk-011",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Heartbeat of Spring",
@@ -716,6 +765,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Honden of Infinite Rage",
+      "oracleId": "0cb76b04-d9c3-46fc-a3f2-5f0cb0d91761",
+      "patchSha256": "030b86adf97cdf04088d7427b52f033347ccc695967dbca7168f52c0c0c36937",
+      "batch": "chunk-006",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Horn of the Mark",
       "oracleId": "9b836c32-84f0-41ae-b7d9-67b92c743c60",
       "patchSha256": "1f3d68068140bfe3484f4af33482d06e36f8802a0d3b64d99ae8369b24bf8a47",
@@ -728,6 +784,13 @@
       "patchSha256": "31937163fba74ee2809846ae4ff4e0d96a6a86ddf8ac409d5602451d52b428de",
       "batch": "chunk-004",
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
+    },
+    {
+      "name": "Howling Mine",
+      "oracleId": "d26b27db-a567-4631-b4b6-7294222fbdd1",
+      "patchSha256": "877a57421b878a5e5a767db1182681f535f1a666262764ea6d3759c5bdabeee8",
+      "batch": "chunk-001",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Illusionist's Stratagem",
@@ -800,6 +863,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Kami of the Crescent Moon",
+      "oracleId": "38cfe4a0-6ead-435b-9f86-928205c0a52c",
+      "patchSha256": "eb5ae10432154087ab8162b05c525c76bf60550ca875d36713acd1b6ec664787",
+      "batch": "chunk-002",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Keep Safe",
       "oracleId": "5602c14d-cc22-47d7-a1b0-6491749f00dd",
       "patchSha256": "0e1ee518434b649ed00ddc72798f7e02c59d0437f3994ab0acf960124234e0fd",
@@ -840,6 +910,13 @@
       "patchSha256": "56731a3f8e14c89db6382b2eaac2a853e14d4c518146e0fa5856df260f8d7293",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: the intervening-if is missing from the trigger, so it triggers when the condition is false. drawUpTo draws after the hand is emptied in response."
+    },
+    {
+      "name": "Kresh the Bloodbraided",
+      "oracleId": "6343cf6f-b1e3-49ce-8933-8fe6c9dc83f3",
+      "patchSha256": "64e6065c681e8d5ac891ee41df206ed752a62ab62903e1efa2a1e48e02ff63e9",
+      "batch": "chunk-014",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Lazotep Reaver",
@@ -926,6 +1003,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
     },
     {
+      "name": "Massive Raid",
+      "oracleId": "032367fd-e869-463e-aa0f-65e3c6567e60",
+      "patchSha256": "96ce8236b6aa0af21b15f2d3b6ed3dc6b366d09228a7876ef6dfe794d668fd7e",
+      "batch": "chunk-007",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Master Piandao",
       "oracleId": "e294d9d2-df91-4410-85d3-8ffb13fb2285",
       "patchSha256": "04db9d5af00c98728899be0391b465f6f3802b1dadf824be93c70fed2c07573d",
@@ -975,11 +1059,25 @@
       "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
+      "name": "Mire in Misery",
+      "oracleId": "da1d1f64-e239-4b92-9eb9-fe9ea06aa18a",
+      "patchSha256": "9b5906f94fc11d9a78fa18da86c89f9fd43ad2000dc12b0017220e23c082766c",
+      "batch": "chunk-008",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Mirrorworks",
       "oracleId": "fd9c4ebe-cc9c-427c-8105-adb1703c191b",
       "patchSha256": "fa9f56b61be6a17c28dc79ef7b1022ce148de81e5a205ccea75aeef7894f27e3",
       "batch": "chunk-003",
       "reason": "Owner review on PR #72, 2026-11-17: the copy reads the event object after it left, so a departed artifact yields no copy."
+    },
+    {
+      "name": "Mob Justice",
+      "oracleId": "0ff97869-f27c-4379-92fd-605062aa5418",
+      "patchSha256": "83949ebafbc85ee7a0d1846b896682a25952d4c656d5800e3f54159af1eef765",
+      "batch": "chunk-012",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Molten Duplication",
@@ -1031,6 +1129,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the copy reads the event object after it left; a bounced Zombie yields no copy."
     },
     {
+      "name": "Nekusar, the Mindrazer",
+      "oracleId": "8a5e3c8e-8e22-49b9-8ee5-4a36361f0da6",
+      "patchSha256": "2912bb5b860a937dacbd069c901985b4091fb0c1964125f6dec77b02d1f69126",
+      "batch": "chunk-013",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Noosegraf Mob",
       "oracleId": "f27fb53f-a983-410a-821b-e48cd8c01f2e",
       "patchSha256": "5dd3f209195b50f689eebcc4a6c9b4ebef625063ca8db39f71eeecd1aa0f9ab1",
@@ -1064,6 +1169,13 @@
       "patchSha256": "a52b507f6d127d93b69e6bf2bb574544b567758d7b278f8dcb49f62f9f8f8651",
       "batch": "chunk-002",
       "reason": "Owner review on PR #72, 2026-11-17: putCountersEach re-evaluates X per creature, so later creatures get extra counters."
+    },
+    {
+      "name": "Outnumber",
+      "oracleId": "b72efd67-a234-44af-8296-3e182292c7e6",
+      "patchSha256": "176a02f57d8466fbdf40aefbb66b7b92d2911a3e2cee8406206d5dc56a8a9b52",
+      "batch": "chunk-011",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Overabundance",
@@ -1472,6 +1584,20 @@
       "reason": "interpreter now reads 'with power N or less' trigger subjects"
     },
     {
+      "name": "Southern Air Temple",
+      "oracleId": "987c1144-69f6-4441-b0a4-d23f931df81f",
+      "patchSha256": "270ea677e9119a1f20bfb036a9a56e620cf4f9f2bec2c006b6c3c2b041a73ee9",
+      "batch": "chunk-008",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Spawn of Thraxes",
+      "oracleId": "52289774-d292-4028-91fb-8826fa004dc8",
+      "patchSha256": "b7edb317c137d236a19f390cb60faa7c427ebf23a467c18d8312e1af8c0e8a48",
+      "batch": "chunk-014",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Spectral Denial",
       "oracleId": "f8536726-993b-4100-918c-e3c7177d4c65",
       "patchSha256": "13af96a25a640b9fdde1ffb48a37026b085df5c98e3ab57ce0f29b68134d971a",
@@ -1561,6 +1687,13 @@
       "patchSha256": "297bb16f6dfcdd101370f23e95873e3b5938b52203e541e8cbbccf382fa7975b",
       "batch": "chunk-012",
       "reason": "Owner review on PR #72, 2026-11-17: cast-target matching ignores countTargets, so a six-target Hex gives no trigger."
+    },
+    {
+      "name": "Strength Bobblehead",
+      "oracleId": "bd0e22d1-4789-406d-9293-3ade30365b32",
+      "patchSha256": "3bcb2e85dc943188c931df13700bfb0ef3621e7c32b8bb54f444565bc93233fe",
+      "batch": "chunk-007",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Sudden Edict",
@@ -1731,6 +1864,13 @@
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
+      "name": "Volley Veteran",
+      "oracleId": "bf4268e6-170a-445b-b215-718f7494ae28",
+      "patchSha256": "f8b40c6f346fa873e8cc174aaa6228ab919ac610ce7fa1763b4d031b1063efa5",
+      "batch": "chunk-010",
+      "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
       "name": "Vow of Duty",
       "oracleId": "1e7bddbd-e448-4aea-9d18-b44bd45837c5",
       "patchSha256": "685738b2f55d5560ba1c9368b3139c598e0fabcf308e0d28bd1e2fab5808bbc7",
@@ -1771,6 +1911,13 @@
       "patchSha256": "5db6804524a752378473bd21b5a24cf49090b9edb0c570251b033ad4298fc188",
       "batch": "chunk-015",
       "reason": "Owner review on PR #72, 2026-11-17: fabricate still offers counters it cannot place, yielding no Servos."
+    },
+    {
+      "name": "Windreader Sphinx",
+      "oracleId": "5e038a3a-fbab-46c2-8773-1327d953da16",
+      "patchSha256": "b343d8b991144e8e4a69c897f48d3268ebc597afe3cc2c7729773b98bc02eab1",
+      "batch": "chunk-008",
+      "reason": "interpreter reads it (coverage batch 27)"
     },
     {
       "name": "Windrider Wizard",

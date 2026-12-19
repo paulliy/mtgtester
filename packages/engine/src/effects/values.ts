@@ -245,6 +245,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'energyPaid');
     case 'dieRolled':
       return scopeFact(scope, 'dieRolled');
+    case 'damageDealtThisWay':
+      return scopeFact(scope, 'damageDealtThisWay');
     case 'destroyedThisWay': {
       const destroyed = scope.destroyedThisWay;
       if (destroyed === undefined)

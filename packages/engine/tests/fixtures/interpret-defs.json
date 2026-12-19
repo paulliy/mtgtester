@@ -5476,7 +5476,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Flying ETB haste",
+        "description": "Whenever a creature you control with flying enters, it gains haste until end of turn.",
         "effects": [
           {
             "keyword": "haste",
@@ -5485,6 +5485,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -5493,16 +5494,16 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
                   "keyword": "flying",
                   "kind": "hasKeyword"
                 },
                 {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }

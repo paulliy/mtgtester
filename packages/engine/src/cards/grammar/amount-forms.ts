@@ -106,6 +106,8 @@ export function rewriteEqualTo(s: string): { body: string; value: string } | nul
     [/^(.*\b(?:mill|mills)) cards equal to (.+)$/, (m) => `${m[1]} x cards`],
     [/^(.*\b(?:gain|gains|lose|loses)) life equal to (.+)$/, (m) => `${m[1]} x life`],
     [/^(.*\bdeals?) damage equal to (.+?) to (.+)$/, (m) => `${m[1]} x damage to ${m[3]}`],
+    // "deals damage to any target equal to the number of Swamps you control" (Corrupt).
+    [/^(.*\bdeals?) damage to (.+?) equal to (.+)$/, (m) => `${m[1]} x damage to ${m[2]}`],
     [/^(.*\bcreates?) a number of (.+?) equal to (.+)$/, (m) => `${m[1]} x ${m[2]}`],
     [
       /^(.*\bput) a number of (\S+) counters on (.+?) equal to (.+)$/,
@@ -118,7 +120,10 @@ export function rewriteEqualTo(s: string): { body: string; value: string } | nul
     // The value phrase is the last group of each form.
     const value = m[m.length - 1] as string;
     // "deals damage equal to V to T": V is group 2 and the target group 3.
-    return { body: body(m), value: re.source.includes('damage') ? (m[2] as string) : value };
+    return {
+      body: body(m),
+      value: re.source.includes('damage equal to') ? (m[2] as string) : value,
+    };
   }
   return null;
 }

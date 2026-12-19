@@ -26812,6 +26812,150 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "0bdddaf9-579a-4588-b5b3-faa189d4bdcc": {
+      "name": "Creeping Bloodsucker",
+      "oracleSha256": "d057c5a636f523ddf390782f5c95b8bdc49faede6e033a3d52a05b8862e4538c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, this creature deals 1 damage to each opponent. You gain life equal to the damage dealt this way.",
+          "implementation": [
+            "interpreter: upkeep you; eachOpponentDamage 1; gainLife damageDealtThisWay (noncombat damage this source dealt earlier in the resolution, after prevention, CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/creeping-bloodsucker.test.ts::creeping-bloodsucker-drains-each-opponent",
+            "cards/creeping-bloodsucker.test.ts::creeping-bloodsucker-not-on-opponents-upkeep",
+            "batch27.test.ts::batch27-corrupt-gains-only-damage-dealt"
+          ],
+          "viewerScenarioIds": [
+            "creeping-bloodsucker-drains-each-opponent",
+            "creeping-bloodsucker-not-on-opponents-upkeep"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "50d6fd91-23d3-4d32-804f-6233e4386904": {
+      "name": "Ouroboroid",
+      "oracleSha256": "91723a2e362c15bf12a37a3b34e156131ed3a6b10a9580b2829759a972b3f1d4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.",
+          "implementation": [
+            "interpreter: beginningOfCombat you; putCountersEach +1/+1 on creatures you control, count powerOfSource read once (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/ouroboroid.test.ts::ouroboroid-counters-equal-to-its-power",
+            "cards/ouroboroid.test.ts::ouroboroid-not-on-opponents-turn"
+          ],
+          "viewerScenarioIds": [
+            "ouroboroid-counters-equal-to-its-power",
+            "ouroboroid-not-on-opponents-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "922cf963-2b1b-43ad-819e-6e49133e6aae": {
+      "name": "Spiteful Visions",
+      "oracleSha256": "c90199a4a27151f7835b40871f615d2d9073ab5315abdc1def1a3fac5b81ff60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's draw step, that player draws an additional card.",
+          "implementation": [
+            "interpreter: drawStep each; drawTarget eventPlayer 1 (\"additional\" only sets it apart from the draw step's draw, CR 504.1)"
+          ],
+          "engineTestIds": [
+            "cards/spiteful-visions.test.ts::spiteful-visions-extra-draw",
+            "cards/spiteful-visions.test.ts::spiteful-visions-each-player"
+          ],
+          "viewerScenarioIds": ["spiteful-visions-extra-draw", "spiteful-visions-each-player"]
+        },
+        {
+          "oracleText": "Whenever a player draws a card, this enchantment deals 1 damage to that player.",
+          "implementation": [
+            "interpreter: drawsCard each; dealDamage 1 to eventPlayer (existing grammar)"
+          ],
+          "engineTestIds": [
+            "cards/spiteful-visions.test.ts::spiteful-visions-extra-draw",
+            "cards/spiteful-visions.test.ts::spiteful-visions-each-player"
+          ],
+          "viewerScenarioIds": ["spiteful-visions-extra-draw", "spiteful-visions-each-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d8ad23a1-0b43-48ea-9fbe-d89b29194509": {
+      "name": "Accursed Marauder",
+      "oracleSha256": "270479e15673d0bad201ee5138816522a6e7c4ad590e2c28a8ef8f6900de9c15",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, each player sacrifices a nontoken creature of their choice.",
+          "implementation": [
+            "interpreter: enters self; sacrificeEachPlayer filter nontoken creature (APNAP choices, simultaneous sacrifice, CR 101.4)"
+          ],
+          "engineTestIds": [
+            "cards/accursed-marauder.test.ts::accursed-marauder-each-player-sacrifices",
+            "cards/accursed-marauder.test.ts::accursed-marauder-tokens-are-safe"
+          ],
+          "viewerScenarioIds": [
+            "accursed-marauder-each-player-sacrifices",
+            "accursed-marauder-tokens-are-safe"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05608055-d97a-4c8f-833d-47b3dd1ea255": {
+      "name": "Perimeter Captain",
+      "oracleSha256": "2bf22dacd9b401b00b1a3e26a3b521c6366aae32a201f12693f7a1dc8465ae26",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["interpreter: defender (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control with defender blocks, you may gain 2 life.",
+          "implementation": [
+            "interpreter: blocks trigger, subject a creature you control with defender (keyword read as the event happens); optional gainLife 2"
+          ],
+          "engineTestIds": [
+            "cards/perimeter-captain.test.ts::perimeter-captain-defender-blocks",
+            "cards/perimeter-captain.test.ts::perimeter-captain-nondefender-blocks"
+          ],
+          "viewerScenarioIds": [
+            "perimeter-captain-defender-blocks",
+            "perimeter-captain-nondefender-blocks"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f4138e9-5471-467f-a15e-89e9e7929f0c": {
+      "name": "Elvish Pioneer",
+      "oracleSha256": "8648fe2a34f3c095f7a8a8697b2d9aa7992a8fbcba2e70c9a491d0829276ef7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped.",
+          "implementation": [
+            "interpreter: enters self; handToBattlefield filter basic land (Basic supertype, CR 205.4a), tapped, optional"
+          ],
+          "engineTestIds": [
+            "cards/elvish-pioneer.test.ts::elvish-pioneer-puts-basic-land",
+            "cards/elvish-pioneer.test.ts::elvish-pioneer-nonbasic-stays"
+          ],
+          "viewerScenarioIds": ["elvish-pioneer-puts-basic-land", "elvish-pioneer-nonbasic-stays"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

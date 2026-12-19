@@ -2034,46 +2034,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd26b27db-a567-4631-b4b6-7294222fbdd1',
-    name: 'Howling Mine',
-    handledLines: [
-      "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'drawStep',
-            player: 'each',
-            condition: {
-              kind: 'isUntapped',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-              player: 'eventPlayer',
-            },
-          ],
-          description:
-            "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '877a57421b878a5e5a767db1182681f535f1a666262764ea6d3759c5bdabeee8',
-    behaviorSha256: '2ea97d9c8b9f4c15c7fa1f3b6180fe4610af8bad346a43e6a5be9940f6cb8ed1',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7fffbe7f-ad78-4bb6-a611-c37e495c6ee0',
     name: 'Kappa Cannoneer',
     handledLines: [
@@ -4320,40 +4280,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '038c0165-32b6-4e81-8180-604b49905207',
-    name: "Black Sun's Zenith",
-    handledLines: ["Put X -1/-1 counters on each creature. Shuffle ~ into its owner's library."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'putCountersEach',
-            selector: {
-              kind: 'type',
-              value: 'Creature',
-            },
-            counter: '-1/-1',
-            count: {
-              kind: 'xValue',
-            },
-          },
-          {
-            op: 'resolvingSpellShuffleIntoLibrary',
-          },
-        ],
-        description:
-          "Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '3f38c50f1c279d52173657bfa1be56ef987edd3191c970eb8c5de8e794587428',
-    behaviorSha256: '3885b84a5dec98f2a73cebc2a79d75b90f47e48d1049b0acba992a973e6a123a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5c5b308c-07d5-422a-8b45-b8b19cb967ca',
     name: "Blacksmith's Skill",
     handledLines: [
@@ -4896,43 +4822,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'be74a4c1-d569-4203-b28a-3e2ac6a82990',
-    name: 'Dictate of Kruphix',
-    handledLines: [
-      "At the beginning of each player's draw step, that player draws an additional card.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'drawStep',
-            player: 'each',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-              player: 'eventPlayer',
-            },
-          ],
-          description:
-            "At the beginning of each player's draw step, that player draws an additional card.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'b9a5800c832ee6eab80c8fad0de2c87fa480c38f965e5c56d7aadb46490a56ce',
-    behaviorSha256: '33d89f9387bb8654c958e78f43c525ad603944433d348cd1a1f2c69fc5cb4142',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae',
     name: 'Eldrazi Monument',
     handledLines: [
@@ -5241,43 +5130,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '13ae1fd994c16a24d591aee2d8fa6dd999893dc64726156e93318da1708af283',
     behaviorSha256: '4ac2f9878bfd5a4c045835574effac46ef135dd227e9deca5bffad8f36ab6e36',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '7194a262-5e7a-4c12-b271-2bc5e0799477',
-    name: 'Font of Mythos',
-    handledLines: [
-      "At the beginning of each player's draw step, that player draws two additional cards.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'drawStep',
-            player: 'each',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 2,
-              },
-              player: 'eventPlayer',
-            },
-          ],
-          description:
-            "At the beginning of each player's draw step, that player draws two additional cards.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '6dbc4cb2359902f8d4eaf2c1cec904df2591146ca33c06cbd2f12929775e8d93',
-    behaviorSha256: '302c9be1e3d81a51b301fda836e50769229bc34725b4d38d9f632c08d6af497f',
     acceptedBy: 'main-thread',
   },
   {
@@ -5813,43 +5665,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '2661d831550d2c85d378f894eae3cf94b0b935c9bdaa088eaf6e422d738dc4db',
     behaviorSha256: 'd2cdcb3911749c8479185906da6f49c7c8debd366b2c885abcd44ec05b0cba1b',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '38cfe4a0-6ead-435b-9f86-928205c0a52c',
-    name: 'Kami of the Crescent Moon',
-    handledLines: [
-      "At the beginning of each player's draw step, that player draws an additional card.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'drawStep',
-            player: 'each',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-              player: 'eventPlayer',
-            },
-          ],
-          description:
-            "At the beginning of each player's draw step, that player draws an additional card.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'eb5ae10432154087ab8162b05c525c76bf60550ca875d36713acd1b6ec664787',
-    behaviorSha256: '7cdd30b2dd294ece2434256f71ef3ff5f53ad8e3d7c46d9a87c35c650e3295c9',
     acceptedBy: 'main-thread',
   },
   {
@@ -11767,44 +11582,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f19d06af-6caf-41d8-8d0a-d5d50bd67900',
-    name: 'Fanatic of Mogis',
-    handledLines: [
-      'When this creature enters, it deals damage to each opponent equal to your devotion to red.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachOpponentDamage',
-              amount: {
-                kind: 'devotionTo',
-                color: 'R',
-              },
-            },
-          ],
-          description:
-            'When this creature enters, it deals damage to each opponent equal to your devotion to red.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '09b865edd9d5141679f97652949ca3a1b733ffb2fcf3f6b56743e6c5ce1150ea',
-    behaviorSha256: '82b2ca79307a1c6dda87620766664ccd250f91426efd2f057c1106fff0101ae4',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ea55db87-a5c3-49f7-b968-77510cdeb469',
     name: 'Goblin Chirurgeon',
     handledLines: ['Sacrifice a Goblin: Regenerate target creature.'],
@@ -14832,53 +14609,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '3515d486bdb58729e21601947f5ebcb51e6e1e8f4d21b14081fae499772a4c6b',
     behaviorSha256: '8ace3bc64d2cddeb2ac118cdba4bf4971b4343a30ff47d3c9dea00bdf5295d46',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5944d5c7-65ab-425f-a453-ed5871ca3d73',
-    name: 'Goblin War Strike',
-    handledLines: [
-      '~ deals damage to target player or planeswalker equal to the number of Goblins you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'playerOrPlaneswalker',
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 0,
-            amount: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Goblin',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              scope: 'all',
-            },
-          },
-        ],
-        description:
-          'Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: 'f522a9a64cc30d7fc803d4e84563e576bec5317514790212fbcfbe3686607aa5',
-    behaviorSha256: 'e25fbce4ec275d16cc191caa4464a2a0989f5cd6843c8c4d83fad060f2f40e90',
     acceptedBy: 'main-thread',
   },
   {
@@ -18705,60 +18435,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '62b3bb30a5fe982a9c3faa025b17a4b22b24e3810013bbce7ec8e6847248c258',
     behaviorSha256: '6e257e4ce75e8eb11bef84fa80264c382a18bb7c79d70b45b7ea4c24e020f539',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '0cb76b04-d9c3-46fc-a3f2-5f0cb0d91761',
-    name: 'Honden of Infinite Rage',
-    handledLines: [
-      'At the beginning of your upkeep, ~ deals damage to any target equal to the number of Shrines you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'upkeep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'anyTarget',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Shrine',
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'At the beginning of your upkeep, Honden of Infinite Rage deals damage to any target equal to the number of Shrines you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '030b86adf97cdf04088d7427b52f033347ccc695967dbca7168f52c0c0c36937',
-    behaviorSha256: '94ea131dd165f9049bcbabcb78ac4df599a525fb75a65b50bf1f57b000858f71',
     acceptedBy: 'main-thread',
   },
   {
@@ -23316,42 +22992,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '032367fd-e869-463e-aa0f-65e3c6567e60',
-    name: 'Massive Raid',
-    handledLines: ['~ deals damage to any target equal to the number of creatures you control.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'anyTarget',
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 0,
-            amount: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'type',
-                value: 'Creature',
-              },
-              scope: 'you',
-            },
-          },
-        ],
-        description:
-          'Massive Raid deals damage to any target equal to the number of creatures you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '96ce8236b6aa0af21b15f2d3b6ed3dc6b366d09228a7876ef6dfe794d668fd7e',
-    behaviorSha256: '5e1f245fd9eb2acf86ebbcf2c53ed6ec9512dfdd022241f7e79c0bf491575e33',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fec6a4a7-4ded-4062-b99b-c1826dea7113',
     name: 'Meriadoc Brandybuck',
     handledLines: [
@@ -24240,78 +23880,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '0b438faee1d01c3ab582c8fa8fd9ddda99450a5da71d85a2375f596f5d8459a5',
     behaviorSha256: 'e3e785367839d729d9d18006d832b579ef33993cf222ae8ba0b7ab65ac312864',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'bd0e22d1-4789-406d-9293-3ade30365b32',
-    name: 'Strength Bobblehead',
-    handledLines: [
-      '{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'putCounters',
-                target: 0,
-                counter: '+1/+1',
-                count: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Bobblehead',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                },
-              },
-            ],
-            description:
-              '{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '3bcb2e85dc943188c931df13700bfb0ef3621e7c32b8bb54f444565bc93233fe',
-    behaviorSha256: '2af305db38d42333118e115b0dbf5e5dfa0ece9381c755c13b5a768664774acc',
     acceptedBy: 'main-thread',
   },
   {
@@ -26302,41 +25870,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'da1d1f64-e239-4b92-9eb9-fe9ea06aa18a',
-    name: 'Mire in Misery',
-    handledLines: ['Each opponent sacrifices a creature or enchantment of their choice.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'sacrificeOneEachOpponent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'type',
-                  value: 'Enchantment',
-                },
-              ],
-            },
-          },
-        ],
-        description: 'Each opponent sacrifices a creature or enchantment of their choice.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '9b5906f94fc11d9a78fa18da86c89f9fd43ad2000dc12b0017220e23c082766c',
-    behaviorSha256: '67cadebedc4ba6a660154991e401c6467be5b49202fc20196decb608a1ffb19f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0923ad85-2ea4-4463-8f71-b7d0a162b486',
     name: 'Mogg Salvage',
     handledLines: [
@@ -27172,71 +26705,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '010cdd1d3d7fa7985126816d55d5d0283b8020363ac39482c1ff05eef5874d11',
     behaviorSha256: '434d95210694632ee92c580a066c8e46ebf8dba74c8776ebe8273156ab98f275',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '987c1144-69f6-4441-b0a4-d23f931df81f',
-    name: 'Southern Air Temple',
-    handledLines: [
-      'When ~ enters, put X +1/+1 counters on each creature you control, where X is the number of Shrines you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              counter: '+1/+1',
-              count: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Shrine',
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'When ~ enters, put X +1/+1 counters on each creature you control, where X is the number of Shrines you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '270ea677e9119a1f20bfb036a9a56e620cf4f9f2bec2c006b6c3c2b041a73ee9',
-    behaviorSha256: '14049c9986e7957ad727d59284aa4472ca6913cfa03024cab7fbc0273b38582a',
     acceptedBy: 'main-thread',
   },
   {
@@ -28268,54 +27736,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '1a68fa324d3c458eb837d71958f1102758f43e4aa2bc8e71a9c84a13813b49e1',
     behaviorSha256: '4a852342cba00d6eb79e81a547c11e262d60817f37359f93ef967824b2b95278',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5e038a3a-fbab-46c2-8773-1327d953da16',
-    name: 'Windreader Sphinx',
-    handledLines: ['Whenever a creature with flying attacks, you may draw a card.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'hasKeyword',
-                    keyword: 'flying',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever a creature with flying attacks, you may draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'b343d8b991144e8e4a69c897f48d3268ebc597afe3cc2c7729773b98bc02eab1',
-    behaviorSha256: '524c4a8937f669b59058f4c3d60b174be75e6ac9a8e368db4e65787a42d36381',
     acceptedBy: 'main-thread',
   },
   {
@@ -35077,63 +34497,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'bf4268e6-170a-445b-b215-718f7494ae28',
-    name: 'Volley Veteran',
-    handledLines: [
-      'When this creature enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'opponent',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'subtype',
-                      value: 'Goblin',
-                    },
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-            },
-          ],
-          description:
-            'When this creature enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'f8b40c6f346fa873e8cc174aaa6228ab919ac610ce7fa1763b4d031b1063efa5',
-    behaviorSha256: '91a696e6535454726a9f77aaade1a88754f27ab4e69338e1de1580315723b3f3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f5677831-6ca9-4c7b-b02d-f44079c3f663',
     name: 'Voltaic Construct',
     handledLines: ['{2}: Untap target artifact creature.'],
@@ -36540,118 +35903,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f2c19fba-9b06-461f-bb5e-e827ba41204d',
-    name: 'Groundskeeper',
-    handledLines: ['{1}{G}: Return target basic land card from your graveyard to your hand.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'cardInGraveyard',
-                filter: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Land',
-                    },
-                    {
-                      kind: 'supertype',
-                      value: 'Basic',
-                    },
-                  ],
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'graveyardToHand',
-                target: 0,
-              },
-            ],
-            description: '{1}{G}: Return target basic land card from your graveyard to your hand.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: 'f8385574e5a39a93816e28fb1f96358c1afe1c96860ce283e6c4754c34262d44',
-    behaviorSha256: '0fadef7b223a5cdb572c64e91f9bee99219bff6b853023bd1d730f7499730ad4',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ae45b04e-c52d-45e1-a752-0b76f64d7c8d',
-    name: 'Hamletback Goliath',
-    handledLines: [
-      "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 'source',
-              counter: '+1/+1',
-              count: {
-                kind: 'powerOfTriggerObject',
-              },
-            },
-          ],
-          description:
-            "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '3ed8be67138319b5f570fb3eb93cf981cf2ca4549efcc0f3bbfd1b6909ee9c4d',
-    behaviorSha256: '581f20dc343f035d9fb3c00bae4b64e3413ba9709bfae60b5270bbe0db38134c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '395611fa-aec2-4c9e-92c3-70cf95cc00f4',
     name: 'Inquisition of Kozilek',
     handledLines: [
@@ -37492,44 +36743,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: '1ff9623b0ae9f158f63c995aec5fc0a36eb0b845715fbeec9d438684e81fe9c1',
     behaviorSha256: '785687edad3aa1ec334eb37d18f0371d004afe5f2f88bab8025b862d5c4c53e6',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b72efd67-a234-44af-8296-3e182292c7e6',
-    name: 'Outnumber',
-    handledLines: [
-      '~ deals damage to target creature equal to the number of creatures you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 0,
-            amount: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'type',
-                value: 'Creature',
-              },
-              scope: 'you',
-            },
-          },
-        ],
-        description:
-          'Outnumber deals damage to target creature equal to the number of creatures you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '176a02f57d8466fbdf40aefbb66b7b92d2911a3e2cee8406206d5dc56a8a9b52',
-    behaviorSha256: '8efdd8d688798180f0793fb2e5582bc3203cc020a2c703e0457af57cf80ae792',
     acceptedBy: 'main-thread',
   },
   {
@@ -41233,44 +40446,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '0ff97869-f27c-4379-92fd-605062aa5418',
-    name: 'Mob Justice',
-    handledLines: [
-      '~ deals damage to target player or planeswalker equal to the number of creatures you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'playerOrPlaneswalker',
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 0,
-            amount: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'type',
-                value: 'Creature',
-              },
-              scope: 'you',
-            },
-          },
-        ],
-        description:
-          'Mob Justice deals damage to target player or planeswalker equal to the number of creatures you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '83949ebafbc85ee7a0d1846b896682a25952d4c656d5800e3f54159af1eef765',
-    behaviorSha256: 'd1a496723b3212ea55421ba84ed72102ca2eefd943119ac5701be5f8007237f0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd071e2fc-3be8-4168-afa9-ba34edad18b9',
     name: 'Myr Propagator',
     handledLines: ["{3}, {T}: Create a token that's a copy of this creature."],
@@ -44919,43 +44094,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8a5e3c8e-8e22-49b9-8ee5-4a36361f0da6',
-    name: 'Nekusar, the Mindrazer',
-    handledLines: [
-      "At the beginning of each player's draw step, that player draws an additional card.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'drawStep',
-            player: 'each',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-              player: 'eventPlayer',
-            },
-          ],
-          description:
-            "At the beginning of each player's draw step, that player draws an additional card.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '2912bb5b860a937dacbd069c901985b4091fb0c1964125f6dec77b02d1f69126',
-    behaviorSha256: '759449adb12d565bcaf6b338eac47c9a7227b2c7a8c6e32ed8c83cfa68cf352e',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '517be4da-9aa0-4a83-a559-962df0450f2c',
     name: "Oblivion's Hunger",
     handledLines: [
@@ -48174,57 +47312,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '6343cf6f-b1e3-49ce-8933-8fe6c9dc83f3',
-    name: 'Kresh the Bloodbraided',
-    handledLines: [
-      "Whenever another creature dies, you may put X +1/+1 counters on ~, where X is that creature's power.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 'source',
-              counter: '+1/+1',
-              count: {
-                kind: 'powerOfTriggerObject',
-              },
-            },
-          ],
-          description:
-            "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '64e6065c681e8d5ac891ee41df206ed752a62ab62903e1efa2a1e48e02ff63e9',
-    behaviorSha256: 'f607335ebb1a4d63a2899e71dba890fea665bfdf22e50f9d6bedabc563b5fb2a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '88350861-244c-4634-9bc9-e9a79401bd02',
     name: 'Krosan Warchief',
     handledLines: ['{1}{G}: Regenerate target Beast.'],
@@ -49316,62 +48403,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'c1dc662a08fdb9c5c3da43c5c42292aae3e676bdcf5593c6a88a258f9c10c376',
     behaviorSha256: '384b0733837a57a547cb7100b0b6e10162f1f6725aab4aab1ac64b52875d4fa1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '52289774-d292-4028-91fb-8826fa004dc8',
-    name: 'Spawn of Thraxes',
-    handledLines: [
-      'When this creature enters, it deals damage to any target equal to the number of Mountains you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'anyTarget',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Mountain',
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'When this creature enters, it deals damage to any target equal to the number of Mountains you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'b7edb317c137d236a19f390cb60faa7c427ebf23a467c18d8312e1af8c0e8a48',
-    behaviorSha256: '591e393ad3f5bd1e5633ae4a8ddd8432993c5afe2cbdccb6ad6bc8f438219c68',
     acceptedBy: 'main-thread',
   },
   {

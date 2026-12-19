@@ -31,7 +31,9 @@ type Helpers = {
  * "you have hexproof", an impulse draw that lasts through your next turn, a bounce that draws if you
  * controlled the permanent, adding a counter then doubling, "unless you control a basic land",
  * cost reductions for graveyard casts and other players' turns, creatures damaging themselves, and
- * putting a land from your hand onto the battlefield tapped).
+ * putting a land from your hand onto the battlefield tapped, life equal to the damage dealt this
+ * way, X counters on each creature, an additional draw-step draw, a nontoken edict, a blocks
+ * trigger for creatures with defender, and a basic land card from your hand).
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -2594,6 +2596,109 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bauble'));
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Goblin')).toHaveCount(0);
+    },
+    'creeping-bloodsucker-drains-each-opponent': async (page) => {
+      await passUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      for (const seat of ['P2', 'P3', 'P4']) await expect(life(page, seat)).toHaveText('39');
+    },
+    'creeping-bloodsucker-not-on-opponents-upkeep': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'ouroboroid-counters-equal-to-its-power': async (page) => {
+      await passUntil(page, permanent(page, 'P1', 'Scenario Bear').locator('.counters'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('4/4');
+      await expect(permanent(page, 'P1', 'Ouroboroid').locator('.pt')).toHaveText('4/6');
+      await attack(page, [
+        ['Ouroboroid', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '32' }));
+      await expect(permanent(page, 'P3', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+    },
+    'ouroboroid-not-on-opponents-turn': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Ouroboroid').locator('.counters')).toHaveCount(0);
+    },
+    'spiteful-visions-extra-draw': async (page) => {
+      const done = life(page, 'P1').filter({ hasText: '38' });
+      const order = page.getByRole('button', { name: /draws an additional card/ }).first();
+      await passUntil(page, order.or(done));
+      if (await order.isVisible()) await order.click();
+      await passStackUntil(page, done);
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'spiteful-visions-each-player': async (page) => {
+      const done = life(page, 'P2').filter({ hasText: '38' });
+      const order = page.getByRole('button', { name: /draws an additional card/ }).first();
+      await passUntil(page, order.or(done));
+      if (await order.isVisible()) await order.click();
+      await passStackUntil(page, done);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'accursed-marauder-each-player-sacrifices': async (page) => {
+      await startCast(page, 'Accursed Marauder');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Accursed Marauder'));
+    },
+    'accursed-marauder-tokens-are-safe': async (page) => {
+      await startCast(page, 'Scenario Muster');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Soldier'));
+      await startCast(page, 'Accursed Marauder');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Accursed Marauder'));
+      await expect(permanent(page, 'P1', 'Soldier')).toHaveCount(1);
+    },
+    'perimeter-captain-defender-blocks': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Perimeter Captain' })
+        .getByRole('button', { name: /Scenario Ogre/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+    },
+    'perimeter-captain-nondefender-blocks': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Scenario Bear' })
+        .getByRole('button', { name: /Scenario Ogre/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'elvish-pioneer-puts-basic-land': async (page) => {
+      await startCast(page, 'Elvish Pioneer');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      // The choice is made on the hand card itself.
+      await passStackUntil(page, page.getByRole('button', { name: 'Put none of them' }));
+      await hand(page, 'Plains').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, tapBadge(page, 'P1', 'Plains'));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'elvish-pioneer-nonbasic-stays': async (page) => {
+      await startCast(page, 'Elvish Pioneer');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Elvish Pioneer'));
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Vault')).toHaveCount(1);
     },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');

@@ -162,9 +162,16 @@ describe('the sacrificed creature and bite damage', () => {
     expect(
       interpretCard(pinned('Jagged-Scar Archers')).activatedAbilities[0]?.ability.effects,
     ).toEqual([{ op: 'dealDamage', target: 0, amount: { kind: 'powerOfSource' } }]);
-    // "its toughness" after the sacrificed creature, and a "where X is" over two verbs, stay out.
+    // "its toughness" after the sacrificed creature stays out.
     expect(interpretCard(pinned('Momentous Fall')).modeled).toBe(false);
-    expect(interpretCard(pinned('Dina, Essence Brewer')).modeled).toBe(false);
+    // A "where X is" over two verbs binds X for both (Dina): life and counters each read the
+    // sacrificed creature's power.
+    expect(
+      interpretCard(pinned('Dina, Essence Brewer')).activatedAbilities[0]?.ability.effects,
+    ).toEqual([
+      { op: 'gainLife', amount: { kind: 'sacrificedPower' } },
+      { op: 'putCounters', target: 0, counter: '+1/+1', count: { kind: 'sacrificedPower' } },
+    ]);
   });
 
   it('sacrifice-cost-power-needs-one-sacrifice — only a cost that sacrifices exactly one permanent names "the sacrificed creature"', () => {

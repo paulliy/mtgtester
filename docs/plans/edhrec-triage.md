@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2181 | 9.94% |
-| line | 1709 | 9.26% |
-| subject | 1038 | 4.95% |
-| trigger event | 331 | 1.33% |
+| effect | 2168 | 9.88% |
+| line | 1731 | 9.41% |
+| subject | 1036 | 4.95% |
+| trigger event | 328 | 1.32% |
 | cost | 258 | 1.04% |
 | target | 141 | 0.61% |
-| amount | 123 | 0.53% |
+| amount | 120 | 0.46% |
 | condition | 100 | 0.44% |
-| card filter | 25 | 0.09% |
+| card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2181)
+## effect (2168)
 
 - 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 18 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1709)
+## line (1731)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,13 +55,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1038)
+## subject (1036)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
 - 15 × `target creature you control` (Sylvan Safekeeper, Zack Fair, Royal Treatment)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
-- 9 × `opponent` (Goblin Chainwhirler, Voldaren Epicure, Knight Paladin)
+- 10 × `opponent` (Fanatic of Mogis, Goblin Chainwhirler, Voldaren Epicure)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `this spacecraft` (Extinguisher Battleship, Larval Scoutlander, Sledge-Class Seedship)
 - 7 × `your commander` (Tome of Legends, Siege-Gang Lieutenant, Loyal Subordinate)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `basic land card` (Scampering Surveyor, Prishe's Wanderings, Open the Gates)
 - 5 × `target creature` (Basilisk Gate, Timberwatch Elf, Aspect of Hydra)
 
-## trigger event (331)
+## trigger event (328)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -127,12 +127,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
-## amount (123)
+## amount (120)
 
-- 19 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
+- 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
 - 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
-- 5 × `an additional` (Howling Mine, Dictate of Kruphix, Kami of the Crescent Moon)
 - 5 × `that creature's toughness` (Canopy Gargantuan, Dire Tactics, Sheltering Word)
 - 4 × `that much` (Screaming Nemesis, Foul-Tongue Shriek, Mogg Maniac)
 - 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
@@ -144,6 +143,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
+- 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 
 ## condition (100)
 
@@ -163,7 +163,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `you control a legendary creature` (The Shire)
 - 1 × `no mana was spent to cast it` (Vexing Bauble)
 
-## card filter (25)
+## card filter (24)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)

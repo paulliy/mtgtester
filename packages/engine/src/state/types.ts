@@ -1187,6 +1187,12 @@ export interface GameContext {
    * as one `dealsDamage` event per source when it closes (CR 603.2c).
    */
   damageDealtBatch?: Map<ObjectId, { permanent: EnginePermanent; amount: number }>;
+  /**
+   * Running total of noncombat damage actually dealt, per source card (after prevention and
+   * replacement). A resolving ability reads the change across its own instructions as "the damage
+   * dealt this way" (`damageDealtThisWay`, CR 608.2h).
+   */
+  noncombatDamageBySourceCard?: Map<string, number>;
   /** Set while an activation's costs are paid: the life paid as part of them (Verrak). */
   costLifePaid?: { amount: number };
   /** Copied from `GameConfig.strictInvariants`: rethrow invariant failures instead of halting. */

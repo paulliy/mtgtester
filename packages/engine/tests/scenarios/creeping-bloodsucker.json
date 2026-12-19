@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Creeping Bloodsucker",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "creeping-bloodsucker-drains-each-opponent",
+      "title": "Creeping Bloodsucker: 1 damage to each opponent at your upkeep, and you gain that much",
+      "clauses": [1],
+      "instructions": [
+        "From P4's turn, pass to your upkeep: Creeping Bloodsucker deals 1 damage to each opponent."
+      ],
+      "expectedOutcome": "Each opponent goes to 39 and you gain 3 (the damage dealt), to 43.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Creeping Bloodsucker"]
+        },
+        "P2": {},
+        "P3": {},
+        "P4": {}
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    },
+    {
+      "id": "creeping-bloodsucker-not-on-opponents-upkeep",
+      "title": "Creeping Bloodsucker: nothing on an opponent's upkeep",
+      "clauses": [1],
+      "instructions": ["Pass to P2's turn."],
+      "expectedOutcome": "No damage and no life gain: every life total stays 40.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Creeping Bloodsucker"]
+        },
+        "P2": {},
+        "P3": {},
+        "P4": {}
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

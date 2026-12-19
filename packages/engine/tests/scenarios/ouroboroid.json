@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "card": "Ouroboroid",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ouroboroid-counters-equal-to-its-power",
+      "title": "Ouroboroid: X +1/+1 counters on each creature you control, X its power",
+      "clauses": [1],
+      "instructions": [
+        "Ouroboroid already has a +1/+1 counter (power 2). Go to combat, then attack P2 with both creatures."
+      ],
+      "expectedOutcome": "Each creature you control gets two +1/+1 counters: Ouroboroid has 3, Scenario Bear has 2 (P3's Bear gets none). Both attack: P2 takes 4 + 4.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Ouroboroid",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Scenario Bear"
+          ]
+        },
+        "P2": {},
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ouroboroid",
+            "counter": "+1/+1",
+            "equals": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P3"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "ouroboroid-not-on-opponents-turn",
+      "title": "Ouroboroid: no counters at the beginning of an opponent's combat",
+      "clauses": [1],
+      "instructions": ["Pass through P2's combat."],
+      "expectedOutcome": "No counters are put on anything.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ouroboroid", "Scenario Bear"]
+        },
+        "P2": {}
+      },
+      "script": [],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ouroboroid",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -553,6 +553,11 @@ function* flushLifelinkBatch(
  */
 function noteNoncombatDamageDealt(ctx: GameContext, source: EffectSource, amount: number): void {
   if (amount <= 0) return;
+  ctx.noncombatDamageBySourceCard ??= new Map();
+  ctx.noncombatDamageBySourceCard.set(
+    source.cardId,
+    (ctx.noncombatDamageBySourceCard.get(source.cardId) ?? 0) + amount,
+  );
   const permanent = ctx.state.battlefield.find(
     (entry) =>
       entry.cardId === source.cardId && (source.id === undefined || entry.id === source.id),
@@ -2763,8 +2768,13 @@ function* executeAbilityEffects(
       (after !== undefined && SIMULTANEOUS_DAMAGE_OPS.has(after))
     );
   };
+  // "You gain life equal to the damage dealt this way" (Creeping Bloodsucker): the damage this
+  // ability's source actually dealt across the instructions already done (CR 608.2h).
+  const damageBefore = ctx.noncombatDamageBySourceCard?.get(source.cardId) ?? 0;
   for (const [index, listed] of listedEffects.entries()) {
     const effect = withTokenCharacteristicsFixed(ctx, listed, scope);
+    scope.damageDealtThisWay =
+      (ctx.noncombatDamageBySourceCard?.get(source.cardId) ?? 0) - damageBefore;
     if (batchesDamage(index)) {
       if (lifelinkBatch === undefined && ctx.lifelinkBatch === undefined) {
         lifelinkBatch = new Map();
@@ -4670,8 +4680,11 @@ function* executeAbilityEffects(
       case 'putCountersEach': {
         // Like the `…EachUntilEot` primitives, the affected set is fixed here at resolution
         // (CR 611.2c) — but counters are a permanent change, so nothing is recorded to undo.
+        // The count is read once (CR 608.2h): Ouroboroid's "X is this creature's power" does not
+        // grow as its own counters land.
+        const count = amountOf(effect.count);
         for (const perm of affectedBy(ctx, source, effect.selector)) {
-          yield* addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
+          yield* addCounters(ctx, source, perm, effect.counter, count);
         }
         break;
       }
@@ -5893,8 +5906,10 @@ function* executeAbilityEffects(
               (perm) =>
                 perm.controllerId === player.id &&
                 !selected.includes(perm) &&
-                (effect.filter === 'any' ||
-                  computeCharacteristics(ctx, perm).types.includes('Creature')),
+                (typeof effect.filter !== 'string'
+                  ? matchesSelector(ctx, perm, effect.filter, source)
+                  : effect.filter === 'any' ||
+                    computeCharacteristics(ctx, perm).types.includes('Creature')),
             );
             if (candidates.length === 0) break;
             // Owing at least as many as they have is no choice at all: all of them go.
@@ -5904,7 +5919,7 @@ function* executeAbilityEffects(
             }
             const chosen = yield* chooseCard(ctx, {
               player: player.id,
-              prompt: `${source.name}: choose a ${effect.filter === 'any' ? 'permanent' : 'creature'} to sacrifice (${i + 1} of ${effect.count})`,
+              prompt: `${source.name}: choose a ${effect.filter === 'creature' ? 'creature' : 'permanent'} to sacrifice (${i + 1} of ${effect.count})`,
               cards: candidates,
               type: 'sacrifice',
               verb: 'Sacrifice',

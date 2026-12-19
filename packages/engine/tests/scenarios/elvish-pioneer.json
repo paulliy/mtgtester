@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Elvish Pioneer",
+  "supportCards": [
+    {
+      "name": "Scenario Vault",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elvish-pioneer-puts-basic-land",
+      "title": "Elvish Pioneer: put a basic land card from your hand onto the battlefield tapped",
+      "clauses": [1],
+      "instructions": [
+        "Cast Elvish Pioneer and put the Plains from your hand onto the battlefield."
+      ],
+      "expectedOutcome": "The Plains enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Elvish Pioneer", "Plains"],
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Elvish Pioneer/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Plains",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elvish-pioneer-nonbasic-stays",
+      "title": "Elvish Pioneer: a nonbasic land card can't be put onto the battlefield",
+      "clauses": [1],
+      "instructions": ["Cast Elvish Pioneer with only Scenario Vault (a nonbasic land) in hand."],
+      "expectedOutcome": "Nothing is offered; Scenario Vault stays in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Elvish Pioneer", "Scenario Vault"],
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Elvish Pioneer/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Vault"]
+          }
+        }
+      ]
+    }
+  ]
+}
