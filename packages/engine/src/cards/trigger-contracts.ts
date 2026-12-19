@@ -198,7 +198,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             ? ['player', 'filter', 'cycled']
             : [
                 'player',
-                ...(head['when'] === 'playerDealtDamage' ? ['sourceController'] : []),
+                ...(head['when'] === 'playerDealtDamage' ? ['sourceController', 'noncombat'] : []),
                 ...(head['when'] === 'activatesAbility' ? ['lifePaid'] : []),
                 ...(head['when'] === 'losesLife' ? ['firstTimeEachTurn'] : []),
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
@@ -454,7 +454,10 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({ path: `${path}.cycled`, message: 'cycling-only discard is a flag' });
   } else if (
     !(
-      head['when'] === 'drawsCard' || head['when'] === 'gainsLife' || head['when'] === 'losesLife'
+      head['when'] === 'drawsCard' ||
+      head['when'] === 'gainsLife' ||
+      head['when'] === 'losesLife' ||
+      head['when'] === 'playerDealtDamage'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
             head['when'] === 'activatesAbility' ||
@@ -477,11 +480,17 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     ).includes(head['player'] as string)
   )
     issues.push({ path: `${path}.player`, message: 'trigger requires a supported player scope' });
-  if (head['sourceController'] !== undefined && head['sourceController'] !== 'opponent')
+  if (
+    head['sourceController'] !== undefined &&
+    head['sourceController'] !== 'opponent' &&
+    head['sourceController'] !== 'you'
+  )
     issues.push({
       path: `${path}.sourceController`,
-      message: 'source controller restriction must be opponent',
+      message: 'source controller restriction must be opponent or you',
     });
+  if (head['noncombat'] !== undefined && head['noncombat'] !== true)
+    issues.push({ path: `${path}.noncombat`, message: 'noncombat qualification requires true' });
   if (head['lifePaid'] !== undefined && head['lifePaid'] !== true)
     issues.push({ path: `${path}.lifePaid`, message: 'life paid qualification requires true' });
   if (head['condition'] !== undefined)

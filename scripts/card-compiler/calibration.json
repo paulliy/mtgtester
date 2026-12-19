@@ -138,67 +138,6 @@
       }
     },
     {
-      "id": "bloodforged-battle-axe",
-      "name": "Bloodforged Battle-Axe",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createTokenCopyOf",
-                "ref": "source",
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Whenever equipped creature deals combat damage to a player, create a token that's a copy of this Equipment."
-          }
-        ]
-      }
-    },
-    {
-      "id": "bloodforged-battle-axe~drop-effect-n",
-      "name": "Bloodforged Battle-Axe",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "Whenever equipped creature deals combat damage to a player, create a token that's a copy of this Equipment."
-          }
-        ]
-      }
-    },
-    {
       "id": "charmbreaker-devils",
       "name": "Charmbreaker Devils",
       "expected": "different",
@@ -320,22 +259,15 @@
       }
     },
     {
-      "id": "descend-upon-the-sinful~const-n-n",
+      "id": "descend-upon-the-sinful~drop-effect-n",
       "name": "Descend upon the Sinful",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility.effects[1].condition.right: const 4 - 1",
+      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: drop effect 0",
       "def": {
         "spellAbility": {
           "kind": "spell",
           "targets": [],
           "effects": [
-            {
-              "op": "exileEach",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
             {
               "op": "conditionalEffect",
               "condition": {
@@ -346,7 +278,7 @@
                 "cmp": ">=",
                 "right": {
                   "kind": "const",
-                  "n": 3
+                  "n": 4
                 }
               },
               "then": [
@@ -1352,7 +1284,7 @@
       "id": "scale-the-heights~const-n-n",
       "name": "Scale the Heights",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[1].amount: const 2 + 1",
+      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[1].amount: const 2 - 1",
       "def": {
         "spellAbility": {
           "kind": "spell",
@@ -1376,7 +1308,7 @@
               "op": "gainLife",
               "amount": {
                 "kind": "const",
-                "n": 3
+                "n": 1
               }
             },
             {
@@ -1476,7 +1408,7 @@
       "id": "the-gold-saucer~const-n-n",
       "name": "The Gold Saucer",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].onWin[0].count: const 1 - 1",
+      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].onWin[0].count: const 1 + 1",
       "def": {
         "activatedAbilities": [
           {
@@ -1511,7 +1443,7 @@
                       "op": "createToken",
                       "count": {
                         "kind": "const",
-                        "n": 0
+                        "n": 2
                       },
                       "spec": {
                         "name": "Treasure",
@@ -1650,7 +1582,7 @@
       "id": "bramble-wurm~const-n-n",
       "name": "Bramble Wurm",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].amount: const 5 + 1",
+      "origin": "broken variant of the trial 02 audit's correct patch: activatedAbilities[0].ability.effects[0].amount: const 5 - 1",
       "def": {
         "activatedAbilities": [
           {
@@ -1683,7 +1615,7 @@
                   "op": "gainLife",
                   "amount": {
                     "kind": "const",
-                    "n": 6
+                    "n": 4
                   }
                 }
               ],

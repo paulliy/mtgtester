@@ -533,6 +533,7 @@ const shapes = {
     castFrom: leaf,
     player: leaf,
     sourceController: leaf,
+    noncombat: leaf,
     attacker: leaf,
     attacking: { object: { who: leaf, planeswalkers: leaf, planeswalkersOnly: leaf } },
     perDefender: leaf,

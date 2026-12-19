@@ -55,9 +55,7 @@ export function registerNECRON_DYNASTIESOverrides(): void {
 
   // Anrakyr the Traveller: restored in coverage PR02 (see necron-dynasties-remaining.ts).
 
-  unimplemented('aef874fa-93c0-4f86-8b0d-dc24ec51467d', 'Beacon of Unrest', [
-    "Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle ~ into its owner's library.",
-  ]);
+  // Beacon of Unrest: restored in coverage batch 35 (see necron-dynasties-remaining.ts).
 
   // Catalog audit necron-main-batch-1: extra chosen-color mana is claimed later; this def omits it.
   unsupportedCard(

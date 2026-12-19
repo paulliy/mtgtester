@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "card": "Niv-Mizzet, Visionary",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "niv-mizzet-visionary-shock-opponent-draws",
+      "title": "Niv-Mizzet, Visionary: a spell's noncombat damage to an opponent draws that many",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Shock targeting P2."],
+      "expectedOutcome": "Scenario Shock deals 2 damage to P2, so you draw the top two cards: Scenario Bear and Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Niv-Mizzet, Visionary", "Mountain"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre", "Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"],
+            "lacks": ["Scenario Goblin"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "niv-mizzet-visionary-damage-to-creature-no-draw",
+      "title": "Niv-Mizzet, Visionary: damage to a creature draws nothing",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Shock targeting P2's Scenario Ogre."],
+      "expectedOutcome": "The damage went to a creature, not an opponent, so you draw nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Niv-Mizzet, Visionary", "Mountain"],
+          "libraryTop": ["Scenario Bear", "Scenario Goblin"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "niv-mizzet-visionary-combat-damage-no-draw",
+      "title": "Niv-Mizzet, Visionary: its own combat damage draws nothing",
+      "clauses": [3],
+      "instructions": ["Attack P2 with Niv-Mizzet, Visionary."],
+      "expectedOutcome": "P2 takes 5 combat damage (35), but combat damage isn't noncombat damage, so you draw nothing.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Niv-Mizzet, Visionary"],
+          "libraryTop": ["Scenario Bear", "Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

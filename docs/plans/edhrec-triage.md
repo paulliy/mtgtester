@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2131 | 9.71% |
-| line | 1800 | 9.82% |
-| subject | 1005 | 4.63% |
-| trigger event | 310 | 1.24% |
+| effect | 2116 | 9.63% |
+| line | 1821 | 9.93% |
+| subject | 1002 | 4.63% |
+| trigger event | 307 | 1.23% |
 | cost | 259 | 1.04% |
-| target | 144 | 0.61% |
+| target | 143 | 0.61% |
 | condition | 120 | 0.60% |
-| amount | 114 | 0.45% |
+| amount | 115 | 0.45% |
 | card filter | 23 | 0.08% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2131)
+## effect (2116)
 
 - 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
@@ -28,16 +28,16 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Dragonhawk, Fate's Tempest)
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
-- 8 × `create a token that's a copy of this creature` (Homunculus Horde, Giant Adephage, Polyraptor)
 - 8 × `populate` (Nesting Dovehawk, Determined Iteration, Growing Ranks)
 - 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
-- 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 7 × `return this card from your graveyard to your hand` (Squee, Goblin Nabob, Dogged Detective, Crown of Skemfar)
 - 6 × `earthbend n` (Haru, Hidden Talent, Earthbending Lesson, The Boulder, Ready to Rumble)
+- 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
+- 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 
-## line (1800)
+## line (1821)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1005)
+## subject (1002)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## trigger event (310)
+## trigger event (307)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `put a +n/+n counter on this creature` (Devoted Druid, Wall of Roots)
 - 2 × `{m}, mill a card` (Millikin, Deranged Assistant)
 
-## target (144)
+## target (143)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
@@ -145,9 +145,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 
-## amount (114)
+## amount (115)
 
-- 20 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
+- 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
 - 5 × `that creature's toughness` (Canopy Gargantuan, Dire Tactics, Sheltering Word)
 - 4 × `that many` (Tolarian Winds, Hex Magic, Illuminate History)

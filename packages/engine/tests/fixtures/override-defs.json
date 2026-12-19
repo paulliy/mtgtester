@@ -1150,39 +1150,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "03e59169-d8f8-40da-b5f7-645d16365e7b",
-    "name": "Vat Emergence",
-    "handledLines": [
-      "Put target creature card from a graveyard onto the battlefield under your control. Proliferate."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put target creature card from a graveyard onto the battlefield under your control. Proliferate.",
-        "effects": [
-          {
-            "op": "graveyardToBattlefield",
-            "target": 0
-          },
-          {
-            "op": "proliferate"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "graveyardOwnerScope": "any",
-            "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "04046ae4-5c51-434b-930c-f3b1d348bf4b",
     "name": "Rootborn Defenses",
     "handledLines": [
@@ -14958,7 +14925,6 @@
     "oracleId": "33fa949c-f29e-4a98-9381-ecfa9e5c3f6d",
     "name": "Council of Reeds",
     "handledLines": [
-      "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a token that's a copy of ~.",
       "The \"legend rule\" doesn't apply to creatures you control."
     ],
     "def": {
@@ -22177,52 +22143,6 @@
     }
   },
   {
-    "oracleId": "4f02aa99-481c-4089-8f7c-cfe7eaa7dda0",
-    "name": "Improvised Arsenal",
-    "handledLines": [
-      "{4}{R}: Create a token that's a copy of this Equipment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{R}: Create a token that's a copy of this Equipment.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4f1b68d7-7d16-4bb1-af5f-f1708b23ca73",
     "name": "Celestial Armor",
     "handledLines": [
@@ -23942,75 +23862,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5546d127-a961-4e33-bbc9-06ee14b0cb04",
-    "name": "Mishra's Self-Replicator",
-    "handledLines": [
-      "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 1
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createTokenCopyOf",
-                  "ref": "source"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Saga"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5548ff43-e5f6-4a63-8562-a2b1de06d6f5",
     "name": "Riveteers Overlook",
     "handledLines": [
@@ -24449,56 +24300,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5632c2df-71e6-41b7-b8f5-c683812cc0e2",
-    "name": "Pack Rat",
-    "handledLines": [
-      "{2}{B}, Discard a card: Create a token that's a copy of this creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}, Discard a card: Create a token that's a copy of this creature.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 1,
-              "kind": "discardCard"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -38708,40 +38509,6 @@
     }
   },
   {
-    "oracleId": "8e1d261d-b8d3-4fb1-922d-47789854b5b3",
-    "name": "Giant Adephage",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8e22495d-a921-4c91-ada3-79098851e5d4",
     "name": "Deathleaper, Terror Weapon",
     "handledLines": [
@@ -46618,43 +46385,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "a9ff368b-5208-4ada-bb99-eccbf8eaea28",
-    "name": "Debtors' Knell",
-    "handledLines": [
-      "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.",
-          "effects": [
-            {
-              "op": "graveyardToBattlefield",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "type",
-                "value": "Creature"
-              },
-              "graveyardOwnerScope": "any",
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "aa00ae0b-7c0f-427e-8102-ce0e2a6af5df",
     "name": "Orzhov Basilica",
     "handledLines": [],
@@ -48013,46 +47743,6 @@
     }
   },
   {
-    "oracleId": "aef874fa-93c0-4f86-8b0d-dc24ec51467d",
-    "name": "Beacon of Unrest",
-    "handledLines": [
-      "Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle ~ into its owner's library."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "op": "graveyardToBattlefield",
-            "target": 0
-          },
-          {
-            "op": "resolvingSpellShuffleIntoLibrary"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "graveyardOwnerScope": "any",
-            "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "af18e496-fef9-4869-867b-bdac653cafd0",
     "name": "Shepherd of Rot",
     "handledLines": [
@@ -49373,39 +49063,6 @@
               "kind": "self"
             },
             "when": "dealtDamage"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "b3c69bf4-880f-4198-a67c-87d23d9c3d41",
-    "name": "Homunculus Horde",
-    "handledLines": [
-      "Whenever you draw your second card each turn, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you draw your second card each turn, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "ordinalThisTurn": 2,
-            "player": "you",
-            "when": "drawsCard"
           }
         }
       ]
@@ -57661,55 +57318,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d071e2fc-3be8-4168-afa9-ba34edad18b9",
-    "name": "Myr Propagator",
-    "handledLines": [
-      "{3}, {T}: Create a token that's a copy of this creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Create a token that's a copy of this creature.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d0732ebf-91ad-4e3c-a09a-f410d20587fc",
     "name": "Ragged Playmate",
     "handledLines": [
@@ -58920,65 +58528,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d41f0357-f1d6-45cc-b8ea-4efa41da1448",
-    "name": "Teneb, the Harvester",
-    "handledLines": [
-      "Whenever ~ deals combat damage to a player, you may pay {2}{B}. If you do, put target creature card from a graveyard onto the battlefield under your control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever ~ deals combat damage to a player, you may pay {2}{B}. If you do, put target creature card from a graveyard onto the battlefield under your control.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 1,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 2
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "op": "graveyardToBattlefield",
-                  "target": 0
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "type",
-                "value": "Creature"
-              },
-              "graveyardOwnerScope": "any",
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
         }
       ]
     },
@@ -64142,40 +63691,6 @@
           },
           "kind": "costReduction",
           "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e47e3a40-f51f-41ed-8e7c-06200a2abc22",
-    "name": "Polyraptor",
-    "handledLines": [
-      "Whenever this creature is dealt damage, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
         }
       ]
     },
@@ -78994,46 +78509,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-beacon-of-unrest",
-    "name": "Beacon of Unrest",
-    "handledLines": [
-      "Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle ~ into its owner's library."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "op": "graveyardToBattlefield",
-            "target": 0
-          },
-          {
-            "op": "resolvingSpellShuffleIntoLibrary"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "graveyardOwnerScope": "any",
-            "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "oracle-bedlam",
     "name": "Bedlam",
     "handledLines": [
@@ -86037,7 +85512,6 @@
     "oracleId": "oracle-council-of-reeds",
     "name": "Council of Reeds",
     "handledLines": [
-      "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a token that's a copy of ~.",
       "The \"legend rule\" doesn't apply to creatures you control."
     ],
     "def": {
@@ -88414,43 +87888,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-debtors-knell",
-    "name": "Debtors' Knell",
-    "handledLines": [
-      "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.",
-          "effects": [
-            {
-              "op": "graveyardToBattlefield",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "type",
-                "value": "Creature"
-              },
-              "graveyardOwnerScope": "any",
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -98965,40 +98402,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-giant-adephage",
-    "name": "Giant Adephage",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-gift-of-estates",
     "name": "Gift of Estates",
     "handledLines": [
@@ -103500,39 +102903,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-homunculus-horde",
-    "name": "Homunculus Horde",
-    "handledLines": [
-      "Whenever you draw your second card each turn, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you draw your second card each turn, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "ordinalThisTurn": 2,
-            "player": "you",
-            "when": "drawsCard"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-honor-worn-shaku",
     "name": "Honor-Worn Shaku",
     "handledLines": [
@@ -104811,52 +104181,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-improvised-arsenal",
-    "name": "Improvised Arsenal",
-    "handledLines": [
-      "{4}{R}: Create a token that's a copy of this Equipment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{R}: Create a token that's a copy of this Equipment.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-in-garruk-s-wake",
@@ -113564,75 +112888,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-mishra-s-self-replicator",
-    "name": "Mishra's Self-Replicator",
-    "handledLines": [
-      "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 1
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createTokenCopyOf",
-                  "ref": "source"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Saga"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-mister-fantastic",
     "name": "Mister Fantastic",
     "handledLines": [
@@ -115330,55 +114585,6 @@
                 },
                 "colorless": 0,
                 "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-myr-propagator",
-    "name": "Myr Propagator",
-    "handledLines": [
-      "{3}, {T}: Create a token that's a copy of this creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Create a token that's a copy of this creature.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
               },
               "kind": "mana"
             },
@@ -119097,56 +118303,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-pack-rat",
-    "name": "Pack Rat",
-    "handledLines": [
-      "{2}{B}, Discard a card: Create a token that's a copy of this creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}, Discard a card: Create a token that's a copy of this creature.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 1,
-              "kind": "discardCard"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-pain-101",
     "name": "Pain 101",
     "handledLines": [
@@ -120533,40 +119689,6 @@
           },
           "counter": "plan",
           "threshold": 4
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-polyraptor",
-    "name": "Polyraptor",
-    "handledLines": [
-      "Whenever this creature is dealt damage, create a token that's a copy of this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, create a token that's a copy of this creature.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
         }
       ]
     },
@@ -134955,65 +134077,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-teneb-the-harvester",
-    "name": "Teneb, the Harvester",
-    "handledLines": [
-      "Whenever ~ deals combat damage to a player, you may pay {2}{B}. If you do, put target creature card from a graveyard onto the battlefield under your control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever ~ deals combat damage to a player, you may pay {2}{B}. If you do, put target creature card from a graveyard onto the battlefield under your control.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 1,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 2
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "op": "graveyardToBattlefield",
-                  "target": 0
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "type",
-                "value": "Creature"
-              },
-              "graveyardOwnerScope": "any",
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-tenuous-truce",
     "name": "Tenuous Truce",
     "handledLines": [
@@ -142134,39 +141197,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-vat-emergence",
-    "name": "Vat Emergence",
-    "handledLines": [
-      "Put target creature card from a graveyard onto the battlefield under your control. Proliferate."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put target creature card from a graveyard onto the battlefield under your control. Proliferate.",
-        "effects": [
-          {
-            "op": "graveyardToBattlefield",
-            "target": 0
-          },
-          {
-            "op": "proliferate"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "graveyardOwnerScope": "any",
-            "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-velomachus-lorehold",

@@ -550,10 +550,7 @@ export function registerPr10TokenCopyOverrides(): void {
   replaceCard(
     '33fa949c-f29e-4a98-9381-ecfa9e5c3f6d',
     'Council of Reeds',
-    [
-      'The "legend rule" doesn\'t apply to creatures you control.',
-      "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a token that's a copy of ~.",
-    ],
+    ['The "legend rule" doesn\'t apply to creatures you control.'],
     {
       ruleStatics: [{ kind: 'legendRuleDoesntApply', filter: ofType('Creature') }],
       triggers: [

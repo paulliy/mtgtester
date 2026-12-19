@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Dowsing Dagger // Lost Vale",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dowsing-dagger-transforms",
+      "title": "Dowsing Dagger: combat damage to a player lets you transform it",
+      "clauses": [3, 4],
+      "instructions": [
+        "Equip Dowsing Dagger to Scenario Bear, attack P2, and transform Dowsing Dagger."
+      ],
+      "expectedOutcome": "Scenario Bear (4/3 equipped) deals 4 to P2 (36); Dowsing Dagger transforms into Lost Vale.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dowsing Dagger // Lost Vale", "Scenario Bear", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "event": {
+            "type": "transform",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "dowsing-dagger-blocked-no-transform",
+      "title": "Dowsing Dagger: blocked, it doesn't transform",
+      "clauses": [3, 4],
+      "instructions": [
+        "Equip Dowsing Dagger to Scenario Bear, attack P2; P2 blocks with Scenario Ogre."
+      ],
+      "expectedOutcome": "No combat damage reaches a player, so Dowsing Dagger doesn't transform.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dowsing Dagger // Lost Vale", "Scenario Bear", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "transform",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

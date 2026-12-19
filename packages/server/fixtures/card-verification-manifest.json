@@ -27838,6 +27838,242 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "4a9ae0d9-5ee7-4289-9333-ef0bcc3079ca": {
+      "name": "Stormsplitter",
+      "oracleSha256": "19f4900e26193ec42462069d10dc4d14a78e16e010e26e1137bf12ead609b5e3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: haste (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast an instant or sorcery spell, create a token that's a copy of this creature. Exile that token at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: castsSpell (instant or sorcery) trigger; createTokenCopyOf ref source (last known copiable values once it has left, CR 608.2h, 707.2), then exileCreatedTokensAtNextEndStep for the copy this resolution created"
+          ],
+          "engineTestIds": [
+            "cards/stormsplitter.test.ts::stormsplitter-sorcery-makes-copy",
+            "cards/stormsplitter.test.ts::stormsplitter-copy-exiled-at-end-step",
+            "cards/stormsplitter.test.ts::stormsplitter-creature-spell-no-copy",
+            "batch35.test.ts::batch35-refusals"
+          ],
+          "viewerScenarioIds": [
+            "stormsplitter-sorcery-makes-copy",
+            "stormsplitter-copy-exiled-at-end-step",
+            "stormsplitter-creature-spell-no-copy"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d9f1dc61-831e-4244-a2da-aa9da6fd5b50": {
+      "name": "Niv-Mizzet, Visionary",
+      "oracleSha256": "7100d2c07a2eefd42c230b777de785fbad66b054fad07a138953f7bcfd9ca158",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You have no maximum hand size.",
+          "implementation": ["interpreter: no maximum hand size (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.",
+          "implementation": [
+            "interpreter: playerDealtDamage trigger with player opponent, sourceController you, noncombat (CR 120.2b); draw that many = damageDealt"
+          ],
+          "engineTestIds": [
+            "cards/niv-mizzet-visionary.test.ts::niv-mizzet-visionary-shock-opponent-draws",
+            "cards/niv-mizzet-visionary.test.ts::niv-mizzet-visionary-damage-to-creature-no-draw",
+            "cards/niv-mizzet-visionary.test.ts::niv-mizzet-visionary-combat-damage-no-draw",
+            "batch35.test.ts::batch35-ir",
+            "batch35.test.ts::batch35-refusals"
+          ],
+          "viewerScenarioIds": [
+            "niv-mizzet-visionary-shock-opponent-draws",
+            "niv-mizzet-visionary-damage-to-creature-no-draw",
+            "niv-mizzet-visionary-combat-damage-no-draw"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ccab4509-f189-4610-9597-547e7f6b0775": {
+      "name": "Sword of Sinew and Steel",
+      "oracleSha256": "3d5e9eed3a6e9cd457d359d71467543f72caf138991a7a01b38070b2f244cc94",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +2/+2 and has protection from black and from red.",
+          "implementation": [
+            "interpreter: equipped creature anthem and protection from black and from red (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player, destroy up to one target planeswalker and up to one target artifact.",
+          "implementation": [
+            "interpreter: dealsCombatDamageToPlayer trigger on the attached creature; two count slots of 0..1 (planeswalker, artifact) announced together, each destroyEachChosen"
+          ],
+          "engineTestIds": [
+            "cards/sword-of-sinew-and-steel.test.ts::sword-of-sinew-and-steel-destroys-both",
+            "cards/sword-of-sinew-and-steel.test.ts::sword-of-sinew-and-steel-up-to-one-none"
+          ],
+          "viewerScenarioIds": [
+            "sword-of-sinew-and-steel-destroys-both",
+            "sword-of-sinew-and-steel-up-to-one-none"
+          ]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2} (existing grammar)"],
+          "engineTestIds": [
+            "cards/sword-of-sinew-and-steel.test.ts::sword-of-sinew-and-steel-destroys-both"
+          ],
+          "viewerScenarioIds": ["sword-of-sinew-and-steel-destroys-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "31be715f-9ad3-435c-9e52-e108fe96b969": {
+      "name": "Worldslayer",
+      "oracleSha256": "3b8dfa12b34c390226e6a82ecede0a5b806cd313c6f5db2fec98adbc059c104d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player, destroy all permanents other than this Equipment.",
+          "implementation": [
+            "interpreter: dealsCombatDamageToPlayer trigger on the attached creature; destroyEach with selector other (every permanent but the Equipment itself)"
+          ],
+          "engineTestIds": [
+            "cards/worldslayer.test.ts::worldslayer-destroys-everything-else",
+            "cards/worldslayer.test.ts::worldslayer-blocked-destroys-nothing",
+            "batch35.test.ts::batch35-ir"
+          ],
+          "viewerScenarioIds": [
+            "worldslayer-destroys-everything-else",
+            "worldslayer-blocked-destroys-nothing"
+          ]
+        },
+        {
+          "oracleText": "Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip {5} (existing grammar)"],
+          "engineTestIds": ["cards/worldslayer.test.ts::worldslayer-destroys-everything-else"],
+          "viewerScenarioIds": ["worldslayer-destroys-everything-else"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "df34a6ad-ae1c-4470-8c9e-49815bba1973": {
+      "name": "Dowsing Dagger // Lost Vale",
+      "oracleSha256": "9c45fdcaf306ac31e078df27e513c1ddb6e62ccc9c8395ac4b604e66c34876ae",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.",
+          "implementation": [
+            "interpreter: enters trigger; target opponent creates two 0/2 Plant tokens with defender (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Equipped creature gets +2/+1.",
+          "implementation": ["interpreter: equipped creature gets +2/+1 (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player, you may transform this Equipment.",
+          "implementation": [
+            "interpreter: optional dealsCombatDamageToPlayer trigger on the attached creature; transformSelf (\"transform this Equipment\")"
+          ],
+          "engineTestIds": [
+            "cards/dowsing-dagger.test.ts::dowsing-dagger-transforms",
+            "cards/dowsing-dagger.test.ts::dowsing-dagger-blocked-no-transform"
+          ],
+          "viewerScenarioIds": ["dowsing-dagger-transforms", "dowsing-dagger-blocked-no-transform"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2} (existing grammar)"],
+          "engineTestIds": ["cards/dowsing-dagger.test.ts::dowsing-dagger-transforms"],
+          "viewerScenarioIds": ["dowsing-dagger-transforms"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "01c8a554-45a6-46ca-b40a-af0fd4529e40": {
+      "name": "Sword of Light and Shadow",
+      "oracleSha256": "c53fb4257f1cbc702d3c4a7785e76cc95e3bd22e685b4f6582b9c9d21c75f449",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +2/+2 and has protection from white and from black.",
+          "implementation": [
+            "interpreter: equipped creature anthem and protection from white and from black (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player, you gain 3 life and you may return up to one target creature card from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: dealsCombatDamageToPlayer trigger on the attached creature; gainLife 3 and graveyardToHandEachChosen over one 0..1 creature-card slot (\"you may\" changes no outcome on an up-to-one slot)"
+          ],
+          "engineTestIds": [
+            "cards/sword-of-light-and-shadow.test.ts::sword-of-light-and-shadow-life-and-return",
+            "cards/sword-of-light-and-shadow.test.ts::sword-of-light-and-shadow-life-only",
+            "batch35.test.ts::batch35-ir"
+          ],
+          "viewerScenarioIds": [
+            "sword-of-light-and-shadow-life-and-return",
+            "sword-of-light-and-shadow-life-only"
+          ]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2} (existing grammar)"],
+          "engineTestIds": [
+            "cards/sword-of-light-and-shadow.test.ts::sword-of-light-and-shadow-life-and-return"
+          ],
+          "viewerScenarioIds": ["sword-of-light-and-shadow-life-and-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fae36da0-bf9c-484f-b2fe-dd8ab2effc5c": {
+      "name": "Virtue of Persistence // Locthwain Scorn",
+      "oracleSha256": "dc6cfba66c09b4e0d09c4563e91dd1bfaf657bfcc2891260c9723c7ea068fb18",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.",
+          "implementation": [
+            "interpreter: upkeep trigger; graveyardToBattlefield from any graveyard (graveyardOwnerScope any) under the ability controller"
+          ],
+          "engineTestIds": [
+            "cards/virtue-of-persistence.test.ts::virtue-of-persistence-reanimates-opponents-creature",
+            "cards/virtue-of-persistence.test.ts::virtue-of-persistence-no-creature-card"
+          ],
+          "viewerScenarioIds": [
+            "virtue-of-persistence-reanimates-opponents-creature",
+            "virtue-of-persistence-no-creature-card"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

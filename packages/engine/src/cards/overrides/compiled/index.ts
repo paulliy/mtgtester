@@ -5033,44 +5033,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b3c69bf4-880f-4198-a67c-87d23d9c3d41',
-    name: 'Homunculus Horde',
-    handledLines: [
-      "Whenever you draw your second card each turn, create a token that's a copy of this creature.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'drawsCard',
-            player: 'you',
-            ordinalThisTurn: 2,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createTokenCopyOf',
-              ref: 'source',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "Whenever you draw your second card each turn, create a token that's a copy of this creature.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '95890a52b31a3558ed8085e444d01c77cb77f522d387e9787cdecf540f8ad216',
-    behaviorSha256: '543ea1a2bd7c4498f328f0a75c15bd299542c5dadc9d35155a4341aa8e7865cd',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a6899b94-427d-4851-a474-4087e0a0918a',
     name: "In Garruk's Wake",
     handledLines: [
@@ -7918,45 +7880,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '8904cdcdab3c0792761daddf74ef97fd3e0f32c559b4a3c786f4e9cdc12fdf88',
     behaviorSha256: 'aed298b5d9807959e3901d0dec9703f8226844f580f1cdfdc04ce01d6ab0fbe6',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8e1d261d-b8d3-4fb1-922d-47789854b5b3',
-    name: 'Giant Adephage',
-    handledLines: [
-      "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createTokenCopyOf',
-              ref: 'source',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'e456b418cf0f932b7ccd30a05557be7fa41aa39f531e8ef5d030b6c12a6f4952',
-    behaviorSha256: '46c9f850f0fe4b5e7d7c8dc4a50df587d7e32e93e3e920d98043b8239b3f522e',
     acceptedBy: 'main-thread',
   },
   {
@@ -11543,58 +11466,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5632c2df-71e6-41b7-b8f5-c683812cc0e2',
-    name: 'Pack Rat',
-    handledLines: ["{2}{B}, Discard a card: Create a token that's a copy of this creature."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'discardCard',
-              count: 1,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'createTokenCopyOf',
-                ref: 'source',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description: "{2}{B}, Discard a card: Create a token that's a copy of this creature.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '6a91dab3a3fc7b86449c322e7a604f17db261ed356bbae1a422236995e9b3149',
-    behaviorSha256: '4a5974763850966bf7ddb2df3ee41631c1f3130fdbfe1384e77b8bf6ae273839',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ce6b6869-e4d7-4156-b66d-57fc224e4b20',
     name: "Palani's Hatcher",
     handledLines: [
@@ -11665,45 +11536,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: '52df3b697109f7965e07f8f0dbb71c1cb27f4ccdad8c843a2bb7e405dcabdf65',
     behaviorSha256: '9fb6d11bd7f36274b54b01b7e9a4cd90b4178e9791c63619fdddc2e572b629ad',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e47e3a40-f51f-41ed-8e7c-06200a2abc22',
-    name: 'Polyraptor',
-    handledLines: [
-      "Whenever this creature is dealt damage, create a token that's a copy of this creature.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealtDamage',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createTokenCopyOf',
-              ref: 'source',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "Whenever this creature is dealt damage, create a token that's a copy of this creature.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '1e68ab2d2e830cee1bd678f98ea815d49fae053d9c089479d64ffd6cf2dc58d9',
-    behaviorSha256: 'aec235bcbdb533c858da7ccc9797f23807607c964e1310159724738f2b5d976e',
     acceptedBy: 'main-thread',
   },
   {
@@ -19294,44 +19126,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '90036a2e5c41824b513405c2376dc11227c8bde9221b6f0e0776e83eb20d1c3f',
     behaviorSha256: 'a22c0335261634a9e121ca9dd199a4ff128827634d6d5b88700db337afc72741',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '03e59169-d8f8-40da-b5f7-645d16365e7b',
-    name: 'Vat Emergence',
-    handledLines: [
-      'Put target creature card from a graveyard onto the battlefield under your control. Proliferate.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'cardInGraveyard',
-            filter: {
-              kind: 'type',
-              value: 'Creature',
-            },
-            graveyardOwnerScope: 'any',
-          },
-        ],
-        effects: [
-          {
-            op: 'graveyardToBattlefield',
-            target: 0,
-          },
-          {
-            op: 'proliferate',
-          },
-        ],
-        description:
-          'Put target creature card from a graveyard onto the battlefield under your control. Proliferate.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'b5403c565979f10cffcebdf2758bf124421800451897a5c2435ed117f12d5b54',
-    behaviorSha256: '92fa2c3d8fc92b1d12f1e1502d5a41223163973edb44c9e61ce47b4003a2f143',
     acceptedBy: 'main-thread',
   },
   {
@@ -30567,48 +30361,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a9ff368b-5208-4ada-bb99-eccbf8eaea28',
-    name: "Debtors' Knell",
-    handledLines: [
-      'At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'upkeep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'cardInGraveyard',
-              graveyardOwnerScope: 'any',
-              filter: {
-                kind: 'type',
-                value: 'Creature',
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'graveyardToBattlefield',
-              target: 0,
-            },
-          ],
-          description:
-            'At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'e880d85ebba7ee5e095aa02e3e0101b1d0bc767c90b0ccdc1ad6021037d07dce',
-    behaviorSha256: '40f5c38388c919b93dafc6b566a7b4f5284e84738ad9473ea4987397bf5c04c5',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '162bcc9d-6edf-4b3b-83e6-2c933e2a5967',
     name: 'Demonic Gifts',
     handledLines: [
@@ -31241,54 +30993,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: '09cea8ffab1e63cfef0fe3b356e99a2f9b18524ff63bd9abfd9eb5136d66d068',
     behaviorSha256: 'd2613e96cb3b00cbbcc728ea37fee950bde9417699155e183918f9f8fd8461a7',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4f02aa99-481c-4089-8f7c-cfe7eaa7dda0',
-    name: 'Improvised Arsenal',
-    handledLines: ["{4}{R}: Create a token that's a copy of this Equipment."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'createTokenCopyOf',
-                ref: 'source',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description: "{4}{R}: Create a token that's a copy of this Equipment.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'd231fad95df55632ad09c29b2074a33d01232e9b6e2e24fcb57ecbcb0f4e632b',
-    behaviorSha256: '761c4a1a00a314b5cf949b9f868e5e9c0734f8b0ce4eb510b5c7264a8d2a79ec',
     acceptedBy: 'main-thread',
   },
   {
@@ -35922,70 +35626,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd41f0357-f1d6-45cc-b8ea-4efa41da1448',
-    name: 'Teneb, the Harvester',
-    handledLines: [
-      'Whenever ~ deals combat damage to a player, you may pay {2}{B}. If you do, put target creature card from a graveyard onto the battlefield under your control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'cardInGraveyard',
-              filter: {
-                kind: 'type',
-                value: 'Creature',
-              },
-              graveyardOwnerScope: 'any',
-            },
-          ],
-          effects: [
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'mayPayMana',
-                cost: {
-                  generic: 2,
-                  colored: {
-                    W: 0,
-                    U: 0,
-                    B: 1,
-                    R: 0,
-                    G: 0,
-                  },
-                  colorless: 0,
-                },
-              },
-              then: [
-                {
-                  op: 'graveyardToBattlefield',
-                  target: 0,
-                },
-              ],
-              else: [],
-            },
-          ],
-          description:
-            'Whenever ~ deals combat damage to a player, you may pay {2}{B}. If you do, put target creature card from a graveyard onto the battlefield under your control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '171c85a2d0f4a987299c0aed7c03904b2af6064a4051a77c4c67f4e0da81f08b',
-    behaviorSha256: 'd7b9fd30cc8d9d1624894d9a8bff39293932e24c3dafddd1c5a57c3d516e4125',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '69b409b3-fa16-4c79-8b46-215a7036ed46',
     name: 'The Tabernacle at Pendrell Vale',
     handledLines: [
@@ -38525,57 +38165,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '4e9b91f484133c463b39c5cc6b44f96652d7c64da36805311ed59fc450fdd595',
     behaviorSha256: '970c3fdeb6de456a20d00655b39d51529b61af4e96e67103f97cb7abdf238b6e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd071e2fc-3be8-4168-afa9-ba34edad18b9',
-    name: 'Myr Propagator',
-    handledLines: ["{3}, {T}: Create a token that's a copy of this creature."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'createTokenCopyOf',
-                ref: 'source',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description: "{3}, {T}: Create a token that's a copy of this creature.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'ef6e8a1aaafff40b4ac24b0f6a9116306f3c7e39be4f1e1364d23f0888a5e2ee',
-    behaviorSha256: 'dea4eef267b1d4ad8dd55b4e823f66994dcf93b929c968f7e1862ec3059f3d25',
     acceptedBy: 'main-thread',
   },
   {
@@ -45485,80 +45074,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'c6871cacef7328b92d161f4af53aac4beb7646f0a04454661a3cdc1920e33db6',
     behaviorSha256: '286bf0e30d5f88b3cf05f027a0307d13b581d1a86b7abb0742b6a69925ab46e9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5546d127-a961-4e33-bbc9-06ee14b0cb04',
-    name: "Mishra's Self-Replicator",
-    handledLines: [
-      "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'supertype',
-                  value: 'Legendary',
-                },
-                {
-                  kind: 'subtype',
-                  value: 'Saga',
-                },
-              ],
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'mayPayMana',
-                cost: {
-                  generic: 1,
-                  colored: {
-                    W: 0,
-                    U: 0,
-                    B: 0,
-                    R: 0,
-                    G: 0,
-                  },
-                  colorless: 0,
-                },
-              },
-              then: [
-                {
-                  op: 'createTokenCopyOf',
-                  ref: 'source',
-                  count: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-              ],
-              else: [],
-            },
-          ],
-          description:
-            "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's a copy of this creature.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '91f56ae372ceed3668d49f4fd0f6f22323d0910ed13e90e1e8f7695e606abdd7',
-    behaviorSha256: 'd317c9f1fb3a6b35030cf22dfab5a40ff5c478c91c2231ca2bad14b7d2efe79e',
     acceptedBy: 'main-thread',
   },
   {
