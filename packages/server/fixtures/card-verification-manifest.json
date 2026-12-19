@@ -27610,6 +27610,130 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "9307f7e9-bcd9-41f9-88f8-0fb9700a6b12": {
+      "name": "Raffine, Scheming Seer",
+      "oracleSha256": "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, ward {1}",
+          "implementation": ["interpreter: flying, ward {1} (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)",
+          "implementation": [
+            "interpreter: \"whenever you attack\" trigger; connive with a target attacking creature and count X bound to the number of attacking creatures (CR 701.50a, e)"
+          ],
+          "engineTestIds": [
+            "cards/raffine-scheming-seer.test.ts::raffine-scheming-seer-connives-x-nonland",
+            "cards/raffine-scheming-seer.test.ts::raffine-scheming-seer-connives-lands-no-counters",
+            "batch33.test.ts::batch33-refusals"
+          ],
+          "viewerScenarioIds": [
+            "raffine-scheming-seer-connives-x-nonland",
+            "raffine-scheming-seer-connives-lands-no-counters"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "41087db6-34c4-4e2b-9f54-5e4488ca9c0b": {
+      "name": "Blood Seeker",
+      "oracleSha256": "bb2f08e47165fc508f73d49f6e8afeb48a5014d7e66123765f8f431443e63bd9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature an opponent controls enters, you may have that player lose 1 life.",
+          "implementation": [
+            "interpreter: enters trigger for a creature an opponent controls; \"you may have that player lose 1 life\" as an optional loseLife on the event player"
+          ],
+          "engineTestIds": [
+            "cards/blood-seeker.test.ts::blood-seeker-opponent-creature-enters",
+            "cards/blood-seeker.test.ts::blood-seeker-own-creature-no-trigger"
+          ],
+          "viewerScenarioIds": [
+            "blood-seeker-opponent-creature-enters",
+            "blood-seeker-own-creature-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fc7b46af-6c07-455a-99c7-f1bccaa2a5f4": {
+      "name": "Kederekt Parasite",
+      "oracleSha256": "c01b642314e8047561b0cccd57e93be4b8bf24e4e7be405ceaf94c94ead97c0b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.",
+          "implementation": [
+            "interpreter: opponent draws trigger with the intervening if \"you control a red permanent\" (a singular colored permanent); optional 1 damage to the event player"
+          ],
+          "engineTestIds": [
+            "cards/kederekt-parasite.test.ts::kederekt-parasite-red-permanent-pings",
+            "cards/kederekt-parasite.test.ts::kederekt-parasite-no-red-permanent"
+          ],
+          "viewerScenarioIds": [
+            "kederekt-parasite-red-permanent-pings",
+            "kederekt-parasite-no-red-permanent"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a867be6f-46ce-4a12-a827-9429bd94243f": {
+      "name": "Exsanguinator Cavalry",
+      "oracleSha256": "cd004e9f2d0b6f29a3ec1b2fb63baf679fa5ec9e562933a9346184de0f213418",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace, lifelink",
+          "implementation": ["interpreter: menace, lifelink (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a Knight you control deals combat damage to a player, put a +1/+1 counter on that creature and create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+          "implementation": [
+            "interpreter: dealsCombatDamageToPlayer trigger for a Knight you control; putCounters on the trigger object (\"that creature\"); create a Blood token"
+          ],
+          "engineTestIds": [
+            "cards/exsanguinator-cavalry.test.ts::exsanguinator-cavalry-knight-damage-counter",
+            "cards/exsanguinator-cavalry.test.ts::exsanguinator-cavalry-non-knight-no-counter",
+            "batch33.test.ts::batch33-refusals"
+          ],
+          "viewerScenarioIds": [
+            "exsanguinator-cavalry-knight-damage-counter",
+            "exsanguinator-cavalry-non-knight-no-counter"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e8148616-9f0b-4d4e-8d6d-18251a84e5e8": {
+      "name": "Foundry Street Denizen",
+      "oracleSha256": "408781ea4ef46bf7080fcd21679a691b224957334ea5b3ddbcc84764eaa86240",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn.",
+          "implementation": [
+            "interpreter: enters trigger with a colored subject (\"another red creature you control\"); self +1/+0 until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/foundry-street-denizen.test.ts::foundry-street-denizen-red-creature-enters",
+            "cards/foundry-street-denizen.test.ts::foundry-street-denizen-green-creature-no-pump"
+          ],
+          "viewerScenarioIds": [
+            "foundry-street-denizen-red-creature-enters",
+            "foundry-street-denizen-green-creature-no-pump"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -7986,8 +7986,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "claude-opus-main-thread"
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads singular color/supertype permanent subjects (batch 33)."
       }
     },
     {

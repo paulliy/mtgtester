@@ -142,52 +142,6 @@ const BATCH_API_01: readonly CompiledCard[] = [
     acceptedBy: 'claude-opus-main-thread',
   },
   {
-    oracleId: 'ac6c5852-71c7-4f19-8c87-ccb345052862',
-    name: 'Distant Melody',
-    handledLines: [
-      'Choose a creature type. Draw a card for each permanent you control of that type.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'chooseCreatureTypeThen',
-            then: [
-              {
-                op: 'draw',
-                count: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'chosenSubtype',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                },
-              },
-            ],
-          },
-        ],
-        description:
-          'Choose a creature type. Draw a card for each permanent you control of that type.',
-      },
-    },
-    source: 'compiler-api@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-api-01',
-    patchSha256: '8e7a7fb2454a1c17afc564e366bb3a39112b695ef4347d5b9969711981f9cf6c',
-    behaviorSha256: '3c738b17cc48b805a1fcb13fd987002d1af05ac1b934c8442ff561ff2e1db426',
-    acceptedBy: 'claude-opus-main-thread',
-  },
-  {
     oracleId: '8eb7c0a5-6190-40de-b473-2d1daa3bbe28',
     name: 'Dualcaster Mage',
     handledLines: [
@@ -722,81 +676,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: '74f9501f8fe663f24fa88fa6e9eedb6eec8b6fd46dfb43c5373e447c3b5ebd3b',
     behaviorSha256: 'b3d63b28510418070aa614d43f2a97fff8ee1982a4586f280a850cef7b595341',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '388168b3-ec68-4af2-b88c-6a5ec88c15f6',
-    name: 'Ayara, First of Locthwain',
-    handledLines: [
-      'Whenever ~ or another black creature you control enters, each opponent loses 1 life and you gain 1 life.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'allOf',
-                        of: [
-                          {
-                            kind: 'type',
-                            value: 'Creature',
-                          },
-                          {
-                            kind: 'color',
-                            value: 'B',
-                          },
-                        ],
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachOpponentLosesLife',
-              amount: 1,
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever Ayara or another black creature you control enters, each opponent loses 1 life and you gain 1 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '118478cc6bb215c974bf0c4f78849e36e0eb4f1aa0fdde039c35fcaa0589bf42',
-    behaviorSha256: '8e3816c8066d20c84e2ede8a884403389118f1a24d73e8fd6a48ba71e9d745ff',
     acceptedBy: 'main-thread',
   },
   {
@@ -8275,52 +8154,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c27e2d6f-498c-42d8-aa1a-ac6402bf3f9a',
-    name: 'Gold-Forged Thopteryx',
-    handledLines: ['Each legendary permanent you control has ward {2}.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'supertype',
-                value: 'Legendary',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addWard: {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'cf213541505601c085e931caf4c18d1dead89296fcc40f0a09a386c9aa460a57',
-    behaviorSha256: '92c182ed6232035928e3dd896facbea779ab163c9bb6991b046439ba8f6922ed',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '79e69a91-d580-47fb-be76-1e32c50d2fa0',
     name: 'Great Divide Guide',
     handledLines: ['Each land and Ally you control has "{T}: Add one mana of any color."'],
@@ -8494,67 +8327,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '62fff9da3023e84efa4053373f6e09c96a6707f76727b78c7b7a3b74c26d3c0a',
     behaviorSha256: '40d2d98849c17094c7fb53eb12b01cfc225e804bfbde3cb28a9b388dc288120d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a5da5ad6-4ed2-4041-a983-76a8c87fa109',
-    name: 'Ivy Lane Denizen',
-    handledLines: [
-      'Whenever another green creature you control enters, put a +1/+1 counter on target creature.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'color',
-                    value: 'G',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 0,
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever another green creature you control enters, put a +1/+1 counter on target creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '89d8c8ff75a03d16b2fb1d4b3b7018d33011aae5898f59f4def2f53699529fb9',
-    behaviorSha256: 'f91c5cc80b6c51c5d721f39c897c6cf70896ded6db642262ff2ecbb8ba507463',
     acceptedBy: 'main-thread',
   },
   {
@@ -9694,55 +9466,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '4c2ceef412c0fe70ba938c81f26a5755d3446b699f6836d42aa5d545ea166f89',
     behaviorSha256: 'ac56c455680458b4310067386e2b7638503be776003884c46799b67987b99b9f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5ab5eefd-47bf-4cdf-bc29-b517e4f6adc0',
-    name: 'Sylvan Anthem',
-    handledLines: ['Whenever a green creature you control enters, scry 1.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'color',
-                    value: 'G',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'scry',
-              count: 1,
-            },
-          ],
-          description: 'Whenever a green creature you control enters, scry 1.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'd568f9a903601a9d260bc734320285756ca4650f975fba931f852e6313a94033',
-    behaviorSha256: '31b023aa5ae7e81e04fa9eea76d560a047829766cf8107f4941a4aae3a8c96c1',
     acceptedBy: 'main-thread',
   },
   {
@@ -11171,59 +10894,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: '72b2bd54e8cb4f6d22eab35574093c94af977aca727369e2cb2a8de6d0f27599',
     behaviorSha256: 'c8f9412ac656c7292a6831d87e78a211db0f02110975bc401bd8948335ec5675',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1e0cdff3-3ec5-41fc-8053-f072bae156b3',
-    name: 'Good-Fortune Unicorn',
-    handledLines: [
-      'Whenever another creature you control enters, put a +1/+1 counter on that creature.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 'triggerObject',
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever another creature you control enters, put a +1/+1 counter on that creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '14e0df539d3893e39b7740ef5ac1b01ce97412dea4cc53450b0f434f1f09f43b',
-    behaviorSha256: '672deda2fc50fc027198ddc712243d410ac800cb0ad600991e823c2f4b8d4667',
     acceptedBy: 'main-thread',
   },
   {
@@ -25012,58 +24682,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'dbc56f3b-83b3-41c8-a8ae-d3774fe6ee01',
-    name: 'Linden, the Steadfast Queen',
-    handledLines: ['Whenever a white creature you control attacks, you gain 1 life.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'color',
-                    value: 'W',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever a white creature you control attacks, you gain 1 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'd738618d85d6f9a14503f87a215f1b2f45d3f00c3456a444e81e93c36d887efb',
-    behaviorSha256: '7712b8ef054c503ee46adf45e75e5868fca40a70bd996a3ffd6a28275ee15600',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ac50ef98-1791-4dd4-9c1f-8cea7db7ade5',
     name: 'Maelstrom Archangel',
     handledLines: [
@@ -25415,38 +25033,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '03fafc97a253fc36d5585bc3e2854b23618ef730667e023017098899659a05d2',
     behaviorSha256: '2d8cf46e0c7bcb95b677a8ffa32a446ed01aa397b142e5c0e454de73c4a482e4',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3afe4852-d506-45d7-8a19-ddcbc3dd90d4',
-    name: 'Oakhame Adversary',
-    handledLines: ['This spell costs {2} less to cast if an opponent controls a green permanent.'],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'const',
-            n: 2,
-          },
-          selfOnly: true,
-          condition: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'color',
-              value: 'G',
-            },
-            scope: 'opponents',
-            cmp: '>=',
-            n: 1,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '6aa7003812be7354d37ef73026ee7d953fc55a228000c65eef5293376fb92c71',
-    behaviorSha256: '9c85298413e5cb050cd6f4da440596700252ee3b86dd91393393337728b5d404',
     acceptedBy: 'main-thread',
   },
   {
@@ -36084,63 +35670,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '39bb051f-1ca7-4d9b-b33b-7f559f816e3e',
-    name: 'Serra Redeemer',
-    handledLines: [
-      'Whenever another creature you control with power 2 or less enters, put two +1/+1 counters on that creature.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'powerAtMost',
-                    n: 2,
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 'triggerObject',
-              counter: '+1/+1',
-              count: 2,
-            },
-          ],
-          description:
-            'Whenever another creature you control with power 2 or less enters, put two +1/+1 counters on that creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '79ab847445d5d3e15be596f18b4d3962fe0e2a147e615394fc992879a34b36ab',
-    behaviorSha256: '13dba736245ed5306f765594860e87130c978d0258dd16bb7332dd8d483588ba',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '6cac6f76-f3c6-4b00-a468-166b07853401',
     name: 'Shifting Ceratops',
     handledLines: ['{G}: ~ gains your choice of reach, trample, or haste until end of turn.'],
@@ -36873,68 +36402,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: '8adf7201c41a55bb091ba7e36f287a0c7fdd5715b8b18ab1ac9639a1b3083e7e',
     behaviorSha256: 'a58513281ecdc2b3d7379d1a8ab3873a50de4b248bb85acf715534150f143ee8',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '6557813b-4ee7-4881-a37c-10c8ea097360',
-    name: 'Wartime Protestors',
-    handledLines: [
-      'Whenever another Ally you control enters, put a +1/+1 counter on that creature and it gains haste until end of turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Ally',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 'triggerObject',
-              counter: '+1/+1',
-              count: 1,
-            },
-            {
-              op: 'grantKeywordUntilEot',
-              target: 'triggerObject',
-              keyword: 'haste',
-            },
-          ],
-          description:
-            'Whenever another Ally you control enters, put a +1/+1 counter on that creature and it gains haste until end of turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '8733fa67d44680050704938fffbebc9a23827bface312273f7fed7c3229cb7c4',
-    behaviorSha256: 'ecfcd012bbe258565880c1ee82907441a39db24e4790efd762fd552b2358d5e6',
     acceptedBy: 'main-thread',
   },
   {

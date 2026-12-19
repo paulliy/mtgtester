@@ -3052,5 +3052,86 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(0);
     },
+    'raffine-scheming-seer-connives-x-nonland': async (page) => {
+      await attack(page, [
+        ['Raffine, Scheming Seer', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      // Raffine's trigger targets an attacking creature: Scenario Bear, picked on the board.
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await passStackUntil(page, bear.and(page.locator('.targetable')));
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const study = cardChoice(page, 'Scenario Study', 'Discard');
+      await passStackUntil(page, study.first());
+      await study.first().click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await expect(bear.locator('.pt')).toHaveText('4/4');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(2);
+    },
+    'raffine-scheming-seer-connives-lands-no-counters': async (page) => {
+      await attack(page, [
+        ['Raffine, Scheming Seer', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await passStackUntil(page, bear.and(page.locator('.targetable')));
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const island = cardChoice(page, 'Island', 'Discard');
+      await passStackUntil(page, island.first());
+      await island.first().click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(bear.locator('.pt')).toHaveText('2/2');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(2);
+    },
+    'blood-seeker-opponent-creature-enters': async (page) => {
+      await decide(page, 'Yes');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'blood-seeker-own-creature-no-trigger': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'kederekt-parasite-red-permanent-pings': async (page) => {
+      await castAtSeat(page, 'Scenario Gift', 'P2');
+      await decide(page, 'Yes');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+    },
+    'kederekt-parasite-no-red-permanent': async (page) => {
+      await castAtSeat(page, 'Scenario Gift', 'P2');
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'exsanguinator-cavalry-knight-damage-counter': async (page) => {
+      await attack(page, [['Scenario Knight', 'P2']]);
+      const knight = permanent(page, 'P1', 'Scenario Knight');
+      await passUntil(page, knight.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(permanent(page, 'P1', 'Blood')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Exsanguinator Cavalry').locator('.pt')).toHaveText('2/3');
+    },
+    'exsanguinator-cavalry-non-knight-no-counter': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('2/2');
+      await expect(permanent(page, 'P1', 'Blood')).toHaveCount(0);
+    },
+    'foundry-street-denizen-red-creature-enters': async (page) => {
+      await cast(page, 'Scenario Ogre', /Scenario Ogre[^]*resolves/);
+      const denizen = permanent(page, 'P1', 'Foundry Street Denizen');
+      await passStackUntil(page, denizen.locator('.pt').filter({ hasText: '2/1' }));
+    },
+    'foundry-street-denizen-green-creature-no-pump': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Foundry Street Denizen').locator('.pt')).toHaveText(
+        '1/1',
+      );
+    },
   };
 }

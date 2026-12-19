@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Blood Seeker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blood-seeker-opponent-creature-enters",
+      "title": "Blood Seeker: an opponent's creature entering may cost that player 1 life",
+      "clauses": [1],
+      "instructions": ["On P2's turn, P2 casts Scenario Bear. Have P2 lose 1 life."],
+      "expectedOutcome": "P2 loses 1 life (39).",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Blood Seeker"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "blood-seeker-own-creature-no-trigger",
+      "title": "Blood Seeker: your own creature entering does nothing",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear yourself."],
+      "expectedOutcome": "Nobody loses life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Blood Seeker", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "card": "Raffine, Scheming Seer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "raffine-scheming-seer-connives-x-nonland",
+      "title": "Raffine: target attacking creature connives X, X = attacking creatures",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Raffine and Scenario Bear. Raffine's trigger targets Scenario Bear, which connives 2: draw two Scenario Studies, then discard both."
+      ],
+      "expectedOutcome": "You draw 2 and discard 2 nonland cards, so Scenario Bear gets two +1/+1 counters and deals 4; P2 takes 5 (35 life).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Raffine, Scheming Seer", "Scenario Bear"],
+          "libraryTop": ["Scenario Study", "Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Raffine, Scheming Seer",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Scenario Study"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Study"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "raffine-scheming-seer-connives-lands-no-counters",
+      "title": "Raffine: discarding lands puts no counters",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Raffine and Scenario Bear. Scenario Bear connives 2, drawing and discarding two Islands."
+      ],
+      "expectedOutcome": "Both discards are lands, so Scenario Bear stays 2/2; P2 takes 3 (37 life).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Raffine, Scheming Seer", "Scenario Bear"],
+          "libraryTop": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Raffine, Scheming Seer",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

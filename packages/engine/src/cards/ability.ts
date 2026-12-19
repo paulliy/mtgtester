@@ -1413,8 +1413,12 @@ export type Effect =
   /**
    * "This creature connives" (CR 701.50): draw a card, then discard a card; a nonland discard
    * puts a +1/+1 counter on the source, if it is still the same object on the battlefield.
+   * `target` names another conniving permanent ("target creature you control connives",
+   * Scorpion, Seething Striker), whose controller draws and discards; `count` is connive N
+   * (CR 701.50d: draw N, discard N, one counter per nonland card discarded; N of 0 does nothing,
+   * CR 701.50e).
    */
-  | { op: 'connive' }
+  | { op: 'connive'; target?: EffectRef; count?: Value }
   /** Put a chosen number of cards from hand on top of the library, optionally ordering them. */
   | { op: 'putFromHandOnLibraryTop'; count: Value; anyOrder: boolean }
   /**

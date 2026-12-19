@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Kederekt Parasite",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gift",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Target player draws a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kederekt-parasite-red-permanent-pings",
+      "title": "Kederekt Parasite: with a red permanent, an opponent's draw may cost them 1",
+      "clauses": [1],
+      "instructions": [
+        "Control Scenario Ogre (red). Cast Scenario Gift so P2 draws a card, and have Kederekt Parasite deal 1 damage to P2."
+      ],
+      "expectedOutcome": "P2 takes 1 damage (39).",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Gift"],
+          "battlefield": ["Kederekt Parasite", "Scenario Ogre", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gift/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "kederekt-parasite-no-red-permanent",
+      "title": "Kederekt Parasite: without another red permanent nothing happens",
+      "clauses": [1],
+      "instructions": [
+        "Control only Scenario Bear (green) besides Kederekt Parasite (black). Cast Scenario Gift so P2 draws a card."
+      ],
+      "expectedOutcome": "The intervening if fails: P2 stays at 40.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Gift"],
+          "battlefield": ["Kederekt Parasite", "Scenario Bear", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gift/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
