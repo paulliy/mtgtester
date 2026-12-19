@@ -162,6 +162,47 @@ describe('batch 37', () => {
     expect(treasures(ctx)).toHaveLength(0);
   });
 
+  it('veteran-soldier-tokens-can-be-blocked — each opponent a Soldier attacks may block it, even one nobody declared an attack on', () => {
+    const ctx = pod('soldier-blocks');
+    spawn(ctx, 'P1', pinned('Veteran Soldier'));
+    const commander = spawn(ctx, 'P1', general, { isCommander: true });
+    const wall = spawn(
+      ctx,
+      'P3',
+      oracle({ name: 'Lab Wall', typeLine: 'Creature — Wall', power: '0', toughness: '4' }),
+    );
+    let declared = false;
+    const blockersAsked: string[] = [];
+    pump(
+      runCombatPhase(ctx),
+      (decision) => {
+        if (decision.decisionType === 'declareAttackers') {
+          if (declared) return declareNoAttacks(decision);
+          declared = true;
+          return declareAttacks(decision, (id) => (id === commander.id ? 'P2' : null));
+        }
+        if (decision.decisionType === 'declareBlockers') {
+          blockersAsked.push(decision.player);
+          const soldierAtP3 = ctx.state.battlefield.find(
+            (perm) => perm.name === 'Soldier' && perm.attacking === 'P3',
+          );
+          return declareBlocks(decision, (id) =>
+            id === wall.id && soldierAtP3 !== undefined ? soldierAtP3.id : null,
+          );
+        }
+        return pick(decision, /Pass|does not|Decline|No/);
+      },
+      { strict: true },
+    );
+    expect(ctx.state.battlefield.filter((perm) => perm.name === 'Soldier')).toHaveLength(3);
+    // Only P3 has a creature to block with, and it is asked although only P2 was attacked.
+    expect(blockersAsked).toEqual(['P3']);
+    // P3's Wall blocked the Soldier attacking P3, so only P2 and P4 took a point.
+    expect(playerById(ctx, 'P2').life).toBe(36);
+    expect(playerById(ctx, 'P3').life).toBe(40);
+    expect(playerById(ctx, 'P4').life).toBe(39);
+  });
+
   it('guild-artisan-non-commander-no-treasures — a creature that isn’t your commander doesn’t have it', () => {
     const ctx = pod('artisan-plain');
     spawn(ctx, 'P1', pinned('Guild Artisan'));

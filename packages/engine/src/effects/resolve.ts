@@ -8251,6 +8251,13 @@ function* executeAbilityEffects(
               token.attacking = attackChoice.defenderId;
               token.attackingPlaneswalker = attackChoice.planeswalkerId;
               token.statuses.push('attacking');
+              // An opponent nobody declared an attack on still defends against it: they block
+              // it in the declare blockers step (CR 506.2, 509.1a).
+              const combat = ctx.state.combat;
+              if (combat !== null && !combat.defendingPlayers.includes(attackChoice.defenderId)) {
+                combat.defendingPlayers.push(attackChoice.defenderId);
+                playerById(ctx, attackChoice.defenderId).yieldUntilEndOfTurn = false;
+              }
             }
           }
         }
