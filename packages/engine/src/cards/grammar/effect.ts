@@ -1729,11 +1729,16 @@ export function parseDepartedSourceToLibraryBlock(
   body: string,
   heads: readonly TriggerHead[],
 ): Effect[] | null {
-  const m = body
-    .trim()
-    .replace(/\.$/, '')
-    .match(/^put (?:it|~) into its owner's library (second|third|fourth|fifth) from the top$/);
-  if (m === null) return null;
+  const text = body.trim().replace(/\.$/, '');
+  const m = text.match(
+    /^put (?:it|~) into its owner's library (second|third|fourth|fifth) from the top$/,
+  );
+  // "Put it on the bottom of its owner's library" (Murderous Rider) and "shuffle it into its
+  // owner's library".
+  const other = text.match(
+    /^(put) (?:it|~) on the bottom of its owner's library$|^(shuffle) (?:it|~) into its owner's library$/,
+  );
+  if (m === null && other === null) return null;
   const sourceLeaves = heads.every(
     (head) =>
       (head.when === 'dies' || head.when === 'leavesBattlefield') &&
@@ -1741,6 +1746,14 @@ export function parseDepartedSourceToLibraryBlock(
       head.subject.kind === 'self',
   );
   if (!sourceLeaves) return null;
+  if (m === null)
+    return [
+      {
+        op: 'putDepartedSourceIntoLibrary',
+        fromTop: 1,
+        to: other?.[1] === 'put' ? 'bottom' : 'shuffle',
+      },
+    ];
   return [
     { op: 'putDepartedSourceIntoLibrary', fromTop: ORDINALS_FROM_TOP[m[1] as string] as number },
   ];
@@ -1805,6 +1818,8 @@ function parseEffectSentenceUntraced(
     departedToGraveyard?: boolean;
     /** Every head is the creature this Aura or Equipment is attached to dying. */
     attachedDies?: boolean;
+    /** Every head is one other permanent dying ("Whenever a creature you control dies"). */
+    diedTriggerObject?: boolean;
     /** Every head is this Aura's enchanted player being attacked; the event player attacks. */
     enchantedPlayerAttacked?: boolean;
     thatMany?: Value;
@@ -2389,6 +2404,24 @@ function parseEffectSentenceUntraced(
       : null;
   }
 
+  // "… fights up to one target creature you don't control" (Smell Fear): choosing no second
+  // creature is legal, and then nothing fights.
+  if (
+    s === "target creature you control fights up to one target creature you don't control" &&
+    opts.allocCount !== undefined
+  ) {
+    const first = alloc('creature', undefined, 'you');
+    const secondSlot = opts.allocCount('creature', { min: 0, max: 1 }, 'opponent');
+    return [{ op: 'fightUpToOne', first, secondSlot }];
+  }
+  if (
+    s === "it fights up to one target creature you don't control" &&
+    opts.lastTarget !== undefined &&
+    opts.allocCount !== undefined
+  ) {
+    const secondSlot = opts.allocCount('creature', { min: 0, max: 1 }, 'opponent');
+    return [{ op: 'fightUpToOne', first: opts.lastTarget, secondSlot }];
+  }
   if (s === "target creature you control fights target creature you don't control") {
     return [
       {
@@ -3020,6 +3053,24 @@ function parseEffectSentenceUntraced(
       "return that card to the battlefield under its owner's control at the beginning of the next end step"
   )
     return [{ op: 'returnDiedTriggerObjectAtNextEndStep', returnUnder: 'owner' }];
+  // "When enchanted creature dies, return that card to the battlefield under your control"
+  // (Minion's Return), "… return it to the battlefield tapped under its owner's control" (Fungal
+  // Fortitude), "… with a flying counter on it" (Luminous Broodmoth): the card the dying subject
+  // became, right away.
+  if (opts.diedTriggerObject === true) {
+    const m = s.match(
+      /^return (?:it|that card) to the battlefield( tapped)? under (your|its owner's) control(?: with an? (\+1\/\+1|flying|vigilance|reach|trample|lifelink|deathtouch|haste|menace|indestructible|hexproof) counter on it)?$/,
+    );
+    if (m !== null)
+      return [
+        {
+          op: 'returnDiedTriggerObject',
+          returnUnder: m[2] === 'your' ? 'sourceController' : 'owner',
+          ...(m[1] !== undefined ? { tapped: true as const } : {}),
+          ...(m[3] !== undefined ? { counter: m[3] } : {}),
+        },
+      ];
+  }
   // "that creature gets +1/+1 until end of turn" (exalted, CR 702.83a; "it gets …"): the
   // trigger's subject, a fixed bonus.
   if (opts.triggerObject === true) {
@@ -5111,6 +5162,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
             head.leavesTo[0] === 'graveyard')),
     ),
     enchantedPlayerAttacked: heads.every((head) => head.when === 'enchantedPlayerAttacked'),
+    diedTriggerObject: heads.every(
+      (head) =>
+        head.when === 'dies' &&
+        'subject' in head &&
+        head.subject.kind === 'permanent' &&
+        head.aggregate === undefined,
+    ),
     attachedDies: heads.every(
       (head) =>
         head.when === 'dies' &&

@@ -2920,11 +2920,17 @@ function* executeAbilityEffects(
         }
         break;
       }
-      case 'fight': {
+      case 'fight':
+      case 'fightUpToOne': {
         const firstId = ref(effect.first);
-        const secondId = ref(effect.second);
         const first = firstId === null ? undefined : findPermanent(ctx, firstId);
-        const second = secondId === null ? undefined : findPermanent(ctx, secondId);
+        let second: EnginePermanent | undefined;
+        if (effect.op === 'fight') {
+          const secondId = ref(effect.second);
+          second = secondId === null ? undefined : findPermanent(ctx, secondId);
+        } else {
+          second = legalChosenPermanents(effect.secondSlot)[0];
+        }
         if (first === undefined || second === undefined || first.id === second.id) break;
         // CR 701.14b: if either is no longer a creature, neither fights.
         if (!isCreaturePermanent(ctx, first) || !isCreaturePermanent(ctx, second)) break;
@@ -10461,7 +10467,14 @@ function* executeAbilityEffects(
             candidate.cardId === source.cardId && candidate.leftBattlefieldObjectId === departed,
         );
         if (card === undefined) break;
-        yield* moveObject(ctx, card, { zone: 'library', libraryCardsAbove: effect.fromTop - 1 });
+        yield* moveObject(
+          ctx,
+          card,
+          effect.to === undefined
+            ? { zone: 'library', libraryCardsAbove: effect.fromTop - 1 }
+            : { zone: 'library', libraryPosition: effect.to === 'bottom' ? 'bottom' : 'top' },
+        );
+        if (effect.to === 'shuffle') shuffleLibrary(ctx, playerById(ctx, card.ownerId));
         break;
       }
       case 'exileDepartedSourceThen': {
@@ -10634,6 +10647,24 @@ function* executeAbilityEffects(
           // An end step that already began (this resolved during it) is not "the next" one.
           expiry: 'onFire',
         });
+        break;
+      }
+      case 'returnDiedTriggerObject': {
+        // The card the dying subject became in a graveyard (CR 400.7e), if it is still there.
+        const remembered = extraScope?.triggerObjectId ?? extraScope?.eventObjectId;
+        if (remembered === undefined) break;
+        const card = ctx.state.players
+          .flatMap((player) => player.graveyard)
+          .find((candidate) => candidate.leftBattlefieldObjectId === remembered);
+        if (card === undefined) break;
+        const returned = yield* moveObject(ctx, card, {
+          zone: 'battlefield',
+          controllerId: effect.returnUnder === 'owner' ? card.ownerId : source.controllerId,
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
+          ...(effect.counter === undefined ? {} : { withCounters: { [effect.counter]: 1 } }),
+        });
+        if (returned !== null && returned.zone === 'battlefield')
+          emit(ctx, 'graveyardToBattlefield', { target: card.name, source: source.name });
         break;
       }
       case 'returnRememberedGraveyardCard': {

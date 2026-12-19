@@ -6,9 +6,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2092 | 9.39% |
-| line | 1846 | 10.16% |
-| subject | 1005 | 4.63% |
+| effect | 2088 | 9.37% |
+| line | 1856 | 10.23% |
+| subject | 999 | 4.59% |
 | trigger event | 301 | 1.21% |
 | cost | 259 | 1.04% |
 | target | 146 | 0.63% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2092)
+## effect (2088)
 
 - 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 
-## line (1846)
+## line (1856)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1005)
+## subject (999)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)

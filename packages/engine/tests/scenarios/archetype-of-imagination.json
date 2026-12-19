@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Archetype of Imagination",
+  "supportCards": [
+    {
+      "name": "Scenario Wings",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Target creature gains flying until end of turn."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bird",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{1}{U}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "archetype-of-imagination-opponents-lose-flying",
+      "title": "Archetype of Imagination: your creatures fly and opponents' creatures lose flying",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Archetype of Imagination. You control Scenario Bear; P2 controls Scenario Bird (flying)."
+      ],
+      "expectedOutcome": "Scenario Bear has flying; P2's Scenario Bird has lost flying.",
+      "seats": {
+        "P1": {
+          "hand": ["Archetype of Imagination"],
+          "battlefield": [
+            "Scenario Bear",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bird"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Archetype of Imagination/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["flying"],
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bird",
+            "lacks": ["flying"],
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archetype-of-imagination-opponent-cant-gain-flying",
+      "title": "Archetype of Imagination: an opponent's creature can't gain flying, even from a later effect",
+      "clauses": [2],
+      "instructions": [
+        "With Archetype of Imagination out, cast Scenario Wings (target creature gains flying until end of turn) on P2's Scenario Bear."
+      ],
+      "expectedOutcome": "The later grant doesn't give P2's Scenario Bear flying: it can't have or gain it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wings"],
+          "battlefield": ["Archetype of Imagination", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wings/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "lacks": ["flying"],
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

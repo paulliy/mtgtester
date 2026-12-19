@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Murderous Rider // Swift End",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Banish",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Exile target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "murderous-rider-dies-goes-to-library-bottom",
+      "title": "Murderous Rider: when it dies it goes to the bottom of its owner's library",
+      "clauses": [2],
+      "instructions": ["Cast Murderous Rider, then cast Scenario Doom on it."],
+      "expectedOutcome": "Murderous Rider dies, and its trigger puts it on the bottom of P1's library; it isn't in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Murderous Rider // Swift End", "Scenario Doom"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Murderous Rider/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Murderous Rider // Swift End"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Murderous Rider // Swift End"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Murderous Rider // Swift End"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "murderous-rider-exiled-no-trigger",
+      "title": "Murderous Rider: exiled, it doesn't die, so it stays in exile",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Banish (exile target creature) on your Murderous Rider."],
+      "expectedOutcome": "Murderous Rider is exiled; it didn't die, so it stays in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Banish"],
+          "battlefield": ["Murderous Rider // Swift End", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Banish/",
+          "targets": ["Murderous Rider // Swift End"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Murderous Rider // Swift End"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "lacks": ["Murderous Rider // Swift End"]
+          }
+        }
+      ]
+    }
+  ]
+}

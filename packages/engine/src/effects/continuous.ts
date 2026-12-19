@@ -797,17 +797,24 @@ function scopeOf(
         }
         return count;
       }),
-    countAurasAttachedToSource: () =>
-      counted(SCAN_AURAS_ON_SOURCE, '', SUBTYPES, () => {
-        const host = work.get(source.cardId)?.perm;
-        if (host === undefined) return 0;
-        let count = 0;
-        for (const entry of work.values()) {
-          if (entry.perm.attachedTo === host.id && entry.chars.subtypes.includes('Aura'))
-            count += 1;
-        }
-        return count;
-      }),
+    countAurasAttachedToSource: (value) =>
+      counted(
+        SCAN_AURAS_ON_SOURCE,
+        `${value.subtype ?? 'Aura'}|${value.host ?? ''}`,
+        SUBTYPES,
+        () => {
+          const self = work.get(source.cardId)?.perm;
+          const hostId = value.host === 'attachedTo' ? self?.attachedTo : self?.id;
+          if (hostId === undefined || hostId === null) return 0;
+          const subtype = value.subtype ?? 'Aura';
+          let count = 0;
+          for (const entry of work.values()) {
+            if (entry.perm.attachedTo === hostId && entry.chars.subtypes.includes(subtype))
+              count += 1;
+          }
+          return count;
+        },
+      ),
   };
 }
 function applyOpTo(

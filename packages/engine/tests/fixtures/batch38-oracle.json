@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "bb138b179b50652375489f19145768d1c160366c34882bf163bbd17110824c2b",
+      "card": {
+        "oracleId": "6cbe76c6-2b64-4389-b5f9-0b221cd92312",
+        "scryfallId": "ce763778-0a35-41d2-9286-fdf2302554f5",
+        "name": "Minion's Return",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nEnchant creature\nWhen enchanted creature dies, return that card to the battlefield under your control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a45d0e2b354f1c4959ee562bcaae3d2abaf6b9d5cc8f63a5361b753486e04bad",
+      "card": {
+        "oracleId": "cf73d2e7-584f-41d0-8fc7-50d886dcf9fe",
+        "scryfallId": "9d2bd0ca-521c-45d9-85ed-2f36f583408e",
+        "name": "Fungal Fortitude",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +2/+0.\nWhen enchanted creature dies, return it to the battlefield tapped under its owner's control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "271bc462478755c3a8eb1e47a24a9989143ca044dd98f4380b2247835ad573ef",
+      "card": {
+        "oracleId": "df8fe368-00eb-42fa-89d6-794fc61f8f8c",
+        "scryfallId": "31e22edb-a815-413d-b62d-f32f8932b6e6",
+        "name": "Unholy Indenture",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under your control with a +1/+1 counter on it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "07a9d9b2474d268dfec480ba2cb772990a92e7a7057bf4fae177882ca9ffc48c",
+      "card": {
+        "oracleId": "28c7c816-07e7-42fb-923c-bf149ba28b38",
+        "scryfallId": "bb65df55-d6a6-4a57-a903-e5eb17637982",
+        "name": "Luminous Broodmoth",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Insect",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Insect"
+        ],
+        "oracleText": "Flying\nWhenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7a68f5f37e5d2a85da60e785a812741d003174ff8cf7d5a3b18a07585c87dc6f",
+      "card": {
+        "oracleId": "a5458de0-0f61-49a3-a013-d90f92559809",
+        "scryfallId": "204972f7-8111-4e7d-97c4-53bcdc222230",
+        "name": "Archetype of Imagination",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Creatures you control have flying.\nCreatures your opponents control lose flying and can't have or gain flying.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8a7901c97326b8b9d6851b86adf6d44cf6e262a3d7e3ab12a57f67c953dc908e",
+      "card": {
+        "oracleId": "263408e6-b315-4af5-8cb8-3fd1aa88e48c",
+        "scryfallId": "13946413-c76d-41a8-a699-404fd56b2067",
+        "name": "Archetype of Aggression",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Creatures you control have trample.\nCreatures your opponents control lose trample and can't have or gain trample.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2189bbaeec8d7e0c7c1e5d76a209b4a5a4c32da7d3b594b841c8e77bf9c0c4ad",
+      "card": {
+        "oracleId": "79254223-3fa6-4b7c-8163-1e48bf5cb708",
+        "scryfallId": "3145ca68-7a9d-4161-9456-518591251b56",
+        "name": "Archetype of Endurance",
+        "manaCost": "{6}{G}{G}",
+        "cmc": 8,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment Creature — Boar",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Boar"
+        ],
+        "oracleText": "Creatures you control have hexproof.\nCreatures your opponents control lose hexproof and can't have or gain hexproof.",
+        "power": "6",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45ed4c86419d7251db899f7c50b899499326138143611c94e89c63811a138c0a",
+      "card": {
+        "oracleId": "79b48704-480d-4905-b87a-40b127894670",
+        "scryfallId": "8e6c4afb-6a94-4519-91c6-9824fed2892c",
+        "name": "Archetype of Courage",
+        "manaCost": "{1}{W}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Creatures you control have first strike.\nCreatures your opponents control lose first strike and can't have or gain first strike.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dc0317603c3065d964c951ba530365aaaacc4ef5abc57195db8508de9be1c4d3",
+      "card": {
+        "oracleId": "eb4e9ce9-1917-46b1-b01c-645f5920ef9c",
+        "scryfallId": "f326b9c5-063b-4c53-a696-11cd89fc88d8",
+        "name": "Archetype of Finality",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment Creature — Gorgon",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Gorgon"
+        ],
+        "oracleText": "Creatures you control have deathtouch.\nCreatures your opponents control lose deathtouch and can't have or gain deathtouch.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d07f20fe10bbbbf2fe6d5ee5d56ec932796efa40771e470da0afaa06b99feacd",
+      "card": {
+        "oracleId": "2a956224-8bdb-40d8-8405-2aa29eb228e0",
+        "scryfallId": "ee198804-a247-46b9-be6e-71bbb5840401",
+        "name": "Golem-Skin Gauntlets",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+0 for each Equipment attached to it.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "55101ac01b914e181ddd60ad23c9f1290fe37927b6eec2d0244e54778e30a9e0",
+      "card": {
+        "oracleId": "b761f6d9-1063-40f8-a3f1-25b1f9b46963",
+        "scryfallId": "c787368d-d208-4aac-936d-b0c189d1cd90",
+        "name": "Auramancer's Guise",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 for each Aura attached to it and has vigilance.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "47f778b2737c5e7f3637b53a99245b4021d91ca1c6fdaa1e407548064f77888a",
+      "card": {
+        "oracleId": "c9739382-9fe0-4d24-b58e-1e45a88491b6",
+        "scryfallId": "956a2a42-6a91-45b5-99f1-87c2cf1dd608",
+        "name": "Smell Fear",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nTarget creature you control fights up to one target creature you don't control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fight",
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aafb927b58e1eb298677d102c2c18b84e521493dbd3ac3e4d8b6ce97ea980c9a",
+      "card": {
+        "oracleId": "9d581188-ce80-494e-bd38-f411e1f4efb5",
+        "scryfallId": "ebef3db0-2b58-4581-a79c-fbca9a059e63",
+        "name": "Bridgeworks Battle // Tanglespan Bridgeworks",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fight"
+        ],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Tanglespan Bridgeworks",
+          "typeLine": "Land",
+          "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "74cea1693716745bbaa890ca0531f1d42ec4f773b19b218bb337df94b65554d0",
+      "card": {
+        "oracleId": "1080c5b5-6651-4c6a-93e6-099fbe389e26",
+        "scryfallId": "80fffad3-2486-4350-8dff-54a215ebfc28",
+        "name": "Murderous Rider // Swift End",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Knight"
+        ],
+        "oracleText": "Lifelink\nWhen this creature dies, put it on the bottom of its owner's library.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Swift End",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Destroy target creature or planeswalker. You lose 2 life. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{1}{B}{B}",
+          "colors": [
+            "B"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    }
+  ]
+}
