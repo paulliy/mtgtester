@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Leonin Warleader",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "leonin-warleader-tapped-and-attacking-cats",
+      "title": "Leonin Warleader: attacking creates two 1/1 lifelink Cats tapped and attacking",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Leonin Warleader."],
+      "expectedOutcome": "Two Cat tokens join the attack: P2 takes 6 and you gain 2 from the Cats' lifelink.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Leonin Warleader"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Cat\"/",
+            "count": 2
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "leonin-warleader-no-attack",
+      "title": "Leonin Warleader: no attack, no Cats",
+      "clauses": [1],
+      "instructions": ["Don't attack with Leonin Warleader."],
+      "expectedOutcome": "No tokens are created and P2 takes no damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Leonin Warleader"]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

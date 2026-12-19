@@ -10353,6 +10353,35 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, card, { zone: 'library', libraryCardsAbove: effect.fromTop - 1 });
         break;
       }
+      case 'exileDepartedSourceThen': {
+        // Only the card this very permanent became in its owner's graveyard (CR 400.7e).
+        const departed = source.id;
+        const card =
+          departed === undefined
+            ? undefined
+            : ctx.state.players
+                .flatMap((player) => player.graveyard)
+                .find(
+                  (candidate) =>
+                    candidate.cardId === source.cardId &&
+                    candidate.leftBattlefieldObjectId === departed,
+                );
+        if (card === undefined) break;
+        const moved = yield* moveObject(ctx, card, { zone: 'exile' });
+        if (moved === null || moved.zone !== 'exile') break;
+        if (effect.then.length > 0)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
+        break;
+      }
       case 'returnDepartedSourceToHand': {
         // Only the card this very permanent became in a graveyard or exile (CR 400.7e).
         const departed = source.id;

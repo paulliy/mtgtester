@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "88d34b25aac330f618ec28b817e91d2e7e6cf79946934b9e2853de8bdee90931",
+      "card": {
+        "oracleId": "da1c1c70-c2fa-4ba7-89fe-d9af3fb353b9",
+        "scryfallId": "b44c7ba3-c90a-436d-a159-89dc9981e0c3",
+        "name": "General Kreat, the Boltbringer",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Goblin Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Soldier"
+        ],
+        "oracleText": "Whenever one or more Goblins you control attack, create a 1/1 red Goblin creature token that's tapped and attacking.\nWhenever another creature you control enters, General Kreat deals 1 damage to each opponent.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6f1b2966d8707ed7c7ffd330e6f2e1fe40d775a45de02a9b81be92d242cdfca7",
+      "card": {
+        "oracleId": "8b1351e6-165e-4ca3-96d5-4774b3176362",
+        "scryfallId": "b31b2e5e-6572-462a-9fa0-1b2e660099e3",
+        "name": "Leonin Warleader",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Soldier"
+        ],
+        "oracleText": "Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ff5432e34c3df83f24527f8ae37fc8df75a7f964efabb0839adf6ad157ad64ed",
+      "card": {
+        "oracleId": "2facb1b3-4522-4610-a0ab-29ac53ca7fcd",
+        "scryfallId": "24249343-8274-4c16-bb51-4d37b4b60741",
+        "name": "Greenwarden of Murasa",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "When this creature enters, you may return target card from your graveyard to your hand.\nWhen this creature dies, you may exile it. If you do, return target card from your graveyard to your hand.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8d900ed418a370901b26966dac9b4c5e14414074a1e4a82f9a3cab752fb8fcf3",
+      "card": {
+        "oracleId": "9180f77f-c288-4a24-a35d-a16270b3d737",
+        "scryfallId": "549634d8-1c33-401b-841d-a79ef4374dd1",
+        "name": "Skyknight Vanguard",
+        "manaCost": "{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Flying\nWhenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bf39039e4a3ba66cac19625b2476cf14301c22aff39132363b9d6bc754924e7d",
+      "card": {
+        "oracleId": "8a7d68ae-ac43-46a6-9dc8-d6b07cc0333c",
+        "scryfallId": "86317339-5a39-41eb-8aee-5ea926da8cd4",
+        "name": "Reki, the History of Kamigawa",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "Whenever you cast a legendary spell, draw a card.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "459541905c4716688254828f733fffe0aba7e53cbfaec8f4d46008b86d8eeaca",
+      "card": {
+        "oracleId": "e3c85068-b4b6-40b9-a16c-5c3b2d059ec4",
+        "scryfallId": "4367bc78-0912-4abd-8edd-bc792558d01a",
+        "name": "Academy Rector",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto the battlefield, then shuffle.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eb0f65198089341f817b26e18ea938cf15490e31f7f98bbe17a8b91f60d38064",
+      "card": {
+        "oracleId": "3c7dd86d-25eb-4b24-9358-98b951248e04",
+        "scryfallId": "95e307d4-7e5f-4f00-869e-da0e7abbf27f",
+        "name": "Tome of the Guildpact",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Book",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Book"
+        ],
+        "oracleText": "Whenever you cast a multicolored spell, draw a card.\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ad317826d52aa0669eb5b2c9f3d34703cb0df4ec07b5e81f4c14ad1bb851734",
+      "card": {
+        "oracleId": "aa1de5ce-ddd4-4c1f-8c52-0311f4419e7b",
+        "scryfallId": "02bc2415-b1d1-467a-9578-3948dda166cf",
+        "name": "Mardu Ascendancy",
+        "manaCost": "{R}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a nontoken creature you control attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\nSacrifice this enchantment: Creatures you control get +0/+3 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "885ea1bbc24601eeaba4b0733a91ea10188842ce0c93734d2ddf17fd900bb6b7",
+      "card": {
+        "oracleId": "9223488e-5206-4d43-90ef-387189dcee16",
+        "scryfallId": "3e311480-04f8-4b8f-938e-1cc6d06b9902",
+        "name": "Suki, Kyoshi Warrior",
+        "manaCost": "{2}{G/W}{G/W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior",
+          "Ally"
+        ],
+        "oracleText": "Suki's power is equal to the number of creatures you control.\nWhenever Suki attacks, create a 1/1 white Ally creature token that's tapped and attacking.",
+        "power": "*",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
+      "card": {
+        "oracleId": "5a66802a-76f9-4a31-a776-24110dcfca64",
+        "scryfallId": "4564f7b4-4fa3-40a3-88e8-2f1cfd15461c",
+        "name": "Hero of Precinct One",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Whenever you cast a multicolored spell, create a 1/1 white Human creature token.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7a4dc3a1d29233e61e49f2142a1d44b24e50e1c61eaf443dc4bedc3ab4e0ef57",
+      "card": {
+        "oracleId": "4cacd7de-83ac-4767-b6f2-f5a89f04a0b9",
+        "scryfallId": "521ee576-5a51-4353-af38-c461f05d66ce",
+        "name": "Captain's Claws",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+0.\nWhenever equipped creature attacks, create a 1/1 white Kor Ally creature token that's tapped and attacking.\nEquip {1}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "329b289279504829d8a3c3543d37040f528f21333258ed7d1207b4b4736d96b3",
+      "card": {
+        "oracleId": "84dffb4b-02d7-48e4-9a95-43f88cd52bf3",
+        "scryfallId": "b9d4aa15-a3c2-42a3-a87a-443e7dd20c04",
+        "name": "Lobber Crew",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Warrior"
+        ],
+        "oracleText": "Defender\n{T}: This creature deals 1 damage to each opponent.\nWhenever you cast a multicolored spell, untap this creature.",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "679acfd65c2339d38de09b3b82e0226754cfb5c1c895fdde4a11d5963ba51468",
+      "card": {
+        "oracleId": "6a23963c-21dc-4d21-8d28-5abad7f859a1",
+        "scryfallId": "60a24826-55fc-4b1b-98bf-3204ad852765",
+        "name": "Arena Rector",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "When this creature dies, you may exile it. If you do, search your library for a planeswalker card, put it onto the battlefield, then shuffle.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f82b84607d75358ac32a072ce37fe9c8c6ccd7d7614208ed64376c394b57f1ca",
+      "card": {
+        "oracleId": "756042c5-e444-45d7-8dc6-ae7c83c98438",
+        "scryfallId": "a9ec900f-1e31-4440-a75a-20b256734d5b",
+        "name": "Ghalta and Mavren",
+        "manaCost": "{3}{G}{G}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Dinosaur Vampire",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur",
+          "Vampire"
+        ],
+        "oracleText": "Trample\nWhenever you attack, choose one —\n• Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures.\n• Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.",
+        "power": "12",
+        "toughness": "12",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

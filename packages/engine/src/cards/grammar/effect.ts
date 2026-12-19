@@ -424,6 +424,39 @@ export function parseCreateTokenSentence(
       }
     }
   }
+  // "Create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking" /
+  // "create a tapped and attacking 1/1 … token": the plain creation, entering attacking (CR 508.4:
+  // never declared as attackers, so no attack triggers; their controller chooses what each
+  // attacks). Read as the plain sentence, then moved onto `createTokenAttacking`.
+  {
+    const suffix = s.match(
+      /^(create .+? tokens?(?: with .+?)?) that(?:'s| is| are) tapped and attacking$/,
+    );
+    const prefix = s.match(/^create (a|an|two|three|four|five|\d+|x) tapped and attacking (.+)$/);
+    const plain =
+      suffix !== null
+        ? (suffix[1] as string)
+        : prefix !== null
+          ? `create ${prefix[1] as string} ${prefix[2] as string}`
+          : null;
+    if (plain !== null && !/"/.test(plain)) {
+      const created = parseCreateTokenSentence(plain, card, opts);
+      const only = created?.length === 1 ? created[0] : undefined;
+      if (only === undefined || only.op !== 'createToken' || only.tapped === true) return null;
+      // An X/X token's size is read in the ability's scope, the way an explicit override is.
+      const { power, toughness } = only.spec;
+      const dynamic = (v: typeof power): v is Value => v !== null && typeof v === 'object';
+      return [
+        {
+          op: 'createTokenAttacking',
+          spec: only.spec,
+          count: only.count,
+          ...(dynamic(power) ? { powerOverride: power } : {}),
+          ...(dynamic(toughness) ? { toughnessOverride: toughness } : {}),
+        },
+      ];
+    }
+  }
   const copy = s.match(/^create (a|that many|\w+) tokens? that's a copy of it(, except .+)?$/i);
   if (copy !== null) {
     if (opts.triggerObject !== true) return null;
@@ -1533,6 +1566,36 @@ export function parseReanimateHasteExileAtEndStepBlock(
  * "Put it into its owner's library third from the top" (God-Eternal Rhonas), on a trigger for the
  * source itself dying or being exiled: "it" is the card the source became (CR 400.7e).
  */
+/**
+ * "When this creature dies, you may exile it. If you do, return target card from your graveyard
+ * to your hand": the "you may" is the trigger's yes, then the card this creature became is
+ * exiled from the graveyard and the rest happens only if it was.
+ */
+export function parseExileDepartedSelfIfYouDoBlock(
+  body: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+  opts: Parameters<typeof parseEffectSentence>[3],
+  heads: readonly TriggerHead[],
+): Effect[] | null {
+  const m = body.match(/^exile (?:it|~)\. if you do, ([^.]+?)\.?$/);
+  if (m === null) return null;
+  const dies = heads.every(
+    (head) => head.when === 'dies' && 'subject' in head && head.subject.kind === 'self',
+  );
+  if (!dies) return null;
+  const sentence = m[1] as string;
+  // "it" after the exile would name the exiled card, which the follow-up can't bind.
+  // A library search's own "put it" names the found card, which the search binds.
+  const searchesOwnCard = /^search your library for [^,]+, put it /.test(sentence);
+  if (!searchesOwnCard && /\b(?:it|its)\b/.test(sentence)) return null;
+  const parsed = parseEffectSentence(sentence, alloc, card, opts);
+  if (parsed === null) return null;
+  const then: Effect[] = [];
+  appendSentenceEffects(then, sentence, parsed);
+  return [{ op: 'exileDepartedSourceThen', then }];
+}
+
 export function parseDepartedSourceToLibraryBlock(
   body: string,
   heads: readonly TriggerHead[],
@@ -4710,6 +4773,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseDepartedSourceToLibraryBlock(body, heads) ??
         parseResolutionCountBlock(body, line, alloc, card, opts) ??
         parseSacrificeSelfIfYouDoBlock(body, alloc, card, opts) ??
+        parseExileDepartedSelfIfYouDoBlock(body, alloc, card, opts, heads) ??
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
         parseReanimateHasteExileAtEndStepBlock(body, alloc) ??

@@ -848,11 +848,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "sha256": "ba6684a6d6f699f40aed4902681de5c79dc766babe12ec1834b2979ccd8e5e32",
-      "description": "Ghalta and Mavren"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
       "sha256": "a2caf6de5094b3f4fe082e4a03d58cc0d432337f02efac2f47b2ee7b8db30aa0",
       "description": "Nova Flame"
     },
@@ -878,7 +873,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "sha256": "a6d5d7af2de0282d98857e82a98cb5b29fde5f0d155143089386cf0ee2c2e865",
+      "sha256": "22798c87d21f695ffa57921616ab3d940bc8e93788896b4882d3b8a7a7fedee1",
       "description": "registerW1RemainingOverrides"
     },
     {

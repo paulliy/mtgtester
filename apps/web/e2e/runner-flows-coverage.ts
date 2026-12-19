@@ -2819,5 +2819,54 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Lessons from Life'));
       await expect(hand(page, 'Plains')).toHaveCount(1);
     },
+    'academy-rector-exile-and-search': async (page) => {
+      await cast(page, 'Academy Rector', /Academy Rector[^]*resolves/);
+      await castAt(page, 'Scenario Snuff', ['P1', 'Academy Rector'], /Scenario Snuff[^]*resolves/);
+      await decide(page, 'Yes');
+      const charm = searchChoice(page, 'Scenario Charm');
+      await passStackUntil(page, charm);
+      await expect(searchChoice(page, 'Scenario Bear')).toHaveCount(0);
+      await charm.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Charm'));
+      await expect(inZone(page, 'P1', 'Exile', 'Academy Rector')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Academy Rector')).toHaveCount(0);
+    },
+    'academy-rector-decline': async (page) => {
+      await cast(page, 'Academy Rector', /Academy Rector[^]*resolves/);
+      await castAt(page, 'Scenario Snuff', ['P1', 'Academy Rector'], /Scenario Snuff[^]*resolves/);
+      await decide(page, 'No');
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Academy Rector')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Charm')).toHaveCount(0);
+    },
+    'hero-of-precinct-one-multicolored-spell': async (page) => {
+      await cast(page, 'Hero of Precinct One', /Hero of Precinct One[^]*resolves/);
+      await cast(page, 'Scenario Gold Study', /Scenario Gold Study[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Human'));
+      await expect(permanent(page, 'P1', 'Human')).toHaveCount(1);
+    },
+    'hero-of-precinct-one-monocolored-spell': async (page) => {
+      await cast(page, 'Hero of Precinct One', /Hero of Precinct One[^]*resolves/);
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Human')).toHaveCount(0);
+    },
+    'leonin-warleader-tapped-and-attacking-cats': async (page) => {
+      await attack(page, [['Leonin Warleader', 'P2']]);
+      // Each Cat asks whom it attacks (CR 508.4); the first row is P2.
+      for (let i = 0; i < 2; i++) {
+        const prompt = page.locator('.decision-panel').filter({ hasText: /who the token attacks/ });
+        await passStackUntil(page, prompt);
+        await prompt.getByRole('button', { name: 'Attack', exact: true }).first().click();
+      }
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await expect(life(page, 'P1')).toHaveText('42');
+    },
+    'leonin-warleader-no-attack': async (page) => {
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Cat')).toHaveCount(0);
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
   };
 }
