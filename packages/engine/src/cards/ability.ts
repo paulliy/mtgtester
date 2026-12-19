@@ -2518,6 +2518,12 @@ export type Effect =
    */
   | { op: 'returnDepartedSourceToHand'; fromGraveyard?: true }
   /**
+   * "When this creature dies, you may exile it. If you do, …" (Myth Realized-era recursion): exile
+   * the card this very permanent became in a graveyard (CR 400.7e), and only if that card was
+   * exiled, do `then`. A card that already left the graveyard can't be exiled, so nothing follows.
+   */
+  | { op: 'exileDepartedSourceThen'; then: Effect[] }
+  /**
    * "Exile <target>. Return that card to the battlefield under its owner's control at the
    * beginning of the next end step" (Flickerwisp; Venser, the Sojourner returns it under "your"
    * control). The delayed return remembers the exact card in exile (CR 400.7): a token ceases to

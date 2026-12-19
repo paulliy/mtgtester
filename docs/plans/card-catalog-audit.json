@@ -5635,7 +5635,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "uniqueOracleIds": 6,
+      "uniqueOracleIds": 5,
       "reviewedOracleIds": 7,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "756042c5-e444-45d7-8dc6-ae7c83c98438",
+      "name": "Ghalta and Mavren",
+      "sourceFile": "packages/engine/src/cards/overrides/w1-remaining.ts",
+      "restoredIn": "coverage-batch29",
+      "note": "Registration deleted: the interpreter reads 'Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is …' as createTokenAttacking with X as its power and toughness override, and the Vampire mode as the same createToken."
+    },
     {
       "oracleId": "f55334d9-1ec2-4667-bf28-5a0384d6f053",
       "name": "Thunderfoot Baloth",

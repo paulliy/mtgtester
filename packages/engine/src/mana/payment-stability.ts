@@ -36,6 +36,8 @@ const STABLE_SELECTOR_KINDS: ReadonlySet<Selector['kind']> = new Set<Selector['k
   'isCommander',
   'owner',
   'isMonocolored',
+  'isMulticolored',
+  'isColorless',
 ]);
 
 export function stableSelector(selector: Selector): boolean {

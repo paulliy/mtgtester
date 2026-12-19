@@ -1,16 +1,10 @@
-import { allOf, OTHER, ofType, YOURS } from '../selector';
+import { ofType } from '../selector';
 import {
   CONTRACT_AURA,
-  DINOSAUR_X_X_TRAMPLE_GREEN,
-  VAMPIRE_1_1_LIFELINK_WHITE,
   WARRIOR_1_1_RED,
 } from '../tokens';
-import { constant } from '../value';
 import { defineCard } from './index';
 
-const ATTACKING = { kind: 'combatRole', role: 'attacking' } as const;
-const YOUR_ATTACKERS = allOf(ofType('Creature'), YOURS);
-const OTHER_ATTACKERS = allOf(ofType('Creature'), OTHER, ATTACKING);
 
 export function registerW1RemainingOverrides(): void {
   defineCard(
@@ -51,70 +45,9 @@ export function registerW1RemainingOverrides(): void {
     },
   );
 
-  defineCard(
-    '756042c5-e444-45d7-8dc6-ae7c83c98438',
-    'Ghalta and Mavren',
-    [
-      'Whenever you attack, choose one —',
-      '• Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures.',
-      '• Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.',
-    ],
-    {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: { kind: 'permanent', selector: YOUR_ATTACKERS },
-            aggregate: true,
-          },
-          targets: [],
-          effects: [],
-          modes: {
-            minChoices: 1,
-            maxChoices: 1,
-            options: [
-              {
-                effects: [
-                  {
-                    op: 'createTokenAttacking',
-                    spec: DINOSAUR_X_X_TRAMPLE_GREEN,
-                    count: constant(1),
-                    powerOverride: {
-                      kind: 'greatestPowerAmong',
-                      selector: OTHER_ATTACKERS,
-                      scope: 'all',
-                    },
-                    toughnessOverride: {
-                      kind: 'greatestPowerAmong',
-                      selector: OTHER_ATTACKERS,
-                      scope: 'all',
-                    },
-                  },
-                ],
-                description: 'Create a tapped and attacking X/X Dinosaur with trample',
-              },
-              {
-                effects: [
-                  {
-                    op: 'createToken',
-                    spec: VAMPIRE_1_1_LIFELINK_WHITE,
-                    count: {
-                      kind: 'countPermanents',
-                      selector: OTHER_ATTACKERS,
-                      scope: 'all',
-                    },
-                  },
-                ],
-                description: 'Create a Vampire for each other attacking creature',
-              },
-            ],
-          },
-          description: 'Whenever you attack, choose a token mode',
-        },
-      ],
-    },
-  );
+  // Ghalta and Mavren no longer needs an override: the interpreter reads "create a tapped and
+  // attacking X/X … token" as createTokenAttacking with the same X, and the Vampire mode as the
+  // same createToken.
 
   defineCard(
     'f4310dfd-52eb-4c1f-b1ad-bfbc9b50fe7b',

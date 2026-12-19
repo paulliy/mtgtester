@@ -254,6 +254,10 @@ export type Selector =
   /** "you own" (Candlekeep Sage): ownership, not control (CR 108.3); a layer cannot change it. */
   | { kind: 'owner'; who: 'you' }
   | { kind: 'isMonocolored' }
+  /** Two or more colors (CR 105.4). */
+  | { kind: 'isMulticolored' }
+  /** No color (CR 105.2c). */
+  | { kind: 'isColorless' }
   | { kind: 'isEnchanted' }
   /** "enchanted by an Aura you control" (Killian, Decisive Mentor). */
   | { kind: 'enchantedByAuraYouControl' }
@@ -392,6 +396,8 @@ export const withKeyword = (keyword: string): Selector => ({ kind: 'hasKeyword',
 export const IS_TOKEN: Selector = { kind: 'isToken' };
 export const IS_COMMANDER: Selector = { kind: 'isCommander' };
 export const IS_MONOCOLORED: Selector = { kind: 'isMonocolored' };
+export const IS_MULTICOLORED: Selector = { kind: 'isMulticolored' };
+export const IS_COLORLESS: Selector = { kind: 'isColorless' };
 export const IS_ENCHANTED: Selector = { kind: 'isEnchanted' };
 export const IS_EQUIPPED: Selector = { kind: 'isEquipped' };
 export const IN_COMBAT: Selector = { kind: 'inCombat' };
@@ -480,6 +486,8 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'isCommander':
     case 'owner':
     case 'isMonocolored':
+    case 'isMulticolored':
+    case 'isColorless':
     case 'isEnchanted':
     case 'enchantedByAuraYouControl':
     case 'attachedToPermanentYouControl':
@@ -597,6 +605,10 @@ export function selectMatches(
       return candidate.ownerId !== undefined && candidate.ownerId === source.controllerId;
     case 'isMonocolored':
       return candidate.colors.length === 1;
+    case 'isMulticolored':
+      return candidate.colors.length >= 2;
+    case 'isColorless':
+      return candidate.colors.length === 0;
     case 'isEnchanted':
       return candidate.isEnchanted === true;
     case 'enchantedByAuraYouControl':

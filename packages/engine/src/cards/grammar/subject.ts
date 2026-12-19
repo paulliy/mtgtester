@@ -22,6 +22,8 @@ import {
   IS_ENCHANTED,
   IS_EQUIPPED,
   IS_MONOCOLORED,
+  IS_MULTICOLORED,
+  IS_COLORLESS,
   HAS_ANY_COUNTER,
   IS_TOKEN,
   NONLAND,
@@ -850,6 +852,13 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
     return base === null ? null : allOf(base, bound);
   }
   if (noun === 'noncreature') return not(ofType('Creature'));
+  // "Whenever you cast a multicolored spell" (Mirrodin's Core-era payoffs): a spell's colors
+  // come from its mana cost and color indicator (CR 105.2, 105.4).
+  if (noun === 'multicolored') return IS_MULTICOLORED;
+  if (noun === 'monocolored') return IS_MONOCOLORED;
+  if (noun === 'colorless') return IS_COLORLESS;
+  // "Whenever you cast a legendary spell" (Jhoira, Weatherlight Captain-style): the supertype.
+  if (noun === 'legendary') return ofSupertype('Legendary');
   // "Whenever you cast a historic spell" (Jhoira's Familiar): artifacts, legendaries and Sagas
   // are historic (CR 700.6).
   if (noun === 'historic')

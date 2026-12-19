@@ -241,7 +241,6 @@ export function registerCoveragePr09Overrides(): void {
     '994bc16d-fdc6-475c-96df-beeb4d5aa03e',
     'Mystic Forge',
     [
-      'unrecognized rules text: "You may cast artifact spells and colorless spells from the top of your library."',
       'unrecognized rules text: "{T}, Pay 1 life: Exile the top card of your library."',
     ],
     {

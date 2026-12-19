@@ -64,6 +64,8 @@ export function selectorReads(selector: Selector): number {
     case 'color':
     case 'chosenColor':
     case 'isMonocolored':
+    case 'isMulticolored':
+    case 'isColorless':
       return COLORS;
     case 'allOf':
     case 'anyOf':
