@@ -473,11 +473,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
-      "sha256": "8eacaecccf2ee85cf6f6b994a25dba1414c3dc48cb39d4cc16286f507ce02e9d",
-      "description": "Beacon of Unrest"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
       "sha256": "24106c4eadd125b80f8c52d826e4154dd80247472a76d97733ef7ea5e257647e",
       "description": "Canoptek Scarab Swarm"
     },
@@ -553,7 +548,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/necron-dynasties.ts",
-      "sha256": "e6371d8f9fff2d674daf0b86f7853a0420f842bfe82d21fcabb7ca0bab9f5294",
+      "sha256": "a9aec2c26ea91f75ffe3e0fe1efdae69af98cc26b4fdef9c79b94288a2ee3385",
       "description": "registerNECRON_DYNASTIESOverrides"
     },
     {

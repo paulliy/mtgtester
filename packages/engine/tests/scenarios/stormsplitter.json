@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "card": "Stormsplitter",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stormsplitter-sorcery-makes-copy",
+      "title": "Stormsplitter: a sorcery makes a token copy",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Study with Stormsplitter on the battlefield."],
+      "expectedOutcome": "The trigger creates one token copy of Stormsplitter.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Stormsplitter", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Stormsplitter",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Stormsplitter"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stormsplitter-copy-exiled-at-end-step",
+      "title": "Stormsplitter: the copy is exiled at the next end step",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Study, then pass to the end step."],
+      "expectedOutcome": "The token copy is exiled at the beginning of the end step; the original Stormsplitter stays.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Stormsplitter", "Island", "Island"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCeased",
+            "payload": "Stormsplitter",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Stormsplitter"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stormsplitter-creature-spell-no-copy",
+      "title": "Stormsplitter: a creature spell makes no copy",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bear with Stormsplitter on the battlefield."],
+      "expectedOutcome": "Scenario Bear isn't an instant or sorcery, so no token is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Stormsplitter", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

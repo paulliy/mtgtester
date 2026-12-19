@@ -1285,6 +1285,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'dowsing-dagger.json',
+    file: scenarioFile(
+      'dowsing-dagger.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dowsing-dagger.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dracogenesis.json',
     file: scenarioFile(
       'dracogenesis.json',
@@ -2886,6 +2896,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'niv-mizzet-visionary.json',
+    file: scenarioFile(
+      'niv-mizzet-visionary.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/niv-mizzet-visionary.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'noble-hierarch.json',
     file: scenarioFile(
       'noble-hierarch.json',
@@ -4040,6 +4063,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'stormsplitter.json',
+    file: scenarioFile(
+      'stormsplitter.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/stormsplitter.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'stridehangar-automaton.json',
     file: scenarioFile(
       'stridehangar-automaton.json',
@@ -4101,6 +4134,32 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'suspend.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/suspend.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sword-of-light-and-shadow.json',
+    file: scenarioFile(
+      'sword-of-light-and-shadow.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sword-of-light-and-shadow.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sword-of-sinew-and-steel.json',
+    file: scenarioFile(
+      'sword-of-sinew-and-steel.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sword-of-sinew-and-steel.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4586,6 +4645,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'virtue-of-persistence.json',
+    file: scenarioFile(
+      'virtue-of-persistence.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/virtue-of-persistence.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'vivid-creek.json',
     file: scenarioFile(
       'vivid-creek.json',
@@ -4699,6 +4771,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/workshop-assistant.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'worldslayer.json',
+    file: scenarioFile(
+      'worldslayer.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/worldslayer.json', import.meta.url),
         'utf8',
       ),
     ),

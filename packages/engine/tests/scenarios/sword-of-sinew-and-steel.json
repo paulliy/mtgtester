@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "card": "Sword of Sinew and Steel",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rock",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Walker",
+      "typeLine": "Legendary Planeswalker — Lab",
+      "manaCost": "{3}",
+      "oracleText": "+1: You gain 1 life.",
+      "loyalty": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sword-of-sinew-and-steel-destroys-both",
+      "title": "Sword of Sinew and Steel: destroy a planeswalker and an artifact",
+      "clauses": [2, 3],
+      "instructions": [
+        "Equip Sword of Sinew and Steel to Scenario Bear, attack P2, and target P2's Scenario Walker and Scenario Rock."
+      ],
+      "expectedOutcome": "Scenario Bear deals 4 combat damage to P2 (36); Scenario Walker and Scenario Rock are destroyed.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sword of Sinew and Steel", "Scenario Bear", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Walker", "Scenario Rock"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Walker"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Rock"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Walker", "Scenario Rock"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sword-of-sinew-and-steel-up-to-one-none",
+      "title": "Sword of Sinew and Steel: each target is up to one, so you may choose only one",
+      "clauses": [2, 3],
+      "instructions": [
+        "Equip Sword of Sinew and Steel to Scenario Bear, attack P2, target no planeswalker and only Scenario Rock."
+      ],
+      "expectedOutcome": "Scenario Rock is destroyed; Scenario Walker stays.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sword of Sinew and Steel", "Scenario Bear", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Walker", "Scenario Rock"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Rock"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Rock"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Walker"]
+          }
+        }
+      ]
+    }
+  ]
+}

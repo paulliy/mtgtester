@@ -457,6 +457,23 @@ export function parseCreateTokenSentence(
       ];
     }
   }
+  // "Create a [tapped] token that's a copy of this creature/Equipment" (Bloodforged Battle-Axe,
+  // Compy Swarm): the source itself, or its last known copiable values once it has left (CR
+  // 608.2h, 707.2).
+  {
+    const self = s.match(
+      /^create a (tapped )?token that's a copy of (?:~|this (?:creature|equipment|artifact|enchantment|permanent))$/,
+    );
+    if (self !== null)
+      return [
+        {
+          op: 'createTokenCopyOf',
+          ref: 'source',
+          count: constant(1),
+          ...(self[1] === undefined ? {} : { tapped: true as const }),
+        },
+      ];
+  }
   const copy = s.match(/^create (a|that many|\w+) tokens? that's a copy of it(, except .+)?$/i);
   if (copy !== null) {
     if (opts.triggerObject !== true) return null;
@@ -1700,7 +1717,21 @@ function parseEffectSentenceUntraced(
     allocCount?: CountSlotAllocator;
   } = {},
 ): Effect[] | null {
-  const s = sentence.toLowerCase();
+  const s = sentence
+    .toLowerCase()
+    // "Destroy all permanents other than this Equipment" (Worldslayer) is "all other permanents":
+    // the ability's own source is the one left out.
+    .replace(
+      /^destroy all (\w+) other than (?:~|this (?:artifact|creature|enchantment|equipment|permanent))$/,
+      'destroy all other $1',
+    )
+    // "Put target creature card from a graveyard onto the battlefield under your control" (Virtue
+    // of Persistence) is the older "return … from a graveyard to the battlefield", which already
+    // puts it under the ability's controller.
+    .replace(
+      /^put target (.+? card) from a graveyard onto the battlefield under your control$/,
+      'return target $1 from a graveyard to the battlefield',
+    );
   // "You may cast spells this turn as though they had flash" (Borne Upon a Wind, Emergence Zone):
   // a timing permission for the controller until the turn ends (CR 601.3b, 514.2).
   if (s === 'you may cast spells this turn as though they had flash')
@@ -1708,7 +1739,7 @@ function parseEffectSentenceUntraced(
   // "transform this creature" is the modern templating; "transform ~" the older printing that
   // `substituteSelfName` produces. Both name the ability's own source (CR 701.28a).
   if (
-    /^transform (?:it|~|this (?:artifact|creature|enchantment|land|permanent|planeswalker))$/.test(
+    /^transform (?:it|~|this (?:artifact|creature|enchantment|equipment|land|permanent|planeswalker))$/.test(
       s,
     )
   ) {
@@ -1967,6 +1998,30 @@ function parseEffectSentenceUntraced(
   // An explicit two-target clause is not two independent sentences: both targets are announced
   // together, as in Hull Breach's "destroy target artifact and target enchantment" mode.
   {
+    // "Destroy up to one target planeswalker and up to one target artifact" (Sword of Sinew and
+    // Steel): two variable-count slots, announced together, either of which may be empty.
+    const upToPair = s.match(/^destroy up to one target (.+?) and up to one target (.+)$/);
+    if (upToPair !== null && opts.allocCount !== undefined) {
+      const first = parseTargetClause(upToPair[1] as string);
+      const second = parseTargetClause(upToPair[2] as string);
+      if (first === null || second === null) return null;
+      const firstSlot = opts.allocCount(
+        first.kind,
+        { min: 0, max: 1 },
+        first.controller,
+        first.filter,
+      );
+      const secondSlot = opts.allocCount(
+        second.kind,
+        { min: 0, max: 1 },
+        second.controller,
+        second.filter,
+      );
+      return [
+        { op: 'destroyEachChosen', targetSlot: firstSlot },
+        { op: 'destroyEachChosen', targetSlot: secondSlot },
+      ];
+    }
     const pair = s.match(/^destroy target (.+?) and target (.+)$/);
     if (pair !== null) {
       const first = parseTargetClause(pair[1] as string);
@@ -1979,6 +2034,27 @@ function parseEffectSentenceUntraced(
           { op: 'destroy', target: secondTarget },
         ];
       }
+    }
+  }
+  // "You gain 3 life and you may return up to one target creature card from your graveyard to
+  // your hand" (Sword of Light and Shadow): the target is chosen as the ability is put on the
+  // stack, but whether to return it is still the controller's choice as it resolves (CR 608.2d).
+  {
+    const m = s.match(/^(.+) and you may (return up to one target .+)$/);
+    if (m !== null && opts.allocCount !== undefined) {
+      const first = parseEffectSentence(m[1] as string, alloc, card, opts);
+      const second = first === null ? null : parseEffectSentence(m[2] as string, alloc, card, opts);
+      if (first === null || second === null) return null;
+      return [
+        ...first,
+        {
+          op: 'chooseOne',
+          options: [
+            { effects: second, description: 'Return the chosen card' },
+            { effects: [], description: "Don't return it" },
+          ],
+        },
+      ];
     }
   }
   // "<effect> and <effect>" — two independent clauses joined by "and" rather than a comma (a
@@ -2002,9 +2078,13 @@ function parseEffectSentenceUntraced(
     const halves = [s.slice(0, i), s.slice(i + match[0].length)] as const;
     let trialSlots = 0;
     const trial: SlotAllocator = () => trialSlots++;
+    // The trial must not touch the real count slots either: an "up to one target" half would
+    // otherwise leave a phantom slot behind (Sword of Light and Shadow).
+    const trialOpts =
+      opts.allocCount === undefined ? opts : { ...opts, allocCount: () => trialSlots++ };
     const splittable = halves.every((half) => {
       const before = trialSlots;
-      if (parseEffectSentence(half, trial, card, opts) === null) return false;
+      if (parseEffectSentence(half, trial, card, trialOpts) === null) return false;
       return trialSlots === before || half.includes('target');
     });
     if (!splittable) continue;
@@ -4888,6 +4968,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     firstHead.when === 'dealsDamageToOpponent' ||
     firstHead.when === 'dealsDamageToPlayer' ||
     firstHead.when === 'dealtDamage' ||
+    firstHead.when === 'playerDealtDamage' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife'
       ? { thatMany: { kind: 'damageDealt' } as Value }
@@ -4945,7 +5026,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
               ...opts,
               selfSubject: false,
               ...(afterToken ? { triggerObject: false, afterToken: true } : {}),
-              ...(effects.filter((effect) => effect.op === 'createToken').length === 1
+              ...(effects.filter(
+                (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
+              ).length === 1
                 ? { afterCreateToken: true }
                 : {}),
               ...(lastTarget !== undefined

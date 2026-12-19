@@ -1531,7 +1531,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
         allocCount,
-        ...(effects.filter((effect) => effect.op === 'createToken').length === 1
+        ...(effects.filter(
+          (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
+        ).length === 1
           ? { afterCreateToken: true }
           : {}),
         ...(lastTarget === undefined
@@ -6038,7 +6040,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
           allocCount: lineAllocCount,
-          ...(lineEffects.filter((effect) => effect.op === 'createToken').length === 1
+          ...(lineEffects.filter(
+            (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
+          ).length === 1
             ? { afterCreateToken: true }
             : {}),
           ...(lastTarget === undefined

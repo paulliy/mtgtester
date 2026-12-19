@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "card": "Virtue of Persistence // Locthwain Scorn",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "virtue-of-persistence-reanimates-opponents-creature",
+      "title": "Virtue of Persistence: at your upkeep, take a creature card from any graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Virtue of Persistence, then play on to your next upkeep and target Scenario Ogre in P2's graveyard."
+      ],
+      "expectedOutcome": "Scenario Ogre enters the battlefield under your control.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Virtue of Persistence // Locthwain Scorn"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Virtue of Persistence/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtue-of-persistence-no-creature-card",
+      "title": "Virtue of Persistence: a noncreature card can't be put onto the battlefield",
+      "clauses": [1],
+      "instructions": [
+        "Cast Virtue of Persistence, then play on to your next upkeep with only Scenario Study in a graveyard."
+      ],
+      "expectedOutcome": "There is no creature card to target, so nothing enters; Scenario Study stays in P2's graveyard.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Virtue of Persistence // Locthwain Scorn"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Virtue of Persistence/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Study"]
+          }
+        }
+      ]
+    }
+  ]
+}

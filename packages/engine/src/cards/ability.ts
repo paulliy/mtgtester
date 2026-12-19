@@ -1753,6 +1753,8 @@ export type Effect =
       toughnessOverride?: number | Value;
       addKeywords?: KeywordAbility[];
       sacrificeAt?: 'endStep';
+      /** "Create a tapped token that's a copy of …" (Compy Swarm). */
+      tapped?: true;
       /**
        * Myriad (CR 702.116a): instead of `count` copies for the controller, for each opponent
        * other than the source's defending player, the controller may create a copy that's tapped
@@ -3016,7 +3018,15 @@ export type TriggerHead =
    * 702.90b). `player` is the damaged player. The event player is the SOURCE's controller, and
    * `sourceController: 'opponent'` limits it to sources the watcher's controller's opponents control.
    */
-  | { when: 'playerDealtDamage'; player: 'you' | 'each'; sourceController?: 'opponent' }
+  | {
+      when: 'playerDealtDamage';
+      /** `'opponent'`: an opponent of the watcher's controller was dealt it. */
+      player: 'you' | 'each' | 'opponent';
+      /** `'you'`: a source the watcher's controller controls (Niv-Mizzet, Visionary). */
+      sourceController?: 'opponent' | 'you';
+      /** "deals noncombat damage" (CR 120.2b): combat damage does not trigger it. */
+      noncombat?: true;
+    }
   /**
    * "Whenever a player attacks ..." (Firemane Commando, Breena, Mangara, Ever-Watching Threshold,
    * Frontier Warmonger, Tenuous Truce): queued once as an attack declaration is made (CR 508.2a),

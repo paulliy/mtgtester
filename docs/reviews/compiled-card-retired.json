@@ -457,6 +457,13 @@
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
+      "name": "Debtors' Knell",
+      "oracleId": "a9ff368b-5208-4ada-bb99-eccbf8eaea28",
+      "patchSha256": "e880d85ebba7ee5e095aa02e3e0101b1d0bc767c90b0ccdc1ad6021037d07dce",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads 'put target … card from a graveyard onto the battlefield under your control' (batch 35)."
+    },
+    {
       "name": "Delete",
       "oracleId": "01d0156f-c26a-4668-a3a4-15ee0790d1b6",
       "patchSha256": "cd60480aabce12bcde38329c673f2c7eac0edec2a607ddde6baa2e999e141533",
@@ -758,6 +765,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Giant Adephage",
+      "oracleId": "8e1d261d-b8d3-4fb1-922d-47789854b5b3",
+      "patchSha256": "e456b418cf0f932b7ccd30a05557be7fa41aa39f531e8ef5d030b6c12a6f4952",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
       "name": "Giott, King of the Dwarves",
       "oracleId": "c629fa91-e13c-494b-a95f-a91b7c52035a",
       "patchSha256": "89b28301247675689460d279f2ee594352d68454b41a08ffa0c4d5af2c75c0eb",
@@ -919,6 +933,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Homunculus Horde",
+      "oracleId": "b3c69bf4-880f-4198-a67c-87d23d9c3d41",
+      "patchSha256": "95890a52b31a3558ed8085e444d01c77cb77f522d387e9787cdecf540f8ad216",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
       "name": "Honden of Infinite Rage",
       "oracleId": "0cb76b04-d9c3-46fc-a3f2-5f0cb0d91761",
       "patchSha256": "030b86adf97cdf04088d7427b52f033347ccc695967dbca7168f52c0c0c36937",
@@ -994,6 +1015,13 @@
       "patchSha256": "c12a931fe86cedc61211810d0931981d6e29c3a38c7b8058ffde023fcc6c9047",
       "batch": "chunk-003",
       "reason": "Owner review on PR #72, 2026-11-17: the copy reads the event object after it left, so a departed creature yields no copy."
+    },
+    {
+      "name": "Improvised Arsenal",
+      "oracleId": "4f02aa99-481c-4089-8f7c-cfe7eaa7dda0",
+      "patchSha256": "d231fad95df55632ad09c29b2074a33d01232e9b6e2e24fcb57ecbcb0f4e632b",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
     },
     {
       "name": "Infectious Bite",
@@ -1290,6 +1318,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the copy reads the event object after it left, so a departed artifact yields no copy."
     },
     {
+      "name": "Mishra's Self-Replicator",
+      "oracleId": "5546d127-a961-4e33-bbc9-06ee14b0cb04",
+      "patchSha256": "91f56ae372ceed3668d49f4fd0f6f22323d0910ed13e90e1e8f7695e606abdd7",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
       "name": "Mob Justice",
       "oracleId": "0ff97869-f27c-4379-92fd-605062aa5418",
       "patchSha256": "83949ebafbc85ee7a0d1846b896682a25952d4c656d5800e3f54159af1eef765",
@@ -1330,6 +1365,13 @@
       "patchSha256": "4d72f25a34683fb8740f05d4e11b19e372c96b73ca97580ea0293b78a3a519b3",
       "batch": "chunk-001",
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
+    },
+    {
+      "name": "Myr Propagator",
+      "oracleId": "d071e2fc-3be8-4168-afa9-ba34edad18b9",
+      "patchSha256": "ef6e8a1aaafff40b4ac24b0f6a9116306f3c7e39be4f1e1364d23f0888a5e2ee",
+      "batch": "chunk-012",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
     },
     {
       "name": "Natural Order",
@@ -1416,6 +1458,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Pack Rat",
+      "oracleId": "5632c2df-71e6-41b7-b8f5-c683812cc0e2",
+      "patchSha256": "6a91dab3a3fc7b86449c322e7a604f17db261ed356bbae1a422236995e9b3149",
+      "batch": "chunk-004",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
       "name": "Pearl of Wisdom",
       "oracleId": "91ddd2bd-2dec-4670-8edb-e89c009b2187",
       "patchSha256": "96214f37e283c348495400e61c6d3cbf6ee6ab100877c8c39ccb56d42f050767",
@@ -1456,6 +1505,13 @@
       "patchSha256": "efe226a033ada28591fd0d02fcd866843cfb79be54acefb76afc22c0bf1593b8",
       "batch": "chunk-010",
       "reason": "A battlefield selfOnly activation cost reduction is never applied (chunk 012)."
+    },
+    {
+      "name": "Polyraptor",
+      "oracleId": "e47e3a40-f51f-41ed-8e7c-06200a2abc22",
+      "patchSha256": "1e68ab2d2e830cee1bd678f98ea815d49fae053d9c089479d64ffd6cf2dc58d9",
+      "batch": "chunk-004",
+      "reason": "The interpreter now reads token copies of the card itself (batch 35)."
     },
     {
       "name": "Power Fist",
@@ -2011,6 +2067,13 @@
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
     },
     {
+      "name": "Teneb, the Harvester",
+      "oracleId": "d41f0357-f1d6-45cc-b8ea-4efa41da1448",
+      "patchSha256": "171c85a2d0f4a987299c0aed7c03904b2af6064a4051a77c4c67f4e0da81f08b",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads 'put target … card from a graveyard onto the battlefield under your control' (batch 35)."
+    },
+    {
       "name": "Thalia, Heretic Cathar",
       "oracleId": "13be47e4-9da2-4f9e-baf0-db96f7777ccb",
       "patchSha256": "3496fb51f3f66b74bb8e9be19472dea6f752920a36b4993a2b92c2993a032bb2",
@@ -2128,6 +2191,13 @@
       "patchSha256": "189d89069a39dd8d1046206ba677c3e524e2adbc03d46272ab07ff150f028e89",
       "batch": "chunk-012",
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
+      "name": "Vat Emergence",
+      "oracleId": "03e59169-d8f8-40da-b5f7-645d16365e7b",
+      "patchSha256": "b5403c565979f10cffcebdf2758bf124421800451897a5c2435ed117f12d5b54",
+      "batch": "chunk-006",
+      "reason": "The interpreter now reads 'put target … card from a graveyard onto the battlefield under your control' (batch 35)."
     },
     {
       "name": "Vat of Rebirth",

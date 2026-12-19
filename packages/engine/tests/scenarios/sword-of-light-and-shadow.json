@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Sword of Light and Shadow",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sword-of-light-and-shadow-life-and-return",
+      "title": "Sword of Light and Shadow: gain 3 life and return a creature card",
+      "clauses": [2, 3],
+      "instructions": [
+        "Equip Sword of Light and Shadow to Scenario Bear, attack P2, target Scenario Ogre in your graveyard, and return it as the trigger resolves."
+      ],
+      "expectedOutcome": "P2 takes 4 (36); you gain 3 life (43) and Scenario Ogre returns to your hand.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sword of Light and Shadow", "Scenario Bear", "Plains", "Plains"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Return the chosen card"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sword-of-light-and-shadow-decline-on-resolution",
+      "title": "Sword of Light and Shadow: with a card targeted, you may still decline to return it",
+      "clauses": [2, 3],
+      "instructions": [
+        "Equip Sword of Light and Shadow to Scenario Bear, attack P2, target Scenario Ogre, then decline to return it as the trigger resolves."
+      ],
+      "expectedOutcome": "You gain 3 life (43); Scenario Ogre stays in your graveyard.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sword of Light and Shadow", "Scenario Bear", "Plains", "Plains"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Don't return it"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

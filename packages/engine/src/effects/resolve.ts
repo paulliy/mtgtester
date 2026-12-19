@@ -758,7 +758,15 @@ export function* dealDamageToPlayer(
     });
     // "Whenever a source ... deals damage to you" watches damage actually dealt, once per source's
     // damage event, infect included (CR 702.90b).
-    queuePlayerTriggersForEvent(ctx, 'playerDealtDamage', target.id, amount, source.controllerId);
+    queuePlayerTriggersForEvent(
+      ctx,
+      'playerDealtDamage',
+      target.id,
+      amount,
+      source.controllerId,
+      undefined,
+      opts.combat,
+    );
     // "Whenever this creature deals damage to an opponent" needs damage actually dealt (after every
     // modifier), so it is queued here, only for a source still on the battlefield.
     // Whose opponent the player is depends on the watching ability's controller (Curiosity on
@@ -8426,7 +8434,23 @@ function* executeAbilityEffects(
         let entering = 0;
         for (let i = 0; i < amountOf(effect.count); i++)
           entering += yield* tokensEntering(controller.id);
-        for (const token of createTokens(ctx, spec, entering, controller.id, false, true)) {
+        const battlefieldBeforeCopies = new Set(ctx.state.battlefield.map((perm) => perm.id));
+        const madeCopies = createTokens(
+          ctx,
+          spec,
+          entering,
+          controller.id,
+          copyOptions.tapped === true,
+          true,
+        );
+        // "Exile that token at the beginning of the next end step" (Stormsplitter) follows it.
+        createdThisResolutionEvent.push(
+          ...madeCopies,
+          ...tokensCreatedSince(ctx, battlefieldBeforeCopies).filter(
+            (token) => !madeCopies.includes(token),
+          ),
+        );
+        for (const token of madeCopies) {
           if (copyOptions.goadedForRestOfGame === true)
             addGoadRequirement(ctx, token, controller.id, true);
           if (copyOptions.sacrificeAt === 'endStep') {

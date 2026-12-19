@@ -207,6 +207,11 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const crime = firstLine.match(/^whenever you commit a crime, (.*)$/);
   // "Whenever you gain life" (Ajani's Pridemate) / "Whenever an opponent loses life" (Exquisite
   // Blood): one event per life gain or loss, with the amount (CR 119.9, 119.10).
+  // "Whenever a source you control deals noncombat damage to an opponent" (Niv-Mizzet,
+  // Visionary): any source, a spell included, once per source's damage event to each opponent.
+  const noncombatToOpponent = firstLine.match(
+    /^whenever a source you control deals noncombat damage to an opponent, (.+)$/,
+  );
   const lifeChange = firstLine.match(
     /^whenever (you|a player|an opponent) (gains?|loses?) life( for the first time each turn)?, (.*)$/,
   );
@@ -441,6 +446,11 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       ? [{ when: 'gainsLife', player }]
       : [{ when: 'losesLife', player, ...(firstTime ? { firstTimeEachTurn: true as const } : {}) }];
     body = lifeChange[4] as string;
+  } else if (noncombatToOpponent !== null) {
+    heads = [
+      { when: 'playerDealtDamage', player: 'opponent', sourceController: 'you', noncombat: true },
+    ];
+    body = noncombatToOpponent[1] as string;
   } else if (foretell !== null) {
     heads = [{ when: 'foretells', player: 'you' }];
     body = foretell[1] as string;

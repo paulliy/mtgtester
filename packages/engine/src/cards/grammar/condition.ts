@@ -145,6 +145,9 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
       return { kind: 'cardsInYourGraveyard', cmp: '>=', n };
     }
   }
+  // "if you control a commander" (Biowaste Blob): anyone's commander, as long as you control it.
+  if (clause === 'you control a commander')
+    return countPermanents({ kind: 'isCommander' }, 'you', '>=', 1);
   const m = clause.match(/^you control (.+)$/);
   if (m === null) return null;
   const selector = parseTriggerSubject(m[1] as string, card);

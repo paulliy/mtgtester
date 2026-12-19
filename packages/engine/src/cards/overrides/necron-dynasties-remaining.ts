@@ -7,12 +7,11 @@ import {
   mana,
   manaCost,
   onCombatDamageToPlayer,
-  spell,
   triggered,
 } from '../templates';
 import { constant } from '../value';
 import type { TokenSpec } from '../ability';
-import { allOf, anyOf, ofType, SELF, YOURS } from '../selector';
+import { allOf, ofType, SELF, YOURS } from '../selector';
 import { defineCard, unsupportedCard } from './index';
 import { INSECT_1_1_FLYING, NECRON_WARRIOR_2_2 as NECRON_WARRIOR_TOKEN } from '../tokens';
 
@@ -21,29 +20,8 @@ const NECRON: TokenSpec = NECRON_WARRIOR_TOKEN;
 export function registerNECRON_DYNASTIES_REMAININGOverrides(): void {
   // Anrakyr the Traveller: restored in coverage PR02. The interpreter reads the attack trigger's
   // pay-life cast from hand or graveyard (castForLifeFromZones), so no override remains.
-  // Coverage PR01 (was contained by necron-remaining-batch-2): the resolving Beacon itself is shuffled into its owner's library.
-  defineCard(
-    'aef874fa-93c0-4f86-8b0d-dc24ec51467d',
-    'Beacon of Unrest',
-    [
-      "Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle ~ into its owner's library.",
-    ],
-    {
-      spellAbility: spell({
-        targets: [
-          {
-            kind: 'cardInGraveyard',
-            filter: anyOf(ofType('Artifact'), ofType('Creature')),
-            graveyardOwnerScope: 'any',
-          },
-        ],
-        effects: [
-          { op: 'graveyardToBattlefield', target: 0 },
-          { op: 'resolvingSpellShuffleIntoLibrary' },
-        ],
-      }),
-    },
-  );
+  // Beacon of Unrest: restored in coverage batch 35. The interpreter reads the graveyard
+  // reanimation and the resolving spell's shuffle, so no override remains.
   // Catalog audit necron-remaining-batch-4: type change omits spells and other zones.
   unsupportedCard(
     '5443557e-440f-4fdd-a29b-7740d7cec085',

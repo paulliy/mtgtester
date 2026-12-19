@@ -454,6 +454,22 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     page.locator('.log .line .text').filter({ hasText: text });
 
   /** Wait until the game waits on a pass (or has ended), so "not offered" is checked on a settled UI. */
+  /** Activate `equipment`'s Equip ability at the P1 creature `creature`. */
+  async function equipTo(page: Page, equipment: string, creature: string): Promise<void> {
+    const source = permanent(page, 'P1', equipment).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const equip = page.locator('.source-actions .source-action-row button').filter({
+      hasText: /Equip/,
+    });
+    if ((await equip.count()) > 0) await equip.first().click();
+    const chosen = permanent(page, 'P1', creature).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    const confirm = confirmButton(page);
+    if (await visibleSoon(confirm)) await confirm.click();
+  }
+
   async function settled(page: Page): Promise<void> {
     await expect(
       page.getByRole('button', { name: 'Pass priority', exact: true }).or(gameOver(page)),
@@ -3201,6 +3217,169 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await attack(page, [['Tuya Bearclaw', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
       await expect(permanent(page, 'P1', 'Tuya Bearclaw').locator('.pt')).toHaveText('2/2');
+    },
+    'harvester-own-land': async (page) => {
+      await playLand(page, 'Swamp');
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(permanent(page, 'P1', 'Nightshade Harvester').locator('.counters')).toHaveCount(
+        0,
+      );
+    },
+    'harvester-opponent-land': async (page) => {
+      await attack(page, []);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(
+        permanent(page, 'P1', 'Nightshade Harvester').locator('.counters'),
+      ).toContainText('1');
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'stormsplitter-sorcery-makes-copy': async (page) => {
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await passStackUntil(page, logLine(page, /Stormsplitter[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Stormsplitter')).toHaveCount(2);
+    },
+    'stormsplitter-copy-exiled-at-end-step': async (page) => {
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await passStackUntil(page, logLine(page, /Stormsplitter[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Stormsplitter')).toHaveCount(2);
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Stormsplitter')).toHaveCount(1);
+    },
+    'stormsplitter-creature-spell-no-copy': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Stormsplitter')).toHaveCount(1);
+    },
+    'niv-mizzet-visionary-shock-opponent-draws': async (page) => {
+      await castAtSeat(page, 'Scenario Shock', 'P2');
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Goblin')).toHaveCount(0);
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'niv-mizzet-visionary-damage-to-creature-no-draw': async (page) => {
+      await castAt(page, 'Scenario Shock', ['P2', 'Scenario Ogre'], /Scenario Shock[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'niv-mizzet-visionary-combat-damage-no-draw': async (page) => {
+      await attack(page, [['Niv-Mizzet, Visionary', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'sword-of-sinew-and-steel-destroys-both': async (page) => {
+      await equipTo(page, 'Sword of Sinew and Steel', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const prompt = page.getByRole('button', { name: /^Target Scenario Walker/ }).first();
+      await passStackUntil(page, prompt);
+      await prompt.click();
+      await page
+        .getByRole('button', { name: /^Target Scenario Rock/ })
+        .first()
+        .click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rock'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Walker')).toHaveCount(1);
+      await expect(life(page, 'P2')).toHaveText('36');
+    },
+    'sword-of-sinew-and-steel-up-to-one-none': async (page) => {
+      await equipTo(page, 'Sword of Sinew and Steel', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const none = page.getByRole('button', { name: /Choose no more targets/ }).first();
+      await passStackUntil(page, none);
+      await none.click();
+      await page
+        .getByRole('button', { name: /^Target Scenario Rock/ })
+        .first()
+        .click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rock'));
+      await expect(permanent(page, 'P2', 'Scenario Walker')).toHaveCount(1);
+    },
+    'worldslayer-destroys-everything-else': async (page) => {
+      await equipTo(page, 'Worldslayer', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rock'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Worldslayer')).toHaveCount(1);
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'worldslayer-blocked-destroys-nothing': async (page) => {
+      await equipTo(page, 'Worldslayer', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Rock')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains').first()).toBeVisible();
+    },
+    'dowsing-dagger-transforms': async (page) => {
+      await equipTo(page, 'Dowsing Dagger', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await decide(page, 'Yes');
+      await passStackUntil(page, permanent(page, 'P1', 'Lost Vale'));
+      await expect(life(page, 'P2')).toHaveText('36');
+    },
+    'dowsing-dagger-blocked-no-transform': async (page) => {
+      await equipTo(page, 'Dowsing Dagger', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Dowsing Dagger')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Lost Vale')).toHaveCount(0);
+    },
+    'sword-of-light-and-shadow-life-and-return': async (page) => {
+      await equipTo(page, 'Sword of Light and Shadow', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const prompt = page.getByRole('button', { name: /^Target Scenario Ogre/ }).first();
+      await passStackUntil(page, prompt);
+      await prompt.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await decide(page, 'Return the chosen card');
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(life(page, 'P1')).toHaveText('43');
+      await expect(life(page, 'P2')).toHaveText('36');
+    },
+    'sword-of-light-and-shadow-decline-on-resolution': async (page) => {
+      await equipTo(page, 'Sword of Light and Shadow', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const prompt = page.getByRole('button', { name: /^Target Scenario Ogre/ }).first();
+      await passStackUntil(page, prompt);
+      await prompt.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await decide(page, "Don't return it");
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
+    'virtue-of-persistence-reanimates-opponents-creature': async (page) => {
+      await startCastMode(
+        page,
+        'Virtue of Persistence // Locthwain Scorn',
+        /Virtue of Persistence/,
+      );
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'virtue-of-persistence-no-creature-card': async (page) => {
+      await startCastMode(
+        page,
+        'Virtue of Persistence // Locthwain Scorn',
+        /Virtue of Persistence/,
+      );
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Study')).toHaveCount(1);
     },
   };
 }

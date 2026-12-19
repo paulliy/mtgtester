@@ -92,6 +92,7 @@
     "Bilbo, Luckwearer // Burglar's Plot": "d251e9cbbeef3703077bb0422ba6f617b5697e4148b560cc472b9b12689a5470",
     "Bilbo's Gambit": "21f251166fa3895f74a7ffd11f2914f0c02a73564ca5ab87a76680b43633bf48",
     "Biotransference": "75cf757c56952b0b058583a69b3c9be8d425de68030a2fe0d1fc3c3fa82ef0e7",
+    "Biowaste Blob": "f30fe59397e14379d07d4e06f5c5af9afe41508fe7bdc5bc4af9fc82f4200c8e",
     "Birthing Pod": "040e4d941b88424b08aef880bceb56b1e2d8c3cc9023b09a7ea08e21608cca3c",
     "Bite of the Black Rose": "84215ef9486c9d47827953d939042b83729e67e3671cb006dc668ef6309f6395",
     "Black Bolt, Inhuman King": "db53d857faae9d00e9f233eae5e77aaefaf2798661c14cc011220e1f7e5a5c23",
@@ -233,6 +234,7 @@
     "Doom Blade": "8e330b184c842bf2eee624c22a034712dca95eab5bdbbe7e076806bd79e1eb10",
     "Doorkeeper Thrull": "34ad95ef1162e46cb2fe6e2bad6fe4dd85b3430a6eb1f42ca199079bca18383e",
     "Doubling Season": "29cbbf395bd025529847fcca26f09f4542d1ed8dfd1c72755eaec04f126ee298",
+    "Dowsing Dagger // Lost Vale": "9c45fdcaf306ac31e078df27e513c1ddb6e62ccc9c8395ac4b604e66c34876ae",
     "Dracogenesis": "745736a0814d4194a8c449887bfe2a7bb916190dfcb1b60d2540897131dce831",
     "Draconic Lore": "b13d523144d66dd25d69f868201a60fbc75f9a1b2daf64722438e2aaf0d8d2f3",
     "Dragon Mage": "7538fb83023a8f039c6c5e9ab24fc7d5fba9a0ec0f13defa7ff5f9136bdd3b1a",
@@ -570,6 +572,7 @@
     "Nightscape Familiar": "202bcffac838bc123f746413b6a484065753264e624d49a53aba2f51b3b80639",
     "Nightshade Harvester": "2c5c8bd3cfc428b479e524eda36bb0908451ebcd185741c69991d49041102859",
     "Nils, Discipline Enforcer": "4b08785cec3c0e9c1c5e4aea30160faebdf81b037e7f82fb75675151bb8a002e",
+    "Niv-Mizzet, Visionary": "7100d2c07a2eefd42c230b777de785fbad66b054fad07a138953f7bcfd9ca158",
     "Noble Hierarch": "33e9585643fc0d9fc2f6bb6b2a9a44d897086e50c6b4ea1bccc88d4c70547112",
     "Null Rod": "cfbe5ee8708e8a4ba90e5a826f5b49fbcadbdc4e2acffd2adb8f266ba28d5f1b",
     "Nullmage Shepherd": "9778d0c0a47ec527656f5c9551f1708cfbf65ce71b0636143efe86c288b3ba1a",
@@ -772,6 +775,7 @@
     "Stormchaser Drake": "03e169a5cbc83a710210d7df56c291032cf13fe9aa1abb8e090fb871d2e72131",
     "Stormkeld Vanguard // Bear Down": "0a26d28d22a0131b126009223386bd782c8febb7185aeaac520954c9cc3db801",
     "Stormshriek Feral // Flush Out": "b3f35f2f7f727ffbbf729a33e782b9abdda4b079cd9d23c29e46c1a4c4e73a53",
+    "Stormsplitter": "19f4900e26193ec42462069d10dc4d14a78e16e010e26e1137bf12ead609b5e3",
     "Stridehangar Automaton": "56e5e6d2e4f80d0ad7b28ce20b828677f596e8a0806efc6e4adf9d6b5eb4582a",
     "Stubborn Denial": "bdaa41055aa2184ee87b53e0f78353afe78283a064ccc310e3e6984e5c136f40",
     "Sun Titan": "08c2cf665d45ba911d1a04180a470311b3bf07b4137fb314c499e999afaeb776",
@@ -782,6 +786,8 @@
     "Survival of the Fittest": "8b5faf09cc59b4cf1e4fa24d8910ab627fb23f4664fdffbcbd8a8079bbccacc1",
     "Suspend": "09929ddc35290c95e1e2b5a2aa29ad208b77900e7720d1fd632aa2978a8828a4",
     "Sweet-Gum Recluse": "b7a06140e0022bef19a4a2e2b61c1d72dd7173f61421f1acfe414da5eee7e541",
+    "Sword of Light and Shadow": "c53fb4257f1cbc702d3c4a7785e76cc95e3bd22e685b4f6582b9c9d21c75f449",
+    "Sword of Sinew and Steel": "3d5e9eed3a6e9cd457d359d71467543f72caf138991a7a01b38070b2f244cc94",
     "Sylvan Library": "cd4deadd3315a0dc7a4fb3c9bfc11ebd861c095e0b7d5e56383c8e9ba6437678",
     "Sylvan Reclamation": "5682177705c6c6ef5b2dccfc5926514a68168bac41623daea143bf738b440274",
     "Syncopate": "3705b52e55725fe6d6d66396e8c4eb2513bc56e50b122ca75d1ea6b331f9c693",
@@ -897,6 +903,7 @@
     "Vigean Graftmage": "dd42fa4af6fe68996fc19d54535d43d6ef28cc4915fe353b5d36a6451a592e9b",
     "Vindictive Lich": "d04dc4ea8e3fb88bf5c805e6882677aba7418b9d72ee93aa585c7bab085f08a6",
     "Vines of the Recluse": "f2c0d781f78d8f0913015639fd49335ca94290b11bbbe8d4b6e795653e45f41e",
+    "Virtue of Persistence // Locthwain Scorn": "dc6cfba66c09b4e0d09c4563e91dd1bfaf657bfcc2891260c9723c7ea068fb18",
     "Vivid Creek": "367ba0735ca30fc563c630465bdad29fba936399ba9f92fd28bce8548c7fecc1",
     "Voice of Many": "63a689cdc880b92b9c729e38b25e18cdb455d1c284bbd306e20cdb6e8fa787c7",
     "Vorrac Battlehorns": "aa7bfbeb25e859b3bdfe71567a7955537625af015e43dabd938419fcaed8d7ff",
@@ -925,6 +932,7 @@
     "Wizard's Retort": "260eecc0cb297f7cf1401e2e2249b801a24cf8f93647d6201271ad0739e2afe7",
     "Woodland Acolyte // Mend the Wilds": "f5f96c0e61f618a8aea7980123840a07d9f904deb5d24d378f6cf1af1bce8d9d",
     "Workshop Assistant": "e33cf0e7cfea2bd2dfcf5aa0d97cd9b9c56bbcbcc9eb93303ad63bf83d4794b5",
+    "Worldslayer": "3b8dfa12b34c390226e6a82ecede0a5b806cd313c6f5db2fec98adbc059c104d",
     "Worm Harvest": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d",
     "Xenagos, God of Revels": "dfe7ee79fe6d8e7918e0add5c742cc721d77cd73ae45bb751f259920e02ed91a",
     "You Are Already Dead": "e731f91b59be23581756cc45ff9a88682a5f4991ceb96091524d970b3c6b3720",
@@ -4120,6 +4128,39 @@
       "defense": null,
       "keywords": [
         "Mill"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "19f4900e26193ec42462069d10dc4d14a78e16e010e26e1137bf12ead609b5e3": {
+      "oracleId": "4a9ae0d9-5ee7-4289-9333-ef0bcc3079ca",
+      "scryfallId": "56f214d3-6b93-40db-a693-55e491c8a283",
+      "name": "Stormsplitter",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Otter Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Otter",
+        "Wizard"
+      ],
+      "oracleText": "Haste\nWhenever you cast an instant or sorcery spell, create a token that's a copy of this creature. Exile that token at the beginning of the next end step.",
+      "power": "1",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -8071,6 +8112,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "3b8dfa12b34c390226e6a82ecede0a5b806cd313c6f5db2fec98adbc059c104d": {
+      "oracleId": "31be715f-9ad3-435c-9e52-e108fe96b969",
+      "scryfallId": "db6c6b15-40f3-4556-978f-878bedb13762",
+      "name": "Worldslayer",
+      "manaCost": "{5}",
+      "cmc": 5,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Whenever equipped creature deals combat damage to a player, destroy all permanents other than this Equipment.\nEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3ba13764d452400831541e37c2b7a16dca91265614e3b979c6d5f27f229e0950": {
       "oracleId": "4b8183e6-4ff2-4254-9ee0-0ebbf8cef4a3",
       "scryfallId": "f54acc9f-d128-49d4-b1a9-47a7ece13833",
@@ -8249,6 +8318,34 @@
       "defense": null,
       "keywords": [
         "Overload"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3d5e9eed3a6e9cd457d359d71467543f72caf138991a7a01b38070b2f244cc94": {
+      "oracleId": "ccab4509-f189-4610-9597-547e7f6b0775",
+      "scryfallId": "c081e5cf-81e2-4afb-a912-8267de29e88d",
+      "name": "Sword of Sinew and Steel",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Equipped creature gets +2/+2 and has protection from black and from red.\nWhenever equipped creature deals combat damage to a player, destroy up to one target planeswalker and up to one target artifact.\nEquip {2}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -13783,6 +13880,43 @@
         "defense": null
       }
     },
+    "7100d2c07a2eefd42c230b777de785fbad66b054fad07a138953f7bcfd9ca158": {
+      "oracleId": "d9f1dc61-831e-4244-a2da-aa9da6fd5b50",
+      "scryfallId": "7a69a618-d588-4745-8ede-0ff0a9f356f1",
+      "name": "Niv-Mizzet, Visionary",
+      "manaCost": "{4}{U}{R}",
+      "cmc": 6,
+      "colors": [
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Dragon Wizard",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon",
+        "Wizard"
+      ],
+      "oracleText": "Flying\nYou have no maximum hand size.\nWhenever a source you control deals noncombat damage to an opponent, you draw that many cards.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "715b41d0cd1402f6bfbb0639a40dc11ba07df7b410fde9d856b17d50b271b5e0": {
       "oracleId": "ba4e4afb-24bb-47de-aba8-89d21b11d45c",
       "scryfallId": "3a08f7fe-8ca9-4604-85c8-9050298730ea",
@@ -18474,6 +18608,46 @@
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
+    },
+    "9c45fdcaf306ac31e078df27e513c1ddb6e62ccc9c8395ac4b604e66c34876ae": {
+      "oracleId": "df34a6ad-ae1c-4470-8c9e-49815bba1973",
+      "scryfallId": "514d53be-6ade-4f73-a844-e9ae2dafd6ce",
+      "name": "Dowsing Dagger // Lost Vale",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.\nEquipped creature gets +2/+1.\nWhenever equipped creature deals combat damage to a player, you may transform this Equipment.\nEquip {2}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Transform",
+        "Equip"
+      ],
+      "layout": "transform",
+      "commanderLegality": "legal",
+      "isBasicLand": false,
+      "backFace": {
+        "name": "Lost Vale",
+        "typeLine": "Land",
+        "oracleText": "(Transforms from Dowsing Dagger.)\n{T}: Add three mana of any one color.",
+        "manaCost": null,
+        "colors": [],
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null
+      }
     },
     "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9": {
       "oracleId": "6c25c6b5-d98c-4eb4-aacd-b6960a8779a9",
@@ -23401,6 +23575,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "c53fb4257f1cbc702d3c4a7785e76cc95e3bd22e685b4f6582b9c9d21c75f449": {
+      "oracleId": "01c8a554-45a6-46ca-b40a-af0fd4529e40",
+      "scryfallId": "e4dbd98c-5d78-4a15-995e-6baee2116f5d",
+      "name": "Sword of Light and Shadow",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Equipped creature gets +2/+2 and has protection from white and from black.\nWhenever equipped creature deals combat damage to a player, you gain 3 life and you may return up to one target creature card from your graveyard to your hand.\nEquip {2}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "c54405eb5239c1f1e0a2d244840aa7e3556a77fd337fc66c43625478c53a6dff": {
       "oracleId": "7e40f37c-9a0c-40e0-b195-7ea94b12f798",
       "scryfallId": "ad42a3fd-21ae-49cf-b11d-3700835f2f96",
@@ -26352,6 +26554,47 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "dc6cfba66c09b4e0d09c4563e91dd1bfaf657bfcc2891260c9723c7ea068fb18": {
+      "oracleId": "fae36da0-bf9c-484f-b2fe-dd8ab2effc5c",
+      "scryfallId": "f1e5cafb-b0e6-4ee5-8c58-6f8e5ef2b9da",
+      "name": "Virtue of Persistence // Locthwain Scorn",
+      "manaCost": "{5}{B}{B}",
+      "cmc": 7,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "adventure",
+      "commanderLegality": "legal",
+      "isBasicLand": false,
+      "backFace": {
+        "name": "Locthwain Scorn",
+        "typeLine": "Sorcery — Adventure",
+        "oracleText": "Target creature gets -3/-3 until end of turn. You gain 2 life.",
+        "manaCost": "{1}{B}",
+        "colors": [
+          "B"
+        ],
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null
+      }
+    },
     "dc6ec963c76cddaf6add831da4fd2f1eaf97c23fc0b035f66702f1ecefc40736": {
       "oracleId": "ec08df88-3c13-4940-a090-0c502b9b12f1",
       "scryfallId": "1687ea64-fcc0-4bd8-aa7e-3c893d4ef2a8",
@@ -29178,6 +29421,36 @@
       "oracleText": "Target creature gets +1/+2 and gains reach until end of turn. Untap it. (A creature with reach can block creatures with flying.)",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f30fe59397e14379d07d4e06f5c5af9afe41508fe7bdc5bc4af9fc82f4200c8e": {
+      "oracleId": "7fa8647a-7668-4db9-a77d-87e004b160e1",
+      "scryfallId": "8bbf476f-ccc8-42ac-8d01-64bb85552acd",
+      "name": "Biowaste Blob",
+      "manaCost": "{2}{G}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Ooze",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Ooze"
+      ],
+      "oracleText": "Oozes you control get +1/+1.\nAt the beginning of your upkeep, if you control a commander, create a token that's a copy of this creature.",
+      "power": "0",
+      "toughness": "0",
       "loyalty": null,
       "defense": null,
       "keywords": [],

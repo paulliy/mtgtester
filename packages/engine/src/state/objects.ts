@@ -4963,6 +4963,8 @@ export function queuePlayerTriggersForEvent(
   sourceControllerId?: PlayerId,
   /** `losesLife`: this is the player's first life loss this turn. */
   firstThisTurn?: boolean,
+  /** `playerDealtDamage`: the damage was combat damage. */
+  combatDamage?: boolean,
 ): void {
   assertTriggerEventFamily(when, 'player');
   // One read scope for the scan: it only queues triggers, so the board's characteristics are
@@ -4994,6 +4996,14 @@ export function queuePlayerTriggersForEvent(
             (opponent) => opponent.id === sourceControllerId,
           )
         )
+          continue;
+        if (
+          spec.when === 'playerDealtDamage' &&
+          spec.sourceController === 'you' &&
+          sourceControllerId !== perm.controllerId
+        )
+          continue;
+        if (spec.when === 'playerDealtDamage' && spec.noncombat === true && combatDamage !== false)
           continue;
         const eventPlayerId =
           spec.when === 'playerDealtDamage' && sourceControllerId !== undefined
