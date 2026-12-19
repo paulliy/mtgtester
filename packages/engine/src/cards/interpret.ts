@@ -105,7 +105,6 @@ import {
   manaValueAtMost,
   powerAtLeast,
   selectorIsEventOnlyInLayer,
-  withKeyword,
 } from './selector';
 import type { Value } from './value';
 import { constant } from './value';
@@ -3664,13 +3663,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     mdfcLandFace === null ? undefined : [mdfcLandFace];
 
   if (card.name === 'Dragon Tempest') {
-    // Only the haste line is bespoke; the Dragon damage line is read by the effect grammar.
-    triggers.push(
-      triggered(whenEnters(allOf(ofType('Creature'), withKeyword('flying'), YOURS)), {
-        effects: [{ op: 'grantKeywordUntilEot', keyword: 'haste', target: 'triggerObject' }],
-        description: 'Flying ETB haste',
-      }),
-    );
+    // Both lines are read by the ordinary grammar now; only the reason reset below stays bespoke.
     reasons.length = 0;
   } else if (card.name === 'Iymrith, Desert Doom') {
     staticEffects.push({

@@ -5476,41 +5476,6 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Flying ETB haste",
-        "effects": [
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": "triggerObject"
-          }
-        ],
-        "kind": "triggered",
-        "targets": [],
-        "trigger": {
-          "subject": {
-            "kind": "permanent",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "keyword": "flying",
-                  "kind": "hasKeyword"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                }
-              ]
-            }
-          },
-          "when": "enters"
-        }
-      },
-      {
         "description": "Whenever a creature you control with flying enters, it gains haste until end of turn.",
         "effects": [
           {
