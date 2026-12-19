@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Cavalier of Night",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cavalier-of-night-sacrifice-then-destroy",
+      "title": "Cavalier of Night: sacrifice another creature, and when you do, destroy target creature an opponent controls",
+      "clauses": [2],
+      "instructions": [
+        "Cast Cavalier of Night and sacrifice Scenario Bear; the reflexive trigger targets P2's Scenario Ogre (the only legal target)."
+      ],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre both go to their owners' graveyards.",
+      "seats": {
+        "P1": {
+          "hand": ["Cavalier of Night"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cavalier of Night/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Sacrifice Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cavalier-of-night-decline",
+      "title": "Cavalier of Night: sacrificing nothing destroys nothing",
+      "clauses": [2],
+      "instructions": ["Cast Cavalier of Night and sacrifice nothing."],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre both stay on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Cavalier of Night"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cavalier of Night/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice nothing"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

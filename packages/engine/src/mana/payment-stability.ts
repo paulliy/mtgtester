@@ -314,6 +314,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'attackRestriction',
   'attackTax',
   'cantAttackAlone',
+  'cantAttackOrBlockUnless',
   'cantAttackOwner',
   'cantBeCountered',
   'cantBeSacrificed',

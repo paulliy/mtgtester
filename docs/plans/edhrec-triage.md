@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2168 | 9.88% |
-| line | 1731 | 9.41% |
-| subject | 1036 | 4.95% |
+| effect | 2154 | 9.79% |
+| line | 1721 | 9.35% |
+| subject | 1039 | 4.94% |
 | trigger event | 328 | 1.32% |
-| cost | 258 | 1.04% |
-| target | 141 | 0.61% |
+| cost | 259 | 1.04% |
+| target | 142 | 0.61% |
 | amount | 120 | 0.46% |
-| condition | 100 | 0.44% |
+| condition | 119 | 0.60% |
 | card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2168)
+## effect (2154)
 
 - 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 18 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 
-## line (1731)
+## line (1721)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,23 +55,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1036)
+## subject (1039)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
 - 15 × `target creature you control` (Sylvan Safekeeper, Zack Fair, Royal Treatment)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 10 × `opponent` (Fanatic of Mogis, Goblin Chainwhirler, Voldaren Epicure)
+- 9 × `your commander` (Tome of Legends, Siege-Gang Lieutenant, Angelic Field Marshal)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `this spacecraft` (Extinguisher Battleship, Larval Scoutlander, Sledge-Class Seedship)
-- 7 × `your commander` (Tome of Legends, Siege-Gang Lieutenant, Loyal Subordinate)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
+- 6 × `target creature` (Fists of Flame, Basilisk Gate, Timberwatch Elf)
 - 6 × `opponents you have` (Chittering Witch, Ethereal Investigator, Silverwing Squadron)
 - 6 × `it` (Idolized, Justiciar's Portal, Angelic Exaltation)
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
-- 5 × `basic land card` (Scampering Surveyor, Prishe's Wanderings, Open the Gates)
-- 5 × `target creature` (Basilisk Gate, Timberwatch Elf, Aspect of Hydra)
+- 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
 ## trigger event (328)
 
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
 - 1 × `whenever ~ attacks for the first time each turn, untap all creatures you control. after this phase, there is an additional combat phase` (Aurelia, the Warleader)
 
-## cost (258)
+## cost (259)
 
 - 8 × `{m}{m}, exile this card from your graveyard` (Qarsi Revenant, Faerie Dreamthief, Spectral Steel)
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `put a +n/+n counter on this creature` (Devoted Druid, Wall of Roots)
 - 2 × `{m}, mill a card` (Millikin, Deranged Assistant)
 
-## target (141)
+## target (142)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
@@ -145,23 +145,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 
-## condition (100)
+## condition (119)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
+- 3 × `this card is in your graveyard` (Master of Death, Riftstone Portal, Glory)
+- 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
 - 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
-- 2 × `this card is in your graveyard` (Master of Death, Glory)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
 - 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
 - 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
+- 1 × `this card is in your graveyard and you control a mountain` (Anger)
 - 1 × `there are n or more card types among cards in your graveyard` (Shifting Woodland)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
-- 1 × `it's the first combat phase of the turn` (Genji Glove)
-- 1 × `you control a legendary creature` (The Shire)
-- 1 × `no mana was spent to cast it` (Vexing Bauble)
+- 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 
 ## card filter (24)
 

@@ -46,6 +46,7 @@ import {
   parseSpellFilter,
   parseSubject,
   parseTargetClause,
+  parseTriggerSubject,
 } from './subject';
 import type { CountSlotAllocator, SlotAllocator } from './subject';
 import { parseCountPhrase, parseDamageAmount, parseDynamicCountValue } from './amount';
@@ -1109,14 +1110,36 @@ export function parseSacrificeSelfIfYouDoBlock(
   card: OracleCard,
   opts: Parameters<typeof parseEffectSentence>[3],
 ): Effect[] | null {
-  const m = body.match(/^sacrifice ~\. if you do, (.+?)\.?$/);
-  if (m === null) return null;
-  const sentence = m[1] as string;
+  const self = body.match(/^sacrifice ~\. if you do, (.+?)\.?$/);
+  // "You may sacrifice a Food. If you do, mill three cards" (the "you may" is already the
+  // ability's yes/no): one permanent you control matching the noun. A follow-up that reads the
+  // sacrificed object ("that creature's power", "the sacrificed creature") isn't bound here.
+  const other =
+    self === null
+      ? body.match(/^sacrifice ((?:another|an?) [a-z -]+)\. if you do, ([^.]+?)\.?$/)
+      : null;
+  let selector: Selector | null = SELF;
+  let sentence: string;
+  if (self !== null) sentence = self[1] as string;
+  else if (other !== null) {
+    sentence = other[2] as string;
+    if (/\b(?:that creature|that permanent|sacrificed|its|it)\b/.test(sentence)) return null;
+    const noun = other[1] as string;
+    const base = noun.replace(/^(?:another|an?) /, '');
+    const parsed = parseSubject(base, card) ?? parseTriggerSubject(base, card);
+    selector =
+      parsed === null
+        ? null
+        : noun.startsWith('another ')
+          ? allOf(parsed, OTHER, YOURS)
+          : allOf(parsed, YOURS);
+  } else return null;
+  if (selector === null) return null;
   const parsed = parseEffectSentence(sentence, alloc, card, opts);
   if (parsed === null) return null;
   const then: Effect[] = [];
   appendSentenceEffects(then, sentence, parsed);
-  return [{ op: 'sacrificeOneThen', selector: SELF, then }];
+  return [{ op: 'sacrificeOneThen', selector, then }];
 }
 
 /**
@@ -2902,7 +2925,7 @@ function parseEffectSentenceUntraced(
     // Also "another target artifact creature you control gets +2/+2 and gains menace until end
     // of turn" (Imotekh the Stormlord): the same single slot, narrowed by the target clause.
     const m = s.match(
-      /^(~|(?:another )?target (?:artifact )?creature(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ]+))? until end of turn$/,
+      /^(~|(?:another )?target (?:artifact )?creature(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
     );
     if (m) {
       const subject = m[1] as string;
@@ -2911,12 +2934,10 @@ function parseEffectSentenceUntraced(
       if (subject === '~') {
         const effects: Effect[] = [{ op: 'pumpEachUntilEot', selector: SELF, power, toughness }];
         if (m[4] !== undefined) {
-          if (!KEYWORD_SET.has(m[4])) return null;
-          effects.push({
-            op: 'grantKeywordEachUntilEot',
-            selector: SELF,
-            keyword: m[4] as KeywordAbility,
-          });
+          const keywords = pumpKeywords(m[4]);
+          if (keywords === null) return null;
+          for (const keyword of keywords)
+            effects.push({ op: 'grantKeywordEachUntilEot', selector: SELF, keyword });
         }
         return effects;
       } else {
@@ -2951,12 +2972,10 @@ function parseEffectSentenceUntraced(
           },
         ];
         if (m[4] !== undefined) {
-          if (!KEYWORD_SET.has(m[4])) return null;
-          effects.push({
-            op: 'grantKeywordUntilEot',
-            target,
-            keyword: m[4] as KeywordAbility,
-          });
+          const keywords = pumpKeywords(m[4]);
+          if (keywords === null) return null;
+          for (const keyword of keywords)
+            effects.push({ op: 'grantKeywordUntilEot', target, keyword });
         }
         return effects;
       }
@@ -4492,6 +4511,21 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
           reflexive = [
             { op: 'putCountersOnSourceThenReflexive', counter: put[2] as string, count, then },
           ];
+      } else if (/^you may sacrifice (?:another|an?) [a-z ]+$/.test(action)) {
+        // "You may sacrifice another creature. When you do, destroy target …": one permanent
+        // you control, chosen and sacrificed as this ability resolves.
+        const noun = action.slice('you may sacrifice '.length);
+        const another = noun.startsWith('another ');
+        const base = noun.replace(/^(?:another|an?) /, '');
+        const selector = parseSubject(base, card) ?? parseTriggerSubject(base, card);
+        if (selector !== null)
+          reflexive = [
+            {
+              op: 'maySacrificeThenReflexive',
+              selector: another ? allOf(selector, OTHER, YOURS) : allOf(selector, YOURS),
+              then,
+            },
+          ];
       } else if (/^create an? .+ token\b/.test(action)) {
         // "Create a … token. When you do, …" (Forum Filibuster): "that token" is the one created.
         const created = parseEffectSentence(action, () => -1, card, {});
@@ -4750,6 +4784,23 @@ function parseRummageBlock(body: string): Effect[] | null {
 }
 
 /** `parseEffectSentenceUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */
+/**
+ * The keywords a pump grants: one ("flying") or a list ("trample, hexproof, and indestructible",
+ * Overprotect). Ward and protection carry parameters the grant ops don't, so they refuse.
+ */
+function pumpKeywords(text: string): KeywordAbility[] | null {
+  if (KEYWORD_SET.has(text)) return [text as KeywordAbility];
+  const parsed = parseKeywordLine(text);
+  if (
+    parsed === null ||
+    parsed.keywords.length === 0 ||
+    parsed.ward !== undefined ||
+    parsed.protectionFrom !== undefined
+  )
+    return null;
+  return parsed.keywords;
+}
+
 export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
@@ -4762,6 +4813,21 @@ export function parseEffectSentence(
       parseDamageSentence(lower, args[1], args[2], args[3]);
     if (bound === null) noteSlotFailure('effect', args[0]);
     return bound;
+  }
+  // "Until end of turn, target creature gets +1/+0 and gains indestructible" (Armor of Shadows):
+  // the fronted duration says the same as the trailing one. Only a plain gets/gains instruction
+  // is moved; a granted ability in quotes or a delayed trigger keeps its own reading.
+  const frontedDuration = lower.match(/^until end of turn, ([^"]+? (?:gets?|gains?) [^"]+?)\.?$/);
+  if (
+    frontedDuration !== null &&
+    !/\b(?:whenever|until|when|where)\b/.test(frontedDuration[1] as string)
+  ) {
+    return parseEffectSentence(
+      `${frontedDuration[1] as string} until end of turn`,
+      args[1],
+      args[2],
+      args[3],
+    );
   }
   // "At the beginning of each player's draw step, that player draws an additional card"
   // (Spiteful Visions): "additional" only sets it apart from the draw step's own draw (CR 504.1);

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Overprotect",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overprotect-pump-and-keywords",
+      "title": "Overprotect: +3/+3 and trample, hexproof and indestructible until end of turn",
+      "clauses": [1],
+      "instructions": ["Cast Overprotect on your Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 5/5 with trample, hexproof and indestructible.",
+      "seats": {
+        "P1": {
+          "hand": ["Overprotect"],
+          "battlefield": ["Scenario Bear", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Overprotect/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["trample", "hexproof", "indestructible"],
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overprotect-ends-at-end-of-turn",
+      "title": "Overprotect: the bonus ends with the turn",
+      "clauses": [1],
+      "instructions": ["Cast Overprotect on your Scenario Bear, then pass to P2's turn."],
+      "expectedOutcome": "On P2's turn Scenario Bear is 2/2 again, without trample, hexproof or indestructible.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Overprotect"],
+          "battlefield": ["Scenario Bear", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Overprotect/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "lacks": ["trample", "hexproof", "indestructible"],
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

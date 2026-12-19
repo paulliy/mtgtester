@@ -26956,6 +26956,167 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "e05e70cd-7af3-428e-82e3-73418914d727": {
+      "name": "Thraben Doomsayer",
+      "oracleSha256": "8025a10f4f3cc99f00b2e1f80bd4bb98541552ad3f03b3720dfd162215779e58",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Create a 1/1 white Human creature token.",
+          "implementation": [
+            "interpreter: activated {T}: create a 1/1 white Human creature token (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Fateful hour — As long as you have 5 or less life, other creatures you control get +2/+2.",
+          "implementation": [
+            "interpreter: conditional static (As long as <condition>, <static>): pump +2/+2 on other creatures you control, condition lifeTotal you <= 5, checked whenever static effects are gathered (CR 611.3a)"
+          ],
+          "engineTestIds": [
+            "cards/thraben-doomsayer.test.ts::thraben-doomsayer-fateful-hour",
+            "cards/thraben-doomsayer.test.ts::thraben-doomsayer-above-five-life",
+            "batch28.test.ts::batch28-conditional-static-rechecked"
+          ],
+          "viewerScenarioIds": [
+            "thraben-doomsayer-fateful-hour",
+            "thraben-doomsayer-above-five-life"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5d2acd3e-4782-42e3-bcd5-80f8b439cc28": {
+      "name": "Rhonas the Indomitable",
+      "oracleSha256": "28d095b9f0c19da3fb5dbac97afbefffbc823f8514385388d008f9a84360e699",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch, indestructible",
+          "implementation": ["interpreter: deathtouch, indestructible (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Rhonas can't attack or block unless you control another creature with power 4 or greater.",
+          "implementation": [
+            "interpreter: rule static cantAttackOrBlockUnless (attack and block), unless you control another creature with power 4 or greater; read as attackers or blockers are declared (CR 508.1c, 509.1b)"
+          ],
+          "engineTestIds": [
+            "cards/rhonas-the-indomitable.test.ts::rhonas-the-indomitable-blocks-with-big-friend",
+            "cards/rhonas-the-indomitable.test.ts::rhonas-the-indomitable-cant-block-alone",
+            "cards/rhonas-the-indomitable.test.ts::rhonas-the-indomitable-cast-then-attacks",
+            "batch28.test.ts::batch28-rhonas-attacks-only-with-a-big-friend"
+          ],
+          "viewerScenarioIds": [
+            "rhonas-the-indomitable-blocks-with-big-friend",
+            "rhonas-the-indomitable-cant-block-alone",
+            "rhonas-the-indomitable-cast-then-attacks"
+          ]
+        },
+        {
+          "oracleText": "{2}{G}: Another target creature gets +2/+0 and gains trample until end of turn.",
+          "implementation": [
+            "interpreter: activated {2}{G}: another target creature gets +2/+0 and gains trample until end of turn (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c8c3a293-ae6d-4c52-be2d-2d4b6a8edb66": {
+      "name": "Overprotect",
+      "oracleSha256": "b817d95daccb9a0d8b4cf6b95dc8cd2e54654febe9488bc5141ac84285158858",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature you control gets +3/+3 and gains trample, hexproof, and indestructible until end of turn.",
+          "implementation": [
+            "interpreter: one target creature you control; pumpUntilEot +3/+3 and grantKeywordUntilEot trample, hexproof, indestructible (keyword list)"
+          ],
+          "engineTestIds": [
+            "cards/overprotect.test.ts::overprotect-pump-and-keywords",
+            "cards/overprotect.test.ts::overprotect-ends-at-end-of-turn"
+          ],
+          "viewerScenarioIds": ["overprotect-pump-and-keywords", "overprotect-ends-at-end-of-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "27c2b8ce-17b9-4f6c-8444-3bdc636dd413": {
+      "name": "Cavalier of Night",
+      "oracleSha256": "f181d259f0ba67c7be1e535f2af62fb875db8b12bbb0582a2beef21fbf689367",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you may sacrifice another creature. When you do, destroy target creature an opponent controls.",
+          "implementation": [
+            "interpreter: enters self; maySacrificeThenReflexive another creature you control; the reflexive trigger (CR 603.12) destroys target creature an opponent controls, chosen when it triggers"
+          ],
+          "engineTestIds": [
+            "cards/cavalier-of-night.test.ts::cavalier-of-night-sacrifice-then-destroy",
+            "cards/cavalier-of-night.test.ts::cavalier-of-night-decline"
+          ],
+          "viewerScenarioIds": [
+            "cavalier-of-night-sacrifice-then-destroy",
+            "cavalier-of-night-decline"
+          ]
+        },
+        {
+          "oracleText": "When this creature dies, return target creature card with mana value 3 or less from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: dies self; return target creature card with mana value 3 or less from your graveyard to the battlefield (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0dc158ba-7ec8-4558-91f5-0a87ef8380d4": {
+      "name": "High-Society Hunter",
+      "oracleSha256": "c6b9c8bafd18155710951607bebf2ef0292c63df778c5420311d0d33c78a298a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature.",
+          "implementation": [
+            "interpreter: attacks self, optional; sacrificeOneThen another creature you control, then a +1/+1 counter on this creature (only if a creature was sacrificed)"
+          ],
+          "engineTestIds": [
+            "cards/high-society-hunter.test.ts::high-society-hunter-sacrifice-for-counter",
+            "cards/high-society-hunter.test.ts::high-society-hunter-decline"
+          ],
+          "viewerScenarioIds": [
+            "high-society-hunter-sacrifice-for-counter",
+            "high-society-hunter-decline"
+          ]
+        },
+        {
+          "oracleText": "Whenever another nontoken creature dies, draw a card.",
+          "implementation": [
+            "interpreter: dies another nontoken creature; draw a card (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

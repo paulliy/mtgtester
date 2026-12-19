@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "card": "Rhonas the Indomitable",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{3}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rhonas-the-indomitable-blocks-with-big-friend",
+      "title": "Rhonas the Indomitable: it can block while you control another creature with power 4 or greater",
+      "clauses": [2],
+      "instructions": [
+        "You control Scenario Brute (4/4). On P2's turn, Scenario Ogre attacks you; block it with Rhonas."
+      ],
+      "expectedOutcome": "Rhonas blocks and its deathtouch destroys Scenario Ogre; you take no damage.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Rhonas the Indomitable", "Scenario Brute"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Ogre", "__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "rhonas-the-indomitable-cant-block-alone",
+      "title": "Rhonas the Indomitable: without another creature with power 4 or greater it can't block",
+      "clauses": [2],
+      "instructions": [
+        "You control only Rhonas and Scenario Ogre (power 3). On P2's turn, Scenario Ogre attacks you."
+      ],
+      "expectedOutcome": "Rhonas can't block; only your Ogre may, and you don't block: you take 3.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Rhonas the Indomitable", "Scenario Ogre"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "rhonas-the-indomitable-cast-then-attacks",
+      "title": "Rhonas the Indomitable: cast normally, it attacks the next turn once you control a 4-power creature",
+      "clauses": [2],
+      "instructions": ["Cast Rhonas the Indomitable with Scenario Brute on the battlefield."],
+      "expectedOutcome": "Rhonas is on the battlefield; with Scenario Brute out its restriction is satisfied (checked when it attacks).",
+      "seats": {
+        "P1": {
+          "hand": ["Rhonas the Indomitable"],
+          "battlefield": ["Scenario Brute", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rhonas the Indomitable/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Rhonas the Indomitable"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -252,7 +252,29 @@ function canAttack(ctx: GameContext, perm: EnginePermanent): boolean {
   if (perm.tapped) return false;
   if (hasKeyword(ctx, perm, 'defender')) return false;
   if (perm.summoningSick && !hasKeyword(ctx, perm, 'haste')) return false;
+  if (restrictedUnless(ctx, perm, 'attack')) return false;
   return true;
+}
+
+/**
+ * Does this creature's own "can't attack or block unless <condition>" (Topiary Stomper) stop it
+ * now? The condition is read from the creature's point of view as the declaration is made.
+ */
+function restrictedUnless(
+  ctx: GameContext,
+  creature: EnginePermanent,
+  which: 'attack' | 'block',
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'cantAttackOrBlockUnless' &&
+      entry.sourceCardId === creature.cardId &&
+      entry.static[which] &&
+      !evaluateCondition(ctx, entry.static.unless, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      }),
+  );
 }
 
 /**
@@ -658,6 +680,7 @@ export function canBlock(
   attacker: EnginePermanent,
 ): boolean {
   if (blocker.tapped || blocker.cantBlock === true || attacker.cantBeBlocked === true) return false;
+  if (restrictedUnless(ctx, blocker, 'block')) return false;
   if (computeCharacteristics(ctx, attacker).cantBeBlocked) return false;
   if (ctx.state.creaturesCantBeBlockedThisTurn) return false;
   // "Those creatures can't block" until a player's next turn (Taunt from the Rampart).

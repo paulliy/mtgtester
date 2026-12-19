@@ -1574,6 +1574,66 @@ function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null
   return effects;
 }
 
+/**
+ * "As long as <condition>, <static>" (Shimmer Dragon, Thraben Doomsayer). The condition is read
+ * by the shared condition grammar and the static by `parseStaticLine`; each resulting effect
+ * carries the condition, which the layer system checks when it gathers static effects. A body
+ * that starts with a pronoun ("it has hexproof", Champion's Helm) refers back to an object named
+ * in the condition, which this reading cannot bind, so it stays unparsed. A characteristic-
+ * defining ability (layer 7a) can't be conditional (CR 604.3), so that shape is refused too.
+ */
+function parseConditionalStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
+  const m = lower.match(/^as long as (.+?), (.+)$/);
+  if (m === null) return null;
+  const body = (m[2] as string).replace(
+    /^this (?:creature|artifact|enchantment|land|vehicle|equipment|permanent) /,
+    '~ ',
+  );
+  if (/^(?:it|they|that creature)\b/.test(body)) return null;
+  const condition = parseConditionClause(m[1] as string, card);
+  if (condition === null) return null;
+  const effects = parseConditionalStaticBody(body, card);
+  if (effects === null || effects.length === 0) return null;
+  if (effects.some((effect) => effect.op.layer === 7 && effect.op.sublayer === 'a')) return null;
+  return effects.map((effect) => ({
+    ...effect,
+    condition:
+      effect.condition === undefined
+        ? condition
+        : { kind: 'allOf', of: [condition, effect.condition] },
+  }));
+}
+
+/**
+ * The body of a conditional static: one static line, or two joined by "and" when each half names
+ * its own subject ("~ gets +2/+2 and creatures you control have vigilance", Angelic Field
+ * Marshal). A half without a subject ("has flying") doesn't read on its own, so a split there fails.
+ */
+function parseConditionalStaticBody(body: string, card: OracleCard): StaticEffect[] | null {
+  const one = (text: string): StaticEffect[] | null =>
+    text.startsWith('~ ') ? parseSelfStaticBody(text, card) : parseStaticLine(text, card);
+  const whole = one(body);
+  if (whole !== null) return whole;
+  for (let i = body.indexOf(' and '); i !== -1; i = body.indexOf(' and ', i + 1)) {
+    const left = one(body.slice(0, i).replace(/,$/, ''));
+    const right = left === null ? null : one(body.slice(i + 5));
+    if (left !== null && right !== null) return [...left, ...right];
+  }
+  return null;
+}
+
+/**
+ * A conditional static about the card itself ("~ gets +2/+2 and has flying"). The printed shape
+ * is the same as an Aura's "enchanted creature gets …", so it is read through that grammar and
+ * every effect's affected set is moved from the enchanted creature to the source itself.
+ */
+function parseSelfStaticBody(body: string, card: OracleCard): StaticEffect[] | null {
+  const effects = parseStaticLine(`enchanted creature ${body.slice(2)}`, card);
+  if (effects === null || effects.some((effect) => effect.affects.kind !== 'attachedToSource'))
+    return null;
+  return effects.map((effect) => ({ ...effect, affects: SELF }));
+}
+
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   if (lower === "~ can't be blocked") {
     return [{ affects: SELF, op: { layer: 6, setCantBeBlocked: true } }];
@@ -5067,6 +5127,24 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       cantBlock = true;
       continue;
     }
+    // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A
+    // condition about the defending player ("unless defending player controls an Island") is a
+    // different rule (it depends on whom it attacks), so it stays unparsed.
+    {
+      const m = lower.match(/^~ can't (attack or block|attack|block) unless (.+)$/);
+      if (m !== null && !/defending player/.test(m[2] as string)) {
+        const unless = parseConditionClause(m[2] as string, card);
+        if (unless !== null) {
+          ruleStatics.push({
+            kind: 'cantAttackOrBlockUnless',
+            attack: m[1] !== 'block',
+            block: m[1] !== 'attack',
+            unless,
+          });
+          continue;
+        }
+      }
+    }
     {
       const block = parseBlockRestrictionLine(lower, card);
       if (block !== null) {
@@ -5077,6 +5155,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     }
     {
       const stat = parseStaticLine(lower, card);
+      if (stat !== null) {
+        staticEffects.push(...stat);
+        continue;
+      }
+    }
+    // "As long as <condition>, <static>" (CR 611.3a, 604.2): the static applies only while the
+    // condition holds, re-checked every time continuous effects are gathered.
+    {
+      const stat = parseConditionalStaticLine(lower, card);
       if (stat !== null) {
         staticEffects.push(...stat);
         continue;

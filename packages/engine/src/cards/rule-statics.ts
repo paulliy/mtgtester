@@ -369,6 +369,13 @@ export type RuleStatic =
   | { kind: 'cantAttackAlone' }
   | { kind: 'cantBlockAlone' }
   /**
+   * "~ can't attack or block unless you control seven or more lands" (Topiary Stomper, Rhonas,
+   * Bontu): a restriction of THIS creature, lost with its abilities. `unless` is checked as
+   * attackers (`attack`) or blockers (`block`) are declared (CR 508.1c, 509.1b); a later change
+   * never removes it from combat.
+   */
+  | { kind: 'cantAttackOrBlockUnless'; attack: boolean; block: boolean; unless: Condition }
+  /**
    * "~ attacks an opponent with the most life among your opponents each combat if able, unless
    * <condition>" (Galactus): a requirement of THIS creature, lost with its abilities. Attacking a
    * player with the most life among its controller's opponents (any of them, on a tie) obeys it;

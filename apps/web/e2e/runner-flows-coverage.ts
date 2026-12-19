@@ -33,7 +33,8 @@ type Helpers = {
  * cost reductions for graveyard casts and other players' turns, creatures damaging themselves, and
  * putting a land from your hand onto the battlefield tapped, life equal to the damage dealt this
  * way, X counters on each creature, an additional draw-step draw, a nontoken edict, a blocks
- * trigger for creatures with defender, and a basic land card from your hand).
+ * trigger for creatures with defender, a basic land card from your hand, "as long as" statics,
+ * "can't attack or block unless", pump keyword lists, and "you may sacrifice …; when/if you do").
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -2699,6 +2700,115 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, permanent(page, 'P1', 'Elvish Pioneer'));
       await passUntil(page, gameOver(page));
       await expect(hand(page, 'Scenario Vault')).toHaveCount(1);
+    },
+    'thraben-doomsayer-fateful-hour': async (page) => {
+      await startCast(page, 'Thraben Doomsayer');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Thraben Doomsayer'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('4/4');
+      await expect(permanent(page, 'P1', 'Thraben Doomsayer').locator('.pt')).toHaveText('2/2');
+    },
+    'thraben-doomsayer-above-five-life': async (page) => {
+      await startCast(page, 'Thraben Doomsayer');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Thraben Doomsayer'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('2/2');
+    },
+    'rhonas-the-indomitable-blocks-with-big-friend': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Rhonas the Indomitable' })
+        .getByRole('button', { name: /Scenario Ogre/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'rhonas-the-indomitable-cant-block-alone': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      // Only the Ogre is offered as a blocker: Rhonas has no row in the block panel.
+      await expect(
+        page.locator('.combat-assignment-row').filter({ hasText: 'Scenario Ogre' }),
+      ).toHaveCount(1);
+      await expect(
+        page.locator('.combat-assignment-row').filter({ hasText: 'Rhonas the Indomitable' }),
+      ).toHaveCount(0);
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, life(page, 'P1').filter({ hasText: '37' }));
+    },
+    'rhonas-the-indomitable-cast-then-attacks': async (page) => {
+      await startCast(page, 'Rhonas the Indomitable');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Rhonas the Indomitable'));
+    },
+    'overprotect-pump-and-keywords': async (page) => {
+      await castAt(page, 'Overprotect', ['P1', 'Scenario Bear'], /Overprotect[^]*resolves/);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await expect(bear.locator('.pt')).toHaveText('5/5');
+      for (const keyword of ['trample', 'hexproof', 'indestructible'])
+        await expect(bear.locator(`.keywords[title*="${keyword}" i]`)).toHaveCount(1);
+    },
+    'overprotect-ends-at-end-of-turn': async (page) => {
+      await castAt(page, 'Overprotect', ['P1', 'Scenario Bear'], /Overprotect[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await expect(bear.locator('.pt')).toHaveText('2/2');
+      await expect(bear.locator('.keywords[title*="hexproof" i]')).toHaveCount(0);
+    },
+    'cavalier-of-night-sacrifice-then-destroy': async (page) => {
+      await startCast(page, 'Cavalier of Night');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      // The sacrifice is chosen on the board; "Sacrifice nothing" is the other way out.
+      await passStackUntil(page, page.getByRole('button', { name: 'Sacrifice nothing' }));
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      const sacrifice = page.getByRole('button', { name: /Sacrifice Scenario Bear|^Sacrifice$/ });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      else if (await visibleSoon(sacrifice.first())) await sacrifice.first().click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      // The reflexive trigger's only legal target is P2's Ogre.
+      const ogre = permanent(page, 'P2', 'Scenario Ogre').first();
+      const destroyed = inZone(page, 'P2', 'Graveyard', 'Scenario Ogre');
+      await passStackUntil(page, ogre.and(page.locator('.targetable')).or(destroyed));
+      if (await ogre.isVisible()) {
+        await ogre.click();
+        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      }
+      await passStackUntil(page, destroyed);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'cavalier-of-night-decline': async (page) => {
+      await startCast(page, 'Cavalier of Night');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const none = page.getByRole('button', { name: 'Sacrifice nothing' });
+      await passStackUntil(page, none);
+      await none.click();
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'high-society-hunter-sacrifice-for-counter': async (page) => {
+      await attack(page, [['High-Society Hunter', 'P2']]);
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'High-Society Hunter').locator('.counters')).toHaveCount(
+        1,
+      );
+    },
+    'high-society-hunter-decline': async (page) => {
+      await attack(page, [['High-Society Hunter', 'P2']]);
+      const no = page.getByRole('button', { name: 'No', exact: true });
+      await passStackUntil(page, no);
+      await no.click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
     },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
