@@ -1,8 +1,4 @@
-import {
-  CAT_BEAST_2_2_WHITE,
-  SAPROLING_1_1_GREEN,
-  SOLDIER_1_1_LIFELINK,
-} from '../tokens';
+import { CAT_BEAST_2_2_WHITE, SAPROLING_1_1_GREEN, SOLDIER_1_1_LIFELINK } from '../tokens';
 import { defineCard } from './index';
 import { TAP, mana, manaCost, spell, triggered } from '../templates';
 import { constant } from '../value';

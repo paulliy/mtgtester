@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Tri-Sentinel, Act of Vengeance",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{3}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tri-sentinel-act-of-vengeance-three-to-each-opponent",
+      "title": "Tri-Sentinel: for each opponent, 3 damage to up to one creature that player controls",
+      "clauses": [2],
+      "instructions": [
+        "Cast Tri-Sentinel. Its trigger targets P2's Scenario Bear and P3's Scenario Brute."
+      ],
+      "expectedOutcome": "Scenario Bear dies; Scenario Brute (4/4) survives with 3 damage; your own Scenario Bear can't be chosen and is untouched.",
+      "seats": {
+        "P1": {
+          "hand": ["Tri-Sentinel, Act of Vengeance"],
+          "battlefield": [
+            "Scenario Bear",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tri-Sentinel/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Brute"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

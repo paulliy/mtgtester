@@ -549,12 +549,7 @@ export function evaluateCondition(
       return [...byName.values()].some((count) => count >= condition.n);
     }
     case 'controlsGreatest':
-      return controlsGreatestStat(
-        ctx,
-        scope as ValueScope,
-        condition.selector,
-        condition.stat,
-      );
+      return controlsGreatestStat(ctx, scope as ValueScope, condition.selector, condition.stat);
     case 'notYourTurn':
       return ctx.state.currentTurnPlayer !== source.controllerId;
     case 'yourTurn':

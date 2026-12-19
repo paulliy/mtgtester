@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "7c92236e6b8828041a3ef01c3f099eb737939f13d9cc364fb2f978cfd21d0349",
+      "card": {
+        "oracleId": "1b26a54f-6c27-4940-b77e-2a66175c5eff",
+        "scryfallId": "43787574-7700-47ab-b57c-98ef968cce71",
+        "name": "Grasp of Fate",
+        "manaCost": "{1}{W}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4a9c3be82d2745f9e9a0ece1e1e82b4eff3d05a5a9bad0214b15d0819dfeec14",
+      "card": {
+        "oracleId": "afc9436b-8cad-4916-929d-ff33a37b42d5",
+        "scryfallId": "6133355c-3dcf-466a-b771-fe6c44d4fa4d",
+        "name": "Dawnsire, Sunstar Dreadnought",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Spacecraft",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Spacecraft"
+        ],
+        "oracleText": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 20+.)\n10+ | Whenever you attack, Dawnsire deals 100 damage to up to one target creature or planeswalker.\n20+ | Flying",
+        "power": "20",
+        "toughness": "20",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Station"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a77d4718b3c93fc0874719f36cd043ed15aa95ae77d90990528c0bb87e695bc5",
+      "card": {
+        "oracleId": "4b8d7d30-a97f-4169-a860-02783ca622ea",
+        "scryfallId": "bea92a0c-f73f-4e85-9d87-6401aa1b052e",
+        "name": "Rite of Passage",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control is dealt damage, put a +1/+1 counter on it. (It must survive the damage to get the counter.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e49328f52b79507263a6dddeed5b189f294f2b542f761a82e4ab00741def35e6",
+      "card": {
+        "oracleId": "0540eaca-0e03-4831-955a-192ae2b87d35",
+        "scryfallId": "b105511d-5022-4a84-b6ce-4bb433e93a62",
+        "name": "Lich's Relic",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "When this Equipment enters, you may pay {2}. When you do, for each opponent, destroy up to one target creature or planeswalker that player controls.\nEquipped creature gets +2/+1.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8520d54bc174b53d2f1f1b84625b3daae720ce1ffd618ccced79663c2c428995",
+      "card": {
+        "oracleId": "d9cc9fc9-522e-4598-9a09-c95824d77acd",
+        "scryfallId": "a4960ab8-fac3-4a11-a3f6-46527cf228ea",
+        "name": "Tri-Sentinel, Act of Vengeance",
+        "manaCost": "{7}",
+        "cmc": 7,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact Creature — Robot Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Robot",
+          "Villain"
+        ],
+        "oracleText": "Flying, menace, trample\nWhen Tri-Sentinel enters, for each opponent, Tri-Sentinel deals 3 damage to up to one target creature that player controls.\nUnearth {7} ({7}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Unearth",
+          "Trample",
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a7b0d47510751a2a2b99ff1e22f91e89f5f273cfcfcb9486e1851b4a3662d20f",
+      "card": {
+        "oracleId": "0c7ba712-6a99-4d2f-9242-a2163a11f69c",
+        "scryfallId": "00a4aef8-64fc-4e9d-adac-ef4c85d40b4a",
+        "name": "Padeem, Consul of Innovation",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Vedalken Artificer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vedalken",
+          "Artificer"
+        ],
+        "oracleText": "Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)\nAt the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ded4958450cb04393a039bf5504b29271a20f00cc2cb098398d3eb38f2fc6f79",
+      "card": {
+        "oracleId": "d81fc181-ecb0-43a5-88e8-c61aca3428d8",
+        "scryfallId": "b9077ef5-d19a-4106-950b-bb49b3b37510",
+        "name": "High Score",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.\nAt the beginning of your end step, draw a card if you control a creature with the greatest power among creatures on the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dd1b963d8d1d38e782c427a26d0ad3a1fa04063e44f58e1a101368018bcc6d7f",
+      "card": {
+        "oracleId": "aab463bb-e790-403b-a88d-06ef81c7302b",
+        "scryfallId": "219c4ab2-1f7c-469b-a72a-d435213f130c",
+        "name": "Abzan Beastmaster",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dog Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dog",
+          "Shaman"
+        ],
+        "oracleText": "At the beginning of your upkeep, draw a card if you control the creature with the greatest toughness or tied for the greatest toughness.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "070de7eda1f19a0d5321c8c1a61d9db7823dda2c9dab6c4e00fec7c258479f34",
+      "card": {
+        "oracleId": "123d2b6e-114e-4767-860d-50790382ca4a",
+        "scryfallId": "cc4693c6-f532-4726-b51a-21b04f820448",
+        "name": "Hornet Nest",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Insect",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Insect"
+        ],
+        "oracleText": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)",
+        "power": "0",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3cb78d08b956697a6c041dcc960b13e26aee9d3f9f524c477f313b69e4e14822",
+      "card": {
+        "oracleId": "3e41648f-c5a9-4b26-b97e-8176fe5e9c85",
+        "scryfallId": "275f8721-a6e5-489b-851f-1676aad5ec39",
+        "name": "Brash Taunter",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin"
+        ],
+        "oracleText": "Indestructible\nWhenever this creature is dealt damage, it deals that much damage to target opponent.\n{2}{R}, {T}: This creature fights another target creature.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Indestructible",
+          "Fight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb3567beed4db96a87f0af323e534143d0de27de81922c6d2f7584535a238019",
+      "card": {
+        "oracleId": "cf4d8b19-fd11-4200-9871-896772019f4c",
+        "scryfallId": "8c9b3151-bc77-499c-85a1-4ce021a4351a",
+        "name": "Spitemare",
+        "manaCost": "{2}{R/W}{R/W}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "Whenever this creature is dealt damage, it deals that much damage to any target.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "def108c280594f01ab72dc339c98642f54bcaa94911eebd784c67300a47596d3",
+      "card": {
+        "oracleId": "b0a54050-3493-4ff6-8eca-e43b92c1f3d3",
+        "scryfallId": "73788eac-a95f-4492-b1aa-de57125cde8f",
+        "name": "Broodhatch Nantuko",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Insect Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Insect",
+          "Druid"
+        ],
+        "oracleText": "Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens.\nMorph {2}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Morph"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f39fffedeef43e2bb0fd6b725033ee6945e736a33a7a256936e9bda3f75d1ed5",
+      "card": {
+        "oracleId": "ad3add32-cb87-4cd4-8c36-a737a897a8c8",
+        "scryfallId": "50a68135-b7e1-454e-8891-11f00cb79cd2",
+        "name": "Illusory Ambusher",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Cat Illusion",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Illusion"
+        ],
+        "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhenever this creature is dealt damage, draw that many cards.",
+        "power": "4",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b5066e137faffcd3443dca11d2005cc97849f898bc67527755af9a05f4464394",
+      "card": {
+        "oracleId": "2d21dc80-2900-4dc3-9657-f17b50716481",
+        "scryfallId": "7ff6fab0-7872-445d-a514-774ecccd2355",
+        "name": "Fiendlash",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +2/+0 and has reach.\nWhenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.\nEquip {2}{R}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e072e30d82437154d82c2fe5d100ce341a8cf1f77815b40aa62be4f324d93f99",
+      "card": {
+        "oracleId": "e56056dc-637e-4229-ae2c-dfd06d24086b",
+        "scryfallId": "0bb504d2-d3de-4b09-9007-3d403fc9a216",
+        "name": "Dual Shot",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Dual Shot deals 1 damage to each of up to two target creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

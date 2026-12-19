@@ -53,7 +53,9 @@ export function controlsGreatestStat(
   const matched = scopedPermanents(ctx, scope, selector, 'all');
   if (matched.length === 0) return false;
   const greatest = Math.max(...matched.map(statOf));
-  return matched.some((perm) => perm.controllerId === scope.controllerId && statOf(perm) === greatest);
+  return matched.some(
+    (perm) => perm.controllerId === scope.controllerId && statOf(perm) === greatest,
+  );
 }
 
 /** The five basic land types (CR 305.6); Wastes is a land type but not a basic one. */

@@ -540,14 +540,14 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
                               ? // Rite of Passage: one event per permanent dealt damage in a
                                 // damage event, carrying how much (CR 603.2c, 120.3).
                                 ['dealtDamage']
-                            : event === 'deals damage to an opponent'
-                              ? ['dealsDamageToOpponent']
-                              : event === 'deals damage to a player'
-                                ? ['dealsDamageToPlayer']
-                                : // "… to a player or battle" (Beamtown Beatstick) stays
-                                  // unsupported until battles can be attacked: the head above
-                                  // does not match it.
-                                  ['dealsCombatDamageToPlayer'];
+                              : event === 'deals damage to an opponent'
+                                ? ['dealsDamageToOpponent']
+                                : event === 'deals damage to a player'
+                                  ? ['dealsDamageToPlayer']
+                                  : // "… to a player or battle" (Beamtown Beatstick) stays
+                                    // unsupported until battles can be attacked: the head above
+                                    // does not match it.
+                                    ['dealsCombatDamageToPlayer'];
     body = m[3] as string;
 
     let subject: TriggerSubject;
