@@ -297,6 +297,19 @@ export type RuleStatic =
    * prevention effect of the permanent itself, so it stops with the permanent's abilities.
    */
   | { kind: 'preventCombatDamageToSelf' }
+  /**
+   * "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen
+   * Gate) / "… to and dealt by this creature" (Fog Bank) / "Prevent all damage that would be dealt
+   * to creature tokens you control" (Emmara Tandris): a CR 615 prevention effect of this
+   * permanent. Damage to a permanent matching `recipientFilter`, or from a source permanent
+   * matching `sourceFilter`, is prevented; `combatOnly` limits it to combat damage.
+   */
+  | {
+      kind: 'preventDamage';
+      recipientFilter?: Selector;
+      sourceFilter?: Selector;
+      combatOnly?: true;
+    }
   /** "If an effect would create one or more tokens under your control, it creates twice that many instead." */
   | { kind: 'tokenCountMultiplier'; multiplier: number }
   /** A CR 616 replacement for counters placed on a matching permanent. */

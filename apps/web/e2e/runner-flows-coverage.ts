@@ -2526,6 +2526,75 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Daydream'));
       await expect(permanent(page, 'P1', 'Scenario Ogre').locator('.pt')).toHaveText('4/4');
     },
+    'dolmen-gate-attacker-survives-block': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'dolmen-gate-blocker-not-protected': async (page) => {
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Scenario Bear' })
+        .getByRole('button', { name: /Scenario Ogre/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+    },
+    'dont-make-a-sound-paid-surveils': async (page) => {
+      const onStack = page.locator('.stack li', { hasText: 'Scenario Bear' });
+      await passUntil(page, onStack.first());
+      const card = hand(page, "Don't Make a Sound");
+      await passUntil(page, card.and(actionable(page)));
+      await card.click();
+      await onStack.first().click();
+      await confirmButton(page).click();
+      const put = cardChoice(page, 'Scenario Page', 'Put into graveyard');
+      await passStackUntil(page, put);
+      await put.click();
+      const keep = cardChoice(page, 'Forest', 'Keep on top');
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Page')).toHaveCount(1);
+    },
+    'dont-make-a-sound-unpaid-no-surveil': async (page) => {
+      await counterOnStack(page, "Don't Make a Sound", 'Scenario Bear');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Page')).toHaveCount(0);
+    },
+    'daring-piracy-pirate-attacks-then-exiled': async (page) => {
+      await passUntil(page, permanent(page, 'P1', 'Pirate'));
+      await attack(page, [['Pirate', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Pirate')).toHaveCount(0);
+    },
+    'daring-piracy-not-on-opponents-turn': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Pirate')).toHaveCount(0);
+    },
+    'krenko-baron-of-tin-street-hasty-goblin': async (page) => {
+      await activateOnly(page, 'Krenko, Baron of Tin Street');
+      const pay = page.getByRole('button', { name: /^Pay \{R\}/ }).first();
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Goblin').locator('.counters'));
+      await attack(page, [['Goblin', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'krenko-baron-of-tin-street-declines': async (page) => {
+      await activateOnly(page, 'Krenko, Baron of Tin Street');
+      const decline = page.getByRole('button', { name: /Don't pay/ }).first();
+      await passStackUntil(page, decline);
+      await decline.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bauble'));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Goblin')).toHaveCount(0);
+    },
     'lessons-from-life-may-decline': async (page) => {
       await startCast(page, 'Lessons from Life');
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();

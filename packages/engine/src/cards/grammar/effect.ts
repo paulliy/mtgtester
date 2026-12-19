@@ -1573,6 +1573,8 @@ function parseEffectSentenceUntraced(
     xBound?: boolean;
     /** The sentence opens with "It" right after one that created a token: "it" is that token. */
     afterToken?: boolean;
+    /** Exactly one earlier sentence of this ability created tokens, which "it"/"them" may name. */
+    afterCreateToken?: boolean;
     /** The previous sentence's one permanent target, which "its controller" names. */
     lastTarget?: number;
     /** `lastTarget` is still the same object on the battlefield ("It gains haste" may name it). */
@@ -2005,6 +2007,20 @@ function parseEffectSentenceUntraced(
       }
       if (out.length > 0) return out;
     }
+  }
+  // "Create a 1/1 red Pirate creature token with menace and haste. Exile it at the beginning of
+  // the next end step." (Daring Piracy): the tokens this ability created, remembered by object.
+  if (
+    opts.afterCreateToken === true &&
+    /^exile (?:it|them|that token|those tokens) at the beginning of the next end step$/.test(s)
+  )
+    return [{ op: 'exileCreatedTokensAtNextEndStep' }];
+  if (opts.afterCreateToken === true) {
+    const m = s.match(
+      /^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+) until end of turn$/,
+    );
+    if (m !== null && KEYWORD_SET.has(m[1] as string))
+      return [{ op: 'grantCreatedTokensKeywordUntilEot', keyword: m[1] as KeywordAbility }];
   }
   if (s === 'it gains haste until end of turn') {
     // Right after "create a … token", "it" is the token, which no op here can name.
@@ -4687,6 +4703,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
               ...opts,
               selfSubject: false,
               ...(afterToken ? { triggerObject: false, afterToken: true } : {}),
+              ...(effects.filter((effect) => effect.op === 'createToken').length === 1
+                ? { afterCreateToken: true }
+                : {}),
               ...(lastTarget !== undefined
                 ? { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }
                 : {}),

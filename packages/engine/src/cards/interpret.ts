@@ -553,6 +553,40 @@ function parseCounterAndCreateTokenBlock(
     ],
   };
 }
+/**
+ * "Counter target spell unless its controller pays {2}. If they do, surveil 2." (Don't Make a
+ * Sound): the follow-up happens only if that payment was made (CR 608.2c), and is this spell's
+ * controller's to do.
+ */
+function parseCounterUnlessIfTheyDoBlock(
+  text: string,
+  card: OracleCard,
+): { targets: TargetSpec[]; effects: Effect[] } | null {
+  const norm = stripReminderText(text).trim().toLowerCase();
+  const m = norm.match(
+    /^counter target spell unless its controller pays (\{[^}]+\})\. if they do, (.+?)\.?$/,
+  );
+  if (m === null) return null;
+  const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+  if (cost.cost === null || cost.unsupportedSymbols.length > 0 || (cost.cost.x ?? 0) > 0)
+    return null;
+  // The follow-up takes no targets of its own.
+  let allocated = 0;
+  const ifPaid = parseEffectSentence(
+    (m[2] as string).replace(/^you /, ''),
+    () => {
+      allocated++;
+      return 0;
+    },
+    card,
+    {},
+  );
+  if (ifPaid === null || ifPaid.length === 0 || allocated > 0) return null;
+  return {
+    targets: [counterSpellTarget()],
+    effects: [{ op: 'counterUnlessControllerPays', target: 0, cost: cost.cost, ifPaid }],
+  };
+}
 function parseDestroyAndCreateTokenBlock(
   text: string,
   card: OracleCard,
@@ -1493,6 +1527,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
         allocCount,
+        ...(effects.filter((effect) => effect.op === 'createToken').length === 1
+          ? { afterCreateToken: true }
+          : {}),
         ...(lastTarget === undefined
           ? {}
           : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
@@ -2504,6 +2541,31 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   }
   if (lower === 'prevent all combat damage that would be dealt to this creature') {
     return [{ kind: 'preventCombatDamageToSelf' }];
+  }
+  if (lower === 'prevent all combat damage that would be dealt to and dealt by this creature') {
+    return [{ kind: 'preventDamage', recipientFilter: SELF, sourceFilter: SELF, combatOnly: true }];
+  }
+  // "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen
+  // Gate) / "Prevent all damage that would be dealt to creature tokens you control" (Emmara
+  // Tandris): permanents only, so a subject that could name a player stays unsupported.
+  {
+    const m = lower.match(/^prevent all (combat )?damage that would be dealt to (.+?)\.?$/);
+    const subject = m?.[2];
+    if (
+      m !== null &&
+      subject !== undefined &&
+      !/\byou\b(?! control)|\bplayers?\b|\bopponents?\b|this turn|\bby\b/.test(subject)
+    ) {
+      const selector = parseMassSubject(subject, card);
+      if (selector !== null)
+        return [
+          {
+            kind: 'preventDamage',
+            recipientFilter: selector,
+            ...(m[1] !== undefined ? { combatOnly: true as const } : {}),
+          },
+        ];
+    }
   }
   // Affinity for [permanent type] (CR 702.41a): costs {1} less for each such permanent you control.
   const affinity = lower.match(/^affinity for (artifacts|planeswalkers)$/);
@@ -3844,6 +3906,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             parseHuntersInsightBlock(spellBlockText, card) ??
             parseRemoveAndControllerSearchBlock(spellBlockText, card) ??
             parseCounterAndCreateTokenBlock(spellBlockText, card) ??
+            parseCounterUnlessIfTheyDoBlock(spellBlockText, card) ??
             parseDestroyAndCreateTokenBlock(spellBlockText, card) ??
             parseReanimateBlock(spellBlockText, card) ??
             parseDestroyThenLoseLifeEqualToManaValueBlock(spellBlockText, card) ??
@@ -5855,6 +5918,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
           allocCount: lineAllocCount,
+          ...(lineEffects.filter((effect) => effect.op === 'createToken').length === 1
+            ? { afterCreateToken: true }
+            : {}),
           ...(lastTarget === undefined
             ? {}
             : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),

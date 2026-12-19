@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-17",
+  "cards": [
+    {
+      "sha256": "10d1094263d59de99d21f85d166e15997bfcb1478c8a2717ed7f734834a70605",
+      "card": {
+        "oracleId": "d53d000f-c92f-4d70-ae60-8be3791da8a2",
+        "scryfallId": "fdcbf10e-32f2-41c5-a7a2-5f24662892d2",
+        "name": "Dolmen Gate",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all combat damage that would be dealt to attacking creatures you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dfaaa84574952bb7e53226ab69944572dc8d6497f206d709765bd3d88cdb247d",
+      "card": {
+        "oracleId": "f8c2a972-e38f-47e5-a355-6f30ad09b1ae",
+        "scryfallId": "ee6b54de-8e79-4f60-b642-3d259bf74ea0",
+        "name": "Losheel, Clockwork Scholar",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elephant Artificer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elephant",
+          "Artificer"
+        ],
+        "oracleText": "Prevent all combat damage that would be dealt to attacking artifact creatures you control.\nWhenever one or more artifact creatures you control enter, draw a card. This ability triggers only once each turn.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "132e5f23b5e7452957cfd49f127aa3e1219a92c0a4e98dcbdfd9b34e8ca6d55d",
+      "card": {
+        "oracleId": "9e9d538b-a9e5-4d59-b7c1-208fe18110e3",
+        "scryfallId": "76049160-69f7-4114-81f3-dfab8242ac15",
+        "name": "Siege-Gang Lieutenant",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin"
+        ],
+        "oracleText": "Lieutenant — At the beginning of combat on your turn, if you control your commander, create two 1/1 red Goblin creature tokens. Those tokens gain haste until end of turn.\n{2}, Sacrifice a Goblin: This creature deals 1 damage to any target.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lieutenant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "741da73aa4ed37c754a845f5029326152782ac68e25ecfe76fb413660f7b562f",
+      "card": {
+        "oracleId": "3a2bb47d-228d-499e-a34b-9e10d99e9b2c",
+        "scryfallId": "18748b1d-4161-482c-a726-8762b4c1819c",
+        "name": "Fog Bank",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Wall",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wall"
+        ],
+        "oracleText": "Defender (This creature can't attack.)\nFlying\nPrevent all combat damage that would be dealt to and dealt by this creature.",
+        "power": "0",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "44c77db15c9f10e80ea3654b1b15e812dd67c0eb76efbb3bcf3316c4ec8db758",
+      "card": {
+        "oracleId": "f28a373b-4a8d-40a5-ace1-3bbd8489ad36",
+        "scryfallId": "b5f42e59-7315-41cb-9c41-346e44f0c5fb",
+        "name": "Don't Make a Sound",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {2}. If they do, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "16e846843c5b1aeda4e522c887e5ef0a3cd41fc0fd660511a7050f150dbc1bc3",
+      "card": {
+        "oracleId": "76fdbc2c-d2b1-466f-9230-06e187bcc9e6",
+        "scryfallId": "c5f7d2fe-628b-4493-8281-0e5f91ce5d61",
+        "name": "Divert Disaster",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell unless its controller pays {2}. If they do, you create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a474398eb19d149f81d00ab23e40b8bf200c33202a4a49d39708da4cb2b01e82",
+      "card": {
+        "oracleId": "91b2520e-85b6-4e1f-88cf-a585feeb8e65",
+        "scryfallId": "5524b712-c67d-4d2e-9344-9e85a6ce3227",
+        "name": "Krenko, Baron of Tin Street",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Goblin",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin"
+        ],
+        "oracleText": "Haste\n{T}, Sacrifice an artifact: Put a +1/+1 counter on each Goblin you control.\nWhenever an artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, create a 1/1 red Goblin creature token. It gains haste until end of turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "83c9c628c32ded2a5077d5cceb36e3f5b7c1c80aa73bfc85730eedfe677bb5a5",
+      "card": {
+        "oracleId": "4234f07e-583f-40db-8b47-7e16c7316e19",
+        "scryfallId": "77dd1c84-0c67-41a2-aa19-ca448520ac54",
+        "name": "Elemental Mastery",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"{T}: Create X 1/1 red Elemental creature tokens with haste, where X is this creature's power. Exile them at the beginning of the next end step.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d225507b5554cf3502679fbea8e42b562dcff6fa7b79cec03f6ee35278b17037",
+      "card": {
+        "oracleId": "86f9897f-84aa-4c8d-8335-cfdb2f565311",
+        "scryfallId": "598def2c-003c-4aa4-ac7c-44ffd9639fdc",
+        "name": "Rescue Retriever",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Dog Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dog",
+          "Soldier"
+        ],
+        "oracleText": "Flash\nWhen this creature enters, put a +1/+1 counter on each other Soldier you control.\nPrevent all damage that would be dealt to other attacking Soldiers you control.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96ad9449c20b53ebd3b334fc89adf4e6f15e8f9b70fe276f8d5cd82af25fbe16",
+      "card": {
+        "oracleId": "ae74efc6-4649-4783-a3a5-7a34d4667f64",
+        "scryfallId": "ec6ce176-a4f3-44dd-b66a-a23b6cf512e4",
+        "name": "Daring Piracy",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of combat on your turn, create a 1/1 red Pirate creature token with menace and haste. Exile it at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4093b951b98a3c3b795c0a0cbbb2eb130defd379643bcdb5920be1929235cf97",
+      "card": {
+        "oracleId": "38a71429-e673-4de4-80a8-f59e5cf98acc",
+        "scryfallId": "7d415858-5f7d-406c-bb30-b4c48ebaad08",
+        "name": "Emmara Tandris",
+        "manaCost": "{5}{G}{W}",
+        "cmc": 7,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elf Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Shaman"
+        ],
+        "oracleText": "Prevent all damage that would be dealt to creature tokens you control.",
+        "power": "5",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f05b379ff4d0c9add7162efb946fae02de9f5be9df4254b44f00c1e17b8827b9",
+      "card": {
+        "oracleId": "7f268b15-ac92-4e98-821b-78d15d9285d9",
+        "scryfallId": "d4d469ea-824b-4eff-82e8-2a0b9b4c0e2d",
+        "name": "Loyal Apprentice",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Artificer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer"
+        ],
+        "oracleText": "Haste\nLieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Lieutenant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

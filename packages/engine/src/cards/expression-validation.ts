@@ -811,6 +811,8 @@ const effectExpressions = {
   putDepartedSourceIntoLibrary: { fromTop: finite },
   returnDepartedSourceToHand: {},
   exileTargetReturnAtNextEndStep: { returnUnder: oneOf('owner', 'sourceController') },
+  exileCreatedTokensAtNextEndStep: {},
+  grantCreatedTokensKeywordUntilEot: {},
   returnExiledTriggerObject: { returnUnder: oneOf('owner', 'sourceController') },
   reanimateTargetHasteExileAtYourNextEndStep: { exileAt: optional(oneOf('yourNextUpkeep')) },
   returnDiedTriggerObjectTapped: {},

@@ -5572,7 +5572,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 49,
+      "uniqueOracleIds": 48,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7089,6 +7089,13 @@
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
       "restoredIn": "coverage-batch23",
       "note": "Registration deleted: the interpreter reads \"another creature you control with power 2 or less\" (event-time powerAtMost) and the may-pay-{1} draw as the same IR the override authored; its tests in packages/engine/tests/batch2-overrides.test.ts still pass."
+    },
+    {
+      "oracleId": "7f268b15-ac92-4e98-821b-78d15d9285d9",
+      "name": "Loyal Apprentice",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "coverage-batch26",
+      "note": "Registration deleted: the interpreter reads \"if you control your commander, create a … Thopter … token. That token gains haste until end of turn\" as the same IR the override authored (createToken with grantHasteUntilEot); its test in packages/engine/tests/living-energy-engine-batch2.test.ts still passes."
     }
   ]
 }

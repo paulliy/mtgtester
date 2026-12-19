@@ -113,13 +113,19 @@ describe('Phase 4 batch 6: conditions and payments', () => {
     });
   });
 
-  it('after "create a … token", "It gains haste" is about the token and is not read', () => {
+  it('after "create a … token", "It gains haste" is about the token, not the source', () => {
     const def = interpretCard(
       creature(
         'Whenever a creature you control dies, create a 1/1 red Goblin creature token. It gains haste until end of turn.',
       ),
     );
-    expect(def.modeled).toBe(false);
+    expect(def.modeled).toBe(true);
+    expect(def.triggers[0]!.effects).toHaveLength(2);
+    expect(def.triggers[0]!.effects[0]).toMatchObject({ op: 'createToken' });
+    expect(def.triggers[0]!.effects[1]).toEqual({
+      op: 'grantCreatedTokensKeywordUntilEot',
+      keyword: 'haste',
+    });
   });
 });
 

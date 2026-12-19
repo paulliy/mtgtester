@@ -45011,7 +45011,7 @@
     "toughness": 1,
     "triggers": [
       {
-        "description": "Beginning of combat — if you control your commander, create a hasty Thopter",
+        "description": "At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.",
         "effects": [
           {
             "count": {
@@ -45021,7 +45021,6 @@
             "op": "createToken",
             "spec": {
               "colors": [],
-              "grantHasteUntilEot": true,
               "keywords": [
                 "flying"
               ],
@@ -45037,9 +45036,14 @@
                 "Creature"
               ]
             }
+          },
+          {
+            "keyword": "haste",
+            "op": "grantCreatedTokensKeywordUntilEot"
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "condition": {

@@ -228,11 +228,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "a34d20fa5d969f4f8705a4ed050a1eae4f2b5a9d33abae472a281ee57de9087b",
-      "description": "LOYAL_APPRENTICE_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "14e9fb0976e72805737c8e8ca83da1ee1bb719c8bce6deedec2d38fa7f23cce2",
       "description": "RECKLESS_FIREWEAVER_DEF"
     },
@@ -323,7 +318,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "660fefc9bd3176e28eb9330cd1ef65dba036313188887f25400931ee6bd6249e",
+      "sha256": "13f6916b91bca3476e334d5156035ebf25d89f5a27d596297f979ddd9aa210f8",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -410,11 +405,6 @@
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "1ef01975e97da9d9c41d170aafc0b832b78c65a79f01d606fe17d85ae8819e37",
       "description": "Saheeli, Sublime Artificer"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "502177ca3aa9d0335099d191b1c68a76880a29871c2d3a106d5702543f00e0f4",
-      "description": "Loyal Apprentice"
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",

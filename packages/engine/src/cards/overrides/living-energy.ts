@@ -264,28 +264,6 @@ const VINEGLIMMER_SNARL_DEF: Partial<CardDefinition> = {
   entersTappedUnless: { kind: 'mayRevealCardFromHand', subtypes: ['Forest', 'Island'] },
 };
 
-const LOYAL_APPRENTICE_DEF: Partial<CardDefinition> = {
-  triggers: [
-    {
-      kind: 'triggered',
-      trigger: {
-        when: 'beginningOfCombat',
-        player: 'you',
-        condition: { kind: 'controlsYourCommander' },
-      },
-      targets: [],
-      effects: [
-        {
-          op: 'createToken',
-          count: constant(1),
-          spec: { ...THOPTER_1_1_FLYING, grantHasteUntilEot: true },
-        },
-      ],
-      description: 'Beginning of combat — if you control your commander, create a hasty Thopter',
-    },
-  ],
-};
-
 const RECKLESS_FIREWEAVER_DEF: Partial<CardDefinition> = {
   triggers: [
     {
@@ -1113,15 +1091,6 @@ export function registerLIVING_ENERGYOverrides(): void {
       "âˆ’2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.",
     ],
     SAHEELI_SUBLIME_ARTIFICER_DEF,
-  );
-
-  defineCard(
-    '7f268b15-ac92-4e98-821b-78d15d9285d9',
-    'Loyal Apprentice',
-    [
-      'At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.',
-    ],
-    LOYAL_APPRENTICE_DEF,
   );
 
   unimplemented('86084ed9-b8bb-4289-9579-6056194787bc', 'Pia and Kiran Nalaar', [

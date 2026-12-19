@@ -2059,6 +2059,11 @@ export type Effect =
       genericValue?: Value;
       /** "If that spell is countered this way, exile it instead…" (Syncopate, No More Lies). */
       exileIfCountered?: true;
+      /**
+       * "If they do, surveil 2" (Don't Make a Sound): done by this spell's controller only when
+       * the countered spell's controller paid (an uncounterable spell's controller pays nothing).
+       */
+      ifPaid?: Effect[];
     }
   /**
    * Execute `then` unless the designated player pays the cost (for example, Rhystic Study).
@@ -2554,6 +2559,18 @@ export type Effect =
    * step" is the first to begin after this resolves, whoever's turn it is (CR 603.7).
    */
   | { op: 'returnDiedTriggerObjectAtNextEndStep'; returnUnder: 'owner' }
+  /**
+   * "Exile it at the beginning of the next end step" right after "create a … token" (Daring
+   * Piracy): each token this resolution created and still on the battlefield gets a delayed
+   * trigger that remembers it (CR 603.7, 400.7). "The next end step" is the first to begin after
+   * this resolves, whoever's turn it is.
+   */
+  | { op: 'exileCreatedTokensAtNextEndStep' }
+  /**
+   * "Create two 1/1 red Goblin creature tokens. Those tokens gain haste until end of turn."
+   * (Siege-Gang Lieutenant): the tokens this resolution created, by object (CR 611.2c).
+   */
+  | { op: 'grantCreatedTokensKeywordUntilEot'; keyword: KeywordAbility }
   /**
    * "Return this card [from your graveyard] to the battlefield [attached to that creature] [at the
    * beginning of the next end step]" once the source has left the battlefield (Screams from

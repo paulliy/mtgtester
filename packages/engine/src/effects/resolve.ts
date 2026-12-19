@@ -2420,6 +2420,12 @@ function* executeAbilityEffects(
   const controller = playerById(ctx, source.controllerId);
   // Tokens this resolution created, for "attach it to the token" later in the same ability.
   const createdThisResolution: EnginePermanent[] = [];
+  /**
+   * Every token this resolution's `createToken` events made, a replacement's additional token
+   * (Queen Allenal's Soldier) included: it joins the same modified creation event (CR 614.1c), so
+   * a later "exile them" or "they gain haste" covers it too.
+   */
+  const createdThisResolutionEvent: EnginePermanent[] = [];
 
   // A modal ability's mode belongs to its announcement (CR 700.2a-b): triggers choose it in
   // `pushTriggerOnStack`, battlefield activations in the option `computePriorityOptions` offers,
@@ -7707,17 +7713,74 @@ function* executeAbilityEffects(
         const tokenCount = amountOf(effect.count);
         // Its controller orders a doubler and a "those tokens plus" replacement (CR 616.1).
         const order = yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id);
-        createdThisResolution.push(
-          ...createTokens(
-            ctx,
-            spec,
-            tokenCount,
-            controller.id,
-            effect.tapped === true,
-            false,
-            order,
-          ),
+        const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
+        const made = createTokens(
+          ctx,
+          spec,
+          tokenCount,
+          controller.id,
+          effect.tapped === true,
+          false,
+          order,
         );
+        createdThisResolution.push(...made);
+        createdThisResolutionEvent.push(
+          ...made,
+          ...tokensCreatedSince(ctx, battlefieldBefore).filter((token) => !made.includes(token)),
+        );
+        break;
+      }
+      case 'exileCreatedTokensAtNextEndStep': {
+        // "Exile them at the beginning of the next end step" (Elemental Mastery): ONE delayed
+        // trigger for the whole group (CR 603.7), so the tokens leave together and a single
+        // counter to that ability saves them all.
+        const tokens = createdThisResolutionEvent.filter((token) =>
+          ctx.state.battlefield.includes(token),
+        );
+        if (tokens.length === 0) break;
+        ctx.state.delayedTriggers.push({
+          id: `dt-${ctx.state.nextObjectNum++}`,
+          sourceCardId: source.cardId,
+          sourceOracleId: source.oracleId as never,
+          controllerId: source.controllerId,
+          when: 'endStep',
+          ability: {
+            kind: 'triggered',
+            targets: [],
+            effects: [
+              {
+                op: 'removeCreatedObjects',
+                objectIds: [...new Set(tokens.map((token) => token.id))],
+                how: 'exile',
+              },
+            ],
+            description: tokens.length === 1 ? `Exile ${tokens[0]!.name}` : 'Exile the tokens',
+          },
+          // An end step that already began (this resolved during it) is not "the next" one.
+          expiry: 'onFire',
+        });
+        break;
+      }
+      case 'grantCreatedTokensKeywordUntilEot': {
+        const tokens = createdThisResolutionEvent.filter((token) =>
+          ctx.state.battlefield.includes(token),
+        );
+        if (tokens.length > 0)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: describeMassEffect(tokens, `gain ${effect.keyword}`),
+            targetCardIds: tokens.map((token) => token.cardId),
+            targetObjectIds: tokens.map((token) => token.id),
+            kind: 'grantKeyword',
+            keyword: effect.keyword,
+            timestamp: ctx.state.nextTimestamp++,
+          });
+        emit(ctx, 'grantKeyword', {
+          source: source.name,
+          targets: tokens.map((token) => token.name),
+          keyword: effect.keyword,
+        });
         break;
       }
       case 'reflexiveOnCreatedToken': {
@@ -9983,13 +10046,25 @@ function* executeAbilityEffects(
           effect.genericValue === undefined
             ? printed
             : addGeneric(printed, evaluateValueIn(ctx, effect.genericValue, scope));
-        yield* counterUnlessPays(
+        const paid = yield* counterUnlessPays(
           ctx,
           source,
           t,
           { kind: 'mana', cost: owed },
           effect.exileIfCountered === true,
+          effect.ifPaid !== undefined && effect.ifPaid.length > 0,
         );
+        if (paid && effect.ifPaid !== undefined && effect.ifPaid.length > 0)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.ifPaid },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
         break;
       }
       case 'unlessPays': {
@@ -12016,13 +12091,19 @@ function* counterUnlessPays(
   stackObjectId: string,
   cost: WardCost,
   exileIfCountered = false,
-): GameGen<void> {
+  /**
+   * Paying has its own consequence ("If they do, …", Don't Make a Sound): the payment is still an
+   * optional choice when the spell can't be countered (CR 118.12a), so it is offered anyway.
+   */
+  paymentMatters = false,
+): GameGen<boolean> {
   const index = ctx.state.stack.findIndex((s) => s.id === stackObjectId);
   const entry = ctx.state.stack[index];
-  if (entry === undefined) return;
-  // Uncounterable (CR 601): countering would have no effect either way, so there is nothing to
-  // pay to prevent — the controller is never asked.
-  if (protectedFromCounter(ctx, entry)) return;
+  if (entry === undefined) return false;
+  // Uncounterable (CR 601): countering would have no effect either way, so with nothing riding on
+  // the payment there is nothing to pay to prevent — the controller is never asked.
+  const uncounterable = protectedFromCounter(ctx, entry);
+  if (uncounterable && !paymentMatters) return false;
 
   const controller = playerById(ctx, entry.controllerId);
   // A ward tax is neither casting nor activating (CR 106.6), so restricted mana cannot pay it —
@@ -12053,10 +12134,11 @@ function* counterUnlessPays(
       if (cost.kind === 'mana') yield* payManaCost(ctx, controller, cost.cost);
       else payLife(ctx, controller, cost.amount);
       emit(ctx, 'wardPaid', { source: source.name, spell: entry.description }, controller.id);
-      return;
+      return true;
     }
   }
 
+  if (uncounterable) return false;
   ctx.state.stack.splice(index, 1);
   emit(ctx, 'counterSpell', { countered: entry.description, by: source.name });
   debug(ctx, 'stack', `${entry.description} countered by ${source.name} (unpaid)`);
@@ -12064,6 +12146,7 @@ function* counterUnlessPays(
     yield* moveObject(ctx, entry.card, {
       zone: exileIfCountered ? 'exile' : counteredCardZone(entry),
     });
+  return false;
 }
 
 /** Put a countered spell's card where its counterspell says, instead of its graveyard. */
