@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "d057c5a636f523ddf390782f5c95b8bdc49faede6e033a3d52a05b8862e4538c",
+      "card": {
+        "oracleId": "0bdddaf9-579a-4588-b5b3-faa189d4bdcc",
+        "scryfallId": "d9f12481-e4dd-4a44-910f-e0d263de14ae",
+        "name": "Creeping Bloodsucker",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "At the beginning of your upkeep, this creature deals 1 damage to each opponent. You gain life equal to the damage dealt this way.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fd18d71e6e09447a4ad5d331f9b9445513bbe0f0d1339d6596c4cb12a621f498",
+      "card": {
+        "oracleId": "a88a1c53-7de3-423a-a95a-24ed5666ab96",
+        "scryfallId": "c92ea561-80da-4fe1-ad87-ce47d9eb80bc",
+        "name": "Corrupt",
+        "manaCost": "{5}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Corrupt deals damage to any target equal to the number of Swamps you control. You gain life equal to the damage dealt this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c953915a96fbaaef0a473deeaf81e25d24d3be72f4cf5c61cf558e4ed080317",
+      "card": {
+        "oracleId": "327121a1-f193-44c6-a834-802095abec84",
+        "scryfallId": "f62d999c-c81e-4bea-aefd-0d12251dcdd1",
+        "name": "Rite of Consumption",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nRite of Consumption deals damage equal to the sacrificed creature's power to target player or planeswalker. You gain life equal to the damage dealt this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e39474126eca396286de1b8a298b78d95ac7a1de7df3181a1484af7043c0c8ec",
+      "card": {
+        "oracleId": "67ee7c8b-afcc-4f09-a184-3db01f2ab175",
+        "scryfallId": "f67e7070-2266-4c93-8c89-084e12ba7a4e",
+        "name": "Enter the God-Eternals",
+        "manaCost": "{2}{U}{U}{B}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Enter the God-Eternals deals 4 damage to target creature and you gain life equal to the damage dealt this way. Target player mills four cards. Amass Zombies 4. (Put four +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Amass",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "91723a2e362c15bf12a37a3b34e156131ed3a6b10a9580b2829759a972b3f1d4",
+      "card": {
+        "oracleId": "50d6fd91-23d3-4d32-804f-6233e4386904",
+        "scryfallId": "209c591a-4ab2-4e89-9523-a7b766cf4e51",
+        "name": "Ouroboroid",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Plant Wurm",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Plant",
+          "Wurm"
+        ],
+        "oracleText": "At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b31b960ca7884b8521d506a3f86a2c34392ffe68b91c265ea780d4b3871b9b95",
+      "card": {
+        "oracleId": "f61c1dc4-2f09-4b50-957f-ee656c659072",
+        "scryfallId": "9fe237b8-c02c-41ea-9fc4-b771b91d2157",
+        "name": "Dina, Essence Brewer",
+        "manaCost": "{1}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Dryad Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dryad",
+          "Druid"
+        ],
+        "oracleText": "Whenever you sacrifice a creature, draw a card. This ability triggers only once each turn.\n{2}, {T}, Sacrifice another creature: You gain X life and put X +1/+1 counters on target creature you control, where X is the sacrificed creature's power.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c90199a4a27151f7835b40871f615d2d9073ab5315abdc1def1a3fac5b81ff60",
+      "card": {
+        "oracleId": "922cf963-2b1b-43ad-819e-6e49133e6aae",
+        "scryfallId": "3be610eb-790f-4f47-a92a-34fe704cc8e0",
+        "name": "Spiteful Visions",
+        "manaCost": "{2}{B/R}{B/R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each player's draw step, that player draws an additional card.\nWhenever a player draws a card, this enchantment deals 1 damage to that player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "270479e15673d0bad201ee5138816522a6e7c4ad590e2c28a8ef8f6900de9c15",
+      "card": {
+        "oracleId": "d8ad23a1-0b43-48ea-9fbe-d89b29194509",
+        "scryfallId": "5da14d86-0780-4821-a799-96f64b377df4",
+        "name": "Accursed Marauder",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Warrior"
+        ],
+        "oracleText": "When this creature enters, each player sacrifices a nontoken creature of their choice.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3c2a068cf1e70a7cf07614ad7c3ad70c8063758ff84dd1eeaef199c566eb106a",
+      "card": {
+        "oracleId": "d5a33091-a348-4b13-8dbd-79ab0ad99afe",
+        "scryfallId": "cc7f2ce1-b442-4051-b1fe-90efde9bc181",
+        "name": "Demon's Disciple",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "When this creature enters, each player sacrifices a creature or planeswalker of their choice.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e4e7aa09880d39f3df417673d97d9b0d5ed0621a9200af10d5c209142b81b1df",
+      "card": {
+        "oracleId": "b73bbdcc-e872-4da5-8d80-0fc9e52418bf",
+        "scryfallId": "3b434c1d-792e-4ca7-aea0-938e85fe167c",
+        "name": "Chain Devil",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Devil",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Devil"
+        ],
+        "oracleText": "Animate Chains — When this creature enters, each player sacrifices a nontoken creature of their choice.",
+        "power": "4",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Animate Chains"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ae32926d6a09e8969a0ad439c464e60845ca6b4608eb1535680cdba29a8b05a2",
+      "card": {
+        "oracleId": "0c201f79-9eca-48c8-88ba-a20fa6918a07",
+        "scryfallId": "b8630ae1-8fe9-4d6e-899b-a28d86d4d729",
+        "name": "Anowon, the Ruin Sage",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Vampire Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Shaman"
+        ],
+        "oracleText": "At the beginning of your upkeep, each player sacrifices a non-Vampire creature of their choice.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "83c21e056b6d84ea6201282af1abafdf3e98a11b2222af479e947a027ca0b25a",
+      "card": {
+        "oracleId": "df9ec9b0-be22-4136-923b-11a71ca4b6c2",
+        "scryfallId": "7a76a97e-a857-4593-ae7c-e393d8a868ac",
+        "name": "Shield Sphere",
+        "manaCost": "{0}",
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Wall",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Wall"
+        ],
+        "oracleText": "Defender\nWhenever this creature blocks, put a -0/-1 counter on it.",
+        "power": "0",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2bf22dacd9b401b00b1a3e26a3b521c6366aae32a201f12693f7a1dc8465ae26",
+      "card": {
+        "oracleId": "05608055-d97a-4c8f-833d-47b3dd1ea255",
+        "scryfallId": "4e532309-5cf9-4d12-b673-f9baad30b800",
+        "name": "Perimeter Captain",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Defender\nWhenever a creature you control with defender blocks, you may gain 2 life.",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3510d38b12bf33a8a7bae9b5fec8f84f8d8e14d3846c20f8876b9b9ec799cd3c",
+      "card": {
+        "oracleId": "dff3cfff-69f9-4afd-af28-b75504d30ffa",
+        "scryfallId": "7a9d23d5-2f94-48e6-824f-f1de8f742989",
+        "name": "Ulvenwald Observer",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Treefolk",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk"
+        ],
+        "oracleText": "Whenever a creature you control with toughness 4 or greater dies, draw a card.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "16889541e2d64bf52ddeeef18a01a71b66d4ba3874693f9723ce402c642a15b7",
+      "card": {
+        "oracleId": "b0edba6f-8f54-4dc4-b952-20b57a797d60",
+        "scryfallId": "20f533fc-51d0-49bd-afcc-81b8b3ff9749",
+        "name": "Rampart Architect",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elephant Advisor",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elephant",
+          "Advisor"
+        ],
+        "oracleText": "Whenever this creature enters or attacks, create a 1/3 white Wall creature token with defender.\nWhenever a creature you control with defender dies, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8648fe2a34f3c095f7a8a8697b2d9aa7992a8fbcba2e70c9a491d0829276ef7e",
+      "card": {
+        "oracleId": "5f4138e9-5471-467f-a15e-89e9e7929f0c",
+        "scryfallId": "88244522-1cf3-40a6-9ff7-bb78f2151b60",
+        "name": "Elvish Pioneer",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "75238f86d76ce77826ec894f915f1699a07004df347aaa05f7b0ef841d7570b9",
+      "card": {
+        "oracleId": "a949c96c-362c-45a3-bd5c-ce5ce153ee9e",
+        "scryfallId": "f40e9f0f-8c0d-4bfd-9872-370ce3763006",
+        "name": "Terrain Generator",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}: You may put a basic land card from your hand onto the battlefield tapped.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

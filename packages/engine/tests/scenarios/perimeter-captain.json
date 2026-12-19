@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Perimeter Captain",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "perimeter-captain-defender-blocks",
+      "title": "Perimeter Captain: you may gain 2 life when a creature with defender you control blocks",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "On P2's turn, Scenario Ogre attacks you; block it with Perimeter Captain and gain 2 life."
+      ],
+      "expectedOutcome": "You gain 2 life: 42.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Perimeter Captain"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": [
+            "Scenario Ogre"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/[Gg]ain 2 life|^Yes|^Use/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "perimeter-captain-nondefender-blocks",
+      "title": "Perimeter Captain: a creature without defender blocking gains you nothing",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "On P2's turn, Scenario Ogre attacks you; block it with Scenario Bear."
+      ],
+      "expectedOutcome": "No life gain: you stay at 40.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Perimeter Captain",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": [
+            "__no_block__",
+            "Scenario Ogre"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

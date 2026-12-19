@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "card": "Accursed Marauder",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Muster",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "accursed-marauder-each-player-sacrifices",
+      "title": "Accursed Marauder: each player sacrifices a nontoken creature",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Accursed Marauder. You have no other nontoken creature, so you sacrifice it; P2 sacrifices Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre and Accursed Marauder both go to their owners' graveyards.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Accursed Marauder"
+          ],
+          "battlefield": [
+            "Swamp",
+            "Swamp"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Accursed Marauder/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Accursed Marauder"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "accursed-marauder-tokens-are-safe",
+      "title": "Accursed Marauder: a creature token can't be the sacrifice",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Muster for a Soldier token, then cast Accursed Marauder."
+      ],
+      "expectedOutcome": "Your only nontoken creature is the Marauder, so it is sacrificed and the Soldier token stays.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Muster",
+            "Accursed Marauder"
+          ],
+          "battlefield": [
+            "Plains",
+            "Swamp",
+            "Swamp"
+          ]
+        },
+        "P2": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Muster/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Accursed Marauder/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Soldier"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Accursed Marauder"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

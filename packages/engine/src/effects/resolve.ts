@@ -4680,8 +4680,11 @@ function* executeAbilityEffects(
       case 'putCountersEach': {
         // Like the `…EachUntilEot` primitives, the affected set is fixed here at resolution
         // (CR 611.2c) — but counters are a permanent change, so nothing is recorded to undo.
+        // The count is read once (CR 608.2h): Ouroboroid's "X is this creature's power" does not
+        // grow as its own counters land.
+        const count = amountOf(effect.count);
         for (const perm of affectedBy(ctx, source, effect.selector)) {
-          yield* addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
+          yield* addCounters(ctx, source, perm, effect.counter, count);
         }
         break;
       }
