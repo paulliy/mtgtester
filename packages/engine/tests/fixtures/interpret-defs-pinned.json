@@ -65728,6 +65728,42 @@
         }
       },
       {
+        "description": "Whenever a creature you control with flying enters, it gains haste until end of turn.",
+        "effects": [
+          {
+            "keyword": "haste",
+            "op": "grantKeywordUntilEot",
+            "target": "triggerObject"
+          }
+        ],
+        "kind": "triggered",
+        "optional": false,
+        "targets": [],
+        "trigger": {
+          "subject": {
+            "kind": "permanent",
+            "selector": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "keyword": "flying",
+                  "kind": "hasKeyword"
+                },
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
+                }
+              ]
+            }
+          },
+          "when": "enters"
+        }
+      },
+      {
         "description": "Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
         "effects": [
           {

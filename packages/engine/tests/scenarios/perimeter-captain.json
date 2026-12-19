@@ -21,9 +21,7 @@
     {
       "id": "perimeter-captain-defender-blocks",
       "title": "Perimeter Captain: you may gain 2 life when a creature with defender you control blocks",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "On P2's turn, Scenario Ogre attacks you; block it with Perimeter Captain and gain 2 life."
       ],
@@ -36,30 +34,22 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Perimeter Captain"
-          ]
+          "battlefield": ["Perimeter Captain"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Ogre"
-          ]
+          "targets": ["Scenario Ogre"]
         },
         {
           "player": "P1",
@@ -78,12 +68,8 @@
     {
       "id": "perimeter-captain-nondefender-blocks",
       "title": "Perimeter Captain: a creature without defender blocking gains you nothing",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "On P2's turn, Scenario Ogre attacks you; block it with Scenario Bear."
-      ],
+      "clauses": [2],
+      "instructions": ["On P2's turn, Scenario Ogre attacks you; block it with Scenario Bear."],
       "expectedOutcome": "No life gain: you stay at 40.",
       "turn": {
         "player": "P2"
@@ -93,32 +79,22 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Perimeter Captain",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Perimeter Captain", "Scenario Bear"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "__no_block__",
-            "Scenario Ogre"
-          ]
+          "targets": ["__no_block__", "Scenario Ogre"]
         }
       ],
       "expect": [

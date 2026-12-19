@@ -6,13 +6,8 @@
     {
       "id": "spiteful-visions-extra-draw",
       "title": "Spiteful Visions: you draw an additional card in your draw step",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "From P4's turn, pass to your draw step."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["From P4's turn, pass to your draw step."],
       "expectedOutcome": "You draw two cards (the normal one and the additional one) and take 1 damage for each: 38 life.",
       "turn": {
         "player": "P4"
@@ -22,9 +17,7 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Spiteful Visions"
-          ]
+          "battlefield": ["Spiteful Visions"]
         },
         "P2": {},
         "P3": {},
@@ -54,22 +47,15 @@
     {
       "id": "spiteful-visions-each-player",
       "title": "Spiteful Visions: an opponent draws an additional card in their draw step too",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Pass to P2's draw step."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Pass to P2's draw step."],
       "expectedOutcome": "P2 draws two cards and takes 2; you take nothing.",
       "continue": {
         "throughPrecombatMains": 1
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Spiteful Visions"
-          ]
+          "battlefield": ["Spiteful Visions"]
         },
         "P2": {},
         "P3": {},

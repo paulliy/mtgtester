@@ -1095,39 +1095,6 @@
     }
   },
   {
-    "oracleId": "032367fd-e869-463e-aa0f-65e3c6567e60",
-    "name": "Massive Raid",
-    "handledLines": [
-      "~ deals damage to any target equal to the number of creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Massive Raid deals damage to any target equal to the number of creatures you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "anyTarget"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0389b48a-e64c-44fb-8a41-fd571cba237c",
     "name": "Strength of Will",
     "handledLines": [
@@ -1178,37 +1145,6 @@
             "kind": "creature"
           }
         ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "038c0165-32b6-4e81-8180-604b49905207",
-    "name": "Black Sun's Zenith",
-    "handledLines": [
-      "Put X -1/-1 counters on each creature. Shuffle ~ into its owner's library."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library.",
-        "effects": [
-          {
-            "count": {
-              "kind": "xValue"
-            },
-            "counter": "-1/-1",
-            "op": "putCountersEach",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          },
-          {
-            "op": "resolvingSpellShuffleIntoLibrary"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
       }
     },
     "compose": "append"
@@ -3761,55 +3697,6 @@
     }
   },
   {
-    "oracleId": "0cb76b04-d9c3-46fc-a3f2-5f0cb0d91761",
-    "name": "Honden of Infinite Rage",
-    "handledLines": [
-      "At the beginning of your upkeep, ~ deals damage to any target equal to the number of Shrines you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, Honden of Infinite Rage deals damage to any target equal to the number of Shrines you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Shrine"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0cd28580-d718-4d0b-96e3-a836c2911c27",
     "name": "Titanic Ultimatum",
     "handledLines": [
@@ -4857,39 +4744,6 @@
               ]
             },
             "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "0ff97869-f27c-4379-92fd-605062aa5418",
-    "name": "Mob Justice",
-    "handledLines": [
-      "~ deals damage to target player or planeswalker equal to the number of creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Mob Justice deals damage to target player or planeswalker equal to the number of creatures you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "playerOrPlaneswalker"
           }
         ]
       }
@@ -17520,38 +17374,6 @@
     }
   },
   {
-    "oracleId": "38cfe4a0-6ead-435b-9f86-928205c0a52c",
-    "name": "Kami of the Crescent Moon",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "390b862a-2a85-44bd-832c-f5bbd3eb4ea0",
     "name": "Rise from the Tides",
     "handledLines": [
@@ -24746,57 +24568,6 @@
     "def": {}
   },
   {
-    "oracleId": "52289774-d292-4028-91fb-8826fa004dc8",
-    "name": "Spawn of Thraxes",
-    "handledLines": [
-      "When this creature enters, it deals damage to any target equal to the number of Mountains you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage to any target equal to the number of Mountains you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Mountain"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "525d98d6-b117-44f4-b19c-3dd26e7c9fd4",
     "name": "Tail Swipe",
     "handledLines": [
@@ -26924,48 +26695,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5944d5c7-65ab-425f-a453-ed5871ca3d73",
-    "name": "Goblin War Strike",
-    "handledLines": [
-      "~ deals damage to target player or planeswalker equal to the number of Goblins you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Goblin"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "playerOrPlaneswalker"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "59a10335-72df-44a5-a514-5bac392cd282",
     "name": "Professor Zei, Anthropologist",
     "handledLines": [
@@ -28517,52 +28246,6 @@
     }
   },
   {
-    "oracleId": "5e038a3a-fbab-46c2-8773-1327d953da16",
-    "name": "Windreader Sphinx",
-    "handledLines": [
-      "Whenever a creature with flying attacks, you may draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature with flying attacks, you may draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "keyword": "flying",
-                    "kind": "hasKeyword"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5e57a8cd-f4f0-40b2-84a0-e002751c0d40",
     "name": "Portable Hole",
     "handledLines": [
@@ -29812,52 +29495,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "6343cf6f-b1e3-49ce-8933-8fe6c9dc83f3",
-    "name": "Kresh the Bloodbraided",
-    "handledLines": [
-      "Whenever another creature dies, you may put X +1/+1 counters on ~, where X is that creature's power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfTriggerObject"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "636b44dc-f7e4-42d2-abf6-ae49432b6052",
@@ -33469,38 +33106,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "7194a262-5e7a-4c12-b271-2bc5e0799477",
-    "name": "Font of Mythos",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws two additional cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws two additional cards.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "71982b17-1d9a-4f98-b8b5-d232e3a8cf1d",
@@ -39880,38 +39485,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "8a5e3c8e-8e22-49b9-8ee5-4a36361f0da6",
-    "name": "Nekusar, the Mindrazer",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8b061702-1bc3-45aa-a758-446b25034801",
     "name": "Undying Malice",
     "handledLines": [
@@ -44097,66 +43670,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "987c1144-69f6-4441-b0a4-d23f931df81f",
-    "name": "Southern Air Temple",
-    "handledLines": [
-      "When ~ enters, put X +1/+1 counters on each creature you control, where X is the number of Shrines you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When ~ enters, put X +1/+1 counters on each creature you control, where X is the number of Shrines you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Shrine"
-                    }
-                  ]
-                }
-              },
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "99140891-face-4015-aacd-1309e87d8f9f",
@@ -50421,52 +49934,6 @@
     }
   },
   {
-    "oracleId": "ae45b04e-c52d-45e1-a752-0b76f64d7c8d",
-    "name": "Hamletback Goliath",
-    "handledLines": [
-      "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfTriggerObject"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ae61b2ef-2e60-499a-8708-e37b9bd5620e",
     "name": "Aligned Heart",
     "handledLines": [
@@ -52915,39 +52382,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b72efd67-a234-44af-8296-3e182292c7e6",
-    "name": "Outnumber",
-    "handledLines": [
-      "~ deals damage to target creature equal to the number of creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Outnumber deals damage to target creature equal to the number of creatures you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b75ca527-4494-4957-b2e3-8c590df42e95",
     "name": "Dauntless Scrapbot",
     "handledLines": [
@@ -55000,73 +54434,6 @@
     }
   },
   {
-    "oracleId": "bd0e22d1-4789-406d-9293-3ade30365b32",
-    "name": "Strength Bobblehead",
-    "handledLines": [
-      "{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Bobblehead"
-                      }
-                    ]
-                  }
-                },
-                "counter": "+1/+1",
-                "op": "putCounters",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "bd31c248-8b3f-4fa5-a639-19b0e37b15c3",
     "name": "Kemba's Banner",
     "handledLines": [
@@ -55482,38 +54849,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "be74a4c1-d569-4203-b28a-3e2ac6a82990",
-    "name": "Dictate of Kruphix",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "be87e410-4302-43ee-b880-56eedf2b3648",
@@ -55995,58 +55330,6 @@
               "kind": "self"
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "bf4268e6-170a-445b-b215-718f7494ae28",
-    "name": "Volley Veteran",
-    "handledLines": [
-      "When this creature enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Goblin"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -61662,41 +60945,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d26b27db-a567-4631-b4b6-7294222fbdd1",
-    "name": "Howling Mine",
-    "handledLines": [
-      "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "isUntapped"
-            },
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d2a372d8-3eb2-4ba4-a75f-7951654de383",
     "name": "Informed Inkwright",
     "handledLines": [
@@ -63909,39 +63157,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "da1d1f64-e239-4b92-9eb9-fe9ea06aa18a",
-    "name": "Mire in Misery",
-    "handledLines": [
-      "Each opponent sacrifices a creature or enchantment of their choice."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each opponent sacrifices a creature or enchantment of their choice.",
-        "effects": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "op": "sacrificeOneEachOpponent"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "da1e019c-2ffb-412d-90d7-f2e5e5c44c4b:back",
@@ -72433,98 +71648,6 @@
             }
           ],
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f19d06af-6caf-41d8-8d0a-d5d50bd67900",
-    "name": "Fanatic of Mogis",
-    "handledLines": [
-      "When this creature enters, it deals damage to each opponent equal to your devotion to red."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage to each opponent equal to your devotion to red.",
-          "effects": [
-            {
-              "amount": {
-                "color": "R",
-                "kind": "devotionTo"
-              },
-              "op": "eachOpponentDamage"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f2c19fba-9b06-461f-bb5e-e827ba41204d",
-    "name": "Groundskeeper",
-    "handledLines": [
-      "{1}{G}: Return target basic land card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: Return target basic land card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "graveyardToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    },
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    }
-                  ]
-                },
-                "kind": "cardInGraveyard"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -83589,37 +82712,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-black-sun-s-zenith",
-    "name": "Black Sun's Zenith",
-    "handledLines": [
-      "Put X -1/-1 counters on each creature. Shuffle ~ into its owner's library."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library.",
-        "effects": [
-          {
-            "count": {
-              "kind": "xValue"
-            },
-            "counter": "-1/-1",
-            "op": "putCountersEach",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          },
-          {
-            "op": "resolvingSpellShuffleIntoLibrary"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-blackblade-reforged",
     "name": "Blackblade Reforged",
     "handledLines": [
@@ -93866,38 +92958,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-dictate-of-kruphix",
-    "name": "Dictate of Kruphix",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-digsite-engineer",
     "name": "Digsite Engineer",
     "handledLines": [
@@ -99281,39 +98341,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-fanatic-of-mogis",
-    "name": "Fanatic of Mogis",
-    "handledLines": [
-      "When this creature enters, it deals damage to each opponent equal to your devotion to red."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage to each opponent equal to your devotion to red.",
-          "effects": [
-            {
-              "amount": {
-                "color": "R",
-                "kind": "devotionTo"
-              },
-              "op": "eachOpponentDamage"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fanatical-devotion",
     "name": "Fanatical Devotion",
     "handledLines": [
@@ -101267,38 +100294,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-font-of-mythos",
-    "name": "Font of Mythos",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws two additional cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws two additional cards.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-footfall-crater",
@@ -104815,48 +103810,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-goblin-war-strike",
-    "name": "Goblin War Strike",
-    "handledLines": [
-      "~ deals damage to target player or planeswalker equal to the number of Goblins you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Goblin"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "playerOrPlaneswalker"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-gold-forged-thopteryx",
     "name": "Gold-Forged Thopteryx",
     "handledLines": [
@@ -105894,65 +104847,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-groundskeeper",
-    "name": "Groundskeeper",
-    "handledLines": [
-      "{1}{G}: Return target basic land card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: Return target basic land card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "graveyardToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    },
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    }
-                  ]
-                },
-                "kind": "cardInGraveyard"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-grove-of-the-guardian",
     "name": "Grove of the Guardian",
     "handledLines": [
@@ -106494,52 +105388,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hamletback-goliath",
-    "name": "Hamletback Goliath",
-    "handledLines": [
-      "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfTriggerObject"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
         }
       ]
     },
@@ -108767,55 +107615,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-honden-of-infinite-rage",
-    "name": "Honden of Infinite Rage",
-    "handledLines": [
-      "At the beginning of your upkeep, ~ deals damage to any target equal to the number of Shrines you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, Honden of Infinite Rage deals damage to any target equal to the number of Shrines you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Shrine"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-honor-worn-shaku",
     "name": "Honor-Worn Shaku",
     "handledLines": [
@@ -109023,41 +107822,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-howling-mine",
-    "name": "Howling Mine",
-    "handledLines": [
-      "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "isUntapped"
-            },
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -112735,38 +111499,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-kami-of-the-crescent-moon",
-    "name": "Kami of the Crescent Moon",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-kang-temporal-tyrant",
     "name": "Kang, Temporal Tyrant",
     "handledLines": [
@@ -114176,52 +112908,6 @@
               }
             },
             "when": "leavesBattlefield"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kresh-the-bloodbraided",
-    "name": "Kresh the Bloodbraided",
-    "handledLines": [
-      "Whenever another creature dies, you may put X +1/+1 counters on ~, where X is that creature's power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfTriggerObject"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
           }
         }
       ]
@@ -118183,39 +116869,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-massive-raid",
-    "name": "Massive Raid",
-    "handledLines": [
-      "~ deals damage to any target equal to the number of creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Massive Raid deals damage to any target equal to the number of creatures you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "anyTarget"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-master-of-ceremonies",
     "name": "Master of Ceremonies",
     "handledLines": [
@@ -119481,39 +118134,6 @@
     }
   },
   {
-    "oracleId": "oracle-mire-in-misery",
-    "name": "Mire in Misery",
-    "handledLines": [
-      "Each opponent sacrifices a creature or enchantment of their choice."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each opponent sacrifices a creature or enchantment of their choice.",
-        "effects": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "op": "sacrificeOneEachOpponent"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-misdirection",
     "name": "Misdirection",
     "handledLines": [
@@ -119767,39 +118387,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-mob-justice",
-    "name": "Mob Justice",
-    "handledLines": [
-      "~ deals damage to target player or planeswalker equal to the number of creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Mob Justice deals damage to target player or planeswalker equal to the number of creatures you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "playerOrPlaneswalker"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-mob-rule",
@@ -122487,38 +121074,6 @@
     }
   },
   {
-    "oracleId": "oracle-nekusar-the-mindrazer",
-    "name": "Nekusar, the Mindrazer",
-    "handledLines": [
-      "At the beginning of each player's draw step, that player draws an additional card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each player's draw step, that player draws an additional card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-nemesis-of-reason",
     "name": "Nemesis of Reason",
     "handledLines": [
@@ -124850,39 +123405,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-outnumber",
-    "name": "Outnumber",
-    "handledLines": [
-      "~ deals damage to target creature equal to the number of creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Outnumber deals damage to target creature equal to the number of creatures you control.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "dealDamage",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-overwhelmed-apprentice",
@@ -137186,66 +135708,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-southern-air-temple",
-    "name": "Southern Air Temple",
-    "handledLines": [
-      "When ~ enters, put X +1/+1 counters on each creature you control, where X is the number of Shrines you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When ~ enters, put X +1/+1 counters on each creature you control, where X is the number of Shrines you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Shrine"
-                    }
-                  ]
-                }
-              },
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-sower-of-temptation",
     "name": "Sower of Temptation",
     "handledLines": [
@@ -137320,57 +135782,6 @@
         }
       }
     }
-  },
-  {
-    "oracleId": "oracle-spawn-of-thraxes",
-    "name": "Spawn of Thraxes",
-    "handledLines": [
-      "When this creature enters, it deals damage to any target equal to the number of Mountains you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage to any target equal to the number of Mountains you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Mountain"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-spawning-bed",
@@ -139428,73 +137839,6 @@
             "addKeyword": "trample",
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-strength-bobblehead",
-    "name": "Strength Bobblehead",
-    "handledLines": [
-      "{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Bobblehead"
-                      }
-                    ]
-                  }
-                },
-                "counter": "+1/+1",
-                "op": "putCounters",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "sorcery"
         }
       ]
     },
@@ -150366,58 +148710,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-volley-veteran",
-    "name": "Volley Veteran",
-    "handledLines": [
-      "When this creature enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Goblin"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-volrath-s-stronghold",
     "name": "Volrath's Stronghold",
     "handledLines": [
@@ -152620,52 +150912,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-windreader-sphinx",
-    "name": "Windreader Sphinx",
-    "handledLines": [
-      "Whenever a creature with flying attacks, you may draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature with flying attacks, you may draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "keyword": "flying",
-                    "kind": "hasKeyword"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-winds-of-abandon",

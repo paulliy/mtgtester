@@ -12,22 +12,15 @@
     {
       "id": "elvish-pioneer-puts-basic-land",
       "title": "Elvish Pioneer: put a basic land card from your hand onto the battlefield tapped",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Elvish Pioneer and put the Plains from your hand onto the battlefield."
       ],
       "expectedOutcome": "The Plains enters tapped.",
       "seats": {
         "P1": {
-          "hand": [
-            "Elvish Pioneer",
-            "Plains"
-          ],
-          "battlefield": [
-            "Forest"
-          ]
+          "hand": ["Elvish Pioneer", "Plains"],
+          "battlefield": ["Forest"]
         }
       },
       "script": [
@@ -49,9 +42,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "lacks": [
-              "Plains"
-            ]
+            "lacks": ["Plains"]
           }
         },
         {
@@ -66,22 +57,13 @@
     {
       "id": "elvish-pioneer-nonbasic-stays",
       "title": "Elvish Pioneer: a nonbasic land card can't be put onto the battlefield",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Elvish Pioneer with only Scenario Vault (a nonbasic land) in hand."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Elvish Pioneer with only Scenario Vault (a nonbasic land) in hand."],
       "expectedOutcome": "Nothing is offered; Scenario Vault stays in your hand.",
       "seats": {
         "P1": {
-          "hand": [
-            "Elvish Pioneer",
-            "Scenario Vault"
-          ],
-          "battlefield": [
-            "Forest"
-          ]
+          "hand": ["Elvish Pioneer", "Scenario Vault"],
+          "battlefield": ["Forest"]
         }
       },
       "script": [
@@ -95,9 +77,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Vault"
-            ]
+            "has": ["Scenario Vault"]
           }
         }
       ]

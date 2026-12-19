@@ -101,7 +101,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'accursed-marauder.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/accursed-marauder.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/accursed-marauder.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -889,7 +892,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'creeping-bloodsucker.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/creeping-bloodsucker.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/creeping-bloodsucker.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2800,7 +2806,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'perimeter-captain.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/perimeter-captain.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/perimeter-captain.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3581,7 +3590,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     file: scenarioFile(
       'spiteful-visions.json',
       readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/spiteful-visions.json', import.meta.url),
+        new URL(
+          '../../../../packages/engine/tests/scenarios/spiteful-visions.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

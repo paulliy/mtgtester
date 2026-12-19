@@ -14,9 +14,7 @@
     {
       "id": "ouroboroid-counters-equal-to-its-power",
       "title": "Ouroboroid: X +1/+1 counters on each creature you control, X its power",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Ouroboroid already has a +1/+1 counter (power 2). Go to combat, then attack P2 with both creatures."
       ],
@@ -38,19 +36,14 @@
         },
         "P2": {},
         "P3": {
-          "battlefield": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Scenario Bear"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2",
-            "P2"
-          ]
+          "targets": ["P2", "P2"]
         }
       ],
       "expect": [
@@ -89,12 +82,8 @@
     {
       "id": "ouroboroid-not-on-opponents-turn",
       "title": "Ouroboroid: no counters at the beginning of an opponent's combat",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Pass through P2's combat."
-      ],
+      "clauses": [1],
+      "instructions": ["Pass through P2's combat."],
       "expectedOutcome": "No counters are put on anything.",
       "turn": {
         "player": "P2"
@@ -104,10 +93,7 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Ouroboroid",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Ouroboroid", "Scenario Bear"]
         },
         "P2": {}
       },
