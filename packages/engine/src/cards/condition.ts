@@ -798,9 +798,13 @@ export function evaluateCondition(
       );
     }
     case 'attackedPlayerHasMostLifeAmongOpponents': {
-      const attacker =
-        source.triggerObjectCardId === undefined ? sourceState() : eventObjectState(ctx, scope);
-      const defenderId = defenderIdOf(attacker);
+      // The attacked player is the trigger's retained event player, so the recheck on resolution
+      // still knows who was attacked after the attacker phased out or left combat (CR 603.4).
+      const defenderId =
+        source.eventPlayerId ??
+        defenderIdOf(
+          source.triggerObjectCardId === undefined ? sourceState() : eventObjectState(ctx, scope),
+        );
       const defender = ctx.state.players.find((p) => p.id === defenderId && !p.hasLost);
       if (defender === undefined) return false;
       return opponentsOf(ctx, source.controllerId).every((p) => p.life <= defender.life);

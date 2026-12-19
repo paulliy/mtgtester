@@ -21,7 +21,8 @@ import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { runCombatPhase } from '../src/combat/combat';
 import { createGame } from '../src/state/game';
-import { playerById } from '../src/state/objects';
+import { playerById, queueTriggersForEvent, removeFromCombat } from '../src/state/objects';
+import { runPrioritySequence } from '../src/turn/priority';
 import type { GameContext } from '../src/state/types';
 import {
   copies,
@@ -126,6 +127,38 @@ describe('batch 37', () => {
     playerById(ctx, 'P3').life = 41;
     attackWithGeneral(ctx, commander.id, 'P2');
     expect(playerById(ctx, 'P2').life).toBe(37);
+    expect(treasures(ctx)).toHaveLength(0);
+  });
+
+  it('guild-artisan-attacker-left-combat-still-makes-treasures — the attacked player is kept when the commander leaves combat before the trigger resolves', () => {
+    const ctx = pod('artisan-left');
+    spawn(ctx, 'P1', pinned('Guild Artisan'));
+    const commander = spawn(ctx, 'P1', general, { isCommander: true });
+    commander.attacking = 'P2';
+    commander.attackingPlaneswalker = null;
+    queueTriggersForEvent(ctx, 'attacks', [{ permanent: commander, playerId: 'P1' }]);
+    expect(ctx.state.pendingTriggers).toHaveLength(1);
+    removeFromCombat(ctx, commander);
+    expect(commander.attacking).toBeNull();
+    pump(runPrioritySequence(ctx), (decision) => pick(decision, /Pass|Decline|No/), {
+      strict: true,
+    });
+    expect(treasures(ctx)).toHaveLength(2);
+  });
+
+  it('guild-artisan-recheck-uses-current-life — the attacked player falling behind before resolution means no Treasures', () => {
+    const ctx = pod('artisan-recheck');
+    spawn(ctx, 'P1', pinned('Guild Artisan'));
+    const commander = spawn(ctx, 'P1', general, { isCommander: true });
+    commander.attacking = 'P2';
+    commander.attackingPlaneswalker = null;
+    queueTriggersForEvent(ctx, 'attacks', [{ permanent: commander, playerId: 'P1' }]);
+    expect(ctx.state.pendingTriggers).toHaveLength(1);
+    removeFromCombat(ctx, commander);
+    playerById(ctx, 'P2').life = 39;
+    pump(runPrioritySequence(ctx), (decision) => pick(decision, /Pass|Decline|No/), {
+      strict: true,
+    });
     expect(treasures(ctx)).toHaveLength(0);
   });
 
