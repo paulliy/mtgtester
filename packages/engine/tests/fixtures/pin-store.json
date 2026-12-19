@@ -115,6 +115,7 @@
     "Bontu's Monument": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
     "Boomerang Basics": "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b",
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
+    "Bottle-Cap Blast": "f143ddd78834820cc47e2a32ccfd1a687b50c45956dfd972714598cd01b82c76",
     "Bottomless Pit": "3e70a3db7bc2437db19f3e7479ebb4eb3a3de4e96aed439d799fc53b2a858d93",
     "Braids, Arisen Nightmare": "dabca9c4b2522112d857cb7103573005d1735aabf628bcbaadc0858f2e7ef2b5",
     "Braids, Cabal Minion": "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d",
@@ -273,6 +274,7 @@
     "Emerge Unscathed": "efbb8d99e99b9258221b43968796f6b13f59b2364c51668355419a5c7ab3cce1",
     "Empyrean Eagle": "6346bc95e4b797bbb977dcd0ace7b0e73f031f74bbd9e002c9ab0fec48c6e2e2",
     "Endless Atlas": "e1d31dc2c8118f97fe833d58fce9caf77240ad6f11bae0a80cb066638303a610",
+    "Enduring Scalelord": "beb280e9a872e6a8ae6e5b92a4327bb47807aa1cb89d7de0a5eda913c3932d20",
     "Enterprising Scallywag": "5f957879fb554ab1b2e8d0754d66ef477be318b6a5999440f4b22e8dee4b1fa8",
     "Eriette of the Charmed Apple": "427382fa2460cff57a7df369156701a3a2c58178f0cec4ef5d1bf7909f937023",
     "Escape from Orthanc": "82bad50387182e151dbc5d48f8ed6425f58ad0068f66c6dd2790c931900048dd",
@@ -393,10 +395,13 @@
     "Hateful Eidolon": "e7a12e590277e4c921c0476669518070e7a0b69b7d0050cdac1b521499b42c72",
     "Haunt of the Dead Marshes": "b0e0bfecb2883ae735f246fe918d959e9ca565b41e720f9e92b01c8c377bb01c",
     "Hazardous Blast": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
+    "Heap Gate": "1cc90c0bf9a4a8ecb13fdbde86bc749c44bd92f55cb7cc7e82dd24024cdca6bf",
+    "Hell to Pay": "30b9b81081580ba423957d72d894d9005e93adf6f451a1fcd668d3695c1b92ea",
     "Hellrider": "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386",
     "Helm of the Host": "4ea3d7043e138ab679fae98c58672a3574bcde9ba2a22c2f72675d596091f831",
     "Herald of Amity": "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9",
     "Herald of Secret Streams": "6b4d444a6d00b905def277af0d239e2d03b82ed76db22978a02e438eee9d2e0b",
+    "Heritage Druid": "607e06b5b2ad15631a8c2d4c34ecaa762c0804945c5d437cf05a36e7388e4060",
     "Hero of Precinct One": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
     "Hidden Stockpile": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
@@ -687,6 +692,7 @@
     "River Kelpie": "d37cb44668d016bedab1375e97e13f1a178fadacc72ce65b5d17bc0509048c2c",
     "Riverguard's Reflexes": "958fcc747fc08cf88815c740febbebcc04b5fce9a6bbff9e8b7cc81458fdfb35",
     "Roaming Throne": "a968a6b40b698d78552e6a7decbaa1da3634382d27f36587e8eecb5dd6bfd150",
+    "Rockslide Sorcerer": "80c8dfa9489481af8580f1cc2367d3f9147682668a60863f13d5ce57f9bd2fb1",
     "Rosethorn Acolyte // Seasonal Ritual": "cdc42fa27547837c3d909e26b860727ac825f98c1ef4535874aa1e5680f01896",
     "Rowan Kenrith": "3a74578b3722e817e7cc110ea95ba5daa61fe9b1c49f448855f1177c8f2f240a",
     "Ruby Medallion": "9de2af87febd426c1c1dff25c63ed3a46ec3f34df43de5c2d76148a320e9e0d2",
@@ -4491,6 +4497,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "1cc90c0bf9a4a8ecb13fdbde86bc749c44bd92f55cb7cc7e82dd24024cdca6bf": {
+      "oracleId": "35922a30-6b84-44dd-a2f0-306554a1ae90",
+      "scryfallId": "68489d65-1978-48b1-a903-2ef38c583239",
+      "name": "Heap Gate",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land — Gate",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Gate"
+      ],
+      "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{1}, {T}, Tap an untapped Gate you control: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54": {
       "oracleId": "70a6f08e-854d-4e2f-9d8c-c45ec3231157",
       "scryfallId": "145dcac4-2c53-4ae9-9ede-24dc07474b01",
@@ -6949,6 +6983,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "30b9b81081580ba423957d72d894d9005e93adf6f451a1fcd668d3695c1b92ea": {
+      "oracleId": "7dc7d90d-5979-4c4a-9183-392e0e0b878a",
+      "scryfallId": "84ad8ed7-1429-432e-8217-a4db3b97675c",
+      "name": "Hell to Pay",
+      "manaCost": "{X}{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -12442,6 +12506,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "607e06b5b2ad15631a8c2d4c34ecaa762c0804945c5d437cf05a36e7388e4060": {
+      "oracleId": "0b7f9c71-6f3c-4056-9bed-04b9f2296f3b",
+      "scryfallId": "57948c65-4324-42bc-97ae-7cc700eb3817",
+      "name": "Heritage Druid",
+      "manaCost": "{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Elf Druid",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elf",
+        "Druid"
+      ],
+      "oracleText": "Tap three untapped Elves you control: Add {G}{G}{G}.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "6106530fb8f86fed0553091e4eebc4238155e5193826f14fb676361b473dd717": {
       "oracleId": "6cbd36d9-de47-41b0-9ef4-a72ca01adccd",
       "scryfallId": "80d42b98-62d2-4ca6-8478-36222d709048",
@@ -15854,6 +15949,38 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "80c8dfa9489481af8580f1cc2367d3f9147682668a60863f13d5ce57f9bd2fb1": {
+      "oracleId": "d8b7b78e-91b2-4ad5-aeb8-6ebdca363e71",
+      "scryfallId": "e105c546-ce4f-49c7-97ba-ea5fbe70df82",
+      "name": "Rockslide Sorcerer",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Human Wizard Sorcerer",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "oracleText": "Whenever you cast an instant, sorcery, or Wizard spell, this creature deals 1 damage to any target.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "811ca00fb845c5c1d6c5a9e1e67d6114c45a9af8f482ad5de6d04549f9dd130c": {
       "oracleId": "3e41648f-c5a9-4b26-b97e-8176fe5e9c85",
@@ -23147,6 +23274,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "beb280e9a872e6a8ae6e5b92a4327bb47807aa1cb89d7de0a5eda913c3932d20": {
+      "oracleId": "270a21c1-4c44-46ef-8c4f-e08484f360e1",
+      "scryfallId": "c0ee001b-6ddb-478e-a407-58bcc2bf7c30",
+      "name": "Enduring Scalelord",
+      "manaCost": "{4}{G}{W}",
+      "cmc": 6,
+      "colors": [
+        "G",
+        "W"
+      ],
+      "colorIdentity": [
+        "G",
+        "W"
+      ],
+      "typeLine": "Creature — Dragon",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "oracleText": "Flying\nWhenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "bed73877ab5abe9f0e996cfb5dcd30da8730631557ce1d42b9238e6660be1a7c": {
       "oracleId": "d09c9cba-fdd2-479b-ad5d-d05181c3e3f9",
       "scryfallId": "f7f3dd95-bd14-4e0f-a388-444f9cf1b0dc",
@@ -29567,6 +29728,37 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "f143ddd78834820cc47e2a32ccfd1a687b50c45956dfd972714598cd01b82c76": {
+      "oracleId": "e9c78601-4bec-4d16-8fd9-88c6053bd9c4",
+      "scryfallId": "8bdceec0-0950-4d52-86fc-d0f04e8487ce",
+      "name": "Bottle-Cap Blast",
+      "manaCost": "{4}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nBottle-Cap Blast deals 5 damage to any target. If excess damage was dealt to a permanent this way, create that many tapped Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Improvise",
+        "Treasure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "f162418730ef90329bb2d144683d20b18a3b5cf53d6490f138478bb3202e7222": {
       "oracleId": "a39c758d-82be-4d8c-bb3e-8ee8a6c6788b",

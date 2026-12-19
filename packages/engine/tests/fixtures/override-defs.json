@@ -775,111 +775,6 @@
     }
   },
   {
-    "oracleId": "020963ef-24c0-48cc-8776-bc257df684bc",
-    "name": "April O'Neil, Human Element",
-    "handledLines": [
-      "Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": 1,
-                          "counter": "+1/+1",
-                          "op": "putCounters",
-                          "target": 0
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": [
-                        {
-                          "kind": "creature"
-                        }
-                      ]
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 1
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Mutagen",
-                "power": null,
-                "subtypes": [
-                  "Mutagen"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Mutagen",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "each",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0232418d-1c52-4573-b488-c62345ca1c8d",
     "name": "Search the Premises",
     "handledLines": [
@@ -4430,54 +4325,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0f8b97fe-3e5e-47c2-9a9d-7f77482aa159",
-    "name": "Azami, Lady of Scrolls",
-    "handledLines": [
-      "Tap an untapped Wizard you control: Draw a card."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Wizard you control: Draw a card.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wizard"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0fad5713-c09c-43d3-9cc0-10c65aead488",
     "name": "Embrace Oblivion",
     "handledLines": [
@@ -6572,53 +6419,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "16f75a65-d067-4f79-81b9-833c373cf4d2",
-    "name": "Cryptbreaker",
-    "handledLines": [
-      "Tap three untapped Zombies you control: You draw a card and lose 1 life."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap three untapped Zombies you control: You draw a card and lose 1 life.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "loseLife"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "count": 3,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "subtype",
-                "value": "Zombie"
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -8904,58 +8704,6 @@
             },
             "when": "dies"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1e575a82-e128-4637-87cd-f075654bc41b",
-    "name": "Devout Chaplain",
-    "handledLines": [
-      "{T}, Tap two untapped Humans you control: Exile target artifact or enchantment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Tap two untapped Humans you control: Exile target artifact or enchantment.",
-            "effects": [
-              {
-                "op": "exile",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "artifactOrEnchantment"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Human"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -12528,66 +12276,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2d70b4fe-7aaf-4ffd-920c-023b44707e1f",
-    "name": "Patron Wizard",
-    "handledLines": [
-      "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}.",
-            "effects": [
-              {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 1
-                },
-                "op": "counterUnlessControllerPays",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "spell"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wizard"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -16639,58 +16327,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "39c4357b-6093-486b-8131-041a3f89af75",
-    "name": "Keeper of the Nine Gales",
-    "handledLines": [
-      "{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand.",
-            "effects": [
-              {
-                "op": "returnToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Bird"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -33776,9 +33412,7 @@
   {
     "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
     "name": "Sram, Senior Edificer",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.\""
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -55524,57 +55158,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "cbbca098-0b33-4693-8ea7-a2005b79af3d",
-    "name": "Dwarven Bloodboiler",
-    "handledLines": [
-      "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 2,
-                "target": 0,
-                "toughness": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Dwarf"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "cbcb6d9a-6ae5-4bcd-8013-2b657553764a",
     "name": "Mangara, the Diplomat",
     "handledLines": [
@@ -58990,56 +58573,6 @@
             "player": "you",
             "when": "upkeep"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d8379d8f-df17-4473-938d-7ac198d17980",
-    "name": "Galecaster Colossus",
-    "handledLines": [
-      "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand.",
-            "effects": [
-              {
-                "op": "returnToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "opponent",
-                "kind": "nonlandPermanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wizard"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -74891,111 +74424,6 @@
     }
   },
   {
-    "oracleId": "oracle-april-o-neil-human-element",
-    "name": "April O'Neil, Human Element",
-    "handledLines": [
-      "Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": 1,
-                          "counter": "+1/+1",
-                          "op": "putCounters",
-                          "target": 0
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": [
-                        {
-                          "kind": "creature"
-                        }
-                      ]
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 1
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Mutagen",
-                "power": null,
-                "subtypes": [
-                  "Mutagen"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Mutagen",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "each",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-arbaaz-mir",
     "name": "Arbaaz Mir",
     "handledLines": [
@@ -76510,54 +75938,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-azami-lady-of-scrolls",
-    "name": "Azami, Lady of Scrolls",
-    "handledLines": [
-      "Tap an untapped Wizard you control: Draw a card."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Wizard you control: Draw a card.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wizard"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -85124,53 +84504,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-cryptbreaker",
-    "name": "Cryptbreaker",
-    "handledLines": [
-      "Tap three untapped Zombies you control: You draw a card and lose 1 life."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap three untapped Zombies you control: You draw a card and lose 1 life.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "loseLife"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "count": 3,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "subtype",
-                "value": "Zombie"
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-cryptothrall",
     "name": "Cryptothrall",
     "handledLines": [
@@ -87696,58 +87029,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-devout-chaplain",
-    "name": "Devout Chaplain",
-    "handledLines": [
-      "{T}, Tap two untapped Humans you control: Exile target artifact or enchantment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Tap two untapped Humans you control: Exile target artifact or enchantment.",
-            "effects": [
-              {
-                "op": "exile",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "artifactOrEnchantment"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Human"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-diabolic-vision",
     "name": "Diabolic Vision",
     "handledLines": [
@@ -90016,57 +89297,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-dwarven-bloodboiler",
-    "name": "Dwarven Bloodboiler",
-    "handledLines": [
-      "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 2,
-                "target": 0,
-                "toughness": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Dwarf"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-dwarven-mattock",
@@ -96087,56 +95317,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-galecaster-colossus",
-    "name": "Galecaster Colossus",
-    "handledLines": [
-      "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand.",
-            "effects": [
-              {
-                "op": "returnToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "opponent",
-                "kind": "nonlandPermanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wizard"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-galvanic-discharge",
@@ -105881,58 +105061,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-keeper-of-the-nine-gales",
-    "name": "Keeper of the Nine Gales",
-    "handledLines": [
-      "{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand.",
-            "effects": [
-              {
-                "op": "returnToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Bird"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-kemba-s-banner",
@@ -117265,66 +116393,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-patron-wizard",
-    "name": "Patron Wizard",
-    "handledLines": [
-      "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}.",
-            "effects": [
-              {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 1
-                },
-                "op": "counterUnlessControllerPays",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "spell"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wizard"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-pawn-of-ulamog",
@@ -129558,9 +128626,7 @@
   {
     "oracleId": "oracle-sram-senior-edificer",
     "name": "Sram, Senior Edificer",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.\""
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {

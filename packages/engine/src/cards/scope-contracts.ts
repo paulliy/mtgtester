@@ -19,6 +19,7 @@ export type ScopeField =
   | 'energyPaid'
   | 'dieRolled'
   | 'damageDealtThisWay'
+  | 'excessDamageDealtThisWay'
   | 'destroyedThisWay'
   | 'stationPower'
   | 'sacrificedPower'
@@ -64,6 +65,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   energyPaid: 'energyPaid',
   dieRolled: 'dieRolled',
   damageDealtThisWay: 'damageDealtThisWay',
+  excessDamageDealtThisWay: 'excessDamageDealtThisWay',
   destroyedThisWay: 'destroyedThisWay',
   energyAvailable: null,
   stationPower: 'stationPower',

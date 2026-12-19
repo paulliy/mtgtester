@@ -556,6 +556,16 @@ function* flushLifelinkBatch(
  * the run finishes (CR 603.2c, 120.3f); otherwise this hit is its own event. Combat damage is
  * summed by the combat damage step itself.
  */
+/** Excess noncombat damage a source dealt to a creature or planeswalker (CR 120.10). */
+function noteExcessDamageDealt(ctx: GameContext, source: EffectSource, excess: number): void {
+  if (excess <= 0) return;
+  ctx.excessDamageBySourceCard ??= new Map();
+  ctx.excessDamageBySourceCard.set(
+    source.cardId,
+    (ctx.excessDamageBySourceCard.get(source.cardId) ?? 0) + excess,
+  );
+}
+
 function noteNoncombatDamageDealt(ctx: GameContext, source: EffectSource, amount: number): void {
   if (amount <= 0) return;
   ctx.noncombatDamageBySourceCard ??= new Map();
@@ -630,6 +640,7 @@ export function* dealDamageToCreature(
       : remainingToughness;
   if (amount > neededToKill) {
     ctx.state.excessDamageControllerIds.push(target.controllerId);
+    if (!opts.combat) noteExcessDamageDealt(ctx, source, amount - neededToKill);
   }
   target.dealtDamageTurn = ctx.state.turnNumber;
   if (opts.sourceHasInfect === true) yield* addCounters(ctx, source, target, '-1/-1', amount);
@@ -854,8 +865,10 @@ function* dealDamageToLoyaltyOrDefense(
   })).amount;
   if (amount <= 0) return 0;
   const have = counterCount(perm.counters, counterKind);
-  if (counterKind === 'loyalty' && amount > have)
+  if (counterKind === 'loyalty' && amount > have) {
     ctx.state.excessDamageControllerIds.push(perm.controllerId);
+    if (!opts.combat) noteExcessDamageDealt(ctx, source, amount - have);
+  }
   setCounterCount(perm.counters, counterKind, Math.max(0, have - amount));
   // Lifelink applies to damage dealt to any object or player (CR 702.15b).
   if (opts.sourceHasLifelink) yield* gainLifeFromLifelink(ctx, source, amount);
@@ -2807,10 +2820,13 @@ function* executeAbilityEffects(
   // "You gain life equal to the damage dealt this way" (Creeping Bloodsucker): the damage this
   // ability's source actually dealt across the instructions already done (CR 608.2h).
   const damageBefore = ctx.noncombatDamageBySourceCard?.get(source.cardId) ?? 0;
+  const excessBefore = ctx.excessDamageBySourceCard?.get(source.cardId) ?? 0;
   for (const [index, listed] of listedEffects.entries()) {
     const effect = withTokenCharacteristicsFixed(ctx, listed, scope);
     scope.damageDealtThisWay =
       (ctx.noncombatDamageBySourceCard?.get(source.cardId) ?? 0) - damageBefore;
+    scope.excessDamageDealtThisWay =
+      (ctx.excessDamageBySourceCard?.get(source.cardId) ?? 0) - excessBefore;
     if (batchesDamage(index)) {
       if (lifelinkBatch === undefined && ctx.lifelinkBatch === undefined) {
         lifelinkBatch = new Map();

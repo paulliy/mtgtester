@@ -1508,6 +1508,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'enduring-scalelord.json',
+    file: scenarioFile(
+      'enduring-scalelord.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/enduring-scalelord.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'enterprising-scallywag.json',
     file: scenarioFile(
       'enterprising-scallywag.json',
@@ -2074,6 +2087,26 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/hazardous-blast.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'heap-gate.json',
+    file: scenarioFile(
+      'heap-gate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/heap-gate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'hell-to-pay.json',
+    file: scenarioFile(
+      'hell-to-pay.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/hell-to-pay.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3629,6 +3662,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/rite-of-passage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'rockslide-sorcerer.json',
+    file: scenarioFile(
+      'rockslide-sorcerer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/rockslide-sorcerer.json',
           import.meta.url,
         ),
         'utf8',

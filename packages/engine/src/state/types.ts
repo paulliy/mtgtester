@@ -1197,6 +1197,8 @@ export interface GameContext {
    * dealt this way" (`damageDealtThisWay`, CR 608.2h).
    */
   noncombatDamageBySourceCard?: Map<string, number>;
+  /** The excess part of that noncombat damage to creatures and planeswalkers (CR 120.10). */
+  excessDamageBySourceCard?: Map<string, number>;
   /** Set while an activation's costs are paid: the life paid as part of them (Verrak). */
   costLifePaid?: { amount: number };
   /** Copied from `GameConfig.strictInvariants`: rethrow invariant failures instead of halting. */

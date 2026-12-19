@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "30b9b81081580ba423957d72d894d9005e93adf6f451a1fcd668d3695c1b92ea",
+      "card": {
+        "oracleId": "7dc7d90d-5979-4c4a-9183-392e0e0b878a",
+        "scryfallId": "84ad8ed7-1429-432e-8217-a4db3b97675c",
+        "name": "Hell to Pay",
+        "manaCost": "{X}{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0086b23b07d3cfad1c489c158952fc507d2799f6ef9d12b8f7a0d08f1f306dd7",
+      "card": {
+        "oracleId": "79824266-bffa-476c-bdd3-976e9d789a42",
+        "scryfallId": "f2016585-e26c-4d13-b09f-af6383c192f7",
+        "name": "Goblin Negotiation",
+        "manaCost": "{X}{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Goblin Negotiation deals X damage to target creature. Create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage dealt to that creature this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f143ddd78834820cc47e2a32ccfd1a687b50c45956dfd972714598cd01b82c76",
+      "card": {
+        "oracleId": "e9c78601-4bec-4d16-8fd9-88c6053bd9c4",
+        "scryfallId": "8bdceec0-0950-4d52-86fc-d0f04e8487ce",
+        "name": "Bottle-Cap Blast",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nBottle-Cap Blast deals 5 damage to any target. If excess damage was dealt to a permanent this way, create that many tapped Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Improvise",
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ea110d70452b262d9811b1b83a92e584d741edc581e7131e17cb1d8c559d16bb",
+      "card": {
+        "oracleId": "39ab72e2-04f2-41cc-ae33-4cc564b1542b",
+        "scryfallId": "f8097193-1d32-4235-afd4-f6839602e4fb",
+        "name": "Windswift Slice",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control. Create a number of 1/1 green Elf Warrior creature tokens equal to the amount of excess damage dealt this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "beb280e9a872e6a8ae6e5b92a4327bb47807aa1cb89d7de0a5eda913c3932d20",
+      "card": {
+        "oracleId": "270a21c1-4c44-46ef-8c4f-e08484f360e1",
+        "scryfallId": "c0ee001b-6ddb-478e-a407-58bcc2bf7c30",
+        "name": "Enduring Scalelord",
+        "manaCost": "{4}{G}{W}",
+        "cmc": 6,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWhenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "80c8dfa9489481af8580f1cc2367d3f9147682668a60863f13d5ce57f9bd2fb1",
+      "card": {
+        "oracleId": "d8b7b78e-91b2-4ad5-aeb8-6ebdca363e71",
+        "scryfallId": "e105c546-ce4f-49c7-97ba-ea5fbe70df82",
+        "name": "Rockslide Sorcerer",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Wizard Sorcerer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard",
+          "Sorcerer"
+        ],
+        "oracleText": "Whenever you cast an instant, sorcery, or Wizard spell, this creature deals 1 damage to any target.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "523d6ce0a4fdbe5efffc875a097aba2ef40f2a8d62d4cd2102eae283783301ce",
+      "card": {
+        "oracleId": "78e65286-204d-43ab-8929-b8e2191b1fce",
+        "scryfallId": "ed0c2c48-146d-49f6-bc10-2eed733184b4",
+        "name": "Windrider Wizard",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nWhenever you cast an instant, sorcery, or Wizard spell, you may draw a card. If you do, discard a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1cc90c0bf9a4a8ecb13fdbde86bc749c44bd92f55cb7cc7e82dd24024cdca6bf",
+      "card": {
+        "oracleId": "35922a30-6b84-44dd-a2f0-306554a1ae90",
+        "scryfallId": "68489d65-1978-48b1-a903-2ef38c583239",
+        "name": "Heap Gate",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Gate",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Gate"
+        ],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{1}, {T}, Tap an untapped Gate you control: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ec853e747368972a46261eb8b3ad5ad2c4a2ca33d093e9f6e44bc28a0555c021",
+      "card": {
+        "oracleId": "9b568c34-ba0a-44a7-a0ee-bee3a37b3396",
+        "scryfallId": "8d4e5480-a287-4a25-b855-a26dae555b1c",
+        "name": "Lathril, Blade of the Elves",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Elf Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Noble"
+        ],
+        "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever Lathril deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "607e06b5b2ad15631a8c2d4c34ecaa762c0804945c5d437cf05a36e7388e4060",
+      "card": {
+        "oracleId": "0b7f9c71-6f3c-4056-9bed-04b9f2296f3b",
+        "scryfallId": "57948c65-4324-42bc-97ae-7cc700eb3817",
+        "name": "Heritage Druid",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "Tap three untapped Elves you control: Add {G}{G}{G}.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ea9444435538b8f49159696b92bac71aff2482325702d6a9ed11115845b1f81",
+      "card": {
+        "oracleId": "b9043dcd-234f-4144-80db-1cb903c009ea",
+        "scryfallId": "71a76840-47f7-4e1e-b68b-00cb7da98cdf",
+        "name": "Myr Turbine",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Create a 1/1 colorless Myr artifact creature token.\n{T}, Tap five untapped Myr you control: Search your library for a Myr creature card, put it onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aa1fb885271362cf00d23d1ee37956ca417ab3301245e44c9873f413f4d51d9f",
+      "card": {
+        "oracleId": "4235c99b-50de-4190-8938-3ce5ec5c5248",
+        "scryfallId": "58d36326-882e-46bb-a00c-5ea0f6515f65",
+        "name": "Gravespawn Sovereign",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie"
+        ],
+        "oracleText": "Tap five untapped Zombies you control: Put target creature card from a graveyard onto the battlefield under your control.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7b85c37495572ca14b8fb87b1b28ffff767910a7f257790d360f35581570b3bd",
+      "card": {
+        "oracleId": "02da2145-0edb-44be-8622-360182a8c25a",
+        "scryfallId": "544df614-277e-43dd-8611-3ec1e1747f57",
+        "name": "Catapult Master",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Tap five untapped Soldiers you control: Exile target creature.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ffc4f3bd660735fb665915dd084a62ea01d53c3aa712a61c2729de0981857710",
+      "card": {
+        "oracleId": "667c5676-7a18-4fa9-b965-b26797538e23",
+        "scryfallId": "8ce3a3a1-3569-4909-a604-f78d4888781e",
+        "name": "Birchlore Rangers",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid Ranger",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid",
+          "Ranger"
+        ],
+        "oracleText": "Tap two untapped Elves you control: Add one mana of any color.\nMorph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Morph"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7baf87783901364df95e82c65011a63b3c9429943a93d828f9a73258d8bb76a3",
+      "card": {
+        "oracleId": "16f75a65-d067-4f79-81b9-833c373cf4d2",
+        "scryfallId": "629e37d1-c0f3-44f2-926e-41eb3687c1d9",
+        "name": "Cryptbreaker",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie"
+        ],
+        "oracleText": "{1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.\nTap three untapped Zombies you control: You draw a card and lose 1 life.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

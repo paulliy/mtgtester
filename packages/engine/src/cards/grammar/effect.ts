@@ -5322,6 +5322,18 @@ export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
   const lower = args[0].toLowerCase().replace(/’/g, "'");
+  // "If excess damage was dealt to a permanent this way, create that many tapped Treasure
+  // tokens" (Bottle-Cap Blast): with no excess, "that many" is zero tokens.
+  const excess = lower.match(
+    /^if excess damage was dealt to a permanent this way, create that many (.+?)\.?$/,
+  );
+  if (excess !== null)
+    return parseEffectSentence(
+      `create a number of ${excess[1] as string} equal to the amount of excess damage dealt this way`,
+      args[1],
+      args[2],
+      args[3],
+    );
   // After a sentence that targeted one player, "that player" / "they" is that player, not the
   // event's: read it only where that referent is honored, and refuse it anywhere else.
   if (args[3]?.lastPlayerTarget !== undefined && /^(?:that player|they)\b/.test(lower)) {

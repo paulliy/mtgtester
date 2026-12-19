@@ -100,6 +100,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: created attacking tokens share one defender choice, limited to players already attacked; each token may attack any legal defender."
     },
     {
+      "name": "April O'Neil, Human Element",
+      "oracleId": "020963ef-24c0-48cc-8776-bc257df684bc",
+      "patchSha256": "0497ee46d12d26465f595e9e174bb14dec37bbad9bc799067e2831e796937b40",
+      "batch": "chunk-015",
+      "reason": "The interpreter now reads the three-way cast filter (batch 39)."
+    },
+    {
       "name": "Arcane Laboratory",
       "oracleId": "f5e3c26c-c28c-455f-a682-2597e4b92d10",
       "patchSha256": "fb90f85333b3e920306f75264e73a22846a9baded4e2eba4af80e2fee4b8030a",
@@ -154,6 +161,13 @@
       "patchSha256": "60bad2e38e35da2672c50a025f1250afcfb85f7448027c76161fdd1573374327",
       "batch": "chunk-009",
       "reason": "Owner review on PR #72, 2026-11-17: the intervening-if is missing from the trigger, so it triggers when the condition is false. With four counters it still tutors."
+    },
+    {
+      "name": "Azami, Lady of Scrolls",
+      "oracleId": "0f8b97fe-3e5e-47c2-9a9d-7f77482aa159",
+      "patchSha256": "5be3cad747cc3a8749f994501df79b03b0b5ce16f3cb1acf8c1a17603fe7fbf2",
+      "batch": "chunk-005",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
       "name": "Bag End Banquet",
@@ -422,6 +436,13 @@
       "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
     },
     {
+      "name": "Cryptbreaker",
+      "oracleId": "16f75a65-d067-4f79-81b9-833c373cf4d2",
+      "patchSha256": "efc59c0195b1b6d41b7b5a823593d02bcd235f7d5da900d5c214ae01e8e3e46e",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
+    },
+    {
       "name": "Cunning Maneuver",
       "oracleId": "96335212-ec57-4beb-bab1-11c8eaa62119",
       "patchSha256": "bd5563e638aa61c6fedae80ec1199b87f4625b572558c37cb5662a13f52361e2",
@@ -497,6 +518,13 @@
       "patchSha256": "9130c00e72c379f1b6ef6be05d8861a5737e578f801f8dfa390c6caca2c6e92a",
       "batch": "chunk-004",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Devout Chaplain",
+      "oracleId": "1e575a82-e128-4637-87cd-f075654bc41b",
+      "patchSha256": "41bde4f15a44b1283447c687b0ff43b2838d1074546eae0a52c37fed587674a7",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
       "name": "Diabolic Edict",
@@ -588,6 +616,13 @@
       "patchSha256": "62fb1c90364d76ea0d0df238dfb1e2b1a02e1da7e856a9acc40ee6a1fd871e59",
       "batch": "chunk-011",
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
+      "name": "Dwarven Bloodboiler",
+      "oracleId": "cbbca098-0b33-4693-8ea7-a2005b79af3d",
+      "patchSha256": "372a714d1527bb3692696959d2b39df8511406b8e20bceedca83456304edc20f",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
       "name": "Eidolon of Rhetoric",
@@ -763,6 +798,13 @@
       "patchSha256": "6097d69c35a808eb87b547eaec9ea52ade1979615c2c19f71867cb71785320f0",
       "batch": "chunk-010",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Galecaster Colossus",
+      "oracleId": "d8379d8f-df17-4473-938d-7ac198d17980",
+      "patchSha256": "37a386ea9ca8fcbdc10e0cd0ec9d4a1635ee2900b086563974f24f636f0ae676",
+      "batch": "chunk-013",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
       "name": "Gauntlet of Might",
@@ -1127,6 +1169,13 @@
       "patchSha256": "0e1ee518434b649ed00ddc72798f7e02c59d0437f3994ab0acf960124234e0fd",
       "batch": "chunk-007",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Keeper of the Nine Gales",
+      "oracleId": "39c4357b-6093-486b-8131-041a3f89af75",
+      "patchSha256": "6ded7c690ed2c80ddcb45e90697ab4be93857e7df1371ec771cb19813474b748",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
       "name": "Kessig Cagebreakers",
@@ -1512,6 +1561,13 @@
       "patchSha256": "6a91dab3a3fc7b86449c322e7a604f17db261ed356bbae1a422236995e9b3149",
       "batch": "chunk-004",
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
+      "name": "Patron Wizard",
+      "oracleId": "2d70b4fe-7aaf-4ffd-920c-023b44707e1f",
+      "patchSha256": "d424f99a78f318e36483ebf5adb4348bbb721622df94be2585d0cee3b1f0bf60",
+      "batch": "chunk-013",
+      "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
       "name": "Pearl of Wisdom",
