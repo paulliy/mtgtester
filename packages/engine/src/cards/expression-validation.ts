@@ -820,8 +820,8 @@ const effectExpressions = {
   putDepartedSourceIntoLibrary: { fromTop: finite },
   returnDepartedSourceToHand: {},
   exileTargetReturnAtNextEndStep: { returnUnder: oneOf('owner', 'sourceController') },
-  exileCreatedTokensAtNextEndStep: {},
-  grantCreatedTokensKeywordUntilEot: {},
+  exileCreatedTokensAtNextEndStep: { how: optional(oneOf('sacrifice')) },
+  grantCreatedTokensKeywordUntilEot: { permanent: optional(flag) },
   returnExiledTriggerObject: { returnUnder: oneOf('owner', 'sourceController') },
   reanimateTargetHasteExileAtYourNextEndStep: { exileAt: optional(oneOf('yourNextUpkeep')) },
   returnDiedTriggerObjectTapped: {},
@@ -862,7 +862,7 @@ const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = 
   },
   eachPlayerMayPutCountersAndGoad: { counter: text },
   // The executor reads only 'all'; anything else would silently mean "your graveyard".
-  graveyardToBattlefieldEach: { scope: optional(oneOf('you', 'all')) },
+  graveyardToBattlefieldEach: { scope: optional(oneOf('you', 'all')), tapped: optional(flag) },
   graveyardToHandEach: { scope: optional(oneOf('you', 'all')) },
   gainControlTarget: { duration: optional(controlDuration) },
   gainControl: {

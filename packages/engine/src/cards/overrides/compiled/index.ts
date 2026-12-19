@@ -1903,60 +1903,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a34b7416-cfe3-4a1e-a8c1-a3056b747519',
-    name: 'Kiki-Jiki, Mirror Breaker',
-    handledLines: [
-      "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                controller: 'you',
-                filter: {
-                  kind: 'not',
-                  of: {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'createTokenCopyOf',
-                ref: 0,
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-                addKeywords: ['haste'],
-                sacrificeAt: 'endStep',
-              },
-            ],
-            description:
-              "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '2e32a94a84feed29f3e1aca28ef9f62dda677d43e1474744a5672b9f030abe1f',
-    behaviorSha256: 'ce72bf98104feb054be2d1d8b576aea75e0d09277647ff08c05ef68ed396d8ac',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd9a10971-f32b-4978-952d-fed0a5bc9e36',
     name: 'Krosan Verge',
     handledLines: [
@@ -2948,66 +2894,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: 'a3fb378d1eaeabaa6d2ab89cb6de0a1bf827a3c80aad1900bcaff236c8d563bf',
     behaviorSha256: '1b3f25094faf08ad1681cad93383189936b438f163988ed2a566f0dda84e9d32',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '57276db8-9d8d-4587-ae88-dfdc44343f17',
-    name: 'The Fire Crystal',
-    handledLines: [
-      "{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 2,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                controller: 'you',
-              },
-            ],
-            effects: [
-              {
-                op: 'createTokenCopyOf',
-                ref: 0,
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-                sacrificeAt: 'endStep',
-              },
-            ],
-            description:
-              "{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: 'f2634cfe08e06ede7b3129b97e28f61342f144de8d3e97bad5e7a5bb4fb7b525',
-    behaviorSha256: '758e77d1e0436f547afdd553ee47ff6e16e9dc012c2ba12578f5765ed3e66498',
     acceptedBy: 'main-thread',
   },
   {
@@ -4566,63 +4452,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '8247568cdad8eeabf5391181c5114b6aad6d4f207b5fe1dc8812e0c3623de33d',
     behaviorSha256: '32c769f50729942cb790b722d28f16deaf52082aae456153278816e0f970e7a6',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3a646245-b8b7-4f91-a312-d5eea9a9e49a',
-    name: 'Extravagant Replication',
-    handledLines: [
-      "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'upkeep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'permanent',
-              controller: 'you',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'not',
-                    of: {
-                      kind: 'type',
-                      value: 'Land',
-                    },
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'createTokenCopyOf',
-              ref: 0,
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'c9efdaa73e678abf154dddd73372e35e94d25eeba2a978170f901a376d53e48e',
-    behaviorSha256: '1232d96162faf845e9b5be2fb18eae999111d11618c1206dda99302de32173ab',
     acceptedBy: 'main-thread',
   },
   {
@@ -7243,38 +7072,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '1722f321b0ab0afd3b64dadf8031180e908bce2910100263b541359980239e59',
     behaviorSha256: '79a60751b42fed6112d125e8fbf2da149f3880384d130c9f89eb1842b3da736d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9e2adca5-f39c-4a09-bcce-8238ebac2c4a',
-    name: 'Cackling Counterpart',
-    handledLines: ["Create a token that's a copy of target creature you control."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'createTokenCopyOf',
-            ref: 0,
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: "Create a token that's a copy of target creature you control.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '54d4873c90a1d02d4d15314089268c69a1755b90fb6b778f96c6bb48f2102b87',
-    behaviorSha256: '8a00f984ec9ce4ef413fd0bde34b139a05d91fdd69d6768b8e35c6d8b8584025',
     acceptedBy: 'main-thread',
   },
   {
@@ -11646,54 +11443,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: '3db170ce48925e102d1267c2f3ba25c13bb650c2254197653ef8203eda8c6179',
     behaviorSha256: '16fc16e0d653df02fde172f8a5f6f77bae93114f87c627a45dad5fd541102f88',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'dd6601c6-810d-4883-89d2-5d31419fb1cc',
-    name: "Relm's Sketching",
-    handledLines: ["Create a token that's a copy of target artifact, creature, or land."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'permanent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'type',
-                  value: 'Land',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'createTokenCopyOf',
-            ref: 0,
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: "Create a token that's a copy of target artifact, creature, or land.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '06ccd26a93b49834df924ff638cf1c240391ffb01ec5cc382191986907293eb3',
-    behaviorSha256: '92f55f65a4204abe9f67e931b396436c80d57becefd8a6758d46897cadaa2e1d',
     acceptedBy: 'main-thread',
   },
   {
@@ -42194,38 +41943,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5c68853e-4fb8-465e-b262-e6dbaf972533',
-    name: 'Self-Reflection',
-    handledLines: ["Create a token that's a copy of target creature you control."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'createTokenCopyOf',
-            ref: 0,
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: "Create a token that's a copy of target creature you control.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '6fee16253ce72b5d17dcf7c3a289557499a8d93688eba30bf53747d1208e48dd',
-    behaviorSha256: 'da908b6d21dcbeb302d02598ee56fe520b1556ddae4e2fa5a5f341762065d1ef',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0561043a-3896-4bb1-8ff5-ee674ddfea2a',
     name: 'Sengir Autocrat',
     handledLines: ['When this creature leaves the battlefield, exile all Serf tokens.'],
@@ -45362,50 +45079,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '84f11998f9b5fdafffbbacee27a2aa92ccdeef74710031d03bc83228a489e613',
     behaviorSha256: 'bb0744f869b66e158598c681530ecbc6973b7a04f8efef4f653909741136328d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9495b2b4-21bf-488b-a64e-74592bb277d9',
-    name: 'Schema Thief',
-    handledLines: [
-      "Whenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'artifact',
-              controller: 'eventPlayer',
-            },
-          ],
-          effects: [
-            {
-              op: 'createTokenCopyOf',
-              ref: 0,
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "Whenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'f8703113094ea42589548cc96ceb821b2d7ad068946160efd2447eadb79fdf94',
-    behaviorSha256: 'ef75d5165a599d1393fbe4dc017a603e9fc1f8a0b08f431f9fe8acc315ea330d',
     acceptedBy: 'main-thread',
   },
   {

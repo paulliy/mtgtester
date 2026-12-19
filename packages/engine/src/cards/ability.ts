@@ -1287,7 +1287,7 @@ export type Effect =
   /** Double each kind of counter on the target, or only `counter` ("double the number of +1/+1 counters"). */
   | { op: 'doubleCountersTarget'; target: EffectRef; counter?: string }
   | { op: 'doublePlayerCountersTarget'; target: EffectRef }
-  | { op: 'doubleCountersEach'; selector: Selector }
+  | { op: 'doubleCountersEach'; selector: Selector; counter?: string }
   | { op: 'giveTargetPoisonCounters'; target: EffectRef | 'eachOpponent'; count: Value | number }
   | { op: 'removeCounters'; target: EffectRef; counter: string; count: Value | number }
   | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
@@ -1328,7 +1328,13 @@ export type Effect =
    * player's graveyard and still puts the cards onto the battlefield under the source's controller
    * (Rise of the Dark Realms); "under their owners' control" is not this op.
    */
-  | { op: 'graveyardToBattlefieldEach'; filter: Selector; scope?: 'you' | 'all' }
+  | {
+      op: 'graveyardToBattlefieldEach';
+      filter: Selector;
+      scope?: 'you' | 'all';
+      /** "… to the battlefield tapped" (Splendid Reclamation). */
+      tapped?: true;
+    }
   /**
    * "Return a creature card from your graveyard to the battlefield" with no target (Tomb
    * Fortress): the card is chosen as the effect resolves, after any earlier mill in the same
@@ -2596,12 +2602,21 @@ export type Effect =
    * trigger that remembers it (CR 603.7, 400.7). "The next end step" is the first to begin after
    * this resolves, whoever's turn it is.
    */
-  | { op: 'exileCreatedTokensAtNextEndStep' }
+  | {
+      op: 'exileCreatedTokensAtNextEndStep';
+      /** "Sacrifice it at the beginning of the next end step" (Molten Duplication). */
+      how?: 'sacrifice';
+    }
   /**
    * "Create two 1/1 red Goblin creature tokens. Those tokens gain haste until end of turn."
    * (Siege-Gang Lieutenant): the tokens this resolution created, by object (CR 611.2c).
    */
-  | { op: 'grantCreatedTokensKeywordUntilEot'; keyword: KeywordAbility }
+  | {
+      op: 'grantCreatedTokensKeywordUntilEot';
+      keyword: KeywordAbility;
+      /** "It gains haste." with no duration (Saheeli, the Sun's Brilliance): for good. */
+      permanent?: true;
+    }
   /**
    * "Return this card [from your graveyard] to the battlefield [attached to that creature] [at the
    * beginning of the next end step]" once the source has left the battlefield (Screams from

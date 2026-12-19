@@ -21,6 +21,7 @@ import { IMPLEMENTED_KEYWORDS, SELF_SUBJECT } from '../ability';
 import type {
   Ability,
   Effect,
+  EffectRef,
   KeywordAbility,
   TargetKind,
   TargetSpec,
@@ -79,6 +80,7 @@ import { noteSlotFailure } from './diagnostics';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { parseDamageSentence } from './damage';
+import { parseCopyExceptions } from './copy';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
 /**
@@ -399,6 +401,67 @@ export function parseTokenFace(phrase: string, card: OracleCard): TokenSpec | nu
  * life.'" / "create that many Treasure tokens" / "create a token that's a copy of it, except
  * the token isn't legendary".
  */
+/**
+ * "Create a token that's a copy of target artifact or creature you control, except it's an
+ * artifact in addition to its other types" (Molten Duplication), "… of equipped creature, except
+ * the token isn't legendary" (Helm of the Host), "… of it, except it's 1/1": the exceptions are part
+ * of the token's copiable values (CR 707.9b). `refFor` names the copied object, or null when the
+ * caller can't. Exceptions this can't apply (a creature type, a color, a quoted ability) leave the
+ * line unparsed.
+ */
+const TOKEN_COPY_TARGET_KINDS: ReadonlySet<TargetKind> = new Set<TargetKind>([
+  'creature',
+  'artifact',
+  'enchantment',
+  'land',
+  'planeswalker',
+  'permanent',
+  'nonlandPermanent',
+  'artifactOrEnchantment',
+  'artifactEnchantmentOrPlaneswalker',
+]);
+
+function parseTokenCopyWithExceptions(
+  s: string,
+  card: OracleCard,
+  refFor: (subject: string) => EffectRef | null,
+): Effect[] | null {
+  const general = s.match(
+    /^create a (tapped )?token that's a copy of (it|that creature|equipped creature|(?:another )?target .+?)(?:,? except (.+))?$/,
+  );
+  if (general === null) return null;
+  const subject = general[2] as string;
+  // A plain "copy of it" is the older form above; this one needs an exception or a target.
+  if (general[3] === undefined && !subject.includes('target ')) return null;
+  const ref = refFor(subject);
+  if (ref === null) return null;
+  let except = (general[3] ?? '').replace(/^the token /, 'it ');
+  let pt2: { power: number; toughness: number } | undefined;
+  const pt = except.match(/(?:^|,? and |, )it's (\d+)\/(\d+)(?=$|,| and )/);
+  if (pt !== null) {
+    pt2 = { power: Number(pt[1]), toughness: Number(pt[2]) };
+    except = except.replace(pt[0], '').replace(/^(?:,? and |, )/, '');
+  }
+  const exceptions =
+    except === '' ? {} : parseCopyExceptions(except.replace(/\bit's not\b/g, "it isn't"), card);
+  if (exceptions === null) return null;
+  if (exceptions.addSubtypes !== undefined || exceptions.addTriggers !== undefined) return null;
+  return [
+    {
+      op: 'createTokenCopyOf',
+      ref,
+      count: constant(1),
+      ...(general[1] === undefined ? {} : { tapped: true as const }),
+      ...(exceptions.removeSupertypes?.includes('Legendary') === true
+        ? { exceptNonLegendary: true }
+        : {}),
+      ...(exceptions.addTypes === undefined ? {} : { addTypes: exceptions.addTypes }),
+      ...(exceptions.addKeywords === undefined ? {} : { addKeywords: exceptions.addKeywords }),
+      ...(pt2 === undefined ? {} : { powerOverride: pt2.power, toughnessOverride: pt2.toughness }),
+    },
+  ];
+}
+
 export function parseCreateTokenSentence(
   s: string,
   card: OracleCard,
@@ -474,6 +537,17 @@ export function parseCreateTokenSentence(
         },
       ];
   }
+  {
+    const copy = parseTokenCopyWithExceptions(s, card, (subject) => {
+      if (subject === 'it' || subject === 'that creature')
+        return opts.triggerObject === true ? 'triggerObject' : null;
+      if (subject === 'equipped creature')
+        return card.subtypes.includes('Equipment') ? 'attachedToSource' : null;
+      return null;
+    });
+    if (copy !== null) return copy;
+  }
+
   const copy = s.match(/^create (a|that many|\w+) tokens? that's a copy of it(, except .+)?$/i);
   if (copy !== null) {
     if (opts.triggerObject !== true) return null;
@@ -1985,15 +2059,14 @@ function parseEffectSentenceUntraced(
     return [{ op: 'extraCombatPhase', additionalMain: true }];
   }
   {
-    const copy = s.match(
-      /^create a token that's a copy of target creature you control, except it isn't legendary$/,
-    );
-    if (copy !== null) {
-      const target = alloc('creature', undefined, 'you');
-      return [
-        { op: 'createTokenCopyOf', ref: target, count: constant(1), exceptNonLegendary: true },
-      ];
-    }
+    const copy = parseTokenCopyWithExceptions(s, card, (subject) => {
+      if (!subject.includes('target ')) return null;
+      const clause = parseTargetClause(subject.replace(/^(another )?target /, '$1'));
+      // A permanent only: a card in a graveyard (Feldon of the Third Path) is not one.
+      if (clause === null || !TOKEN_COPY_TARGET_KINDS.has(clause.kind)) return null;
+      return alloc(clause.kind, clause.filter, clause.controller);
+    });
+    if (copy !== null) return copy;
   }
   // An explicit two-target clause is not two independent sentences: both targets are announced
   // together, as in Hull Breach's "destroy target artifact and target enchantment" mode.
@@ -2195,7 +2268,12 @@ function parseEffectSentenceUntraced(
   // haste until end of turn." (Act of Treason), "Put two +1/+1 counters on target creature. It
   // gains trample until end of turn." Read before the bare-"it" readings below, because the
   // nearest antecedent is the target the previous sentence just chose.
-  if (opts.lastTarget !== undefined && opts.lastTargetHere === true) {
+  // Right after a token was created, "it" is that token (Molten Duplication), read below.
+  if (
+    opts.lastTarget !== undefined &&
+    opts.lastTargetHere === true &&
+    !(opts.afterCreateToken === true && /^it /.test(s))
+  ) {
     const target = opts.lastTarget;
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
       return [{ op: 'untapTarget', target }];
@@ -2221,15 +2299,27 @@ function parseEffectSentenceUntraced(
   // the next end step." (Daring Piracy): the tokens this ability created, remembered by object.
   if (
     opts.afterCreateToken === true &&
-    /^exile (?:it|them|that token|those tokens) at the beginning of the next end step$/.test(s)
+    /^(?:exile|sacrifice) (?:it|them|that token|those tokens) at the beginning of the next end step$/.test(
+      s,
+    )
   )
-    return [{ op: 'exileCreatedTokensAtNextEndStep' }];
+    return [
+      s.startsWith('sacrifice ')
+        ? { op: 'exileCreatedTokensAtNextEndStep', how: 'sacrifice' }
+        : { op: 'exileCreatedTokensAtNextEndStep' },
+    ];
   if (opts.afterCreateToken === true) {
     const m = s.match(
-      /^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+) until end of turn$/,
+      /^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+)( until end of turn)?$/,
     );
     if (m !== null && KEYWORD_SET.has(m[1] as string))
-      return [{ op: 'grantCreatedTokensKeywordUntilEot', keyword: m[1] as KeywordAbility }];
+      return [
+        {
+          op: 'grantCreatedTokensKeywordUntilEot',
+          keyword: m[1] as KeywordAbility,
+          ...(m[2] === undefined ? { permanent: true as const } : {}),
+        },
+      ];
   }
   if (s === 'it gains haste until end of turn') {
     // Right after "create a … token", "it" is the token, which no op here can name.
@@ -2556,6 +2646,25 @@ function parseEffectSentenceUntraced(
   }
   if (s === 'double the number of each kind of counter on ~') {
     return [{ op: 'doubleCountersTarget', target: 'source' }];
+  }
+  // "Double the number of +1/+1 counters on this creature" (Mossborn Hydra), "… on it" from the
+  // creature's own trigger (Big Mother Mouser), "… on each creature you control" (Kalonian
+  // Hydra): put that many more of that kind (CR 122.1), so counter replacements apply.
+  {
+    const m = s.match(
+      /^double the number of ([+-]\d+\/[+-]\d+|[a-z]+) counters on (~|this (?:creature|permanent|artifact|enchantment)|it|each (.+))$/,
+    );
+    if (m !== null) {
+      const counter = m[1] as string;
+      if (m[3] !== undefined) {
+        const selector = parseSubject(`each ${m[3]}`, card);
+        if (selector === null) return null;
+        return [{ op: 'doubleCountersEach', selector, counter }];
+      }
+      if (m[2] === 'it' && opts.selfSubject !== true) return null;
+      if (card.types.includes('Instant') || card.types.includes('Sorcery')) return null;
+      return [{ op: 'doubleCountersTarget', target: 'source', counter }];
+    }
   }
   if (s === 'target player gets a poison counter') {
     return [{ op: 'giveTargetPoisonCounters', target: alloc('player'), count: 1 }];
@@ -3866,17 +3975,34 @@ function parseEffectSentenceUntraced(
       }
     }
     const mMass = s.match(
-      /^return all (.+?) (?:card|cards) from (your|a) graveyard to (the battlefield|your hand)$/,
+      /^return all (.+?) (?:card|cards) from (your|a) graveyard to (the battlefield|your hand)( tapped)?$/,
     );
     if (mMass) {
       // This primitive only identifies the controller's graveyard. An unspecified graveyard
       // needs a separate owner choice rather than silently choosing the caster.
       if (mMass[2] !== 'your') return null;
-      const filter = parseCardFilterPhrase(mMass[1] as string, card);
+      if (mMass[4] !== undefined && mMass[3] !== 'the battlefield') return null;
+      // "all artifact and enchantment cards" (Brilliant Restoration): each card of either type.
+      const pair = (mMass[1] as string).match(/^([a-z]+) and ([a-z]+)$/);
+      const pairFilters =
+        pair === null
+          ? null
+          : [
+              parseCardFilterPhrase(pair[1] as string, card),
+              parseCardFilterPhrase(pair[2] as string, card),
+            ];
+      const filter =
+        pairFilters !== null && pairFilters[0] !== null && pairFilters[1] !== null
+          ? anyOf(pairFilters[0] as Selector, pairFilters[1] as Selector)
+          : parseCardFilterPhrase(mMass[1] as string, card);
       if (filter !== null) {
         return [
           mMass[3] === 'the battlefield'
-            ? { op: 'graveyardToBattlefieldEach', filter }
+            ? {
+                op: 'graveyardToBattlefieldEach',
+                filter,
+                ...(mMass[4] === undefined ? {} : { tapped: true as const }),
+              }
             : { op: 'graveyardToHandEach', filter },
         ];
       }

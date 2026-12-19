@@ -390,6 +390,7 @@
     "Haunt of the Dead Marshes": "b0e0bfecb2883ae735f246fe918d959e9ca565b41e720f9e92b01c8c377bb01c",
     "Hazardous Blast": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
     "Hellrider": "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386",
+    "Helm of the Host": "4ea3d7043e138ab679fae98c58672a3574bcde9ba2a22c2f72675d596091f831",
     "Herald of Amity": "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9",
     "Herald of Secret Streams": "6b4d444a6d00b905def277af0d239e2d03b82ed76db22978a02e438eee9d2e0b",
     "Hero of Precinct One": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
@@ -440,6 +441,7 @@
     "Jirina, Dauntless General": "ba3d63061bb61b74964fd9889ed90a487da60ad880d48f0e972305a1d8b1fdb0",
     "Junk Diver": "b1895ad405cdbac57f4d0391e422381e54d4d3e9f3ea624021fc458d4c014697",
     "Kairi, the Swirling Sky": "c157c1c01986c4c86651ae7c3cb70dfd09daf80ea13f016e3b0b1a351a020bcf",
+    "Kalonian Hydra": "8b1dc8237acd9ac946fabfaf6945d56a91ef1a0c21dbc41be05f4b77fca2759f",
     "Kambal, Consul of Allocation": "803082206730781d6c0b080302b0679ed14e54b7d5b3f0096d15d7bc0d2edf71",
     "Kappa Cannoneer": "ade061f99ae062ba6096e396f84bce6db0b9f7b79de99582eca146a261c5530a",
     "Karametra's Favor": "fe49fa4bdb3ce143c1061103384fabaa3040916d9ca134f94284c26687062683",
@@ -537,6 +539,7 @@
     "Mizzium Skin": "aa793c5b072acf01aa3eb2ecf691e780b27b2768f1c6f0d989f9ab22a80bf6fa",
     "Mob Rule": "f34b00942fd781e1187f12ee0f9754a3d1ea743e739fa323a27558ad9e647828",
     "Mocking Doppelganger": "5586cda77b3fd989481053908308ffdaf61d37d44354edff342c3ae06dcf63c1",
+    "Molten Duplication": "5aba1466b85ee8ee3fdc220eeed44f067a2ec5a06f3b25faea9eb094a801164a",
     "Monastery Swiftspear": "2c242984851a6280b0eb0555d780ced3a184e3ccbc298e819f74bacee8a9d12b",
     "Monster Manual // Zoological Study": "f1a88cb9b7a2583e8fec1dea7413b1c0476db8c46cffd38a9da7928858a7ba1e",
     "Monstrous Vortex": "9e969505d8c6c85221582cabd1271dfe362f20b7101e515c24483e22d74078e2",
@@ -763,6 +766,7 @@
     "Spirit Link": "6daffded9a515c08fa911ccabd7a04fbed29ef1e1578ec6f5dcd886b211e24b5",
     "Spirit Mantle": "79c2fc57e55befcba9e2dd8eb331e2c5345be9dfbfdd5d40915c0a3b23f1d543",
     "Spiteful Visions": "c90199a4a27151f7835b40871f615d2d9073ab5315abdc1def1a3fac5b81ff60",
+    "Splendid Reclamation": "e5d919a00aa92e4fc3bb911fb3a7d7cf2f73ad284db8c6a623f7ecac943ab972",
     "Splinter's Technique": "b2fee5793dc43be746bd70fab85bd960c1b054fd8fff8ad18415a15daeede07e",
     "Starlit Soothsayer": "24d8ca09ba6d8f8aeea8e65880c4008060d966e20364286495a6093cfdccd3bb",
     "Steel Golem": "6213c96743e72ea0dcc6c0b11417b3e862bc2e2a969e8b371acb4a2a33664cb4",
@@ -10340,6 +10344,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4ea3d7043e138ab679fae98c58672a3574bcde9ba2a22c2f72675d596091f831": {
+      "oracleId": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
+      "scryfallId": "70ffc71f-328d-421d-926b-6f2e45ffb812",
+      "name": "Helm of the Host",
+      "manaCost": "{4}",
+      "cmc": 4,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact — Equipment",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.\nEquip {5}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4eb8338e19689447e5b699835c10e5472fb90ca45a6a51a36b185a363d5ed789": {
       "oracleId": "ac8fba34-512c-4f24-999a-ab72f1ce4acb",
       "scryfallId": "cdb6432f-3f56-4c92-b09a-2a5b64620c04",
@@ -11618,6 +11652,34 @@
       "keywords": [
         "Vigilance"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5aba1466b85ee8ee3fdc220eeed44f067a2ec5a06f3b25faea9eb094a801164a": {
+      "oracleId": "92b91910-9b65-4421-8eef-a33793161089",
+      "scryfallId": "fdbe1ac1-461f-4746-a8d8-6c8dea2c97c6",
+      "name": "Molten Duplication",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a token that's a copy of target artifact or creature you control, except it's an artifact in addition to its other types. It gains haste until end of turn. Sacrifice it at the beginning of the next end step.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -16942,6 +17004,39 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "8b1dc8237acd9ac946fabfaf6945d56a91ef1a0c21dbc41be05f4b77fca2759f": {
+      "oracleId": "7bd36106-04fe-481f-b16e-e076dcbb183b",
+      "scryfallId": "1d21ae20-2ef5-4dc0-aced-97497e6a8025",
+      "name": "Kalonian Hydra",
+      "manaCost": "{3}{G}{G}",
+      "cmc": 5,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Hydra",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Hydra"
+      ],
+      "oracleText": "Trample\nThis creature enters with four +1/+1 counters on it.\nWhenever this creature attacks, double the number of +1/+1 counters on each creature you control.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Trample",
+        "Double"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "8b3b2b8d9dc4c7bc3c7dfa002de18cdd021d265cd16a45096e01e7e9ae29b87a": {
       "oracleId": "678b3fb5-aa9f-4268-9433-2a89dd37b927",
@@ -28073,6 +28168,34 @@
       ],
       "subtypes": [],
       "oracleText": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e5d919a00aa92e4fc3bb911fb3a7d7cf2f73ad284db8c6a623f7ecac943ab972": {
+      "oracleId": "13fe5e46-77a6-45d8-ac0b-c3d740eccf86",
+      "scryfallId": "63c7f172-0aec-4629-967c-37253aed0f0d",
+      "name": "Splendid Reclamation",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Return all land cards from your graveyard to the battlefield tapped.",
       "power": null,
       "toughness": null,
       "loyalty": null,

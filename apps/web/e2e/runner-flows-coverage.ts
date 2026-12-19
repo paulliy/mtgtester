@@ -237,6 +237,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await page.getByRole('button', { name: 'Confirm attacks' }).click();
   }
 
+  /** Attack P2 with each of the `count` same-named creatures `name`, one combat row each. */
+  async function attackWithEach(page: Page, name: string, count: number): Promise<void> {
+    const declare = page.getByRole('button', { name: /Declare attackers/ });
+    await passUntil(page, declare);
+    await declare.click();
+    const rows = page.locator('.combat-assignment-row').filter({ hasText: name });
+    await expect(rows).toHaveCount(count);
+    for (let i = 0; i < count; i++) await rows.nth(i).getByRole('button', { name: 'P2' }).click();
+    await page.getByRole('button', { name: 'Confirm attacks' }).click();
+  }
+
   /** Cast a hand card at one [seat, name] permanent target and wait for it to resolve. */
   async function castAt(page: Page, name: string, target: [string, string], resolves: RegExp) {
     await startCast(page, name);
@@ -3234,6 +3245,67 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         permanent(page, 'P1', 'Nightshade Harvester').locator('.counters'),
       ).toContainText('1');
       await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'molten-duplication-artifact-copy-attacks': async (page) => {
+      await castAt(
+        page,
+        'Molten Duplication',
+        ['P1', 'Scenario Bear'],
+        /Molten Duplication[^]*resolves/,
+      );
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(2);
+      await attackWithEach(page, 'Scenario Bear', 2);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'molten-duplication-copy-sacrificed-at-end-step': async (page) => {
+      await castAt(
+        page,
+        'Molten Duplication',
+        ['P1', 'Scenario Bear'],
+        /Molten Duplication[^]*resolves/,
+      );
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(2);
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'helm-of-the-host-nonlegendary-hasty-copy': async (page) => {
+      await attackWithEach(page, 'Scenario Legend', 2);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await expect(permanent(page, 'P1', 'Scenario Legend')).toHaveCount(2);
+    },
+    'helm-of-the-host-unattached-no-copy': async (page) => {
+      await attack(page, [['Scenario Legend', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(permanent(page, 'P1', 'Scenario Legend')).toHaveCount(1);
+    },
+    'kalonian-hydra-attack-doubles-your-counters': async (page) => {
+      await attack(page, [['Kalonian Hydra', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '32' }));
+      await expect(permanent(page, 'P1', 'Kalonian Hydra').locator('.counters')).toContainText(
+        '×8',
+      );
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toContainText('×2');
+      await expect(permanent(page, 'P2', 'Scenario Ogre').locator('.counters')).toContainText('×2');
+    },
+    'kalonian-hydra-no-attack-no-doubling': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(permanent(page, 'P1', 'Kalonian Hydra').locator('.counters')).toContainText(
+        '×4',
+      );
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toContainText('×1');
+    },
+    'splendid-reclamation-lands-return-tapped': async (page) => {
+      await cast(page, 'Splendid Reclamation', /Splendid Reclamation[^]*resolves/);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Swamp')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'splendid-reclamation-only-your-graveyard': async (page) => {
+      await cast(page, 'Splendid Reclamation', /Splendid Reclamation[^]*resolves/);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Plains')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
     },
     'stormsplitter-sorcery-makes-copy': async (page) => {
       await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);

@@ -54,7 +54,7 @@ function parseCopyCandidates(phrase: string, card: OracleCard): Selector | null 
 }
 
 /** "it's an artifact in addition to its other types", "it isn't legendary", "it has haste". */
-function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCopy> | null {
+export function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCopy> | null {
   // A quoted ability is held aside so its own commas and "and"s don't split the clause list.
   const quoted: string[] = [];
   const masked = text.replace(/"([^"]+)"/g, (_whole, inner: string) => {

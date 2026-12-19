@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Helm of the Host",
+  "supportCards": [
+    {
+      "name": "Scenario Legend",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}{W}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "helm-of-the-host-nonlegendary-hasty-copy",
+      "title": "Helm of the Host: a nonlegendary copy of the equipped creature that can attack",
+      "clauses": [1],
+      "instructions": [
+        "With Helm of the Host attached to Scenario Legend, go to combat and attack P2 with both Scenario Legends."
+      ],
+      "expectedOutcome": "At the beginning of combat the token copy is created; it isn't legendary, so both stay (CR 704.5j), and it has haste: P2 takes 3 + 3 = 6 (34).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Legend",
+            {
+              "card": "Helm of the Host",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Legend"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Scenario Legend",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    },
+    {
+      "id": "helm-of-the-host-unattached-no-copy",
+      "title": "Helm of the Host: unattached, it copies nothing",
+      "clauses": [1],
+      "instructions": [
+        "With Helm of the Host unattached, go to combat and attack P2 with Scenario Legend."
+      ],
+      "expectedOutcome": "Nothing is equipped, so no token is created; P2 takes 3 (37).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Legend", "Helm of the Host"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

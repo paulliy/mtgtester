@@ -16989,58 +16989,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "3a646245-b8b7-4f91-a312-d5eea9a9e49a",
-    "name": "Extravagant Replication",
-    "handledLines": [
-      "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3a92b235-196b-4f46-9d20-06f4d3653d36",
     "name": "Aberrant Return",
     "handledLines": [
@@ -24437,61 +24385,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "57276db8-9d8d-4587-ae88-dfdc44343f17",
-    "name": "The Fire Crystal",
-    "handledLines": [
-      "{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": 0,
-                "sacrificeAt": "endStep"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 2,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "57296ea3-3c0d-49b7-bc08-0d0d8414e9ad",
     "name": "Nightscape Familiar",
     "handledLines": [
@@ -26028,36 +25921,6 @@
         "targets": [
           {
             "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5c68853e-4fb8-465e-b262-e6dbaf972533",
-    "name": "Self-Reflection",
-    "handledLines": [
-      "Create a token that's a copy of target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a token that's a copy of target creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createTokenCopyOf",
-            "ref": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
           }
         ]
       }
@@ -40311,45 +40174,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9495b2b4-21bf-488b-a64e-74592bb277d9",
-    "name": "Schema Thief",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "eventPlayer",
-              "kind": "artifact"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "94b1e7ed-87f3-44e6-bf34-186dd9a1a0d1",
     "name": "Mage's Attendant",
     "handledLines": [
@@ -43184,36 +43008,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9e2adca5-f39c-4a09-bcce-8238ebac2c4a",
-    "name": "Cackling Counterpart",
-    "handledLines": [
-      "Create a token that's a copy of target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a token that's a copy of target creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createTokenCopyOf",
-            "ref": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9e3f5d0b-103f-40e2-beb5-26b1fcb136f3",
     "name": "Shrieking Affliction",
     "handledLines": [
@@ -44563,57 +44357,6 @@
           },
           "kind": "costReduction",
           "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a34b7416-cfe3-4a1e-a8c1-a3056b747519",
-    "name": "Kiki-Jiki, Mirror Breaker",
-    "handledLines": [
-      "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
-            "effects": [
-              {
-                "addKeywords": [
-                  "haste"
-                ],
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": 0,
-                "sacrificeAt": "endStep"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  }
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -60931,52 +60674,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "dd6601c6-810d-4883-89d2-5d31419fb1cc",
-    "name": "Relm's Sketching",
-    "handledLines": [
-      "Create a token that's a copy of target artifact, creature, or land."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a token that's a copy of target artifact, creature, or land.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createTokenCopyOf",
-            "ref": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -81534,36 +81231,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-cackling-counterpart",
-    "name": "Cackling Counterpart",
-    "handledLines": [
-      "Create a token that's a copy of target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a token that's a copy of target creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createTokenCopyOf",
-            "ref": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-caged-sun",
     "name": "Caged Sun",
     "handledLines": [
@@ -93517,58 +93184,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-extravagant-replication",
-    "name": "Extravagant Replication",
-    "handledLines": [
-      "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
           }
         }
       ]
@@ -107244,57 +106859,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kiki-jiki-mirror-breaker",
-    "name": "Kiki-Jiki, Mirror Breaker",
-    "handledLines": [
-      "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
-            "effects": [
-              {
-                "addKeywords": [
-                  "haste"
-                ],
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": 0,
-                "sacrificeAt": "endStep"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  }
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -122277,52 +121841,6 @@
     "def": {}
   },
   {
-    "oracleId": "oracle-relm-s-sketching",
-    "name": "Relm's Sketching",
-    "handledLines": [
-      "Create a token that's a copy of target artifact, creature, or land."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a token that's a copy of target artifact, creature, or land.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createTokenCopyOf",
-            "ref": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-reluctant-role-model",
     "name": "Reluctant Role Model",
     "handledLines": [
@@ -125222,45 +124740,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-schema-thief",
-    "name": "Schema Thief",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createTokenCopyOf",
-              "ref": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "eventPlayer",
-              "kind": "artifact"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-scheming-symmetry",
     "name": "Scheming Symmetry",
     "handledLines": [
@@ -126677,36 +126156,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-self-reflection",
-    "name": "Self-Reflection",
-    "handledLines": [
-      "Create a token that's a copy of target creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a token that's a copy of target creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createTokenCopyOf",
-            "ref": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -134960,61 +134409,6 @@
             "minAttackers": 1,
             "when": "attackDeclared"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-the-fire-crystal",
-    "name": "The Fire Crystal",
-    "handledLines": [
-      "{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createTokenCopyOf",
-                "ref": 0,
-                "sacrificeAt": "endStep"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 2,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },

@@ -2030,6 +2030,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'helm-of-the-host.json',
+    file: scenarioFile(
+      'helm-of-the-host.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/helm-of-the-host.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hero-of-precinct-one.json',
     file: scenarioFile(
       'hero-of-precinct-one.json',
@@ -2232,6 +2245,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'junk-diver.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/junk-diver.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'kalonian-hydra.json',
+    file: scenarioFile(
+      'kalonian-hydra.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/kalonian-hydra.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2705,6 +2728,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/mizzium-mortars.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'molten-duplication.json',
+    file: scenarioFile(
+      'molten-duplication.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/molten-duplication.json',
           import.meta.url,
         ),
         'utf8',
@@ -3948,6 +3984,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/spiteful-visions.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'splendid-reclamation.json',
+    file: scenarioFile(
+      'splendid-reclamation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/splendid-reclamation.json',
           import.meta.url,
         ),
         'utf8',
