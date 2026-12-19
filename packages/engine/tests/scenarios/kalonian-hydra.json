@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "card": "Kalonian Hydra",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kalonian-hydra-attack-doubles-your-counters",
+      "title": "Kalonian Hydra: attacking doubles the +1/+1 counters on each creature you control",
+      "clauses": [3],
+      "instructions": [
+        "Attack P2 with Kalonian Hydra (four +1/+1 counters); Scenario Bear (one counter) stays home; P2 doesn't block."
+      ],
+      "expectedOutcome": "Kalonian Hydra gets 8 counters and Scenario Bear 2; P2's Scenario Ogre keeps its 2. P2 takes 8 trample damage (32).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Kalonian Hydra",
+              "counters": {
+                "+1/+1": 4
+              }
+            },
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Ogre",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Kalonian Hydra",
+            "counter": "+1/+1",
+            "equals": 8
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P2"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalonian-hydra-no-attack-no-doubling",
+      "title": "Kalonian Hydra: another creature attacking doubles nothing",
+      "clauses": [3],
+      "instructions": ["Attack P2 with Scenario Bear only; P2 doesn't block."],
+      "expectedOutcome": "Kalonian Hydra didn't attack, so the counters stay: Hydra 4, Bear 1. P2 takes 3 (37).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Kalonian Hydra",
+              "counters": {
+                "+1/+1": 4
+              }
+            },
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Kalonian Hydra",
+            "counter": "+1/+1",
+            "equals": 4
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

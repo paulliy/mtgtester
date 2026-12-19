@@ -310,6 +310,13 @@
       "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
+      "name": "Cackling Counterpart",
+      "oracleId": "9e2adca5-f39c-4a09-bcce-8238ebac2c4a",
+      "patchSha256": "54d4873c90a1d02d4d15314089268c69a1755b90fb6b778f96c6bb48f2102b87",
+      "batch": "chunk-003",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
       "name": "Calamity Bearer",
       "oracleId": "b3f7c4ac-b788-4307-9bc3-d99ce310e07c",
       "patchSha256": "5607d8e0949d908f144cb6060a15faa4d38f147f92f1d99f3113ad143c99a454",
@@ -637,6 +644,13 @@
       "patchSha256": "3799390536cacd81f1648bffdf1f159b8cc61554d4498ef714bcd33c9d0649db",
       "batch": "chunk-014",
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
+      "name": "Extravagant Replication",
+      "oracleId": "3a646245-b8b7-4f91-a312-d5eea9a9e49a",
+      "patchSha256": "c9efdaa73e678abf154dddd73372e35e94d25eeba2a978170f901a376d53e48e",
+      "batch": "chunk-002",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
     },
     {
       "name": "Fanatic of Mogis",
@@ -1099,6 +1113,13 @@
       "patchSha256": "8c56d095a2b27249174d3744ca73ef95349ab930ce96ac5407fa0dae066443ab",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: created attacking tokens share one defender choice, limited to players already attacked; each token may attack any legal defender."
+    },
+    {
+      "name": "Kiki-Jiki, Mirror Breaker",
+      "oracleId": "a34b7416-cfe3-4a1e-a8c1-a3056b747519",
+      "patchSha256": "2e32a94a84feed29f3e1aca28ef9f62dda677d43e1474744a5672b9f030abe1f",
+      "batch": "chunk-001",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
     },
     {
       "name": "Kinjalli's Sunwing",
@@ -1640,6 +1661,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the single-object destroy path loses its death trigger."
     },
     {
+      "name": "Relm's Sketching",
+      "oracleId": "dd6601c6-810d-4883-89d2-5d31419fb1cc",
+      "patchSha256": "06ccd26a93b49834df924ff638cf1c240391ffb01ec5cc382191986907293eb3",
+      "batch": "chunk-004",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
       "name": "Remorseful Cleric",
       "oracleId": "c40bc9f6-2b72-4ae1-b912-50075af59628",
       "patchSha256": "78efd668c9419c007f681a174938c2f931693b1c2ccd4b5a5b8871574b4e2449",
@@ -1752,6 +1780,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Schema Thief",
+      "oracleId": "9495b2b4-21bf-488b-a64e-74592bb277d9",
+      "patchSha256": "f8703113094ea42589548cc96ceb821b2d7ad068946160efd2447eadb79fdf94",
+      "batch": "chunk-014",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
       "name": "Scrollshift",
       "oracleId": "9f762b9f-7525-4ff8-bc1d-fbab66fd4013",
       "patchSha256": "5fbea2ec360202b278d6ffaedaededb210fb48bfbce248ceb4ea4e0d50b07b2a",
@@ -1778,6 +1813,13 @@
       "patchSha256": "2a90a06fe9f16c1521b928a8da8defad838669d84f2c84dc0220bc6efb559b53",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: its damage is dealt in two events, not simultaneously."
+    },
+    {
+      "name": "Self-Reflection",
+      "oracleId": "5c68853e-4fb8-465e-b262-e6dbaf972533",
+      "patchSha256": "6fee16253ce72b5d17dcf7c3a289557499a8d93688eba30bf53747d1208e48dd",
+      "batch": "chunk-013",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
     },
     {
       "name": "Serra Ascendant",
@@ -2079,6 +2121,13 @@
       "patchSha256": "3496fb51f3f66b74bb8e9be19472dea6f752920a36b4993a2b92c2993a032bb2",
       "batch": "chunk-002",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "The Fire Crystal",
+      "oracleId": "57276db8-9d8d-4587-ae88-dfdc44343f17",
+      "patchSha256": "f2634cfe08e06ede7b3129b97e28f61342f144de8d3e97bad5e7a5bb4fb7b525",
+      "batch": "chunk-001",
+      "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
     },
     {
       "name": "Three Dreams",

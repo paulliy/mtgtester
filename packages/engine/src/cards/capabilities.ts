@@ -199,6 +199,7 @@ const shapes = {
     damageIfGraveyardSpellsAtLeast: leaf,
     objectIds: { array: leaf },
     how: leaf,
+    permanent: leaf,
     counterCount: leaf,
     setColors: { array: leaf },
     addSubtypes: { array: leaf },

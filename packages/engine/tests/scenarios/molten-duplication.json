@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Molten Duplication",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Anthem",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "Artifact creatures you control get +1/+1."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "molten-duplication-artifact-copy-attacks",
+      "title": "Molten Duplication: the copy is an artifact and has haste",
+      "clauses": [1],
+      "instructions": [
+        "With Scenario Anthem (artifact creatures you control get +1/+1) out, cast Molten Duplication on Scenario Bear, then attack P2 with both Bears."
+      ],
+      "expectedOutcome": "The token copy is an artifact, so it is 3/3, and it has haste, so it attacks: P2 takes 2 + 3 = 5 (35).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Molten Duplication"],
+          "battlefield": ["Scenario Bear", "Scenario Anthem", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Molten Duplication/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Scenario Bear",
+            "count": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "molten-duplication-copy-sacrificed-at-end-step",
+      "title": "Molten Duplication: the copy is sacrificed at the next end step",
+      "clauses": [1],
+      "instructions": [
+        "Cast Molten Duplication on Scenario Bear, then pass to the end step without attacking."
+      ],
+      "expectedOutcome": "At the beginning of the end step the token copy is sacrificed; the original Scenario Bear stays.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Molten Duplication"],
+          "battlefield": ["Scenario Bear", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Molten Duplication/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCeased",
+            "payload": "Scenario Bear",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

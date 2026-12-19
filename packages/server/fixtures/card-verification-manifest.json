@@ -28074,6 +28074,120 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "92b91910-9b65-4421-8eef-a33793161089": {
+      "name": "Molten Duplication",
+      "oracleSha256": "5aba1466b85ee8ee3fdc220eeed44f067a2ec5a06f3b25faea9eb094a801164a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a token that's a copy of target artifact or creature you control, except it's an artifact in addition to its other types. It gains haste until end of turn. Sacrifice it at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: createTokenCopyOf of the target with addTypes Artifact (CR 707.9b); grantCreatedTokensKeywordUntilEot haste on the token this resolution created; exileCreatedTokensAtNextEndStep how sacrifice (one delayed trigger, CR 603.7)"
+          ],
+          "engineTestIds": [
+            "cards/molten-duplication.test.ts::molten-duplication-artifact-copy-attacks",
+            "cards/molten-duplication.test.ts::molten-duplication-copy-sacrificed-at-end-step",
+            "batch36.test.ts::batch36-ir",
+            "batch36.test.ts::batch36-refusals"
+          ],
+          "viewerScenarioIds": [
+            "molten-duplication-artifact-copy-attacks",
+            "molten-duplication-copy-sacrificed-at-end-step"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "83b43aba-bf9c-4da2-967d-9daa632e97d2": {
+      "name": "Helm of the Host",
+      "oracleSha256": "4ea3d7043e138ab679fae98c58672a3574bcde9ba2a22c2f72675d596091f831",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.",
+          "implementation": [
+            "interpreter: beginning of combat on your turn; createTokenCopyOf attachedToSource with exceptNonLegendary; grantCreatedTokensKeywordUntilEot haste, permanent (no duration)"
+          ],
+          "engineTestIds": [
+            "cards/helm-of-the-host.test.ts::helm-of-the-host-nonlegendary-hasty-copy",
+            "cards/helm-of-the-host.test.ts::helm-of-the-host-unattached-no-copy",
+            "batch36.test.ts::batch36-ir"
+          ],
+          "viewerScenarioIds": [
+            "helm-of-the-host-nonlegendary-hasty-copy",
+            "helm-of-the-host-unattached-no-copy"
+          ]
+        },
+        {
+          "oracleText": "Equip {5}",
+          "implementation": ["interpreter: equip {5} (existing grammar)"],
+          "engineTestIds": [
+            "cards/helm-of-the-host.test.ts::helm-of-the-host-nonlegendary-hasty-copy"
+          ],
+          "viewerScenarioIds": ["helm-of-the-host-nonlegendary-hasty-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7bd36106-04fe-481f-b16e-e076dcbb183b": {
+      "name": "Kalonian Hydra",
+      "oracleSha256": "8b1dc8237acd9ac946fabfaf6945d56a91ef1a0c21dbc41be05f4b77fca2759f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "This creature enters with four +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with four +1/+1 counters (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, double the number of +1/+1 counters on each creature you control.",
+          "implementation": [
+            "interpreter: self attacks trigger; doubleCountersEach over creatures you control, counter +1/+1 (that many more put on each, CR 122.1)"
+          ],
+          "engineTestIds": [
+            "cards/kalonian-hydra.test.ts::kalonian-hydra-attack-doubles-your-counters",
+            "cards/kalonian-hydra.test.ts::kalonian-hydra-no-attack-no-doubling",
+            "batch36.test.ts::batch36-refusals"
+          ],
+          "viewerScenarioIds": [
+            "kalonian-hydra-attack-doubles-your-counters",
+            "kalonian-hydra-no-attack-no-doubling"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13fe5e46-77a6-45d8-ac0b-c3d740eccf86": {
+      "name": "Splendid Reclamation",
+      "oracleSha256": "e5d919a00aa92e4fc3bb911fb3a7d7cf2f73ad284db8c6a623f7ecac943ab972",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return all land cards from your graveyard to the battlefield tapped.",
+          "implementation": [
+            "interpreter: graveyardToBattlefieldEach over land cards in your graveyard, tapped (one simultaneous move)"
+          ],
+          "engineTestIds": [
+            "cards/splendid-reclamation.test.ts::splendid-reclamation-lands-return-tapped",
+            "cards/splendid-reclamation.test.ts::splendid-reclamation-only-your-graveyard",
+            "batch36.test.ts::batch36-ir",
+            "batch36.test.ts::batch36-refusals"
+          ],
+          "viewerScenarioIds": [
+            "splendid-reclamation-lands-return-tapped",
+            "splendid-reclamation-only-your-graveyard"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

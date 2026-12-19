@@ -84,10 +84,10 @@ describe('batch 35', () => {
   });
 
   it('batch35-refusals', () => {
-    // A copy of something other than the source ("a copy of target creature") is not this form.
+    // A copy of a card in a graveyard is not a copy of a permanent.
     expect(
       probe(
-        "When this creature enters, create a token that's a copy of target creature you control.",
+        "When this creature enters, create a token that's a copy of target creature card in your graveyard.",
       ).modeled,
     ).toBe(false);
     // "Deals combat damage" to an opponent is not the noncombat head.

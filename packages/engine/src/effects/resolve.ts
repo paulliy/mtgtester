@@ -4779,7 +4779,11 @@ function* executeAbilityEffects(
           ctx,
           matching,
           effect.op === 'graveyardToBattlefieldEach'
-            ? { zone: 'battlefield', controllerId: source.controllerId }
+            ? {
+                zone: 'battlefield',
+                controllerId: source.controllerId,
+                ...(effect.tapped === true ? { entersTapped: true } : {}),
+              }
             : { zone: 'hand' },
         );
         break;
@@ -4920,6 +4924,7 @@ function* executeAbilityEffects(
       case 'doubleCountersEach':
         for (const perm of affectedBy(ctx, source, effect.selector)) {
           for (const [counter, count] of Object.entries(perm.counters)) {
+            if (effect.counter !== undefined && counter !== effect.counter) continue;
             if (count > 0) yield* addCounters(ctx, source, perm, counter, count);
           }
         }
@@ -7846,10 +7851,17 @@ function* executeAbilityEffects(
               {
                 op: 'removeCreatedObjects',
                 objectIds: [...new Set(tokens.map((token) => token.id))],
-                how: 'exile',
+                how: effect.how ?? 'exile',
               },
             ],
-            description: tokens.length === 1 ? `Exile ${tokens[0]!.name}` : 'Exile the tokens',
+            description:
+              effect.how === 'sacrifice'
+                ? tokens.length === 1
+                  ? `Sacrifice ${tokens[0]!.name}`
+                  : 'Sacrifice the tokens'
+                : tokens.length === 1
+                  ? `Exile ${tokens[0]!.name}`
+                  : 'Exile the tokens',
           },
           // An end step that already began (this resolved during it) is not "the next" one.
           expiry: 'onFire',
@@ -7870,6 +7882,7 @@ function* executeAbilityEffects(
             kind: 'grantKeyword',
             keyword: effect.keyword,
             timestamp: ctx.state.nextTimestamp++,
+            ...(effect.permanent === true ? { duration: 'permanent' as const } : {}),
           });
         emit(ctx, 'grantKeyword', {
           source: source.name,
@@ -8305,7 +8318,14 @@ function* executeAbilityEffects(
         const spec = {
           ...baseSpec,
           ...(copyOptions.addTypes !== undefined
-            ? { types: [...new Set([...baseSpec.types, ...copyOptions.addTypes])] }
+            ? {
+                types: [...new Set([...baseSpec.types, ...copyOptions.addTypes])],
+                // "… an artifact in addition to its other types" shows on the type line too.
+                typeLine: withAddedCardTypes(
+                  baseSpec.typeLine,
+                  copyOptions.addTypes.filter((t) => !baseSpec.types.includes(t)),
+                ),
+              }
             : {}),
           ...(copyOptions.powerOverride !== undefined
             ? {
@@ -14216,4 +14236,16 @@ function bindChosenSubtype(effects: Effect[], chosen: string | undefined): Effec
     return Object.fromEntries(Object.entries(record).map(([key, value]) => [key, bind(value)]));
   };
   return bind(effects) as Effect[];
+}
+
+/** "Legendary Creature — Dragon" with Artifact added: "Legendary Artifact Creature — Dragon". */
+function withAddedCardTypes(typeLine: string, added: readonly string[]): string {
+  if (added.length === 0) return typeLine;
+  const [left = '', ...rest] = typeLine.split(' — ');
+  const words = left.split(' ');
+  const supers = new Set(['Legendary', 'Basic', 'Snow', 'World', 'Token']);
+  const at = words.findIndex((w) => !supers.has(w));
+  const index = at < 0 ? words.length : at;
+  words.splice(index, 0, ...added);
+  return [words.join(' '), ...rest].join(' — ');
 }
