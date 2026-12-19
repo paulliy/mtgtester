@@ -37,7 +37,7 @@ import { noteSlotFailure } from './diagnostics';
  * they are the same event seen from two vantage points (see `TriggerSubject`).
  */
 export const OBJECT_TRIGGER_HEAD_RE =
-  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks|blocks|becomes tapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
+  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks a player|attacks|blocks|becomes tapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
 
 export const STEP_TRIGGER_HEAD_RE =
   /^at the beginning of (your|each(?: player's)?) (upkeep|end step|combat|first main phase|precombat main phase), (.*)$/;
@@ -213,7 +213,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     /^whenever a source you control deals noncombat damage to an opponent, (.+)$/,
   );
   const lifeChange = firstLine.match(
-    /^whenever (you|a player|an opponent) (gains?|loses?) life( for the first time each turn)?, (.*)$/,
+    /^whenever (you|a player|an opponent) (gains?|loses?) life( for the first time each turn| for the first time during each of your turns)?, (.*)$/,
   );
   const graveyardCrossing = firstLine.match(GRAVEYARD_CROSSING_TRIGGER_HEAD_RE);
   // "Whenever one or more artifact cards leave your graveyard" (Imotekh the Stormlord): one
@@ -440,10 +440,13 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       playerPhrase === 'you' ? 'you' : playerPhrase === 'an opponent' ? 'opponent' : 'each';
     const gains = (lifeChange[2] as string).startsWith('gain');
     const firstTime = lifeChange[3] !== undefined;
-    // The engine's life-gain event has no "first time each turn" qualifier.
-    if (gains && firstTime) return null;
+    // "For the first time during each of your turns" (Cat Collector): the turn's first gain,
+    // on your turn. Only "you" gains it on your own turn.
+    const yourTurns = lifeChange[3] === ' for the first time during each of your turns';
+    if (yourTurns && (!gains || player !== 'you')) return null;
+    if (yourTurns) implicitCondition = { kind: 'yourTurn' };
     heads = gains
-      ? [{ when: 'gainsLife', player }]
+      ? [{ when: 'gainsLife', player, ...(firstTime ? { firstTimeEachTurn: true as const } : {}) }]
       : [{ when: 'losesLife', player, ...(firstTime ? { firstTimeEachTurn: true as const } : {}) }];
     body = lifeChange[4] as string;
   } else if (noncombatToOpponent !== null) {
@@ -582,7 +585,8 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
             ? ['dies']
             : event === 'attacks' ||
                 event === 'attacks alone' ||
-                event === 'attacks for the first time each turn'
+                event === 'attacks for the first time each turn' ||
+                event === 'attacks a player'
               ? ['attacks']
               : event === 'blocks'
                 ? // Shield Sphere, Perimeter Captain: once per blocker as blockers are declared
@@ -647,6 +651,14 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     // "attacks alone" (exalted, CR 702.83a): the only creature declared as an attacker (CR 506.5).
     if (event === 'attacks alone') {
       heads = [{ when: 'attacks', subject, alone: true }];
+      return { heads, body, implicitCondition, eventCondition };
+    }
+    // "Whenever this creature attacks a player" (Guild Artisan): attacking the player, not a
+    // planeswalker of theirs; "that player" is the attacked player.
+    if (event === 'attacks a player') {
+      heads = [
+        { when: 'attacks', subject, attacksPlayer: true, defendingPlayerIsEventPlayer: true },
+      ];
       return { heads, body, implicitCondition, eventCondition };
     }
     // "Whenever ~ attacks for the first time each turn" (Aurelia, the Warleader).

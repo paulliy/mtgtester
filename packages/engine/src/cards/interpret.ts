@@ -2101,6 +2101,18 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       }
     }
   }
+  // "Equipped creature gets +1/+1 and has \"Whenever this creature attacks, surveil 2.\""
+  // (Candlestick): the pump and the granted ability, each read as its own line.
+  {
+    const m = lower.match(
+      /^(enchanted|equipped) creature gets ([+-]\d+\/[+-]\d+) and has (.*".+")$/,
+    );
+    if (m) {
+      const pump = parseStaticLineShapes(`${m[1] as string} creature gets ${m[2] as string}`, card);
+      const grant = parseStaticLineShapes(`${m[1] as string} creature has ${m[3] as string}`, card);
+      if (pump !== null && grant !== null) return [...pump, ...grant];
+    }
+  }
   // Granted abilities: "Equipped creature has \"{T}: ...\""
   {
     // "Enchanted creature has flying and \"Sacrifice a creature: ...\"" (Fallen Ideal): printed

@@ -30037,8 +30037,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "claude-opus-main-thread"
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter reads this card's pump-and-grant line since coverage batch 37."
       }
     },
     {

@@ -2927,6 +2927,8 @@ export type TriggerHead =
        * subject's first declaration as an attacker this turn, read as part of the event.
        */
       firstAttackThisTurn?: true;
+      /** "Whenever ~ attacks a player" (Guild Artisan): not a planeswalker or battle. */
+      attacksPlayer?: true;
       /** `countersPut`: only a placement that includes this counter kind. */
       counter?: string;
       /**
@@ -2989,7 +2991,8 @@ export type TriggerHead =
   | { when: 'precombatMain'; player: 'you' | 'each' }
   | { when: 'secondMainPhase'; player: 'you' | 'each' }
   /** "Whenever you gain life" (Dawn of Hope) — player-scoped, like the step triggers above. */
-  | { when: 'gainsLife'; player: 'you' | 'each' | 'opponent' }
+  /** `firstTimeEachTurn`: "for the first time each turn" (Vanguard Seraph): the player's first gain this turn. */
+  | { when: 'gainsLife'; player: 'you' | 'each' | 'opponent'; firstTimeEachTurn?: true }
   /**
    * "Whenever you commit a crime" (CR 700.13): you cast a spell, activate an ability, or put a
    * triggered ability on the stack that targets an opponent, anything an opponent controls, or a

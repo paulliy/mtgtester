@@ -217,6 +217,12 @@ export type Condition =
   | { kind: 'attackingPlayerHasMoreLife' }
   /** The defending player has more life than the ability's controller. */
   | { kind: 'attackingPlayerHasMoreLifeThanYou' }
+  /**
+   * "If no opponent has more life than that player" (Guild Artisan, after "attacks a player"):
+   * the attacked player's life is at least every opponent's of the ability's controller. You
+   * yourself may have more.
+   */
+  | { kind: 'attackedPlayerHasMostLifeAmongOpponents' }
   /** Breena: the attacked opponent has more life than another of your opponents. */
   | { kind: 'defendingOpponentHasMoreLifeThanAnother' }
   /** The attack-trigger object is attacking an opponent of the ability's controller. */
@@ -399,6 +405,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'duringYourMainPhase':
     case 'attackingPlayerHasMoreLife':
     case 'attackingPlayerHasMoreLifeThanYou':
+    case 'attackedPlayerHasMostLifeAmongOpponents':
     case 'defendingOpponentHasMoreLifeThanAnother':
     case 'triggerObjectAttackingOpponent':
     case 'attackGroupAttackingYou':
@@ -789,6 +796,18 @@ export function evaluateCondition(
         defender !== undefined &&
         opponents.some((player) => player.id !== defender.id && defender.life > player.life)
       );
+    }
+    case 'attackedPlayerHasMostLifeAmongOpponents': {
+      // The attacked player is the trigger's retained event player, so the recheck on resolution
+      // still knows who was attacked after the attacker phased out or left combat (CR 603.4).
+      const defenderId =
+        source.eventPlayerId ??
+        defenderIdOf(
+          source.triggerObjectCardId === undefined ? sourceState() : eventObjectState(ctx, scope),
+        );
+      const defender = ctx.state.players.find((p) => p.id === defenderId && !p.hasLost);
+      if (defender === undefined) return false;
+      return opponentsOf(ctx, source.controllerId).every((p) => p.life <= defender.life);
     }
     case 'attackingPlayerHasMoreLifeThanYou': {
       const attacker =

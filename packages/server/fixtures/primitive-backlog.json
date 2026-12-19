@@ -1856,14 +1856,6 @@
       "reason": "The schema has no effect that makes a target spell uncounterable when an activated ability resolves."
     },
     {
-      "name": "Sword Coast Sailor",
-      "rank": 5934,
-      "decks": 25951,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The granted attack trigger's \"attacks a player\" qualifier (not a planeswalker) cannot be stated on an object attacks trigger."
-    },
-    {
       "name": "Waltz of Rage",
       "rank": 6547,
       "decks": 22992,
@@ -2172,6 +2164,10 @@
     },
     {
       "name": "Splendor Mare",
+      "by": "modeled"
+    },
+    {
+      "name": "Sword Coast Sailor",
       "by": "modeled"
     },
     {

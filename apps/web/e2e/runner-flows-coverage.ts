@@ -3307,6 +3307,48 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(inZone(page, 'P2', 'Graveyard', 'Plains')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
     },
+    'cat-collector-first-gain-only': async (page) => {
+      await cast(page, 'Scenario Salve', /Scenario Salve[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Cat'));
+      await cast(page, 'Scenario Balm', /Scenario Balm[^]*resolves/);
+      await expect(life(page, 'P1')).toHaveText('44');
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Cat')).toHaveCount(1);
+    },
+    'cat-collector-not-on-opponents-turn': async (page) => {
+      await cast(page, 'Scenario Salve', /Scenario Salve[^]*resolves/);
+      await expect(life(page, 'P1')).toHaveText('42');
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Cat')).toHaveCount(0);
+    },
+    'ceremonial-knife-equipped-hit-makes-blood': async (page) => {
+      await equipTo(page, 'Ceremonial Knife', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, permanent(page, 'P1', 'Blood'));
+      await expect(life(page, 'P2')).toHaveText('37');
+    },
+    'ceremonial-knife-unequipped-no-blood': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(permanent(page, 'P1', 'Blood')).toHaveCount(0);
+    },
+    'sigiled-sword-of-valeron-knight-enters-attacking': async (page) => {
+      await equipTo(page, 'Sigiled Sword of Valeron', 'Scenario Bear');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const prompt = page.locator('.decision-panel').filter({ hasText: /who the token attacks/ });
+      await passStackUntil(page, prompt);
+      await prompt.getByRole('button', { name: 'Attack', exact: true }).first().click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await expect(permanent(page, 'P1', 'Knight')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Knight')).toHaveCount(0);
+    },
+    'sigiled-sword-of-valeron-unequipped-no-knight': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(permanent(page, 'P1', 'Knight')).toHaveCount(0);
+    },
     'stormsplitter-sorcery-makes-copy': async (page) => {
       await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
       await passStackUntil(page, logLine(page, /Stormsplitter[^]*resolves/));

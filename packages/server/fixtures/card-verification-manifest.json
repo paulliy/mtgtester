@@ -28188,6 +28188,105 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "52f1b5a4-62ff-44de-80da-503d4e52d312": {
+      "name": "Cat Collector",
+      "oracleSha256": "e1d5a4d6d3079249aad978e3fbd87c12e04c0d631dc7d258dc189f64dd00cc7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+          "implementation": ["interpreter: enters trigger creates a Food token (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you gain life for the first time during each of your turns, create a 1/1 white Cat creature token.",
+          "implementation": [
+            "interpreter: gainsLife trigger for you with firstTimeEachTurn (the gain that finds nothing gained earlier this turn) and an intervening yourTurn condition; creates a 1/1 white Cat"
+          ],
+          "engineTestIds": [
+            "cards/cat-collector.test.ts::cat-collector-first-gain-only",
+            "cards/cat-collector.test.ts::cat-collector-not-on-opponents-turn",
+            "batch37.test.ts::batch37-ir",
+            "batch37.test.ts::batch37-refusals"
+          ],
+          "viewerScenarioIds": [
+            "cat-collector-first-gain-only",
+            "cat-collector-not-on-opponents-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "db221948-fcb9-4ef9-ae69-70266235dd04": {
+      "name": "Ceremonial Knife",
+      "oracleSha256": "d7c7ff4716e3a180b30d69a14b4e5dbffdf87cf3e2e49c5501e3c37a8e6fd09c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+0 and has \"Whenever this creature deals combat damage, create a Blood token.\" (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+          "implementation": [
+            "interpreter: equipped creature gets +1/+0 (layer 7d) and gains a dealsCombatDamage trigger creating a Blood token (layer 6 addTrigger), read as the two halves of the line"
+          ],
+          "engineTestIds": [
+            "cards/ceremonial-knife.test.ts::ceremonial-knife-equipped-hit-makes-blood",
+            "cards/ceremonial-knife.test.ts::ceremonial-knife-unequipped-no-blood"
+          ],
+          "viewerScenarioIds": [
+            "ceremonial-knife-equipped-hit-makes-blood",
+            "ceremonial-knife-unequipped-no-blood"
+          ]
+        },
+        {
+          "oracleText": "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip {2} (existing grammar)"],
+          "engineTestIds": [
+            "cards/ceremonial-knife.test.ts::ceremonial-knife-equipped-hit-makes-blood"
+          ],
+          "viewerScenarioIds": ["ceremonial-knife-equipped-hit-makes-blood"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f1c4269a-1d99-4f3b-8107-a005df3468d5": {
+      "name": "Sigiled Sword of Valeron",
+      "oracleSha256": "e88f5f5a7df9756dba74278fa293a91397bca7641b416ad12ac2b25d84d6220b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +2/+0, has vigilance, and is a Knight in addition to its other types.",
+          "implementation": [
+            "interpreter: equipped creature gets +2/+0, has vigilance and is a Knight (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature attacks, create a 2/2 white Knight creature token with vigilance that's attacking.",
+          "implementation": [
+            "interpreter: attacks trigger on the attached creature; createTokenAttacking with untapped (\"that's attacking\", CR 508.4: never declared, so not tapped)"
+          ],
+          "engineTestIds": [
+            "cards/sigiled-sword-of-valeron.test.ts::sigiled-sword-of-valeron-knight-enters-attacking",
+            "cards/sigiled-sword-of-valeron.test.ts::sigiled-sword-of-valeron-unequipped-no-knight",
+            "batch37.test.ts::batch37-ir"
+          ],
+          "viewerScenarioIds": [
+            "sigiled-sword-of-valeron-knight-enters-attacking",
+            "sigiled-sword-of-valeron-unequipped-no-knight"
+          ]
+        },
+        {
+          "oracleText": "Equip {3}",
+          "implementation": ["interpreter: equip {3} (existing grammar)"],
+          "engineTestIds": [
+            "cards/sigiled-sword-of-valeron.test.ts::sigiled-sword-of-valeron-knight-enters-attacking"
+          ],
+          "viewerScenarioIds": ["sigiled-sword-of-valeron-knight-enters-attacking"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

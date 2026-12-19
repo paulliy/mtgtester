@@ -3460,6 +3460,13 @@ function queueObjectEventTriggers(
           (s.permanent.timesAttackedThisTurn ?? 0) !== 1
         )
           return false;
+        // "Attacks a player" (Guild Artisan): not one of their planeswalkers.
+        if (
+          'attacksPlayer' in spec &&
+          spec.attacksPlayer === true &&
+          s.permanent.attackingPlaneswalker !== null
+        )
+          return false;
         // "...attack an opponent" (Firkraag) is about attacking the player; a creature attacking
         // only a planeswalker of theirs isn't attacking that opponent.
         if (
@@ -4961,7 +4968,7 @@ export function queuePlayerTriggersForEvent(
   amount?: number,
   /** `playerDealtDamage`: who controls the source that dealt the damage; it is the event player. */
   sourceControllerId?: PlayerId,
-  /** `losesLife`: this is the player's first life loss this turn. */
+  /** `losesLife` / `gainsLife`: this is the player's first life loss / gain this turn. */
   firstThisTurn?: boolean,
   /** `playerDealtDamage`: the damage was combat damage. */
   combatDamage?: boolean,
@@ -4974,7 +4981,11 @@ export function queuePlayerTriggersForEvent(
       for (const ability of triggersOf(ctx, perm)) {
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when) continue;
-        if (spec.when === 'losesLife' && spec.firstTimeEachTurn === true && firstThisTurn !== true)
+        if (
+          (spec.when === 'losesLife' || spec.when === 'gainsLife') &&
+          spec.firstTimeEachTurn === true &&
+          firstThisTurn !== true
+        )
           continue;
         if (
           spec.when === 'drawsCard' &&

@@ -134,9 +134,11 @@
     "Captain America, Skybound": "e0fd42e6696204ae8cdbd23b1b5a9576da3ee8573327710106c2726512fa023b",
     "Captain Lannery Storm": "6e683b4ccb492f52f38059f79ca4864b360d294ea1a2e55ea1a7a0aaf915d1f1",
     "Carrion Feeder": "7fb3a771052de7acaa2d3eaebe9c39509ae68522bd344b4bd2491f77e6a3e069",
+    "Cat Collector": "e1d5a4d6d3079249aad978e3fbd87c12e04c0d631dc7d258dc189f64dd00cc7d",
     "Cataclysm": "07d8c6b861aae4cc48e07afe5d8a8804db24e30951264f4e5a9415a5dfd70f65",
     "Cavalier of Night": "f181d259f0ba67c7be1e535f2af62fb875db8b12bbb0582a2beef21fbf689367",
     "Celebrate the Mountain-king": "bcb33e09cc00ce91a1cbc0d2b24e41f7a40fc3be9ca5eef4b2dc6b27102e80ae",
+    "Ceremonial Knife": "d7c7ff4716e3a180b30d69a14b4e5dbffdf87cf3e2e49c5501e3c37a8e6fd09c",
     "Chains of Custody": "eb434266ac7e174bfb596bcaf65bedc3e305f5b661553e946f4e3cc80979feca",
     "Challenger Troll": "82969627cdaf339822e30d2030d0b69f02faf3a18b19fd398d9282b40ede6c58",
     "Champion of Lambholt": "7ae06980c1fe8ea421f90e6a5b8485a93182c677e9ea37a94ab5511d11012f63",
@@ -736,6 +738,7 @@
     "Shielded by Faith": "d2578f1927629d5684b6da7702f4465f5a18d70f92da7acb414b894f52510fc7",
     "Shifting Sliver": "895a2798289adc25e704e8e2988832695e5ed40469c1e788943eb0cf27954fb1",
     "Shizo, Death's Storehouse": "a6f8768e853f777cf675bfb89242acc8423dd0c15b3433ed8e9abf17c8793acb",
+    "Sigiled Sword of Valeron": "e88f5f5a7df9756dba74278fa293a91397bca7641b416ad12ac2b25d84d6220b",
     "Silence": "21cf1f7bee0de0a1247352a4d1e1ed5752b411799963ff0f1b44e7b16b80a8f4",
     "Silhana Ledgewalker": "0c2639efe9ebeec8bb85e84ac3c612e7abd83b646ee48e8222e0f71444946379",
     "Silumgar, the Drifting Death": "03312751b92249a32bac8d30ad9cf984105bb03f6c0868ac379f3f838b301cff",
@@ -26092,6 +26095,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "d7c7ff4716e3a180b30d69a14b4e5dbffdf87cf3e2e49c5501e3c37a8e6fd09c": {
+      "oracleId": "db221948-fcb9-4ef9-ae69-70266235dd04",
+      "scryfallId": "9ccb4b1e-ef8f-4c5f-8b5b-6148455442f7",
+      "name": "Ceremonial Knife",
+      "manaCost": "{1}",
+      "cmc": 1,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Equipped creature gets +1/+0 and has \"Whenever this creature deals combat damage, create a Blood token.\" (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "d7fe5ce3d562322e8f7e77b37834b85a016ea507daeb77384bb2f827bcb42a82": {
       "oracleId": "d07d3be3-f69d-4484-8467-cffd43871788",
       "scryfallId": "7f0149d4-0731-474a-a1c3-28c25e486c14",
@@ -27697,6 +27728,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "e1d5a4d6d3079249aad978e3fbd87c12e04c0d631dc7d258dc189f64dd00cc7d": {
+      "oracleId": "52f1b5a4-62ff-44de-80da-503d4e52d312",
+      "scryfallId": "526fe356-bff1-4211-9e88-bf913ac76b1d",
+      "name": "Cat Collector",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Citizen",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Citizen"
+      ],
+      "oracleText": "When this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you gain life for the first time during each of your turns, create a 1/1 white Cat creature token.",
+      "power": "3",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Food"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "e1dc515b653e7e3f91dda25d2ed30a27208e28a623ab2be3604d643119e57c94": {
       "oracleId": "b337c241-f2c4-48e3-a303-371b172fcd18",
       "scryfallId": "32b0707d-241e-4ced-9251-b16af4fef2cb",
@@ -28502,6 +28566,34 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e88f5f5a7df9756dba74278fa293a91397bca7641b416ad12ac2b25d84d6220b": {
+      "oracleId": "f1c4269a-1d99-4f3b-8107-a005df3468d5",
+      "scryfallId": "4ce8022a-40f7-4f9d-8d2f-057e21798114",
+      "name": "Sigiled Sword of Valeron",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "Equipped creature gets +2/+0, has vigilance, and is a Knight in addition to its other types.\nWhenever equipped creature attacks, create a 2/2 white Knight creature token with vigilance that's attacking.\nEquip {3}",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

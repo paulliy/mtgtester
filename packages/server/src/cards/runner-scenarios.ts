@@ -714,6 +714,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cat-collector.json',
+    file: scenarioFile(
+      'cat-collector.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cat-collector.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cataclysm.json',
     file: scenarioFile(
       'cataclysm.json',
@@ -730,6 +740,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/cavalier-of-night.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'ceremonial-knife.json',
+    file: scenarioFile(
+      'ceremonial-knife.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ceremonial-knife.json',
           import.meta.url,
         ),
         'utf8',
@@ -3804,6 +3827,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/shizo-deaths-storehouse.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sigiled-sword-of-valeron.json',
+    file: scenarioFile(
+      'sigiled-sword-of-valeron.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sigiled-sword-of-valeron.json',
           import.meta.url,
         ),
         'utf8',

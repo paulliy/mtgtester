@@ -436,6 +436,13 @@
       "reason": "the grammar now reads variable-count target slots on spells, triggers and activated abilities (\"up to N target …\")"
     },
     {
+      "name": "Curious Inquiry",
+      "oracleId": "52fe8101-82af-4aed-a395-54e7b7639bd2",
+      "patchSha256": "d38a76af40b737a75af6f2cf9c4548dac9805c58406c05132410002beda5a34b",
+      "batch": "chunk-015",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
+    },
+    {
       "name": "Cyan, Vengeful Samurai",
       "oracleId": "5a2fa420-c27f-4c14-b285-e0bb2828e053",
       "patchSha256": "abfbb39d0095cdd85211e4a3f34ff4a1ef296bf8d5e8eab5a137a7df1ee1a619",
@@ -448,6 +455,13 @@
       "patchSha256": "856f71ca642dca4e9929fc073dc35849b214c597ba9ba48d8757808944d94fd0",
       "batch": "chunk-015",
       "reason": "Sweep 2026-11-19 (#95): its two damage amounts are dealt in two events, not simultaneously (same as Self-Destruct)."
+    },
+    {
+      "name": "Daring Saboteur",
+      "oracleId": "d36f64a0-53f7-4c56-9f40-a7927a5c2608",
+      "patchSha256": "d45f0a528232c51ef454adfa8e6330db6cbab665d30730301c6748134dacfe24",
+      "batch": "chunk-014",
+      "reason": "The interpreter reads this card's line since coverage batch 37."
     },
     {
       "name": "Dawn's Reflection",
@@ -490,6 +504,13 @@
       "patchSha256": "cb41821313d9669935ac9aabc467ae3748483f11bf43bef96bec4648b493cc8e",
       "batch": "chunk-014",
       "reason": "The edict sentence grammar now reads \"target player/opponent sacrifices a creature of their choice\" (sacrificeTargetPlayerCreature)."
+    },
+    {
+      "name": "Diamond Pick-Axe",
+      "oracleId": "542e7d60-3fc8-46e2-8786-f7c8b3d4c979",
+      "patchSha256": "8d82375d98c90944a969407ff3b0a0ccc32b40c9d7cd7eca87f6974abdb26400",
+      "batch": "chunk-002",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
     },
     {
       "name": "Dictate of Karametra",
@@ -1218,6 +1239,13 @@
       "patchSha256": "4bebc35edd7d66ca288d949a0b6fbecc5d3459d88be5189372f23d1cea019ebd",
       "batch": "chunk-001",
       "reason": "Sacrifices two lands one after the other instead of at once (PR review)."
+    },
+    {
+      "name": "Lotus Ring",
+      "oracleId": "ca4d3d27-ea3a-44ac-96e9-b52b563129f8",
+      "patchSha256": "380135f1776b3c2169fcac3e2317ca12aa09256176d9e6a22e8d53ce867812da",
+      "batch": "chunk-015",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
     },
     {
       "name": "Loxodon Gatekeeper",
@@ -2011,6 +2039,13 @@
       "reason": "Its Map token's explore threw in an activated ability (chunk 009 fuzz)."
     },
     {
+      "name": "Staggering Insight",
+      "oracleId": "09071f5f-c9cb-43a9-b41d-faf6caf3beff",
+      "patchSha256": "cf9338f822a4da87bb6448b0b405b2a1f1dbb4af0170f27e31fe0aa19e0de5fb",
+      "batch": "chunk-006",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
+    },
+    {
       "name": "Steel-Plume Marshal",
       "oracleId": "e7ed9c56-c388-4188-98e2-307d35ca3088",
       "patchSha256": "845bc866f08a0eb78e6e1422d231a5d32e9cfca29818d9143da2645a9540130b",
@@ -2130,6 +2165,13 @@
       "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
     },
     {
+      "name": "The Reaver Cleaver",
+      "oracleId": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+      "patchSha256": "ddd56e2478b113d037cb7eb3813bab43ad6c83d613d5166caa52834118589a8d",
+      "batch": "api-01",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
+    },
+    {
       "name": "Three Dreams",
       "oracleId": "b3f9da94-c822-49b8-a1fc-be82189206af",
       "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
@@ -2228,6 +2270,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Vampire Gourmand",
+      "oracleId": "3386414c-32fa-40ae-9b30-dab976a158c1",
+      "patchSha256": "8e676349a42e5e856965fd67d8a00f5774bc2a48930502a18a8d0565446fcfe2",
+      "batch": "chunk-009",
+      "reason": "The interpreter reads this card's line since coverage batch 37."
+    },
+    {
       "name": "Vampire's Kiss",
       "oracleId": "105cea6e-18e9-4dec-a533-0dca4d41320b",
       "patchSha256": "95a6f3a89a773641a4d8c4f06718265f69974c881358045c82bb7ebeaef31e60",
@@ -2261,6 +2310,13 @@
       "patchSha256": "5c1f2619f9b805289e5229a760688362abee2d9dc7afea352a7ce8d5403cb800",
       "batch": "chunk-014",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Verdant Embrace",
+      "oracleId": "f0bbd988-50b7-476c-9183-dfabd4a95079",
+      "patchSha256": "44c240f07fd72efbc77121fad7b6e4412d3754b10f547c20d127c0bca222173c",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
     },
     {
       "name": "Verdant Haven",
@@ -2338,6 +2394,13 @@
       "patchSha256": "5db6804524a752378473bd21b5a24cf49090b9edb0c570251b033ad4298fc188",
       "batch": "chunk-015",
       "reason": "Owner review on PR #72, 2026-11-17: fabricate still offers counters it cannot place, yielding no Servos."
+    },
+    {
+      "name": "Web-Shooters",
+      "oracleId": "ec528198-a38a-4ef7-9804-78a25c94ecc1",
+      "patchSha256": "53c1f8545337caafb6e181e5861f30f51830ff41dd4ae69d22916d1f3b9a13d6",
+      "batch": "chunk-014",
+      "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
     },
     {
       "name": "Windreader Sphinx",
