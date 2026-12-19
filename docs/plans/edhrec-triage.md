@@ -6,9 +6,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2154 | 9.79% |
-| line | 1721 | 9.35% |
-| subject | 1039 | 4.94% |
+| effect | 2152 | 9.78% |
+| line | 1728 | 9.37% |
+| subject | 1034 | 4.93% |
 | trigger event | 328 | 1.32% |
 | cost | 259 | 1.04% |
 | target | 142 | 0.61% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2154)
+## effect (2152)
 
 - 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 18 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -27,7 +27,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
 - 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Dragonhawk, Fate's Tempest)
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
-- 9 × `exile it` (Patron of the Vein, Greenwarden of Murasa, Undead Butler)
 - 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 8 × `sacrifice it` (Riveteers Overlook, Cabaretti Courtyard, Maestros Theater)
 - 8 × `create a token that's a copy of this creature` (Homunculus Horde, Giant Adephage, Polyraptor)
@@ -36,8 +35,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `put target creature card from a graveyard onto the battlefield under your control` (Virtue of Persistence, Vat Emergence, Too Greedily, Too Deep)
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
+- 7 × `return this card from your graveyard to your hand` (Squee, Goblin Nabob, Dogged Detective, Crown of Skemfar)
 
-## line (1721)
+## line (1728)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1039)
+## subject (1034)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)

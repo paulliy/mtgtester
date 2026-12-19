@@ -27117,6 +27117,86 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "e3c85068-b4b6-40b9-a16c-5c3b2d059ec4": {
+      "name": "Academy Rector",
+      "oracleSha256": "459541905c4716688254828f733fffe0aba7e53cbfaec8f4d46008b86d8eeaca",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: dies self, optional; exileDepartedSourceThen exiles only the card this creature became in the graveyard (CR 400.7), then searches for an enchantment card onto the battlefield and shuffles, only if it was exiled"
+          ],
+          "engineTestIds": [
+            "cards/academy-rector.test.ts::academy-rector-exile-and-search",
+            "cards/academy-rector.test.ts::academy-rector-decline",
+            "batch29.test.ts::batch29-refusals"
+          ],
+          "viewerScenarioIds": ["academy-rector-exile-and-search", "academy-rector-decline"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5a66802a-76f9-4a31-a776-24110dcfca64": {
+      "name": "Hero of Precinct One",
+      "oracleSha256": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a multicolored spell, create a 1/1 white Human creature token.",
+          "implementation": [
+            "interpreter: castSpell you with filter isMulticolored (two or more colors, CR 105.2b); create a 1/1 white Human creature token"
+          ],
+          "engineTestIds": [
+            "cards/hero-of-precinct-one.test.ts::hero-of-precinct-one-multicolored-spell",
+            "cards/hero-of-precinct-one.test.ts::hero-of-precinct-one-monocolored-spell"
+          ],
+          "viewerScenarioIds": [
+            "hero-of-precinct-one-multicolored-spell",
+            "hero-of-precinct-one-monocolored-spell"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8b1351e6-165e-4ca3-96d5-4774b3176362": {
+      "name": "Leonin Warleader",
+      "oracleSha256": "6f1b2966d8707ed7c7ffd330e6f2e1fe40d775a45de02a9b81be92d242cdfca7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking.",
+          "implementation": [
+            "interpreter: attacks self; createTokenAttacking two 1/1 white Cat tokens with lifelink, put onto the battlefield tapped and attacking, never declared as attackers; each token asks whom it attacks (CR 508.4)"
+          ],
+          "engineTestIds": [
+            "cards/leonin-warleader.test.ts::leonin-warleader-tapped-and-attacking-cats",
+            "cards/leonin-warleader.test.ts::leonin-warleader-no-attack"
+          ],
+          "viewerScenarioIds": [
+            "leonin-warleader-tapped-and-attacking-cats",
+            "leonin-warleader-no-attack"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8a7d68ae-ac43-46a6-9dc8-d6b07cc0333c": {
+      "name": "Reki, the History of Kamigawa",
+      "oracleSha256": "bf39039e4a3ba66cac19625b2476cf14301c22aff39132363b9d6bc754924e7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a legendary spell, draw a card.",
+          "implementation": [
+            "interpreter: castSpell you with filter legendary (ofSupertype Legendary); draw a card"
+          ],
+          "engineTestIds": ["batch29.test.ts::batch29-legendary-spell-filter"],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

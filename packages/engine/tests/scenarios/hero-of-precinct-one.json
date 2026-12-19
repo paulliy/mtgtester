@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Hero of Precinct One",
+  "supportCards": [
+    {
+      "name": "Scenario Gold Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hero-of-precinct-one-multicolored-spell",
+      "title": "Hero of Precinct One: casting a multicolored spell creates a 1/1 Human",
+      "clauses": [1],
+      "instructions": [
+        "Cast Hero of Precinct One, then cast Scenario Gold Study (white and blue)."
+      ],
+      "expectedOutcome": "One 1/1 white Human token is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Hero of Precinct One", "Scenario Gold Study"],
+          "battlefield": ["Plains", "Plains", "Plains", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hero of Precinct One/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gold Study/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Human\"/",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero-of-precinct-one-monocolored-spell",
+      "title": "Hero of Precinct One: a monocolored spell creates nothing",
+      "clauses": [1],
+      "instructions": ["Cast Hero of Precinct One, then cast Scenario Study (blue only)."],
+      "expectedOutcome": "No token is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Hero of Precinct One", "Scenario Study"],
+          "battlefield": ["Plains", "Plains", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hero of Precinct One/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     "Aberrant": "9585bd9575e0f3f9929ec5775c6734b3038ba3d334e1a290d3b4a86cac55d18a",
     "Abraded Bluffs": "355b49ef950c5e48265c91e69cf794ee00039ac10068a31500f5cb4d653d9552",
     "Academy Manufactor": "16dc5dc9fb1e0b295a8de67ee15d44b85a304a9bb87e2cb96679a4329c7a0dea",
+    "Academy Rector": "459541905c4716688254828f733fffe0aba7e53cbfaec8f4d46008b86d8eeaca",
     "Accursed Marauder": "270479e15673d0bad201ee5138816522a6e7c4ad590e2c28a8ef8f6900de9c15",
     "Acrobatic Leap": "fcfacb70bc721c6162126f36d5c5e017cf01518bcfbede8a3c901ae0b55252d1",
     "Adaptive Omnitool": "23f49352f91de30d07f418f38b2658e0e346bf1088ec63c1210be8b44f438b12",
@@ -332,6 +333,7 @@
     "Geth's Grimoire": "5b69db18aafa89cd067bbe5be9d0b6397b00200abe381fbfea927a3d6e682a91",
     "Gev, Scaled Scorch": "b88ee58232045a057e42ccdce70c6a115048e5ce37d2dbd00eeb37c87ee36997",
     "Geyser Drake": "1bd16532b9ff0f3822a2b5e4d93c9cd834cad1219f45aeed2ffc207b2df0051e",
+    "Ghalta and Mavren": "f82b84607d75358ac32a072ce37fe9c8c6ccd7d7614208ed64376c394b57f1ca",
     "Ghost Ark": "bd5d0a53132a9b86c3ced3f9f31a6856b362023b2b014b354c27ffdf92d12ffc",
     "Ghoulish Impetus": "b0089bf388f7bbd729e9d11a028905de8849348049dff454e450cbd4183d9fdd",
     "Ghoultree": "a2422145a492c43c7e6824692f9f4e0689387f6ad575f437ccbb7f3f0b8f6de1",
@@ -378,6 +380,7 @@
     "Hellrider": "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386",
     "Herald of Amity": "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9",
     "Herald of Secret Streams": "6b4d444a6d00b905def277af0d239e2d03b82ed76db22978a02e438eee9d2e0b",
+    "Hero of Precinct One": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
     "Hidden Stockpile": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
     "High Stride": "7d49b4a305963db938ffbbf0229a4528ca68bf8a22a1ebe6dacde8b1b61c9d3c",
@@ -452,6 +455,7 @@
     "Languish": "088fcbb735a2d2634e91ad90a0a0eb5bf3f5f38abe54e000e27eec8eee21c902",
     "Leaping Ambush": "0ceaf5dd626757903c087aacc1c4ebf9ace2633c6aa0183b8d80c9b4966cb319",
     "Legion's Landing // Adanto, the First Fort": "5d88da81550d51ce2fbf34bdeaafbfb9958fe87cf30749d041660cdb0e6bdb49",
+    "Leonin Warleader": "6f1b2966d8707ed7c7ffd330e6f2e1fe40d775a45de02a9b81be92d242cdfca7",
     "Lessons from Life": "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e",
     "Leyline of the Void": "5b00b3e4eeb4eeac75b37fd67a7bb074f6cf1b6771d27f30b39cdb4cea7da74d",
     "Library of Leng": "f31e4191d9a77e591944db00ae0e1ba6ed3809c0a66f3287bd97be79ddfe5571",
@@ -627,6 +631,7 @@
     "Redemption Arc": "c7576127ac9961bc64db1cf2b1cb4072c6d6e9944b6fa4c88f77c01e96d67638",
     "Reins of Power": "d83ab9041af563dfad9ec6940c985c7a25de35b0ecfc955793da7577e2c591c2",
     "Reiver Demon": "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c",
+    "Reki, the History of Kamigawa": "bf39039e4a3ba66cac19625b2476cf14301c22aff39132363b9d6bc754924e7d",
     "Relic Retriever": "e695ab08f263cdb682798bbb4d42869c2617eb8af0cef9b6ed62001b5c0dcdd5",
     "Reluctant Role Model": "caa828b6f32adc5fd8882f6eac989c02e9a14c5b7d69d5e5946abe279ba88ac2",
     "Remorseful Cleric": "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea",
@@ -3338,6 +3343,37 @@
       "oracleText": "Whenever another card is put into a graveyard from anywhere, exile that card.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d": {
+      "oracleId": "5a66802a-76f9-4a31-a776-24110dcfca64",
+      "scryfallId": "4564f7b4-4fa3-40a3-88e8-2f1cfd15461c",
+      "name": "Hero of Precinct One",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Warrior"
+      ],
+      "oracleText": "Whenever you cast a multicolored spell, create a 1/1 white Human creature token.",
+      "power": "2",
+      "toughness": "2",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -9064,6 +9100,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "459541905c4716688254828f733fffe0aba7e53cbfaec8f4d46008b86d8eeaca": {
+      "oracleId": "e3c85068-b4b6-40b9-a16c-5c3b2d059ec4",
+      "scryfallId": "4367bc78-0912-4abd-8edd-bc792558d01a",
+      "name": "Academy Rector",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Cleric",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Cleric"
+      ],
+      "oracleText": "When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto the battlefield, then shuffle.",
+      "power": "1",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "45aa4c537d62ec06a1aa9d2d68a554c6e8a11c1e2833833979f691e23777770a": {
       "oracleId": "2e163679-7303-4e05-9d20-86b76dfa1407",
       "scryfallId": "954d53f3-ebbe-48e0-9e1a-7019d2b0740c",
@@ -13069,6 +13136,37 @@
         "Treasure",
         "Haste"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6f1b2966d8707ed7c7ffd330e6f2e1fe40d775a45de02a9b81be92d242cdfca7": {
+      "oracleId": "8b1351e6-165e-4ca3-96d5-4774b3176362",
+      "scryfallId": "b31b2e5e-6572-462a-9fa0-1b2e660099e3",
+      "name": "Leonin Warleader",
+      "manaCost": "{2}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Cat Soldier",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Cat",
+        "Soldier"
+      ],
+      "oracleText": "Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -22123,6 +22221,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "bf39039e4a3ba66cac19625b2476cf14301c22aff39132363b9d6bc754924e7d": {
+      "oracleId": "8a7d68ae-ac43-46a6-9dc8-d6b07cc0333c",
+      "scryfallId": "86317339-5a39-41eb-8aee-5ea926da8cd4",
+      "name": "Reki, the History of Kamigawa",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Human Shaman",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Shaman"
+      ],
+      "oracleText": "Whenever you cast a legendary spell, draw a card.",
+      "power": "1",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "bf7016907d2dd85f89b718bc7cb81fa45db2423f52bfee50eff788eab5d3ac34": {
       "oracleId": "437cfd16-94bc-43ba-afd8-e9e9d028a4ca",
       "scryfallId": "71a98efb-9b0a-496b-ac21-8d70527ea544",
@@ -28898,6 +29029,43 @@
       "defense": null,
       "keywords": [],
       "layout": "class",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f82b84607d75358ac32a072ce37fe9c8c6ccd7d7614208ed64376c394b57f1ca": {
+      "oracleId": "756042c5-e444-45d7-8dc6-ae7c83c98438",
+      "scryfallId": "a9ec900f-1e31-4440-a75a-20b256734d5b",
+      "name": "Ghalta and Mavren",
+      "manaCost": "{3}{G}{G}{W}{W}",
+      "cmc": 7,
+      "colors": [
+        "G",
+        "W"
+      ],
+      "colorIdentity": [
+        "G",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Dinosaur Vampire",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dinosaur",
+        "Vampire"
+      ],
+      "oracleText": "Trample\nWhenever you attack, choose one —\n• Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures.\n• Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.",
+      "power": "12",
+      "toughness": "12",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
     },

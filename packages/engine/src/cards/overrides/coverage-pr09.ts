@@ -240,9 +240,7 @@ export function registerCoveragePr09Overrides(): void {
   replaceCard(
     '994bc16d-fdc6-475c-96df-beeb4d5aa03e',
     'Mystic Forge',
-    [
-      'unrecognized rules text: "{T}, Pay 1 life: Exile the top card of your library."',
-    ],
+    ['unrecognized rules text: "{T}, Pay 1 life: Exile the top card of your library."'],
     {
       ruleStatics: [
         { kind: 'lookTopLibrary' },

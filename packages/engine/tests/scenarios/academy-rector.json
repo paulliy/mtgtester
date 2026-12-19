@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "card": "Academy Rector",
+  "supportCards": [
+    {
+      "name": "Scenario Snuff",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "academy-rector-exile-and-search",
+      "title": "Academy Rector: when it dies, you may exile it, and if you do, put an enchantment card from your library onto the battlefield",
+      "clauses": [1],
+      "instructions": [
+        "Cast Academy Rector, then destroy it with Scenario Snuff. Accept its trigger and find Scenario Charm."
+      ],
+      "expectedOutcome": "Academy Rector is exiled and Scenario Charm is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Academy Rector", "Scenario Snuff"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Swamp"],
+          "libraryTop": ["Scenario Bear", "Scenario Charm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Academy Rector/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Snuff/",
+          "targets": ["Academy Rector"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "prompt": "/search/i",
+          "choose": "Scenario Charm"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Academy Rector"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Academy Rector"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy-rector-decline",
+      "title": "Academy Rector: declining keeps it in the graveyard and searches nothing",
+      "clauses": [1],
+      "instructions": [
+        "Cast Academy Rector, then destroy it with Scenario Snuff. Decline its trigger."
+      ],
+      "expectedOutcome": "Academy Rector stays in your graveyard and Scenario Charm stays in your library.",
+      "seats": {
+        "P1": {
+          "hand": ["Academy Rector", "Scenario Snuff"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Swamp"],
+          "libraryTop": ["Scenario Bear", "Scenario Charm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Academy Rector/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Snuff/",
+          "targets": ["Academy Rector"]
+        },
+        {
+          "player": "P1",
+          "choose": "No"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Academy Rector"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Charm"]
+          }
+        }
+      ]
+    }
+  ]
+}

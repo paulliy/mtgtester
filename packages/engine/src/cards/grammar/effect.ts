@@ -429,7 +429,9 @@ export function parseCreateTokenSentence(
   // never declared as attackers, so no attack triggers; their controller chooses what each
   // attacks). Read as the plain sentence, then moved onto `createTokenAttacking`.
   {
-    const suffix = s.match(/^(create .+? tokens?(?: with .+?)?) that(?:'s| is| are) tapped and attacking$/);
+    const suffix = s.match(
+      /^(create .+? tokens?(?: with .+?)?) that(?:'s| is| are) tapped and attacking$/,
+    );
     const prefix = s.match(/^create (a|an|two|three|four|five|\d+|x) tapped and attacking (.+)$/);
     const plain =
       suffix !== null
@@ -1584,7 +1586,9 @@ export function parseExileDepartedSelfIfYouDoBlock(
   if (!dies) return null;
   const sentence = m[1] as string;
   // "it" after the exile would name the exiled card, which the follow-up can't bind.
-  if (/\b(?:it|its)\b/.test(sentence)) return null;
+  // A library search's own "put it" names the found card, which the search binds.
+  const searchesOwnCard = /^search your library for [^,]+, put it /.test(sentence);
+  if (!searchesOwnCard && /\b(?:it|its)\b/.test(sentence)) return null;
   const parsed = parseEffectSentence(sentence, alloc, card, opts);
   if (parsed === null) return null;
   const then: Effect[] = [];

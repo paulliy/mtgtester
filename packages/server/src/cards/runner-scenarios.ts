@@ -97,6 +97,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'academy-rector.json',
+    file: scenarioFile(
+      'academy-rector.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/academy-rector.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'accursed-marauder.json',
     file: scenarioFile(
       'accursed-marauder.json',
@@ -1912,6 +1922,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hero-of-precinct-one.json',
+    file: scenarioFile(
+      'hero-of-precinct-one.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/hero-of-precinct-one.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hidden-stockpile.json',
     file: scenarioFile(
       'hidden-stockpile.json',
@@ -2222,6 +2245,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'languish.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/languish.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'leonin-warleader.json',
+    file: scenarioFile(
+      'leonin-warleader.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/leonin-warleader.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

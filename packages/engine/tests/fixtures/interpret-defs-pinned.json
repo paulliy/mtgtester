@@ -42044,7 +42044,7 @@
     "toughness": 12,
     "triggers": [
       {
-        "description": "Whenever you attack, choose a token mode",
+        "description": "Whenever you attack, choose one —\n• Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures.\n• Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.",
         "effects": [],
         "kind": "triggered",
         "modes": {
@@ -42052,7 +42052,7 @@
           "minChoices": 1,
           "options": [
             {
-              "description": "Create a tapped and attacking X/X Dinosaur with trample",
+              "description": "create a tapped and attacking x/x green dinosaur creature token with trample, where x is the greatest power among other attacking creatures",
               "effects": [
                 {
                   "count": {
@@ -42067,15 +42067,20 @@
                       "kind": "allOf",
                       "of": [
                         {
-                          "kind": "type",
-                          "value": "Creature"
-                        },
-                        {
                           "kind": "other"
                         },
                         {
-                          "kind": "combatRole",
-                          "role": "attacking"
+                          "kind": "allOf",
+                          "of": [
+                            {
+                              "kind": "combatRole",
+                              "role": "attacking"
+                            },
+                            {
+                              "kind": "type",
+                              "value": "Creature"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -42088,12 +42093,60 @@
                       "trample"
                     ],
                     "name": "Dinosaur",
-                    "power": 0,
+                    "power": {
+                      "kind": "greatestPowerAmong",
+                      "scope": "all",
+                      "selector": {
+                        "kind": "allOf",
+                        "of": [
+                          {
+                            "kind": "other"
+                          },
+                          {
+                            "kind": "allOf",
+                            "of": [
+                              {
+                                "kind": "combatRole",
+                                "role": "attacking"
+                              },
+                              {
+                                "kind": "type",
+                                "value": "Creature"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
                     "subtypes": [
                       "Dinosaur"
                     ],
-                    "toughness": 0,
-                    "typeLine": "Creature — Dinosaur",
+                    "toughness": {
+                      "kind": "greatestPowerAmong",
+                      "scope": "all",
+                      "selector": {
+                        "kind": "allOf",
+                        "of": [
+                          {
+                            "kind": "other"
+                          },
+                          {
+                            "kind": "allOf",
+                            "of": [
+                              {
+                                "kind": "combatRole",
+                                "role": "attacking"
+                              },
+                              {
+                                "kind": "type",
+                                "value": "Creature"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "typeLine": "Token Creature — Dinosaur",
                     "types": [
                       "Creature"
                     ]
@@ -42105,24 +42158,30 @@
                       "kind": "allOf",
                       "of": [
                         {
-                          "kind": "type",
-                          "value": "Creature"
-                        },
-                        {
                           "kind": "other"
                         },
                         {
-                          "kind": "combatRole",
-                          "role": "attacking"
+                          "kind": "allOf",
+                          "of": [
+                            {
+                              "kind": "combatRole",
+                              "role": "attacking"
+                            },
+                            {
+                              "kind": "type",
+                              "value": "Creature"
+                            }
+                          ]
                         }
                       ]
                     }
                   }
                 }
-              ]
+              ],
+              "targetSlots": []
             },
             {
-              "description": "Create a Vampire for each other attacking creature",
+              "description": "create x 1/1 white vampire creature tokens with lifelink, where x is the number of other attacking creatures",
               "effects": [
                 {
                   "count": {
@@ -42132,15 +42191,20 @@
                       "kind": "allOf",
                       "of": [
                         {
-                          "kind": "type",
-                          "value": "Creature"
-                        },
-                        {
                           "kind": "other"
                         },
                         {
-                          "kind": "combatRole",
-                          "role": "attacking"
+                          "kind": "allOf",
+                          "of": [
+                            {
+                              "kind": "combatRole",
+                              "role": "attacking"
+                            },
+                            {
+                              "kind": "type",
+                              "value": "Creature"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -42165,10 +42229,12 @@
                     ]
                   }
                 }
-              ]
+              ],
+              "targetSlots": []
             }
           ]
         },
+        "optional": false,
         "targets": [],
         "trigger": {
           "aggregate": true,

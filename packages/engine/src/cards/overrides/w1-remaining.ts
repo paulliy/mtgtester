@@ -1,10 +1,6 @@
 import { ofType } from '../selector';
-import {
-  CONTRACT_AURA,
-  WARRIOR_1_1_RED,
-} from '../tokens';
+import { CONTRACT_AURA, WARRIOR_1_1_RED } from '../tokens';
 import { defineCard } from './index';
-
 
 export function registerW1RemainingOverrides(): void {
   defineCard(
