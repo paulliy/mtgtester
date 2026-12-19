@@ -178,13 +178,13 @@ describe('what the judge is shown', () => {
   it('carries the reminder text that says what a token on the line under test does', async () => {
     // Chunk 006: two judges in a row passed a Voldaren Estate patch whose Blood token had no
     // ability, because the line under test was only "Create a Blood token". (Voldaren Estate
-    // and Exsanguinator Cavalry now model without a patch; Ceremonial Knife's Blood line still
-    // goes to a judge.)
+    // Exsanguinator Cavalry and Ceremonial Knife now model without a patch; Brass's Bounty's
+    // Treasure line still goes to a judge.)
     const { reminderTextFor, judgeSuffix } =
       await import('../../../../scripts/card-compiler/prompts');
-    const target = targetOf('Ceremonial Knife');
+    const target = targetOf("Brass's Bounty");
     expect(reminderTextFor(target)).toEqual([
-      'It\'s an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card."',
+      'It\'s an artifact with "{T}, Sacrifice this token: Add one mana of any color."',
     ]);
     expect(judgeSuffix(target, 'B')).toContain('Reminder text on those lines');
   });

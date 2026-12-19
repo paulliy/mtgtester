@@ -1020,6 +1020,12 @@ function* gainLifeForPlayers(
     const replaced = yield* replaceLifeGain(ctx, player, amount);
     if (replaced > 0) gains.push({ player, amount: replaced });
   }
+  // A gain is the turn's first when nothing was gained earlier this turn (Vanguard Seraph).
+  const first = new Set(
+    gains
+      .filter(({ player }) => (ctx.state.lifeGainedThisTurn[player.id] ?? 0) === 0)
+      .map(({ player }) => player.id),
+  );
   for (const { player, amount } of gains) {
     player.life += amount;
     ctx.state.lifeGainedThisTurn[player.id] =
@@ -1027,7 +1033,14 @@ function* gainLifeForPlayers(
   }
   for (const { player, amount } of gains) {
     emit(ctx, 'lifeGain', { player: player.id, amount, life: player.life });
-    queuePlayerTriggersForEvent(ctx, 'gainsLife', player.id, amount);
+    queuePlayerTriggersForEvent(
+      ctx,
+      'gainsLife',
+      player.id,
+      amount,
+      undefined,
+      first.has(player.id),
+    );
   }
 }
 

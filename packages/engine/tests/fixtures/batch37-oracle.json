@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "d6c44ee1654a70bfc6978b1386c19f7ff462ade38045444da64ac908922d8f8e",
+      "card": {
+        "oracleId": "aceac269-5100-428a-a4a3-bac57031e30b",
+        "scryfallId": "abe5cc84-db39-4f64-b877-599880a8729a",
+        "name": "Guild Artisan",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens.\" (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "92a3cd274191fd98010d61969fbe104315fd41bc3ad9cc4abb941490b275a553",
+      "card": {
+        "oracleId": "b2142d8b-ea53-443e-bd60-9e70d9da9bd7",
+        "scryfallId": "f50448e9-afe4-4d4e-b027-bbb855f17aeb",
+        "name": "Agent of the Shadow Thieves",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "16ed789059a18d7fa6b4f1efef0e4acb259e60a0d7f73a36c28d1ff7b3186463",
+      "card": {
+        "oracleId": "71248bf6-a6a2-440e-9313-a7abce05a84b",
+        "scryfallId": "704f8ab7-63fd-4963-bacd-0076fffb34a1",
+        "name": "Sword Coast Sailor",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96cc8bfb6ef1c43deb52610efa609250030652c39933a1314f9c0ef5a480cd38",
+      "card": {
+        "oracleId": "6bbf1410-800d-4d05-93d2-ba3c1656728e",
+        "scryfallId": "3f4f074e-914e-4924-8b5e-b80b247bc341",
+        "name": "Veteran Soldier",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, for each opponent, create a 1/1 white Soldier creature token that's tapped and attacking that opponent.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e1d5a4d6d3079249aad978e3fbd87c12e04c0d631dc7d258dc189f64dd00cc7d",
+      "card": {
+        "oracleId": "52f1b5a4-62ff-44de-80da-503d4e52d312",
+        "scryfallId": "526fe356-bff1-4211-9e88-bf913ac76b1d",
+        "name": "Cat Collector",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Citizen",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Citizen"
+        ],
+        "oracleText": "When this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you gain life for the first time during each of your turns, create a 1/1 white Cat creature token.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1684306ecb50d4f12f252a4c1493a902053b64b3ef29f48da9f4314dc1de423c",
+      "card": {
+        "oracleId": "3250466f-82a4-45e1-9722-ff247ddf8c15",
+        "scryfallId": "4329c861-fc16-4a96-9c03-25af6ac2adc8",
+        "name": "Vanguard Seraph",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel",
+          "Warrior"
+        ],
+        "oracleText": "Flying\nWhenever you gain life for the first time each turn, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "efc0c2b08dbb3f22d85e2caa34b3f0bdefbf2836bb8e790a1ffbd84889a96ff1",
+      "card": {
+        "oracleId": "2f7b46c1-3d82-4fd9-9882-589315cab47b",
+        "scryfallId": "5aeae6fb-3834-4891-924e-3d1fb3e19e09",
+        "name": "Candlestick",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact — Clue Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Clue",
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+1 and has \"Whenever this creature attacks, surveil 2.\" (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\n{2}, Sacrifice this Equipment: Draw a card.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d7c7ff4716e3a180b30d69a14b4e5dbffdf87cf3e2e49c5501e3c37a8e6fd09c",
+      "card": {
+        "oracleId": "db221948-fcb9-4ef9-ae69-70266235dd04",
+        "scryfallId": "9ccb4b1e-ef8f-4c5f-8b5b-6148455442f7",
+        "name": "Ceremonial Knife",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+0 and has \"Whenever this creature deals combat damage, create a Blood token.\" (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e88f5f5a7df9756dba74278fa293a91397bca7641b416ad12ac2b25d84d6220b",
+      "card": {
+        "oracleId": "f1c4269a-1d99-4f3b-8107-a005df3468d5",
+        "scryfallId": "4ce8022a-40f7-4f9d-8d2f-057e21798114",
+        "name": "Sigiled Sword of Valeron",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +2/+0, has vigilance, and is a Knight in addition to its other types.\nWhenever equipped creature attacks, create a 2/2 white Knight creature token with vigilance that's attacking.\nEquip {3}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8fd81f036454ced471228ecbd1a6a9ae655c24c02a41dec2bafdef0e4a2ad51b",
+      "card": {
+        "oracleId": "24d22bcb-8a77-4c47-a508-6f4bc093c1d0",
+        "scryfallId": "871279e6-9a59-470e-8acc-fd5fe4fda5b3",
+        "name": "Parhelion II",
+        "manaCost": "{6}{W}{W}",
+        "cmc": 8,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flying, first strike, vigilance\nWhenever Parhelion II attacks, create two 4/4 white Angel creature tokens with flying and vigilance that are attacking.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance",
+          "First strike",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

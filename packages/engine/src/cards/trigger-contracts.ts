@@ -184,6 +184,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'withOtherAttackers',
           'alone',
           'firstAttackThisTurn',
+          'attacksPlayer',
           'counter',
           'chapter',
           'byYou',
@@ -200,7 +201,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                 'player',
                 ...(head['when'] === 'playerDealtDamage' ? ['sourceController', 'noncombat'] : []),
                 ...(head['when'] === 'activatesAbility' ? ['lifePaid'] : []),
-                ...(head['when'] === 'losesLife' ? ['firstTimeEachTurn'] : []),
+                ...(head['when'] === 'losesLife' || head['when'] === 'gainsLife'
+                  ? ['firstTimeEachTurn']
+                  : []),
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
                 ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
               ]),
@@ -257,6 +260,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.targetedBy`,
         message: 'a targeting-source restriction requires a becomesTargeted event',
+      });
+    if (
+      head['attacksPlayer'] !== undefined &&
+      (head['attacksPlayer'] !== true || head['when'] !== 'attacks')
+    )
+      issues.push({
+        path: `${path}.attacksPlayer`,
+        message: 'an attacks-a-player restriction requires an attacks event',
       });
     if (
       head['firstAttackThisTurn'] !== undefined &&

@@ -462,6 +462,18 @@ function parseTokenCopyWithExceptions(
   ];
 }
 
+/** An effect whose only object is the ability's own source ("put a counter on this creature"). */
+function actsOnlyOnSource(effect: Effect): boolean {
+  if (
+    (effect.op === 'putCountersEach' ||
+      effect.op === 'pumpEachUntilEot' ||
+      effect.op === 'grantKeywordEachUntilEot') &&
+    effect.selector.kind === 'self'
+  )
+    return true;
+  return false;
+}
+
 export function parseCreateTokenSentence(
   s: string,
   card: OracleCard,
@@ -470,9 +482,14 @@ export function parseCreateTokenSentence(
   // The copy form first: it shares the "create a token" prefix but nothing else.
   // Per-opponent attacking tokens (Adeline, Ainok Strike Leader, Endless Foot Assault).
   {
-    const attacking = s.match(
-      /^create (?:a|an) (.+?) token that(?:'s| is) tapped and attacking that player( or a planeswalker they control)?$/,
-    );
+    // "For each opponent, create … attacking that opponent" (Veteran Soldier) is the same.
+    const attacking =
+      s.match(
+        /^create (?:a|an) (.+?) token that(?:'s| is) tapped and attacking that player( or a planeswalker they control)?$/,
+      ) ??
+      s.match(
+        /^for each opponent, create (?:a|an) (.+?) token that(?:'s| is) tapped and attacking that (?:player|opponent)( or a planeswalker they control)?$/,
+      );
     if (attacking !== null) {
       const spec = parseTokenFace((attacking[1] as string) + ' token', card);
       if (spec !== null) {
@@ -492,8 +509,10 @@ export function parseCreateTokenSentence(
   // never declared as attackers, so no attack triggers; their controller chooses what each
   // attacks). Read as the plain sentence, then moved onto `createTokenAttacking`.
   {
+    // "…with vigilance that's attacking" (Sigiled Sword of Valeron, Parhelion II): attacking but
+    // not tapped.
     const suffix = s.match(
-      /^(create .+? tokens?(?: with .+?)?) that(?:'s| is| are) tapped and attacking$/,
+      /^(create .+? tokens?(?: with .+?)?) that(?:'s| is| are) (tapped and )?attacking$/,
     );
     const prefix = s.match(/^create (a|an|two|three|four|five|\d+|x) tapped and attacking (.+)$/);
     const plain =
@@ -514,6 +533,7 @@ export function parseCreateTokenSentence(
           op: 'createTokenAttacking',
           spec: only.spec,
           count: only.count,
+          ...(suffix !== null && suffix[2] === undefined ? { untapped: true as const } : {}),
           ...(dynamic(power) ? { powerOverride: power } : {}),
           ...(dynamic(toughness) ? { toughnessOverride: toughness } : {}),
         },
@@ -3179,6 +3199,11 @@ function parseEffectSentenceUntraced(
   ) {
     return [{ op: 'becomeArtifactCreature' }];
   }
+  // "This creature can't be blocked this turn" from its own ability (Sword Coast Sailor).
+  if (/^(?:~|this creature) can't be blocked this turn$/.test(s)) {
+    if (card.types.includes('Instant') || card.types.includes('Sorcery')) return null;
+    return [{ op: 'cantBeBlockedUntilEot', target: 'source' }];
+  }
   if (s === "target creature can't be blocked this turn") {
     return [{ op: 'cantBeBlockedUntilEot', target: alloc('creature') }];
   }
@@ -4782,6 +4807,16 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // One departing object per firing, so not for an aggregate head.
     condition = { kind: 'triggerObjectMatches', selector: { kind: 'hasAnyCounter' } };
     body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === 'no opponent has more life than that player' &&
+    heads.every((head) => head.when === 'attacks' && head.attacksPlayer === true)
+  ) {
+    // "Whenever this creature attacks a player, if no opponent has more life than that player"
+    // (Guild Artisan): the attacked player, against every opponent, checked as it triggers and
+    // as it resolves (CR 603.4).
+    condition = { kind: 'attackedPlayerHasMostLifeAmongOpponents' };
+    body = iff[2] as string;
   } else if (iff !== null && iff[1] === '~ has counters on it') {
     // "if ~ has counters on it" (The Ozolith): any kind of counter on the ability's own source,
     // checked as it triggers and again as it resolves (CR 603.4).
@@ -5150,7 +5185,14 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
           ? opts
           : {
               ...opts,
-              selfSubject: false,
+              // "Put a +1/+1 counter on this creature. It gains deathtouch …" (Agent of the
+              // Shadow Thieves): when every earlier sentence acted only on the source, a
+              // self-subject head's "it" is still the source.
+              selfSubject:
+                opts.selfSubject === true &&
+                /^it\b/i.test(sentence) &&
+                effects.length > 0 &&
+                effects.every(actsOnlyOnSource),
               ...(afterToken ? { triggerObject: false, afterToken: true } : {}),
               ...(effects.filter(
                 (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
@@ -5238,7 +5280,8 @@ export function parseEffectSentence(
   // `perPlayer` group every `…EachChosen` effect acts on. Validation refuses it outside a
   // triggered ability, the only place it is expanded.
   const perOpponent = lower.match(/^for each opponent, (.+)$/);
-  if (perOpponent !== null) {
+  // "For each opponent, create … attacking that opponent" is a token creation, read below.
+  if (perOpponent !== null && !/^create /.test(perOpponent[1] as string)) {
     const opts = args[3];
     const body = perOpponent[1] as string;
     const allocCount = opts?.allocCount;

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Cat Collector",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 2 life."
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cat-collector-first-gain-only",
+      "title": "Cat Collector: only the first life gain of your turn makes a Cat",
+      "clauses": [2],
+      "instructions": [
+        "On your turn, cast Scenario Salve, then Scenario Balm (each: you gain 2 life)."
+      ],
+      "expectedOutcome": "The first gain (42) creates a 1/1 Cat; the second (44) is not the turn's first, so no second Cat.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve", "Scenario Balm"],
+          "battlefield": ["Cat Collector", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "Cat",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "cat-collector-not-on-opponents-turn",
+      "title": "Cat Collector: a gain on an opponent's turn makes no Cat",
+      "clauses": [2],
+      "instructions": ["On P2's turn, cast Scenario Salve."],
+      "expectedOutcome": "You gain 2 life (42), but it isn't your turn, so no Cat is created.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Cat Collector", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

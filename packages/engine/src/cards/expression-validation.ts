@@ -316,6 +316,7 @@ const conditionShapes = {
   yourTurn: {},
   attackingPlayerHasMoreLife: {},
   attackingPlayerHasMoreLifeThanYou: {},
+  attackedPlayerHasMostLifeAmongOpponents: {},
   defendingOpponentHasMoreLifeThanAnother: {},
   triggerObjectAttackingOpponent: {},
   attackGroupAttackingYou: {
