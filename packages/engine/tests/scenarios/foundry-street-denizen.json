@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Foundry Street Denizen",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "foundry-street-denizen-red-creature-enters",
+      "title": "Foundry Street Denizen: another red creature entering pumps it",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Ogre (red)."],
+      "expectedOutcome": "Foundry Street Denizen is 2/1 until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ogre"],
+          "battlefield": ["Foundry Street Denizen", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Foundry Street Denizen",
+            "power": 2,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundry-street-denizen-green-creature-no-pump",
+      "title": "Foundry Street Denizen: a green creature entering does nothing",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear (green)."],
+      "expectedOutcome": "Foundry Street Denizen stays 1/1.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Foundry Street Denizen", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Foundry Street Denizen",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

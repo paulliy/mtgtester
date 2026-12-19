@@ -97,6 +97,7 @@
     "Blasphemous Edict": "6994bb591cb20faee9759d2070892083e2cea7b20e36ece110b5cc740790b4d3",
     "Blaze": "d2ffd25175a082515bc6cb373663c4566c8982099637b5090063646b3097c0bb",
     "Blightsteel Colossus": "6a043a363bbd8cea3edc186fe51228adba47bc18785899af04a2f2f5d344104b",
+    "Blood Seeker": "bb2f08e47165fc508f73d49f6e8afeb48a5014d7e66123765f8f431443e63bd9",
     "Bloodsoaked Champion": "9b720f574ba6b7753945f01e9fe8e62c874f663fe930c5433edc34b0747039b7",
     "Bloomvine Regent // Claim Territory": "923a1d4e57487e65b17e92d1cfa6fdbf5afbd6b3d0f858826bd94ced7b8b6372",
     "Blur of Blades": "ea522ddfaffffbcb02069421f8a25bba4867265aa0281ac0b9b4bfcb76e80dc7",
@@ -276,6 +277,7 @@
     "Everflowing Chalice": "a88d17445c5b3fd89a962f39b17d9370ae0a9f0173ebeeab4d3fcac59f610bb1",
     "Explore": "a0dd60a0a8645d5608fe54d10928eff5a3c3758a7180fbb2854067117417c621",
     "Expressive Iteration": "d5590037b1223c19eec19f928c0f1efdf6cb50bc5d802cd17cfd3c9666b60980",
+    "Exsanguinator Cavalry": "cd004e9f2d0b6f29a3ec1b2fb63baf679fa5ec9e562933a9346184de0f213418",
     "Fabled Passage": "fd064f3f1c8289f7cd3a05433a31b03a8676ba4ce9035cd6706bd37087c9a7ef",
     "Fae of Wishes // Granted": "2d36f7f1294bfa2620150fc4c5cf95701879be7dfb3d719380a56fdc7b9c1e23",
     "Faeburrow Elder": "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54",
@@ -318,6 +320,7 @@
     "Forum Filibuster": "0ba03edb28796d0bf9c9db05a772b35e3a219d24ff8a81648d9a440a2fd35cb2",
     "Forum of Amity": "b49800b6e3d748f53ad05c73cbf239e4c57e16fac1e8288c5fdf8d1f36b384ee",
     "Foulmire Knight // Profane Insight": "6147ece0c740e8e6f6b52e7a7fc85e9010317a91cca56c6c02c91290cb99d0e4",
+    "Foundry Street Denizen": "408781ea4ef46bf7080fcd21679a691b224957334ea5b3ddbcc84764eaa86240",
     "Four Knocks": "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61",
     "Franklin Richards, Ascendant": "8185139048a7134b9e67a9e4740af3c37acafac1d1994a388e1cad0d464f6d0c",
     "Frenzied Baloth": "57d7e4d480c5d36e0b9c8b1a9bd41978ce73cd9ab87e8f2bed1e5b65668e5ab8",
@@ -442,6 +445,7 @@
     "Karoo": "22593429632dba59967868fcc8db5c32be9d09e320a111a44e91037e3641730f",
     "Karvanista, Loyal Lupari // Lupari Shield": "99ac8436b415aba82ddb34f89b2f6f3422cca4c1db4005d6726481dc91af5eb2",
     "Kazuul, Tyrant of the Cliffs": "5abee12570a0c0eb3f59f49417651ea5416ef70a985d592cf714d5457c008c0c",
+    "Kederekt Parasite": "c01b642314e8047561b0cccd57e93be4b8bf24e4e7be405ceaf94c94ead97c0b",
     "Keen Duelist": "627aac8300f02188c46ce9ace0f40bff9e43f22c526c632c06b0ce9cbd6f1856",
     "Keep Safe": "257bce63531830993d8d65dc5ea405c889c6f086a741f6ec0ae6f63d2c465da1",
     "Keeper of Secrets": "4ef53442c20bda37718ff851155d979ab82ef135f39dc7da1f7076c9a88bdc5a",
@@ -622,6 +626,7 @@
     "Quickling": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
     "Rabble Rousing": "1f38ae0c31db3230f52fa616257d866895a1e898fa8d214fdbaa722b674b3872",
     "Rabid Bite": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
+    "Raffine, Scheming Seer": "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
     "Raid Bombardment": "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d",
@@ -8702,6 +8707,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "408781ea4ef46bf7080fcd21679a691b224957334ea5b3ddbcc84764eaa86240": {
+      "oracleId": "e8148616-9f0b-4d4e-8d6d-18251a84e5e8",
+      "scryfallId": "a328c8d8-a404-43b5-8c79-2e79d639fb40",
+      "name": "Foundry Street Denizen",
+      "manaCost": "{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Goblin Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin",
+        "Warrior"
+      ],
+      "oracleText": "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4149988023167dc979f17457a84b42f8b357c111b9df094f8239783b568823db": {
       "oracleId": "a98cc4d0-a322-4142-aee0-83f39b137616",
       "scryfallId": "f9a9e74f-8090-4314-9361-97777fb7b63a",
@@ -11829,6 +11865,47 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32": {
+      "oracleId": "9307f7e9-bcd9-41f9-88f8-0fb9700a6b12",
+      "scryfallId": "716a44b4-f6b0-4f14-a270-6442aed3251f",
+      "name": "Raffine, Scheming Seer",
+      "manaCost": "{W}{U}{B}",
+      "cmc": 3,
+      "colors": [
+        "B",
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Sphinx Demon",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Sphinx",
+        "Demon"
+      ],
+      "oracleText": "Flying, ward {1}\nWhenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)",
+      "power": "1",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Ward",
+        "Connive"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -22039,6 +22116,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "bb2f08e47165fc508f73d49f6e8afeb48a5014d7e66123765f8f431443e63bd9": {
+      "oracleId": "41087db6-34c4-4e2b-9f54-5e4488ca9c0b",
+      "scryfallId": "fe88cbee-5f6c-47e0-8a84-192c4c2ca984",
+      "name": "Blood Seeker",
+      "manaCost": "{1}{B}",
+      "cmc": 2,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Vampire Shaman",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Vampire",
+        "Shaman"
+      ],
+      "oracleText": "Whenever a creature an opponent controls enters, you may have that player lose 1 life.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "bb67484b1c635c08119bad3d72b27e36e22d05f70054a26f5adfcb28911a533a": {
       "oracleId": "f6e160c1-b29f-4f3d-ab55-43ffe3ab4acf",
       "scryfallId": "85b6ec91-0ecc-431c-bf85-220c615e0a80",
@@ -22676,6 +22784,36 @@
       "keywords": [
         "Addendum"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c01b642314e8047561b0cccd57e93be4b8bf24e4e7be405ceaf94c94ead97c0b": {
+      "oracleId": "fc7b46af-6c07-455a-99c7-f1bccaa2a5f4",
+      "scryfallId": "bc5da9e8-c070-4cf4-a21b-24ff2178d751",
+      "name": "Kederekt Parasite",
+      "manaCost": "{B}",
+      "cmc": 1,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Horror",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Horror"
+      ],
+      "oracleText": "Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -24286,6 +24424,40 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "cd004e9f2d0b6f29a3ec1b2fb63baf679fa5ec9e562933a9346184de0f213418": {
+      "oracleId": "a867be6f-46ce-4a12-a827-9429bd94243f",
+      "scryfallId": "efbd35cd-8f5c-4698-b4e2-f6b1f61cd653",
+      "name": "Exsanguinator Cavalry",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Vampire Knight",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Vampire",
+        "Knight"
+      ],
+      "oracleText": "Menace, lifelink\nWhenever a Knight you control deals combat damage to a player, put a +1/+1 counter on that creature and create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Lifelink",
+        "Menace"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

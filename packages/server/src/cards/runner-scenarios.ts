@@ -554,6 +554,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'blood-seeker.json',
+    file: scenarioFile(
+      'blood-seeker.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/blood-seeker.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'bloodsoaked-champion.json',
     file: scenarioFile(
       'bloodsoaked-champion.json',
@@ -1475,6 +1485,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'exsanguinator-cavalry.json',
+    file: scenarioFile(
+      'exsanguinator-cavalry.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/exsanguinator-cavalry.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'faerie-mastermind.json',
     file: scenarioFile(
       'faerie-mastermind.json',
@@ -1616,6 +1639,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/forced-adaptation.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'foundry-street-denizen.json',
+    file: scenarioFile(
+      'foundry-street-denizen.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/foundry-street-denizen.json',
           import.meta.url,
         ),
         'utf8',
@@ -2196,6 +2232,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'karoo.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/karoo.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'kederekt-parasite.json',
+    file: scenarioFile(
+      'kederekt-parasite.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kederekt-parasite.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3144,6 +3193,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'rabid-bite.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/rabid-bite.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'raffine-scheming-seer.json',
+    file: scenarioFile(
+      'raffine-scheming-seer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/raffine-scheming-seer.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

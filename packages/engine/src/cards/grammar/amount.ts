@@ -63,6 +63,14 @@ function parseDynamicCountValueUntraced(
   // an earlier instruction of the same resolution actually dealt. Validation refuses it without
   // one (`damageDealtThisWay` scope).
   if (text === 'the damage dealt this way') return { kind: 'damageDealtThisWay' };
+  // "the number of creatures that died this turn" (Spymaster's Vault): the state-level tally of
+  // creatures put into a graveyard from the battlefield this turn, whoever controlled them
+  // (CR 700.4).
+  if (
+    text === 'the number of creatures that died this turn' ||
+    text === 'creature that died this turn'
+  )
+    return { kind: 'creaturesDiedThisTurn' };
   const totalPower = text.match(/^the total power of (.+)$/);
   if (totalPower !== null) {
     const selector = parseSubject(totalPower[1] as string, card);

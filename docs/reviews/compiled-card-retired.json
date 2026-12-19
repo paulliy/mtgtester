@@ -135,6 +135,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: its Eldrazi Spawn token has no Spawn subtype."
     },
     {
+      "name": "Ayara, First of Locthwain",
+      "oracleId": "388168b3-ec68-4af2-b88c-6a5ec88c15f6",
+      "patchSha256": "118478cc6bb215c974bf0c4f78849e36e0eb4f1aa0fdde039c35fcaa0589bf42",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
+    },
+    {
       "name": "Ayara's Oathsworn",
       "oracleId": "ff3936bb-3281-4260-84de-1f65dbfbe993",
       "patchSha256": "60bad2e38e35da2672c50a025f1250afcfb85f7448027c76161fdd1573374327",
@@ -457,6 +464,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: multi-card blink is sequential, not simultaneous (exile together, return together)."
     },
     {
+      "name": "Distant Melody",
+      "oracleId": "ac6c5852-71c7-4f19-8c87-ccb345052862",
+      "patchSha256": "8e7a7fb2454a1c17afc564e366bb3a39112b695ef4347d5b9969711981f9cf6c",
+      "batch": "api-01",
+      "reason": "The interpreter now reads singular color/supertype permanent subjects (batch 33)."
+    },
+    {
       "name": "Dizzy Spell",
       "oracleId": "7de04284-dcaa-4b63-a734-fcfe2698f83c",
       "patchSha256": "b127b254fa4c572f0e200d8dfadd4cc4c70ea83194546d78ead6772aa7247edd",
@@ -737,6 +751,20 @@
       "reason": "Owner review on PR #72, 2026-11-17: its rider applies even when it fails to become a copy."
     },
     {
+      "name": "Gold-Forged Thopteryx",
+      "oracleId": "c27e2d6f-498c-42d8-aa1a-ac6402bf3f9a",
+      "patchSha256": "cf213541505601c085e931caf4c18d1dead89296fcc40f0a09a386c9aa460a57",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads singular color/supertype permanent subjects (batch 33)."
+    },
+    {
+      "name": "Good-Fortune Unicorn",
+      "oracleId": "1e0cdff3-3ec5-41fc-8053-f072bae156b3",
+      "patchSha256": "14e0df539d3893e39b7740ef5ac1b01ce97412dea4cc53450b0f434f1f09f43b",
+      "batch": "chunk-004",
+      "reason": "The interpreter now reads counters on \"that creature\" as the trigger's object (batch 33)."
+    },
+    {
       "name": "Gothmog, Morgul Lieutenant",
       "oracleId": "f3817f63-7bde-46c5-93cb-b4756f5f821e",
       "patchSha256": "8181c5dc22881f836ce8c96cdf5d367baa20cca3dc4c21e7e1a8abfe7c295e00",
@@ -933,6 +961,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Ivy Lane Denizen",
+      "oracleId": "a5da5ad6-4ed2-4041-a983-76a8c87fa109",
+      "patchSha256": "89d8c8ff75a03d16b2fb1d4b3b7018d33011aae5898f59f4def2f53699529fb9",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
+    },
+    {
       "name": "Jirina, Dauntless General",
       "oracleId": "fda76032-7e6f-416f-8874-2a0642837522",
       "patchSha256": "d548e68e8b3c42eb30248a68de95a2b4fb5da8f3d451b7f4e4e48992917b901b",
@@ -1043,6 +1078,13 @@
       "patchSha256": "bd63817b61e6c72c34079780dd8eca43d4527e1b3ef9578a16e6cbc783786dca",
       "batch": "chunk-009",
       "reason": "Owner review on PR #72, 2026-11-17: the reward follows even when the counter removal fails (source destroyed in response)."
+    },
+    {
+      "name": "Linden, the Steadfast Queen",
+      "oracleId": "dbc56f3b-83b3-41c8-a8ae-d3774fe6ee01",
+      "patchSha256": "d738618d85d6f9a14503f87a215f1b2f45d3f00c3456a444e81e93c36d887efb",
+      "batch": "chunk-008",
+      "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
     },
     {
       "name": "Lodestone Myr",
@@ -1253,6 +1295,13 @@
       "patchSha256": "27873bab8372661066e9571603e7965372491e56a344ffe17baefe8b78138f11",
       "batch": "chunk-001",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Oakhame Adversary",
+      "oracleId": "3afe4852-d506-45d7-8a19-ddcbc3dd90d4",
+      "patchSha256": "6aa7003812be7354d37ef73026ee7d953fc55a228000c65eef5293376fb92c71",
+      "batch": "chunk-008",
+      "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
     },
     {
       "name": "Open the Armory",
@@ -1605,6 +1654,13 @@
       "reason": "The interpreter now reads the conditional static line (As long as <condition>, <static>)."
     },
     {
+      "name": "Serra Redeemer",
+      "oracleId": "39bb051f-1ca7-4d9b-b33b-7f559f816e3e",
+      "patchSha256": "79ab847445d5d3e15be596f18b4d3962fe0e2a147e615394fc992879a34b36ab",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads counters on \"that creature\" as the trigger's object (batch 33)."
+    },
+    {
       "name": "Sewer-veillance Cam",
       "oracleId": "25c83d45-581f-48ba-b6bb-feb66e8a65c7",
       "patchSha256": "87ee3dda8284ce0741253e7c496e1913e38ff26fb96e3b421539b2ec5208af2a",
@@ -1850,6 +1906,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: cardsInTargetHand does not handle eventPlayer, so the damage is always 0."
     },
     {
+      "name": "Sylvan Anthem",
+      "oracleId": "5ab5eefd-47bf-4cdf-bc29-b517e4f6adc0",
+      "patchSha256": "d568f9a903601a9d260bc734320285756ca4650f975fba931f852e6313a94033",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
+    },
+    {
       "name": "Tale of Katara and Toph",
       "oracleId": "7c376ea9-d50a-4cc3-ae40-7bac3a926f20",
       "patchSha256": "f31614c131aeb2662693a97ce62ef4fd2bf112c020f1e37ab4da0baea1c8b9b5",
@@ -2051,6 +2114,13 @@
       "patchSha256": "24ea1cbb4ff563867c872479b1cebb07564db06fa35a87e3619bdad3530f0b33",
       "batch": "chunk-007",
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
+      "name": "Wartime Protestors",
+      "oracleId": "6557813b-4ee7-4881-a37c-10c8ea097360",
+      "patchSha256": "8733fa67d44680050704938fffbebc9a23827bface312273f7fed7c3229cb7c4",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads counters on \"that creature\" as the trigger's object (batch 33)."
     },
     {
       "name": "Weaponcraft Enthusiast",

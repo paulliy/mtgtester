@@ -5055,16 +5055,34 @@ function* executeAbilityEffects(
         break;
       }
       case 'connive': {
-        // CR 701.50a: draw a card, then discard a card; a nonland discard puts a +1/+1 counter
-        // on the conniving permanent. CR 701.50c: if it has left the battlefield, its controller
-        // still draws and discards, and no counter is put on anything.
-        yield* drawCards(ctx, controller, 1);
-        const [discarded] = yield* discardCards(ctx, controller, 1);
-        if (discarded === undefined || !discarded.characteristicsKnown) break;
-        const def = getDefByOracleId(ctx, discarded.card.oracleId, discarded.card.name);
-        const conniver = sourcePermanent();
-        if (!def.types.includes('Land') && conniver !== undefined)
-          yield* addCounters(ctx, source, conniver, '+1/+1', 1);
+        // CR 701.50a/d: the conniving permanent's controller draws N, then discards N; each
+        // nonland card discarded puts a +1/+1 counter on it. CR 701.50b: if it has left the
+        // battlefield, the player who last controlled it still draws and discards, and no
+        // counter is put on anything. CR 701.50e: connive 0 does nothing.
+        const n = effect.count === undefined ? 1 : Math.max(0, amountOf(effect.count));
+        if (n === 0) break;
+        let conniver: EnginePermanent | undefined;
+        let connivingPlayer = controller;
+        if (effect.target === undefined) {
+          conniver = sourcePermanent();
+        } else {
+          const targetId = ref(effect.target);
+          if (targetId === null) break;
+          conniver = findPermanent(ctx, targetId);
+          if (conniver === undefined) break;
+          connivingPlayer =
+            ctx.state.players.find((p) => p.id === conniver?.controllerId) ?? controller;
+        }
+        yield* drawCards(ctx, connivingPlayer, n);
+        const discarded = yield* discardCards(ctx, connivingPlayer, n);
+        let nonland = 0;
+        for (const card of discarded) {
+          if (!card.characteristicsKnown) continue;
+          const def = getDefByOracleId(ctx, card.card.oracleId, card.card.name);
+          if (!def.types.includes('Land')) nonland++;
+        }
+        if (nonland > 0 && conniver !== undefined && findPermanent(ctx, conniver.id) !== undefined)
+          yield* addCounters(ctx, source, conniver, '+1/+1', nonland);
         break;
       }
       case 'putAnyFromHandOnBottomThenDraw':

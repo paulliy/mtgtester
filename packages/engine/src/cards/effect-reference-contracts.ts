@@ -485,7 +485,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   graveyardToHandEachChosen: { targetSlot: many(graveyard) },
   graveyardToLibraryEachChosen: { targetSlot: many(graveyard) },
   dealDamageToAttackedDefender: { source: optionalRef(permanent) },
-  connive: {},
+  connive: { target: optionalRef(permanent) },
   exileTopNPlayableUntilEot: {},
   noOp: {},
 } satisfies EffectContracts;

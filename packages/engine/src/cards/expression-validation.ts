@@ -836,7 +836,7 @@ const effectExpressions = {
   graveyardToHandEachChosen: {},
   graveyardToLibraryEachChosen: { position: oneOf('top', 'shuffle') },
   dealDamageToAttackedDefender: { amount: numberValue },
-  connive: {},
+  connive: { count: optional(numberValue) },
   exileTopNPlayableUntilEot: { count: numberValue },
   noOp: {},
 } satisfies { [O in Effect['op']]: ExpressionFields<Extract<Effect, { op: O }>> };

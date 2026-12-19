@@ -2598,6 +2598,26 @@ function parseEffectSentenceUntraced(
   }
   // "This creature connives" (Body Launderer, CR 701.50).
   if (s === '~ connives') return [{ op: 'connive' }];
+  // "~ connives X" / "Target creature you control connives [X]" (Spymaster's Vault, Raffine,
+  // Scorpion): CR 701.50e, X draws then X discards, a counter per nonland discard. X is bound by
+  // a surrounding "where X is …" (`parseAmountForm`); a bare X with nothing binding it refuses.
+  {
+    const m = s.match(/^(~|target .+?) connives(?: (x|\d+))?$/);
+    if (m !== null) {
+      const word = m[2];
+      let count: Value | undefined;
+      if (word === 'x') {
+        if (opts.xBound !== true) return null;
+        count = { kind: 'xValue' };
+      } else if (word !== undefined) count = { kind: 'const', n: Number(word) };
+      const subject = m[1] as string;
+      if (subject === '~') return [{ op: 'connive', ...(count ? { count } : {}) }];
+      const clause = parseTargetClause(subject.slice('target '.length));
+      if (clause === null || clause.kind !== 'creature') return null;
+      const target = alloc(clause.kind, clause.filter, clause.controller);
+      return [{ op: 'connive', target, ...(count ? { count } : {}) }];
+    }
+  }
   // "Return another target non-Rogue creature card with equal or lesser power from your
   // graveyard to the battlefield" (Body Launderer): the power bound is the source's, last-known
   // once it has died (CR 608.2h).
@@ -3938,12 +3958,18 @@ function parseEffectSentenceUntraced(
   // "put a +1/+1 counter on target creature" / "put two -1/-1 counters on ~"
   {
     const m = s.match(
-      /^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on (target creature|~|this creature|it)$/,
+      /^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on (target creature|~|this creature|it|that creature)$/,
     );
     if (m) {
       const count = counterCount(m[1] as string, opts, card);
       if (count === null) return null;
       const counter = m[2] as string;
+      // "that creature" (Knight of the Ebon Legion's kin): the trigger's own object, read only
+      // when no earlier sentence targeted a creature it could name instead.
+      if (m[3] === 'that creature') {
+        if (opts.triggerObject !== true || opts.lastTarget !== undefined) return null;
+        return [{ op: 'putCounters', target: 'triggerObject', counter, count }];
+      }
       // "it" names the trigger's object. Anywhere else it refers back to an earlier sentence's
       // object (Match the Odds: "Create a 1/1 … token. Put a +1/+1 counter on it …"), which a
       // fresh target slot would silently retarget.
@@ -4735,7 +4761,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = body
       .slice('you may have '.length)
       .replace(/^this (creature|artifact|enchantment|land|permanent)\b/, '~')
-      .replace(/^~ deal\b/, '~ deals');
+      .replace(/^~ deal\b/, '~ deals')
+      // "you may have that player lose 1 life" (Suture Priest): the player verb in its
+      // third-person form, the same instruction made optional (CR 603.5).
+      .replace(
+        /^(that player|target player|target opponent|each opponent) (lose|draw|discard|mill|gain|sacrifice|exile|reveal|scry|surveil)\b/,
+        '$1 $2s',
+      );
   } else if (optional) {
     body = body.slice('you may '.length);
     // "You may draw two cards. If you do, discard a card." (Mask of Memory): accepting the

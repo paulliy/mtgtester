@@ -107,7 +107,7 @@ import {
   selectorIsEventOnlyInLayer,
 } from './selector';
 import type { Value } from './value';
-import { constant } from './value';
+import { constant, manaAmountEvaluable } from './value';
 import {
   costReductionFor,
   mana,
@@ -1284,7 +1284,9 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
     const m = effectText.match(MANA_PER_PERMANENT_RE);
     if (m !== null) {
       const amount = parseDynamicCountValue('the number of ' + (m[2] as string), card);
-      if (amount !== null) {
+      // A count the mana ability can't evaluate without a resolving scope (cards in a
+      // graveyard, Crypt of Agadeem) stays unrecognized rather than invalid IR.
+      if (amount !== null && manaAmountEvaluable(amount)) {
         return { units: manaSymbols(m[1] as string).map((sym) => [sym]), amount };
       }
     }
@@ -1544,6 +1546,18 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     }
   }
   if (effects.length === 0) return null;
+  // An untargeted activated ability that adds mana is a mana ability (CR 605.1a). One whose count
+  // the mana-ability parser refused as unevaluable there (Crypt of Agadeem's cards in a
+  // graveyard) must not come back here as a stack ability: it stays unrecognized. A loyalty
+  // ability is never a mana ability.
+  if (
+    targets.length === 0 &&
+    !costs.some((c) => c.kind === 'loyalty') &&
+    effects.some(
+      (e) => e.op === 'addMana' && typeof e.amount === 'object' && !manaAmountEvaluable(e.amount),
+    )
+  )
+    return null;
 
   return {
     costs,

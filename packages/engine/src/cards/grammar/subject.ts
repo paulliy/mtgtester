@@ -359,7 +359,7 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
       parts.push(ofType(bareType));
     } else if (singularType !== undefined) {
       parts.push(ofType(singularType));
-    } else if (noun !== 'permanents') {
+    } else if (noun !== 'permanents' && !(noun === 'permanent' && parts.length > 0)) {
       // Either a bare tribe ("elves") or a tribe plus a card type ("elf creatures").
       const m = noun.match(
         /^(.+) (creature|creatures|artifact|artifacts|enchantment|enchantments|land|lands|planeswalker|planeswalkers)$/,
@@ -442,6 +442,15 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   if (noun.startsWith('nontoken ')) {
     parts.push(not(IS_TOKEN));
     noun = noun.slice('nontoken '.length);
+  }
+  // "another **black** creature you control" (Bastion of Remembrance's kin): one color word the
+  // subject has as the event happens (last-known for a leaving creature, CR 603.10a).
+  {
+    const m = noun.match(/^(white|blue|black|red|green) (.+)$/);
+    if (m !== null && COLOR_WORDS[m[1] as string] !== undefined) {
+      parts.push(ofColor(COLOR_WORDS[m[1] as string] as Color));
+      noun = m[2] as string;
+    }
   }
 
   // "…with power 4 or greater" is the outermost clause, so it comes off before the control
