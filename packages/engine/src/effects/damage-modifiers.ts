@@ -55,6 +55,11 @@ export type DamageModifier =
       prevents?: (amount: number) => number;
       /** Runs when this prevention is applied, with the amount it prevented (always above 0). */
       onPrevented?: (prevented: number) => void;
+      /**
+       * The additional effect that still happens when the damage can't be prevented (CR 615.12):
+       * a shield counter is still removed. Without it, the prevention does nothing then.
+       */
+      unpreventableEffect?: () => void;
       /** It has a follow-up (tokens, a reflection) that depends on the amount it prevents. */
       outcomeBearing: boolean;
     };
@@ -219,6 +224,9 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
       onPrevented: () => {
         removeShieldCounter(ctx, shielded, 'damage');
       },
+      unpreventableEffect: () => {
+        removeShieldCounter(ctx, shielded, 'damage');
+      },
     });
   }
 
@@ -363,6 +371,30 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   // A prevention whose amount is observable (a "whenever damage that would be dealt to you is
   // prevented" trigger will count it) is not interchangeable with another that prevents the same
   // damage, so the order between them matters.
+  // "Damage can't be prevented this turn" (Skullcrack): a prevention effect still applies but
+  // prevents nothing, and only its additional effects happen (CR 615.12): a shield counter is
+  // still removed. Replacement effects are unchanged.
+  if (
+    ctx.state.damageCantBePreventedTurn === ctx.state.turnNumber ||
+    (event.combat &&
+      modifiers.some((modifier) => modifier.kind === 'prevention') &&
+      gatherRuleStatics(ctx).some((entry) => entry.static.kind === 'combatDamageCantBePrevented'))
+  )
+    return modifiers.flatMap((modifier): DamageModifier[] => {
+      if (modifier.kind !== 'prevention') return [modifier];
+      if (modifier.unpreventableEffect === undefined) return [];
+      return [
+        {
+          kind: 'prevention',
+          id: modifier.id,
+          label: modifier.label,
+          reason: modifier.reason,
+          outcomeBearing: modifier.outcomeBearing,
+          prevents: () => 0,
+          unpreventableEffect: modifier.unpreventableEffect,
+        },
+      ];
+    });
   if (
     recipient.kind === 'player' &&
     modifiers.some((modifier) => modifier.kind === 'prevention') &&
@@ -599,7 +631,10 @@ export function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): Gam
       continue;
     }
     const preventedAmount = preventedBy(next, amount);
-    if (preventedAmount <= 0) continue;
+    if (preventedAmount <= 0) {
+      if (amount > 0) next.unpreventableEffect?.();
+      continue;
+    }
     emit(ctx, 'damagePrevented', {
       source: event.source.name,
       target:

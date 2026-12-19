@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "card": "Skullcrack",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Fog",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Prevent all combat damage that would be dealt this turn."
+    },
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Each player gains 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "skullcrack-no-prevention-no-life-gain",
+      "title": "Skullcrack: damage can't be prevented and players can't gain life this turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Skullcrack on P2, then Scenario Fog, then Scenario Feast, then attack P2 with Scenario Bear."
+      ],
+      "expectedOutcome": "P2 takes 3 from Skullcrack and the Bear's 2 combat damage despite the Fog; Scenario Feast gains nobody life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Skullcrack", "Scenario Fog", "Scenario Feast"],
+          "battlefield": ["Scenario Bear", "Mountain", "Mountain", "Forest", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Skullcrack/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Fog/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "skullcrack-next-turn-life-gain",
+      "title": "Skullcrack: the life gain prohibition ends with the turn",
+      "clauses": [1],
+      "instructions": ["Cast Skullcrack on P2. On P2's next turn, P2 casts Scenario Feast."],
+      "expectedOutcome": "P2 takes 3, then every player gains 3 life on P2's turn.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Skullcrack"],
+          "battlefield": ["Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Feast"],
+          "battlefield": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Skullcrack/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

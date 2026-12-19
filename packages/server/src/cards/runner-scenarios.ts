@@ -1607,6 +1607,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'frenzied-baloth.json',
+    file: scenarioFile(
+      'frenzied-baloth.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/frenzied-baloth.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'frozen-aether.json',
     file: scenarioFile(
       'frozen-aether.json',
@@ -2216,6 +2229,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'kismet.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/kismet.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'knight-of-dusks-shadow.json',
+    file: scenarioFile(
+      'knight-of-dusks-shadow.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/knight-of-dusks-shadow.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2943,6 +2969,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'phantasmal-image.json',
+    file: scenarioFile(
+      'phantasmal-image.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/phantasmal-image.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'phyrexian-metamorph.json',
     file: scenarioFile(
       'phyrexian-metamorph.json',
@@ -3645,6 +3684,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'skullcrack.json',
+    file: scenarioFile(
+      'skullcrack.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/skullcrack.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sliver-hive.json',
     file: scenarioFile(
       'sliver-hive.json',
@@ -3794,6 +3843,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'stony-silence.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/stony-silence.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'stormchaser-drake.json',
+    file: scenarioFile(
+      'stormchaser-drake.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/stormchaser-drake.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

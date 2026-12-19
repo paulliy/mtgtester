@@ -102,6 +102,16 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   }
 
   /** Click a hand card, pick its Cast mode when it offers more than one, and open the cast. */
+  async function copyWithPhantasmalImage(page: Page): Promise<void> {
+    const image = hand(page, 'Phantasmal Image');
+    await passUntil(page, image.and(page.locator('.actionable')));
+    await image.click();
+    await confirmButton(page).click();
+    const choice = cardChoice(page, 'Scenario Ogre', 'Copy');
+    await passStackUntil(page, choice);
+    await choice.click();
+    await passUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+  }
   async function startCast(page: Page, name: string): Promise<void> {
     const source = hand(page, name);
     await passUntil(page, source.and(actionable(page)));
@@ -2923,6 +2933,75 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await attack(page, []);
       await passUntil(page, gameOver(page));
       await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
+    'stormchaser-drake-your-spell-draws': async (page) => {
+      await castAt(
+        page,
+        'Scenario Boost',
+        ['P1', 'Stormchaser Drake'],
+        /Scenario Boost[^]*resolves/,
+      );
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Stormchaser Drake').locator('.pt')).toHaveText('4/3');
+    },
+    'stormchaser-drake-opponents-spell-no-draw': async (page) => {
+      await passUntil(page, logLine(page, /Scenario Boost[^]*resolves/));
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'phantasmal-image-copy-sacrificed-when-targeted': async (page) => {
+      await copyWithPhantasmalImage(page);
+      await startCast(page, 'Scenario Boost');
+      await permanent(page, 'P1', 'Scenario Ogre').first().click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Phantasmal Image'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'phantasmal-image-original-not-sacrificed': async (page) => {
+      await copyWithPhantasmalImage(page);
+      await castAt(page, 'Scenario Boost', ['P2', 'Scenario Ogre'], /Scenario Boost[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre').locator('.pt')).toHaveText('5/5');
+    },
+    'skullcrack-no-prevention-no-life-gain': async (page) => {
+      await castAtSeat(page, 'Skullcrack', 'P2');
+      await passStackUntil(page, logLine(page, /Skullcrack[^]*resolves/));
+      await cast(page, 'Scenario Fog', /Scenario Fog[^]*resolves/);
+      await cast(page, 'Scenario Feast', /Scenario Feast[^]*resolves/);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(life(page, 'P3')).toHaveText('40');
+    },
+    'skullcrack-next-turn-life-gain': async (page) => {
+      await castAtSeat(page, 'Skullcrack', 'P2');
+      await passStackUntil(page, logLine(page, /Skullcrack[^]*resolves/));
+      await passUntil(page, logLine(page, /Scenario Feast[^]*resolves/));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(life(page, 'P1')).toHaveText('43');
+    },
+    'frenzied-baloth-combat-damage-unpreventable': async (page) => {
+      await cast(page, 'Scenario Fog', /Scenario Fog[^]*resolves/);
+      await attack(page, [['Frenzied Baloth', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'frenzied-baloth-gone-fog-prevents': async (page) => {
+      await cast(page, 'Scenario Fog', /Scenario Fog[^]*resolves/);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'knight-of-dusks-shadow-opponents-cant-gain': async (page) => {
+      await cast(page, 'Scenario Feast', /Scenario Feast[^]*resolves/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(life(page, 'P4')).toHaveText('40');
+    },
+    'knight-of-dusks-shadow-opponents-turn': async (page) => {
+      await passUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(life(page, 'P2')).toHaveText('40');
     },
   };
 }

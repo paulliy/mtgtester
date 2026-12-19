@@ -52,7 +52,12 @@ import {
   newObjectId,
   stackAbilitySnapshot,
 } from '../state/objects';
-import { findObjectByCardId, gatherRuleStatics, spellDefinitionOf } from '../state/queries';
+import {
+  findObjectByCardId,
+  gatherRuleStatics,
+  lifeGainProhibited,
+  spellDefinitionOf,
+} from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
 import { chooseCounterReplacementOrder } from './counter-replacement-order';
 import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
@@ -1002,7 +1007,8 @@ function* gainLifeForPlayers(
 ): GameGen<void> {
   const gains: { player: EnginePlayerState; amount: number }[] = [];
   for (const { player, amount } of grants) {
-    if (amount <= 0 || playerLifeLocked(ctx, player.id)) continue;
+    if (amount <= 0 || playerLifeLocked(ctx, player.id) || lifeGainProhibited(ctx, player.id))
+      continue;
     const replaced = yield* replaceLifeGain(ctx, player, amount);
     if (replaced > 0) gains.push({ player, amount: replaced });
   }
@@ -2952,6 +2958,14 @@ function* executeAbilityEffects(
             nowToughness: pt.toughness,
           });
         }
+        break;
+      }
+      case 'playersCantGainLifeThisTurn': {
+        ctx.state.lifeGainProhibitedTurn = ctx.state.turnNumber;
+        break;
+      }
+      case 'damageCantBePreventedThisTurn': {
+        ctx.state.damageCantBePreventedTurn = ctx.state.turnNumber;
         break;
       }
       case 'creaturesCantBeBlockedThisTurn': {
@@ -13037,6 +13051,8 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.playerHexproofTurn;
   delete ctx.state.flashPermissionTurn;
   delete ctx.state.spellsProhibitedTurn;
+  delete ctx.state.damageCantBePreventedTurn;
+  delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.spellsProhibitedPlayers;
   const expiring = ctx.state.effects.filter((effect) => effect.duration !== 'permanent');
   if (expiring.length > 0) {

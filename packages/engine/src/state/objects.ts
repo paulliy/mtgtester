@@ -3411,8 +3411,18 @@ function queueObjectEventTriggers(
         // "Becomes the target of a spell" (Goldspan Dragon) is any player's spell, and only a
         // spell (CR 115.10).
         if (when === 'becomesTargeted') {
-          if ('targetedBy' in spec && spec.targetedBy === 'anySpell') {
+          const by = 'targetedBy' in spec ? spec.targetedBy : undefined;
+          const yours = s.sourceControllerId === source.controllerId;
+          if (by === 'anySpell') {
             if (s.targetingKind !== 'spell') return false;
+          } else if (by === 'anySpellOrAbility') {
+            // Any player's spell or ability.
+          } else if (by === 'yourSpellOrAbility') {
+            if (!yours) return false;
+          } else if (by === 'yourSpell') {
+            if (!yours || s.targetingKind !== 'spell') return false;
+          } else if (by === 'opponentSpell') {
+            if (yours || s.targetingKind !== 'spell') return false;
           } else if ('targetedBy' in spec && spec.targetedBy === 'yoursFirstTimeEachTurn') {
             if (s.sourceControllerId !== source.controllerId) return false;
             if (s.firstTargetingByControllerThisTurn !== true) return false;

@@ -27317,6 +27317,174 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a9530416-d5fb-4ddd-ae6f-0eefb9f276c5": {
+      "name": "Stormchaser Drake",
+      "oracleSha256": "03e169a5cbc83a710210d7df56c291032cf13fe9aa1abb8e090fb871d2e72131",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature becomes the target of a spell you control, draw a card.",
+          "implementation": [
+            "interpreter: becomesTargeted self trigger, targetedBy yourSpell (only a spell its controller controls, CR 115.10); draw a card"
+          ],
+          "engineTestIds": [
+            "cards/stormchaser-drake.test.ts::stormchaser-drake-your-spell-draws",
+            "cards/stormchaser-drake.test.ts::stormchaser-drake-opponents-spell-no-draw"
+          ],
+          "viewerScenarioIds": [
+            "stormchaser-drake-your-spell-draws",
+            "stormchaser-drake-opponents-spell-no-draw"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bde94af8-faea-41ff-8eed-ba642eac9968": {
+      "name": "Phantasmal Image",
+      "oracleSha256": "0e3611e932844042516fe37345ace32589f82db613c802dc9ce636092466a389",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+          "implementation": [
+            "interpreter: entersAsCopy of any creature; addSubtypes Illusion; addTriggers holds the quoted becomesTargeted (anySpellOrAbility) self trigger that sacrifices the source (CR 707.9b)"
+          ],
+          "engineTestIds": [
+            "cards/phantasmal-image.test.ts::phantasmal-image-copy-sacrificed-when-targeted",
+            "cards/phantasmal-image.test.ts::phantasmal-image-original-not-sacrificed"
+          ],
+          "viewerScenarioIds": [
+            "phantasmal-image-copy-sacrificed-when-targeted",
+            "phantasmal-image-original-not-sacrificed"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a6fc0b0c-9ba2-47f2-ab92-26fd20d0f86d": {
+      "name": "Skullcrack",
+      "oracleSha256": "acab226d57e06a0df0e4796a99944e59b0117e9bbea55964ae7f70f645a806aa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Players can't gain life this turn. Damage can't be prevented this turn. Skullcrack deals 3 damage to target player or planeswalker.",
+          "implementation": [
+            "interpreter: playersCantGainLifeThisTurn (CR 119.7); damageCantBePreventedThisTurn (prevention effects prevent nothing; a shield counter is still removed, CR 615.12); 3 damage to target player or planeswalker"
+          ],
+          "engineTestIds": [
+            "cards/skullcrack.test.ts::skullcrack-no-prevention-no-life-gain",
+            "cards/skullcrack.test.ts::skullcrack-next-turn-life-gain"
+          ],
+          "viewerScenarioIds": [
+            "skullcrack-no-prevention-no-life-gain",
+            "skullcrack-next-turn-life-gain"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6a4ef075-9254-4d36-9572-622833fae54e": {
+      "name": "Frenzied Baloth",
+      "oracleSha256": "57d7e4d480c5d36e0b9c8b1a9bd41978ce73cd9ab87e8f2bed1e5b65668e5ab8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: this spell can't be countered (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Trample, haste",
+          "implementation": ["interpreter: trample, haste (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Creature spells you control can't be countered.",
+          "implementation": [
+            "interpreter: creature spells you control can't be countered (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Combat damage can't be prevented.",
+          "implementation": [
+            "interpreter: combatDamageCantBePrevented rule static: prevention effects prevent no combat damage while it is on the battlefield (CR 615.12)"
+          ],
+          "engineTestIds": [
+            "cards/frenzied-baloth.test.ts::frenzied-baloth-combat-damage-unpreventable",
+            "cards/frenzied-baloth.test.ts::frenzied-baloth-gone-fog-prevents"
+          ],
+          "viewerScenarioIds": [
+            "frenzied-baloth-combat-damage-unpreventable",
+            "frenzied-baloth-gone-fog-prevents"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "815ae30f-f455-4795-96eb-4bcc41d415e8": {
+      "name": "Knight of Dusk's Shadow",
+      "oracleSha256": "c075789f57403cbcf4f467d00387d64d3db9bc3631d36a1d59ddf6797b66881f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)",
+          "implementation": ["interpreter: menace (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Your opponents can't gain life.",
+          "implementation": ["interpreter: cantGainLife rule static, who opponents (CR 119.7)"],
+          "engineTestIds": [
+            "cards/knight-of-dusks-shadow.test.ts::knight-of-dusks-shadow-opponents-cant-gain",
+            "cards/knight-of-dusks-shadow.test.ts::knight-of-dusks-shadow-opponents-turn"
+          ],
+          "viewerScenarioIds": [
+            "knight-of-dusks-shadow-opponents-cant-gain",
+            "knight-of-dusks-shadow-opponents-turn"
+          ]
+        },
+        {
+          "oracleText": "{1}{B}: This creature gets +1/+1 until end of turn.",
+          "implementation": ["interpreter: activated pump (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44e8d51e-0885-49df-a77c-cf4a88e41bc1": {
+      "name": "Horobi, Death's Wail",
+      "oracleSha256": "fff14d1efb84a65ef7e6aa1804d155c51aaa707b2e47d5a947de0e6ecb9ae7d3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature becomes the target of a spell or ability, destroy that creature.",
+          "implementation": [
+            "interpreter: becomesTargeted trigger with a creature subject, targetedBy anySpellOrAbility; destroy the trigger object"
+          ],
+          "engineTestIds": ["batch31.test.ts::batch31-horobi-destroys-targeted-creature"],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -116,6 +116,25 @@ export interface ParsedTriggerHead {
  * Read the head of a trigger line (its first line, lowercased, with the card's name as `~`).
  * Null means the head is not one the grammar knows, which leaves the card unmodeled.
  */
+type TargetedBy =
+  'anySpell' | 'anySpellOrAbility' | 'yourSpellOrAbility' | 'yourSpell' | 'opponentSpell';
+
+/**
+ * Who and what must target the subject for a "becomes the target of …" head. `undefined` is the
+ * default head ("a spell or ability an opponent controls"); `null` is a shape left unsupported.
+ */
+function becomesTargetedHeadKind(
+  what: string,
+  controller: string | undefined,
+): TargetedBy | null | undefined {
+  if (what === 'a spell or ability') {
+    if (controller === 'an opponent controls') return undefined;
+    return controller === 'you control' ? 'yourSpellOrAbility' : 'anySpellOrAbility';
+  }
+  if (controller === undefined) return 'anySpell';
+  return controller === 'you control' ? 'yourSpell' : 'opponentSpell';
+}
+
 function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTriggerHead | null {
   let heads: TriggerHead[];
   let body: string;
@@ -140,9 +159,27 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const valiant = firstLine.match(
     /^whenever (?:this creature|~) becomes the target of a spell or ability you control for the first time each turn, (.*)$/,
   );
-  const becomesTargeted = firstLine.match(
-    /^whenever (.+?) becomes the target of a spell or ability an opponent controls, (.*)$/,
+  // "Becomes the target of a spell or ability an opponent controls" (Thunderbreak Regent), "of a
+  // spell" (Bonecrusher Giant), "of a spell or ability" (Horobi), "of a spell you control"
+  // (Stormchaser Drake), "of a spell an opponent controls" (Reality Smasher).
+  const becomesTargetedMatch = firstLine.match(
+    /^(?:when|whenever) (.+?) becomes the target of (a spell or ability|a spell)(?: (you control|an opponent controls))?, (.*)$/,
   );
+  const becomesTargetedBy: TargetedBy | null | undefined =
+    becomesTargetedMatch === null
+      ? undefined
+      : becomesTargetedHeadKind(
+          becomesTargetedMatch[2] as string,
+          becomesTargetedMatch[3] as string | undefined,
+        );
+  const becomesTargeted =
+    becomesTargetedMatch === null || becomesTargetedBy === null
+      ? null
+      : ([
+          becomesTargetedMatch[0],
+          becomesTargetedMatch[1],
+          becomesTargetedMatch[4],
+        ] as unknown as RegExpMatchArray);
   const attacksWhile = firstLine.match(/^whenever (.+?) attacks while (.+?), (.*)$/);
   const attacksPlayerWithMoreLife = firstLine.match(
     /^whenever (.+?) attacks a player who has more life than you, (.*)$/,
@@ -248,10 +285,15 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       subject = { kind: 'permanent', selector };
     }
     heads = [
-      {
-        when: becomesTargeted !== null ? 'becomesTargeted' : 'attacks',
-        subject,
-      },
+      becomesTargeted !== null
+        ? {
+            when: 'becomesTargeted',
+            subject,
+            ...(becomesTargetedBy === undefined || becomesTargetedBy === null
+              ? {}
+              : { targetedBy: becomesTargetedBy }),
+          }
+        : { when: 'attacks', subject },
     ];
     if (attacksWhile !== null) {
       const parsed = parseConditionClause(attacksWhile[2] as string, card);
@@ -265,6 +307,15 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       body = attacksPlayerWithMoreLife[2] as string;
     } else {
       body = match[2] as string;
+      // "Whenever this creature becomes the target of a spell, this creature deals 2 damage to
+      // that spell's controller" (Bonecrusher Giant): only a spell can target it, and the event
+      // player is the targeting spell's controller.
+      if (
+        becomesTargetedBy === 'anySpell' ||
+        becomesTargetedBy === 'yourSpell' ||
+        becomesTargetedBy === 'opponentSpell'
+      )
+        body = body.replace(/\bthat spell's controller\b/g, 'that player');
     }
   } else if (leaveGraveyard !== null) {
     const type = CARD_TYPE_SINGULARS[leaveGraveyard[2] as string] as string;
@@ -415,6 +466,15 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       body = match[3] as string;
     } else {
       body = match[2] as string;
+      // "Whenever this creature becomes the target of a spell, this creature deals 2 damage to
+      // that spell's controller" (Bonecrusher Giant): only a spell can target it, and the event
+      // player is the targeting spell's controller.
+      if (
+        becomesTargetedBy === 'anySpell' ||
+        becomesTargetedBy === 'yourSpell' ||
+        becomesTargetedBy === 'opponentSpell'
+      )
+        body = body.replace(/\bthat spell's controller\b/g, 'that player');
     }
   } else if (aggregate !== null) {
     // The subject is plural here ("Dragons you control"), so it reads through `parseSubject`

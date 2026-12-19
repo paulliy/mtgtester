@@ -765,6 +765,19 @@ export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): b
   );
 }
 
+/**
+ * "Players can't gain life this turn" (Skullcrack) or a "can't gain life" rule static (Giant
+ * Cindermaw, Knight of Dusk's Shadow): life gain for this player doesn't happen (CR 119.7).
+ */
+export function lifeGainProhibited(ctx: GameContext, playerId: PlayerId): boolean {
+  if (ctx.state.lifeGainProhibitedTurn === ctx.state.turnNumber) return true;
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'cantGainLife' &&
+      (entry.static.who === 'all' || entry.controllerId !== playerId),
+  );
+}
+
 /** Rules prohibition applies to both costs and effects, and disappears with the ability. */
 export function canBeSacrificed(ctx: GameContext, permanent: EnginePermanent): boolean {
   return !gatherRuleStatics(ctx).some(

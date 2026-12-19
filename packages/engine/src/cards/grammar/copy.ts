@@ -4,19 +4,20 @@
  * Artifact): the as-enters copy replacement (CR 707.2, 614.1c) and its exceptions, which become
  * part of the copy's copiable values (CR 707.9b), so a copy of the copy has them too.
  *
- * Read here: which permanents may be copied, and three kinds of exception: a card type "in
- * addition to its other types", "it isn't legendary", and an implemented keyword it "has".
- * Anything else (a copied card in a graveyard, a subtype or supertype added, a quoted ability, a
- * mana-spent bound) leaves the line unparsed.
+ * Read here: which permanents may be copied, and four kinds of exception: a type "in addition
+ * to its other types", "it isn't legendary", an implemented keyword it "has", and a quoted
+ * triggered ability it "has". Anything else (a copied card in a graveyard, a quoted activated or
+ * static ability, a mana-spent bound) leaves the line unparsed.
  */
 import type { OracleCard } from '@mtg/shared';
-import { IMPLEMENTED_KEYWORDS, type KeywordAbility } from '../ability';
+import { IMPLEMENTED_KEYWORDS, type Ability, type KeywordAbility } from '../ability';
 import type { CardDefinition } from '../definition';
 import type { Selector } from '../selector';
 import { OPPONENTS, YOURS, allOf, not, ofSubtype, ofType } from '../selector';
 import { resolveSubtype } from './words';
 import { noteSlotFailure } from './diagnostics';
 import { parseCompoundPermanentTypeNoun, parseTriggerSubject } from './subject';
+import { parseTriggerLine } from './effect';
 
 type EntersAsCopy = NonNullable<CardDefinition['entersAsCopy']>;
 
@@ -54,7 +55,13 @@ function parseCopyCandidates(phrase: string, card: OracleCard): Selector | null 
 
 /** "it's an artifact in addition to its other types", "it isn't legendary", "it has haste". */
 function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCopy> | null {
-  const clauses = text
+  // A quoted ability is held aside so its own commas and "and"s don't split the clause list.
+  const quoted: string[] = [];
+  const masked = text.replace(/"([^"]+)"/g, (_whole, inner: string) => {
+    quoted.push(inner);
+    return `"#${quoted.length - 1}"`;
+  });
+  const clauses = masked
     .split(/,? and (?=(?:it|is|has|isn't)\b)|, (?=(?:it|is|has|isn't)\b)/)
     .map((clause) =>
       clause
@@ -66,7 +73,23 @@ function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCo
   const addKeywords: KeywordAbility[] = [];
   const removeSupertypes: string[] = [];
   const addSubtypes: string[] = [];
+  const addTriggers: Ability[] = [];
   for (const clause of clauses) {
+    // "it has \"When this creature becomes the target of a spell or ability, sacrifice it.\""
+    // (Phantasmal Image): a triggered ability, read in its printed casing.
+    const quotedAbility = clause.match(/^has "#(\d+)"$/);
+    if (quotedAbility !== null) {
+      const inner = (quoted[Number(quotedAbility[1])] as string).replace(/\.$/, '');
+      const at = card.oracleText.toLowerCase().indexOf(inner);
+      const printed = at < 0 ? inner : card.oracleText.slice(at, at + inner.length);
+      if (!/^(?:when|whenever|at) /i.test(printed)) return null;
+      const abilities = parseTriggerLine(printed, card);
+      if (abilities === null || abilities.length !== 1) return null;
+      const [ability] = abilities;
+      if (ability === undefined || ability.kind !== 'triggered') return null;
+      addTriggers.push(ability);
+      continue;
+    }
     const types = clause.match(/^is (?:an? )?(.+) in addition to its other types$/);
     if (types !== null) {
       // "it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic), "a Synth
@@ -96,6 +119,7 @@ function parseCopyExceptions(text: string, card: OracleCard): Partial<EntersAsCo
     ...(addTypes.length > 0 ? { addTypes } : {}),
     ...(addKeywords.length > 0 ? { addKeywords } : {}),
     ...(removeSupertypes.length > 0 ? { removeSupertypes } : {}),
+    ...(addTriggers.length > 0 ? { addTriggers } : {}),
   };
 }
 

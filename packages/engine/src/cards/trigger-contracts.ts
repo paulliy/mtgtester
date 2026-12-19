@@ -3,6 +3,16 @@ import type { AuthoringIssue } from './authoring-validation';
 import { validateExpression } from './expression-validation';
 import { assertNever } from '../utils/assert-never';
 
+/** The `becomesTargeted` targeting-source restrictions. */
+const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
+  'anySpell',
+  'yoursFirstTimeEachTurn',
+  'anySpellOrAbility',
+  'yourSpellOrAbility',
+  'yourSpell',
+  'opponentSpell',
+]);
+
 /** Every event belongs to an explicit dispatcher; new events require classification. */
 export function triggerEventFamily(
   when: TriggerHead['when'],
@@ -241,8 +251,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       });
     if (
       head['targetedBy'] !== undefined &&
-      ((head['targetedBy'] !== 'anySpell' && head['targetedBy'] !== 'yoursFirstTimeEachTurn') ||
-        head['when'] !== 'becomesTargeted')
+      (!TARGETED_BY_VALUES.has(String(head['targetedBy'])) || head['when'] !== 'becomesTargeted')
     )
       issues.push({
         path: `${path}.targetedBy`,

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Knight of Dusk's Shadow",
+  "supportCards": [
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Each player gains 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "knight-of-dusks-shadow-opponents-cant-gain",
+      "title": "Knight of Dusk's Shadow: your opponents can't gain life, but you can",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Feast while you control Knight of Dusk's Shadow."],
+      "expectedOutcome": "You gain 3 life; your opponents gain nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Feast"],
+          "battlefield": ["Knight of Dusk's Shadow", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "knight-of-dusks-shadow-opponents-turn",
+      "title": "Knight of Dusk's Shadow: it stops an opponent's own life gain too",
+      "clauses": [2],
+      "instructions": [
+        "On P2's turn, P2 casts Scenario Feast while you control Knight of Dusk's Shadow."
+      ],
+      "expectedOutcome": "You gain 3 life; P2 and the other opponents gain nothing.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Knight of Dusk's Shadow"]
+        },
+        "P2": {
+          "hand": ["Scenario Feast"],
+          "battlefield": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
