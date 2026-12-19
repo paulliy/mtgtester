@@ -15489,7 +15489,6 @@
     "oracleId": "3437d504-bf62-4c27-b15f-f6330182ff7e",
     "name": "The World Tree",
     "handledLines": [
-      "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
       "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle."
     ],
     "def": {
@@ -15538,52 +15537,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Land"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 6,
-            "scope": "you",
-            "selector": {
-              "kind": "type",
-              "value": "Land"
-            }
-          },
-          "op": {
-            "addManaAbility": {
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -140810,7 +140763,6 @@
     "oracleId": "oracle-the-world-tree",
     "name": "The World Tree",
     "handledLines": [
-      "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
       "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle."
     ],
     "def": {
@@ -140859,52 +140811,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Land"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 6,
-            "scope": "you",
-            "selector": {
-              "kind": "type",
-              "value": "Land"
-            }
-          },
-          "op": {
-            "addManaAbility": {
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
         }
       ]
     },
