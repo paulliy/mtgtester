@@ -5026,55 +5026,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "123d2b6e-114e-4767-860d-50790382ca4a",
-    "name": "Hornet Nest",
-    "handledLines": [
-      "Whenever this creature is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Create that many 1/1 green Insect creature tokens with flying and deathtouch.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "keywords": [
-                  "flying",
-                  "deathtouch"
-                ],
-                "name": "Insect",
-                "power": 1,
-                "subtypes": [
-                  "Insect"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Insect",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "127bc05b-2945-434c-bc6a-283a267cc72a",
     "name": "Smellerbee, Rebel Fighter",
     "handledLines": [
@@ -12942,47 +12893,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2d21dc80-2900-4dc3-9657-f17b50716481",
-    "name": "Fiendlash",
-    "handledLines": [
-      "Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfTriggerObject"
-              },
-              "op": "dealDamage",
-              "source": "triggerObject",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "playerOrPlaneswalker"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2d584333-b25e-4291-a2c9-80c6d9f8732a",
     "name": "Squirrel Nest",
     "handledLines": [
@@ -18386,7 +18296,6 @@
     "oracleId": "3e41648f-c5a9-4b26-b97e-8176fe5e9c85",
     "name": "Brash Taunter",
     "handledLines": [
-      "Whenever this creature is dealt damage, it deals that much damage to target opponent.",
       "{2}{R}, {T}: ~ fights another target creature."
     ],
     "def": {
@@ -18431,33 +18340,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, it deals that much damage to target opponent",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
         }
       ]
     }
@@ -49062,38 +48944,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ad3add32-cb87-4cd4-8c36-a737a897a8c8",
-    "name": "Illusory Ambusher",
-    "handledLines": [
-      "Whenever this creature is dealt damage, draw that many cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, draw that many cards.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ad556aee-3dbf-4c8b-9f3a-31947e26c6f5",
     "name": "Pinnacle Kill-Ship",
     "handledLines": [
@@ -49959,53 +49809,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b0a54050-3493-4ff6-8eca-e43b92c1f3d3",
-    "name": "Broodhatch Nantuko",
-    "handledLines": [
-      "Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "name": "Insect",
-                "power": 1,
-                "subtypes": [
-                  "Insect"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Insect",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b0bc2d60-20d0-4ca2-be86-65b297226ac7",
@@ -58922,43 +58725,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "cf4d8b19-fd11-4200-9871-896772019f4c",
-    "name": "Spitemare",
-    "handledLines": [
-      "Whenever this creature is dealt damage, it deals that much damage to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, it deals that much damage to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -83309,7 +83075,6 @@
     "oracleId": "oracle-brash-taunter",
     "name": "Brash Taunter",
     "handledLines": [
-      "Whenever this creature is dealt damage, it deals that much damage to target opponent.",
       "{2}{R}, {T}: ~ fights another target creature."
     ],
     "def": {
@@ -83354,33 +83119,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, it deals that much damage to target opponent",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
         }
       ]
     }
@@ -83879,53 +83617,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-broodhatch-nantuko",
-    "name": "Broodhatch Nantuko",
-    "handledLines": [
-      "Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "name": "Insect",
-                "power": 1,
-                "subtypes": [
-                  "Insect"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Insect",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-brotherhood-spy",
@@ -97982,47 +97673,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-fiendlash",
-    "name": "Fiendlash",
-    "handledLines": [
-      "Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfTriggerObject"
-              },
-              "op": "dealDamage",
-              "source": "triggerObject",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "playerOrPlaneswalker"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fierce-guardianship",
     "name": "Fierce Guardianship",
     "handledLines": [],
@@ -106391,55 +106041,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hornet-nest",
-    "name": "Hornet Nest",
-    "handledLines": [
-      "Whenever this creature is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Create that many 1/1 green Insect creature tokens with flying and deathtouch.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "keywords": [
-                  "flying",
-                  "deathtouch"
-                ],
-                "name": "Insect",
-                "power": 1,
-                "subtypes": [
-                  "Insect"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Insect",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-hour-of-devastation",
     "name": "Hour of Devastation",
     "handledLines": [
@@ -107611,38 +107212,6 @@
           "trigger": {
             "player": "you",
             "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-illusory-ambusher",
-    "name": "Illusory Ambusher",
-    "handledLines": [
-      "Whenever this creature is dealt damage, draw that many cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, draw that many cards.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
           }
         }
       ]
@@ -135019,43 +134588,6 @@
               }
             },
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spitemare",
-    "name": "Spitemare",
-    "handledLines": [
-      "Whenever this creature is dealt damage, it deals that much damage to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature is dealt damage, it deals that much damage to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealtDamage"
           }
         }
       ]

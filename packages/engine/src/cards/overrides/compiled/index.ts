@@ -17663,52 +17663,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2d21dc80-2900-4dc3-9657-f17b50716481',
-    name: 'Fiendlash',
-    handledLines: [
-      'Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealtDamage',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'attachedToSource',
-              },
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'playerOrPlaneswalker',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'powerOfTriggerObject',
-              },
-              source: 'triggerObject',
-            },
-          ],
-          description:
-            'Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '9e1502487621d8e76037e8f722b68feb8f695f0b1ba01a25984586dc7eb42af5',
-    behaviorSha256: 'd41f213ea7305406e3659853aa9783d70f6bb60ddca1cc38f365f9a9554e3a45',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '44b90948-e85a-4f69-a9e2-aba63775ba40',
     name: 'Filigree Vector',
     handledLines: [
@@ -27764,52 +27718,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: '06274a28ee9e9073dca4142819a278d76c2114cf36a701cd9174f0819a0744e5',
     behaviorSha256: '41123a3f4a63db0fc4161e23a46b3cc05aa57dd5c08e05ac3a93cdce0434a225',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b0a54050-3493-4ff6-8eca-e43b92c1f3d3',
-    name: 'Broodhatch Nantuko',
-    handledLines: [
-      'Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealtDamage',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Insect',
-                typeLine: 'Token Creature — Insect',
-                types: ['Creature'],
-                subtypes: ['Insect'],
-                colors: ['G'],
-                power: 1,
-                toughness: 1,
-              },
-              count: {
-                kind: 'damageDealt',
-              },
-            },
-          ],
-          description:
-            'Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '5175ed955215424e0b32e5cb24dcf48babef4f089cd58f5f740eb8d41a446d8b',
-    behaviorSha256: '01cd41e615142b25425628137d30744e670cb66f96eade58afe57c183b9d8ef4',
     acceptedBy: 'main-thread',
   },
   {
@@ -46361,40 +46269,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'ad3add32-cb87-4cd4-8c36-a737a897a8c8',
-    name: 'Illusory Ambusher',
-    handledLines: ['Whenever this creature is dealt damage, draw that many cards.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealtDamage',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'damageDealt',
-              },
-            },
-          ],
-          description: 'Whenever this creature is dealt damage, draw that many cards.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '6beec56a5d1d93e4e430d8c05b42759a484dd420e75ef5776844ff55434203e3',
-    behaviorSha256: '0d4597c29b3d8cc809575594bc6c73fc0fb2185a9287b6cca20036606d6631d5',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd2a372d8-3eb2-4ba4-a75f-7951654de383',
     name: 'Informed Inkwright',
     handledLines: [
@@ -51356,48 +51230,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: 'b74b007c2282bd0259b500a2386d3642af5c361b77dd9e56b5a005708107ea53',
     behaviorSha256: '11b8c053f3a1dccb20d8a9048994a4f47facb5bb29edac58edcf79527d145d4d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'cf4d8b19-fd11-4200-9871-896772019f4c',
-    name: 'Spitemare',
-    handledLines: [
-      'Whenever this creature is dealt damage, it deals that much damage to any target.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealtDamage',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'anyTarget',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'damageDealt',
-              },
-            },
-          ],
-          description:
-            'Whenever this creature is dealt damage, it deals that much damage to any target.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'b82802aa16b945866c7bb8d091682a2c04891b00c49c6868776f0bc07a3577b1',
-    behaviorSha256: '5f7e6e6b5ddde44305d99e43aa3579af25ccd43f6152b6f65ac881b4222f29fa',
     acceptedBy: 'main-thread',
   },
   {

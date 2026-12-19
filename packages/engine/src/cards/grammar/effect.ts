@@ -4786,6 +4786,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     firstHead.when === 'dealsCombatDamage' ||
     firstHead.when === 'dealsDamageToOpponent' ||
     firstHead.when === 'dealsDamageToPlayer' ||
+    firstHead.when === 'dealtDamage' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife'
       ? { thatMany: { kind: 'damageDealt' } as Value }

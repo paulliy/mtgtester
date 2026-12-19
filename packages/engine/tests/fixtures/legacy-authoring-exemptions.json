@@ -588,7 +588,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit-remaining.ts",
-      "sha256": "9927780db136e1f6449e776ad9e9e209a925facecc7fd036ef099f91ed646cc9",
+      "sha256": "75bdb6ae0f6107f21e6fdf01e531319739ee7e06c793092299aec77c124184f8",
       "description": "registerQUEEN_MARCHESA_QUEENS_GAMBIT_REMAININGOverrides"
     },
     {
@@ -750,11 +750,6 @@
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "9e1855faad9aefb84e83775e7722e8c1444c1e3d8553321332361a843bb2dc5f",
       "description": "Dawn of Hope"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "5098a71402ea5e6ac170f707b00e1bf92ca779cd0b317f3baecff8dbc43bc122",
-      "description": "Hornet Nest"
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
