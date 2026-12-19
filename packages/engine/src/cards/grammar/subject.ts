@@ -475,9 +475,11 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   }
   // "Whenever a creature you control with defender blocks" (Perimeter Captain), "… with flying
   // attacks": one keyword the subject has as the event happens.
-  const keywordMatch = noun.match(/^(.+) with ([a-z]+)$/);
-  if (keywordMatch !== null && KEYWORD_SET.has(keywordMatch[2] as string)) {
-    parts.push(withKeyword(keywordMatch[2] as string));
+  // "Whenever a creature you control without flying dies" (Luminous Broodmoth) is the negation.
+  const keywordMatch = noun.match(/^(.+) (with|without) ([a-z]+)$/);
+  if (keywordMatch !== null && KEYWORD_SET.has(keywordMatch[3] as string)) {
+    const has = withKeyword(keywordMatch[3] as string);
+    parts.push(keywordMatch[2] === 'with' ? has : { kind: 'not', of: has });
     noun = keywordMatch[1] as string;
   }
 

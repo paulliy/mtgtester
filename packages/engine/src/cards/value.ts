@@ -218,7 +218,16 @@ export type Value =
   /** Number of Auras you control that are currently attached to creatures. */
   | { kind: 'aurasYouControlAttachedToCreatures' }
   /** "for each Aura attached to it" (Kor Spiritdancer): every Aura on the source, any controller. */
-  | { kind: 'aurasAttachedToSource' }
+  | {
+      kind: 'aurasAttachedToSource';
+      /** "for each Equipment attached to it" (Golem-Skin Gauntlets); Auras otherwise. */
+      subtype?: 'Equipment';
+      /**
+       * "it" is the creature this Aura or Equipment is attached to (Auramancer's Guise), not the
+       * source itself.
+       */
+      host?: 'attachedTo';
+    }
   /**
    * Cards matching printed characteristics in a non-battlefield zone. Unlike
    * `countPermanents`, this deliberately uses card-zone candidates: continuous effects do not
@@ -671,7 +680,7 @@ export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents
     selector: Selector,
     owner: 'you' | 'opponents' | 'all',
   ) => number;
-  countAurasAttachedToSource?: () => number;
+  countAurasAttachedToSource?: (value: Extract<Value, { kind: 'aurasAttachedToSource' }>) => number;
   /** Dragon Man: noncreature permanents read as the layers have them so far (CR 613.8a). */
   greatestNoncreatureManaValue?: () => number;
 };
@@ -728,7 +737,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
           'engine bug: Auras-attached-to-source count needs a layer evaluation scope',
         );
       }
-      return scope.countAurasAttachedToSource();
+      return scope.countAurasAttachedToSource(value);
     case 'devotionTo':
       if (scope?.controllerId === undefined) {
         throw new Error(`engine bug: value "devotionTo" needs a source controller`);

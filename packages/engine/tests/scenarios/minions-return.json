@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Minion's Return",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "minions-return-steals-dying-creature",
+      "title": "Minion's Return: the enchanted creature dies and returns under your control",
+      "clauses": [3],
+      "instructions": [
+        "Cast Minion's Return on P2's Scenario Bear, then cast Scenario Doom (destroy target creature) on the Bear."
+      ],
+      "expectedOutcome": "Scenario Bear dies, and Minion's Return's trigger returns that card to the battlefield under P1's control.",
+      "seats": {
+        "P1": {
+          "hand": ["Minion's Return", "Scenario Doom"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Minion's Return/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "minions-return-other-creature-stays-dead",
+      "title": "Minion's Return: a creature it doesn't enchant stays in the graveyard",
+      "clauses": [3],
+      "instructions": [
+        "Cast Minion's Return on P2's Scenario Ogre, then cast Scenario Doom on P2's Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear dies and stays in P2's graveyard; the enchanted Ogre is untouched.",
+      "seats": {
+        "P1": {
+          "hand": ["Minion's Return", "Scenario Doom"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Minion's Return/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

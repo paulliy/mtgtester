@@ -420,6 +420,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'archetype-of-imagination.json',
+    file: scenarioFile(
+      'archetype-of-imagination.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/archetype-of-imagination.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'arwens-gift.json',
     file: scenarioFile(
       'arwens-gift.json',
@@ -1879,6 +1892,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'golem-skin-gauntlets.json',
+    file: scenarioFile(
+      'golem-skin-gauntlets.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/golem-skin-gauntlets.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'gonti-lord-of-luxury.json',
     file: scenarioFile(
       'gonti-lord-of-luxury.json',
@@ -2541,6 +2567,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'luminous-broodmoth.json',
+    file: scenarioFile(
+      'luminous-broodmoth.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/luminous-broodmoth.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'luminous-rebuke.json',
     file: scenarioFile(
       'luminous-rebuke.json',
@@ -2735,6 +2774,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'minions-return.json',
+    file: scenarioFile(
+      'minions-return.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/minions-return.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'mithril-coat.json',
     file: scenarioFile(
       'mithril-coat.json',
@@ -2838,6 +2887,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'mulldrifter.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/mulldrifter.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'murderous-rider.json',
+    file: scenarioFile(
+      'murderous-rider.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/murderous-rider.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3960,6 +4022,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'sliver-hive.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/sliver-hive.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'smell-fear.json',
+    file: scenarioFile(
+      'smell-fear.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/smell-fear.json', import.meta.url),
         'utf8',
       ),
     ),

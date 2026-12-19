@@ -1654,6 +1654,17 @@ function parseSelfStaticBody(body: string, card: OracleCard): StaticEffect[] | n
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
+  // "Creatures your opponents control lose flying and can't have or gain flying" (Archetype of
+  // Imagination): a "can't have" denial holds against every grant, whatever its timestamp, so it
+  // is the layer-6 `denyKeywords` op that applies after all of that layer's other effects.
+  {
+    const m = lower.match(/^(.+?) loses? ([a-z ]+?) and can't have or gain ([a-z ]+)$/);
+    if (m !== null && m[2] === m[3] && KEYWORD_SET.has(m[2] as string)) {
+      const affects = parseSubject(m[1] as string, card);
+      if (affects === null) return null;
+      return [{ affects, op: { layer: 6, denyKeywords: [m[2] as KeywordAbility] } }];
+    }
+  }
   if (lower === "~ can't be blocked") {
     return [{ affects: SELF, op: { layer: 6, setCantBeBlocked: true } }];
   }
@@ -2081,8 +2092,19 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
             : kw.keywords.map((keyword) => ({ affects, op: { layer: 6, addKeyword: keyword } }));
       if (countClause && grants !== null) {
         // "for each <noun>" counts like the general arm above; a non-X amount multiplies it.
+        // "for each Equipment attached to it" (Golem-Skin Gauntlets): "it" is the creature this
+        // source is attached to, so the count is that creature's attachments, any controller.
+        const attachedTo = countClause.match(/^(aura|equipment) attached to it$/);
         const countVal: Value | null =
-          m[4] === 'for each' ? parseDynamicCountValue('the number of ' + countClause, card) : null;
+          m[4] !== 'for each'
+            ? null
+            : attachedTo !== null
+              ? {
+                  kind: 'aurasAttachedToSource',
+                  ...(attachedTo[1] === 'equipment' ? { subtype: 'Equipment' as const } : {}),
+                  host: 'attachedTo' as const,
+                }
+              : parseDynamicCountValue('the number of ' + countClause, card);
         if (countVal !== null) {
           const power: Value | number = pStr.toLowerCase().includes('x')
             ? countVal

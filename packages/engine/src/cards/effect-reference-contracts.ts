@@ -21,6 +21,7 @@ type ReferenceField =
   | 'checkTarget'
   | 'targetSlot'
   | 'bSlot'
+  | 'secondSlot'
   | 'cardsSlot'
   | 'playerSlot'
   | 'controlledBy'
@@ -98,6 +99,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   playersCantGainLifeThisTurn: {},
   chooseOne: {},
   fight: { first: permanent, second: permanent },
+  fightUpToOne: { first: permanent, secondSlot: many(permanent) },
   pumpEachUntilEot: {},
   doublePowerAndToughnessEachUntilEot: {},
   grantKeywordEachUntilEot: {},
@@ -475,6 +477,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   reanimateTargetHasteExileAtYourNextEndStep: { target: graveyard },
   returnDiedTriggerObjectTapped: {},
   returnDiedTriggerObjectAtNextEndStep: {},
+  returnDiedTriggerObject: {},
   returnRememberedGraveyardCard: {},
   returnDepartedSourceToBattlefield: {},
   attach: {},
@@ -500,6 +503,7 @@ const REFERENCE_FIELDS: ReadonlySet<string> = new Set<ReferenceField>([
   'checkTarget',
   'targetSlot',
   'bSlot',
+  'secondSlot',
   'cardsSlot',
   'playerSlot',
   'controlledBy',

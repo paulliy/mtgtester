@@ -3333,6 +3333,106 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(life(page, 'P2')).toHaveText('38');
       await expect(permanent(page, 'P1', 'Blood')).toHaveCount(0);
     },
+    'minions-return-steals-dying-creature': async (page) => {
+      await castTargeting(page, "Minion's Return", ['P2', 'Scenario Bear']);
+      await passStackUntil(
+        page,
+        permanent(page, 'P2', "Minion's Return").or(permanent(page, 'P1', "Minion's Return")),
+      );
+      await castTargeting(page, 'Scenario Doom', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
+    'minions-return-other-creature-stays-dead': async (page) => {
+      await castTargeting(page, "Minion's Return", ['P2', 'Scenario Ogre']);
+      await passStackUntil(
+        page,
+        permanent(page, 'P2', "Minion's Return").or(permanent(page, 'P1', "Minion's Return")),
+      );
+      await castTargeting(page, 'Scenario Doom', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'luminous-broodmoth-returns-creature-without-flying': async (page) => {
+      await cast(page, 'Luminous Broodmoth', /Luminous Broodmoth[^]*resolves/);
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Bear']);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, bear.locator('.counters').filter({ hasText: /flying/i }));
+      await expect(bear.locator('.keywords')).toContainText(/flying/i);
+    },
+    'luminous-broodmoth-flyer-stays-dead': async (page) => {
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Bird']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bird'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bird')).toHaveCount(0);
+    },
+    'archetype-of-imagination-opponents-lose-flying': async (page) => {
+      await cast(page, 'Archetype of Imagination', /Archetype of Imagination[^]*resolves/);
+      await passUntil(page, permanent(page, 'P1', 'Archetype of Imagination'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.keywords')).toContainText(
+        /flying/i,
+      );
+      await expect(permanent(page, 'P2', 'Scenario Bird').locator('.keywords')).toHaveCount(0);
+    },
+    'archetype-of-imagination-opponent-cant-gain-flying': async (page) => {
+      await castAt(page, 'Scenario Wings', ['P2', 'Scenario Bear'], /Scenario Wings[^]*resolves/);
+      await settled(page);
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.keywords')).toHaveCount(0);
+    },
+    'golem-skin-gauntlets-counts-each-equipment': async (page) => {
+      await equipTo(page, 'Golem-Skin Gauntlets', 'Scenario Bear');
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').locator('.pt').filter({ hasText: '4/2' }),
+      );
+    },
+    'golem-skin-gauntlets-alone-plus-one': async (page) => {
+      await equipTo(page, 'Golem-Skin Gauntlets', 'Scenario Bear');
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').locator('.pt').filter({ hasText: '3/2' }),
+      );
+    },
+    'smell-fear-fights-chosen-creature': async (page) => {
+      await startCast(page, 'Smell Fear');
+      const ogre = permanent(page, 'P1', 'Scenario Ogre').first();
+      await expect(ogre).toHaveClass(/targetable|actionable/);
+      await ogre.click();
+      await chooseUpTo(page, ['Scenario Bear'], false);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'smell-fear-no-second-target-no-fight': async (page) => {
+      await startCast(page, 'Smell Fear');
+      const ogre = permanent(page, 'P1', 'Scenario Ogre').first();
+      await expect(ogre).toHaveClass(/targetable|actionable/);
+      await ogre.click();
+      await chooseUpTo(page, [], true);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Smell Fear'));
+      await settled(page);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'murderous-rider-dies-goes-to-library-bottom': async (page) => {
+      await cast(page, 'Murderous Rider', /Murderous Rider[^]*resolves/);
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Murderous Rider // Swift End']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Doom'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Murderous Rider // Swift End')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', /Murderous Rider/)).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Exile', /Murderous Rider/)).toHaveCount(0);
+    },
+    'murderous-rider-exiled-no-trigger': async (page) => {
+      await castAt(
+        page,
+        'Scenario Banish',
+        ['P1', 'Murderous Rider // Swift End'],
+        /Scenario Banish[^]*resolves/,
+      );
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', /Murderous Rider/));
+    },
     'sigiled-sword-of-valeron-knight-enters-attacking': async (page) => {
       await equipTo(page, 'Sigiled Sword of Valeron', 'Scenario Bear');
       await attack(page, [['Scenario Bear', 'P2']]);

@@ -750,6 +750,11 @@ export type Effect =
   | { op: 'chooseOne'; options: { effects: Effect[]; description: string }[] }
   /** Two creatures deal damage equal to their power to each other simultaneously (CR 701.12). */
   | { op: 'fight'; first: EffectRef; second: EffectRef }
+  /**
+   * "Target creature you control fights up to one target creature you don't control" (Smell
+   * Fear): `secondSlot` is a 0..1 count slot; with nothing chosen there, no fight happens.
+   */
+  | { op: 'fightUpToOne'; first: EffectRef; secondSlot: number }
   | {
       op: 'pumpEachUntilEot';
       selector: Selector;
@@ -2532,7 +2537,15 @@ export type Effect =
    * 400.7e); if that card has left that zone, nothing moves. `fromTop` is 1-based, and a library
    * too short for that position takes it on the bottom (CR 401.7).
    */
-  | { op: 'putDepartedSourceIntoLibrary'; fromTop: number }
+  | {
+      op: 'putDepartedSourceIntoLibrary';
+      fromTop: number;
+      /**
+       * "Put it on the bottom of its owner's library" (Murderous Rider), or "shuffle it into its
+       * owner's library" (Cavalier of Gales): `fromTop` is unused then.
+       */
+      to?: 'bottom' | 'shuffle';
+    }
   /**
    * "Return it to its owner's hand" after the source left the battlefield (Fallen Ideal): "it" is
    * the card the source became in a graveyard or exile (CR 400.7e); if that card has left that
@@ -2596,6 +2609,18 @@ export type Effect =
    * step" is the first to begin after this resolves, whoever's turn it is (CR 603.7).
    */
   | { op: 'returnDiedTriggerObjectAtNextEndStep'; returnUnder: 'owner' }
+  /**
+   * "When enchanted creature dies, return that card to the battlefield under your control"
+   * (Minion's Return, Fungal Fortitude, Luminous Broodmoth): the card the trigger's dying subject
+   * became in a graveyard (CR 400.7e), right away. A card that has left the graveyard, or a token
+   * that ceased to exist, returns nothing. `counter` is on it as it enters.
+   */
+  | {
+      op: 'returnDiedTriggerObject';
+      returnUnder: 'owner' | 'sourceController';
+      tapped?: true;
+      counter?: string;
+    }
   /**
    * "Exile it at the beginning of the next end step" right after "create a … token" (Daring
    * Piracy): each token this resolution created and still on the battlefield gets a delayed

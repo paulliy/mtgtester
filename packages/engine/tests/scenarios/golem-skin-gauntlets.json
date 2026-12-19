@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Golem-Skin Gauntlets",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equip {1}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "golem-skin-gauntlets-counts-each-equipment",
+      "title": "Golem-Skin Gauntlets: +1/+0 for each Equipment on the creature, itself included",
+      "clauses": [1, 2],
+      "instructions": [
+        "Equip Golem-Skin Gauntlets to Scenario Bear, which already has Scenario Blade attached."
+      ],
+      "expectedOutcome": "Two Equipment are attached to Scenario Bear, so it is 4/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Golem-Skin Gauntlets",
+            "Scenario Bear",
+            {
+              "card": "Scenario Blade",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "golem-skin-gauntlets-alone-plus-one",
+      "title": "Golem-Skin Gauntlets: alone it gives +1/+0",
+      "clauses": [1, 2],
+      "instructions": ["Equip Golem-Skin Gauntlets to Scenario Bear with nothing else attached."],
+      "expectedOutcome": "Only the Gauntlets are attached, so Scenario Bear is 3/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Golem-Skin Gauntlets", "Scenario Bear", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

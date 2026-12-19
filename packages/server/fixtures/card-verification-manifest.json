@@ -28287,6 +28287,195 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "6cbe76c6-2b64-4389-b5f9-0b221cd92312": {
+      "name": "Minion's Return",
+      "oracleSha256": "bb138b179b50652375489f19145768d1c160366c34882bf163bbd17110824c2b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When enchanted creature dies, return that card to the battlefield under your control.",
+          "implementation": [
+            "interpreter: dies trigger on the enchanted creature; returnDiedTriggerObject under the source controller: the card the dying creature became in a graveyard (CR 400.7e), if still there"
+          ],
+          "engineTestIds": [
+            "cards/minions-return.test.ts::minions-return-steals-dying-creature",
+            "cards/minions-return.test.ts::minions-return-other-creature-stays-dead",
+            "batch38.test.ts::minions-return-card-left-graveyard-returns-nothing",
+            "batch38.test.ts::minions-return-token-returns-nothing",
+            "batch38.test.ts::batch38-ir"
+          ],
+          "viewerScenarioIds": [
+            "minions-return-steals-dying-creature",
+            "minions-return-other-creature-stays-dead"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "28c7c816-07e7-42fb-923c-bf149ba28b38": {
+      "name": "Luminous Broodmoth",
+      "oracleSha256": "07a9d9b2474d268dfec480ba2cb772990a92e7a7057bf4fae177882ca9ffc48c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.",
+          "implementation": [
+            "interpreter: dies trigger subject \"creature you control without flying\" (not hasKeyword flying); returnDiedTriggerObject under its owner with a flying counter"
+          ],
+          "engineTestIds": [
+            "cards/luminous-broodmoth.test.ts::luminous-broodmoth-returns-creature-without-flying",
+            "cards/luminous-broodmoth.test.ts::luminous-broodmoth-flyer-stays-dead",
+            "batch38.test.ts::batch38-ir"
+          ],
+          "viewerScenarioIds": [
+            "luminous-broodmoth-returns-creature-without-flying",
+            "luminous-broodmoth-flyer-stays-dead"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a5458de0-0f61-49a3-a013-d90f92559809": {
+      "name": "Archetype of Imagination",
+      "oracleSha256": "7a68f5f37e5d2a85da60e785a812741d003174ff8cf7d5a3b18a07585c87dc6f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control have flying.",
+          "implementation": [
+            "interpreter: anthem grant of flying to creatures you control (existing grammar)"
+          ],
+          "engineTestIds": [
+            "cards/archetype-of-imagination.test.ts::archetype-of-imagination-opponents-lose-flying"
+          ],
+          "viewerScenarioIds": ["archetype-of-imagination-opponents-lose-flying"]
+        },
+        {
+          "oracleText": "Creatures your opponents control lose flying and can't have or gain flying.",
+          "implementation": [
+            "interpreter: layer-6 denyKeywords static over creatures your opponents control, applied after every other layer-6 effect so no grant gives it back"
+          ],
+          "engineTestIds": [
+            "cards/archetype-of-imagination.test.ts::archetype-of-imagination-opponents-lose-flying",
+            "cards/archetype-of-imagination.test.ts::archetype-of-imagination-opponent-cant-gain-flying",
+            "batch38.test.ts::archetype-denies-printed-and-counter-flying",
+            "batch38.test.ts::batch38-refusals"
+          ],
+          "viewerScenarioIds": [
+            "archetype-of-imagination-opponents-lose-flying",
+            "archetype-of-imagination-opponent-cant-gain-flying"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2a956224-8bdb-40d8-8405-2aa29eb228e0": {
+      "name": "Golem-Skin Gauntlets",
+      "oracleSha256": "d07f20fe10bbbbf2fe6d5ee5d56ec932796efa40771e470da0afaa06b99feacd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+0 for each Equipment attached to it.",
+          "implementation": [
+            "interpreter: equipped creature gets +1/+0 times the Equipment attached to the creature this is attached to (aurasAttachedToSource subtype Equipment, host attachedTo)"
+          ],
+          "engineTestIds": [
+            "cards/golem-skin-gauntlets.test.ts::golem-skin-gauntlets-counts-each-equipment",
+            "cards/golem-skin-gauntlets.test.ts::golem-skin-gauntlets-alone-plus-one",
+            "batch38.test.ts::golem-skin-gauntlets-ignores-auras"
+          ],
+          "viewerScenarioIds": [
+            "golem-skin-gauntlets-counts-each-equipment",
+            "golem-skin-gauntlets-alone-plus-one"
+          ]
+        },
+        {
+          "oracleText": "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip {2} (existing grammar)"],
+          "engineTestIds": [
+            "cards/golem-skin-gauntlets.test.ts::golem-skin-gauntlets-alone-plus-one"
+          ],
+          "viewerScenarioIds": ["golem-skin-gauntlets-alone-plus-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c9739382-9fe0-4d24-b58e-1e45a88491b6": {
+      "name": "Smell Fear",
+      "oracleSha256": "47f778b2737c5e7f3637b53a99245b4021d91ca1c6fdaa1e407548064f77888a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+          "implementation": ["interpreter: proliferate (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Target creature you control fights up to one target creature you don't control.",
+          "implementation": [
+            "interpreter: fightUpToOne: a target creature you control and a 0..1 count slot of creatures you don't control; nothing fights when none is chosen"
+          ],
+          "engineTestIds": [
+            "cards/smell-fear.test.ts::smell-fear-fights-chosen-creature",
+            "cards/smell-fear.test.ts::smell-fear-no-second-target-no-fight",
+            "batch38.test.ts::batch38-refusals"
+          ],
+          "viewerScenarioIds": [
+            "smell-fear-fights-chosen-creature",
+            "smell-fear-no-second-target-no-fight"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1080c5b5-6651-4c6a-93e6-099fbe389e26": {
+      "name": "Murderous Rider // Swift End",
+      "oracleSha256": "74cea1693716745bbaa890ca0531f1d42ec4f773b19b218bb337df94b65554d0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature dies, put it on the bottom of its owner's library.",
+          "implementation": [
+            "interpreter: dies trigger; putDepartedSourceIntoLibrary to bottom: the card it became in the graveyard (CR 400.7e)"
+          ],
+          "engineTestIds": [
+            "cards/murderous-rider.test.ts::murderous-rider-dies-goes-to-library-bottom",
+            "cards/murderous-rider.test.ts::murderous-rider-exiled-no-trigger",
+            "batch38.test.ts::batch38-ir"
+          ],
+          "viewerScenarioIds": [
+            "murderous-rider-dies-goes-to-library-bottom",
+            "murderous-rider-exiled-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
