@@ -28,6 +28,7 @@ import type {
 import type { Condition } from '../../src/cards/condition';
 import type { CardDefinition } from '../../src/cards/definition';
 import { interpretCard } from '../../src/cards/interpret';
+import type { Selector } from '../../src/cards/selector';
 import type { Value } from '../../src/cards/value';
 import type { ParsedManaCost } from '../../src/mana/cost';
 import {
@@ -534,6 +535,19 @@ function addEffect(
       draft.outcome.push(
         `${sourceName} deals ${n} damage to the target ${n}-toughness creature, which dies`,
       );
+      return null;
+    }
+    case 'putCountersEach': {
+      // "Put a quest counter on Sierra" (Sierra, Nuka's Biggest Fan): the source alone, the same
+      // check `putCounters` on the source makes.
+      if ((e['selector'] as Selector | undefined)?.kind !== 'self')
+        return 'counters on a selection';
+      const n = amountOf(e['count'] as Value);
+      if (n === null) return 'counters of a non-constant count';
+      draft.expect.push({
+        counters: { card: sourceName, counter: e['counter'] as string, equals: n, player: 'P1' },
+      });
+      draft.outcome.push(`${sourceName} gets ${n} ${e['counter'] as string} counter(s)`);
       return null;
     }
     case 'destroy':
@@ -1209,8 +1223,34 @@ function primerFor(condition: Condition | undefined): Primer | null {
   };
 }
 
+/**
+ * Whether `selector` surely matches `card` itself as a creature P1 controls: only controller-you,
+ * creature type, and subtype leaves (or a list of subtypes) the card's own type line satisfies.
+ * Anything else is refused, so the draft never relies on a guess.
+ */
+function selectorMatchesOwnCreature(selector: Selector | undefined, card: OracleCard): boolean {
+  if (selector === undefined || !card.types.includes('Creature')) return false;
+  const leaf = (part: Selector): boolean => {
+    switch (part.kind) {
+      case 'controller':
+        return part.who === 'you';
+      case 'type':
+        return card.types.includes(part.value);
+      case 'subtype':
+        return card.subtypes.includes(part.value);
+      case 'anyOf':
+        return part.of.some(leaf);
+      case 'allOf':
+        return part.of.every(leaf);
+      default:
+        return false;
+    }
+  };
+  return leaf(selector);
+}
+
 /** Turn-structure triggers the generator drafts, by `trigger.when` and its player or subject. */
-function phaseStart(trigger: Record<string, unknown>): PhaseStart | null {
+function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseStart | null {
   const keys = Object.keys(trigger).sort().join(',');
   const subject = trigger['subject'] as { kind?: string } | undefined;
   switch (trigger['when']) {
@@ -1265,7 +1305,19 @@ function phaseStart(trigger: Record<string, unknown>): PhaseStart | null {
       // only damage dealt is that combat damage, to an opponent.
       const selector = (subject as { selector?: { kind?: string } } | undefined)?.selector;
       const bearer = subject?.kind === 'permanent' && selector?.kind === 'attachedToSource';
-      if (keys !== 'subject,when' || (subject?.kind !== 'self' && !bearer)) return null;
+      // "Whenever a Goblin or Orc you control deals combat damage to a player" on a Goblin
+      // (Moria Marauder), "one or more creatures you control" on a creature (Sierra): the card is
+      // itself one of the subjects, so its own unblocked attack fires the trigger.
+      const sourceMatches =
+        subject?.kind === 'permanent' &&
+        trigger['when'] === 'dealsCombatDamageToPlayer' &&
+        card !== undefined &&
+        // Double strike deals damage, and triggers, twice: the drafted counts assume once.
+        !card.keywords.some((keyword) => keyword.toLowerCase() === 'double strike') &&
+        selectorMatchesOwnCreature(selector as Selector | undefined, card);
+      const plainKeys =
+        keys === 'subject,when' || (sourceMatches && keys === 'aggregate,subject,when');
+      if (!plainKeys || (subject?.kind !== 'self' && !bearer && !sourceMatches)) return null;
       return {
         continue: { throughCombat: true },
         attack: true,
@@ -2459,7 +2511,8 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       });
       return;
     }
-    const phase = trigger === undefined ? null : phaseStart(trigger as Record<string, unknown>);
+    const phase =
+      trigger === undefined ? null : phaseStart(trigger as Record<string, unknown>, card);
     if (phase !== null) {
       const candidates = triggerLines.filter((line) => phase.line.test(lines[line - 1]!));
       parts.push({

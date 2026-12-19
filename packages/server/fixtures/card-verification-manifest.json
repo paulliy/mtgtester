@@ -27734,6 +27734,110 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "4d31d3f4-4748-4713-808f-24699fcd7b10": {
+      "name": "Slice from the Shadows",
+      "oracleSha256": "ce2464a3882db8857ed50e61b813990bbfbbc82b0cda664ed31c27f3306b84dc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered. (This includes by the ward ability.)",
+          "implementation": ["interpreter: this spell can't be countered (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Target creature gets -X/-X until end of turn.",
+          "implementation": [
+            "interpreter: pumpUntilEot on a target creature with power and toughness negate(xValue), locked as the spell resolves (CR 107.3, 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/slice-from-the-shadows.test.ts::slice-from-the-shadows-x-two-kills",
+            "cards/slice-from-the-shadows.test.ts::slice-from-the-shadows-x-one-shrinks",
+            "batch34.test.ts::batch34-x-pump-ir",
+            "batch34.test.ts::batch34-refusals"
+          ],
+          "viewerScenarioIds": [
+            "slice-from-the-shadows-x-two-kills",
+            "slice-from-the-shadows-x-one-shrinks"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce36a450-68a6-4519-a9f0-0e3b772054eb": {
+      "name": "Alania's Pathmaker",
+      "oracleSha256": "63859a1f209008e95fe5b0816ded3f03f45f18d210ee12abd9a346c3bac6ae87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card.",
+          "implementation": [
+            "interpreter: enters trigger; exileTopNPlayableUntilEot count 1 with throughNextTurn (the singular \"top card\" wording)"
+          ],
+          "engineTestIds": [
+            "cards/alanias-pathmaker.test.ts::alanias-pathmaker-play-exiled-card-this-turn",
+            "cards/alanias-pathmaker.test.ts::alanias-pathmaker-play-exiled-card-next-turn"
+          ],
+          "viewerScenarioIds": [
+            "alanias-pathmaker-play-exiled-card-this-turn",
+            "alanias-pathmaker-play-exiled-card-next-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d3b49970-46b7-441b-bff8-8403d982b8a7": {
+      "name": "Majestic Heliopterus",
+      "oracleSha256": "24b77c9e5c1c73f047b36f846f01a44002daaad44eaec117320118e11deb3eb4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, another target Dinosaur you control gains flying until end of turn.",
+          "implementation": [
+            "interpreter: self attacks trigger; grantKeywordUntilEot flying on another target permanent you control with the Dinosaur subtype"
+          ],
+          "engineTestIds": [
+            "cards/majestic-heliopterus.test.ts::majestic-heliopterus-dinosaur-gains-flying",
+            "cards/majestic-heliopterus.test.ts::majestic-heliopterus-non-dinosaur-no-flying",
+            "batch34.test.ts::batch34-refusals"
+          ],
+          "viewerScenarioIds": [
+            "majestic-heliopterus-dinosaur-gains-flying",
+            "majestic-heliopterus-non-dinosaur-no-flying"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63e8ac70-0ec3-4bef-832f-e3f4c8a692ad": {
+      "name": "Tuya Bearclaw",
+      "oracleSha256": "6688a14be495949db64bb22fcb4ededd3add140923fc14dc0517a518cd8c94fc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Tuya Bearclaw attacks, it gets +X/+X until end of turn, where X is the greatest power among other creatures you control.",
+          "implementation": [
+            "interpreter: self attacks trigger; \"it gets +X/+X\" as pumpEachUntilEot on the source with X bound to the greatest power among other creatures you control"
+          ],
+          "engineTestIds": [
+            "cards/tuya-bearclaw.test.ts::tuya-bearclaw-gets-greatest-other-power",
+            "cards/tuya-bearclaw.test.ts::tuya-bearclaw-alone-gets-nothing",
+            "batch34.test.ts::batch34-refusals"
+          ],
+          "viewerScenarioIds": [
+            "tuya-bearclaw-gets-greatest-other-power",
+            "tuya-bearclaw-alone-gets-nothing"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

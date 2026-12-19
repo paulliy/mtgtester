@@ -29627,9 +29627,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads the other orders of the exile-top-card impulse block (batch 34)."
       }
     },
     {

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Majestic Heliopterus",
+  "supportCards": [
+    {
+      "name": "Scenario Dinosaur",
+      "typeLine": "Creature — Dinosaur",
+      "manaCost": "{2}{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "majestic-heliopterus-dinosaur-gains-flying",
+      "title": "Majestic Heliopterus: another Dinosaur gains flying",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Majestic Heliopterus and Scenario Dinosaur. The trigger targets Scenario Dinosaur. P2's Scenario Ogre can't block a flier."
+      ],
+      "expectedOutcome": "Scenario Dinosaur gains flying, so P2 can't block either attacker and takes 4 (36).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Majestic Heliopterus", "Scenario Dinosaur"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "majestic-heliopterus-non-dinosaur-no-flying",
+      "title": "Majestic Heliopterus: a creature that isn't a Dinosaur can't be targeted",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Majestic Heliopterus and Scenario Bear. P2 blocks Scenario Bear with Scenario Ogre."
+      ],
+      "expectedOutcome": "There is no legal Dinosaur target, so Scenario Bear doesn't gain flying; it is blocked and dies, and P2 takes 2 (38).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Majestic Heliopterus", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

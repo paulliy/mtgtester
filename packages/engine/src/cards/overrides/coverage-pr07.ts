@@ -344,7 +344,6 @@ export function registerCoveragePr07Overrides(): void {
     'b2d1f87b-a11f-43eb-8b89-b48945320d73',
     'Life of the Party',
     [
-      'Whenever ~ attacks, it gets +X/+0 until end of turn, where X is the number of creatures you control.',
       "When ~ enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens are goaded for the rest of the game.",
     ],
     {

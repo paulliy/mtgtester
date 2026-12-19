@@ -22,7 +22,7 @@ import { executeAbility } from '../src/effects/resolve';
 import { fixtureOracleId, getOverride } from '../src/cards/overrides';
 import { allOfConditions, type Condition } from '../src/cards/condition';
 import type { Phase, Step } from '@mtg/shared';
-import type { DecisionOutcome, PendingDecision } from '../src/decisions';
+import type { DecisionOutcome, GameGen, PendingDecision } from '../src/decisions';
 import { addMana } from '../src/mana/pool';
 import { priorityCheckpoint } from '../src/sba/sba';
 import { resolveTopOfStack } from '../src/stack/stack';
@@ -363,16 +363,37 @@ const aimAt =
 
 const handSize = (ctx: GameContext, playerId: string) => playerById(ctx, playerId).hand.length;
 
+/** A settle yields this many decisions at most: a runaway trigger loop fails instead of hanging. */
+const SETTLE_DECISION_LIMIT = 2000;
+
+/** `gen`, failing once it has yielded more than `limit` decisions (forced ones included). */
+function* bounded<T>(gen: GameGen<T>, limit: number): GameGen<T> {
+  let yielded = 0;
+  let step = gen.next();
+  while (step.done !== true) {
+    yielded++;
+    expect(yielded, 'the game ran away (a trigger loop never ends)').toBeLessThanOrEqual(limit);
+    const outcome: DecisionOutcome = yield step.value;
+    step = gen.next(outcome);
+  }
+  return step.value;
+}
+
 /**
  * Run the normal priority loop with every player passing: pending triggers go on the stack and
  * resolve in order. Non-priority decisions go to `answer` (default: first option).
  */
 function settle(ctx: GameContext, answer?: Answer) {
-  return pump(runPrioritySequence(ctx), (decision, count) => {
-    const pass = decision.options.findIndex((option) => option.type === 'pass');
-    if (pass >= 0) return { index: pass, targets: new Map() };
-    return answer?.(decision, count) ?? { index: 0, targets: new Map() };
-  });
+  return pump(
+    bounded(runPrioritySequence(ctx), SETTLE_DECISION_LIMIT),
+    (decision, count) => {
+      const pass = decision.options.findIndex((option) => option.type === 'pass');
+      if (pass >= 0) return { index: pass, targets: new Map() };
+      return answer?.(decision, count) ?? { index: 0, targets: new Map() };
+    },
+    // Every unforced decision gets an answer above, so strict never throws.
+    { strict: true },
+  );
 }
 
 /** It is `playerId`'s end step: its beginning-of-end-step triggers go on the stack and resolve. */

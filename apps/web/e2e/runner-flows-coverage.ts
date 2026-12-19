@@ -294,6 +294,29 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirm)) await confirm.click();
   }
 
+  /** Cast Slice from the Shadows with `x` on P2's `target`. */
+  async function sliceWithX(page: Page, x: number, target: string): Promise<void> {
+    await startCast(page, 'Slice from the Shadows');
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    const chosen = permanent(page, 'P2', target).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
+  /** Cast `name` from exile through the "playable now" strip. */
+  async function castExiled(page: Page, name: string): Promise<void> {
+    const play = page
+      .locator('.playable-now')
+      .getByRole('button', { name: new RegExp(name) })
+      .first();
+    await passUntil(page, play);
+    await play.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Activate Birthing Pod sacrificing `victim`, the only creature, so the sacrifice is forced. */
   async function podSacrificing(page: Page, victim: string): Promise<void> {
     await activateOnly(page, 'Birthing Pod');
@@ -3132,6 +3155,52 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P1', 'Foundry Street Denizen').locator('.pt')).toHaveText(
         '1/1',
       );
+    },
+    'slice-from-the-shadows-x-two-kills': async (page) => {
+      await sliceWithX(page, 2, 'Scenario Bear');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+    },
+    'slice-from-the-shadows-x-one-shrinks': async (page) => {
+      await sliceWithX(page, 1, 'Scenario Ogre');
+      const ogre = permanent(page, 'P2', 'Scenario Ogre');
+      await passStackUntil(page, ogre.locator('.pt').filter({ hasText: '2/2' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'alanias-pathmaker-play-exiled-card-this-turn': async (page) => {
+      await cast(page, "Alania's Pathmaker", /Alania's Pathmaker[^]*resolves/);
+      await castExiled(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear').first());
+    },
+    'alanias-pathmaker-play-exiled-card-next-turn': async (page) => {
+      await cast(page, "Alania's Pathmaker", /Alania's Pathmaker[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Bear'));
+      // All four lands paid for Alania's Pathmaker: the Bear waits for P1's next turn.
+      await castExiled(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear').first());
+    },
+    'majestic-heliopterus-dinosaur-gains-flying': async (page) => {
+      await attack(page, [
+        ['Majestic Heliopterus', 'P2'],
+        ['Scenario Dinosaur', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'majestic-heliopterus-non-dinosaur-no-flying': async (page) => {
+      await attack(page, [
+        ['Majestic Heliopterus', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'tuya-bearclaw-gets-greatest-other-power': async (page) => {
+      await attack(page, [['Tuya Bearclaw', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'tuya-bearclaw-alone-gets-nothing': async (page) => {
+      await attack(page, [['Tuya Bearclaw', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P1', 'Tuya Bearclaw').locator('.pt')).toHaveText('2/2');
     },
   };
 }

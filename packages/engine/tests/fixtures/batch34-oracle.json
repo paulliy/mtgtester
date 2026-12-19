@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "ce2464a3882db8857ed50e61b813990bbfbbc82b0cda664ed31c27f3306b84dc",
+      "card": {
+        "oracleId": "4d31d3f4-4748-4713-808f-24699fcd7b10",
+        "scryfallId": "317800b3-6b2d-4de6-8e44-7e54dd623055",
+        "name": "Slice from the Shadows",
+        "manaCost": "{X}{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell can't be countered. (This includes by the ward ability.)\nTarget creature gets -X/-X until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "63859a1f209008e95fe5b0816ded3f03f45f18d210ee12abd9a346c3bac6ae87",
+      "card": {
+        "oracleId": "ce36a450-68a6-4519-a9f0-0e3b772054eb",
+        "scryfallId": "d3871fe6-e26e-4ab4-bd81-7e3c7b8135c1",
+        "name": "Alania's Pathmaker",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Otter Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Otter",
+          "Wizard"
+        ],
+        "oracleText": "When this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card.",
+        "power": "4",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "24b77c9e5c1c73f047b36f846f01a44002daaad44eaec117320118e11deb3eb4",
+      "card": {
+        "oracleId": "d3b49970-46b7-441b-bff8-8403d982b8a7",
+        "scryfallId": "637741c4-5420-4a54-839e-4fd454d93172",
+        "name": "Majestic Heliopterus",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Flying\nWhenever this creature attacks, another target Dinosaur you control gains flying until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "50d1cf3ee00d0639782b5a249523a0645dcb56b6219bb220dba50635eb32c401",
+      "card": {
+        "oracleId": "41623eab-38b5-4058-8de2-e6b8706de7a2",
+        "scryfallId": "00a87f71-8dbe-44e1-b69b-a03f6ab62055",
+        "name": "Otepec Huntmaster",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "Dinosaur spells you cast cost {1} less to cast.\n{T}: Target Dinosaur gains haste until end of turn.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "173a594c92146cf80e7ffef1d4f48fc3c4cb5f6d15c1cab2880515586068c9bb",
+      "card": {
+        "oracleId": "9f0027e3-815b-4965-9ef4-3c4814c62cf3",
+        "scryfallId": "f33d5394-2248-4654-bec5-33b144752586",
+        "name": "Moria Marauder",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Warrior"
+        ],
+        "oracleText": "Double strike\nWhenever a Goblin or Orc you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c5b46a098aa5d342eeb55c03b16515afbed0d7647451ecae1bb215bb3fe09db6",
+      "card": {
+        "oracleId": "360f7bfd-3b4c-4e87-a251-fd55c8a62320",
+        "scryfallId": "4e5ffa95-5c5f-449b-820a-7d5bc1688d29",
+        "name": "Armory Paladin",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Trample\nWhenever you cast an Aura or Equipment spell, exile the top card of your library. You may play that card until the end of your next turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2174d0609b54977e2376868f5a6281490fe4d6909cc859e6d3bece65293ab93a",
+      "card": {
+        "oracleId": "3b74c8ac-9c19-45b0-935f-8630b8da4543",
+        "scryfallId": "10986e5a-9fc6-41e2-8352-289328245171",
+        "name": "Clockwork Percussionist",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact Creature — Monkey Toy",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Monkey",
+          "Toy"
+        ],
+        "oracleText": "Haste\nWhen this creature dies, exile the top card of your library. You may play it until the end of your next turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7c1261e3e82e9890d17e541fd839b47e2fe470c8ead5e9a51e94b5a867ab355d",
+      "card": {
+        "oracleId": "3bfb3913-808d-444b-97c3-a90af3bc585b",
+        "scryfallId": "d263472e-1d75-4cb9-8f7b-986fa22bc841",
+        "name": "Earth Kingdom Protectors",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier Ally",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier",
+          "Ally"
+        ],
+        "oracleText": "Vigilance\nSacrifice this creature: Another target Ally you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0d3f4dcbd5355c74df1ef4d9a5748bdfc9ff699a9941895a6c3b8810bd195515",
+      "card": {
+        "oracleId": "e4fb15b6-02bb-4923-953a-69784ca780b8",
+        "scryfallId": "641dd97c-6577-4cab-8672-56f870477961",
+        "name": "Sierra, Nuka's Biggest Fan",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Citizen",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Citizen"
+        ],
+        "oracleText": "The Nuka-Cola Challenge — Whenever one or more creatures you control deal combat damage to a player, put a quest counter on Sierra and create a Food token.\nWhenever you sacrifice a Food, target creature you control gets +X/+X until end of turn, where X is the number of quest counters on Sierra.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food",
+          "The Nuka-Cola Challenge"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6688a14be495949db64bb22fcb4ededd3add140923fc14dc0517a518cd8c94fc",
+      "card": {
+        "oracleId": "63e8ac70-0ec3-4bef-832f-e3f4c8a692ad",
+        "scryfallId": "e146e10c-3104-442d-9383-0f670960180d",
+        "name": "Tuya Bearclaw",
+        "manaCost": "{1}{R}{G}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Whenever Tuya Bearclaw attacks, it gets +X/+X until end of turn, where X is the greatest power among other creatures you control.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "810825d0a4cb8f99a0027168546345a482333bffbd944a5ad845196ae096e22c",
+      "card": {
+        "oracleId": "60a3345c-3234-4f4b-baab-df12dad6b44b",
+        "scryfallId": "e3efb96a-a722-493a-be0e-a64583f8c3df",
+        "name": "Poison-Blade Mentor",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Assassin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Assassin"
+        ],
+        "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever this creature attacks, another target Assassin you control gains deathtouch until end of turn.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

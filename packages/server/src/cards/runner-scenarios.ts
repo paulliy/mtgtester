@@ -231,6 +231,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'alanias-pathmaker.json',
+    file: scenarioFile(
+      'alanias-pathmaker.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/alanias-pathmaker.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'alpha-authority.json',
     file: scenarioFile(
       'alpha-authority.json',
@@ -2498,6 +2511,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'majestic-heliopterus.json',
+    file: scenarioFile(
+      'majestic-heliopterus.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/majestic-heliopterus.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'malcator-purity-overseer.json',
     file: scenarioFile(
       'malcator-purity-overseer.json',
@@ -3821,6 +3847,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'slice-from-the-shadows.json',
+    file: scenarioFile(
+      'slice-from-the-shadows.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/slice-from-the-shadows.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sliver-hive.json',
     file: scenarioFile(
       'sliver-hive.json',
@@ -4427,6 +4466,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'turn-aside.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/turn-aside.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'tuya-bearclaw.json',
+    file: scenarioFile(
+      'tuya-bearclaw.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/tuya-bearclaw.json', import.meta.url),
         'utf8',
       ),
     ),
