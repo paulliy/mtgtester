@@ -101,12 +101,11 @@ describe('known engine gap detectors', () => {
   });
 
   it('stop refusing a shape once its gap is closed', () => {
-    // Leonin Warleader's attacking tokens: the token-created-attacking gap is closed, so its
-    // retired patch is no longer refused (it is recompiled through the normal checks).
+    // Leonin Warleader's attacking tokens: the token-created-attacking gap is closed, and since
+    // coverage batch 29 the interpreter models Leonin Warleader itself, so it is no compile target.
     const closed = DETECTORS.find((d) => d.id === 'token-created-attacking')!;
     expect(closed.open).toBe(false);
-    const warleader = compileTarget(pinned.get('Leonin Warleader')!)!;
-    expect(knownGapIssues(warleader, patches.get('Leonin Warleader')!.def)).toEqual([]);
+    expect(compileTarget(pinned.get('Leonin Warleader')!)).toBeNull();
 
     // Displace's group blink: the sequential-blink gap is closed (blinkEachChosen moves together).
     expect(DETECTORS.find((d) => d.id === 'sequential-blink')!.open).toBe(false);

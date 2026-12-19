@@ -18,7 +18,13 @@
  * action and which target were offered) and then confirms the draft.
  */
 import type { OracleCard } from '@mtg/shared';
-import type { Ability, ActivatedAbility, Effect, TargetSpec } from '../../src/cards/ability';
+import type {
+  Ability,
+  ActivatedAbility,
+  Effect,
+  TargetSpec,
+  TokenSpec,
+} from '../../src/cards/ability';
 import type { Condition } from '../../src/cards/condition';
 import type { CardDefinition } from '../../src/cards/definition';
 import { interpretCard } from '../../src/cards/interpret';
@@ -205,6 +211,8 @@ interface Draft {
   sourceTypes: readonly string[];
   /** What a `destroyEach` destroyed: P2's arranged nontoken permanents, by whether a creature. */
   destroyed?: { count: number; creature: boolean };
+  /** Tokens created tapped and attacking P2: only an attack trigger's combat has them deal damage. */
+  attackingTokens?: boolean;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -804,6 +812,40 @@ function addEffect(
       else draft.outcome.push(`P1 creates ${n} ${spec.name} token${n === 1 ? '' : 's'}`);
       return null;
     }
+    case 'createTokenAttacking': {
+      // Tokens put onto the battlefield attacking (CR 508.4): each asks whom it attacks, P2 here,
+      // and deals its combat damage to P2 unblocked.
+      if (e['powerOverride'] !== undefined || e['toughnessOverride'] !== undefined)
+        return 'a token with changed size';
+      if (
+        e['player'] !== undefined ||
+        e['defender'] !== undefined ||
+        e['sacrificeAt'] !== undefined
+      )
+        return 'an attacking token with a rider';
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'tokens of a non-constant count';
+      const spec = e['spec'] as TokenSpec;
+      if (typeof spec.power !== 'number' || spec.triggers !== undefined)
+        return 'an attacking token without a printed power';
+      const keywords = (spec.keywords ?? []).map((keyword) =>
+        typeof keyword === 'string' ? keyword : (keyword as { kind?: string }).kind,
+      );
+      if (keywords.some((keyword) => keyword !== 'lifelink'))
+        return 'an attacking token with keywords';
+      if (draft.attackingTokens === true) return 'two attacking token effects';
+      draft.attackingTokens = true;
+      for (let i = 0; i < n; i++) draft.choices.push('Attack P2');
+      draft.expect.push({
+        event: { type: 'tokenCreated', payload: escapeRegex(`"${spec.name}`), count: n },
+      });
+      draft.lifeDelta.P2 -= spec.power * n;
+      if (keywords.includes('lifelink')) draft.lifeDelta.P1 += spec.power * n;
+      draft.outcome.push(
+        `P1 creates ${n} ${spec.name} token${n === 1 ? '' : 's'} attacking P2, which deal${n === 1 ? 's' : ''} ${spec.power * n} combat damage`,
+      );
+      return null;
+    }
     default:
       return `the ${effect.op} effect`;
   }
@@ -1304,6 +1346,24 @@ const WATCHERS: Watcher[] = [
     play: false,
     p4Life: 0,
   },
+  {
+    // A multicolored spell (two colors, CR 105.2b), for "whenever you cast a multicolored spell".
+    spec: {
+      name: 'Scaffold Gold Spark',
+      typeLine: 'Sorcery',
+      manaCost: '{R}{W}',
+      oracleText: 'Target player gains 1 life.',
+    },
+    lands: ['Mountain', 'Plains'],
+    play: false,
+    p4Life: 1,
+  },
+  {
+    spec: { name: 'Scaffold Heirloom', typeLine: 'Legendary Artifact', manaCost: '{1}' },
+    lands: ['Plains'],
+    play: false,
+    p4Life: 0,
+  },
 ];
 
 /** The removal spell a dies-trigger draft casts on the card. */
@@ -1391,6 +1451,8 @@ function draftPart(
     const reason = addEffect(draft, effect, part.ability, card.name);
     if (reason !== null) return { gap: reason };
   }
+  if (draft.attackingTokens === true && part.phase?.attack !== true)
+    return { gap: 'attacking tokens outside an attack trigger' };
   finishLibrary(draft);
   // Every target slot needs a choice the draft placed.
   const slots = part.mode?.slots ?? part.ability.targets.map((_, slot) => slot);

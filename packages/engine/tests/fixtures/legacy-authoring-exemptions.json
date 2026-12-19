@@ -873,7 +873,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "sha256": "a6d5d7af2de0282d98857e82a98cb5b29fde5f0d155143089386cf0ee2c2e865",
+      "sha256": "22798c87d21f695ffa57921616ab3d940bc8e93788896b4882d3b8a7a7fedee1",
       "description": "registerW1RemainingOverrides"
     },
     {
