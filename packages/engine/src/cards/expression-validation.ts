@@ -243,6 +243,7 @@ const conditionShapes = {
   },
   opponentControlsMore: { selector: selector },
   controlsLandsWithSameName: { n: finite },
+  controlsGreatest: { selector: selector, stat: oneOf('power', 'toughness', 'manaValue') },
   opponentCount: { cmp: oneOf('>=', '<='), n: finite },
   anyPlayerLifeAtMost: { n: finite },
   anOpponentControls: { selector: selector, cmp: oneOf('>=', '<=', '=='), n: finite },

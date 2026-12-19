@@ -276,6 +276,22 @@ const atLeast = (left: Value, n: number): Condition => ({
 function parseMoreConditions(clause: string, card: OracleCard): Condition | null {
   if (clause === "it's your turn") return { kind: 'yourTurn' };
   if (clause === "it's not your turn") return { kind: 'notYourTurn' };
+  // "you control a creature with the greatest power among creatures on the battlefield" (High
+  // Score) / "you control the creature with the greatest toughness or tied for the greatest
+  // toughness" (Abzan Beastmaster): ties count, and only that card type is compared.
+  const greatest = clause.match(
+    /^you control (?:a|an|the) (creature|artifact) with the greatest (power|toughness|mana value)(?: among (creatures|artifacts) on the battlefield| or tied for the greatest (power|toughness|mana value))$/,
+  );
+  if (greatest !== null) {
+    const noun = greatest[1] as string;
+    const stat = greatest[2] as string;
+    if (greatest[3] !== undefined ? greatest[3] === `${noun}s` : greatest[4] === stat)
+      return {
+        kind: 'controlsGreatest',
+        selector: ofType(noun === 'creature' ? 'Creature' : 'Artifact'),
+        stat: stat === 'mana value' ? 'manaValue' : (stat as 'power' | 'toughness'),
+      };
+  }
   if (clause === 'a creature died this turn') return atLeast({ kind: 'creaturesDiedThisTurn' }, 1);
   if (clause === 'an opponent lost life this turn')
     return atLeast({ kind: 'opponentsLostLifeThisTurn' }, 1);

@@ -1627,6 +1627,7 @@ const families = {
       countPermanents: true,
       opponentControlsMore: true,
       controlsLandsWithSameName: true,
+      controlsGreatest: true,
       opponentCount: true,
       anyPlayerLifeAtMost: true,
       anOpponentControls: true,

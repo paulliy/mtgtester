@@ -1713,6 +1713,19 @@ function parseEffectSentenceUntraced(
         return [only, { op: 'doubleCountersTarget', target: only.target, counter: only.counter }];
     }
   }
+  // "Draw a card if you control the creature with the greatest toughness or tied for the
+  // greatest toughness" (Abzan Beastmaster): a trailing "if" is checked as the ability resolves,
+  // not when it triggers (CR 603.4 covers only an "if" right after the trigger condition).
+  {
+    const trailing = s.match(/^(.+?) if (you control (?:a|an|the) [a-z]+ with the greatest .+)$/);
+    if (trailing !== null) {
+      const condition = parseConditionClause(trailing[2] as string, card);
+      const then =
+        condition === null ? null : parseEffectSentence(trailing[1] as string, alloc, card, opts);
+      if (condition !== null && then !== null)
+        return [{ op: 'conditionalEffect', condition, then, else: [] }];
+    }
+  }
   // "Then if it has no ice counters on it, transform it." (Thing in the Ice) — a check made on
   // RESOLUTION, after the earlier sentences of the same ability have already run. Not CR 603.4's
   // intervening-if, which is checked when the ability would trigger; this one has to see the

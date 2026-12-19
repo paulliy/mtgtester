@@ -36,6 +36,26 @@ import {
 } from '../state/queries';
 import { spellManaValue } from '../state/objects';
 
+/**
+ * Whether a permanent the scope's controller controls has the greatest `stat` among every
+ * permanent on the battlefield matching `selector`, ties included (`controlsGreatest`).
+ */
+export function controlsGreatestStat(
+  ctx: GameContext,
+  scope: ValueScope,
+  selector: Selector,
+  stat: 'power' | 'toughness' | 'manaValue',
+): boolean {
+  const statOf = (perm: EnginePermanent): number =>
+    stat === 'manaValue'
+      ? spellManaValue(getDefByOracleId(ctx, perm.oracleId, perm.name), undefined)
+      : effectivePT(ctx, perm)[stat];
+  const matched = scopedPermanents(ctx, scope, selector, 'all');
+  if (matched.length === 0) return false;
+  const greatest = Math.max(...matched.map(statOf));
+  return matched.some((perm) => perm.controllerId === scope.controllerId && statOf(perm) === greatest);
+}
+
 /** The five basic land types (CR 305.6); Wastes is a land type but not a basic one. */
 const BASIC_LAND_TYPES: readonly string[] = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
 
