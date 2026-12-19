@@ -25,7 +25,7 @@
       "instructions": [
         "Cast Tri-Sentinel. Its trigger targets P2's Scenario Bear and P3's Scenario Brute."
       ],
-      "expectedOutcome": "Scenario Bear dies; Scenario Brute (4/4) survives with 3 damage; your own Scenario Bear can't be chosen and is untouched.",
+      "expectedOutcome": "Scenario Bear dies; Scenario Brute (4/4) is dealt 3 damage and survives; your own Scenario Bear can't be chosen and is untouched.",
       "seats": {
         "P1": {
           "hand": ["Tri-Sentinel, Act of Vengeance"],
@@ -74,6 +74,13 @@
             "player": "P3",
             "zone": "battlefield",
             "has": ["Scenario Brute"]
+          }
+        },
+        {
+          "event": {
+            "type": "damage",
+            "payload": "/\"target\":\"Scenario Brute\",.*\"amount\":3/",
+            "count": 1
           }
         },
         {

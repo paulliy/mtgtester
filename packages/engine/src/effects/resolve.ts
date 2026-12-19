@@ -2634,10 +2634,19 @@ function* executeAbilityEffects(
    * or less) whose remaining legal targets now exceed it affects none of them.
    */
   const chosenReferents = (slot: number): ObjectId[] =>
-    (countTargets?.[slot] ?? []).flatMap((id) => {
-      const currentId = movedReferent(id);
-      return currentId === null ? [] : [currentId];
-    });
+    // A per-player spec (Tri-Sentinel) was expanded into one slot per player: naming it names
+    // every slot of its group.
+    [
+      slot,
+      ...ability.targets.flatMap((candidate, index) =>
+        index !== slot && candidate.slotGroup === slot ? [index] : [],
+      ),
+    ].flatMap((index) =>
+      (countTargets?.[index] ?? []).flatMap((id) => {
+        const currentId = movedReferent(id);
+        return currentId === null ? [] : [currentId];
+      }),
+    );
   const legalChosenPermanents = (slot: number): EnginePermanent[] => {
     // A per-player spec (Nils) was expanded into one slot per player; naming it names them all.
     const slots = ability.targets.flatMap((candidate, index) =>

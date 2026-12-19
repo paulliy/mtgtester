@@ -35,6 +35,7 @@ import {
   spellDefinitionOf,
 } from '../state/queries';
 import { spellManaValue } from '../state/objects';
+import { permanentManaValue } from '../targets/legality';
 
 /**
  * Whether a permanent the scope's controller controls has the greatest `stat` among every
@@ -47,9 +48,7 @@ export function controlsGreatestStat(
   stat: 'power' | 'toughness' | 'manaValue',
 ): boolean {
   const statOf = (perm: EnginePermanent): number =>
-    stat === 'manaValue'
-      ? spellManaValue(getDefByOracleId(ctx, perm.oracleId, perm.name), undefined)
-      : effectivePT(ctx, perm)[stat];
+    stat === 'manaValue' ? permanentManaValue(ctx, perm) : effectivePT(ctx, perm)[stat];
   const matched = scopedPermanents(ctx, scope, selector, 'all');
   if (matched.length === 0) return false;
   const greatest = Math.max(...matched.map(statOf));

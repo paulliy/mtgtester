@@ -2896,6 +2896,8 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await decide(page, 'Target Scenario Bear');
       await decide(page, 'Target Scenario Brute');
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      // The second opponent's target is dealt its 3 too, and survives.
+      await expect(logLine(page, /deals 3 to Scenario Brute/)).toHaveCount(1);
       await expect(permanent(page, 'P3', 'Scenario Brute')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
     },
