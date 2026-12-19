@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Rite of Passage",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Scorch",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Scorch deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rite-of-passage-damaged-creature-grows",
+      "title": "Rite of Passage: a creature you control that is dealt damage gets a +1/+1 counter",
+      "clauses": [1],
+      "instructions": ["Cast Rite of Passage, then Scenario Scorch your own Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre survives the 2 damage and gets a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Rite of Passage", "Scenario Scorch"],
+          "battlefield": ["Scenario Ogre", "Forest", "Forest", "Forest", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rite of Passage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Scorch/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rite-of-passage-opponents-creature",
+      "title": "Rite of Passage: an opponent's damaged creature gets nothing",
+      "clauses": [1],
+      "instructions": ["Cast Rite of Passage, then Scenario Scorch P2's Scenario Ogre."],
+      "expectedOutcome": "P2's Scenario Ogre gets no counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Rite of Passage", "Scenario Scorch"],
+          "battlefield": ["Forest", "Forest", "Forest", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rite of Passage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Scorch/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

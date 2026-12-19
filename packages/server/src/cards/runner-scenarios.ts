@@ -1771,6 +1771,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'grasp-of-fate.json',
+    file: scenarioFile(
+      'grasp-of-fate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/grasp-of-fate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'grateful-apparition.json',
     file: scenarioFile(
       'grateful-apparition.json',
@@ -1943,6 +1953,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/hidden-stockpile.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'high-score.json',
+    file: scenarioFile(
+      'high-score.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/high-score.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3267,6 +3287,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'rite-of-passage.json',
+    file: scenarioFile(
+      'rite-of-passage.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/rite-of-passage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ruby-medallion.json',
     file: scenarioFile(
       'ruby-medallion.json',
@@ -4147,6 +4180,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/treasure-cruise.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'tri-sentinel-act-of-vengeance.json',
+    file: scenarioFile(
+      'tri-sentinel-act-of-vengeance.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/tri-sentinel-act-of-vengeance.json',
           import.meta.url,
         ),
         'utf8',

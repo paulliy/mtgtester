@@ -9,7 +9,7 @@ import {
   type ObjectFacts,
 } from './source-identity';
 import { assertNever } from '../utils/assert-never';
-import { evaluateValueIn } from '../effects/values';
+import { controlsGreatestStat, evaluateValueIn } from '../effects/values';
 import type { Value, ValueScope } from './value';
 /**
  * `Condition` — a predicate over game state, and the counterpart to `Selector` (ADR 0008).
@@ -87,6 +87,14 @@ export type Condition =
    * Glory): some single name is shared by at least `n` lands you control.
    */
   | { kind: 'controlsLandsWithSameName'; n: number }
+  /**
+   * "If you control a creature with the greatest power among creatures on the battlefield"
+   * (High Score), "the creature with the greatest toughness or tied for the greatest toughness"
+   * (Abzan Beastmaster): some permanent you control matching `selector` has the greatest value of
+   * `stat` among every permanent on the battlefield matching it, ties included. Compared on the
+   * real values, negatives too; with none matching on the battlefield, false.
+   */
+  | { kind: 'controlsGreatest'; selector: Selector; stat: 'power' | 'toughness' | 'manaValue' }
   /** "you have two or more opponents" — counts players still in the game, not permanents. */
   | { kind: 'opponentCount'; cmp: '>=' | '<='; n: number }
   /**
@@ -407,6 +415,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'turnHistoryCount':
     case 'turnHistoryHappened':
     case 'controlsLandsWithSameName':
+    case 'controlsGreatest':
       return false;
     default:
       assertNever(condition, 'condition classification');
@@ -539,6 +548,8 @@ export function evaluateCondition(
       }
       return [...byName.values()].some((count) => count >= condition.n);
     }
+    case 'controlsGreatest':
+      return controlsGreatestStat(ctx, scope as ValueScope, condition.selector, condition.stat);
     case 'notYourTurn':
       return ctx.state.currentTurnPlayer !== source.controllerId;
     case 'yourTurn':
@@ -612,8 +623,9 @@ export function evaluateCondition(
       );
     }
     case 'playerStat': {
+      const which = condition.stat;
       const stat = (player: EnginePlayerState): number => {
-        switch (condition.stat) {
+        switch (which) {
           case 'cardsInGraveyard':
             return player.graveyard.length;
           case 'poisonCounters':
@@ -623,7 +635,7 @@ export function evaluateCondition(
           case 'spellsCastThisTurn':
             return player.spellsCastThisTurn;
           default:
-            return assertNever(condition.stat, 'playerStat stat');
+            return assertNever(which, 'playerStat stat');
         }
       };
       const players =

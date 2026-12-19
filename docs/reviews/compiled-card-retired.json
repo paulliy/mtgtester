@@ -240,6 +240,13 @@
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
+      "name": "Broodhatch Nantuko",
+      "oracleId": "b0a54050-3493-4ff6-8eca-e43b92c1f3d3",
+      "patchSha256": "5175ed955215424e0b32e5cb24dcf48babef4f089cd58f5f740eb8d41a446d8b",
+      "batch": "chunk-009",
+      "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
+    },
+    {
       "name": "Burning Anger",
       "oracleId": "a2c76ac2-5ab1-450c-b64e-e9a6c4dad1ca",
       "patchSha256": "540667b48a079fdedbe4e41f5680405a0d7a8c163a1ef780bd54a3270f116f8a",
@@ -457,6 +464,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Dual Shot",
+      "oracleId": "e56056dc-637e-4229-ae2c-dfd06d24086b",
+      "patchSha256": "0f26504b6df458eacca357ac79c046ca5707e715c4d352bb7d6bebe056d12db8",
+      "batch": "chunk-013",
+      "reason": "The interpreter now reads damage to each of up to N targets (coverage batch 30)."
+    },
+    {
       "name": "Dunland Crebain",
       "oracleId": "9dd755a5-0bef-4bde-92fa-14ef2a1a1410",
       "patchSha256": "62fb1c90364d76ea0d0df238dfb1e2b1a02e1da7e856a9acc40ee6a1fd871e59",
@@ -567,6 +581,13 @@
       "patchSha256": "04e104d63e81dca6b8ace069582fa77b1eeb1176dca02a6d4f4bb4298358bef3",
       "batch": "chunk-001",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Fiendlash",
+      "oracleId": "2d21dc80-2900-4dc3-9657-f17b50716481",
+      "patchSha256": "9e1502487621d8e76037e8f722b68feb8f695f0b1ba01a25984586dc7eb42af5",
+      "batch": "chunk-006",
+      "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
     },
     {
       "name": "Fierce Empath",
@@ -826,6 +847,13 @@
       "patchSha256": "501135e366c3beb77ffde16988b315c0b072312946c5f58958429e144d0b0530",
       "batch": "chunk-009",
       "reason": "Owner review on PR #72, 2026-11-17: multi-card blink is sequential, not simultaneous (exile together, return together)."
+    },
+    {
+      "name": "Illusory Ambusher",
+      "oracleId": "ad3add32-cb87-4cd4-8c36-a737a897a8c8",
+      "patchSha256": "6beec56a5d1d93e4e430d8c05b42759a484dd420e75ef5776844ff55434203e3",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
     },
     {
       "name": "Impending Disaster",
@@ -1680,6 +1708,13 @@
       "patchSha256": "34ce8bc2db845c430b0ea625b25ebb857f8a0d29e622efb9c09cf1b54dafe83e",
       "batch": "chunk-006",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring only)"
+    },
+    {
+      "name": "Spitemare",
+      "oracleId": "cf4d8b19-fd11-4200-9871-896772019f4c",
+      "patchSha256": "b82802aa16b945866c7bb8d091682a2c04891b00c49c6868776f0bc07a3577b1",
+      "batch": "chunk-015",
+      "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
     },
     {
       "name": "Spreading Insurrection",

@@ -1495,7 +1495,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     if (countSlotSeen) ordinaryAfterCount = true;
     return alloc(kind, filter, controller, graveyardOwnerScope);
   };
-  const allocCount: CountSlotAllocator = (kind, count, controller, filter) => {
+  const allocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
+    // Per-player slots are expanded only for a triggered ability (CR 603.3d).
+    if (extra?.perPlayer === true) return -1;
     countSlotSeen = true;
     targets.push(
       kind === 'cardInGraveyard'
@@ -1505,6 +1507,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
             count,
             ...(controller !== undefined ? { controller } : {}),
             ...(filter !== undefined ? { filter } : {}),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -5973,7 +5976,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (countSlotSeen) ordinaryAfterCount = true;
         return lineAlloc(kind, filter, controller, graveyardOwnerScope);
       };
-      const lineAllocCount: CountSlotAllocator = (kind, count, controller, filter) => {
+      const lineAllocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
+        // Per-player slots are expanded only for a triggered ability (CR 603.3d).
+        if (extra?.perPlayer === true) return -1;
         countSlotSeen = true;
         lineTargets.push(
           kind === 'cardInGraveyard'
@@ -5986,6 +5991,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
                 count,
                 ...(controller !== undefined ? { controller } : {}),
                 ...(filter !== undefined ? { filter } : {}),
+                ...extra,
               },
         );
         return base + lineTargets.length - 1;

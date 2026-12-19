@@ -1,9 +1,4 @@
-import {
-  CAT_BEAST_2_2_WHITE,
-  INSECT_1_1_FLYING_DEATHTOUCH_GREEN,
-  SAPROLING_1_1_GREEN,
-  SOLDIER_1_1_LIFELINK,
-} from '../tokens';
+import { CAT_BEAST_2_2_WHITE, SAPROLING_1_1_GREEN, SOLDIER_1_1_LIFELINK } from '../tokens';
 import { defineCard } from './index';
 import { TAP, mana, manaCost, spell, triggered } from '../templates';
 import { constant } from '../value';
@@ -262,32 +257,7 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
       },
     ],
   });
-  // Hornet Nest
-  defineCard(
-    '123d2b6e-114e-4767-860d-50790382ca4a',
-    'Hornet Nest',
-    [
-      'Whenever this creature is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch.',
-    ],
-    {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: { when: 'dealtDamage', subject: { kind: 'self' } },
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: INSECT_1_1_FLYING_DEATHTOUCH_GREEN,
-              count: { kind: 'damageDealt' },
-            },
-          ],
-          description:
-            'Create that many 1/1 green Insect creature tokens with flying and deathtouch.',
-        },
-      ],
-    },
-  );
+  // Hornet Nest: restored in coverage batch 30 (the interpreter reads its dealt-damage trigger).
   // Trostani Discordant
   defineCard(
     '9a2fdc0e-e0de-47fc-95e4-04e725ddf060',

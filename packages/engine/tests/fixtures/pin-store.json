@@ -4,6 +4,7 @@
     "Abandoned Air Temple": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
     "Aberrant": "9585bd9575e0f3f9929ec5775c6734b3038ba3d334e1a290d3b4a86cac55d18a",
     "Abraded Bluffs": "355b49ef950c5e48265c91e69cf794ee00039ac10068a31500f5cb4d653d9552",
+    "Abzan Beastmaster": "dd1b963d8d1d38e782c427a26d0ad3a1fa04063e44f58e1a101368018bcc6d7f",
     "Academy Manufactor": "16dc5dc9fb1e0b295a8de67ee15d44b85a304a9bb87e2cb96679a4329c7a0dea",
     "Academy Rector": "459541905c4716688254828f733fffe0aba7e53cbfaec8f4d46008b86d8eeaca",
     "Accursed Marauder": "270479e15673d0bad201ee5138816522a6e7c4ad590e2c28a8ef8f6900de9c15",
@@ -355,6 +356,7 @@
     "Goldspan Dragon": "4e73abb21fa55d806e018b64419cc19d2577a80ed54b3f326fdf2657fe8e679d",
     "Gollum, Silent Slinker // Meager Meal": "f8a80a8a9ac6f361fad42de176c66285eb8752ada6fe734511074149f7414ad9",
     "Gonti, Lord of Luxury": "3d75366c1dcf191f0384f54341c49d028a78c577a69518e0180cc825da1040e1",
+    "Grasp of Fate": "7c92236e6b8828041a3ef01c3f099eb737939f13d9cc364fb2f978cfd21d0349",
     "Grateful Apparition": "6b1f8bb42ba83d548b9a855909e9e3da1474f497206804165be81daa0114240e",
     "Grave Pact": "95b1368f1aaf0c60f22dc006f5ffaf16c914c304264770543b7f60cd522b105a",
     "Gravebreaker Lamia": "a0935e71a0462d4ed3b1189f4c096f25a0c9694daa8f46788fd1087533574e3d",
@@ -383,6 +385,7 @@
     "Hero of Precinct One": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
     "Hidden Stockpile": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
+    "High Score": "ded4958450cb04393a039bf5504b29271a20f00cc2cb098398d3eb38f2fc6f79",
     "High Stride": "7d49b4a305963db938ffbbf0229a4528ca68bf8a22a1ebe6dacde8b1b61c9d3c",
     "High-Society Hunter": "c6b9c8bafd18155710951607bebf2ef0292c63df778c5420311d0d33c78a298a",
     "Hooded Hydra": "576562e4f5b294c5c4c48aa1437b3774af944aae580b5b30548a7511712585f3",
@@ -648,6 +651,7 @@
     "Riders of Rohan": "489e62a52cba90982b8c94c997028ab4330ac7711a03eb90d01ac55dd84362af",
     "Ripjaw Raptor": "d6bc599ce95bfd7ab7e48e89c6e4a89d7722b23ee59295f08cdeec73da3ea3e2",
     "Rishkar, Peema Renegade": "d0ebd951555eaeb46229fdf0a02a614e3752b215aeafd80d90078ec75008f758",
+    "Rite of Passage": "a77d4718b3c93fc0874719f36cd043ed15aa95ae77d90990528c0bb87e695bc5",
     "Rite of the Raging Storm": "8084d5a45cbb44df44eb1f24fae2549e89b2b59f375e1901b47aed4f9cf22725",
     "River Kelpie": "d37cb44668d016bedab1375e97e13f1a178fadacc72ce65b5d17bc0509048c2c",
     "Riverguard's Reflexes": "958fcc747fc08cf88815c740febbebcc04b5fce9a6bbff9e8b7cc81458fdfb35",
@@ -825,6 +829,7 @@
     "Trailblazer's Boots": "5266977472c192c4d990b5eeb77858feabc7a2e236f9272491760c88350a7ad2",
     "Trazyn the Infinite": "0be1094151c97fe6fabd9fe994aec0b080e02b493472ffd133fc45f7e52bde50",
     "Treasure Cruise": "a5a1cc69a07046b06fcf18e62579971ffbd5e43be38b9614b5ff7111a89b355a",
+    "Tri-Sentinel, Act of Vengeance": "8520d54bc174b53d2f1f1b84625b3daae720ce1ffd618ccced79663c2c428995",
     "Triarch Praetorian": "19702457c7e73d501b2509808cee1350b8f3944fc392e738b8f0080924578c9d",
     "Triarch Stalker": "7042199aac64458d8a1613d741ff94a5cb545ca6b184502770943558e69ea338",
     "Tribute Mage": "8e7a10c283be40e58a317e2e269067277f9a9f8563c2f557422b9ee72eadf9d2",
@@ -14490,6 +14495,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "7c92236e6b8828041a3ef01c3f099eb737939f13d9cc364fb2f978cfd21d0349": {
+      "oracleId": "1b26a54f-6c27-4940-b77e-2a66175c5eff",
+      "scryfallId": "43787574-7700-47ab-b57c-98ef968cce71",
+      "name": "Grasp of Fate",
+      "manaCost": "{1}{W}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "7d49b4a305963db938ffbbf0229a4528ca68bf8a22a1ebe6dacde8b1b61c9d3c": {
       "oracleId": "ab0aea13-1dbc-424a-ab7e-cdb303036a56",
       "scryfallId": "09c8cf4b-8e65-4a1c-b458-28b5ab56b390",
@@ -15627,6 +15660,41 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "8520d54bc174b53d2f1f1b84625b3daae720ce1ffd618ccced79663c2c428995": {
+      "oracleId": "d9cc9fc9-522e-4598-9a09-c95824d77acd",
+      "scryfallId": "a4960ab8-fac3-4a11-a3f6-46527cf228ea",
+      "name": "Tri-Sentinel, Act of Vengeance",
+      "manaCost": "{7}",
+      "cmc": 7,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact Creature — Robot Villain",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Robot",
+        "Villain"
+      ],
+      "oracleText": "Flying, menace, trample\nWhen Tri-Sentinel enters, for each opponent, Tri-Sentinel deals 3 damage to up to one target creature that player controls.\nUnearth {7} ({7}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+      "power": "7",
+      "toughness": "7",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Unearth",
+        "Trample",
+        "Menace"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "853803a1a7608887f1d3d1a7a8ba4c532231c0f6b6520088455083135ddc6351": {
       "oracleId": "e67bd8eb-66db-48af-82f8-74f5595f1928",
@@ -19170,6 +19238,34 @@
       ],
       "subtypes": [],
       "oracleText": "{T}: Add {R} or {G}.\n{4}{R}{G}: This artifact becomes a 4/4 red and green Dragon artifact creature with flying until end of turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a77d4718b3c93fc0874719f36cd043ed15aa95ae77d90990528c0bb87e695bc5": {
+      "oracleId": "4b8d7d30-a97f-4169-a860-02783ca622ea",
+      "scryfallId": "bea92a0c-f73f-4e85-9d87-6401aa1b052e",
+      "name": "Rite of Passage",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Whenever a creature you control is dealt damage, put a +1/+1 counter on it. (It must survive the damage to get the counter.)",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -25599,6 +25695,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "dd1b963d8d1d38e782c427a26d0ad3a1fa04063e44f58e1a101368018bcc6d7f": {
+      "oracleId": "aab463bb-e790-403b-a88d-06ef81c7302b",
+      "scryfallId": "219c4ab2-1f7c-469b-a72a-d435213f130c",
+      "name": "Abzan Beastmaster",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Dog Shaman",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dog",
+        "Shaman"
+      ],
+      "oracleText": "At the beginning of your upkeep, draw a card if you control the creature with the greatest toughness or tied for the greatest toughness.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "dd42fa4af6fe68996fc19d54535d43d6ef28cc4915fe353b5d36a6451a592e9b": {
       "oracleId": "4c209165-a159-4cd7-8e99-1e533d3a22a6",
       "scryfallId": "4aa0a951-0018-41bb-8e82-c3844983a753",
@@ -25762,6 +25889,34 @@
         "Trample",
         "Double"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ded4958450cb04393a039bf5504b29271a20f00cc2cb098398d3eb38f2fc6f79": {
+      "oracleId": "d81fc181-ecb0-43a5-88e8-c61aca3428d8",
+      "scryfallId": "b9077ef5-d19a-4106-950b-bb49b3b37510",
+      "name": "High Score",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.\nAt the beginning of your end step, draw a card if you control a creature with the greatest power among creatures on the battlefield.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

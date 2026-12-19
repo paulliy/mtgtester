@@ -1280,13 +1280,14 @@ export function parseReflexiveAbility(text: string, card: OracleCard): Ability |
     );
     return targets.length - 1;
   };
-  const allocCount: CountSlotAllocator = (kind, count, controller, filter) => {
+  const allocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
     countSlotSeen = true;
     targets.push({
       kind,
       count,
       ...(controller !== undefined ? { controller } : {}),
       ...(filter !== undefined ? { filter } : {}),
+      ...extra,
     });
     return targets.length - 1;
   };
@@ -1710,6 +1711,19 @@ function parseEffectSentenceUntraced(
       const only = put?.length === 1 ? put[0] : undefined;
       if (only?.op === 'putCounters' && only.counter === m[2])
         return [only, { op: 'doubleCountersTarget', target: only.target, counter: only.counter }];
+    }
+  }
+  // "Draw a card if you control the creature with the greatest toughness or tied for the
+  // greatest toughness" (Abzan Beastmaster): a trailing "if" is checked as the ability resolves,
+  // not when it triggers (CR 603.4 covers only an "if" right after the trigger condition).
+  {
+    const trailing = s.match(/^(.+?) if (you control (?:a|an|the) [a-z]+ with the greatest .+)$/);
+    if (trailing !== null) {
+      const condition = parseConditionClause(trailing[2] as string, card);
+      const then =
+        condition === null ? null : parseEffectSentence(trailing[1] as string, alloc, card, opts);
+      if (condition !== null && then !== null)
+        return [{ op: 'conditionalEffect', condition, then, else: [] }];
     }
   }
   // "Then if it has no ice counters on it, transform it." (Thing in the Ice) — a check made on
@@ -3518,6 +3532,46 @@ function parseEffectSentenceUntraced(
       }
     }
   }
+  // "~ deals 3 damage to up to one target creature" (Tri-Sentinel): each chosen target is dealt
+  // the same fixed damage; choosing none is legal (CR 115.1d).
+  {
+    const m = s.match(/^(?:it|~) deals (\w+) damage to (?:each of )?up to (\w+) target (.+)$/);
+    if (m && opts.allocCount !== undefined) {
+      const amount = parseAmount(m[1] as string);
+      const max = parseAmount(m[2] as string);
+      const noun = m[3] as string;
+      const parsed = parseTargetClause(noun) ?? parseTargetClause(noun.replace(/s\b/, ''));
+      if (amount !== null && max !== null && max > 0 && parsed !== null) {
+        const targetSlot = opts.allocCount(
+          parsed.kind,
+          { min: 0, max },
+          parsed.controller,
+          parsed.filter,
+        );
+        return [{ op: 'dealDamageEachChosen', targetSlot, amount: constant(amount) }];
+      }
+    }
+  }
+  // "exile up to one target nonland permanent an opponent controls until this enchantment leaves
+  // the battlefield" (Grasp of Fate, CR 610.3): each card returns when the source leaves.
+  {
+    const m = s.match(
+      /^exile up to (\w+) target (.+?) until (?:~|this (?:creature|enchantment|artifact|permanent)) leaves the battlefield$/,
+    );
+    if (m && opts.allocCount !== undefined) {
+      const max = parseAmount(m[1] as string);
+      const parsed = parseTargetClause(m[2] as string);
+      if (max !== null && max > 0 && parsed !== null) {
+        const targetSlot = opts.allocCount(
+          parsed.kind,
+          { min: 0, max },
+          parsed.controller,
+          parsed.filter,
+        );
+        return [{ op: 'exileEachChosenUntilSourceLeaves', targetSlot }];
+      }
+    }
+  }
   // "exile up to one target nonland permanent" (Canoptek Tomb Sentinel) — a variable-count slot:
   // choosing no target is legal, and the ability still resolves (CR 115.1d, 601.2c).
   {
@@ -4687,12 +4741,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // A variable-count slot ("up to two other targets", "any number of target creatures") — see
   // `CountSlotAllocator`. Always allocated after every ordinary slot the same trigger declares,
   // which is what lets `pushTriggerOnStack` keep the ordinary `targets` array dense.
-  const allocCount: CountSlotAllocator = (kind, count, controller, filter) => {
+  const allocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
     targets.push({
       kind,
       count,
       ...(controller !== undefined ? { controller } : {}),
       ...(filter !== undefined ? { filter } : {}),
+      ...extra,
     });
     return targets.length - 1;
   };
@@ -4744,6 +4799,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     firstHead.when === 'dealsCombatDamage' ||
     firstHead.when === 'dealsDamageToOpponent' ||
     firstHead.when === 'dealsDamageToPlayer' ||
+    firstHead.when === 'dealtDamage' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife'
       ? { thatMany: { kind: 'damageDealt' } as Value }
@@ -4877,6 +4933,55 @@ export function parseEffectSentence(
       parseDamageSentence(lower, args[1], args[2], args[3]);
     if (bound === null) noteSlotFailure('effect', args[0]);
     return bound;
+  }
+  // "For each opponent, destroy up to one target creature that player controls" (Tri-Sentinel,
+  // Grasp of Fate): one optional target for each opponent, each limited to that opponent's
+  // permanents, chosen as the triggered ability goes on the stack (CR 603.3d). The instruction is
+  // read as its one "up to one target … an opponent controls" form, and that slot becomes the
+  // `perPlayer` group every `…EachChosen` effect acts on. Validation refuses it outside a
+  // triggered ability, the only place it is expanded.
+  const perOpponent = lower.match(/^for each opponent, (.+)$/);
+  if (perOpponent !== null) {
+    const opts = args[3];
+    const body = perOpponent[1] as string;
+    const allocCount = opts?.allocCount;
+    if (
+      allocCount === undefined ||
+      (body.match(/\bthat player controls\b/g) ?? []).length !== 1 ||
+      (body.match(/\btarget\b/g) ?? []).length !== 1 ||
+      !/\bup to one target\b/.test(body) ||
+      /\b(?:that player|they|their|its controller)\b/.test(
+        body.replace(/\bthat player controls\b/, ''),
+      )
+    ) {
+      noteSlotFailure('effect', args[0]);
+      return null;
+    }
+    let slots = 0;
+    let ok = true;
+    const parsed = parseEffectSentence(
+      body.replace(/\bthat player controls\b/, 'an opponent controls'),
+      () => {
+        ok = false;
+        return -1;
+      },
+      args[2],
+      {
+        ...opts,
+        allocCount: (kind, count, controller, filter) => {
+          slots++;
+          if (count.min !== 0 || count.max !== 1 || controller !== 'opponent') ok = false;
+          const slot = allocCount(kind, count, controller, filter, { perPlayer: true });
+          if (slot < 0) ok = false;
+          return slot;
+        },
+      },
+    );
+    if (parsed === null || !ok || slots !== 1) {
+      noteSlotFailure('effect', args[0]);
+      return null;
+    }
+    return parsed;
   }
   // "Until end of turn, target creature gets +1/+0 and gains indestructible" (Armor of Shadows):
   // the fronted duration says the same as the trailing one. Only a plain gets/gains instruction

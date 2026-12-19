@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 20,
+      "uniqueOracleIds": 19,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "123d2b6e-114e-4767-860d-50790382ca4a",
+      "name": "Hornet Nest",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-batch30",
+      "note": "Registration deleted: the interpreter reads 'Whenever this creature is dealt damage, create that many …' as a dealtDamage trigger whose count is the damage dealt in that event."
+    },
     {
       "oracleId": "756042c5-e444-45d7-8dc6-ae7c83c98438",
       "name": "Ghalta and Mavren",

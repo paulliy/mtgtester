@@ -2868,5 +2868,61 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P1', 'Cat')).toHaveCount(0);
       await expect(life(page, 'P2')).toHaveText('40');
     },
+    'grasp-of-fate-exiles-one-per-opponent': async (page) => {
+      await castOnly(page, 'Grasp of Fate');
+      // One prompt per opponent, each offering only that player's permanents (CR 603.3d).
+      await decide(page, 'Target Scenario Bear');
+      await decide(page, 'Target Scenario Ogre');
+      await decide(page, 'Choose no more targets');
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await expect(inZone(page, 'P3', 'Exile', 'Scenario Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P4', 'Scenario Relic')).toHaveCount(1);
+    },
+    'grasp-of-fate-returns-when-it-leaves': async (page) => {
+      await castOnly(page, 'Grasp of Fate');
+      await decide(page, 'Target Scenario Bear');
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await castAt(
+        page,
+        'Scenario Disenchant',
+        ['P1', 'Grasp of Fate'],
+        /Scenario Disenchant[^]*resolves/,
+      );
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Grasp of Fate')).toHaveCount(1);
+    },
+    'tri-sentinel-act-of-vengeance-three-to-each-opponent': async (page) => {
+      await castOnly(page, 'Tri-Sentinel, Act of Vengeance');
+      await decide(page, 'Target Scenario Bear');
+      await decide(page, 'Target Scenario Brute');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      // The second opponent's target is dealt its 3 too, and survives.
+      await expect(logLine(page, /deals 3 to Scenario Brute/)).toHaveCount(1);
+      await expect(permanent(page, 'P3', 'Scenario Brute')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'rite-of-passage-damaged-creature-grows': async (page) => {
+      await cast(page, 'Rite of Passage', /Rite of Passage[^]*resolves/);
+      await castAt(page, 'Scenario Scorch', ['P1', 'Scenario Ogre'], /Scenario Scorch[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre').locator('.counters'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre').locator('.pt')).toHaveText('4/4');
+    },
+    'rite-of-passage-opponents-creature': async (page) => {
+      await cast(page, 'Rite of Passage', /Rite of Passage[^]*resolves/);
+      await castAt(page, 'Scenario Scorch', ['P2', 'Scenario Ogre'], /Scenario Scorch[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Ogre').locator('.counters')).toHaveCount(0);
+    },
+    'high-score-draws-with-greatest-power': async (page) => {
+      await cast(page, 'High Score', /High Score[^]*resolves/);
+      await attack(page, []);
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+    },
+    'high-score-no-draw-when-outclassed': async (page) => {
+      await cast(page, 'High Score', /High Score[^]*resolves/);
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
   };
 }
