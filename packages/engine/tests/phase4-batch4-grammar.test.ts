@@ -290,11 +290,16 @@ describe('Phase 4 batch 4: life-change trigger events', () => {
     expect(def.triggers[0]!.effects).toEqual([{ op: 'gainLife', amount: { kind: 'damageDealt' } }]);
   });
 
-  it('"whenever you gain life for the first time each turn" is refused: the event has no such qualifier', () => {
+  it('"whenever you gain life for the first time each turn" reads as the turn\'s first gain (batch 37)', () => {
     const def = interpretCard(
       creature('P4 First', 'Whenever you gain life for the first time each turn, draw a card.'),
     );
-    expect(def.modeled).toBe(false);
+    expect(def.modeled).toBe(true);
+    expect(def.triggers[0]!.trigger).toEqual({
+      when: 'gainsLife',
+      player: 'you',
+      firstTimeEachTurn: true,
+    });
   });
 });
 
