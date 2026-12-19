@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Tuya Bearclaw",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tuya-bearclaw-gets-greatest-other-power",
+      "title": "Tuya Bearclaw: it gets +X/+X for the greatest other power",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Tuya Bearclaw while you control Scenario Ogre (3/3), which stays home."
+      ],
+      "expectedOutcome": "Tuya Bearclaw gets +3/+3 and deals 5 (P2 at 35).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Tuya Bearclaw", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "stats": {
+            "card": "Tuya Bearclaw",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuya-bearclaw-alone-gets-nothing",
+      "title": "Tuya Bearclaw: with no other creature, X is 0",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Tuya Bearclaw, your only creature."],
+      "expectedOutcome": "Tuya Bearclaw stays 2/2 and deals 2 (P2 at 38).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Tuya Bearclaw"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Tuya Bearclaw",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

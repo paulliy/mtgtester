@@ -207,7 +207,6 @@ export function registerCoveragePr09Overrides(): void {
     'Herald of Amity',
     [
       'unrecognized rules text: "When this creature enters, exile the top eight cards of your library. You may cast an Aura spell from among them without paying its mana cost. Then put the rest on the bottom of your library in a random order."',
-      'unrecognized rules text: "Whenever this creature attacks, it gets +X/+X until end of turn, where X is the number of Auras you control."',
     ],
     {
       triggers: [

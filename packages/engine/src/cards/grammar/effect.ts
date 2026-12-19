@@ -800,15 +800,32 @@ export const EXILE_TOP_PLAYABLE_RE =
  * through the cleanup of the controller's next turn.
  */
 const EXILE_TOP_PLAYABLE_NEXT_TURN_RE =
-  /^exile the top (\w+|card) cards? of your library\. until the end of your next turn, you may play (?:those cards|that card|them|it)$/;
+  /^exile the top (?:(\w+) cards|card) of your library\. until the end of your next turn, you may play (?:those cards|that card|them|it)$/;
 
 export function parseExileTopPlayableBlock(lower: string): Effect[] | null {
   const body = lower.replace(/\.$/, '');
   const next = body.match(EXILE_TOP_PLAYABLE_NEXT_TURN_RE);
   if (next !== null) {
-    const count = next[1] === 'card' ? 1 : parseAmount(next[1] as string);
+    const count = next[1] === undefined ? 1 : parseAmount(next[1]);
     if (count === null || count <= 0) return null;
     return [{ op: 'exileTopNPlayableUntilEot', count: constant(count), throughNextTurn: true }];
+  }
+  // The other orders of the same two sentences (Alania's Pathmaker's kin): "You may play that
+  // card this turn", "Until end of turn, you may play that card", "You may play it until the end
+  // of your next turn". The permission's span is the only thing that varies.
+  const alt = body.match(
+    /^exile the top (?:(\w+) cards|card) of your library\. (?:you may play (?:those cards|that card|them|it) (this turn|until the end of your next turn)|until end of turn, you may play (?:those cards|that card|them|it))$/,
+  );
+  if (alt !== null) {
+    const count = alt[1] === undefined ? 1 : parseAmount(alt[1]);
+    if (count === null || count <= 0) return null;
+    return [
+      {
+        op: 'exileTopNPlayableUntilEot',
+        count: constant(count),
+        ...(alt[2] === 'until the end of your next turn' ? { throughNextTurn: true } : {}),
+      },
+    ];
   }
   const m = body.match(EXILE_TOP_PLAYABLE_RE);
   if (m === null) return null;
@@ -2828,7 +2845,7 @@ function parseEffectSentenceUntraced(
   if (opts.selfSubject === true) {
     // "Whenever this creature becomes the target …, it gets +0/+2 until end of turn" (Nettle
     // Guard): the source itself, as "~ gets" reads it.
-    const pump = s.match(/^it gets ([+-]\d+\/[+-]\d+) until end of turn$/);
+    const pump = s.match(/^it gets ([+-](?:\d+|x)\/[+-](?:\d+|x)) until end of turn$/);
     if (pump !== null)
       return parseEffectSentence(`~ gets ${pump[1]} until end of turn`, alloc, card, opts);
     // "When this enchantment becomes the target of a spell or ability, sacrifice it" (Treacherous
@@ -3047,12 +3064,22 @@ function parseEffectSentenceUntraced(
     // Also "another target artifact creature you control gets +2/+2 and gains menace until end
     // of turn" (Imotekh the Stormlord): the same single slot, narrowed by the target clause.
     const m = s.match(
-      /^(~|(?:another )?target (?:artifact )?creature(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
+      /^(~|(?:another )?target (?:artifact )?creature(?: you control| you don't control| an opponent controls)?) gets ([+-](?:\d+|x))\/([+-](?:\d+|x))(?: and gains ([a-z ,]+))? until end of turn$/,
     );
     if (m) {
       const subject = m[1] as string;
-      const power = Number(m[2]);
-      const toughness = Number(m[3]);
+      // "+X/+X" / "-X/-X" (Grim Hireling, Retribution of the Ancients): an X the clause knows,
+      // the announced X or a surrounding "where X is" (`knowsX`); otherwise refused.
+      const signed = (term: string): Value | number | null => {
+        if (!term.endsWith('x')) return Number(term);
+        if (!knowsX(card, opts)) return null;
+        return term.startsWith('-')
+          ? { kind: 'negate', of: { kind: 'xValue' } }
+          : { kind: 'xValue' };
+      };
+      const power = signed(m[2] as string);
+      const toughness = signed(m[3] as string);
+      if (power === null || toughness === null) return null;
       if (subject === '~') {
         const effects: Effect[] = [{ op: 'pumpEachUntilEot', selector: SELF, power, toughness }];
         if (m[4] !== undefined) {
@@ -3346,7 +3373,10 @@ function parseEffectSentenceUntraced(
       }
       // "this creature deals 3 damage to that player" (Thunderbreak Regent): the event's player,
       // here the controller of the spell or ability that targeted the Dragon.
+      // A head whose event names no player (an artifact going to a graveyard, Sardian Avenger)
+      // leaves "that player" without a referent here: refused rather than an unscoped reference.
       const toThatPlayer = s.match(/^~ deals (\d+) damage to that player$/);
+      if (toThatPlayer !== null && opts.eventPlayer !== true) return null;
       if (toThatPlayer !== null) {
         return [
           { op: 'dealDamage', target: 'eventPlayer', amount: constant(Number(toThatPlayer[1])) },
@@ -5114,7 +5144,10 @@ function parseBatch4Forms(
     if (
       m !== null &&
       clause !== null &&
-      clause.kind === 'creature' &&
+      // "another target Dinosaur you control" (Wayta's kin): a creature type alone reads as a
+      // permanent with that subtype, which is the same object the printed text names.
+      (clause.kind === 'creature' ||
+        (clause.kind === 'permanent' && namesSubtype(clause.filter))) &&
       listed !== null &&
       listed.keywords.length > 0 &&
       listed.ward === undefined &&
@@ -5246,6 +5279,13 @@ function thatManyOrAmount(word: string, thatMany: Value | undefined): Value | nu
  * A counter count: a number, "that many", or an "X" the clause knows (a surrounding "where X is",
  * or an instant's or sorcery's announced X; `knowsX`).
  */
+/** Whether a target filter names a subtype at its top level or inside an `allOf`. */
+function namesSubtype(selector: Selector | undefined): boolean {
+  if (selector === undefined) return false;
+  if (selector.kind === 'subtype') return true;
+  return selector.kind === 'allOf' && selector.of.some((part) => namesSubtype(part));
+}
+
 function counterCount(
   word: string,
   opts: { thatMany?: Value; xBound?: boolean },

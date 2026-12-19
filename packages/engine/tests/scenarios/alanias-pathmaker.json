@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Alania's Pathmaker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "alanias-pathmaker-play-exiled-card-this-turn",
+      "title": "Alania's Pathmaker: you may play the exiled card this turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Alania's Pathmaker. Its enters trigger exiles Scenario Bear from the top of your library; cast Scenario Bear from exile."
+      ],
+      "expectedOutcome": "Scenario Bear is cast from exile and enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Alania's Pathmaker"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Alania's Pathmaker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Alania's Pathmaker"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alanias-pathmaker-play-exiled-card-next-turn",
+      "title": "Alania's Pathmaker: the permission lasts through your next turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Alania's Pathmaker with your only four lands, so the exiled Scenario Bear can't be cast this turn. Cast it on your next turn."
+      ],
+      "expectedOutcome": "On your next turn Scenario Bear is still castable from exile, and it enters.",
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Alania's Pathmaker"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Alania's Pathmaker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

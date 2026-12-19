@@ -4649,46 +4649,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "104baa4e-a3f3-45dc-979d-4c58b659ba1a",
-    "name": "Brambleguard Captain",
-    "handledLines": [
-      "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": {
-                "kind": "powerOfSource"
-              },
-              "target": 0,
-              "toughness": {
-                "kind": "const",
-                "n": 0
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "106ae855-574b-411d-8689-cbb9eeb4f602",
     "name": "Energy Tap",
     "handledLines": [
@@ -4877,60 +4837,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "11db299a-0918-46a3-b39b-16acc3f4e281",
-    "name": "Experimental Synthesizer",
-    "handledLines": [
-      "When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "leavesBattlefield"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1228bd6f-565d-4ad5-bd24-e5aa1ead5dee",
     "name": "Herald of War",
     "handledLines": [
@@ -5010,66 +4916,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "12aba1d4-477f-4d36-96bb-c3c7bbd51b75",
-    "name": "Hellkite Igniter",
-    "handledLines": [
-      "{1}{R}: ~ gets +X/+0 until end of turn, where X is the number of artifacts you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}: This creature gets +X/+0 until end of turn, where X is the number of artifacts you control.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                },
-                "target": "source",
-                "toughness": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -17691,49 +17537,6 @@
     }
   },
   {
-    "oracleId": "3d63ad3a-4e9f-4968-a576-4be063f4ecbf",
-    "name": "Battle at the Bridge",
-    "handledLines": [
-      "Target creature gets -X/-X until end of turn. You gain X life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets -X/-X until end of turn. You gain X life.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "negate",
-              "of": {
-                "kind": "xValue"
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "negate",
-              "of": {
-                "kind": "xValue"
-              }
-            }
-          },
-          {
-            "amount": {
-              "kind": "xValue"
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3d783beb-9ca6-4681-9276-fc3ad13b993f",
     "name": "Balefire Dragon",
     "handledLines": [
@@ -18742,48 +18545,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4247b667-a0a8-4995-97c7-622d20132f7d",
-    "name": "Tyvar's Stand",
-    "handledLines": [
-      "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "xValue"
-            }
-          },
-          {
-            "keyword": "hexproof",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4262a726-d1da-4bdc-ab14-73212aa83f9c",
     "name": "Tune the Narrative",
     "handledLines": [
@@ -19431,51 +19192,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "44e1946d-01b5-45db-abdc-2f6d6480cf60",
-    "name": "Boon of Boseiju",
-    "handledLines": [
-      "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "controller",
-                "who": "you"
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "controller",
-                "who": "you"
-              }
-            }
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -30183,8 +29899,7 @@
     "oracleId": "6c25c6b5-d98c-4eb4-aacd-b6960a8779a9",
     "name": "Herald of Amity",
     "handledLines": [
-      "unrecognized rules text: \"When this creature enters, exile the top eight cards of your library. You may cast an Aura spell from among them without paying its mana cost. Then put the rest on the bottom of your library in a random order.\"",
-      "unrecognized rules text: \"Whenever this creature attacks, it gets +X/+X until end of turn, where X is the number of Auras you control.\""
+      "unrecognized rules text: \"When this creature enters, exile the top eight cards of your library. You may cast an Aura spell from among them without paying its mana cost. Then put the rest on the bottom of your library in a random order.\""
     ],
     "def": {
       "triggers": [
@@ -32754,37 +32469,6 @@
               "timing": "any"
             },
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "73ad7bcd-4ffc-442c-b6b5-d935b9ccaaaf",
-    "name": "Count on Luck",
-    "handledLines": [
-      "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
           }
         }
       ]
@@ -37051,89 +36735,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "8733a4fc-4068-4af4-9598-dc3d895e8556",
-    "name": "Basilisk Gate",
-    "handledLines": [
-      "{2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Gate"
-                      }
-                    ]
-                  }
-                },
-                "target": 0,
-                "toughness": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Gate"
-                      }
-                    ]
-                  }
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "876ac6f6-74de-4666-84c6-83d81f054723",
     "name": "Celestial Colonnade",
     "handledLines": [
@@ -38579,85 +38180,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "8cbf0173-2349-4205-b720-378643c347a4",
-    "name": "Idolized",
-    "handledLines": [
-      "Enchanted creature has \"Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control.",
-              "effects": [
-                {
-                  "op": "pumpUntilEot",
-                  "power": {
-                    "kind": "countPermanents",
-                    "scope": "you",
-                    "selector": {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        },
-                        {
-                          "kind": "not",
-                          "of": {
-                            "kind": "type",
-                            "value": "Land"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "target": "source",
-                  "toughness": {
-                    "kind": "countPermanents",
-                    "scope": "you",
-                    "selector": {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        },
-                        {
-                          "kind": "not",
-                          "of": {
-                            "kind": "type",
-                            "value": "Land"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "alone": true,
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "attacks"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -48604,72 +48126,6 @@
     }
   },
   {
-    "oracleId": "af762373-e159-4a36-83b5-a82b8b16fa41",
-    "name": "Marshal of the Lost",
-    "handledLines": [
-      "Whenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              },
-              "target": 0,
-              "toughness": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "attacker": "you",
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "af98156b-3064-4f16-940e-10039241f2b0",
     "name": "Burning Inquiry",
     "handledLines": [
@@ -49553,8 +49009,7 @@
     "oracleId": "b2d1f87b-a11f-43eb-8b89-b48945320d73",
     "name": "Life of the Party",
     "handledLines": [
-      "When ~ enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens are goaded for the rest of the game.",
-      "Whenever ~ attacks, it gets +X/+0 until end of turn, where X is the number of creatures you control."
+      "When ~ enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens are goaded for the rest of the game."
     ],
     "def": {
       "triggers": [
@@ -58721,39 +58176,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d1580692-ca1c-4682-8cad-7ad380b39454",
-    "name": "Aspect of Hydra",
-    "handledLines": [
-      "Target creature gets +X/+X until end of turn, where X is your devotion to green."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +X/+X until end of turn, where X is your devotion to green.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "color": "G",
-              "kind": "devotionTo"
-            },
-            "target": 0,
-            "toughness": {
-              "color": "G",
-              "kind": "devotionTo"
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d185c829-ef12-403a-a071-7520a0293d4a",
     "name": "Demonic Embrace",
     "handledLines": [
@@ -61024,46 +60446,6 @@
     }
   },
   {
-    "oracleId": "d95fc2cb-5e49-4a22-a93e-d21cf64dcd84",
-    "name": "Lunar Frenzy",
-    "handledLines": [
-      "Target creature you control gets +X/+0 and gains first strike and trample until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +X/+0 and gains first strike and trample until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "first strike",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d9a10971-f32b-4978-952d-fed0a5bc9e36",
     "name": "Krosan Verge",
     "handledLines": [
@@ -63295,7 +62677,6 @@
     "name": "Liliana, Waker of the Dead",
     "handledLines": [
       "unrecognized rules text: \"+1: Each player discards a card. Each opponent who can't loses 3 life.\"",
-      "unrecognized rules text: \"−3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.\"",
       "unrecognized rules text: \"−7: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\"\""
     ],
     "def": {
@@ -70286,53 +69667,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "f4aedfd3-4414-493c-bbba-75db301c0737",
-    "name": "Tempered in Solitude",
-    "handledLines": [
-      "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "alone": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "f4b3ee43-fc01-425f-8322-29bf6d16cb3f",
@@ -77988,39 +77322,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-aspect-of-hydra",
-    "name": "Aspect of Hydra",
-    "handledLines": [
-      "Target creature gets +X/+X until end of turn, where X is your devotion to green."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +X/+X until end of turn, where X is your devotion to green.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "color": "G",
-              "kind": "devotionTo"
-            },
-            "target": 0,
-            "toughness": {
-              "color": "G",
-              "kind": "devotionTo"
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-assassin-initiate",
     "name": "Assassin Initiate",
     "handledLines": [
@@ -79321,89 +78622,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-basilisk-gate",
-    "name": "Basilisk Gate",
-    "handledLines": [
-      "{2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Gate"
-                      }
-                    ]
-                  }
-                },
-                "target": 0,
-                "toughness": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Gate"
-                      }
-                    ]
-                  }
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-basri-s-lieutenant",
     "name": "Basri's Lieutenant",
     "handledLines": [
@@ -79524,49 +78742,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-battle-at-the-bridge",
-    "name": "Battle at the Bridge",
-    "handledLines": [
-      "Target creature gets -X/-X until end of turn. You gain X life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets -X/-X until end of turn. You gain X life.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "negate",
-              "of": {
-                "kind": "xValue"
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "negate",
-              "of": {
-                "kind": "xValue"
-              }
-            }
-          },
-          {
-            "amount": {
-              "kind": "xValue"
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -81385,51 +80560,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-boon-of-boseiju",
-    "name": "Boon of Boseiju",
-    "handledLines": [
-      "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "controller",
-                "who": "you"
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "controller",
-                "who": "you"
-              }
-            }
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-bootleggers-stash",
     "name": "Bootleggers' Stash",
     "handledLines": [
@@ -81859,46 +80989,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-brambleguard-captain",
-    "name": "Brambleguard Captain",
-    "handledLines": [
-      "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": {
-                "kind": "powerOfSource"
-              },
-              "target": 0,
-              "toughness": {
-                "kind": "const",
-                "n": 0
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-branching-evolution",
@@ -87023,37 +86113,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-count-on-luck",
-    "name": "Count on Luck",
-    "handledLines": [
-      "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-courage-in-crisis",
@@ -94921,60 +93980,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-experimental-synthesizer",
-    "name": "Experimental Synthesizer",
-    "handledLines": [
-      "When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "leavesBattlefield"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -103326,71 +102331,10 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hellkite-igniter",
-    "name": "Hellkite Igniter",
-    "handledLines": [
-      "{1}{R}: ~ gets +X/+0 until end of turn, where X is the number of artifacts you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}: This creature gets +X/+0 until end of turn, where X is the number of artifacts you control.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                },
-                "target": "source",
-                "toughness": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-herald-of-amity",
     "name": "Herald of Amity",
     "handledLines": [
-      "unrecognized rules text: \"When this creature enters, exile the top eight cards of your library. You may cast an Aura spell from among them without paying its mana cost. Then put the rest on the bottom of your library in a random order.\"",
-      "unrecognized rules text: \"Whenever this creature attacks, it gets +X/+X until end of turn, where X is the number of Auras you control.\""
+      "unrecognized rules text: \"When this creature enters, exile the top eight cards of your library. You may cast an Aura spell from among them without paying its mana cost. Then put the rest on the bottom of your library in a random order.\""
     ],
     "def": {
       "triggers": [
@@ -105616,85 +104560,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-idolized",
-    "name": "Idolized",
-    "handledLines": [
-      "Enchanted creature has \"Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control.",
-              "effects": [
-                {
-                  "op": "pumpUntilEot",
-                  "power": {
-                    "kind": "countPermanents",
-                    "scope": "you",
-                    "selector": {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        },
-                        {
-                          "kind": "not",
-                          "of": {
-                            "kind": "type",
-                            "value": "Land"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "target": "source",
-                  "toughness": {
-                    "kind": "countPermanents",
-                    "scope": "you",
-                    "selector": {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        },
-                        {
-                          "kind": "not",
-                          "of": {
-                            "kind": "type",
-                            "value": "Land"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "alone": true,
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "attacks"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -110984,8 +109849,7 @@
     "oracleId": "oracle-life-of-the-party",
     "name": "Life of the Party",
     "handledLines": [
-      "When ~ enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens are goaded for the rest of the game.",
-      "Whenever ~ attacks, it gets +X/+0 until end of turn, where X is the number of creatures you control."
+      "When ~ enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens are goaded for the rest of the game."
     ],
     "def": {
       "triggers": [
@@ -111292,7 +110156,6 @@
     "name": "Liliana, Waker of the Dead",
     "handledLines": [
       "unrecognized rules text: \"+1: Each player discards a card. Each opponent who can't loses 3 life.\"",
-      "unrecognized rules text: \"−3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.\"",
       "unrecognized rules text: \"−7: You get an emblem with \"At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.\"\""
     ],
     "def": {
@@ -112158,46 +111021,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-lunar-frenzy",
-    "name": "Lunar Frenzy",
-    "handledLines": [
-      "Target creature you control gets +X/+0 and gains first strike and trample until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +X/+0 and gains first strike and trample until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "first strike",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -113484,72 +112307,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-marshal-of-the-lost",
-    "name": "Marshal of the Lost",
-    "handledLines": [
-      "Whenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              },
-              "target": 0,
-              "toughness": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "attacker": "you",
-            "when": "attackDeclared"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -136046,53 +134803,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-tempered-in-solitude",
-    "name": "Tempered in Solitude",
-    "handledLines": [
-      "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "exileTopNPlayableUntilEot"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "alone": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-temur-battle-rage",
     "name": "Temur Battle Rage",
     "handledLines": [
@@ -141617,48 +140327,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-tyvar-s-stand",
-    "name": "Tyvar's Stand",
-    "handledLines": [
-      "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "xValue"
-            }
-          },
-          {
-            "keyword": "hexproof",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-ugin-s-insight",

@@ -60,7 +60,6 @@ export function registerWhiteBlackControlLilianaOverrides(): void {
     'Liliana, Waker of the Dead',
     [
       'unrecognized rules text: "+1: Each player discards a card. Each opponent who can\'t loses 3 life."',
-      'unrecognized rules text: "−3: Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard."',
       'unrecognized rules text: "−7: You get an emblem with "At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste.""',
     ],
     {

@@ -3230,53 +3230,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '4247b667-a0a8-4995-97c7-622d20132f7d',
-    name: "Tyvar's Stand",
-    handledLines: [
-      'Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'xValue',
-            },
-            toughness: {
-              kind: 'xValue',
-            },
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'hexproof',
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'indestructible',
-          },
-        ],
-        description:
-          'Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '302b99b0a78877734e263c7fa7c1c90ad29a2a7893c1bf73020dbeba756f786b',
-    behaviorSha256: '2b890721ba8b81193fa7884184755c917438c3e016693b568f460f28ed8a34a3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '12db6263-75c2-442f-a1a5-7af7915f8f9f',
     name: 'Umbral Collar Zealot',
     handledLines: ['Sacrifice another creature or artifact: Surveil 1.'],
@@ -7265,94 +7218,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8733a4fc-4068-4af4-9598-dc3d895e8556',
-    name: 'Basilisk Gate',
-    handledLines: [
-      '{2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'pumpUntilEot',
-                target: 0,
-                power: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Gate',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                },
-                toughness: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Gate',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                },
-              },
-            ],
-            description:
-              '{2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '1bbf53f87d9e5203e5cdf0912774713270eef99a06d653bd2036974305529def',
-    behaviorSha256: '1af7f7ba361383428b2379915a8334fbd51646245d49058906f8cb7f9f3d2d0d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '173e86f4-17f3-44f5-8073-78e7e2e12c4a',
     name: 'Bitter Reunion',
     handledLines: [
@@ -11164,90 +11029,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8cbf0173-2349-4205-b720-378643c347a4',
-    name: 'Idolized',
-    handledLines: [
-      'Enchanted creature has "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addTrigger: {
-              kind: 'triggered',
-              trigger: {
-                when: 'attacks',
-                subject: {
-                  kind: 'self',
-                },
-                alone: true,
-              },
-              optional: false,
-              targets: [],
-              effects: [
-                {
-                  op: 'pumpUntilEot',
-                  target: 'source',
-                  power: {
-                    kind: 'countPermanents',
-                    selector: {
-                      kind: 'allOf',
-                      of: [
-                        {
-                          kind: 'controller',
-                          who: 'you',
-                        },
-                        {
-                          kind: 'not',
-                          of: {
-                            kind: 'type',
-                            value: 'Land',
-                          },
-                        },
-                      ],
-                    },
-                    scope: 'you',
-                  },
-                  toughness: {
-                    kind: 'countPermanents',
-                    selector: {
-                      kind: 'allOf',
-                      of: [
-                        {
-                          kind: 'controller',
-                          who: 'you',
-                        },
-                        {
-                          kind: 'not',
-                          of: {
-                            kind: 'type',
-                            value: 'Land',
-                          },
-                        },
-                      ],
-                    },
-                    scope: 'you',
-                  },
-                },
-              ],
-              description:
-                'Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control.',
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '245d689476b33b21f8a79683abd28710539cb2a4f9eb3b195a8f17169d963d35',
-    behaviorSha256: '2097b23fe9bec79cc187cf7bfbbed9281392b014247c7b4f59d8ca14a0117ee5',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0ce47c8b-1e1f-463f-94f0-35ca00be89e6',
     name: 'Inferno Titan',
     handledLines: [
@@ -13290,42 +13071,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '1b79c0a814335c6d3d22dc4829cf0249b05f8ea01f4142ce5b035e992e1ceb06',
     behaviorSha256: '479f7a20eb137c819c9f102c489d04e96a5736f486b078ab2a4f17c475b9118e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '73ad7bcd-4ffc-442c-b6b5-d935b9ccaaaf',
-    name: 'Count on Luck',
-    handledLines: [
-      'At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'upkeep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'exileTopNPlayableUntilEot',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '87640ed4eac7c4c1c9600bd5307d338b1abd99699d59b1bccf6a5df41ef73f97',
-    behaviorSha256: '98013eea8b50242ae6fe36c9da572f098ca1926aa32612302f7378c7bac9b953',
     acceptedBy: 'main-thread',
   },
   {
@@ -27907,71 +27652,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '12aba1d4-477f-4d36-96bb-c3c7bbd51b75',
-    name: 'Hellkite Igniter',
-    handledLines: [
-      '{1}{R}: ~ gets +X/+0 until end of turn, where X is the number of artifacts you control.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'pumpUntilEot',
-                target: 'source',
-                power: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Artifact',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                },
-                toughness: 0,
-              },
-            ],
-            description:
-              '{1}{R}: This creature gets +X/+0 until end of turn, where X is the number of artifacts you control.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'fceeceda5b5a15e94859b6c1f77cfe6e0ee530bc02b05e7b083e08978d68bbe4',
-    behaviorSha256: 'e26ef42b0d6733663630cdf9f103b3efb667886005a5bde6ec2ef454eccdc3bd',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'bccd722a-b610-4017-93bd-313f08448f5e',
     name: "Heroes' Bane",
     handledLines: ['{2}{G}{G}: Put X +1/+1 counters on this creature, where X is its power.'],
@@ -37374,66 +37054,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '11db299a-0918-46a3-b39b-16acc3f4e281',
-    name: 'Experimental Synthesizer',
-    handledLines: [
-      'When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'exileTopNPlayableUntilEot',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.',
-        },
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'leavesBattlefield',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'exileTopNPlayableUntilEot',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'When this artifact enters or leaves the battlefield, exile the top card of your library. Until end of turn, you may play that card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '18011a8574ee8629fd53d9b40fb746cdeeafca5b4fbcde8bfe17dcfb708c331c',
-    behaviorSha256: 'e4a74e047a5391af09dd1af3fc2a073b40aee0921bc170ae30d54b8f51f00c6a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0f7c7035-e395-4da5-8536-9f192d03e3ba',
     name: 'Falcon and Redwing',
     handledLines: [
@@ -42138,51 +41758,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd95fc2cb-5e49-4a22-a93e-d21cf64dcd84',
-    name: 'Lunar Frenzy',
-    handledLines: [
-      'Target creature you control gets +X/+0 and gains first strike and trample until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'xValue',
-            },
-            toughness: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'first strike',
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'trample',
-          },
-        ],
-        description:
-          'Target creature you control gets +X/+0 and gains first strike and trample until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'ca55142e59d9aff780189ed6afe06f1a104d46b8a01ab0060b4119d91bae24d7',
-    behaviorSha256: 'e80d6decc6e3368a04ae9f9c3a531904e931bf40e0b3b12c79be636417f0469c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b582b696-17fa-4eea-8124-293f9bd3a208',
     name: 'Mad Auntie',
     handledLines: ['{T}: Regenerate another target Goblin.'],
@@ -43507,44 +43082,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '770f7ee3c1bea5c3b6aacf36617ce095ecc65600fb619858bacaa20f99ff10be',
     behaviorSha256: '37051cc7c83cb8f1f9d4acea5416a6730caabd30b6e6dae631145666b8606e87',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd1580692-ca1c-4682-8cad-7ad380b39454',
-    name: 'Aspect of Hydra',
-    handledLines: [
-      'Target creature gets +X/+X until end of turn, where X is your devotion to green.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'devotionTo',
-              color: 'G',
-            },
-            toughness: {
-              kind: 'devotionTo',
-              color: 'G',
-            },
-          },
-        ],
-        description:
-          'Target creature gets +X/+X until end of turn, where X is your devotion to green.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '1882a0f5ad665f791de6ba752736c4442f445065a1b7375189bd98e0ebf7de24',
-    behaviorSha256: '043671341e3d1fbb4b6afd09c341ff1bab0403d796c10cc2d253e6ec4eebee64',
     acceptedBy: 'main-thread',
   },
   {
@@ -47424,51 +46961,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '3d63ad3a-4e9f-4968-a576-4be063f4ecbf',
-    name: 'Battle at the Bridge',
-    handledLines: ['Target creature gets -X/-X until end of turn. You gain X life.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        description: 'Target creature gets -X/-X until end of turn. You gain X life.',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'negate',
-              of: {
-                kind: 'xValue',
-              },
-            },
-            toughness: {
-              kind: 'negate',
-              of: {
-                kind: 'xValue',
-              },
-            },
-          },
-          {
-            op: 'gainLife',
-            amount: {
-              kind: 'xValue',
-            },
-          },
-        ],
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '0318afd234b5535a1c455ab198a82b92dd040f539412c046526ea70215d14a1f',
-    behaviorSha256: 'd9cece1121b4898a1e0e08c8d6106bf415d53c45f877fcf3befbe41554425f0c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'bd5310df-2e6c-4584-9a5a-03d6d06b3c20',
     name: 'Blood Reckoning',
     handledLines: [
@@ -47660,101 +47152,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '6ff336171f0bc355fc9b4822efb8aa742147a38720e1986d2f2e7a86f354b625',
     behaviorSha256: '3c42140fb3ecc7fca206462e75eb34c0b8b5200956c7f0a473e6d7b851e0b0c1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '44e1946d-01b5-45db-abdc-2f6d6480cf60',
-    name: 'Boon of Boseiju',
-    handledLines: [
-      'Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'greatestManaValueAmong',
-              selector: {
-                kind: 'controller',
-                who: 'you',
-              },
-              scope: 'you',
-            },
-            toughness: {
-              kind: 'greatestManaValueAmong',
-              selector: {
-                kind: 'controller',
-                who: 'you',
-              },
-              scope: 'you',
-            },
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-        ],
-        description:
-          'Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. Untap it.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '964915d558beca268013b8623c55ba6bd02645ee7ac4ae3507337ae9dc2e1773',
-    behaviorSha256: '7f4fc75bf582b00a2921bb9ebe4a5df9a3a778b6962fbd358c2d3a14afc8982e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '104baa4e-a3f3-45dc-979d-4c58b659ba1a',
-    name: 'Brambleguard Captain',
-    handledLines: [
-      "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'beginningOfCombat',
-            player: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'you',
-            },
-          ],
-          effects: [
-            {
-              op: 'pumpUntilEot',
-              target: 0,
-              power: {
-                kind: 'powerOfSource',
-              },
-              toughness: {
-                kind: 'const',
-                n: 0,
-              },
-            },
-          ],
-          description:
-            "At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is this creature's power.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'a40143b29ad0136a8d1b5bece063e8dd1100d9526f66ed6e13266b8b2a17a360',
-    behaviorSha256: 'a5277faee492c417b6afc8e8832dac366ee4ffe2adafbef7d885d9c47316b2ae',
     acceptedBy: 'main-thread',
   },
   {
@@ -49644,77 +49041,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '2da14fbd493f73e67f04d688058fba12da93033ba4eba7d3fe13e4b349b62d31',
     behaviorSha256: '0383cac4bd7fe6cfd9c3822f5f153e3aa8e9ad48f1e9b6ee652ae436b1af7819',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'af762373-e159-4a36-83b5-a82b8b16fa41',
-    name: 'Marshal of the Lost',
-    handledLines: [
-      'Whenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'pumpUntilEot',
-              target: 0,
-              power: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'combatRole',
-                      role: 'attacking',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-              toughness: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'combatRole',
-                      role: 'attacking',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-            },
-          ],
-          description:
-            'Whenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '5363691ed5831d15efc54e13815db9d69c9efb36a97ea2c33fe7175f2f759b17',
-    behaviorSha256: '97b3402f8c2921c6254dd3f10a9ea04d3663ddaed0097c1a98c9a30ca8dd6e0b',
     acceptedBy: 'main-thread',
   },
   {
@@ -53343,58 +52669,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '88d6c9d24894b95daf1203510dece566949bbde94bc79ed1d033e15932eedea3',
     behaviorSha256: 'eacc238ab1af1faf62080d243cd01787b6b347bc78f67186f2e5b1fda8241c90',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f4aedfd3-4414-493c-bbba-75db301c0737',
-    name: 'Tempered in Solitude',
-    handledLines: [
-      'Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-            alone: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'exileTopNPlayableUntilEot',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '587bcfc77daadd8e077e07c042cf30af1bc8714e6c68c67b43282edbf95a3e51',
-    behaviorSha256: '4f3aaa73f8f092115d64402d6e068725aa0b55d26978f08c8fd249193823837e',
     acceptedBy: 'main-thread',
   },
   {

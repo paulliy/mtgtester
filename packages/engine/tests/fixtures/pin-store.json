@@ -27,6 +27,7 @@
     "Ajani's Pridemate": "d8971200d44affdca08b8c9595284c1ae463b828f5f33bff43b4e1e950b3381a",
     "Akki Ronin": "7f33dc4680d20470df355ff3f38bc2ac1fd195fb3605a2945cd14b5dc4c9670b",
     "Akroan Horse": "83e907f8af52ee2b8de87ca43905d79928e624e451b4dce7b9ae752f7fb1954f",
+    "Alania's Pathmaker": "63859a1f209008e95fe5b0816ded3f03f45f18d210ee12abd9a346c3bac6ae87",
     "Alexios, Deimos of Kosmos": "e32a494aba692a9dd95ad02e77a8f9a27744e1a0ed3bb7896c03f7691ca5c171",
     "Alicia Masters, Skilled Sculptor": "ec7af585cca0a36073614bba7446b7d7b2aaa339e874ced506af201a7f51c466",
     "Alpha Authority": "26d7a90e5b3321b0ec183941309a571ba9b5291e547ac398b5407fdaf0c848a4",
@@ -493,6 +494,7 @@
     "Maelstrom Pulse": "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790",
     "Magister of Worth": "451bf4625ff0897b90c9916de15185ef9e81de89f0bc1be1fcfb170f7d77c653",
     "Mahadi, Emporium Master": "a30b4eb0457c37784311162d42413ea17546cc3f1b4ac7864fecb5e721713fd2",
+    "Majestic Heliopterus": "24b77c9e5c1c73f047b36f846f01a44002daaad44eaec117320118e11deb3eb4",
     "Malakir Rebirth // Malakir Mire": "e0707453e36b4abf8fa1bdc6bb1870907515b78f1a6deab2881d497ca1431b7f",
     "Malcator, Purity Overseer": "f780fde41bd777cc50949aa66db13f73a74e0612b5f685451e59f0228b25aaa4",
     "Mana Flare": "287044350b451f87810ca984a729b3772b3db4e59dca21b45351ea3e693d0730",
@@ -741,6 +743,7 @@
     "Sivitri, Dragon Master": "f3e1cc6f16f788685d23f89ea4ee1c95a0122e8053265fb69cc371ac01490b64",
     "Skeleton Key": "690c78eec43f05f428b0bdba584fe0516d6f087ef9326586ab009342a59c1c27",
     "Skullcrack": "acab226d57e06a0df0e4796a99944e59b0117e9bbea55964ae7f70f645a806aa",
+    "Slice from the Shadows": "ce2464a3882db8857ed50e61b813990bbfbbc82b0cda664ed31c27f3306b84dc",
     "Sliver Hive": "c5483126aac0e7b80a9938ced20fc298d4b7ba06186b1d88d6e4079cd9b3c484",
     "Smaug, the Great Calamity // Spew Flame": "e6130c94687539e1de2ca04aea4494e16c57f6d3efa612838be03a3b6f3e6484",
     "Smitten Swordmaster // Curry Favor": "95c85cc00ff930a70266794bc2730818ca201c8039a2a2ffbc84459b519f2160",
@@ -857,6 +860,7 @@
     "Trumpeting Carnosaur": "0c5ea13210c3c4da02b3f6f89c624884f25632d6e12ccba9a5cad4e39a73f2d3",
     "Tuinvale Treefolk // Oaken Boon": "7544b8308d45410e86f6f9c14d264a7033c5a0eb6b2536915a7be277e4491b07",
     "Turn Aside": "3586ee18736c33528f0feace2e40aca09f603e25cd5390487c5630eab702e575",
+    "Tuya Bearclaw": "6688a14be495949db64bb22fcb4ededd3add140923fc14dc0517a518cd8c94fc",
     "Twiddle": "ed77aef0288a9851c44b3bbf6ddc038581a325ebeba8c5429fb0cb4a7173e210",
     "Twilight Diviner": "8cb9a3f6392ac36ec4284df171a42f02873b495754ca2f156053cb4478cf43a4",
     "Twinflame Tyrant": "8e42b54004bd00d48845c1e46c0e29b657bb7224723966d1bb6175f68315e3eb",
@@ -5250,6 +5254,38 @@
       "defense": null,
       "keywords": [
         "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "24b77c9e5c1c73f047b36f846f01a44002daaad44eaec117320118e11deb3eb4": {
+      "oracleId": "d3b49970-46b7-441b-bff8-8403d982b8a7",
+      "scryfallId": "637741c4-5420-4a54-839e-4fd454d93172",
+      "name": "Majestic Heliopterus",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Dinosaur",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dinosaur"
+      ],
+      "oracleText": "Flying\nWhenever this creature attacks, another target Dinosaur you control gains flying until end of turn.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -12573,6 +12609,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "63859a1f209008e95fe5b0816ded3f03f45f18d210ee12abd9a346c3bac6ae87": {
+      "oracleId": "ce36a450-68a6-4519-a9f0-0e3b772054eb",
+      "scryfallId": "d3871fe6-e26e-4ab4-bd81-7e3c7b8135c1",
+      "name": "Alania's Pathmaker",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Otter Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Otter",
+        "Wizard"
+      ],
+      "oracleText": "When this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card.",
+      "power": "4",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e": {
       "oracleId": "51df0203-578d-47e1-a9f7-a13445f597d7",
       "scryfallId": "0f886117-aff3-4db7-9cf5-7cbe94c8cd02",
@@ -12753,6 +12820,41 @@
       "keywords": [
         "Enchant"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6688a14be495949db64bb22fcb4ededd3add140923fc14dc0517a518cd8c94fc": {
+      "oracleId": "63e8ac70-0ec3-4bef-832f-e3f4c8a692ad",
+      "scryfallId": "e146e10c-3104-442d-9383-0f670960180d",
+      "name": "Tuya Bearclaw",
+      "manaCost": "{1}{R}{G}",
+      "cmc": 3,
+      "colors": [
+        "G",
+        "R"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Human Warrior",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Warrior"
+      ],
+      "oracleText": "Whenever Tuya Bearclaw attacks, it gets +X/+X until end of turn, where X is the greatest power among other creatures you control.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -24533,6 +24635,34 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "ce2464a3882db8857ed50e61b813990bbfbbc82b0cda664ed31c27f3306b84dc": {
+      "oracleId": "4d31d3f4-4748-4713-808f-24699fcd7b10",
+      "scryfallId": "317800b3-6b2d-4de6-8e44-7e54dd623055",
+      "name": "Slice from the Shadows",
+      "manaCost": "{X}{B}",
+      "cmc": 1,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "This spell can't be countered. (This includes by the ward ability.)\nTarget creature gets -X/-X until end of turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "ce58d34c3fdfd172303ac5a84f4647f0ac2f7f0f397b23ce8b65e150afec248a": {
       "oracleId": "1e7bddbd-e448-4aea-9d18-b44bd45837c5",
