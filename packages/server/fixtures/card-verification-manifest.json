@@ -27485,6 +27485,131 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "0f5a3a09-2f07-4774-9e0f-e99d9a444166": {
+      "name": "Aurelia, the Warleader",
+      "oracleSha256": "2b405e9e93a4086ca164afc85ee724d44884d4723eeb73253e8bdb88f689f001",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance, haste",
+          "implementation": ["interpreter: flying, vigilance, haste (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+          "implementation": [
+            "interpreter: attacks self trigger with firstAttackThisTurn (only its first declaration as an attacker this turn); untapEach creatures you control; extraCombatPhase after the current combat phase (CR 500.8)"
+          ],
+          "engineTestIds": [
+            "cards/aurelia-the-warleader.test.ts::aurelia-the-warleader-extra-combat",
+            "cards/aurelia-the-warleader.test.ts::aurelia-the-warleader-no-attack-no-extra-combat"
+          ],
+          "viewerScenarioIds": [
+            "aurelia-the-warleader-extra-combat",
+            "aurelia-the-warleader-no-attack-no-extra-combat"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc": {
+      "name": "Relentless Assault",
+      "oracleSha256": "1dee1e07c9117cb7c567d982410480922d96a2413ab7359a74a22f1cee0cfc09",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+          "implementation": [
+            "interpreter: untapEach creatures with attackedThisTurn; extraCombatPhase with an additional main phase after this main phase (CR 500.8)"
+          ],
+          "engineTestIds": [
+            "cards/relentless-assault.test.ts::relentless-assault-untaps-attackers-extra-combat"
+          ],
+          "viewerScenarioIds": ["relentless-assault-untaps-attackers-extra-combat"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17475cf0-661d-4361-827b-1e4d638089f1": {
+      "name": "Marisi, Breaker of the Coil",
+      "oracleSha256": "5e0036b4239a98a5863ee1026d94b6832a71e4c30c9616fd947faf1485e21e87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Your opponents can't cast spells during combat.",
+          "implementation": [
+            "interpreter: opponents can't cast spells during combat (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control deals combat damage to a player, goad each creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+          "implementation": [
+            "interpreter: dealsCombatDamageToPlayer trigger for creatures you control; goadEach creatures the event player (the damaged player) controls (CR 701.15)"
+          ],
+          "engineTestIds": [
+            "cards/marisi-breaker-of-the-coil.test.ts::marisi-breaker-of-the-coil-goads-damaged-players-creatures",
+            "batch32.test.ts::batch32-marisi-goaded-creature-can't-attack-you"
+          ],
+          "viewerScenarioIds": ["marisi-breaker-of-the-coil-goads-damaged-players-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "53b121df-3040-4ad0-a25d-587a299b4f8b": {
+      "name": "Deepchannel Mentor",
+      "oracleSha256": "0178494090206ff3b3cb0ccd72da9b71939aff9825606e0e9b7f871d9c4cbdec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Blue creatures you control can't be blocked.",
+          "implementation": [
+            "interpreter: layer 6 setCantBeBlocked static over blue creatures you control"
+          ],
+          "engineTestIds": [
+            "cards/deepchannel-mentor.test.ts::deepchannel-mentor-blue-creature-unblockable",
+            "cards/deepchannel-mentor.test.ts::deepchannel-mentor-green-creature-blockable"
+          ],
+          "viewerScenarioIds": [
+            "deepchannel-mentor-blue-creature-unblockable",
+            "deepchannel-mentor-green-creature-blockable"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5eb4403f-f199-4f75-a7c6-e76783f9b07d": {
+      "name": "Liliana the Repentant",
+      "oracleSha256": "d2e405d6cee0ae9af651975952a5a81bc4ceb2a845ddcede3670509c080889a7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another creature or planeswalker you control enters, mill two cards.",
+          "implementation": [
+            "interpreter: enters trigger with an \"another creature or planeswalker you control\" subject (one permanent of either card type); mill two"
+          ],
+          "engineTestIds": [
+            "cards/liliana-the-repentant.test.ts::liliana-the-repentant-creature-enters-mills",
+            "cards/liliana-the-repentant.test.ts::liliana-the-repentant-artifact-no-mill"
+          ],
+          "viewerScenarioIds": [
+            "liliana-the-repentant-creature-enters-mills",
+            "liliana-the-repentant-artifact-no-mill"
+          ]
+        },
+        {
+          "oracleText": "Exhaust — {5}{B}: Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter on Liliana. Activate only as a sorcery. (Activate each exhaust ability only once.)",
+          "implementation": [
+            "interpreter: exhaust activated reanimation plus a +1/+1 counter (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

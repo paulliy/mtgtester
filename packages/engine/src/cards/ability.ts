@@ -1035,6 +1035,11 @@ export type Effect =
       };
     }
   | { op: 'goadEachOpponent' }
+  /**
+   * "Goad each creature that player controls" (Marisi, Breaker of the Coil): every creature the
+   * selector matches as the effect resolves is goaded by this effect's controller (CR 701.15).
+   */
+  | { op: 'goadEach'; selector: Selector }
   | { op: 'createTreasureForDeaths' }
   | { op: 'preventCombatDamageAll' }
   /**
@@ -2896,6 +2901,11 @@ export type TriggerHead =
        * attacker this combat (CR 506.5). Part of the event, read from the declared set.
        */
       alone?: true;
+      /**
+       * "Whenever ~ attacks for the first time each turn" (Aurelia, the Warleader): only the
+       * subject's first declaration as an attacker this turn, read as part of the event.
+       */
+      firstAttackThisTurn?: true;
       /** `countersPut`: only a placement that includes this counter kind. */
       counter?: string;
       /**

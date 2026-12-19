@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "2b405e9e93a4086ca164afc85ee724d44884d4723eeb73253e8bdb88f689f001",
+      "card": {
+        "oracleId": "0f5a3a09-2f07-4774-9e0f-e99d9a444166",
+        "scryfallId": "bc6ffc1c-575b-4116-83c9-d13b29886c35",
+        "name": "Aurelia, the Warleader",
+        "manaCost": "{2}{R}{R}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, vigilance, haste\nWhenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8a7e3c010f852abde984cbaa7fa8186694b348b9ece955b148bc820ab5d1f8ba",
+      "card": {
+        "oracleId": "2ffb38ec-5852-4e91-85a5-cfccd1f23556",
+        "scryfallId": "99413817-1218-4947-b12f-9a952b095a89",
+        "name": "Tarrian's Soulcleaver",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Equipment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has vigilance.\nWhenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1dee1e07c9117cb7c567d982410480922d96a2413ab7359a74a22f1cee0cfc09",
+      "card": {
+        "oracleId": "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc",
+        "scryfallId": "97622209-9357-4347-8961-f77f8d2389d8",
+        "name": "Relentless Assault",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "98366085b3dd03275f8284732ca2859f727a29b026458cc1e4bfb1cd410a14cc",
+      "card": {
+        "oracleId": "325032d5-c452-4454-8976-82f86fee5ab8",
+        "scryfallId": "5a5984d3-1e76-4d97-9373-b59cfa9c38ae",
+        "name": "Agent of the Iron Throne",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever an artifact or creature you control is put into a graveyard from the battlefield, each opponent loses 1 life.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8e53439873c221a0317a21b018b57955de70674d7d36b2d33efa5907a199d7e",
+      "card": {
+        "oracleId": "236ce592-1321-4a7c-b695-fd84496f8924",
+        "scryfallId": "9d48aaff-46ab-411b-9456-171d4709f951",
+        "name": "Fear of Missing Out",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment Creature — Nightmare",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare"
+        ],
+        "oracleText": "When this creature enters, discard a card, then draw a card.\nDelirium — Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delirium"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5e0036b4239a98a5863ee1026d94b6832a71e4c30c9616fd947faf1485e21e87",
+      "card": {
+        "oracleId": "17475cf0-661d-4361-827b-1e4d638089f1",
+        "scryfallId": "c366e1c0-f62d-41ce-baec-de11dbc1c5f4",
+        "name": "Marisi, Breaker of the Coil",
+        "manaCost": "{1}{R}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Cat Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Warrior"
+        ],
+        "oracleText": "Your opponents can't cast spells during combat.\nWhenever a creature you control deals combat damage to a player, goad each creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Goad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0178494090206ff3b3cb0ccd72da9b71939aff9825606e0e9b7f871d9c4cbdec",
+      "card": {
+        "oracleId": "53b121df-3040-4ad0-a25d-587a299b4f8b",
+        "scryfallId": "e8ae429d-c09d-4818-8eb8-7e1c97e4b0c9",
+        "name": "Deepchannel Mentor",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Rogue"
+        ],
+        "oracleText": "Blue creatures you control can't be blocked.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d2e405d6cee0ae9af651975952a5a81bc4ceb2a845ddcede3670509c080889a7",
+      "card": {
+        "oracleId": "5eb4403f-f199-4f75-a7c6-e76783f9b07d",
+        "scryfallId": "1eb25a6c-d6b4-465d-990e-f1ab86b26b69",
+        "name": "Liliana the Repentant",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Human Warlock",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Whenever another creature or planeswalker you control enters, mill two cards.\nExhaust — {5}{B}: Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter on Liliana. Activate only as a sorcery. (Activate each exhaust ability only once.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Exhaust",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

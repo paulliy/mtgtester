@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Marisi, Breaker of the Coil",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "marisi-breaker-of-the-coil-goads-damaged-players-creatures",
+      "title": "Marisi: combat damage to a player goads each creature that player controls",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Scenario Bear while you control Marisi. On P2's turn, P2's Scenario Ogre must attack someone other than you."
+      ],
+      "expectedOutcome": "P2's Scenario Ogre is goaded: on P2's turn it must attack P3 or P4 (it can neither stay home nor attack you); it attacks P3.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "battlefield": ["Marisi, Breaker of the Coil", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

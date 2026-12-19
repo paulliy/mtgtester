@@ -7159,6 +7159,12 @@ function* executeAbilityEffects(
           }
         }
         break;
+      case 'goadEach':
+        for (const perm of affectedBy(ctx, source, effect.selector, scope.eventPlayerId)) {
+          if (computeCharacteristics(ctx, perm).types.includes('Creature'))
+            addGoadRequirement(ctx, perm, controller.id);
+        }
+        break;
       case 'createTreasureForDeaths':
         for (let i = 0; i < ctx.state.creaturesDiedThisTurn; i++) {
           createToken(ctx, TREASURE, controller.id);

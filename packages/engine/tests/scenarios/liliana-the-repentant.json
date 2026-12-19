@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Liliana the Repentant",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "liliana-the-repentant-creature-enters-mills",
+      "title": "Liliana the Repentant: another creature you control entering mills two",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear while you control Liliana the Repentant."],
+      "expectedOutcome": "You mill two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Liliana the Repentant", "Forest", "Forest"],
+          "libraryTop": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "mill",
+            "count": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "liliana-the-repentant-artifact-no-mill",
+      "title": "Liliana the Repentant: an artifact entering mills nothing",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Relic while you control Liliana the Repentant."],
+      "expectedOutcome": "You mill nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Relic"],
+          "battlefield": ["Liliana the Repentant", "Forest"],
+          "libraryTop": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "mill",
+            "count": 0
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

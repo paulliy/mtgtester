@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Relentless Assault",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "relentless-assault-untaps-attackers-extra-combat",
+      "title": "Relentless Assault: untap the creatures that attacked and fight again",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear, then cast Relentless Assault in your postcombat main and attack P2 with Scenario Bear again."
+      ],
+      "expectedOutcome": "Scenario Bear untaps and deals 2 in each combat (P2 at 36); Scenario Ogre, tapped and never attacking, stays tapped.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Relentless Assault"],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            },
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Relentless Assault/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

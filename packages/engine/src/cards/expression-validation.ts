@@ -505,6 +505,7 @@ const effectExpressions = {
   castParadigmCopy: {},
 
   goadEachOpponent: {},
+  goadEach: { selector: selector },
   createTreasureForDeaths: {},
   preventCombatDamageAll: {},
   createDamageShield: { recipients: optional(selector), sourceFilter: optional(selector) },

@@ -1926,6 +1926,10 @@ function parseEffectSentenceUntraced(
   ) {
     return [{ op: 'selfToLibraryTop' }];
   }
+  // "After this phase, there is an additional combat phase" (Aurelia, Genji Glove): from an
+  // attack trigger it follows the current combat phase (CR 500.8).
+  if (s === 'after this phase, there is an additional combat phase')
+    return [{ op: 'extraCombatPhase' }];
   if (
     s ===
     'after this main phase, there is an additional combat phase followed by an additional main phase'
@@ -1992,6 +1996,14 @@ function parseEffectSentenceUntraced(
     if (first !== null && second !== null) return [...first, ...second];
   }
   if (s === "goad all creatures you don't control") return [{ op: 'goadEachOpponent' }];
+  // "goad each creature that player controls" (Marisi): the event player's creatures.
+  if (s === 'goad each creature that player controls' && opts.eventPlayer === true)
+    return [
+      {
+        op: 'goadEach',
+        selector: allOf({ kind: 'controller', who: 'eventPlayer' }, ofType('Creature')),
+      },
+    ];
   if (s === 'target creature attacks this turn if able') {
     return [{ op: 'forceAttack', target: alloc('creature') }];
   }
@@ -4207,7 +4219,8 @@ function parseEffectSentenceUntraced(
     // "… and you untap all lands you control" (Sword of Feast and Famine) keeps its subject.
     const m = s.match(/^(?:you )?untap all (.+)$/);
     if (m) {
-      const selector = parseSubject(m[1] as string, card);
+      // "untap all creatures that attacked this turn" (Relentless Assault) is a mass subject.
+      const selector = parseSubject(m[1] as string, card) ?? parseMassSubject(m[1] as string, card);
       if (selector === null) return null;
       return [{ op: 'untapEach', selector }];
     }

@@ -22,6 +22,7 @@ import {
   queueStepTriggers,
   queueSuspendUpkeepTriggers,
   runCombatAndExtraCombats,
+  runInsertedPhases,
   runBeginningAndPrecombatMain,
   runTurn,
   runEndingPhase,
@@ -247,6 +248,12 @@ function* playPreparedScenarioBody(
     beginPostcombatMain(ctx);
     yield* priorityCheckpoint(ctx);
     yield* runPrioritySequence(ctx);
+    // As `runTurn` does: a combat made in this main phase ("after this main phase, there is an
+    // additional combat phase", Relentless Assault) runs as it ends (CR 500.8).
+    if (spec.continueToEndStep === true) {
+      emptyManaPools(ctx);
+      yield* runInsertedPhases(ctx, 'postcombatMain');
+    }
   }
   if (spec.continueToEndStep === true) {
     emptyManaPools(ctx);

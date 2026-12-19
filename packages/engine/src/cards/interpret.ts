@@ -1641,6 +1641,21 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
   if (lower === "~ can't be blocked") {
     return [{ affects: SELF, op: { layer: 6, setCantBeBlocked: true } }];
   }
+  // "Blue creatures you control can't be blocked" (Deepchannel Mentor): a layer 6 evasion over a
+  // mass subject. A subject read from layer 7 values (power) is refused by `parseStaticLine`.
+  {
+    const m = lower.match(/^(.+?) can't be blocked$/);
+    const subject = m?.[1];
+    if (
+      subject !== undefined &&
+      !/^(?:~|this |enchanted |equipped |it\b|target )/.test(subject) &&
+      /\bcreatures\b/.test(subject)
+    ) {
+      const selector = parseMassSubject(subject, card);
+      if (selector !== null)
+        return [{ affects: selector, op: { layer: 6, setCantBeBlocked: true } }];
+    }
+  }
   // "Equipped creature can't be blocked and has shroud" (Whispersilk Cloak, Protective Bubble).
   {
     const m = lower.match(

@@ -430,6 +430,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'aurelia-the-warleader.json',
+    file: scenarioFile(
+      'aurelia-the-warleader.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/aurelia-the-warleader.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'aven-wind-guide.json',
     file: scenarioFile(
       'aven-wind-guide.json',
@@ -1064,6 +1077,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'deaths-shadow.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/deaths-shadow.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'deepchannel-mentor.json',
+    file: scenarioFile(
+      'deepchannel-mentor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/deepchannel-mentor.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2335,6 +2361,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'liliana-the-repentant.json',
+    file: scenarioFile(
+      'liliana-the-repentant.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/liliana-the-repentant.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'lookouts-dispersal.json',
     file: scenarioFile(
       'lookouts-dispersal.json',
@@ -2448,6 +2487,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'manglehorn.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/manglehorn.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'marisi-breaker-of-the-coil.json',
+    file: scenarioFile(
+      'marisi-breaker-of-the-coil.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/marisi-breaker-of-the-coil.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3236,6 +3288,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'reiver-demon.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/reiver-demon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'relentless-assault.json',
+    file: scenarioFile(
+      'relentless-assault.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/relentless-assault.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

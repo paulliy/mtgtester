@@ -3452,6 +3452,14 @@ function queueObjectEventTriggers(
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         // "attacks alone" (CR 506.5): the declared set is this one creature.
         if ('alone' in spec && spec.alone === true && subjects.length !== 1) return false;
+        // "Attacks for the first time each turn" (Aurelia): its declaration as an attacker has
+        // already been counted, so the first one is count 1.
+        if (
+          'firstAttackThisTurn' in spec &&
+          spec.firstAttackThisTurn === true &&
+          (s.permanent.timesAttackedThisTurn ?? 0) !== 1
+        )
+          return false;
         // "...attack an opponent" (Firkraag) is about attacking the player; a creature attacking
         // only a planeswalker of theirs isn't attacking that opponent.
         if (
