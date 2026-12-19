@@ -3324,18 +3324,23 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await prompt.click();
       const confirm = confirmButton(page);
       if (await visibleSoon(confirm)) await confirm.click();
+      await decide(page, 'Return the chosen card');
       await passStackUntil(page, hand(page, 'Scenario Ogre'));
       await expect(life(page, 'P1')).toHaveText('43');
       await expect(life(page, 'P2')).toHaveText('36');
     },
-    'sword-of-light-and-shadow-life-only': async (page) => {
+    'sword-of-light-and-shadow-decline-on-resolution': async (page) => {
       await equipTo(page, 'Sword of Light and Shadow', 'Scenario Bear');
       await attack(page, [['Scenario Bear', 'P2']]);
-      const none = page.getByRole('button', { name: /Choose no more targets/ }).first();
-      await passStackUntil(page, none);
-      await none.click();
+      const prompt = page.getByRole('button', { name: /^Target Scenario Ogre/ }).first();
+      await passStackUntil(page, prompt);
+      await prompt.click();
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await decide(page, "Don't return it");
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
     },
     'virtue-of-persistence-reanimates-opponents-creature': async (page) => {
       await startCastMode(

@@ -28030,16 +28030,16 @@
         {
           "oracleText": "Whenever equipped creature deals combat damage to a player, you gain 3 life and you may return up to one target creature card from your graveyard to your hand.",
           "implementation": [
-            "interpreter: dealsCombatDamageToPlayer trigger on the attached creature; gainLife 3 and graveyardToHandEachChosen over one 0..1 creature-card slot (\"you may\" changes no outcome on an up-to-one slot)"
+            "interpreter: dealsCombatDamageToPlayer trigger on the attached creature; gainLife 3, then a resolution-time chooseOne (CR 608.2d) between graveyardToHandEachChosen over one 0..1 creature-card slot and not returning it"
           ],
           "engineTestIds": [
             "cards/sword-of-light-and-shadow.test.ts::sword-of-light-and-shadow-life-and-return",
-            "cards/sword-of-light-and-shadow.test.ts::sword-of-light-and-shadow-life-only",
+            "cards/sword-of-light-and-shadow.test.ts::sword-of-light-and-shadow-decline-on-resolution",
             "batch35.test.ts::batch35-ir"
           ],
           "viewerScenarioIds": [
             "sword-of-light-and-shadow-life-and-return",
-            "sword-of-light-and-shadow-life-only"
+            "sword-of-light-and-shadow-decline-on-resolution"
           ]
         },
         {

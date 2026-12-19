@@ -1725,9 +1725,6 @@ function parseEffectSentenceUntraced(
       /^destroy all (\w+) other than (?:~|this (?:artifact|creature|enchantment|equipment|permanent))$/,
       'destroy all other $1',
     )
-    // "…and you may return up to one target … card" (Sword of Light and Shadow): an up-to-one
-    // slot already lets you return nothing, so the "you may" changes no outcome.
-    .replace(/^(.+) and you may (return up to one target .+)$/, '$1 and $2')
     // "Put target creature card from a graveyard onto the battlefield under your control" (Virtue
     // of Persistence) is the older "return … from a graveyard to the battlefield", which already
     // puts it under the ability's controller.
@@ -2037,6 +2034,27 @@ function parseEffectSentenceUntraced(
           { op: 'destroy', target: secondTarget },
         ];
       }
+    }
+  }
+  // "You gain 3 life and you may return up to one target creature card from your graveyard to
+  // your hand" (Sword of Light and Shadow): the target is chosen as the ability is put on the
+  // stack, but whether to return it is still the controller's choice as it resolves (CR 608.2d).
+  {
+    const m = s.match(/^(.+) and you may (return up to one target .+)$/);
+    if (m !== null && opts.allocCount !== undefined) {
+      const first = parseEffectSentence(m[1] as string, alloc, card, opts);
+      const second = first === null ? null : parseEffectSentence(m[2] as string, alloc, card, opts);
+      if (first === null || second === null) return null;
+      return [
+        ...first,
+        {
+          op: 'chooseOne',
+          options: [
+            { effects: second, description: 'Return the chosen card' },
+            { effects: [], description: "Don't return it" },
+          ],
+        },
+      ];
     }
   }
   // "<effect> and <effect>" — two independent clauses joined by "and" rather than a comma (a

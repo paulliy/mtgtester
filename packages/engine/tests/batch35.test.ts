@@ -11,8 +11,9 @@
  *   variable-count slots announced together.
  * - "Destroy all permanents other than this Equipment" (Worldslayer) and "transform this
  *   Equipment" (Dowsing Dagger).
- * - "…and you may return up to one target … card" (Sword of Light and Shadow), with one slot: the
- *   "and" splitter's trial parse no longer leaves a phantom count slot behind.
+ * - "…and you may return up to one target … card" (Sword of Light and Shadow): one slot, and the
+ *   return is still a choice as the trigger resolves (CR 608.2d). The "and" splitter's trial
+ *   parse no longer leaves a phantom count slot behind.
  * - "Put target … card from a graveyard onto the battlefield under your control" (Virtue of
  *   Persistence, Quest for the Necropolis).
  * The normal paths for one card of each feature are in the scenario files named in the card
@@ -109,9 +110,19 @@ describe('batch 35', () => {
     });
     const sword = interpretCard(pinned('Sword of Light and Shadow')).triggers[0]!;
     expect(sword.targets).toHaveLength(1);
-    expect(sword.effects.map((effect) => effect.op)).toEqual([
-      'gainLife',
-      'graveyardToHandEachChosen',
+    // The return stays a choice as the trigger resolves (CR 608.2d), after its target is chosen.
+    expect(sword.effects).toEqual([
+      { op: 'gainLife', amount: { kind: 'const', n: 3 } },
+      {
+        op: 'chooseOne',
+        options: [
+          {
+            effects: [{ op: 'graveyardToHandEachChosen', targetSlot: 0 }],
+            description: 'Return the chosen card',
+          },
+          { effects: [], description: "Don't return it" },
+        ],
+      },
     ]);
     expect(interpretCard(pinned('Worldslayer')).triggers[0]!.effects).toEqual([
       { op: 'destroyEach', selector: { kind: 'other' } },
