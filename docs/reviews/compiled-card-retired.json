@@ -457,6 +457,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Dual Shot",
+      "oracleId": "e56056dc-637e-4229-ae2c-dfd06d24086b",
+      "patchSha256": "0f26504b6df458eacca357ac79c046ca5707e715c4d352bb7d6bebe056d12db8",
+      "batch": "chunk-013",
+      "reason": "The interpreter now reads damage to each of up to N targets (coverage batch 30)."
+    },
+    {
       "name": "Dunland Crebain",
       "oracleId": "9dd755a5-0bef-4bde-92fa-14ef2a1a1410",
       "patchSha256": "62fb1c90364d76ea0d0df238dfb1e2b1a02e1da7e856a9acc40ee6a1fd871e59",

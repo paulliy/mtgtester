@@ -76133,7 +76133,7 @@
       "colorless": 0,
       "generic": 3
     },
-    "modeled": true,
+    "modeled": false,
     "name": "Celebrate the Mountain-king",
     "oracleId": "d51136fa-3c13-48a5-83fd-51fe00010a4b",
     "power": null,
@@ -76193,7 +76193,9 @@
     "types": [
       "Enchantment"
     ],
-    "unmodeledReasons": []
+    "unmodeledReasons": [
+      "override for \"Celebrate the Mountain-king\" claims a line this card no longer has: \"unrecognized rules text: \"When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield.\"\""
+    ]
   },
   {
     "activatedAbilities": [],

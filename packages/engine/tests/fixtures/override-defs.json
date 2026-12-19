@@ -66213,39 +66213,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e56056dc-637e-4229-ae2c-dfd06d24086b",
-    "name": "Dual Shot",
-    "handledLines": [
-      "~ deals 1 damage to each of up to two target creatures."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Dual Shot deals 1 damage to each of up to two target creatures.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "dealDamageEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e57025ed-3de6-4b2f-92bd-5481fd33b7f1",
     "name": "Digsite Engineer",
     "handledLines": [
@@ -94073,39 +94040,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dual-shot",
-    "name": "Dual Shot",
-    "handledLines": [
-      "~ deals 1 damage to each of up to two target creatures."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Dual Shot deals 1 damage to each of up to two target creatures.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "dealDamageEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
       }
     },
     "compose": "append"

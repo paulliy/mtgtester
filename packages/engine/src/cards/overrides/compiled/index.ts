@@ -42184,41 +42184,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e56056dc-637e-4229-ae2c-dfd06d24086b',
-    name: 'Dual Shot',
-    handledLines: ['~ deals 1 damage to each of up to two target creatures.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        description: 'Dual Shot deals 1 damage to each of up to two target creatures.',
-        targets: [
-          {
-            kind: 'creature',
-            count: {
-              min: 0,
-              max: 2,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamageEachChosen',
-            targetSlot: 0,
-            amount: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '0f26504b6df458eacca357ac79c046ca5707e715c4d352bb7d6bebe056d12db8',
-    behaviorSha256: '6018cbb226d458b648d454544e4022288c0fbdc634e2b7da6e7ed445c1c47b66',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7e3fe8e4-e56a-4109-a314-96c44bbe7d22',
     name: 'Fall of the Hammer',
     handledLines: [

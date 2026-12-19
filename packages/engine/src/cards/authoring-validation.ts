@@ -601,6 +601,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     }
     const targets = record['targets'] as TargetSpec[];
     validateTargets(targets, `${path}.targets`, issues);
+    // Only a triggered ability expands a per-player target, as it goes on the stack (CR 603.3d).
+    if (record['kind'] !== 'triggered' && targets.some((spec) => spec?.perPlayer !== undefined))
+      issues.push({
+        path: `${path}.targets`,
+        message: 'a per-player target is expanded only for a triggered ability',
+      });
     const trigger = record['trigger'] as { when?: string; subject?: { kind?: string } } | undefined;
     const eventObject =
       record['kind'] !== 'triggered'

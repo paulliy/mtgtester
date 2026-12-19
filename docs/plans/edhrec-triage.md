@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2152 | 9.78% |
-| line | 1728 | 9.37% |
-| subject | 1034 | 4.93% |
+| effect | 2151 | 9.76% |
+| line | 1732 | 9.39% |
+| subject | 1032 | 4.92% |
 | trigger event | 328 | 1.32% |
 | cost | 259 | 1.04% |
 | target | 142 | 0.61% |
-| amount | 120 | 0.46% |
 | condition | 119 | 0.60% |
+| amount | 119 | 0.46% |
 | card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2152)
+## effect (2151)
 
 - 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 18 × `exile the top card of your library` (Blazing Crescendo, Cori Mountain Monastery, Count on Luck)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 7 × `return this card from your graveyard to your hand` (Squee, Goblin Nabob, Dogged Detective, Crown of Skemfar)
 
-## line (1728)
+## line (1732)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1034)
+## subject (1032)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 24 × `you may` (Mockingbird, Vesuva, Phantasmal Image)
@@ -127,24 +127,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
-## amount (120)
-
-- 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
-- 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
-- 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
-- 5 × `that creature's toughness` (Canopy Gargantuan, Dire Tactics, Sheltering Word)
-- 4 × `that much` (Screaming Nemesis, Foul-Tongue Shriek, Mogg Maniac)
-- 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
-- 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)
-- 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
-- 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
-- 3 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Infested Thrinax)
-- 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
-- 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
-- 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
-- 2 × `all` (Coalition Relic, Bounty of the Luxa)
-- 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
-
 ## condition (119)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
@@ -162,6 +144,24 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `there are n or more card types among cards in your graveyard` (Shifting Woodland)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
+
+## amount (119)
+
+- 20 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
+- 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
+- 6 × `that many` (Tolarian Winds, Hex Magic, Broodhatch Nantuko)
+- 5 × `that creature's toughness` (Canopy Gargantuan, Dire Tactics, Sheltering Word)
+- 4 × `that much` (Screaming Nemesis, Foul-Tongue Shriek, Mogg Maniac)
+- 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
+- 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)
+- 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
+- 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
+- 3 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Infested Thrinax)
+- 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
+- 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
+- 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
+- 2 × `all` (Coalition Relic, Bounty of the Luxa)
+- 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 
 ## card filter (24)
 
