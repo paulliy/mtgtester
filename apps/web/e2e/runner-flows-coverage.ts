@@ -3218,6 +3218,23 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
       await expect(permanent(page, 'P1', 'Tuya Bearclaw').locator('.pt')).toHaveText('2/2');
     },
+    'harvester-own-land': async (page) => {
+      await playLand(page, 'Swamp');
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(permanent(page, 'P1', 'Nightshade Harvester').locator('.counters')).toHaveCount(
+        0,
+      );
+    },
+    'harvester-opponent-land': async (page) => {
+      await attack(page, []);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(
+        permanent(page, 'P1', 'Nightshade Harvester').locator('.counters'),
+      ).toContainText('1');
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
     'stormsplitter-sorcery-makes-copy': async (page) => {
       await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
       await passStackUntil(page, logLine(page, /Stormsplitter[^]*resolves/));
