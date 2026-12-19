@@ -5817,6 +5817,31 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'maySacrificeThenReflexive': {
+        // CR 603.12: only a permanent actually sacrificed fires the reflexive ability.
+        const candidates = affectedBy(ctx, source, effect.selector).filter(
+          (permanent) => permanent.controllerId === controller.id,
+        );
+        const chosen = yield* chooseCard(ctx, {
+          player: controller.id,
+          prompt: `${source.name}: you may choose a permanent to sacrifice`,
+          cards: candidates,
+          type: 'sacrifice',
+          verb: 'Sacrifice',
+          decline: { type: 'decline', description: 'Sacrifice nothing', verb: 'Decline' },
+        });
+        if (chosen === null) break;
+        yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
+        ctx.state.pendingTriggers.push({
+          controllerId: source.controllerId,
+          sourceCardId: source.cardId,
+          ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+          sourceOracleId: source.oracleId,
+          sourceName: ctx.defs.get(source.oracleId)?.name ?? source.name,
+          ability: effect.then,
+        });
+        break;
+      }
       case 'chooseCreatureTypeThen': {
         // "Choose a creature type." on a spell (Kindred Dominance): the controller names it as
         // the spell resolves (CR 608.2d), and every "of the chosen type" after it reads that name.

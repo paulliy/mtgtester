@@ -678,6 +678,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cavalier-of-night.json',
+    file: scenarioFile(
+      'cavalier-of-night.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cavalier-of-night.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'challenger-troll.json',
     file: scenarioFile(
       'challenger-troll.json',
@@ -1912,6 +1925,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'high-society-hunter.json',
+    file: scenarioFile(
+      'high-society-hunter.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/high-society-hunter.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hooded-hydra.json',
     file: scenarioFile(
       'hooded-hydra.json',
@@ -2743,6 +2769,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'overprotect.json',
+    file: scenarioFile(
+      'overprotect.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/overprotect.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'overwhelming-remorse.json',
     file: scenarioFile(
       'overwhelming-remorse.json',
@@ -3152,6 +3188,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/retrofitted-transmogrant.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'rhonas-the-indomitable.json',
+    file: scenarioFile(
+      'rhonas-the-indomitable.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/rhonas-the-indomitable.json',
           import.meta.url,
         ),
         'utf8',
@@ -3914,6 +3963,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/thirst-for-knowledge.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'thraben-doomsayer.json',
+    file: scenarioFile(
+      'thraben-doomsayer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thraben-doomsayer.json',
           import.meta.url,
         ),
         'utf8',

@@ -282,6 +282,13 @@
       "reason": "Codex review on PR #72, 2026-11-17: 'Creatures destroyed this way can't be regenerated' covers land creatures in the land branch too, but only the creature branch sets cantRegenerate; splitting the land branch into two destroyEach ops would not destroy simultaneously."
     },
     {
+      "name": "Chitterspitter",
+      "oracleId": "4a338863-d599-46e7-9c30-e11b898ae1b0",
+      "patchSha256": "f11892d413441eda0fd87cc61b803a61cbe6ddf0f40a8ab7e93bb3003e326bdd",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads 'you may sacrifice <a permanent>. If you do, …'."
+    },
+    {
       "name": "Chrome Dome",
       "oracleId": "3dc71e16-b935-4ad7-b3f7-945ac2c179a7",
       "patchSha256": "5aa3f47bed6ca8f5f527fec5677fa2eb7ffbad7fbaf51e3d193df64283c48044",
@@ -751,11 +758,25 @@
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
     },
     {
+      "name": "Heroic Reinforcements",
+      "oracleId": "c442e8b0-a0a4-4839-8049-125b91b15c99",
+      "patchSha256": "dcb122aa4f68c9d43a3e33cd5d1f7f920da7b228e083f93a7f02a3a4811b0512",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads a fronted 'Until end of turn,' pump with a keyword list."
+    },
+    {
       "name": "High Score",
       "oracleId": "d81fc181-ecb0-43a5-88e8-c61aca3428d8",
       "patchSha256": "649e3d5afbc43caca6800f24a89b1606b9537effc8c0caea6ddfd5577d335714",
       "batch": "chunk-005",
       "reason": "Its draw condition is an intervening-if on the trigger; the card checks it on resolution (PR review)."
+    },
+    {
+      "name": "High-Society Hunter",
+      "oracleId": "0dc158ba-7ec8-4558-91f5-0a87ef8380d4",
+      "patchSha256": "5946665b7c0d266848ad19ef05bc17cbaa65c2dc89ff017eeb17c182622ed1fd",
+      "batch": "chunk-005",
+      "reason": "The interpreter now reads 'you may sacrifice <a permanent>. If you do, …'."
     },
     {
       "name": "Hijack",
@@ -791,6 +812,13 @@
       "patchSha256": "877a57421b878a5e5a767db1182681f535f1a666262764ea6d3759c5bdabeee8",
       "batch": "chunk-001",
       "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Hunting Grounds",
+      "oracleId": "2f3fec87-3dd2-4e5d-835c-eae535da4ecb",
+      "patchSha256": "c88faa497e02b488cfbf4ec30c8c7fe97cd58b5195f75ea73bd714aa5d0e5e91",
+      "batch": "chunk-014",
+      "reason": "The interpreter now reads the conditional static line (As long as <condition>, <static>)."
     },
     {
       "name": "Illusionist's Stratagem",
@@ -1059,6 +1087,13 @@
       "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
     },
     {
+      "name": "Mindwhisker",
+      "oracleId": "f823b122-94ac-42ba-b511-9e54d64db112",
+      "patchSha256": "2c3268dab658edd5e5e90428cd318e4d5ef1107ef00757d84cd8aafb6da73809",
+      "batch": "chunk-010",
+      "reason": "The interpreter now reads the conditional static line (As long as <condition>, <static>)."
+    },
+    {
       "name": "Mire in Misery",
       "oracleId": "da1d1f64-e239-4b92-9eb9-fe9ea06aa18a",
       "patchSha256": "9b5906f94fc11d9a78fa18da86c89f9fd43ad2000dc12b0017220e23c082766c",
@@ -1267,6 +1302,13 @@
       "patchSha256": "215ac809e61beca415c97bf8beeb9971c21f72b231ec84217f5aa0998235c348",
       "batch": "chunk-006",
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
+    },
+    {
+      "name": "Provisions Merchant",
+      "oracleId": "2f796869-7350-4886-b210-cb5b9cb3e78a",
+      "patchSha256": "07f04442949cc418a3bb82a1703349ebbcb8040ca6dc64e646f9e010aa587fad",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads 'you may sacrifice <a permanent>. If you do, …'."
     },
     {
       "name": "Puppet Strings",
@@ -1484,6 +1526,13 @@
       "patchSha256": "2a90a06fe9f16c1521b928a8da8defad838669d84f2c84dc0220bc6efb559b53",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: its damage is dealt in two events, not simultaneously."
+    },
+    {
+      "name": "Serra Ascendant",
+      "oracleId": "27ad3e00-6ffb-48f7-8469-8868d066d1e2",
+      "patchSha256": "73e3a909f988ad8f429bcd47b1189adaba70139965b0fa71834d8f81980b46ac",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads the conditional static line (As long as <condition>, <static>)."
     },
     {
       "name": "Sewer-veillance Cam",
@@ -1752,6 +1801,13 @@
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
+      "name": "Titanic Ultimatum",
+      "oracleId": "0cd28580-d718-4d0b-96e3-a836c2911c27",
+      "patchSha256": "4925cc920ab6db1b54fe1432b8a7f3f77f5497ab3cd79b263d0b5cfa51052010",
+      "batch": "chunk-008",
+      "reason": "The interpreter now reads a fronted 'Until end of turn,' pump with a keyword list."
+    },
+    {
       "name": "Tolarian Kraken",
       "oracleId": "846887e4-744f-44ce-9110-d09680b11e95",
       "patchSha256": "e635c85d6b2919e0f0b99539ee5732557e8388f84927a1b154bec44a991ab606",
@@ -1778,6 +1834,13 @@
       "patchSha256": "9122103f3755566ba75fc6f70fd1cf2493232f9a815261d61458c6f07c0f5673",
       "batch": "chunk-002",
       "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
+      "name": "Triumph of the Hordes",
+      "oracleId": "3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e",
+      "patchSha256": "74c7bda200e83698a0ba87d2e7d34393e690cf98d849cc278e7289039c8a3cc4",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads a fronted 'Until end of turn,' pump with a keyword list."
     },
     {
       "name": "Troll of Khazad-dûm",

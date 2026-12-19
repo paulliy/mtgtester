@@ -14,7 +14,6 @@ import {
 import type { KeywordAbility } from '../ability';
 import { FAERIE_DRAGON_1_1_FLYING, TREASURE } from '../tokens';
 import { constant } from '../value';
-import { countPermanents } from '../condition';
 import { allOf, anyOf, ofColor, ofSubtype, ofType, YOURS } from '../selector';
 import { PERMANENT_CARD_TYPES } from '../definition';
 
@@ -291,25 +290,17 @@ export function registerUrdragonDeckOverrides(): void {
 
   // card:new scaffold: the card stays unmodeled until this becomes a real definition, built
   // with spell()/triggered()/activated() and targetSlots() named slots.
-  // The World Tree. "Enters tapped" and "{T}: Add {G}" parse and are kept. The grant is a layer 6
-  // ability-adding effect that applies exactly while you control six or more lands (CR 611.3a)
-  // and covers every land you control, The World Tree included. "God cards" are cards with the
-  // God subtype, whatever their card type.
+  // The World Tree. "Enters tapped", "{T}: Add {G}" and the conditional grant parse and are kept:
+  // the grant is a layer 6 ability-adding effect that applies exactly while you control six or
+  // more lands (CR 611.3a) and covers every land you control, The World Tree included. "God
+  // cards" are cards with the God subtype, whatever their card type.
   extendCard(
     '3437d504-bf62-4c27-b15f-f6330182ff7e',
     'The World Tree',
     [
-      'As long as you control six or more lands, lands you control have "{T}: Add one mana of any color."',
       '{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.',
     ],
     {
-      staticEffects: [
-        {
-          affects: allOf(YOURS, ofType('Land')),
-          op: { layer: 6, addManaAbility: { units: [ANY_COLOR], costs: [TAP] } },
-          condition: countPermanents(ofType('Land'), 'you', '>=', 6),
-        },
-      ],
       activatedAbilities: [
         activated({
           costs: [mana('{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}'), TAP, SAC_SELF],

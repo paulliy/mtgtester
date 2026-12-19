@@ -543,6 +543,7 @@ const effectExpressions = {
   sacrificeOneThen: { selector: selector },
   chooseCreatureTypeThen: {},
   sacrificeSourceThenReflexive: {},
+  maySacrificeThenReflexive: { selector: selector },
   mayPayManaThenReflexive: {},
   mayPayEnergyThenReflexive: { min: finite, exact: optional(flag) },
   putCountersOnSourceThenReflexive: { counter: text, count: finite },

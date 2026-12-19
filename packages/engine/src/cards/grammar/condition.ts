@@ -274,6 +274,8 @@ const atLeast = (left: Value, n: number): Condition => ({
  * `Condition`s the engine already evaluates. Tried only once the clause parser failed.
  */
 function parseMoreConditions(clause: string, card: OracleCard): Condition | null {
+  if (clause === "it's your turn") return { kind: 'yourTurn' };
+  if (clause === "it's not your turn") return { kind: 'notYourTurn' };
   if (clause === 'a creature died this turn') return atLeast({ kind: 'creaturesDiedThisTurn' }, 1);
   if (clause === 'an opponent lost life this turn')
     return atLeast({ kind: 'opponentsLostLifeThisTurn' }, 1);
@@ -331,6 +333,18 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     const m = clause.match(/^you have (\w+) or more life$/);
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return atLeast({ kind: 'lifeTotal', scope: 'you' }, n);
+  }
+  {
+    // "As long as you have 5 or less life" (Thraben Doomsayer).
+    const m = clause.match(/^you have (\w+) or less life$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null)
+      return {
+        kind: 'compareValues',
+        left: { kind: 'lifeTotal', scope: 'you' },
+        cmp: '<=',
+        right: { kind: 'const', n },
+      };
   }
   {
     const m = clause.match(/^there are (\w+) or more cards in your graveyard$/);
@@ -416,6 +430,11 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
 export function parseConditionClause(
   ...args: Parameters<typeof parseConditionClauseUntraced>
 ): ReturnType<typeof parseConditionClauseUntraced> {
+  // "you control at least three creatures" is "three or more". "At least five OTHER Mountains"
+  // (Valakut) means other than the Mountain that entered, which a source-relative "other" can't
+  // say, so that form is left alone and stays unparsed.
+  const atLeastN = args[0].match(/^(.*?)\bat least (\w+) (?!other\b)(.+)$/);
+  if (atLeastN !== null) args[0] = `${atLeastN[1]}${atLeastN[2]} or more ${atLeastN[3]}`;
   const result = parseConditionClauseUntraced(...args) ?? parseMoreConditions(...args);
   if (result === null) noteSlotFailure('condition', args[0]);
   return result;

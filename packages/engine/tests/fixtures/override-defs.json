@@ -3697,92 +3697,6 @@
     }
   },
   {
-    "oracleId": "0cd28580-d718-4d0b-96e3-a836c2911c27",
-    "name": "Titanic Ultimatum",
-    "handledLines": [
-      "Until end of turn, creatures you control get +5/+5 and gain first strike, trample, and lifelink."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, creatures you control get +5/+5 and gain first strike, trample, and lifelink.",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": 5,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": 5
-          },
-          {
-            "keyword": "first strike",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "lifelink",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0ce47c8b-1e1f-463f-94f0-35ca00be89e6",
     "name": "Inferno Titan",
     "handledLines": [
@@ -4121,61 +4035,6 @@
           "trigger": {
             "caster": "opponent",
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "0dc158ba-7ec8-4558-91f5-0a87ef8380d4",
-    "name": "High-Society Hunter",
-    "handledLines": [
-      "Whenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "count": 1,
-                  "counter": "+1/+1",
-                  "op": "putCountersEach",
-                  "selector": {
-                    "kind": "self"
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
           }
         }
       ]
@@ -11944,62 +11803,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "27ad3e00-6ffb-48f7-8469-8868d066d1e2",
-    "name": "Serra Ascendant",
-    "handledLines": [
-      "As long as you have 30 or more life, this creature gets +5/+5 and has flying."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "lifeTotal",
-              "scope": "you"
-            },
-            "right": {
-              "kind": "const",
-              "n": 30
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 5,
-            "sublayer": "d",
-            "toughness": 5
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "lifeTotal",
-              "scope": "you"
-            },
-            "right": {
-              "kind": "const",
-              "n": 30
-            }
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "27c366cf-00d7-47d4-9577-736bfc4a3b81",
     "name": "Defacing Duskmage // Vandal's Edit",
     "handledLines": [
@@ -13802,51 +13605,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2f3fec87-3dd2-4e5d-835c-eae535da4ecb",
-    "name": "Hunting Grounds",
-    "handledLines": [
-      "As long as there are seven or more cards in your graveyard, this enchantment has \"Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.",
-              "effects": [
-                {
-                  "count": "one",
-                  "filter": {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  "op": "handToBattlefield"
-                }
-              ],
-              "kind": "triggered",
-              "optional": true,
-              "targets": [],
-              "trigger": {
-                "caster": "opponent",
-                "when": "castsSpell"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2f4abc5e-5aad-455e-b1ec-137d7ac4a10c",
     "name": "Root Maze",
     "handledLines": [
@@ -13917,85 +13675,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2f796869-7350-4886-b210-cb5b9cb3e78a",
-    "name": "Provisions Merchant",
-    "handledLines": [
-      "Whenever this creature attacks, you may sacrifice a Food. If you do, attacking creatures get +1/+1 and gain trample until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may sacrifice a Food. If you do, attacking creatures get +1/+1 and gain trample until end of turn.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Food"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "op": "pumpEachUntilEot",
-                  "power": 1,
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "combatRole",
-                        "role": "attacking"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  },
-                  "toughness": 1
-                },
-                {
-                  "keyword": "trample",
-                  "op": "grantKeywordEachUntilEot",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "combatRole",
-                        "role": "attacking"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },
@@ -15810,7 +15489,6 @@
     "oracleId": "3437d504-bf62-4c27-b15f-f6330182ff7e",
     "name": "The World Tree",
     "handledLines": [
-      "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
       "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle."
     ],
     "def": {
@@ -15859,52 +15537,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Land"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 6,
-            "scope": "you",
-            "selector": {
-              "kind": "type",
-              "value": "Land"
-            }
-          },
-          "op": {
-            "addManaAbility": {
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -18670,75 +18302,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e",
-    "name": "Triumph of the Hordes",
-    "handledLines": [
-      "Until end of turn, creatures you control get +1/+1 and gain trample and infect."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, creatures you control get +1/+1 and gain trample and infect.",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": 1,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": 1
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "infect",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "3e2ae59a-40a1-46ca-8f24-3231ebd4e4eb",
@@ -22238,56 +21801,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "4a338863-d599-46e7-9c30-e11b898ae1b0",
-    "name": "Chitterspitter",
-    "handledLines": [
-      "At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "isToken"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "counter": "acorn",
-                  "op": "putCounters",
-                  "target": "source"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "4a37f4a0-2869-4f81-b51b-4c3e7e0e0671",
@@ -51984,57 +51497,9 @@
     "oracleId": "b4c27c89-fa50-4cf0-bf37-039732d16fef",
     "name": "Toby, Beastie Befriender",
     "handledLines": [
-      "As long as you control four or more creature tokens, creature tokens you control have flying.",
       "When ~ enters, create a 4/4 white Beast creature token with \"~ can't attack or block alone.\""
     ],
     "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "isToken"
-                  }
-                ]
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 4,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "isToken"
-                }
-              ]
-            }
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
-        }
-      ],
       "triggers": [
         {
           "description": "When Toby enters, create a 4/4 white Beast creature token with \"This token can't attack or block alone.\"",
@@ -56868,80 +56333,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c442e8b0-a0a4-4839-8049-125b91b15c99",
-    "name": "Heroic Reinforcements",
-    "handledLines": [
-      "Create two 1/1 white Soldier creature tokens. Until end of turn, creatures you control get +1/+1 and gain haste."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create two 1/1 white Soldier creature tokens. Until end of turn, creatures you control get +1/+1 and gain haste.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "name": "Soldier",
-              "power": 1,
-              "subtypes": [
-                "Soldier"
-              ],
-              "toughness": 1,
-              "typeLine": "Token Creature — Soldier",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "op": "pumpEachUntilEot",
-            "power": 1,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": 1
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -72385,83 +71776,6 @@
     }
   },
   {
-    "oracleId": "f55334d9-1ec2-4667-bf28-5a0384d6f053",
-    "name": "Thunderfoot Baloth",
-    "handledLines": [
-      "As long as you control your commander, this creature gets +2/+2 and other creatures you control get +2/+2 and have trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "other"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "other"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "f5677831-6ca9-4c7b-b02d-f44079c3f663",
     "name": "Voltaic Construct",
     "handledLines": [
@@ -73607,44 +72921,6 @@
           "op": {
             "addKeyword": "trample",
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f823b122-94ac-42ba-b511-9e54d64db112",
-    "name": "Mindwhisker",
-    "handledLines": [
-      "As long as there are seven or more cards in your graveyard, creatures your opponents control get -1/-0."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "opponents"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": -1,
-            "sublayer": "d",
-            "toughness": 0
           }
         }
       ]
@@ -86941,56 +86217,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-chitterspitter",
-    "name": "Chitterspitter",
-    "handledLines": [
-      "At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "isToken"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "counter": "acorn",
-                  "op": "putCounters",
-                  "target": "source"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-chivalric-alliance",
@@ -106654,80 +105880,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-heroic-reinforcements",
-    "name": "Heroic Reinforcements",
-    "handledLines": [
-      "Create two 1/1 white Soldier creature tokens. Until end of turn, creatures you control get +1/+1 and gain haste."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create two 1/1 white Soldier creature tokens. Until end of turn, creatures you control get +1/+1 and gain haste.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "name": "Soldier",
-              "power": 1,
-              "subtypes": [
-                "Soldier"
-              ],
-              "toughness": 1,
-              "typeLine": "Token Creature — Soldier",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "op": "pumpEachUntilEot",
-            "power": 1,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": 1
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-hex",
     "name": "Hex",
     "handledLines": [
@@ -107252,61 +106404,6 @@
             }
           ],
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-high-society-hunter",
-    "name": "High-Society Hunter",
-    "handledLines": [
-      "Whenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "count": 1,
-                  "counter": "+1/+1",
-                  "op": "putCountersEach",
-                  "selector": {
-                    "kind": "self"
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
         }
       ]
     },
@@ -108359,51 +107456,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-hunting-grounds",
-    "name": "Hunting Grounds",
-    "handledLines": [
-      "As long as there are seven or more cards in your graveyard, this enchantment has \"Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.",
-              "effects": [
-                {
-                  "count": "one",
-                  "filter": {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  "op": "handToBattlefield"
-                }
-              ],
-              "kind": "triggered",
-              "optional": true,
-              "targets": [],
-              "trigger": {
-                "caster": "opponent",
-                "when": "castsSpell"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-hunting-wilds",
@@ -117977,44 +117029,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-mindwhisker",
-    "name": "Mindwhisker",
-    "handledLines": [
-      "As long as there are seven or more cards in your graveyard, creatures your opponents control get -1/-0."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "opponents"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": -1,
-            "sublayer": "d",
-            "toughness": 0
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ministrant-of-obligation",
     "name": "Ministrant of Obligation",
     "handledLines": [
@@ -126028,85 +125042,6 @@
     }
   },
   {
-    "oracleId": "oracle-provisions-merchant",
-    "name": "Provisions Merchant",
-    "handledLines": [
-      "Whenever this creature attacks, you may sacrifice a Food. If you do, attacking creatures get +1/+1 and gain trample until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may sacrifice a Food. If you do, attacking creatures get +1/+1 and gain trample until end of turn.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Food"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "op": "pumpEachUntilEot",
-                  "power": 1,
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "combatRole",
-                        "role": "attacking"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  },
-                  "toughness": 1
-                },
-                {
-                  "keyword": "trample",
-                  "op": "grantKeywordEachUntilEot",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "combatRole",
-                        "role": "attacking"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-provoke-the-trolls",
     "name": "Provoke the Trolls",
     "handledLines": [
@@ -132433,62 +131368,6 @@
               "kind": "self"
             },
             "when": "leavesBattlefield"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-serra-ascendant",
-    "name": "Serra Ascendant",
-    "handledLines": [
-      "As long as you have 30 or more life, this creature gets +5/+5 and has flying."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "lifeTotal",
-              "scope": "you"
-            },
-            "right": {
-              "kind": "const",
-              "n": 30
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 5,
-            "sublayer": "d",
-            "toughness": 5
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "lifeTotal",
-              "scope": "you"
-            },
-            "right": {
-              "kind": "const",
-              "n": 30
-            }
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
           }
         }
       ]
@@ -141884,7 +140763,6 @@
     "oracleId": "oracle-the-world-tree",
     "name": "The World Tree",
     "handledLines": [
-      "As long as you control six or more lands, lands you control have \"{T}: Add one mana of any color.\"",
       "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle."
     ],
     "def": {
@@ -141933,52 +140811,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Land"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 6,
-            "scope": "you",
-            "selector": {
-              "kind": "type",
-              "value": "Land"
-            }
-          },
-          "op": {
-            "addManaAbility": {
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -142496,83 +141328,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-thunderfoot-baloth",
-    "name": "Thunderfoot Baloth",
-    "handledLines": [
-      "As long as you control your commander, this creature gets +2/+2 and other creatures you control get +2/+2 and have trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "other"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "other"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-thundermaw-hellkite",
@@ -143189,146 +141944,12 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-titanic-ultimatum",
-    "name": "Titanic Ultimatum",
-    "handledLines": [
-      "Until end of turn, creatures you control get +5/+5 and gain first strike, trample, and lifelink."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, creatures you control get +5/+5 and gain first strike, trample, and lifelink.",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": 5,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": 5
-          },
-          {
-            "keyword": "first strike",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "lifelink",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-toby-beastie-befriender",
     "name": "Toby, Beastie Befriender",
     "handledLines": [
-      "As long as you control four or more creature tokens, creature tokens you control have flying.",
       "When ~ enters, create a 4/4 white Beast creature token with \"~ can't attack or block alone.\""
     ],
     "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "isToken"
-                  }
-                ]
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 4,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "isToken"
-                }
-              ]
-            }
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
-        }
-      ],
       "triggers": [
         {
           "description": "When Toby enters, create a 4/4 white Beast creature token with \"This token can't attack or block alone.\"",
@@ -144695,75 +143316,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-triumph-of-the-hordes",
-    "name": "Triumph of the Hordes",
-    "handledLines": [
-      "Until end of turn, creatures you control get +1/+1 and gain trample and infect."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, creatures you control get +1/+1 and gain trample and infect.",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": 1,
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": 1
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "infect",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

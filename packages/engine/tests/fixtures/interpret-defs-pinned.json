@@ -64554,20 +64554,15 @@
           "kind": "allOf",
           "of": [
             {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "isToken"
-                }
-              ]
-            },
-            {
               "kind": "controller",
               "who": "you"
+            },
+            {
+              "kind": "isToken"
+            },
+            {
+              "kind": "type",
+              "value": "Creature"
             }
           ]
         },
@@ -64580,11 +64575,11 @@
             "kind": "allOf",
             "of": [
               {
-                "kind": "type",
-                "value": "Creature"
+                "kind": "isToken"
               },
               {
-                "kind": "isToken"
+                "kind": "type",
+                "value": "Creature"
               }
             ]
           }
@@ -88079,15 +88074,15 @@
           "kind": "allOf",
           "of": [
             {
-              "kind": "type",
-              "value": "Creature"
+              "kind": "other"
             },
             {
               "kind": "controller",
               "who": "you"
             },
             {
-              "kind": "other"
+              "kind": "type",
+              "value": "Creature"
             }
           ]
         },
@@ -88106,15 +88101,15 @@
           "kind": "allOf",
           "of": [
             {
-              "kind": "type",
-              "value": "Creature"
+              "kind": "other"
             },
             {
               "kind": "controller",
               "who": "you"
             },
             {
-              "kind": "other"
+              "kind": "type",
+              "value": "Creature"
             }
           ]
         },

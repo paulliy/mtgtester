@@ -221,6 +221,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   sacrificeOneThen: {},
   chooseCreatureTypeThen: {},
   sacrificeSourceThenReflexive: {},
+  maySacrificeThenReflexive: {},
   mayPayManaThenReflexive: {},
   mayPayEnergyThenReflexive: {},
   putCountersOnSourceThenReflexive: {},

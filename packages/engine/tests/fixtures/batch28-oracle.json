@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-19",
+  "cards": [
+    {
+      "sha256": "8025a10f4f3cc99f00b2e1f80bd4bb98541552ad3f03b3720dfd162215779e58",
+      "card": {
+        "oracleId": "e05e70cd-7af3-428e-82e3-73418914d727",
+        "scryfallId": "0e0fa5ab-c4d1-4b2d-ad62-feb651e4b11c",
+        "name": "Thraben Doomsayer",
+        "manaCost": "{1}{W}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "{T}: Create a 1/1 white Human creature token.\nFateful hour — As long as you have 5 or less life, other creatures you control get +2/+2.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fateful hour"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "28d095b9f0c19da3fb5dbac97afbefffbc823f8514385388d008f9a84360e699",
+      "card": {
+        "oracleId": "5d2acd3e-4782-42e3-bcd5-80f8b439cc28",
+        "scryfallId": "50f23c47-278c-4188-8fb4-ae20a0c423c5",
+        "name": "Rhonas the Indomitable",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — God",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "God"
+        ],
+        "oracleText": "Deathtouch, indestructible\nRhonas can't attack or block unless you control another creature with power 4 or greater.\n{2}{G}: Another target creature gets +2/+0 and gains trample until end of turn.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Indestructible",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b817d95daccb9a0d8b4cf6b95dc8cd2e54654febe9488bc5141ac84285158858",
+      "card": {
+        "oracleId": "c8c3a293-ae6d-4c52-be2d-2d4b6a8edb66",
+        "scryfallId": "079e979f-b618-4625-989c-e0ea5b61ed8a",
+        "name": "Overprotect",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control gets +3/+3 and gains trample, hexproof, and indestructible until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f181d259f0ba67c7be1e535f2af62fb875db8b12bbb0582a2beef21fbf689367",
+      "card": {
+        "oracleId": "27c2b8ce-17b9-4f6c-8444-3bdc636dd413",
+        "scryfallId": "f03109b9-54a8-4d68-97c2-e42c7d5c2d41",
+        "name": "Cavalier of Night",
+        "manaCost": "{2}{B}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Elemental Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Knight"
+        ],
+        "oracleText": "Lifelink\nWhen this creature enters, you may sacrifice another creature. When you do, destroy target creature an opponent controls.\nWhen this creature dies, return target creature card with mana value 3 or less from your graveyard to the battlefield.",
+        "power": "4",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c6b9c8bafd18155710951607bebf2ef0292c63df778c5420311d0d33c78a298a",
+      "card": {
+        "oracleId": "0dc158ba-7ec8-4558-91f5-0a87ef8380d4",
+        "scryfallId": "51da4a4b-ea12-4169-a7cf-eb4427f13e84",
+        "name": "High-Society Hunter",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Noble",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Noble"
+        ],
+        "oracleText": "Flying\nWhenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature.\nWhenever another nontoken creature dies, draw a card.",
+        "power": "5",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a7b34e3b33f085e60e97eb3ab03009fe3c163ab1580dd232ca5b82a60762c959",
+      "card": {
+        "oracleId": "11b5308d-5bc0-4782-875f-a28be36e665d",
+        "scryfallId": "f404d133-fc1a-4751-ac72-554e6553e486",
+        "name": "Beastmaster Ascension",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control attacks, you may put a quest counter on this enchantment.\nAs long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ce19c68ec40e3d9c3f4227aba86a54d8645ef677194c5623b30ff5d9bd20a214",
+      "card": {
+        "oracleId": "788a4896-3414-40bf-b391-d2efea2fb5f9",
+        "scryfallId": "17d67b88-3f76-401f-b04a-f2bcaab4aa97",
+        "name": "Springbloom Druid",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "When this creature enters, you may sacrifice a land. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "18f15ab415f10b72afb9ed95b4827ee5ef9053d9fcd27783b7cf608749f69abe",
+      "card": {
+        "oracleId": "e3fc10d2-2733-4265-8275-112c285fd11a",
+        "scryfallId": "e8b92271-4412-4165-a4a6-e8653e755107",
+        "name": "Topiary Stomper",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Plant Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Plant",
+          "Dinosaur"
+        ],
+        "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nThis creature can't attack or block unless you control seven or more lands.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3e00bd168bf456d6b8ab9fc7742d02c646d065046de3aa12ad6ca7d3f74edbf1",
+      "card": {
+        "oracleId": "502575f4-7c56-44bc-a77f-ae28d66c8e1f",
+        "scryfallId": "496e9fe2-843c-4dfe-b94a-b542a2ddaae4",
+        "name": "Angelic Field Marshal",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nLieutenant — As long as you control your commander, this creature gets +2/+2 and creatures you control have vigilance.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lieutenant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "317b1fe0446ed0a9d22df145a9e3de4b8a21dc9d77c9b4aaab88a7b7187b4f8a",
+      "card": {
+        "oracleId": "82b6a283-9897-4ce1-8de3-e7579cc9b75b",
+        "scryfallId": "927b5498-23f1-47c0-b441-7daaeb54f9b8",
+        "name": "Ruthless Lawbringer",
+        "manaCost": "{1}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Creature — Vampire Assassin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Assassin"
+        ],
+        "oracleText": "When this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "94efe06950dc3f9f18142fbfa78042cfb92f79dddd8f7091b008d23636afe605",
+      "card": {
+        "oracleId": "64de050c-7167-4ebd-8584-f064d8be3302",
+        "scryfallId": "32f5d5be-777f-4e7b-b18c-ce4a9cedb7d0",
+        "name": "Armor of Shadows",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, target creature gets +1/+0 and gains indestructible. (Damage and effects that say \"destroy\" don't destroy it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "91b7c22001b14aead8539f9536ac0547b7244c4d2a776aca53db0feef43c320b",
+      "card": {
+        "oracleId": "2e19baba-2d66-4e3a-b2bf-cb27dce89f44",
+        "scryfallId": "e23adb09-d216-47f5-a7d4-cb6a2ce48ada",
+        "name": "Quest for the Goblin Lord",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a Goblin you control enters, you may put a quest counter on this enchantment.\nAs long as this enchantment has five or more quest counters on it, creatures you control get +2/+0.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8dfdfffc9248c600837b03c09629124ef13a6f6293b6158ff3c3e8389d9d87f7",
+      "card": {
+        "oracleId": "c2679c32-a23d-4953-bb48-b46580439ce2",
+        "scryfallId": "4bc07386-909f-4946-9120-3acb58622e2f",
+        "name": "Bontu the Glorified",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — God",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "God"
+        ],
+        "oracleText": "Menace, indestructible\nBontu can't attack or block unless a creature died under your control this turn.\n{1}{B}, Sacrifice another creature: Scry 1. Each opponent loses 1 life and you gain 1 life.",
+        "power": "4",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Indestructible",
+          "Menace",
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ce6124f02d7953cec97b106ae9b48fc0d23dd561d3c4f9f1d588307b8596cb94",
+      "card": {
+        "oracleId": "14f36157-f55f-495d-9ffe-f38135a59750",
+        "scryfallId": "444b687f-2571-4c55-a497-d24b9e18bc0f",
+        "name": "Shire Shirriff",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Halfling Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Soldier"
+        ],
+        "oracleText": "Vigilance\nWhen this creature enters, you may sacrifice a token. When you do, exile target creature an opponent controls until this creature leaves the battlefield.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "32e9f667c405bd53dd6c111fff4de2777471d6cf5d17aa2c12639d891c0c7c39",
+      "card": {
+        "oracleId": "7e86d4a6-e4cd-418a-8bbc-72cdad753e3a",
+        "scryfallId": "4b9ae607-e0bc-4415-ad58-65944848bbe9",
+        "name": "Relic Vial",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}, {T}, Sacrifice a creature: Draw a card.\nAs long as you control a Cleric, this artifact has \"Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5c905823d179a9a9733b269c27a5b3ce1d2636156cdddbcea7a165f437a78142",
+      "card": {
+        "oracleId": "de1316f2-1cca-4ac4-aead-0fd8b4036d88",
+        "scryfallId": "3983a11e-8a8a-4d9d-868b-13e0c3719abb",
+        "name": "Shimmer Dragon",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nAs long as you control four or more artifacts, this creature has hexproof. (It can't be the target of spells or abilities your opponents control.)\nTap two untapped artifacts you control: Draw a card.",
+        "power": "5",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a3df11d1a22493ce8036d2881d61ff93f35ca70608960cd21e1237febb8b0d20",
+      "card": {
+        "oracleId": "3b0a97e2-e125-4f91-8581-307e3fa6b048",
+        "scryfallId": "5ef592d1-e5e1-4252-8741-402c32d65dfd",
+        "name": "Gatebreaker Ram",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Sheep",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sheep"
+        ],
+        "oracleText": "This creature gets +1/+1 for each Gate you control.\nAs long as you control two or more Gates, this creature has vigilance and trample.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2ff33f8ed4fd594f58b973dabb8b0793e78aa30fb00a38f9afd507e997468118",
+      "card": {
+        "oracleId": "6cf995e9-115a-4659-bace-9fbe75898b48",
+        "scryfallId": "895de583-36d2-43fd-927f-8876d4302c73",
+        "name": "Patchwork Beastie",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Artifact Creature — Beast",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast"
+        ],
+        "oracleText": "Delirium — This creature can't attack or block unless there are four or more card types among cards in your graveyard.\nAt the beginning of your upkeep, you may mill a card. (You may put the top card of your library into your graveyard.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delirium",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -313,14 +313,13 @@ export function registerCoveragePr07Overrides(): void {
   // token's abilities and applies to that token only (CR 506.5: it attacks or blocks alone when it
   // is the only creature declared as an attacker, or as a blocker by its controller). The flying
   // static is checked continuously: it applies exactly while you control four or more creature
-  // tokens, and covers every creature token you control, whoever created it.
-  const creatureTokens = allOf(ofType('Creature'), IS_TOKEN);
+  // tokens, and covers every creature token you control, whoever created it. The interpreter
+  // reads that conditional static line itself.
   defineCard(
     'b4c27c89-fa50-4cf0-bf37-039732d16fef',
     'Toby, Beastie Befriender',
     [
       'When ~ enters, create a 4/4 white Beast creature token with "~ can\'t attack or block alone."',
-      'As long as you control four or more creature tokens, creature tokens you control have flying.',
     ],
     {
       triggers: [
@@ -331,12 +330,6 @@ export function registerCoveragePr07Overrides(): void {
           description:
             'When Toby enters, create a 4/4 white Beast creature token with "This token can\'t attack or block alone."',
         }),
-      ],
-      staticEffects: [
-        {
-          ...grantsKeyword(allOf(creatureTokens, YOURS), 'flying'),
-          condition: countPermanents(creatureTokens, 'you', '>=', 4),
-        },
       ],
     },
   );

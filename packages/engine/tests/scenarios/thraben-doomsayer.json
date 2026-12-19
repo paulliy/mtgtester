@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Thraben Doomsayer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thraben-doomsayer-fateful-hour",
+      "title": "Thraben Doomsayer: at 5 or less life, other creatures you control get +2/+2",
+      "clauses": [2],
+      "instructions": ["At 5 life, cast Thraben Doomsayer with Scenario Bear on the battlefield."],
+      "expectedOutcome": "Scenario Bear is 4/4; Thraben Doomsayer itself stays 2/2 (it says other creatures).",
+      "seats": {
+        "P1": {
+          "life": 5,
+          "hand": ["Thraben Doomsayer"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thraben Doomsayer/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Thraben Doomsayer",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thraben-doomsayer-above-five-life",
+      "title": "Thraben Doomsayer: at 6 life, no bonus",
+      "clauses": [2],
+      "instructions": ["At 6 life, cast Thraben Doomsayer with Scenario Bear on the battlefield."],
+      "expectedOutcome": "Scenario Bear stays 2/2.",
+      "seats": {
+        "P1": {
+          "life": 6,
+          "hand": ["Thraben Doomsayer"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thraben Doomsayer/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

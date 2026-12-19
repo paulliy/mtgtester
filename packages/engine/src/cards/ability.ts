@@ -1210,6 +1210,13 @@ export type Effect =
    */
   | { op: 'sacrificeSourceThenReflexive'; then: Ability }
   /**
+   * "You may sacrifice another creature. When you do, …" (Bloodthirsty Conqueror-style reflexive
+   * triggers, CR 603.12): the controller may choose one permanent they control matching
+   * `selector` and sacrifice it; only an actual sacrifice fires `then`, which goes on the stack
+   * as its own ability and announces its own targets then. Declining fires nothing.
+   */
+  | { op: 'maySacrificeThenReflexive'; selector: Selector; then: Ability }
+  /**
    * "You may pay {R}{G}{W}{U}. When you do, …" (The Thing) — a reflexive trigger (CR 603.12) on a
    * payment made while this ability resolves. Paying fires `then`, which goes on the stack as its
    * own ability and announces its own targets then (CR 603.3d); declining fires nothing.
