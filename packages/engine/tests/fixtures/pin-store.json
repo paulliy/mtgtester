@@ -66,6 +66,7 @@
     "Assert Authority": "46d2f482749a44fc224e92e61e8a6022342e0b4a6cf1d8ba508f6c5da21bbe39",
     "Atarka Monument": "a6f9de58fb06bd80184840fab64dac7d9c7f8542bcefb75bd33441984468777a",
     "Attune with Aether": "e1dc515b653e7e3f91dda25d2ed30a27208e28a623ab2be3604d643119e57c94",
+    "Aurelia, the Warleader": "2b405e9e93a4086ca164afc85ee724d44884d4723eeb73253e8bdb88f689f001",
     "Aurora Phoenix": "4149988023167dc979f17457a84b42f8b357c111b9df094f8239783b568823db",
     "Authority of the Consuls": "bd953a06e68d037b63a96351f987c6d1f253d650cff640bb04d7dec46506dd89",
     "Aven Interrupter": "861efb2a0c89250b158e9f1b6ba71dbd3744cd4d72591457b2739ae8251c4000",
@@ -203,6 +204,7 @@
     "Deafening Silence": "6a34ae14eb2e264035ad80521b0eca32dbe9b933dbc30b35a6cfd219e0f47bea",
     "Death's Shadow": "405025177941e44e7b90dd0c6c3ba4ef90c7c353ad51aa94b7b40e158fd3b84c",
     "Decadent Dragon // Expensive Taste": "f526863c10d25ef90de79016ff4dfe96da4730d89ba31714f6ac42760b8dfc27",
+    "Deepchannel Mentor": "0178494090206ff3b3cb0ccd72da9b71939aff9825606e0e9b7f871d9c4cbdec",
     "Defacing Duskmage // Vandal's Edit": "893dd89057bd4227854f34bd35cd06a3c453a6cdce3ea8dd377ee6d7f844f2db",
     "Defiling Daemogoth": "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2",
     "Deflecting Palm": "3993eb90435f19d48756dd73a5c98c1f311389efee795e82a5f8aa58277b936a",
@@ -470,6 +472,7 @@
     "Life of the Party": "6244452d742f3bd5bb3fe11e45312ee784ee2f7b695ea8b0dff970658c43243c",
     "Lightning Runner": "3c1a95336f34a682447de952888e4e51c9a8490195569c715edf15cbba6b2b43",
     "Liliana of the Veil": "a57605b3abdc39782904af4ac586395623fb6f9e387bf9dc7333be186bbc0f13",
+    "Liliana the Repentant": "d2e405d6cee0ae9af651975952a5a81bc4ceb2a845ddcede3670509c080889a7",
     "Liliana, Waker of the Dead": "1843d5cf2f76658288cf48bd790bfda04a38ccfbfcaac07def9b12ca0fdd5f16",
     "Lindblum, Industrial Regency // Mage Siege": "80ab53e52dcf211b07b9bb0a5678f1d8afaac6ac0a9c2b9bab7c76a406426ec1",
     "Living Death": "9fdd5ecd5f37f4bd7362e93fbe6039b728aff07668f041473a208860ece1a1e5",
@@ -497,6 +500,7 @@
     "Manglehorn": "25735745707fbd60303fbdef1c3a3c1e843eb79757e202c2b3e176f1502938a0",
     "Marang River Regent // Coil and Catch": "a61b03077e75c21a2b78e2698ff0ead3653977e2e29c32b34a6fb84e73b72f8d",
     "Marchesa, the Black Rose": "c73cc966291fc1573d003bbe61f7d57cdb711e2105c70a2958e44b82d9bb83c3",
+    "Marisi, Breaker of the Coil": "5e0036b4239a98a5863ee1026d94b6832a71e4c30c9616fd947faf1485e21e87",
     "Martial Impetus": "f5f5804b77e8b1cb8029448db2255e3c2f8173bc1f1d8e31df8262b14c8036c6",
     "Mask of Memory": "cb2782319793f55a873e6e3173ae3b04e5bf04806f7b0eb4b96a490a338f0310",
     "Mask of Riddles": "a7a5c650e7c46aadd19ee9f1a5d7b423bdb9f6702233f4c7fc8a987317e59a7f",
@@ -641,6 +645,7 @@
     "Reins of Power": "d83ab9041af563dfad9ec6940c985c7a25de35b0ecfc955793da7577e2c591c2",
     "Reiver Demon": "f3f2f4b788a1ce59557be8a6ebdb9d95a8bf7bd3be128d8d465a9ffbfd43731c",
     "Reki, the History of Kamigawa": "bf39039e4a3ba66cac19625b2476cf14301c22aff39132363b9d6bc754924e7d",
+    "Relentless Assault": "1dee1e07c9117cb7c567d982410480922d96a2413ab7359a74a22f1cee0cfc09",
     "Relic Retriever": "e695ab08f263cdb682798bbb4d42869c2617eb8af0cef9b6ed62001b5c0dcdd5",
     "Reluctant Role Model": "caa828b6f32adc5fd8882f6eac989c02e9a14c5b7d69d5e5946abe279ba88ac2",
     "Remorseful Cleric": "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea",
@@ -1149,6 +1154,37 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "0178494090206ff3b3cb0ccd72da9b71939aff9825606e0e9b7f871d9c4cbdec": {
+      "oracleId": "53b121df-3040-4ad0-a25d-587a299b4f8b",
+      "scryfallId": "e8ae429d-c09d-4818-8eb8-7e1c97e4b0c9",
+      "name": "Deepchannel Mentor",
+      "manaCost": "{5}{U}",
+      "cmc": 6,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Merfolk Rogue",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Merfolk",
+        "Rogue"
+      ],
+      "oracleText": "Blue creatures you control can't be blocked.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "02360583993a6941a09046d20aefacec8e53d3acaa1cc092eee1f67eff3f2e57": {
       "oracleId": "277aafa6-4270-4d24-a888-cf9e8e635d4b",
@@ -4453,6 +4489,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "1dee1e07c9117cb7c567d982410480922d96a2413ab7359a74a22f1cee0cfc09": {
+      "oracleId": "dc1c0e8c-d0c1-445c-968f-7dec91e5d5fc",
+      "scryfallId": "97622209-9357-4347-8961-f77f8d2389d8",
+      "name": "Relentless Assault",
+      "manaCost": "{2}{R}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "1eceaedfbbe1d6940b2d8e0e26e47f13e2cc6460398ad442a7e1a75cbaeaaa61": {
       "oracleId": "64fe83b1-5aae-4433-82c3-a11c8c83137e",
       "scryfallId": "02fe50fc-6c6c-43e7-ad0e-8f13a254da2a",
@@ -5989,6 +6053,44 @@
       "keywords": [
         "First strike",
         "Boast"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "2b405e9e93a4086ca164afc85ee724d44884d4723eeb73253e8bdb88f689f001": {
+      "oracleId": "0f5a3a09-2f07-4774-9e0f-e99d9a444166",
+      "scryfallId": "bc6ffc1c-575b-4116-83c9-d13b29886c35",
+      "name": "Aurelia, the Warleader",
+      "manaCost": "{2}{R}{R}{W}{W}",
+      "cmc": 6,
+      "colors": [
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Angel",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Angel"
+      ],
+      "oracleText": "Flying, vigilance, haste\nWhenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.",
+      "power": "3",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Vigilance",
+        "Haste"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -11658,6 +11760,45 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5e0036b4239a98a5863ee1026d94b6832a71e4c30c9616fd947faf1485e21e87": {
+      "oracleId": "17475cf0-661d-4361-827b-1e4d638089f1",
+      "scryfallId": "c366e1c0-f62d-41ce-baec-de11dbc1c5f4",
+      "name": "Marisi, Breaker of the Coil",
+      "manaCost": "{1}{R}{G}{W}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Cat Warrior",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Cat",
+        "Warrior"
+      ],
+      "oracleText": "Your opponents can't cast spells during combat.\nWhenever a creature you control deals combat damage to a player, goad each creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+      "power": "5",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Goad"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -24873,6 +25014,42 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d2e405d6cee0ae9af651975952a5a81bc4ceb2a845ddcede3670509c080889a7": {
+      "oracleId": "5eb4403f-f199-4f75-a7c6-e76783f9b07d",
+      "scryfallId": "1eb25a6c-d6b4-465d-990e-f1ab86b26b69",
+      "name": "Liliana the Repentant",
+      "manaCost": "{1}{B}",
+      "cmc": 2,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Legendary Creature — Human Warlock",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Warlock"
+      ],
+      "oracleText": "Whenever another creature or planeswalker you control enters, mill two cards.\nExhaust — {5}{B}: Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter on Liliana. Activate only as a sorcery. (Activate each exhaust ability only once.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Exhaust",
+        "Mill"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

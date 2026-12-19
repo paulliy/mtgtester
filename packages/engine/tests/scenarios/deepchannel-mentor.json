@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Deepchannel Mentor",
+  "supportCards": [
+    {
+      "name": "Scenario Merfolk",
+      "typeLine": "Creature — Merfolk",
+      "manaCost": "{1}{U}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deepchannel-mentor-blue-creature-unblockable",
+      "title": "Deepchannel Mentor: your blue creature can't be blocked",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Merfolk (blue). P2 controls Scenario Ogre."],
+      "expectedOutcome": "P2 is never asked to block; Scenario Merfolk deals 2 damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Deepchannel Mentor", "Scenario Merfolk"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepchannel-mentor-green-creature-blockable",
+      "title": "Deepchannel Mentor: a creature that isn't blue can be blocked",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear (green). P2 blocks with Scenario Ogre."],
+      "expectedOutcome": "The block is legal: Scenario Bear dies and P2 takes no damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Deepchannel Mentor", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

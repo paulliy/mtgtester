@@ -183,6 +183,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'subjectControllerIsEventPlayer',
           'withOtherAttackers',
           'alone',
+          'firstAttackThisTurn',
           'counter',
           'chapter',
           'byYou',
@@ -256,6 +257,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.targetedBy`,
         message: 'a targeting-source restriction requires a becomesTargeted event',
+      });
+    if (
+      head['firstAttackThisTurn'] !== undefined &&
+      (head['firstAttackThisTurn'] !== true || head['when'] !== 'attacks')
+    )
+      issues.push({
+        path: `${path}.firstAttackThisTurn`,
+        message: 'a first-attack restriction requires an attacks event',
       });
     if (
       head['withOtherAttackers'] !== undefined &&

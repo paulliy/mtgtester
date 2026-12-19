@@ -188,6 +188,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   castParadigmCopy: {},
 
   goadEachOpponent: {},
+  goadEach: {},
   createTreasureForDeaths: {},
   preventCombatDamageAll: {},
   createDamageShield: { target: optionalRef(permanent) },

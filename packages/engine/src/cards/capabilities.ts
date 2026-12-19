@@ -517,6 +517,7 @@ const shapes = {
     attackingPlayerIsEventPlayer: leaf,
     subjectControllerIsEventPlayer: leaf,
     withOtherAttackers: leaf,
+    firstAttackThisTurn: leaf,
     alone: leaf,
     counter: leaf,
     byYou: leaf,
@@ -1126,6 +1127,7 @@ const families = {
       castParadigmCopy: true,
 
       goadEachOpponent: true,
+      goadEach: true,
       createTreasureForDeaths: true,
       preventCombatDamageAll: true,
       createDamageShield: true,

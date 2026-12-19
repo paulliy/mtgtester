@@ -499,8 +499,16 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
       parts.push(ofType(CARD_TYPE_SINGULARS[tokenType[1] as string] as string));
   } else {
     const bareType = CARD_TYPE_SINGULARS[noun];
+    // "Whenever an artifact or creature you control is put into a graveyard" (Agent of the Iron
+    // Throne), "a creature or planeswalker": one permanent of either card type, so an artifact
+    // creature is one event, not two.
+    const typePair = noun.match(/^([a-z]+) or ([a-z]+)$/);
+    const pairFirst = typePair === null ? undefined : CARD_TYPE_SINGULARS[typePair[1] as string];
+    const pairSecond = typePair === null ? undefined : CARD_TYPE_SINGULARS[typePair[2] as string];
     if (bareType !== undefined) {
       parts.push(ofType(bareType));
+    } else if (pairFirst !== undefined && pairSecond !== undefined) {
+      parts.push(anyOf(ofType(pairFirst), ofType(pairSecond)));
     } else if (noun !== 'permanent') {
       // Either a bare tribe ("a Dragon") or a tribe plus a card type ("a Dragon creature").
       const m = noun.match(/^(.+) (creature|artifact|enchantment|land|planeswalker)$/);
@@ -546,6 +554,14 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   if (noCounters !== null) {
     parts.push(not(HAS_ANY_COUNTER));
     noun = noCounters[1] as string;
+  }
+
+  // "untap all creatures that attacked this turn" (Relentless Assault): declared as an attacker
+  // this turn, by any player.
+  const attacked = noun.match(/^(.+) that attacked this turn$/i);
+  if (attacked !== null) {
+    parts.push({ kind: 'attackedThisTurn' });
+    noun = attacked[1] as string;
   }
 
   // "destroy all creatures you don't control" (Plague Wind): everyone else's, in any pod size.

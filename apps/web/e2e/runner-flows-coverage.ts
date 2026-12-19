@@ -3003,5 +3003,54 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P1').filter({ hasText: '43' }));
       await expect(life(page, 'P2')).toHaveText('40');
     },
+    'aurelia-the-warleader-extra-combat': async (page) => {
+      const both: Array<[string, string]> = [
+        ['Aurelia, the Warleader', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ];
+      await attack(page, both);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await attack(page, both);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '30' }));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('30');
+    },
+    'aurelia-the-warleader-no-attack-no-extra-combat': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'relentless-assault-untaps-attackers-extra-combat': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await cast(page, 'Relentless Assault', /Relentless Assault[^]*resolves/);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'marisi-breaker-of-the-coil-goads-damaged-players-creatures': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '37' }));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'deepchannel-mentor-blue-creature-unblockable': async (page) => {
+      await attack(page, [['Scenario Merfolk', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'deepchannel-mentor-green-creature-blockable': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'liliana-the-repentant-creature-enters-mills': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Island').first());
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(2);
+    },
+    'liliana-the-repentant-artifact-no-mill': async (page) => {
+      await cast(page, 'Scenario Relic', /Scenario Relic[^]*resolves/);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(0);
+    },
   };
 }

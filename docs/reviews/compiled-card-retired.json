@@ -58,6 +58,13 @@
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
+      "name": "Al Bhed Salvagers",
+      "oracleId": "43f81514-e812-4e17-9b1a-704c136d8ffd",
+      "patchSha256": "e6d5707d7f0af231d1956ff64e9b837586d2732eed074d4eee467a1da0db6478",
+      "batch": "chunk-006",
+      "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
+    },
+    {
       "name": "Andúril, Flame of the West",
       "oracleId": "e6521404-8474-4727-b2d0-537d15d8a63f",
       "patchSha256": "1610d6f72276ef9819aa15fa93826126f4b63b3635790dabd3fd547aa7bd9227",
@@ -112,6 +119,13 @@
       "patchSha256": "86a17510e6f8c6f9d240c3a4bc0107539e935cbfab7b8de9e46a4489f340fcaa",
       "batch": "chunk-015",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Awakening",
+      "oracleId": "5563427d-ffdc-4bea-ad7d-1605894b8a6c",
+      "patchSha256": "8309e39f298a020a06538de51bdc975338fccf637a6d43eecc9e5a5a239226ad",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads the line (batch 32: mass subjects after untap all)."
     },
     {
       "name": "Awakening Zone",
@@ -343,6 +357,13 @@
       "patchSha256": "4f7aae59fe561b086c124278ee31de1c06b6f76523ad8b6acfe5386472462432",
       "batch": "chunk-015",
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
+    },
+    {
+      "name": "Cruel Celebrant",
+      "oracleId": "3ee78cfc-0e9e-4737-a7e2-b42f94228040",
+      "patchSha256": "0cf2608b8d3038ae9307ffd4dc32f35c9d1f97623bd97f536a77b684dae5ebab",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
     },
     {
       "name": "Cunning Maneuver",
@@ -772,6 +793,13 @@
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
+      "name": "Hellkite Charger",
+      "oracleId": "d4f28a4b-d821-4132-bdec-4c528318f8e2",
+      "patchSha256": "fe6ecd68c68c0aa92bf2446ee7340537acbed91fe1fd229319904bb2c8093ff4",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads the line (batch 32: additional combat phase after this phase)."
+    },
+    {
       "name": "Helm of the Host",
       "oracleId": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
       "patchSha256": "2685fbf9022eb22b0363cd31a636f4efbd58b3569e4a70c6aa8c8fe7427da4e3",
@@ -910,6 +938,13 @@
       "patchSha256": "d548e68e8b3c42eb30248a68de95a2b4fb5da8f3d451b7f4e4e48992917b901b",
       "batch": "chunk-007",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Judge Magister Gabranth",
+      "oracleId": "1a846ad6-15c9-4bf9-9127-612018a557b9",
+      "patchSha256": "9985a44d10052cf2637eee27e49907af7ab70ae0195c7253a0f4d3f5f847493b",
+      "batch": "chunk-011",
+      "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
     },
     {
       "name": "Junk Diver",
@@ -1386,6 +1421,13 @@
       "patchSha256": "7feb9173a84f1f89335ffa204bb0bea10a6d2b901bbe9ac91ce8278c2fee66b7",
       "batch": "chunk-011",
       "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
+      "name": "Ravenous Squirrel",
+      "oracleId": "8fb48d65-406b-4231-83ea-9cf3bb8dff76",
+      "patchSha256": "4be7d335d4d1125a0c861cf5f6c68965aca0e9801c3c1c058e6f4695ce711966",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
     },
     {
       "name": "Reckless Rage",
@@ -1932,6 +1974,13 @@
       "patchSha256": "189d89069a39dd8d1046206ba677c3e524e2adbc03d46272ab07ff150f028e89",
       "batch": "chunk-012",
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
+      "name": "Vat of Rebirth",
+      "oracleId": "10c31317-71e8-42e0-85e0-3e64bd0c3dd3",
+      "patchSha256": "ead533b2bc3d52caca2c91fbecaa8e90c3fac7092d0b2826603cdb9ec810b824",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
     },
     {
       "name": "Venom's Hunger",

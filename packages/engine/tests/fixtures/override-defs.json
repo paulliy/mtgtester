@@ -4726,69 +4726,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "10c31317-71e8-42e0-85e0-3e64bd0c3dd3",
-    "name": "Vat of Rebirth",
-    "handledLines": [
-      "Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "counter": "oil",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "leavesTo": [
-              "graveyard"
-            ],
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "leavesBattlefield"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "10d482fd-e034-4187-b148-51fe15885360",
     "name": "Sunbird's Invocation",
     "handledLines": [
@@ -8068,63 +8005,6 @@
             }
           ],
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1a846ad6-15c9-4bf9-9127-612018a557b9",
-    "name": "Judge Magister Gabranth",
-    "handledLines": [
-      "Whenever another creature or artifact you control dies, put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature or artifact you control dies, put a +1/+1 counter on Judge Magister Gabranth.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
         }
       ]
     },
@@ -18475,76 +18355,6 @@
     }
   },
   {
-    "oracleId": "3ee78cfc-0e9e-4737-a7e2-b42f94228040",
-    "name": "Cruel Celebrant",
-    "handledLines": [
-      "Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": 1,
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "type",
-                            "value": "Creature"
-                          },
-                          {
-                            "kind": "type",
-                            "value": "Planeswalker"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3f008b57-6471-4785-9571-3b90193da7e2",
     "name": "Ashroot Animist",
     "handledLines": [
@@ -19550,85 +19360,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "43f81514-e812-4e17-9b1a-704c136d8ffd",
-    "name": "Al Bhed Salvagers",
-    "handledLines": [
-      "Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": 0
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "type",
-                            "value": "Creature"
-                          },
-                          {
-                            "kind": "type",
-                            "value": "Artifact"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
         }
       ]
     },
@@ -24839,46 +24570,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5563427d-ffdc-4bea-ad7d-1605894b8a6c",
-    "name": "Awakening",
-    "handledLines": [
-      "At the beginning of each upkeep, untap all creatures and lands."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each upkeep, untap all creatures and lands.",
-          "effects": [
-            {
-              "op": "untapEach",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "upkeep"
           }
         }
       ]
@@ -40144,62 +39835,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "8fb48d65-406b-4231-83ea-9cf3bb8dff76",
-    "name": "Ravenous Squirrel",
-    "handledLines": [
-      "Whenever you sacrifice an artifact or creature, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you sacrifice an artifact or creature, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "sacrificed"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "903d114b-1899-4e67-bee3-af0673850388",
@@ -60556,71 +60191,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d4f28a4b-d821-4132-bdec-4c528318f8e2",
-    "name": "Hellkite Charger",
-    "handledLines": [
-      "Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 2,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 5
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "op": "untapEach",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "combatRole",
-                        "role": "attacking"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "op": "extraCombatPhase"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d51136fa-3c13-48a5-83fd-51fe00010a4b",
     "name": "Celebrate the Mountain-king",
     "handledLines": [
@@ -76543,85 +76113,6 @@
     }
   },
   {
-    "oracleId": "oracle-al-bhed-salvagers",
-    "name": "Al Bhed Salvagers",
-    "handledLines": [
-      "Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": 0
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "type",
-                            "value": "Creature"
-                          },
-                          {
-                            "kind": "type",
-                            "value": "Artifact"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-alexios-deimos-of-kosmos",
     "name": "Alexios, Deimos of Kosmos",
     "handledLines": [
@@ -79647,46 +79138,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-awakening",
-    "name": "Awakening",
-    "handledLines": [
-      "At the beginning of each upkeep, untap all creatures and lands."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each upkeep, untap all creatures and lands.",
-          "effects": [
-            {
-              "op": "untapEach",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "upkeep"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -88531,76 +87982,6 @@
           ],
           "timing": "any",
           "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-cruel-celebrant",
-    "name": "Cruel Celebrant",
-    "handledLines": [
-      "Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": 1,
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "type",
-                            "value": "Creature"
-                          },
-                          {
-                            "kind": "type",
-                            "value": "Planeswalker"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
         }
       ]
     },
@@ -104643,71 +104024,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hellkite-charger",
-    "name": "Hellkite Charger",
-    "handledLines": [
-      "Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase.",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 2,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 5
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "op": "untapEach",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "combatRole",
-                        "role": "attacking"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "op": "extraCombatPhase"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-hellkite-igniter",
     "name": "Hellkite Igniter",
     "handledLines": [
@@ -109196,63 +108512,6 @@
               "kind": "self"
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-judge-magister-gabranth",
-    "name": "Judge Magister Gabranth",
-    "handledLines": [
-      "Whenever another creature or artifact you control dies, put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature or artifact you control dies, put a +1/+1 counter on Judge Magister Gabranth.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
           }
         }
       ]
@@ -125641,62 +124900,6 @@
               "G"
             ]
           ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ravenous-squirrel",
-    "name": "Ravenous Squirrel",
-    "handledLines": [
-      "Whenever you sacrifice an artifact or creature, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you sacrifice an artifact or creature, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "sacrificed"
-          }
         }
       ]
     },
@@ -145227,69 +144430,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-vat-of-rebirth",
-    "name": "Vat of Rebirth",
-    "handledLines": [
-      "Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "counter": "oil",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "leavesTo": [
-              "graveyard"
-            ],
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "leavesBattlefield"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
