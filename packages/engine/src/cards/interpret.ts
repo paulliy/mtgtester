@@ -2998,6 +2998,11 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   }
   // "You have hexproof" (Aegis of the Gods, Teyo, the Shieldmage), CR 702.11b.
   if (lower === 'you have hexproof') return [{ kind: 'controllerHexproof' }];
+  if (lower === "combat damage can't be prevented")
+    return [{ kind: 'combatDamageCantBePrevented' }];
+  if (lower === "players can't gain life") return [{ kind: 'cantGainLife', who: 'all' }];
+  if (lower === "your opponents can't gain life")
+    return [{ kind: 'cantGainLife', who: 'opponents' }];
   // "You can't cast creature spells" (Steel Golem, Grid Monitor).
   if (lower === "you can't cast creature spells")
     return [{ kind: 'cantCastSpells', who: 'you', yourTurnOnly: false, creatureSpellsOnly: true }];

@@ -94,6 +94,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   addSubtypesUntilEot: { target: permanent },
   cantBeBlockedUntilEot: { target: permanent },
   creaturesCantBeBlockedThisTurn: {},
+  damageCantBePreventedThisTurn: {},
+  playersCantGainLifeThisTurn: {},
   chooseOne: {},
   fight: { first: permanent, second: permanent },
   pumpEachUntilEot: {},

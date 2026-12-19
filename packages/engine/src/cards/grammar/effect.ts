@@ -2776,6 +2776,10 @@ function parseEffectSentenceUntraced(
         },
       ];
   }
+  // "Whenever a creature becomes the target of a spell or ability, destroy that creature"
+  // (Horobi, Death's Wail): the trigger's subject.
+  if (opts.triggerObject === true && /^destroy (?:that creature|it)$/.test(s))
+    return [{ op: 'destroy', target: 'triggerObject' }];
   // "it gains double strike until end of turn" — the trigger's subject (Atarka, World Render).
   if (opts.triggerObject === true) {
     const m = s.match(/^it gains ([a-z ]+) until end of turn$/);
@@ -2795,6 +2799,9 @@ function parseEffectSentenceUntraced(
     const pump = s.match(/^it gets ([+-]\d+\/[+-]\d+) until end of turn$/);
     if (pump !== null)
       return parseEffectSentence(`~ gets ${pump[1]} until end of turn`, alloc, card, opts);
+    // "When this enchantment becomes the target of a spell or ability, sacrifice it" (Treacherous
+    // Blessing): the source itself.
+    if (s === 'sacrifice it') return parseEffectSentence('sacrifice ~', alloc, card, opts);
     const m = s.match(/^it gains ([a-z ,]+) until end of turn$/);
     const listed = m === null ? null : parseKeywordLine(m[1] as string);
     if (
@@ -2898,6 +2905,12 @@ function parseEffectSentenceUntraced(
       if (abilities === null || abilities.length === 0) return null;
       return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities }];
     }
+  }
+  if (s === "players can't gain life this turn") {
+    return [{ op: 'playersCantGainLifeThisTurn' }];
+  }
+  if (s === "damage can't be prevented this turn") {
+    return [{ op: 'damageCantBePreventedThisTurn' }];
   }
   if (s === "creatures can't be blocked this turn") {
     return [{ op: 'creaturesCantBeBlockedThisTurn' }];

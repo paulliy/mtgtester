@@ -739,6 +739,13 @@ export type Effect =
   | { op: 'cantBeBlockedUntilEot'; target: EffectRef }
   /** "Creatures can't be blocked this turn" — every creature, including later arrivals. */
   | { op: 'creaturesCantBeBlockedThisTurn' }
+  /**
+   * "Damage can't be prevented this turn" (Skullcrack, Stomp): no prevention effect applies to
+   * any damage for the rest of the turn (CR 615.12).
+   */
+  | { op: 'damageCantBePreventedThisTurn' }
+  /** "Players can't gain life this turn" (Skullcrack): every player, for the turn (CR 119.7). */
+  | { op: 'playersCantGainLifeThisTurn' }
   /** A resolution-time choice between effects (for example Pemmin's Aura's two stat modes). */
   | { op: 'chooseOne'; options: { effects: Effect[]; description: string }[] }
   /** Two creatures deal damage equal to their power to each other simultaneously (CR 701.12). */
@@ -2826,8 +2833,18 @@ export type TriggerHead =
        * is what a `becomesTargeted` head without this field means (CR 115.10, 603.2).
        * `yoursFirstTimeEachTurn` (Valiant: "becomes the target of a spell or ability you control
        * for the first time each turn"): only the first such targeting of this object each turn.
+       * `anySpellOrAbility` (Horobi: "a spell or ability"), `yourSpellOrAbility` ("a spell or
+       * ability you control"), `yourSpell` (Stormchaser Drake: "a spell you control") and
+       * `opponentSpell` (Reality Smasher: "a spell an opponent controls") name the targeting
+       * object's kind and controller directly.
        */
-      targetedBy?: 'anySpell' | 'yoursFirstTimeEachTurn';
+      targetedBy?:
+        | 'anySpell'
+        | 'yoursFirstTimeEachTurn'
+        | 'anySpellOrAbility'
+        | 'yourSpellOrAbility'
+        | 'yourSpell'
+        | 'opponentSpell';
       /**
        * "When this creature enters **from a graveyard**" (Triarch Praetorian) / "enters **from
        * your graveyard**" (Flayer of the Hatebound) — part of the enters event: the zone the

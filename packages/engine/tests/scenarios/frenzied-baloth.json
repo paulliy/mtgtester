@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Frenzied Baloth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Fog",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Prevent all combat damage that would be dealt this turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "frenzied-baloth-combat-damage-unpreventable",
+      "title": "Frenzied Baloth: combat damage can't be prevented",
+      "clauses": [4],
+      "instructions": ["Cast Scenario Fog, then attack P2 with Frenzied Baloth."],
+      "expectedOutcome": "P2 takes 3 combat damage despite the Fog.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Fog"],
+          "battlefield": ["Frenzied Baloth", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Fog/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "frenzied-baloth-gone-fog-prevents",
+      "title": "Frenzied Baloth: without it, the Fog prevents combat damage",
+      "clauses": [4],
+      "instructions": [
+        "Without Frenzied Baloth, cast Scenario Fog, then attack P2 with Scenario Bear."
+      ],
+      "expectedOutcome": "P2 takes no damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Fog"],
+          "battlefield": ["Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Fog/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

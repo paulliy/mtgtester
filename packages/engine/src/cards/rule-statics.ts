@@ -35,6 +35,13 @@ export type RuleStatic =
    * abilities their opponents control (CR 702.11b, 702.11d).
    */
   | { kind: 'controllerHexproof' }
+  /**
+   * "Players can't gain life" (Giant Cindermaw) / "Your opponents can't gain life" (Knight of
+   * Dusk's Shadow): a life gain those players would get doesn't happen (CR 119.7).
+   */
+  | { kind: 'cantGainLife'; who: 'all' | 'opponents' }
+  /** "Combat damage can't be prevented" (Frenzied Baloth, CR 615.12). */
+  | { kind: 'combatDamageCantBePrevented' }
   | { kind: 'opponentNonHandSpellCostIncrease'; amount: number }
   /**
    * "Noncreature spells cost {1} more to cast" (Thalia), "Spells your opponents cast cost {1} more

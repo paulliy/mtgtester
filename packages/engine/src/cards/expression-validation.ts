@@ -411,6 +411,8 @@ const effectExpressions = {
   addSubtypesUntilEot: { subtypes: arrayOf(text) },
   cantBeBlockedUntilEot: {},
   creaturesCantBeBlockedThisTurn: {},
+  damageCantBePreventedThisTurn: {},
+  playersCantGainLifeThisTurn: {},
   chooseOne: {},
   fight: {},
   pumpEachUntilEot: { selector: selector, power: numericExpression, toughness: numericExpression },

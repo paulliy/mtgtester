@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Phantasmal Image",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Boost",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Target creature gets +2/+2 until end of turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phantasmal-image-copy-sacrificed-when-targeted",
+      "title": "Phantasmal Image: the copy is sacrificed when it becomes a target",
+      "clauses": [1],
+      "instructions": [
+        "Cast Phantasmal Image as a copy of P2's Scenario Ogre, then cast Scenario Boost on your copy."
+      ],
+      "expectedOutcome": "Your copy is sacrificed: Phantasmal Image goes to your graveyard and P2's Scenario Ogre stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Phantasmal Image", "Scenario Boost"],
+          "battlefield": ["Island", "Island", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Phantasmal Image/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": ["P1:Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Phantasmal Image"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phantasmal-image-original-not-sacrificed",
+      "title": "Phantasmal Image: the copied original doesn't gain the ability",
+      "clauses": [1],
+      "instructions": [
+        "Cast Phantasmal Image as a copy of P2's Scenario Ogre, then cast Scenario Boost on P2's Scenario Ogre."
+      ],
+      "expectedOutcome": "Both Scenario Ogres stay: only the copy has the sacrifice trigger.",
+      "seats": {
+        "P1": {
+          "hand": ["Phantasmal Image", "Scenario Boost"],
+          "battlefield": ["Island", "Island", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Phantasmal Image/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Boost/",
+          "targets": ["P2:Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

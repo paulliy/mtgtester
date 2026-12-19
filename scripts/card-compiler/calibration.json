@@ -496,65 +496,6 @@
       }
     },
     {
-      "id": "horobi-death-s-wail",
-      "name": "Horobi, Death's Wail",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "becomesTargeted",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "destroy",
-                "target": "triggerObject"
-              }
-            ],
-            "description": "Whenever a creature becomes the target of a spell or ability, destroy that creature."
-          }
-        ]
-      }
-    },
-    {
-      "id": "horobi-death-s-wail~drop-effect-n",
-      "name": "Horobi, Death's Wail",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "becomesTargeted",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "Whenever a creature becomes the target of a spell or ability, destroy that creature."
-          }
-        ]
-      }
-    },
-    {
       "id": "horrific-assault",
       "name": "Horrific Assault",
       "expected": "same",
@@ -1004,10 +945,10 @@
       }
     },
     {
-      "id": "thundering-raiju~widen-target-n-to-its-kind-drop-controller-",
+      "id": "thundering-raiju~drop-effect-n",
       "name": "Thundering Raiju",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -1021,16 +962,11 @@
             "optional": false,
             "targets": [
               {
-                "kind": "creature"
+                "kind": "creature",
+                "controller": "you"
               }
             ],
             "effects": [
-              {
-                "op": "putCounters",
-                "target": 0,
-                "counter": "+1/+1",
-                "count": 1
-              },
               {
                 "op": "eachOpponentDamage",
                 "amount": {
@@ -1147,10 +1083,10 @@
       }
     },
     {
-      "id": "treeguard-duo~flip-optional-to-true",
+      "id": "treeguard-duo~widen-target-n-to-its-kind-drop-controller-",
       "name": "Treeguard Duo",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
       "def": {
         "triggers": [
           {
@@ -1161,11 +1097,10 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [
               {
-                "kind": "creature",
-                "controller": "you"
+                "kind": "creature"
               }
             ],
             "effects": [
@@ -1247,10 +1182,10 @@
       }
     },
     {
-      "id": "wurmwall-sweeper~drop-effect-n",
+      "id": "wurmwall-sweeper~flip-optional-to-true",
       "name": "Wurmwall Sweeper",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -1261,9 +1196,14 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "surveil",
+                "count": 2
+              }
+            ],
             "description": "When this Spacecraft enters, surveil 2."
           }
         ]
