@@ -32,6 +32,8 @@ export interface SupportCardSpec {
   toughness?: string;
   /** A planeswalker's starting loyalty (CR 306.5b). */
   loyalty?: string;
+  /** A battle's starting defense (CR 310.4). */
+  defense?: string;
 }
 
 /** How one arranged permanent differs from an untapped one its owner controls. */
@@ -323,6 +325,7 @@ export function parseCardScenarioFile(json: unknown, path = 'scenario file'): Ca
             power: str,
             toughness: str,
             loyalty: str,
+            defense: str,
           },
           ['name', 'typeLine'],
         ),
@@ -404,7 +407,7 @@ export function supportCard(spec: SupportCardSpec): OracleCard {
     power: spec.power ?? null,
     toughness: spec.toughness ?? null,
     loyalty: spec.loyalty ?? null,
-    defense: null,
+    defense: spec.defense ?? null,
     keywords: [],
     layout: 'normal',
     commanderLegality: 'legal',

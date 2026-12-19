@@ -943,6 +943,7 @@
     "Will of the Mardu": "282fc2b19d0d9b74ca39e2fdeeaee0e14de5314c02b3dba2cde7f55bfc813e5e",
     "Willie Lumpkin, Postman": "33c6149e7443a3b97484dc3ce01515a81e91e83af46a878ca95da0c306685429",
     "Winds of Abandon": "62f5a964ae8ac62e5f3f9ee30f5c4ca887a1b438d1af4bcf43ae256998350143",
+    "Windswift Slice": "ea110d70452b262d9811b1b83a92e584d741edc581e7131e17cb1d8c559d16bb",
     "Wings of the Cosmos": "5fdd92ddcf33636bf004e8dec6f43428aab4951e034712138ad64148d9998c08",
     "Wishclaw Talisman": "446292abbc221b8f58e0346f35354508e4d3b7866c29c7f51c91c80a046f1c33",
     "Witch Enchanter // Witch-Blessed Meadow": "2a9f0691d6b84a5df0d54fb2f95fbd6ad65bb9833b374a59546fa2def782bc9e",
@@ -29133,6 +29134,34 @@
       ],
       "subtypes": [],
       "oracleText": "For each attacking creature, its owner puts it on their choice of the top or bottom of their library.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ea110d70452b262d9811b1b83a92e584d741edc581e7131e17cb1d8c559d16bb": {
+      "oracleId": "39ab72e2-04f2-41cc-ae33-4cc564b1542b",
+      "scryfallId": "f8097193-1d32-4235-afd4-f6839602e4fb",
+      "name": "Windswift Slice",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control. Create a number of 1/1 green Elf Warrior creature tokens equal to the amount of excess damage dealt this way.",
       "power": null,
       "toughness": null,
       "loyalty": null,

@@ -28485,7 +28485,7 @@
         {
           "oracleText": "Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.",
           "implementation": [
-            "interpreter: X damage to target creature, then tapped Treasures counted by excessDamageDealtThisWay: noncombat damage beyond lethal (toughness minus marked damage, 1 with deathtouch; loyalty for a planeswalker), CR 120.4a/120.10"
+            "interpreter: X damage to target creature, then tapped Treasures counted by excessDamageDealtThisWay: noncombat damage beyond lethal (toughness minus marked damage, 1 with deathtouch; loyalty or defense for a planeswalker or battle; from any damage source), CR 120.4a/120.10"
           ],
           "engineTestIds": [
             "cards/hell-to-pay.test.ts::hell-to-pay-excess-makes-treasures",

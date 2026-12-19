@@ -4,7 +4,8 @@
  *   creature this way" (Hell to Pay), "If excess damage was dealt to a permanent this way, create
  *   that many tapped Treasure tokens" (Bottle-Cap Blast): excess damage is the damage beyond
  *   what was lethal (CR 120.4a, 120.10): for a creature, toughness minus damage already marked
- *   (1 with deathtouch); for a planeswalker, its loyalty. Damage to a player is never excess.
+ *   (1 with deathtouch); for a planeswalker or battle, its loyalty or defense; from any source the
+ *   instruction names (Windswift Slice). Damage to a player is never excess.
  * - "Whenever one or more +1/+1 counters are put on another creature you control, …" (Enduring
  *   Scalelord).
  * - "Whenever you cast an instant, sorcery, or Wizard spell, …" (Rockslide Sorcerer).
@@ -53,6 +54,19 @@ const walker = {
   typeLine: 'Planeswalker — Test',
   manaCost: '{2}',
   loyalty: '3',
+};
+const ogre = {
+  name: 'Scenario Ogre',
+  typeLine: 'Creature — Ogre',
+  manaCost: '{2}{R}',
+  power: '3',
+  toughness: '3',
+};
+const battle = {
+  name: 'Scenario Battle',
+  typeLine: 'Battle — Siege',
+  manaCost: '{2}',
+  defense: '3',
 };
 const growth = {
   name: 'Scenario Growth',
@@ -194,6 +208,55 @@ describe('batch 39', () => {
         script: [{ player: 'P1', choose: '/^Cast Bottle-Cap Blast/', targets: ['Scenario Bear'] }],
         expect: [{ event: { type: 'tokenCreated', count: 3 } }],
       }),
+    ).toEqual([]);
+  });
+
+  it('windswift-slice-counts-excess-from-another-source — the excess damage your creature deals this way makes Elf Warriors', () => {
+    expect(
+      play(
+        'Windswift Slice',
+        {
+          seats: {
+            P1: {
+              hand: ['Windswift Slice'],
+              battlefield: ['Scenario Ogre', 'Forest', 'Forest', 'Forest'],
+            },
+            P2: { battlefield: ['Scenario Bear'] },
+          },
+          script: [
+            {
+              player: 'P1',
+              choose: '/^Cast Windswift Slice/',
+              targets: ['Scenario Ogre', 'Scenario Bear'],
+            },
+          ],
+          expect: [
+            { zone: { player: 'P2', zone: 'graveyard', has: ['Scenario Bear'] } },
+            { zone: { player: 'P1', zone: 'battlefield', has: ['Elf Warrior'] } },
+            { event: { type: 'tokenCreated', count: 1 } },
+          ],
+        },
+        [bear, ogre],
+      ),
+    ).toEqual([]);
+  });
+
+  it('bottle-cap-blast-battle-excess-is-beyond-defense — 5 damage to a battle with 3 defense makes 2 Treasures', () => {
+    expect(
+      play(
+        'Bottle-Cap Blast',
+        {
+          seats: {
+            P1: { hand: ['Bottle-Cap Blast'], battlefield: mountains(5) },
+            P2: { battlefield: ['Scenario Battle'] },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Bottle-Cap Blast/', targets: ['Scenario Battle'] },
+          ],
+          expect: [{ event: { type: 'tokenCreated', count: 2 } }],
+        },
+        [battle],
+      ),
     ).toEqual([]);
   });
 
