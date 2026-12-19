@@ -59,6 +59,10 @@ function parseDynamicCountValueUntraced(
       ...(destroyed[3] !== undefined ? { controlledByYou: true } : {}),
     };
   }
+  // "You gain life equal to the damage dealt this way" (Creeping Bloodsucker, Corrupt): the damage
+  // an earlier instruction of the same resolution actually dealt. Validation refuses it without
+  // one (`damageDealtThisWay` scope).
+  if (text === 'the damage dealt this way') return { kind: 'damageDealtThisWay' };
   const totalPower = text.match(/^the total power of (.+)$/);
   if (totalPower !== null) {
     const selector = parseSubject(totalPower[1] as string, card);

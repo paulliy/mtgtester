@@ -76,7 +76,7 @@ import { constant } from '../value';
 import { BLOOD, canonicalizeToken, CLUE, FOOD, GOLD, LANDER, MUTAGEN, TREASURE } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
-import { parsePlayerVerbSentence } from './player-verb';
+import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { parseDamageSentence } from './damage';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
@@ -1707,7 +1707,7 @@ function parseEffectSentenceUntraced(
       return [{ op: 'sacrificeOneEachOpponent', filter: 'nonland' }];
     }
     if (sacrifice !== null) {
-      const filter = parseMassSubject(sacrifice[1] as string, card);
+      const filter = parseEdictFilter(sacrifice[1] as string, card);
       if (filter !== null) return [{ op: 'sacrificeOneEachOpponent', filter }];
     }
   }
@@ -3780,7 +3780,7 @@ function parseEffectSentenceUntraced(
       /^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on (target creature|~|this creature|it)$/,
     );
     if (m) {
-      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
+      const count = counterCount(m[1] as string, opts, card);
       if (count === null) return null;
       const counter = m[2] as string;
       // "it" names the trigger's object. Anywhere else it refers back to an earlier sentence's
@@ -3801,7 +3801,7 @@ function parseEffectSentenceUntraced(
   {
     const m = s.match(/^put (that many|\w+) ([a-z0-9+-/]+) counters? on target (.+)$/);
     if (m) {
-      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
+      const count = counterCount(m[1] as string, opts, card);
       const parsed = parseTargetClause(m[3] as string);
       if (count === null || parsed === null) return null;
       return [
@@ -3817,7 +3817,7 @@ function parseEffectSentenceUntraced(
   {
     const m = s.match(/^put (that many|\w+) (\w+) counters? on (.+)$/);
     if (m !== null && SELF_OBJECT_RE.test(m[3] as string)) {
-      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
+      const count = counterCount(m[1] as string, opts, card);
       if (count === null) return null;
       return [{ op: 'putCountersEach', selector: SELF, counter: m[2] as string, count }];
     }
@@ -3826,7 +3826,7 @@ function parseEffectSentenceUntraced(
   {
     const m = s.match(/^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on each (.+)$/);
     if (m) {
-      const count = thatManyOrAmount(m[1] as string, opts?.thatMany);
+      const count = counterCount(m[1] as string, opts, card);
       const selector = parseSubject(m[3] as string, card);
       if (count === null || selector === null) return null;
       return [{ op: 'putCountersEach', selector, counter: m[2] as string, count }];
@@ -4763,6 +4763,15 @@ export function parseEffectSentence(
     if (bound === null) noteSlotFailure('effect', args[0]);
     return bound;
   }
+  // "At the beginning of each player's draw step, that player draws an additional card"
+  // (Spiteful Visions): "additional" only sets it apart from the draw step's own draw (CR 504.1);
+  // the instruction is an ordinary draw.
+  const additional = lower.match(/^(.*\bdraws?) (an|two|three) additional (cards?)\.?$/);
+  if (additional !== null) {
+    const count = additional[2] === 'an' ? 'a' : (additional[2] as string);
+    const rewritten = `${additional[1] as string} ${count} ${additional[3] as string}`;
+    return parseEffectSentence(rewritten, args[1], args[2], args[3]);
+  }
   // "For each nontoken creature destroyed this way, you create a tapped Treasure token" (Blood
   // Money): the same instruction as "you create … for each …", with the count fronted.
   const fronted = lower.match(/^for each ([^,]+ destroyed this way), (.+)$/);
@@ -4794,6 +4803,13 @@ function parseBatch4Forms(
   // every chosen creature is sacrificed at once (CR 101.4).
   if (/^each player sacrifices a creature(?: of their choice)?$/.test(s)) {
     return [{ op: 'sacrificeEachPlayer', count: 1, filter: 'creature' }];
+  }
+  // "Each player sacrifices a nontoken creature of their choice" (Accursed Marauder), "… a
+  // creature or planeswalker of their choice" (Demon's Disciple): the same edict, filtered.
+  {
+    const m = s.match(/^each player sacrifices an? (.+?) of their choice$/);
+    const filter = m === null ? null : parseEdictFilter(m[1] as string, card);
+    if (filter !== null) return [{ op: 'sacrificeEachPlayer', count: 1, filter }];
   }
   // "Target creature you control gains shroud until end of turn" (Sylvan Safekeeper) / "another
   // target creature you control gains indestructible until end of turn" (Selfless Savior): any
@@ -4917,9 +4933,33 @@ function parseBatch4Forms(
  * to (the life gained, the combat damage dealt, how many objects an aggregate event had). Without
  * a referent "that many" is unparsed, never guessed.
  */
+/**
+ * What an edict lets each player sacrifice: "a nontoken creature", "a creature or planeswalker"
+ * (either type, CR 701.21a).
+ */
+function parseEdictFilter(phrase: string, card: OracleCard): Selector | null {
+  const parts = phrase.split(/,? or |, /);
+  const selectors = parts.map((part) => parseMassSubject(part, card));
+  if (selectors.some((selector) => selector === null)) return null;
+  return selectors.length === 1 ? (selectors[0] as Selector) : anyOf(...(selectors as Selector[]));
+}
+
 function thatManyOrAmount(word: string, thatMany: Value | undefined): Value | number | null {
   if (word === 'that many') return thatMany ?? null;
   return parseAmount(word);
+}
+
+/**
+ * A counter count: a number, "that many", or an "X" the clause knows (a surrounding "where X is",
+ * or an instant's or sorcery's announced X; `knowsX`).
+ */
+function counterCount(
+  word: string,
+  opts: { thatMany?: Value; xBound?: boolean },
+  card: OracleCard,
+): Value | number | null {
+  if (word === 'x') return knowsX(card, opts) ? { kind: 'xValue' } : null;
+  return thatManyOrAmount(word, opts.thatMany);
 }
 
 function parseAmountForm(

@@ -452,6 +452,21 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     );
     noun = powerMatch[1] as string;
   }
+  // "Whenever a creature you control with toughness 4 or greater dies" (Ulvenwald Observer): the
+  // same event-time check on toughness, last-known for a leaving creature (CR 603.10a).
+  const toughnessMatch = noun.match(/^(.+) with toughness (\d+) or (greater|less)$/);
+  if (toughnessMatch !== null) {
+    const n = Number(toughnessMatch[2]);
+    parts.push(toughnessMatch[3] === 'less' ? { kind: 'toughnessAtMost', n } : toughnessAtLeast(n));
+    noun = toughnessMatch[1] as string;
+  }
+  // "Whenever a creature you control with defender blocks" (Perimeter Captain), "… with flying
+  // attacks": one keyword the subject has as the event happens.
+  const keywordMatch = noun.match(/^(.+) with ([a-z]+)$/);
+  if (keywordMatch !== null && KEYWORD_SET.has(keywordMatch[2] as string)) {
+    parts.push(withKeyword(keywordMatch[2] as string));
+    noun = keywordMatch[1] as string;
+  }
 
   // "a creature you control with a +1/+1 counter on it" (The Ooze): the named counter kind, read
   // off the subject as the event saw it — a leaving creature's last-known counters (CR 603.10a).
@@ -639,6 +654,8 @@ function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Select
   }
 
   const noun = phrase.replace(/ (?:cards?|spells?)$/, '').replace(/^(?:an?) /, '');
+  // "a basic land card" (Elvish Pioneer): the Basic supertype (CR 205.4a) on a land.
+  if (noun === 'basic land') return allOf({ kind: 'supertype', value: 'Basic' }, ofType('Land'));
   // "noncreature, nonland cards" (Flame On!) means the intersection of both negative
   // characteristics, not either one. Keep this in the card-zone filter grammar: the same
   // spelling on a battlefield subject is handled by `parseSubject` instead.
