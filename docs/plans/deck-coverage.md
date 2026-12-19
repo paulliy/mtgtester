@@ -6,7 +6,7 @@ A deck halts on its first unmodeled card, so this counts whole decks rather than
 
 | Population | Decks | Playable exactly | With provisional | Exact within 1 / 2 / 5 | Provisional within 1 / 2 / 5 |
 | ---------- | ----: | ---------------: | ---------------: | ---------------------: | ---------------------------: |
-| fixture decks | 13 | 12 | 12 | 13 / 13 / 13 | 13 / 13 / 13 |
+| fixture decks | 13 | 13 | 13 | 13 / 13 / 13 | 13 / 13 / 13 |
 | EDHREC average decks | 500 | 0 | 0 | 1 / 1 / 3 | 1 / 1 / 3 |
 
 ## fixture decks
@@ -15,7 +15,7 @@ Source: the coverage deck fixtures, Oracle text from `packages/server/fixtures/c
 
 | Deck | Verdict | Modeled | Provisional | Blocking |
 | ---- | ------- | ------: | ----------- | -------- |
-| brigid-clachans-heart | blocked | 75/76 |  | Celebrate the Mountain-king |
+| brigid-clachans-heart | exact | 76/76 |  |  |
 | draconic-destruction | exact | 72/72 |  |  |
 | living-energy | exact | 87/87 |  |  |
 | marchesa-the-black-rose | exact | 80/80 |  |  |
@@ -28,14 +28,6 @@ Source: the coverage deck fixtures, Oracle text from `packages/server/fixtures/c
 | token-triumph | exact | 73/73 |  |  |
 | urdragon | exact | 93/93 |  |  |
 | white-black-control | exact | 79/79 |  |  |
-
-### Cards that unblock the most decks
-
-Ranked by decks where the card is the only unmodeled card, then by decks where it is one of two. *(p)* marks a card with a provisional definition in review: accepting it is the cheaper fix.
-
-| Card | Only blocker | One of two | Decks blocked |
-| ---- | -----------: | ---------: | ------------: |
-| Celebrate the Mountain-king | 1 | 0 | 1 |
 
 ## EDHREC average decks
 

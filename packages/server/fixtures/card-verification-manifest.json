@@ -27210,8 +27210,7 @@
           ],
           "engineTestIds": [
             "cards/grasp-of-fate.test.ts::grasp-of-fate-exiles-one-per-opponent",
-            "cards/grasp-of-fate.test.ts::grasp-of-fate-returns-when-it-leaves",
-            "batch30.test.ts::batch30-refusals"
+            "cards/grasp-of-fate.test.ts::grasp-of-fate-returns-when-it-leaves"
           ],
           "viewerScenarioIds": [
             "grasp-of-fate-exiles-one-per-opponent",

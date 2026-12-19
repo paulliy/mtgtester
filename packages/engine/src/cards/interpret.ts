@@ -1496,6 +1496,8 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     return alloc(kind, filter, controller, graveyardOwnerScope);
   };
   const allocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
+    // Per-player slots are expanded only for a triggered ability (CR 603.3d).
+    if (extra?.perPlayer === true) return -1;
     countSlotSeen = true;
     targets.push(
       kind === 'cardInGraveyard'
@@ -5975,6 +5977,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         return lineAlloc(kind, filter, controller, graveyardOwnerScope);
       };
       const lineAllocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
+        // Per-player slots are expanded only for a triggered ability (CR 603.3d).
+        if (extra?.perPlayer === true) return -1;
         countSlotSeen = true;
         lineTargets.push(
           kind === 'cardInGraveyard'

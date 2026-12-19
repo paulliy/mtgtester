@@ -60624,7 +60624,6 @@
     "oracleId": "d51136fa-3c13-48a5-83fd-51fe00010a4b",
     "name": "Celebrate the Mountain-king",
     "handledLines": [
-      "unrecognized rules text: \"When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield.\"",
       "unrecognized rules text: \"When this enchantment enters, recruit.\""
     ],
     "def": {
@@ -85043,7 +85042,6 @@
     "oracleId": "oracle-celebrate-the-mountain-king",
     "name": "Celebrate the Mountain-king",
     "handledLines": [
-      "unrecognized rules text: \"When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield.\"",
       "unrecognized rules text: \"When this enchantment enters, recruit.\""
     ],
     "def": {

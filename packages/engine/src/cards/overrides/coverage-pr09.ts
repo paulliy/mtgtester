@@ -516,10 +516,9 @@ export function registerCoveragePr09Overrides(): void {
   replaceCard(
     'd51136fa-3c13-48a5-83fd-51fe00010a4b',
     'Celebrate the Mountain-king',
-    [
-      'unrecognized rules text: "When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield."',
-      'unrecognized rules text: "When this enchantment enters, recruit."',
-    ],
+    // The interpreter reads the per-opponent exile line since coverage batch 30 (the same IR as
+    // below); the override still replaces the whole card for its recruit trigger.
+    ['unrecognized rules text: "When this enchantment enters, recruit."'],
     {
       triggers: [
         triggered(onEtb(), {

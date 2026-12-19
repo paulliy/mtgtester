@@ -4971,7 +4971,9 @@ export function parseEffectSentence(
         allocCount: (kind, count, controller, filter) => {
           slots++;
           if (count.min !== 0 || count.max !== 1 || controller !== 'opponent') ok = false;
-          return allocCount(kind, count, controller, filter, { perPlayer: true });
+          const slot = allocCount(kind, count, controller, filter, { perPlayer: true });
+          if (slot < 0) ok = false;
+          return slot;
         },
       },
     );

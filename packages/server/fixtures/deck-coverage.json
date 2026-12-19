@@ -5,8 +5,8 @@
       "source": "the coverage deck fixtures, Oracle text from `packages/server/fixtures/coverage-oracle.json`",
       "summary": {
         "decks": 13,
-        "playableExactly": 12,
-        "playableWithProvisional": 12,
+        "playableExactly": 13,
+        "playableWithProvisional": 13,
         "atMostUnmodeled": {
           "1": 13,
           "2": 13,
@@ -19,7 +19,7 @@
         }
       },
       "decks": [
-        {"name":"brigid-clachans-heart","verdict":"blocked","uniqueCards":76,"modeled":75,"provisional":[],"blocking":["Celebrate the Mountain-king"]},
+        {"name":"brigid-clachans-heart","verdict":"exact","uniqueCards":76,"modeled":76,"provisional":[],"blocking":[]},
         {"name":"draconic-destruction","verdict":"exact","uniqueCards":72,"modeled":72,"provisional":[],"blocking":[]},
         {"name":"living-energy","verdict":"exact","uniqueCards":87,"modeled":87,"provisional":[],"blocking":[]},
         {"name":"marchesa-the-black-rose","verdict":"exact","uniqueCards":80,"modeled":80,"provisional":[],"blocking":[]},
@@ -33,9 +33,7 @@
         {"name":"urdragon","verdict":"exact","uniqueCards":93,"modeled":93,"provisional":[],"blocking":[]},
         {"name":"white-black-control","verdict":"exact","uniqueCards":79,"modeled":79,"provisional":[],"blocking":[]}
       ],
-      "unblock": [
-        {"name":"Celebrate the Mountain-king","onlyBlocker":1,"oneOfTwo":0,"decks":1,"provisional":false}
-      ]
+      "unblock": []
     },
     {
       "name": "EDHREC average decks",
