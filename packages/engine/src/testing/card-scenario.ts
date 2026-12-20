@@ -126,6 +126,12 @@ export interface CardScenario {
   expect: ScenarioExpectation[];
   end?: ScenarioEnd;
   continue?: ScenarioContinue;
+  /**
+   * Each seat's commanders by card name (CR 903.3), as `buildCardScenario`'s `commanders` option
+   * takes them: a battlefield one keeps its commander identity, one named nowhere else waits in
+   * the command zone.
+   */
+  commanders?: Partial<Record<Seat, string[]>>;
 }
 
 export interface CardScenarioFile {
@@ -293,6 +299,7 @@ const scenarioShape = shaped(
       if (value === 'script' || value === 'gameOver') return;
       object(value, path, { turn: int }, ['turn']);
     },
+    commanders: shaped(Object.fromEntries(CARD_SCENARIO_SEATS.map((id) => [id, list(str)]))),
     continue: shaped({
       throughCombat: yes,
       toPostcombatMain: yes,
@@ -474,7 +481,7 @@ export function buildCardScenario(
   };
   const players: EnginePlayerConfig[] = CARD_SCENARIO_SEATS.map((id) => {
     const spec = scenario.seats[id] ?? {};
-    const commanders = options.commanders?.[id] ?? [];
+    const commanders = options.commanders?.[id] ?? scenario.commanders?.[id] ?? [];
     const elsewhere = [
       ...(spec.hand ?? []),
       ...(spec.graveyard ?? []),

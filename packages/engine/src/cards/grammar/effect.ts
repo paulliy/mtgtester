@@ -75,7 +75,17 @@ import {
 } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
-import { BLOOD, canonicalizeToken, CLUE, FOOD, GOLD, LANDER, MUTAGEN, TREASURE } from '../tokens';
+import {
+  BLOOD,
+  canonicalizeToken,
+  CLUE,
+  FOOD,
+  GOLD,
+  LANDER,
+  MAP,
+  MUTAGEN,
+  TREASURE,
+} from '../tokens';
 import { noteSlotFailure } from './diagnostics';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
@@ -309,6 +319,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   blood: BLOOD,
   gold: GOLD,
   lander: LANDER,
+  map: MAP,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -1866,11 +1877,33 @@ export const REANIMATE_ATTACH_TRIGGER =
  * — a back-reference to something this grammar has not tracked — can never be misread as the
  * trigger referent.
  */
+/**
+ * The group the previous sentence put counters on ("Put a +1/+1 counter on each creature you
+ * control. Untap those creatures."), when a later "those creatures" / "they" can only name it.
+ * The counters themselves never change who is in the group, so the selector is read again; one
+ * that reads counters is refused, since the counters just placed could change its members.
+ */
+export function lastMassCounterSelector(effects: readonly Effect[]): Selector | undefined {
+  const last = effects[effects.length - 1];
+  if (last === undefined || last.op !== 'putCountersEach') return undefined;
+  if (last.selector.kind === 'self') return undefined;
+  if (/counter/i.test(JSON.stringify(last.selector))) return undefined;
+  return last.selector;
+}
+
+/** `lastMassCounterSelector` as an options fragment. */
+export function lastMassOpt(effects: readonly Effect[]): { lastMassSelector?: Selector } {
+  const selector = lastMassCounterSelector(effects);
+  return selector === undefined ? {} : { lastMassSelector: selector };
+}
+
 function parseEffectSentenceUntraced(
   sentence: string,
   alloc: SlotAllocator,
   card: OracleCard,
   opts: {
+    /** The previous sentence's counter group (`lastMassCounterSelector`). */
+    lastMassSelector?: Selector;
     triggerObject?: boolean;
     /** Every head's subject is the source itself ("Whenever ~ attacks"): a bare "it" is the source. */
     selfSubject?: boolean;
@@ -2379,6 +2412,21 @@ function parseEffectSentenceUntraced(
         },
       ];
     }
+  }
+  // "Put a +1/+1 counter on each creature you control. Untap those creatures." (Virtue of
+  // Loyalty) / "… They gain vigilance until end of turn." (Now for Wrath, Now for Ruin!).
+  if (opts.lastMassSelector !== undefined) {
+    const selector = opts.lastMassSelector;
+    if (/^untap (?:those creatures|them|those permanents)$/.test(s))
+      return [{ op: 'untapEach', selector }];
+    const m = s.match(/^(?:they|those creatures) gain (.+) until end of turn$/);
+    const keywords = m === null ? null : parseGrantedKeywordList(m[1] as string);
+    if (keywords !== null)
+      return keywords.map((keyword) => ({
+        op: 'grantKeywordEachUntilEot' as const,
+        selector,
+        keyword,
+      }));
   }
   // The previous sentence's one permanent target, named again: "Untap that creature. It gains
   // haste until end of turn." (Act of Treason), "Put two +1/+1 counters on target creature. It
@@ -4154,11 +4202,17 @@ function parseEffectSentenceUntraced(
     // between "target" and "card" at all — the filter group is optional, and its absence means
     // an unrestricted `cardInGraveyard` slot (any card, CR 608.2b), not "any permanent card".
     const m = s.match(
-      /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)( tapped)?$/,
+      /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)( tapped)?(?: with an? ([+-]\d+\/[+-]\d+|[a-z]+) counter on it)?$/,
     );
     // "… to the battlefield tapped" (Undergrowth Recon, Helping Hand).
-    if (m && (m[8] === undefined || m[7] === 'the battlefield')) {
+    if (
+      m &&
+      (m[8] === undefined || m[7] === 'the battlefield') &&
+      (m[9] === undefined || m[7] === 'the battlefield')
+    ) {
       const tapped = m[8] === undefined ? {} : { tapped: true as const };
+      // "… with a finality counter on it" (From the Rubble, CR 122.1h): one target only.
+      const withCounter = m[9] === undefined ? {} : { withCounter: m[9] };
       const typePhrase = m[3];
       const typeFilter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
       // "with mana value 3 or less" (Sun Titan): a bound on the same graveyard card.
@@ -4179,7 +4233,13 @@ function parseEffectSentenceUntraced(
         // own graveyard; elsewhere it fails closed rather than force a target.
         if (m[1] !== undefined) {
           const max = parseAmount(m[1]);
-          if (max === null || max < 1 || opts.allocCount === undefined || m[6] !== 'your')
+          if (
+            max === null ||
+            max < 1 ||
+            opts.allocCount === undefined ||
+            m[6] !== 'your' ||
+            m[9] !== undefined
+          )
             return null;
           const targetSlot = opts.allocCount(
             'cardInGraveyard',
@@ -4201,7 +4261,7 @@ function parseEffectSentenceUntraced(
         );
         return [
           m[7] === 'the battlefield'
-            ? { op: 'graveyardToBattlefield', target, ...tapped }
+            ? { op: 'graveyardToBattlefield', target, ...tapped, ...withCounter }
             : { op: 'graveyardToHand', target },
         ];
       }
@@ -4477,14 +4537,34 @@ function parseEffectSentenceUntraced(
       return [{ op: 'putCountersEach', selector: SELF, counter: m[2] as string, count }];
     }
   }
-  // "put a +1/+1 counter on each creature you control"
+  // "put a +1/+1 counter on each creature you control" / "put a spore counter on each Fungus you
+  // control" (Sporesower Thallid) / "… and a loyalty counter on each planeswalker you control"
+  // (Brokers Ascendancy): one instruction, so both groups get their counters at once.
   {
-    const m = s.match(/^put (that many|\w+) ([+-]\d+\/[+-]\d+) counters? on each (.+)$/);
+    const m = s.match(
+      /^put (that many|\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on each (.+?)(?: and (an?|\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on each (.+))?$/,
+    );
     if (m) {
+      // A hone counter grants +1/+0 to the equipped creature by itself (Dwalin, Weaponmaster's
+      // rulings); the engine gives it no meaning, so it stays unread.
+      if (m[2] === 'hone' || m[5] === 'hone') return null;
       const count = counterCount(m[1] as string, opts, card);
       const selector = parseSubject(m[3] as string, card);
       if (count === null || selector === null) return null;
-      return [{ op: 'putCountersEach', selector, counter: m[2] as string, count }];
+      const first: Effect = { op: 'putCountersEach', selector, counter: m[2] as string, count };
+      if (m[4] === undefined) return [first];
+      const secondCount = counterCount(m[4] as string, opts, card);
+      const secondSelector = parseSubject(m[6] as string, card);
+      if (secondCount === null || secondSelector === null) return null;
+      return [
+        first,
+        {
+          op: 'putCountersEach',
+          selector: secondSelector,
+          counter: m[5] as string,
+          count: secondCount,
+        },
+      ];
     }
   }
   // "remove a +1/+1 counter from target creature" / "remove two counters from ~"
@@ -5437,6 +5517,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
                 ? { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }
                 : {}),
               ...(lastPlayerTarget !== undefined ? { lastPlayerTarget } : {}),
+              ...lastMassOpt(effects),
             };
       const parsed = parseEffectSentence(sentence, alloc, card, sentenceOpts);
       if (parsed === null) return null;

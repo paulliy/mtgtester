@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Brokers Ascendancy",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Walker",
+      "typeLine": "Legendary Planeswalker — Testwalker",
+      "manaCost": "{3}",
+      "loyalty": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brokers-ascendancy-creatures-and-planeswalkers",
+      "title": "Brokers Ascendancy: +1/+1 counters on creatures and loyalty on planeswalkers",
+      "clauses": [1],
+      "instructions": ["Don't attack, and let the end step trigger resolve."],
+      "expectedOutcome": "Scenario Bear is 3/3 and Scenario Walker has 4 loyalty.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Brokers Ascendancy", "Scenario Bear", "Scenario Walker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Walker",
+            "counter": "loyalty",
+            "equals": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brokers-ascendancy-opponents-untouched",
+      "title": "Brokers Ascendancy: an opponent's creature gets nothing",
+      "clauses": [1],
+      "instructions": ["Don't attack, and let the end step trigger resolve."],
+      "expectedOutcome": "Only P1's permanents get counters: P2's Scenario Bear stays 2/2.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Brokers Ascendancy"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

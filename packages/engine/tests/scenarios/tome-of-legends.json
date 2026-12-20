@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "card": "Tome of Legends",
+  "supportCards": [
+    {
+      "name": "Scenario General",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{2}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tome-of-legends-commander-attacks",
+      "title": "Tome of Legends: your commander attacking adds a page counter",
+      "clauses": [2],
+      "instructions": ["With Scenario General as P1's commander, attack P2 with it."],
+      "expectedOutcome": "Tome of Legends gets a page counter (from 1 to 2).",
+      "continue": {
+        "throughCombat": true
+      },
+      "commanders": {
+        "P1": ["Scenario General"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Tome of Legends",
+              "counters": {
+                "page": 1
+              }
+            },
+            "Scenario General"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Tome of Legends",
+            "counter": "page",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "tome-of-legends-noncommander-attacks",
+      "title": "Tome of Legends: a creature that isn't your commander doesn't count",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Scenario Bear, which is not a commander."],
+      "expectedOutcome": "Tome of Legends keeps its one page counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Tome of Legends",
+              "counters": {
+                "page": 1
+              }
+            },
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Tome of Legends",
+            "counter": "page",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

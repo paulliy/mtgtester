@@ -51,6 +51,13 @@
       "reason": "the grammar now reads variable-count target slots on spells, triggers and activated abilities (\"up to N target …\")"
     },
     {
+      "name": "Ajani, the Greathearted",
+      "oracleId": "f5d9be71-91d0-4166-ba58-cbbf5d490c40",
+      "patchSha256": "88181a31119baf5d709deeb4886b0924c62354f06e36e56d70fd83de42cad676",
+      "batch": "chunk-005",
+      "reason": "interpreter now parses mass counters with a second group / those creatures"
+    },
+    {
       "name": "Akroma's Vengeance",
       "oracleId": "ae19dce5-c9fc-4fbe-99b5-dc6a12124a68",
       "patchSha256": "16992e3adb3c14afdfd91095c6a96fe6894a05abf0c098a9ab95610f4852b2e6",
@@ -2191,6 +2198,13 @@
       "patchSha256": "e5b28f9a6617843cc6253168d91aac82c78261d249fdaac90bfeabc4fa4eb1f0",
       "batch": "chunk-009",
       "reason": "the grammar now reads spell variable-count target slots (\"destroy up to one target …\")"
+    },
+    {
+      "name": "Spider-Man, Miles Morales",
+      "oracleId": "229ecaa1-b3c9-44a1-8e7a-857ea5b8b0df",
+      "patchSha256": "c98bde32a3eac34fecbf3c0bff90de2e57162d0eb595238ab881cab18270178f",
+      "batch": "chunk-008",
+      "reason": "interpreter now parses mass counters with a second group / those creatures"
     },
     {
       "name": "Spider-Man, Peter Parker",

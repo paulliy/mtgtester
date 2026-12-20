@@ -714,6 +714,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'brokers-ascendancy.json',
+    file: scenarioFile(
+      'brokers-ascendancy.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/brokers-ascendancy.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'burglar-rat.json',
     file: scenarioFile(
       'burglar-rat.json',
@@ -4443,6 +4456,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'spyglass-siren.json',
+    file: scenarioFile(
+      'spyglass-siren.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/spyglass-siren.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'starlit-soothsayer.json',
     file: scenarioFile(
       'starlit-soothsayer.json',
@@ -4929,6 +4952,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'tome-of-legends.json',
+    file: scenarioFile(
+      'tome-of-legends.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/tome-of-legends.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'tormods-crypt.json',
     file: scenarioFile(
       'tormods-crypt.json',
@@ -5162,6 +5198,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/verdant-suns-avatar.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'virtue-of-loyalty.json',
+    file: scenarioFile(
+      'virtue-of-loyalty.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/virtue-of-loyalty.json',
           import.meta.url,
         ),
         'utf8',

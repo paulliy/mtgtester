@@ -29361,6 +29361,115 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "cada2a1c-5db2-4702-9a57-cbe7da1bf208": {
+      "name": "Tome of Legends",
+      "oracleSha256": "4094772a535af57303a8ddd0304d39edbb41ebd5991d24cb3371986c36d90fed",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters with a page counter on it.",
+          "implementation": ["interpreter: enters with a page counter (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever your commander enters or attacks, put a page counter on this artifact.",
+          "implementation": [
+            "interpreter: enters and attacks triggers whose subject is a commander you own (isCommander + owner you, CR 903.3); puts a page counter on this artifact"
+          ],
+          "engineTestIds": [
+            "cards/tome-of-legends.test.ts::tome-of-legends-commander-attacks",
+            "cards/tome-of-legends.test.ts::tome-of-legends-noncommander-attacks",
+            "batch46.test.ts::tome-of-legends-commander-enters",
+            "batch46.test.ts::norns-choirmaster-commander-subjects"
+          ],
+          "viewerScenarioIds": [
+            "tome-of-legends-commander-attacks",
+            "tome-of-legends-noncommander-attacks"
+          ]
+        },
+        {
+          "oracleText": "{1}, {T}, Remove a page counter from this artifact: Draw a card.",
+          "implementation": [
+            "interpreter: activated {1}, {T}, remove a page counter: draw a card (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ec9d9eb-14e2-47ea-88a2-d2394e363784": {
+      "name": "Spyglass Siren",
+      "oracleSha256": "ad5dd23dd87a0e0cd8f4505a6521585de5f61da523be4a36c7f91f707e5fa1ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: Flying keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+          "implementation": [
+            "interpreter: enters trigger creates the predefined Map token (CR 111.10s): {1}, {T}, sacrifice it: target creature you control explores (CR 701.44), sorcery speed"
+          ],
+          "engineTestIds": [
+            "cards/spyglass-siren.test.ts::spyglass-siren-map-explores",
+            "cards/spyglass-siren.test.ts::spyglass-siren-map-needs-mana",
+            "batch46.test.ts::map-token-spec"
+          ],
+          "viewerScenarioIds": ["spyglass-siren-map-explores", "spyglass-siren-map-needs-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "809edfed-89a9-4327-b7db-1bcec63f3e66": {
+      "name": "Brokers Ascendancy",
+      "oracleSha256": "72e8b7b608f059f8a980ec897f1ff93007a34258697c9a3b0a5a711ebd87e4f9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control.",
+          "implementation": [
+            "interpreter: your end step trigger; one instruction puts a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control"
+          ],
+          "engineTestIds": [
+            "cards/brokers-ascendancy.test.ts::brokers-ascendancy-creatures-and-planeswalkers",
+            "cards/brokers-ascendancy.test.ts::brokers-ascendancy-opponents-untouched"
+          ],
+          "viewerScenarioIds": [
+            "brokers-ascendancy-creatures-and-planeswalkers",
+            "brokers-ascendancy-opponents-untouched"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f61f4307-4eec-476a-97e5-d4d3da2b54c3": {
+      "name": "Virtue of Loyalty // Ardenvale Fealty",
+      "oracleSha256": "298e7f8f9dc53e0df20a7655fa11af35d05660cedebb3f919510d1ce18fead8d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control. Untap those creatures.",
+          "implementation": [
+            "interpreter: your end step trigger; putCountersEach +1/+1 on creatures you control, then untapEach on the same group (\"those creatures\")"
+          ],
+          "engineTestIds": [
+            "cards/virtue-of-loyalty.test.ts::virtue-of-loyalty-counters-and-untaps",
+            "cards/virtue-of-loyalty.test.ts::virtue-of-loyalty-opponent-stays-tapped",
+            "batch46.test.ts::virtue-of-loyalty-counter-selector-refused"
+          ],
+          "viewerScenarioIds": [
+            "virtue-of-loyalty-counters-and-untaps",
+            "virtue-of-loyalty-opponent-stays-tapped"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -61,6 +61,7 @@ import {
   solePlayerTargetSince,
   carriedTargetAfter,
   targetStaysOnBattlefield,
+  lastMassOpt,
   MANA_ABILITY_RE,
   manaSymbols,
   parseCreateTokenSentence,
@@ -1552,6 +1553,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
           ? {}
           : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
         ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
+        ...lastMassOpt(effects),
       });
       if (parsed === null || ordinaryAfterCount) return null;
       appendSentenceEffects(effects, sentence, parsed);
@@ -6138,6 +6140,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),
           ...(lastPlayerTarget === undefined ? {} : { lastPlayerTarget }),
           ...(lastSpellTarget === undefined ? {} : { lastSpellTarget }),
+          ...lastMassOpt(lineEffects),
         });
         if (parsed === null) {
           allParsed = false;

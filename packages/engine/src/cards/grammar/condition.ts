@@ -62,6 +62,9 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
 }
 
 function parseConditionClauseUntraced(clause: string, card: OracleCard): Condition | null {
+  // Read before the generic "you control <subject>" count below, which now also reads "your
+  // commander" as a subject: this one names the dedicated condition.
+  if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   const history = parseTurnHistoryClause(clause, card);
   if (history !== null) return history;
   if (clause === 'it was kicked' || clause === 'this spell was kicked') {

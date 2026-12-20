@@ -4183,5 +4183,56 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
       await expect(life(page, 'P3')).toContainText('40');
     },
+    'tome-of-legends-commander-attacks': async (page) => {
+      await attack(page, [['Scenario General', 'P2']]);
+      const tome = permanent(page, 'P1', 'Tome of Legends').locator('.counters');
+      await passUntil(page, tome.filter({ hasText: 'page×2' }));
+    },
+    'tome-of-legends-noncommander-attacks': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P1', 'Tome of Legends').locator('.counters')).toContainText(
+        'page×1',
+      );
+    },
+    'spyglass-siren-map-explores': async (page) => {
+      await castOnly(page, 'Spyglass Siren');
+      const map = permanent(page, 'P1', 'Map').first();
+      await passStackUntil(page, map.and(actionable(page)));
+      await map.click();
+      const siren = permanent(page, 'P1', 'Spyglass Siren').first();
+      if (await visibleSoon(siren.and(page.locator('.targetable')))) await siren.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(permanent(page, 'P1', 'Map')).toHaveCount(0);
+    },
+    'spyglass-siren-map-needs-mana': async (page) => {
+      await castOnly(page, 'Spyglass Siren');
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Map')).toHaveCount(1);
+      await expect(hand(page, 'Forest')).toHaveCount(0);
+    },
+    'brokers-ascendancy-creatures-and-planeswalkers': async (page) => {
+      await attack(page, []);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(permanent(page, 'P1', 'Scenario Walker').locator('.counters')).toContainText(
+        'loyalty×4',
+      );
+    },
+    'brokers-ascendancy-opponents-untouched': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.pt')).toHaveText(/2\/2/);
+    },
+    'virtue-of-loyalty-counters-and-untaps': async (page) => {
+      const counters = permanent(page, 'P1', 'Scenario Bear').locator('.counters');
+      await passUntil(page, counters.filter({ hasText: '+1/+1×1' }));
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'virtue-of-loyalty-opponent-stays-tapped': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+    },
   };
 }
