@@ -4234,5 +4234,80 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
       await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toHaveCount(0);
     },
+    'duke-ulder-ravengard-grants-myriad': async (page) => {
+      await castOnly(page, 'Duke Ulder Ravengard');
+      await attack(page, [['Scenario Bear', 'P2']]);
+      for (const opponent of ['P3', 'P4']) {
+        const copy = page.getByRole('button', { name: `Create a copy attacking ${opponent}` });
+        await passStackUntil(page, copy);
+        await copy.click();
+      }
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P4')).toContainText('38');
+      await expect(life(page, 'P2')).toContainText('38');
+    },
+    'duke-ulder-ravengard-other-creatures-no-myriad': async (page) => {
+      await attack(page, [['Duke Ulder Ravengard', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await expect(life(page, 'P3')).toContainText('40');
+      await expect(life(page, 'P4')).toContainText('40');
+    },
+    'legion-loyalty-creatures-have-myriad': async (page) => {
+      await castOnly(page, 'Legion Loyalty');
+      await attack(page, [['Scenario Bear', 'P3']]);
+      for (const opponent of ['P2', 'P4']) {
+        const copy = page.getByRole('button', { name: `Create a copy attacking ${opponent}` });
+        await passStackUntil(page, copy);
+        await copy.click();
+      }
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(life(page, 'P3')).toContainText('38');
+      await expect(life(page, 'P4')).toContainText('38');
+    },
+    'legion-loyalty-opponents-creatures-lack-myriad': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1')).toContainText('38');
+      await expect(life(page, 'P3')).toContainText('40');
+      await expect(life(page, 'P4')).toContainText('40');
+    },
+    'abominable-treefolk-target-stays-tapped': async (page) => {
+      await castOnly(page, 'Abominable Treefolk');
+      const target = permanent(page, 'P2', 'Scenario Bear');
+      await passStackUntil(page, target.and(page.locator('.targetable')));
+      await target.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(tapBadge(page, 'P2', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'abominable-treefolk-only-next-untap-step': async (page) => {
+      await castOnly(page, 'Abominable Treefolk');
+      const target = permanent(page, 'P2', 'Scenario Bear');
+      await passStackUntil(page, target.and(page.locator('.targetable')));
+      await target.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'ainok-wayfarer-takes-land': async (page) => {
+      await castOnly(page, 'Ainok Wayfarer');
+      const island = cardChoice(page, 'Island', 'Return');
+      await passStackUntil(page, island);
+      await island.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(permanent(page, 'P1', 'Ainok Wayfarer').locator('.pt')).toHaveText(/1\/1/);
+    },
+    'ainok-wayfarer-declines-counter': async (page) => {
+      await castOnly(page, 'Ainok Wayfarer');
+      const decline = page
+        .getByRole('button', { name: /Don't put a card into your hand|^Decline$/ })
+        .first();
+      await passStackUntil(page, decline);
+      await decline.click();
+      const ainok = permanent(page, 'P1', 'Ainok Wayfarer');
+      await passStackUntil(page, ainok.locator('.pt').filter({ hasText: '2/2' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(1);
+    },
   };
 }

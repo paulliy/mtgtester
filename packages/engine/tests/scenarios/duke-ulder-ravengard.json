@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Duke Ulder Ravengard",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "duke-ulder-ravengard-grants-myriad",
+      "title": "Duke Ulder Ravengard: the targeted creature gains haste and myriad, and its copies attack the other opponents",
+      "clauses": [1],
+      "instructions": [
+        "Cast Duke Ulder Ravengard. At the beginning of combat its trigger targets Scenario Bear (the only other creature P1 controls).",
+        "Attack P2 with Scenario Bear and accept both myriad copies, attacking P3 and P4."
+      ],
+      "expectedOutcome": "Each copy is unblocked, so P2, P3 and P4 each take 2 damage (40 to 38). The copies are exiled at end of combat.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear"
+          ],
+          "hand": ["Duke Ulder Ravengard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Duke Ulder Ravengard/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Create a copy attacking P3"
+        },
+        {
+          "player": "P1",
+          "choose": "Create a copy attacking P4"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Duke Ulder Ravengard", "Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "duke-ulder-ravengard-other-creatures-no-myriad",
+      "title": "Duke Ulder Ravengard: a creature it didn't target has no myriad",
+      "clauses": [1],
+      "instructions": [
+        "With no other creature to target, Duke Ulder Ravengard's trigger does nothing. On the next turn cycle, attack P2 with Duke Ulder Ravengard alone."
+      ],
+      "expectedOutcome": "Duke itself never gains myriad (\"another target creature\"), so no copies are offered and only P2 takes 5 damage.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Duke Ulder Ravengard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

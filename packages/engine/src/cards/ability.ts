@@ -769,6 +769,8 @@ export type Effect =
   /** Snapshot each matching creature's current P/T and add that much again until end of turn. */
   | { op: 'doublePowerAndToughnessEachUntilEot'; selector: Selector }
   | { op: 'grantKeywordEachUntilEot'; selector: Selector; keyword: KeywordAbility }
+  /** Each permanent the selector names at resolution gains `ability` until end of turn (CR 611.2c). */
+  | { op: 'grantAbilityEachUntilEot'; selector: Selector; ability: Ability }
   /**
    * "Until end of turn, creatures your opponents control lose hexproof and shroud and can't have
    * hexproof or shroud" (Arcane Lighthouse). The affected set is fixed at resolution (CR 611.2c);
@@ -1935,6 +1937,11 @@ export type Effect =
       filter: Selector;
       /** "You may put … from among them": the pick may be declined. */
       optional?: true;
+      /**
+       * "If you don't, put a +1/+1 counter on this creature" (Ainok Wayfarer): run when no card
+       * was put into the hand, declined or with none to pick.
+       */
+      otherwise?: Effect[];
     }
   | {
       op: 'handToBattlefield';
@@ -2466,6 +2473,8 @@ export type Effect =
     }
   | { op: 'blinkOneCreatureYouControl' }
   | { op: 'untapTarget'; target: EffectRef }
+  /** "It doesn't untap during its controller's next untap step" (`Permanent.skipsNextUntap`). */
+  | { op: 'skipNextUntapTarget'; target: EffectRef }
   | { op: 'tapTarget'; target: EffectRef }
   | { op: 'tapEach'; selector: Selector }
   | { op: 'bounceUpTo6MV' }

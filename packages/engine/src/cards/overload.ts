@@ -1,6 +1,6 @@
 import type { Ability, Effect, TargetSpec } from './ability';
 import type { CardDefinition } from './definition';
-import { allOf, ofType, OPPONENTS } from './selector';
+import { allOf, ofType, OPPONENTS, YOURS } from './selector';
 import { enforceCardDefinition } from './authoring-validation';
 
 type FieldRole = 'copy' | 'lower' | 'unsupported';
@@ -105,6 +105,27 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
     target.kind === 'nonlandPermanent'
   ) {
     return { ...ability, targets: [], effects: [{ op: 'overloadBounceAllNonlandOpponents' }] };
+  }
+  // "Target creature you control gains myriad until end of turn" overloaded is "Each creature you
+  // control gains myriad until end of turn" (Corporeal Projection, CR 702.96b).
+  if (
+    effect.op === 'grantAbilityUntilEot' &&
+    Object.keys(effect).every((key) => key === 'op' || key === 'target' || key === 'ability') &&
+    effect.target === 0 &&
+    target.kind === 'creature' &&
+    target.controller === 'you'
+  ) {
+    return {
+      ...ability,
+      targets: [],
+      effects: [
+        {
+          op: 'grantAbilityEachUntilEot',
+          selector: allOf(ofType('Creature'), YOURS),
+          ability: effect.ability,
+        },
+      ],
+    };
   }
   // "Tap target creature you don't control" overloaded taps each of them (Blustersquall).
   if (

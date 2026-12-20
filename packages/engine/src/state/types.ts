@@ -353,6 +353,11 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustAttackThisTurn?: boolean;
   /** A temporary requirement for this creature to block if able. */
   mustBlockThisTurn?: boolean;
+  /**
+   * "That creature doesn't untap during its controller's next untap step" (Abominable Treefolk):
+   * the next untap step of whoever controls it then skips untapping it, and clears this.
+   */
+  skipsNextUntap?: true;
   /** Printed/static restriction: this creature cannot block. */
   cantBlock?: boolean;
   /** Printed/static evasion: this creature cannot be blocked. */

@@ -3133,6 +3133,23 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'grantAbilityEachUntilEot': {
+        // The affected set is fixed at resolution (CR 611.2c), each object as it is now: one that
+        // later becomes a new object (CR 400.7) loses the grant.
+        const affected = affectedBy(ctx, source, effect.selector);
+        if (affected.length > 0)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: describeMassEffect(affected, 'gain an ability'),
+            targetCardIds: affected.map((p) => p.cardId),
+            targetObjectIds: affected.map((p) => p.id),
+            kind: 'grantAbility',
+            ability: effect.ability,
+            timestamp: ctx.state.nextTimestamp++,
+          });
+        break;
+      }
       case 'loseKeywordsEachUntilEot': {
         const affected = affectedBy(ctx, source, effect.selector);
         const lost = effect.keywords.join(' and ');
@@ -6990,6 +7007,17 @@ function* executeAbilityEffects(
             : {}),
         });
         if (chosen !== null) yield* moveObject(ctx, chosen, { zone: 'hand' });
+        else if (effect.otherwise !== undefined)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.otherwise },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
         break;
       }
       case 'discover':
@@ -11530,6 +11558,13 @@ function* executeAbilityEffects(
         if (t === null) break;
         const perm = findPermanent(ctx, t);
         if (perm) untapPermanent(ctx, perm);
+        break;
+      }
+      case 'skipNextUntapTarget': {
+        const t = ref(effect.target);
+        if (t === null) break;
+        const perm = findPermanent(ctx, t);
+        if (perm) perm.skipsNextUntap = true;
         break;
       }
       case 'overloadBounceAllNonlandOpponents': {

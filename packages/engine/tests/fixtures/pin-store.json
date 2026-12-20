@@ -3,6 +3,7 @@
   "names": {
     "Abandoned Air Temple": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
     "Aberrant": "9585bd9575e0f3f9929ec5775c6734b3038ba3d334e1a290d3b4a86cac55d18a",
+    "Abominable Treefolk": "ca12f2b822d935f2a7c4ae0713b54946a3c248a3a4be9b11d0512b74467f138b",
     "Abraded Bluffs": "355b49ef950c5e48265c91e69cf794ee00039ac10068a31500f5cb4d653d9552",
     "Abzan Beastmaster": "dd1b963d8d1d38e782c427a26d0ad3a1fa04063e44f58e1a101368018bcc6d7f",
     "Academy Manufactor": "16dc5dc9fb1e0b295a8de67ee15d44b85a304a9bb87e2cb96679a4329c7a0dea",
@@ -23,6 +24,7 @@
     "Agate Instigator": "4d54fef84943f52147f72f699d0c2d22172b2498792ffa20be8799621ecc4d77",
     "Agent of Erebos": "0d86b7f9e4f8279939f2ddef6000e6998e5b4668d738e6d1778eac6510295e64",
     "Agitator Ant": "02655069d32bb3566e265f4d4ee06a65e89067c753c393dcb57eca89f7cbb53a",
+    "Ainok Wayfarer": "d5f25b5b2ed081c24b1c2263b4cfec7ec02e463e912500e122aa508c5d8c3997",
     "Ajani's Chosen": "a9b42ae4f91ea135006bd138f386a48952784159d1076b7493c83a96daef2d48",
     "Ajani's Pridemate": "d8971200d44affdca08b8c9595284c1ae463b828f5f33bff43b4e1e950b3381a",
     "Akki Ronin": "7f33dc4680d20470df355ff3f38bc2ac1fd195fb3605a2945cd14b5dc4c9670b",
@@ -177,6 +179,7 @@
     "Control Magic": "f0e7711fb61915d2e652e71b5504177acc5667652bb4b54a236ecb5f82998994",
     "Convergence of Dominion": "d6f51e80f201a57dad225bd9f055c7d41727a5a5e286652550d2825dd828acdc",
     "Cornered by Black Mages": "542f04d2c899fc88f3f65708929b21e648ecb2536c0a57afb7725a2bbec5d258",
+    "Corporeal Projection": "aec95c4865c4bbd4a2677e0d83f58115ba6b88a9297b5b5e8d92a072f5d040a0",
     "Corrupt": "fd18d71e6e09447a4ad5d331f9b9445513bbe0f0d1339d6596c4cb12a621f498",
     "Coruscation Mage": "e2ff60cbea5e62cfb5d1b04e119acb743e436e98567dd44420f3e0d4158a2c27",
     "Cosmic Crucible": "d5e787d2c259e80b35dab329c6c7b5d3f2f46be5560bb80dbefba98f69e05352",
@@ -264,6 +267,7 @@
     "Drownyard Temple": "04f29f1380d0adff0063a31415d8de7f9d7d267acd4a1a0edfbf4c503684712a",
     "Druid of Purification": "ad0aec5a820bd47f7731dc2f6350d35f77a1277ebb5a26936dd47d863df62633",
     "Duelist's Heritage": "908b2f6e15d136d51dd920e704ec04d5f396d1af17eada7bb6afe7f346439f6d",
+    "Duke Ulder Ravengard": "2588cb15bed0066e8a0c6c76418f86fa642959555e17623dc506eca7ba1d07e5",
     "Duplicant": "474d15b714b420fdb9b04aaaf5e89557a8dfeb1f4f0e8b7f930a8ed4d0d1f034",
     "Duress": "151b555caa2c21bf8b37d816d985fa9935506b3a58cf3c275074d5c26b438668",
     "Dwarven Grunt": "2c4edb5af3638bd584f9826c32238825b7d3305966851d189a1cb5de110284fc",
@@ -500,6 +504,7 @@
     "Land Tax": "4b365fab95d5ae332e404759f054d57169911d769d44ef0cbf6890e83ac0d4a7",
     "Languish": "088fcbb735a2d2634e91ad90a0a0eb5bf3f5f38abe54e000e27eec8eee21c902",
     "Leaping Ambush": "0ceaf5dd626757903c087aacc1c4ebf9ace2633c6aa0183b8d80c9b4966cb319",
+    "Legion Loyalty": "34da5809bd4ba3aa70e209791f306635dbcff99bbad4b23b2371b169818d77fe",
     "Legion's Landing // Adanto, the First Fort": "5d88da81550d51ce2fbf34bdeaafbfb9958fe87cf30749d041660cdb0e6bdb49",
     "Leonin Warleader": "6f1b2966d8707ed7c7ffd330e6f2e1fe40d775a45de02a9b81be92d242cdfca7",
     "Lessons from Life": "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e",
@@ -794,6 +799,7 @@
     "Sivitri, Dragon Master": "f3e1cc6f16f788685d23f89ea4ee1c95a0122e8053265fb69cc371ac01490b64",
     "Skeleton Key": "690c78eec43f05f428b0bdba584fe0516d6f087ef9326586ab009342a59c1c27",
     "Skullcrack": "acab226d57e06a0df0e4796a99944e59b0117e9bbea55964ae7f70f645a806aa",
+    "Skyline Cascade": "9242dd79c39a5bb0ee63dcc71d6a769b22b914b972b5c61025dc61d12496e2d9",
     "Slice from the Shadows": "ce2464a3882db8857ed50e61b813990bbfbbc82b0cda664ed31c27f3306b84dc",
     "Sliver Hive": "c5483126aac0e7b80a9938ced20fc298d4b7ba06186b1d88d6e4079cd9b3c484",
     "Smaug, the Great Calamity // Spew Flame": "e6130c94687539e1de2ca04aea4494e16c57f6d3efa612838be03a3b6f3e6484",
@@ -802,6 +808,8 @@
     "Smokestack": "91aabae6b80a8744b6cd0ed2cb400bb224b003ed6907b5c9bebfcdbad5394cb8",
     "Smothering Tithe": "38346bcc71227873ac4c358bd89d277f9d1f94a65e7778392c5e0aefeb7ab2c4",
     "Snapcaster Mage": "26fc659a5c5c401cbaff7dcc543246050cae03dfb14dabca915c25fc205e9767",
+    "Snow-Covered Forest": "b989c88a5b79c7ceea749bb679669a06b0022885fb2246d1a0586ab01b2a4d9d",
+    "Snow-Covered Island": "0083dd761e6b63fb3f006e581604a0c71348707d7d78e94aa2192b88341d99d4",
     "Solar Transformer": "2a416da6016481cde18645f08b0a9c28b2da620d08fe234bb82abcf7ef8719a3",
     "Soldier On": "5c067367598458f5a1d6415e141acaa9627c834f0ed4c746675709b909a8b221",
     "Songbirds' Blessing": "7d9f1b0535da2a928bbec915f98ab6f0a26234f87f4645072076ea205b2374c0",
@@ -1041,6 +1049,37 @@
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
+    },
+    "0083dd761e6b63fb3f006e581604a0c71348707d7d78e94aa2192b88341d99d4": {
+      "oracleId": "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0",
+      "scryfallId": "3bfa5ebc-5623-4eec-89ea-dc187489ee4a",
+      "name": "Snow-Covered Island",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Basic Snow Land — Island",
+      "supertypes": [
+        "Basic",
+        "Snow"
+      ],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Island"
+      ],
+      "oracleText": "({T}: Add {U}.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": true
     },
     "00e1495e7bebbf263cf6809022878d58016492044ae18a32f092274897ded028": {
       "oracleId": "69924636-138e-4baa-a378-0fd7df5b847d",
@@ -5548,6 +5587,42 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "2588cb15bed0066e8a0c6c76418f86fa642959555e17623dc506eca7ba1d07e5": {
+      "oracleId": "792b9752-2d46-48ca-abdd-408a787612da",
+      "scryfallId": "082a8ffc-a052-498f-b457-8d70ea18a943",
+      "name": "Duke Ulder Ravengard",
+      "manaCost": "{4}{R}{W}",
+      "cmc": 6,
+      "colors": [
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Noble Soldier",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Noble",
+        "Soldier"
+      ],
+      "oracleText": "At the beginning of combat on your turn, another target creature you control gains haste and myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "260d8a7ca0cb76d8a76d17cbffca938a98039adb2fa4c25c2dc73714e9cbf89e": {
       "oracleId": "058dae67-807e-4542-ae51-f2b1216ffaed",
       "scryfallId": "12c1b83d-710b-4680-855a-02ba1f72abf0",
@@ -7696,6 +7771,34 @@
       "keywords": [
         "Flying"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "34da5809bd4ba3aa70e209791f306635dbcff99bbad4b23b2371b169818d77fe": {
+      "oracleId": "24e39d26-6a2b-461e-b194-bda575bcf898",
+      "scryfallId": "11681eae-f5bd-4e78-a980-5ab58db0d9f3",
+      "name": "Legion Loyalty",
+      "manaCost": "{6}{W}{W}",
+      "cmc": 8,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Creatures you control have myriad. (Whenever a creature with myriad attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -18831,6 +18934,32 @@
         "defense": null
       }
     },
+    "9242dd79c39a5bb0ee63dcc71d6a769b22b914b972b5c61025dc61d12496e2d9": {
+      "oracleId": "79301ae1-8c9c-4723-be21-dc27e1646f35",
+      "scryfallId": "29b0027d-c232-4cdd-89c4-75947687aa71",
+      "name": "Skyline Cascade",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "This land enters tapped.\nWhen this land enters, target creature an opponent controls doesn't untap during its controller's next untap step.\n{T}: Add {U}.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "92ab227dd89d69ae9d3d94f70245c3c2db6cee90216cb6a39c10fdda47324338": {
       "oracleId": "8f2c8498-5b10-4ec7-8678-598c90987556",
       "scryfallId": "01ea8333-38a8-4b7b-9f03-c5534df28353",
@@ -22396,6 +22525,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "aec95c4865c4bbd4a2677e0d83f58115ba6b88a9297b5b5e8d92a072f5d040a0": {
+      "oracleId": "09038989-3c1f-4426-a150-e0a9374f34c3",
+      "scryfallId": "79611fce-ff17-4de6-8f54-8f3faced9322",
+      "name": "Corporeal Projection",
+      "manaCost": "{U}{R}",
+      "cmc": 2,
+      "colors": [
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target creature you control gains myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nOverload {3}{U}{U}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Overload"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "af2957876fc1d3287eaf3740e9ebd11d65924f1b62859fb62ceafb570f68d339": {
       "oracleId": "4c6a0c30-b547-4eff-8ff4-0ca25803c076",
       "scryfallId": "c1e0f201-42cb-46a1-901a-65bb4fc18f6c",
@@ -23798,6 +23959,37 @@
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
+    },
+    "b989c88a5b79c7ceea749bb679669a06b0022885fb2246d1a0586ab01b2a4d9d": {
+      "oracleId": "5f0d3be8-e63e-4ade-ae58-6b0c14f2ce6d",
+      "scryfallId": "ca17acea-f079-4e53-8176-a2f5c5c408a1",
+      "name": "Snow-Covered Forest",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Basic Snow Land — Forest",
+      "supertypes": [
+        "Basic",
+        "Snow"
+      ],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Forest"
+      ],
+      "oracleText": "({T}: Add {G}.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": true
     },
     "b9d0e2f1dca41d03d328c442ac4f640378a0fb496fa2fda7dbcb368ee7544fb1": {
       "oracleId": "9d6a9a37-a245-4503-baeb-9488553798ab",
@@ -26144,6 +26336,42 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "ca12f2b822d935f2a7c4ae0713b54946a3c248a3a4be9b11d0512b74467f138b": {
+      "oracleId": "9d341ed4-4f9b-40df-9bd9-3bfeaf0fe595",
+      "scryfallId": "1eddb834-ea01-44e2-afca-bd9a4ebbdb94",
+      "name": "Abominable Treefolk",
+      "manaCost": "{2}{G}{U}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Snow Creature — Treefolk",
+      "supertypes": [
+        "Snow"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Treefolk"
+      ],
+      "oracleText": "Trample\nAbominable Treefolk's power and toughness are each equal to the number of snow permanents you control.\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+      "power": "*",
+      "toughness": "*",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "caa828b6f32adc5fd8882f6eac989c02e9a14c5b7d69d5e5946abe279ba88ac2": {
       "oracleId": "8d24c12a-a300-4199-b2a9-3d5ead8df617",
       "scryfallId": "4dde86d6-34a0-4b3b-a46a-d9941501d08c",
@@ -27594,6 +27822,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d5f25b5b2ed081c24b1c2263b4cfec7ec02e463e912500e122aa508c5d8c3997": {
+      "oracleId": "8134f3fd-197a-4b44-a370-311cc955dea3",
+      "scryfallId": "57695a9b-8f72-4ccc-a946-5d5037b09b8f",
+      "name": "Ainok Wayfarer",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Dog Scout",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dog",
+        "Scout"
+      ],
+      "oracleText": "When this creature enters, mill three cards. You may put a land card from among them into your hand. If you don't, put a +1/+1 counter on this creature. (To mill three cards, put the top three cards of your library into your graveyard.)",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mill"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

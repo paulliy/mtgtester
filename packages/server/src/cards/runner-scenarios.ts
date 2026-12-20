@@ -74,6 +74,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'abominable-treefolk.json',
+    file: scenarioFile(
+      'abominable-treefolk.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/abominable-treefolk.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'abraded-bluffs.json',
     file: scenarioFile(
       'abraded-bluffs.json',
@@ -203,6 +216,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/agent-of-erebos.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'ainok-wayfarer.json',
+    file: scenarioFile(
+      'ainok-wayfarer.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/ainok-wayfarer.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1485,6 +1508,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'duke-ulder-ravengard.json',
+    file: scenarioFile(
+      'duke-ulder-ravengard.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/duke-ulder-ravengard.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dwarven-grunt.json',
     file: scenarioFile(
       'dwarven-grunt.json',
@@ -2645,6 +2681,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'languish.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/languish.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'legion-loyalty.json',
+    file: scenarioFile(
+      'legion-loyalty.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/legion-loyalty.json', import.meta.url),
         'utf8',
       ),
     ),

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "card": "Abominable Treefolk",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abominable-treefolk-target-stays-tapped",
+      "title": "Abominable Treefolk: the tapped creature doesn't untap during its controller's next untap step",
+      "clauses": [3],
+      "instructions": [
+        "Cast Abominable Treefolk with four snow lands; its trigger taps P2's Scenario Bear.",
+        "Pass to P2's turn."
+      ],
+      "expectedOutcome": "After P2's untap step Scenario Bear is still tapped, while P2's tapped Scenario Ogre untapped normally.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Island",
+            "Snow-Covered Island"
+          ],
+          "hand": ["Abominable Treefolk"]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Abominable Treefolk/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Abominable Treefolk",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P2"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": false,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abominable-treefolk-only-next-untap-step",
+      "title": "Abominable Treefolk: the creature untaps in its controller's following untap step",
+      "clauses": [3],
+      "instructions": [
+        "Cast Abominable Treefolk; its trigger taps P2's Scenario Bear.",
+        "Pass around the table to P2's second turn."
+      ],
+      "expectedOutcome": "The restriction covered only P2's next untap step, so Scenario Bear untaps in the one after.",
+      "continue": {
+        "throughPrecombatMains": 5
+      },
+      "end": {
+        "turn": 9
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Island",
+            "Snow-Covered Island"
+          ],
+          "hand": ["Abominable Treefolk"]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Abominable Treefolk/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Abominable Treefolk",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

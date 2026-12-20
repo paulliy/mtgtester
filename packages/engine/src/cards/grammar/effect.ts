@@ -121,6 +121,7 @@ const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
   'gainControlTarget',
   'untapTarget',
   'tapTarget',
+  'skipNextUntapTarget',
   'putCounters',
   'pumpUntilEot',
   'grantKeywordUntilEot',
@@ -182,6 +183,42 @@ function parseGrantedKeywordList(text: string): KeywordAbility[] | null {
     .filter((word) => word.length > 0);
   if (words.length === 0 || !words.every((word) => KEYWORD_SET.has(word))) return null;
   return words as KeywordAbility[];
+}
+
+/**
+ * Myriad (CR 702.116a) as an ability: "Whenever this creature attacks, for each opponent other
+ * than defending player, you may create a token that's a copy of this creature that's tapped and
+ * attacking that player or a planeswalker they control. Exile the tokens at end of combat." Each
+ * instance triggers separately (CR 702.116b).
+ */
+export function myriadAbility(): Ability {
+  return {
+    kind: 'triggered',
+    trigger: { when: 'attacks', subject: { kind: 'self' } },
+    optional: false,
+    targets: [],
+    effects: [{ op: 'createTokenCopyOf', ref: 'source', count: constant(1), myriad: true }],
+    description: 'Myriad',
+  };
+}
+
+/**
+ * A granted keyword list that may name myriad ("haste and myriad"): the other keywords, and how
+ * many myriad instances it grants. Null when no myriad is named or the rest isn't a plain list.
+ */
+export function splitMyriadGrant(
+  text: string,
+): { keywords: KeywordAbility[]; myriad: number } | null {
+  const words = text
+    .split(/,\s*(?:and\s+)?|\s+and\s+/)
+    .map((word) => word.trim())
+    .filter((word) => word.length > 0);
+  const myriad = words.filter((word) => word === 'myriad').length;
+  if (myriad === 0) return null;
+  const rest = words.filter((word) => word !== 'myriad');
+  if (rest.length === 0) return { keywords: [], myriad };
+  const keywords = parseGrantedKeywordList(rest.join(', '));
+  return keywords === null ? null : { keywords, myriad };
 }
 
 /** Split a line into sentences, dropping the terminal period of each. */
@@ -1042,23 +1079,39 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
   // Gravestone's kin) and "Mill five cards, then return a creature card milled this way to your
   // hand" (Zoological Study): the pick reads only the cards this mill put into the graveyard.
   {
+    // "… If you don't, put a +1/+1 counter on this creature." (Ainok Wayfarer, Blanchwood
+    // Prowler): a self counter when no card went to the hand.
+    const elseSelf = normalized.match(
+      /^(.+?)\. if you don't, put (a|an|one|two|three) \+1\/\+1 counters? on (?:this creature|~)$/,
+    );
+    const otherwiseCount = elseSelf === null ? null : parseAmount(elseSelf[2] as string);
+    const pickText = elseSelf === null ? normalized : (elseSelf[1] as string);
     const millPick =
-      normalized.match(
-        /^mill (\w+) cards\. (you may )?put (?:a|an) (.+?) from among them into your hand$/,
+      pickText.match(
+        /^mill (\w+) cards\. (you may )?put (?:a|an) (.+?) from among (?:them|the cards milled this way) into your hand$/,
       ) ??
-      normalized.match(
+      pickText.match(
         /^mill (\w+) cards, then (you may )?return (?:a|an) (.+?) milled this way to your hand$/,
       );
     if (millPick !== null) {
       const count = parseAmount(millPick[1] as string);
       const filter = parseSearchFilter(millPick[3] as string, card);
       if (count === null || filter === null) return null;
+      if (elseSelf !== null && (otherwiseCount === null || !card.types.includes('Creature')))
+        return null;
       return [
         {
           op: 'millThenReturnMilledCard',
           count,
           filter,
           ...(millPick[2] !== undefined ? { optional: true as const } : {}),
+          ...(otherwiseCount !== null
+            ? {
+                otherwise: [
+                  { op: 'putCounters', target: 'source', counter: '+1/+1', count: otherwiseCount },
+                ],
+              }
+            : {}),
         },
       ];
     }
@@ -2441,6 +2494,16 @@ function parseEffectSentenceUntraced(
     const target = opts.lastTarget;
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
       return [{ op: 'untapTarget', target }];
+    // "Tap target creature an opponent controls. That creature doesn't untap during its
+    // controller's next untap step." (Abominable Treefolk). In a trigger, "that creature" could
+    // name the trigger's own object, so only "it" is read there.
+    if (
+      (opts.triggerObject === true
+        ? /^it doesn't untap during its controller's next untap step$/
+        : /^(?:it|that creature|that permanent) doesn't untap during its controller's next untap step$/
+      ).test(s)
+    )
+      return [{ op: 'skipNextUntapTarget', target }];
     // "Tap target creature. Put twice X stun counters on it." style follow-ups: the counters go on
     // that same object, never on a fresh target.
     {
@@ -2466,9 +2529,14 @@ function parseEffectSentenceUntraced(
       if (m[1] !== undefined && m[1] !== '')
         out.push({ op: 'pumpUntilEot', target, power: Number(m[1]), toughness: Number(m[2]) });
       if (m[3] !== undefined) {
-        const keywords = parseGrantedKeywordList(m[3]);
+        // "Untap it. It gains haste and myriad until end of turn." (Firbolg Flutist): myriad is a
+        // triggered ability granted to that object.
+        const myriad = parseGrantedKeywordList(m[3]) === null ? splitMyriadGrant(m[3]) : null;
+        const keywords = myriad?.keywords ?? parseGrantedKeywordList(m[3]);
         if (keywords === null) return null;
         for (const keyword of keywords) out.push({ op: 'grantKeywordUntilEot', target, keyword });
+        for (let i = 0; i < (myriad?.myriad ?? 0); i++)
+          out.push({ op: 'grantAbilityUntilEot', target, ability: myriadAbility() });
       }
       if (out.length > 0) return out;
     }
@@ -5844,6 +5912,35 @@ function parseBatch4Forms(
       const target = alloc(clause.kind, clause.filter, clause.controller);
       return listed.keywords.map((keyword) => ({ op: 'grantKeywordUntilEot', target, keyword }));
     }
+    // "another target creature you control gains haste and myriad until end of turn" (Duke Ulder
+    // Ravengard): myriad is a triggered ability, granted to that object until end of turn.
+    const myriad = m === null ? null : splitMyriadGrant(m[3] as string);
+    if (
+      m !== null &&
+      clause !== null &&
+      myriad !== null &&
+      (clause.kind === 'creature' || (clause.kind === 'permanent' && namesSubtype(clause.filter)))
+    ) {
+      const target = alloc(clause.kind, clause.filter, clause.controller);
+      const out: Effect[] = myriad.keywords.map((keyword) => ({
+        op: 'grantKeywordUntilEot',
+        target,
+        keyword,
+      }));
+      for (let i = 0; i < myriad.myriad; i++)
+        out.push({ op: 'grantAbilityUntilEot', target, ability: myriadAbility() });
+      return out;
+    }
+  }
+  // "When this land enters, target creature an opponent controls doesn't untap during its
+  // controller's next untap step." (Skyline Cascade)
+  {
+    const m = s.match(/^target (.+?) doesn't untap during its controller's next untap step$/);
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent'))
+      return [
+        { op: 'skipNextUntapTarget', target: alloc(clause.kind, clause.filter, clause.controller) },
+      ];
   }
   // "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this
   // enchantment." (Pestilence): the source itself, only while its controller still controls it

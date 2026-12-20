@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Ainok Wayfarer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ainok-wayfarer-takes-land",
+      "title": "Ainok Wayfarer: put a milled land card into your hand",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ainok Wayfarer. It mills Island, Scenario Bear, Scenario Bear; put Island into P1's hand."
+      ],
+      "expectedOutcome": "Island is in P1's hand and Ainok Wayfarer stays 1/1 with no counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Ainok Wayfarer"],
+          "libraryTop": ["Island", "Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ainok Wayfarer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Ainok Wayfarer",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ainok-wayfarer-declines-counter",
+      "title": "Ainok Wayfarer: if you don't, it gets a +1/+1 counter",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ainok Wayfarer. It mills Island, Scenario Bear, Scenario Bear; decline to put Island into P1's hand."
+      ],
+      "expectedOutcome": "Island stays in the graveyard and Ainok Wayfarer gets a +1/+1 counter (2/2).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Ainok Wayfarer"],
+          "libraryTop": ["Island", "Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ainok Wayfarer/"
+        },
+        {
+          "player": "P1",
+          "choose": "Don't put a card into your hand"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Ainok Wayfarer",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
