@@ -182,6 +182,12 @@ function untapStep(ctx: GameContext): void {
     if (perm.controllerId !== ap.id) continue;
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
     perm.summoningSick = false;
+    // "Doesn't untap during its controller's next untap step": this is that step, even if the
+    // permanent is already untapped, so the effect is used up either way.
+    if (perm.skipsNextUntap === true) {
+      delete perm.skipsNextUntap;
+      continue;
+    }
     // Mana Vault's restriction is a static ability: a permanent that has lost its abilities
     // (Song of the Dryads) untaps normally (CR 613.1f).
     if (

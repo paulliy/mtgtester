@@ -29470,6 +29470,111 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "792b9752-2d46-48ca-abdd-408a787612da": {
+      "name": "Duke Ulder Ravengard",
+      "oracleSha256": "2588cb15bed0066e8a0c6c76418f86fa642959555e17623dc506eca7ba1d07e5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, another target creature you control gains haste and myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+          "implementation": [
+            "interpreter: beginning of combat on your turn; another target creature you control gains haste (grantKeywordUntilEot) and myriad (grantAbilityUntilEot of the myriad attack trigger, CR 702.116a)"
+          ],
+          "engineTestIds": [
+            "cards/duke-ulder-ravengard.test.ts::duke-ulder-ravengard-grants-myriad",
+            "cards/duke-ulder-ravengard.test.ts::duke-ulder-ravengard-other-creatures-no-myriad",
+            "batch47.test.ts::duke-ulder-ravengard-myriad-grants"
+          ],
+          "viewerScenarioIds": [
+            "duke-ulder-ravengard-grants-myriad",
+            "duke-ulder-ravengard-other-creatures-no-myriad"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "24e39d26-6a2b-461e-b194-bda575bcf898": {
+      "name": "Legion Loyalty",
+      "oracleSha256": "34da5809bd4ba3aa70e209791f306635dbcff99bbad4b23b2371b169818d77fe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control have myriad. (Whenever a creature with myriad attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+          "implementation": [
+            "interpreter: layer 6 static granting the myriad attack trigger (CR 702.116a) to creatures you control"
+          ],
+          "engineTestIds": [
+            "cards/legion-loyalty.test.ts::legion-loyalty-creatures-have-myriad",
+            "cards/legion-loyalty.test.ts::legion-loyalty-opponents-creatures-lack-myriad",
+            "batch47.test.ts::duke-ulder-ravengard-myriad-grants"
+          ],
+          "viewerScenarioIds": [
+            "legion-loyalty-creatures-have-myriad",
+            "legion-loyalty-opponents-creatures-lack-myriad"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9d341ed4-4f9b-40df-9bd9-3bfeaf0fe595": {
+      "name": "Abominable Treefolk",
+      "oracleSha256": "ca12f2b822d935f2a7c4ae0713b54946a3c248a3a4be9b11d0512b74467f138b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: Trample keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Abominable Treefolk's power and toughness are each equal to the number of snow permanents you control.",
+          "implementation": [
+            "interpreter: characteristic-defining power and toughness equal to snow permanents you control (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+          "implementation": [
+            "interpreter: enters trigger taps target creature an opponent controls, then skipNextUntapTarget on it: its controller's next untap step skips it (Permanent.skipsNextUntap)"
+          ],
+          "engineTestIds": [
+            "cards/abominable-treefolk.test.ts::abominable-treefolk-target-stays-tapped",
+            "cards/abominable-treefolk.test.ts::abominable-treefolk-only-next-untap-step",
+            "batch47.test.ts::abominable-treefolk-trigger-object-refused",
+            "batch47.test.ts::skyline-cascade-used-up-when-untapped"
+          ],
+          "viewerScenarioIds": [
+            "abominable-treefolk-target-stays-tapped",
+            "abominable-treefolk-only-next-untap-step"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8134f3fd-197a-4b44-a370-311cc955dea3": {
+      "name": "Ainok Wayfarer",
+      "oracleSha256": "d5f25b5b2ed081c24b1c2263b4cfec7ec02e463e912500e122aa508c5d8c3997",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, mill three cards. You may put a land card from among them into your hand. If you don't, put a +1/+1 counter on this creature. (To mill three cards, put the top three cards of your library into your graveyard.)",
+          "implementation": [
+            "interpreter: enters trigger millThenReturnMilledCard (3, land, optional) with otherwise: a +1/+1 counter on this creature when no card went to the hand"
+          ],
+          "engineTestIds": [
+            "cards/ainok-wayfarer.test.ts::ainok-wayfarer-takes-land",
+            "cards/ainok-wayfarer.test.ts::ainok-wayfarer-declines-counter",
+            "batch47.test.ts::ainok-wayfarer-no-land-counter",
+            "batch47.test.ts::ainok-wayfarer-noncreature-refused"
+          ],
+          "viewerScenarioIds": ["ainok-wayfarer-takes-land", "ainok-wayfarer-declines-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

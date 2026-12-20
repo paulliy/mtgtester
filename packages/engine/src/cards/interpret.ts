@@ -76,6 +76,8 @@ import {
   parseModalSpellBlock,
   parseTokenFace,
   parseTriggerLine,
+  myriadAbility,
+  splitMyriadGrant,
   splitSentences,
 } from './grammar/effect';
 import { parseForEachCount } from './grammar/amount-forms';
@@ -2242,6 +2244,19 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         });
       }
       const keywordText = m[4] ?? m[5];
+      // "Creatures you control have myriad" (Legion Loyalty), "Equipped creature has myriad"
+      // (Blade of Selves): myriad is a triggered ability (CR 702.116a), granted in layer 6.
+      const myriad =
+        keywordText === undefined || parseKeywordLine(keywordText) !== null
+          ? null
+          : splitMyriadGrant(keywordText);
+      if (myriad !== null) {
+        for (const keyword of myriad.keywords)
+          out.push({ affects, op: { layer: 6, addKeyword: keyword } });
+        for (let i = 0; i < myriad.myriad; i++)
+          out.push({ affects, op: { layer: 6, addTrigger: myriadAbility() } });
+        return out;
+      }
       if (keywordText !== undefined) {
         const parsed = parseKeywordLine(keywordText);
         if (parsed === null) return null;
@@ -4956,15 +4971,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           if (others.protectionFrom !== undefined)
             protectionFrom = [...(protectionFrom ?? []), ...others.protectionFrom];
         }
-        for (let i = 0; i < instances; i++)
-          triggers.push({
-            kind: 'triggered',
-            trigger: { when: 'attacks', subject: { kind: 'self' } },
-            optional: false,
-            targets: [],
-            effects: [{ op: 'createTokenCopyOf', ref: 'source', count: constant(1), myriad: true }],
-            description: 'Myriad',
-          });
+        for (let i = 0; i < instances; i++) triggers.push(myriadAbility());
         continue;
       }
     }
