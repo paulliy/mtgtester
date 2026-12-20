@@ -3415,6 +3415,33 @@ function parseEffectSentenceUntraced(
     }
   } // "target creature gets +3/+3 until end of turn"
   // "~ gets +1/+0 until end of turn" (firebreathing)
+  // "target Wolf or Werewolf you control gets +2/+2 until end of turn" / "target Elf you control
+  // gets +1/+1": a creature-type target noun. Creature types appear only on creatures (and
+  // kindred cards, which a pump can't affect as creatures), so the slot is a creature slot
+  // narrowed by the subtype.
+  {
+    const m = s.match(
+      /^target ([a-z]+(?: or [a-z]+)?(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
+    );
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    const filter = clause?.filter;
+    const isTribe = (selector: Selector | undefined): boolean =>
+      selector !== undefined &&
+      (selector.kind === 'subtype' ||
+        (selector.kind === 'anyOf' && selector.of.every((part) => part.kind === 'subtype')));
+    if (m !== null && clause !== null && clause.kind === 'permanent' && isTribe(filter)) {
+      const target = alloc('creature', filter, clause.controller);
+      const effects: Effect[] = [
+        { op: 'pumpUntilEot', target, power: Number(m[2]), toughness: Number(m[3]) },
+      ];
+      if (m[4] !== undefined) {
+        const keywords = pumpKeywords(m[4]);
+        if (keywords === null) return null;
+        for (const keyword of keywords) effects.push({ op: 'grantKeywordUntilEot', target, keyword });
+      }
+      return effects;
+    }
+  }
   // "target creature gets +2/+2 and gains flying until end of turn"
   {
     // Also "another target artifact creature you control gets +2/+2 and gains menace until end

@@ -5,6 +5,7 @@
  * target slot) or null, and null leaves the card unmodeled.
  */
 
+import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import type { Color, OracleCard } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../ability';
 import {
@@ -1166,6 +1167,22 @@ function parseTargetQualifier(word: string): Selector | null {
 const NO_CARD = { subtypes: [] } as unknown as OracleCard;
 
 function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Selector } | null {
+  // "target Wolf or Werewolf you control" (Kessig Wolfrider's kin): a permanent with either
+  // creature subtype. Both words must be creature types, not card types.
+  {
+    const pair = text.match(/^([a-z]+) or ([a-z]+)$/);
+    if (pair !== null) {
+      const words = [pair[1] as string, pair[2] as string];
+      if (words.every((word) => CARD_TYPE_SINGULARS[word] === undefined)) {
+        const subtypes = words.map((word) => resolveSubtype(titleCase(word), NO_CARD));
+        if (subtypes.every((subtype) => subtype !== null && CREATURE_TYPE_BY_LOWER.has(subtype.toLowerCase())))
+          return {
+            kind: 'permanent',
+            filter: anyOf(...subtypes.map((subtype) => ofSubtype(subtype as string))),
+          };
+      }
+    }
+  }
   // "artifact, enchantment, or creature with flying" (Broken Wings): a trailing "with …" belongs
   // to the last alternative only, so an artifact without flying is still a legal target.
   {
