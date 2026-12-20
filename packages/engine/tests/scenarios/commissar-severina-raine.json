@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Commissar Severina Raine",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "commissar-severina-raine-drains-per-attacker",
+      "title": "Commissar Severina Raine: each opponent loses 1 life for each other attacker",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Commissar Severina Raine and Scenario Bear; P2 doesn't block."
+      ],
+      "expectedOutcome": "One other creature attacked, so P3 and P4 each lose 1 life (39).",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Commissar Severina Raine", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "commissar-severina-raine-alone-no-loss",
+      "title": "Commissar Severina Raine: attacking alone drains nothing",
+      "clauses": [1],
+      "instructions": ["Attack P2 with only Commissar Severina Raine; P2 doesn't block."],
+      "expectedOutcome": "There are no other attacking creatures, so X is 0 and P3 stays at 40.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Commissar Severina Raine"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

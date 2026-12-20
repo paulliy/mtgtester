@@ -63,6 +63,8 @@ export function triggerEventFamily(
     case 'losesLife':
     case 'drawsCard':
     case 'foretells':
+    case 'scries':
+    case 'surveils':
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
@@ -110,6 +112,8 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'losesLife':
     case 'drawsCard':
     case 'foretells':
+    case 'scries':
+    case 'surveils':
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
@@ -473,6 +477,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       head['when'] === 'playerDealtDamage'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
+            head['when'] === 'scries' ||
+            head['when'] === 'surveils' ||
             head['when'] === 'activatesAbility' ||
             head['when'] === 'commitsCrime' ||
             head['when'] === 'fullyUnlocksRoom'

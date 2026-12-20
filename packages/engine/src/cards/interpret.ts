@@ -221,7 +221,7 @@ function stripGenericAbilityLabel(line: string): string {
   // Capitalized words, with lowercase connectors allowed between them ("Lord of the Pyrrhian
   // Legions"), never first or last.
   const m = line.match(
-    /^([A-Z][A-Za-z0-9'’/-]*(?: (?:(?:of|the|and|to|in|for|on|a|an) )*[A-Z0-9][A-Za-z0-9'’/-]*){0,7})\s+[—–-]\s+(.+)$/,
+    /^([A-Z][A-Za-z0-9'’/-]*(?: (?:(?:of|the|and|to|in|for|on|a|an|from|with|at|by|into|over|or) )*[A-Z0-9][A-Za-z0-9'’/-]*){0,7})\s+[—–-]\s+(.+)$/,
   );
   if (m === null) return line;
   if (/^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/.test(m[1] as string)) return line;
@@ -5029,14 +5029,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         /^(?:~|this land) enters (?:the battlefield )?tapped with (\w+) ([a-z]+) counters? on it$/,
       );
       const n = m === null ? null : parseAmount(m[1] as string);
-      // Stun counters have a rule of their own (CR 122.1d) the engine does not implement.
-      if (
-        m !== null &&
-        n !== null &&
-        n > 0 &&
-        m[2] !== 'stun' &&
-        entersWithCounters[m[2] as string] === undefined
-      ) {
+      if (m !== null && n !== null && n > 0 && entersWithCounters[m[2] as string] === undefined) {
         entersTapped = true;
         entersWithCounters[m[2] as string] = n;
         continue;

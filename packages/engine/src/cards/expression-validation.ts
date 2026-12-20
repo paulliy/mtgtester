@@ -722,6 +722,7 @@ const effectExpressions = {
   exileEachChosen: {},
   destroyEachChosen: {},
   tapAndGoadEachChosen: {},
+  tapEachChosen: {},
   blinkEachChosen: {},
   regainControlOfOwnCreatures: {},
   exileTargetGraveyardAndBuffIfCreature: {},

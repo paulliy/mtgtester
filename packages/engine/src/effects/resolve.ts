@@ -51,6 +51,7 @@ import {
   creatureTypeChoicesFor,
   newObjectId,
   stackAbilitySnapshot,
+  untapPermanent,
 } from '../state/objects';
 import {
   findObjectByCardId,
@@ -3512,7 +3513,7 @@ function* executeAbilityEffects(
           };
           if (outcome.index === 0) break;
           const [permanent] = available.splice(outcome.index - 1, 1);
-          if (permanent !== undefined) permanent.tapped = false;
+          if (permanent !== undefined) untapPermanent(ctx, permanent);
         }
         break;
       }
@@ -3539,6 +3540,14 @@ function* executeAbilityEffects(
           const permanent = findPermanent(ctx, chosen.id);
           if (permanent === undefined) continue;
           yield* destroyPermanent(ctx, source, permanent, false);
+        }
+        break;
+      }
+      case 'tapEachChosen': {
+        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
+          if (permanent.tapped) continue;
+          permanent.tapped = true;
+          queueTriggersForObject(ctx, 'becomesTapped', permanent);
         }
         break;
       }
@@ -3830,7 +3839,7 @@ function* executeAbilityEffects(
             perm.controllerId === attackingPlayerId &&
             !computeCharacteristics(ctx, perm).types.includes('Land')
           ) {
-            perm.tapped = false;
+            untapPermanent(ctx, perm);
           }
         }
         break;
@@ -3843,7 +3852,7 @@ function* executeAbilityEffects(
             perm.controllerId === targetPlayerId &&
             computeCharacteristics(ctx, perm).types.includes('Creature')
           ) {
-            perm.tapped = false;
+            untapPermanent(ctx, perm);
           }
         }
         break;
@@ -3893,7 +3902,7 @@ function* executeAbilityEffects(
               computeCharacteristics(ctx, perm).types.includes('Creature'),
           );
         const toUntap = creatures();
-        for (const perm of toUntap) perm.tapped = false;
+        for (const perm of toUntap) untapPermanent(ctx, perm);
         emit(ctx, 'untap', {
           source: source.name,
           objects: toUntap.map((perm) => ({
@@ -7779,7 +7788,7 @@ function* executeAbilityEffects(
         );
         shuffleLibrary(ctx, controller);
         if (amountOf({ kind: 'optionalCostCount', mechanic: 'kicker' }) > 0) {
-          for (const permanent of found) permanent.tapped = false;
+          for (const permanent of found) untapPermanent(ctx, permanent);
           if (found.length > 0) {
             ctx.state.effects.push({
               id: `eff-${ctx.state.nextObjectNum++}`,
@@ -8631,7 +8640,7 @@ function* executeAbilityEffects(
       }
       case 'untapEach':
         for (const perm of affectedBy(ctx, source, effect.selector)) {
-          perm.tapped = false;
+          untapPermanent(ctx, perm);
         }
         break;
       case 'reanimateEnchantedCardAndAttach': {
@@ -8695,7 +8704,7 @@ function* executeAbilityEffects(
         for (const perm of ctx.state.battlefield) {
           if (perm.controllerId !== attacker) continue;
           if (computeCharacteristics(ctx, perm).types.includes('Land')) continue;
-          perm.tapped = false;
+          untapPermanent(ctx, perm);
         }
         break;
       }
@@ -8711,7 +8720,7 @@ function* executeAbilityEffects(
           );
         for (const cardId of bound) {
           const permanent = ctx.state.battlefield.find((candidate) => candidate.cardId === cardId);
-          if (permanent !== undefined) permanent.tapped = false;
+          if (permanent !== undefined) untapPermanent(ctx, permanent);
         }
         break;
       }
@@ -8734,7 +8743,7 @@ function* executeAbilityEffects(
             });
         }
         if (effect.untap === true) {
-          for (const perm of affected) perm.tapped = false;
+          for (const perm of affected) untapPermanent(ctx, perm);
           emit(ctx, 'untap', {
             source: source.name,
             objects: affected.map((perm) => ({
@@ -9271,7 +9280,7 @@ function* executeAbilityEffects(
         const removed = ctx.state.battlefield.filter((perm) => perm.attacking !== null);
         for (const perm of removed) {
           removeFromCombat(ctx, perm);
-          if (effect.untap === true) perm.tapped = false;
+          if (effect.untap === true) untapPermanent(ctx, perm);
         }
         emit(ctx, 'removedFromCombat', { source: source.name, count: removed.length });
         if (effect.thenCombat === undefined) break;
@@ -9812,7 +9821,7 @@ function* executeAbilityEffects(
         );
         if (permanent === undefined || player === undefined) break;
         changeController(ctx, permanent, player.id);
-        permanent.tapped = false;
+        untapPermanent(ctx, permanent);
         yield* addCounters(ctx, { ...source, controllerId: player.id }, permanent, '+1/+1', 1);
         ctx.state.effects.push({
           id: `eff-${ctx.state.nextObjectNum++}`,
@@ -11519,7 +11528,7 @@ function* executeAbilityEffects(
         const t = ref(effect.target);
         if (t === null) break;
         const perm = findPermanent(ctx, t);
-        if (perm) perm.tapped = false;
+        if (perm) untapPermanent(ctx, perm);
         break;
       }
       case 'overloadBounceAllNonlandOpponents': {
@@ -13169,9 +13178,11 @@ function* scry(
     { player: player.id, looked: looked.length, bottomed: bottom.length },
     player.id,
   );
+  // CR 701.22b: only scry 0 is no event; a short library still scries.
+  if (count > 0) queuePlayerTriggersForEvent(ctx, 'scries', player.id);
 }
 
-/** Surveil N (CR 701.47): keep cards on top or put them into the graveyard. */
+/** Surveil N (CR 701.25): keep cards on top or put them into the graveyard. */
 function* surveil(
   ctx: GameContext,
   source: EffectSource,
@@ -13215,6 +13226,8 @@ function* surveil(
   }
   player.library.unshift(...(yield* orderForLibrary(ctx, source, player, keep, 'top')));
   emit(ctx, 'surveil', { player: player.id, looked: looked.length }, player.id);
+  // CR 701.25c: only surveil 0 is no event; a short library still surveils.
+  if (count > 0) queuePlayerTriggersForEvent(ctx, 'surveils', player.id);
 }
 
 /** Proliferate (CR 701.27): each eligible permanent/player is independently optional. */

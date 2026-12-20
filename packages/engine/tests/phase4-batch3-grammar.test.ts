@@ -52,11 +52,13 @@ describe('Phase 4 batch 3', () => {
     ]);
   });
 
-  it('"enters tapped with N counters" refuses stun counters, which the engine does not model', () => {
+  it('"enters tapped with N counters" reads stun counters now that the engine models them (CR 122.1d)', () => {
     const def = interpretCard(
       creature('This creature enters tapped with six stun counters on it.', 'Creature — Beast'),
     );
-    expect(def.modeled).toBe(false);
+    expect(def.modeled).toBe(true);
+    expect(def.entersTapped).toBe(true);
+    expect(def.entersWithCounters).toEqual({ stun: 6 });
   });
 
   it('"a player has 13 or less life" ignores a player who has lost', () => {

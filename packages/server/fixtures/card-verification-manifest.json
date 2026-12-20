@@ -8765,19 +8765,16 @@
     "23cda76b-6e47-4922-a38d-93f7aae1eb00": {
       "name": "Dirgur Island Dragon // Skimming Strike",
       "oracleSha256": "9e682154b339327c917e7c35f867307e9bd92a9ca55394fadce81e2479b87ad6",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Tap up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)",
-          "implementation": [
-            "explicit unsupported spell clause: Skimming Strike: unrecognized rules text: \"Tap up to one target creature. Draw a card.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["omen face: tapEachChosen on a 0..1 creature slot, then draw a card"],
+          "engineTestIds": ["batch45.test.ts::batch45-tap-up-to-faces"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Skimming Strike: unrecognized rules text: \"Tap up to one target creature. Draw a card.\""
+      "gameplayAiScenarioIds": []
     },
     "27e17542-549b-4c05-8091-c10a245c916b": {
       "name": "Great Ugly-Looking Goblin // Clap! Snap!",
@@ -9846,19 +9843,18 @@
     "ea27c8bf-33c5-443f-b8b2-51235efc2491": {
       "name": "Ardenvale Tactician // Dizzying Swoop",
       "oracleSha256": "7237cbc8573c2438b73cf9f66ffec61e5e293680e778104f3cffa7e969563c8f",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Tap up to two target creatures. (Then exile this card. You may cast the creature later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Dizzying Swoop: unrecognized rules text: \"Tap up to two target creatures.\""
+            "adventure face: tapEachChosen on a 0..2 creature slot (choosing fewer is legal, CR 115.1d)"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch45.test.ts::batch45-tap-up-to-faces"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Dizzying Swoop: unrecognized rules text: \"Tap up to two target creatures.\""
+      "gameplayAiScenarioIds": []
     },
     "f6771d32-395e-4832-b33d-cbc12dff1516": {
       "name": "Thranduil, Sindarin Liege // Silvan Rally",
@@ -29260,6 +29256,105 @@
           "oracleText": "Whenever an opponent casts their second spell each turn, create a 2/2 green Wolf creature token.",
           "implementation": [
             "interpreter: an opponent casts their second spell each turn; creates a 2/2 green Wolf token (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8bf90bb0-f9c1-49c8-905e-32747e921e92": {
+      "name": "Freeze in Place",
+      "oracleSha256": "3c22348c673916bbf7bef56888c0967e825a2eca5b659940ea895f741b998575",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tap target creature an opponent controls and put three stun counters on it. Scry 2. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": [
+            "interpreter: tapTarget then putCounters stun ×3 on the same target creature an opponent controls; scry 2. Stun counters (CR 122.1d): every untap goes through untapPermanent, which removes one stun counter instead of untapping"
+          ],
+          "engineTestIds": [
+            "cards/freeze-in-place.test.ts::freeze-in-place-stuns-through-untap",
+            "cards/freeze-in-place.test.ts::freeze-in-place-own-creature-not-a-target"
+          ],
+          "viewerScenarioIds": [
+            "freeze-in-place-stuns-through-untap",
+            "freeze-in-place-own-creature-not-a-target"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a272f15d-caa2-40e9-894f-19638bd5f375": {
+      "name": "Plunge into Winter",
+      "oracleSha256": "c8a698b6292c9cddf3957c1b88ba24d1d88dc8197279e4efaa71b3bb8c3098af",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tap up to one target creature. Scry 1, then draw a card.",
+          "implementation": [
+            "interpreter: tapEachChosen on a 0..1 creature slot (choosing none is legal, CR 115.1d); scry 1, then draw a card"
+          ],
+          "engineTestIds": [
+            "cards/plunge-into-winter.test.ts::plunge-into-winter-taps-and-draws",
+            "cards/plunge-into-winter.test.ts::plunge-into-winter-no-target"
+          ],
+          "viewerScenarioIds": ["plunge-into-winter-taps-and-draws", "plunge-into-winter-no-target"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5ffbbce1-fe38-40dc-a7c3-2055ae86c6c5": {
+      "name": "Arwen Undómiel",
+      "oracleSha256": "9a48a4e2892c7bebfffe6756556c9a0b3756b6226bbc7fc2bc3ab1b08b98f53f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you scry, put a +1/+1 counter on target creature.",
+          "implementation": [
+            "interpreter: player trigger scries (you); scry 0 is no event (CR 701.22b); puts a +1/+1 counter on target creature"
+          ],
+          "engineTestIds": [
+            "cards/arwen-undomiel.test.ts::arwen-undomiel-scry-counter",
+            "cards/arwen-undomiel.test.ts::arwen-undomiel-opponent-scry-no-trigger"
+          ],
+          "viewerScenarioIds": [
+            "arwen-undomiel-scry-counter",
+            "arwen-undomiel-opponent-scry-no-trigger"
+          ]
+        },
+        {
+          "oracleText": "{4}{G}{U}: Scry 2.",
+          "implementation": ["interpreter: activated {4}{G}{U}: scry 2 (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c00074ec-5b31-44d3-b69b-e2bf6f6a2477": {
+      "name": "Commissar Severina Raine",
+      "oracleSha256": "9200ae6af242ab73ae0e623ff9b94302f168dd1b4719c05f7d6ba950f7777933",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.",
+          "implementation": [
+            "interpreter: the \"Leading from the Front —\" label is flavor (CR 207.2c); attack trigger: each opponent loses X life, X = other attacking creatures"
+          ],
+          "engineTestIds": [
+            "cards/commissar-severina-raine.test.ts::commissar-severina-raine-drains-per-attacker",
+            "cards/commissar-severina-raine.test.ts::commissar-severina-raine-alone-no-loss"
+          ],
+          "viewerScenarioIds": [
+            "commissar-severina-raine-drains-per-attacker",
+            "commissar-severina-raine-alone-no-loss"
+          ]
+        },
+        {
+          "oracleText": "Summary Execution — {2}, Sacrifice another creature: You gain 2 life and draw a card.",
+          "implementation": [
+            "interpreter: activated {2}, sacrifice another creature: gain 2 life and draw a card (existing grammar)"
           ],
           "engineTestIds": [],
           "viewerScenarioIds": []
