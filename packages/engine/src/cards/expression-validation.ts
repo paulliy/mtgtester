@@ -563,6 +563,7 @@ const effectExpressions = {
   counterAndCreateTokenForController: { count: numberValue },
   sacrifice: {},
   sacrificeOneThen: { selector: selector },
+  discardOneThen: {},
   chooseCreatureTypeThen: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: { selector: selector },

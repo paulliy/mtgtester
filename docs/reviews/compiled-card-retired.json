@@ -233,6 +233,13 @@
       "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
     },
     {
+      "name": "Bitter Reunion",
+      "oracleId": "173e86f4-17f3-44f5-8073-78e7e2e12c4a",
+      "patchSha256": "8270bb63760a9461e7932f178c731a6ea7aef81b5784eb2204643eed752bd20e",
+      "batch": "chunk-003",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
+    },
+    {
       "name": "Black Sun's Zenith",
       "oracleId": "038c0165-32b6-4e81-8180-604b49905207",
       "patchSha256": "3f38c50f1c279d52173657bfa1be56ef987edd3191c970eb8c5de8e794587428",
@@ -975,6 +982,13 @@
       "reason": "interpreter reads it (coverage batch 27)"
     },
     {
+      "name": "Growing Ranks",
+      "oracleId": "bec6fb31-60a3-432f-ba36-aebf172f8b27",
+      "patchSha256": "68e8f04d3c6868bc3ab7c7f02a4eacfe5ef4cc48f93d705ae3de5f7be6ccea16",
+      "batch": "chunk-005",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
+    },
+    {
       "name": "Gutterbones",
       "oracleId": "76ae3779-c821-4cd3-8d0f-8c42d1206ce4",
       "patchSha256": "67cef0a153031b7acadba7ee51c70c1d796ca88cd8a8ca8f5d2eeecf562aabe0",
@@ -1290,6 +1304,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: created attacking tokens share one defender choice, limited to players already attacked; each token may attack any legal defender."
     },
     {
+      "name": "Life Finds a Way",
+      "oracleId": "fa4f22b2-7fe4-4f7f-8afd-32add76d740d",
+      "patchSha256": "6da8b4eed9f9d4d40a59143d75ea7bd3523cee06ed13512ad499e12787cdc91e",
+      "batch": "chunk-010",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
+    },
+    {
       "name": "Lightmine Field",
       "oracleId": "20490b29-4f08-48a2-bf54-2ba118e746ac",
       "patchSha256": "192bbf38bde15131eaa9c2964be6dd19afa760251616e6bbb1b8c1c5245ed69b",
@@ -1400,6 +1421,13 @@
       "patchSha256": "6e1a255b33f9cd6620b40ef6b2f70b8a14422ad161a82218cb7888e820512b9e",
       "batch": "chunk-010",
       "reason": "The interpreter now reads the line the patch claimed (bite damage / own-power damage grammar, PR batch 10)"
+    },
+    {
+      "name": "Melded Moxite",
+      "oracleId": "86e0e718-82b5-4c99-9837-1b4d8729a27e",
+      "patchSha256": "1069a0d3456e333bf773fd41a9f62f14aa24f6a7abae34023ade833091b2273b",
+      "batch": "chunk-011",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
     },
     {
       "name": "Merchant Scroll",
@@ -1521,6 +1549,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Muster the Departed",
+      "oracleId": "f0ba9cca-b946-465c-acae-0b465d7e1622",
+      "patchSha256": "6f588d21d310258680d87456d78515bbb4d03935dd8de2e7f273b9af4aac0b3e",
+      "batch": "chunk-007",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
+    },
+    {
       "name": "Myr Propagator",
       "oracleId": "d071e2fc-3be8-4168-afa9-ba34edad18b9",
       "patchSha256": "ef6e8a1aaafff40b4ac24b0f6a9116306f3c7e39be4f1e1364d23f0888a5e2ee",
@@ -1554,6 +1589,13 @@
       "patchSha256": "2912bb5b860a937dacbd069c901985b4091fb0c1964125f6dec77b02d1f69126",
       "batch": "chunk-013",
       "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Nesting Dovehawk",
+      "oracleId": "fe8fc442-ed17-40b2-8624-69f2eed3f9be",
+      "patchSha256": "c58c66f7e31cc0568af82581c1bbe3148a246d53cd4084ae83df674a5a802678",
+      "batch": "chunk-003",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
     },
     {
       "name": "Noosegraf Mob",
@@ -2086,6 +2128,13 @@
       "patchSha256": "20fd3a48c1f714ded661621e402d82e4203dffbc9caf0ccc6f5828d2ccdd6e44",
       "batch": "chunk-006",
       "reason": "interpreter now reads 'with power N or less' trigger subjects"
+    },
+    {
+      "name": "Song of the Worldsoul",
+      "oracleId": "fbb70f54-8c33-4de0-b05c-f0bff9ffa6ce",
+      "patchSha256": "85196fb5d46bf88abd00f7cdfae0c107294eed847726352d3006867f4e37e080",
+      "batch": "chunk-006",
+      "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
     },
     {
       "name": "Southern Air Temple",

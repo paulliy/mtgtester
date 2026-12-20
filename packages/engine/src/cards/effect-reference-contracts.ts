@@ -164,6 +164,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   millHalfLibraryTargetPlayer: { target: player },
   millAndChooseArtifact: {},
   millThenReturnMilledCard: {},
+  discardOneThen: {},
   dealDamageNonbasicLands: { target: player },
   sacrificeOneEachOpponent: {},
   sacrificeEachPlayer: {},

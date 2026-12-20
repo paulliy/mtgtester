@@ -1114,6 +1114,7 @@ const families = {
       millHalfLibraryTargetPlayer: true,
       millAndChooseArtifact: true,
       millThenReturnMilledCard: true,
+      discardOneThen: true,
       dealDamageNonbasicLands: true,
       sacrificeOneEachOpponent: true,
       sacrificeEachPlayer: true,

@@ -768,11 +768,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "033e04c59a631807516695538bc8a55bd40c70dcbd1e99eb3e7628fa30eab6c7",
-      "description": "Rootborn Defenses"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "3648b08f770de46b1a8e1d2fd712e595cfd03b9533242d3eca87d3c655d5a1da",
       "description": "Aura Mutation"
     },

@@ -5981,6 +5981,34 @@ function* executeAbilityEffects(
         );
         break;
       }
+      case 'discardOneThen': {
+        const chosen = yield* chooseCard(ctx, {
+          player: controller.id,
+          prompt: `${source.name}: discard a card`,
+          cards: [...controller.hand],
+          type: 'discard',
+          verb: 'Discard',
+          ...(effect.optional === true
+            ? { decline: { type: 'decline', description: "Don't discard", verb: 'Decline' } }
+            : {}),
+        });
+        const card =
+          chosen === null ? undefined : controller.hand.find((entry) => entry.id === chosen.id);
+        if (card === undefined) break;
+        yield* discardCard(ctx, card, controller.id, 'effect');
+        if (effect.then.length > 0)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
+        break;
+      }
       case 'sacrificeOneThen': {
         const candidates = affectedBy(ctx, source, effect.selector).filter(
           (permanent) => permanent.controllerId === controller.id,

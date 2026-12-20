@@ -1313,6 +1313,30 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
 }
 
 /**
+ * "You may discard a card. If you do, search your library for an enchantment card, reveal it, put
+ * it into your hand, then shuffle." (Pia, Aether Ascetic): the follow-up happens only if a card
+ * was discarded. A follow-up that reads the discarded card isn't bound here. The plain rummage
+ * ("… If you do, draw a card.") keeps its own op.
+ */
+export function parseDiscardIfYouDoBlock(
+  body: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+  opts: Parameters<typeof parseEffectSentence>[3],
+): Effect[] | null {
+  if (RUMMAGE_RE.test(body)) return null;
+  const m = body.match(/^(you may )?discard a card\. if you do, ([^.]+?)\.?$/);
+  if (m === null) return null;
+  const sentence = m[2] as string;
+  if (/\b(?:discarded|that card)\b/.test(sentence)) return null;
+  const parsed = parseEffectSentence(sentence, alloc, card, opts);
+  if (parsed === null) return null;
+  const then: Effect[] = [];
+  appendSentenceEffects(then, sentence, parsed);
+  return [{ op: 'discardOneThen', then, ...(m[1] !== undefined ? { optional: true as const } : {}) }];
+}
+
+/**
  * "You may sacrifice ~. If you do, create four 4/4 … tokens" (The Fantasticar): the rest happens
  * only if the source was actually sacrificed — not if it already left the battlefield.
  */
@@ -5305,6 +5329,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseDepartedSourceToLibraryBlock(body, heads) ??
         parseResolutionCountBlock(body, line, alloc, card, opts) ??
         parseSacrificeSelfIfYouDoBlock(body, alloc, card, opts) ??
+        parseDiscardIfYouDoBlock(body, alloc, card, opts) ??
         parseExileDepartedSelfIfYouDoBlock(body, alloc, card, opts, heads) ??
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
@@ -5387,9 +5412,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
  * as the ability resolves, and only a card actually discarded draws (CR 608.2c). The choice is
  * the op's own decline, so it is not also a "use this ability?" prompt.
  */
-const RUMMAGE_RE = /^you may discard a card\. if you do, draw a card\.?$/;
+const RUMMAGE_RE = /^you may discard a card\. if you do, draw (a card|two cards|three cards)\.?$/;
 function parseRummageBlock(body: string): Effect[] | null {
-  return RUMMAGE_RE.test(body) ? [{ op: 'mayDiscardThenDraw', count: 1 }] : null;
+  const m = body.match(RUMMAGE_RE);
+  if (m === null) return null;
+  // "… If you do, draw two cards." (Bitter Reunion): the same op, drawing that many.
+  return [{ op: 'mayDiscardThenDraw', count: m[1] === 'a card' ? 1 : m[1] === 'two cards' ? 2 : 3 }];
 }
 
 /** `parseEffectSentenceUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */
@@ -5679,6 +5707,8 @@ function parseBatch4Forms(
     !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
   )
     return [{ op: 'sacrifice', target: 'source' }];
+  // Populate (CR 701.36): copy a creature token you control, chosen on resolution.
+  if (s === 'populate') return [{ op: 'populate' }];
   // "At the beginning of your upkeep, sacrifice a creature other than this creature." (Demonic
   // Taskmaster): the controller sacrifices one permanent of theirs matching the noun, chosen on
   // resolution; with none, nothing happens.
