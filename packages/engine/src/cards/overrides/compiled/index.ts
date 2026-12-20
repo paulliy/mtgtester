@@ -38458,52 +38458,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '6042a806-6e6a-4f1d-9563-5932a17f32f9',
-    name: 'Commune with the Gods',
-    handledLines: [
-      'Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'lookAtTopN',
-            count: 5,
-            mayPut: {
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Enchantment',
-                  },
-                ],
-              },
-              destination: {
-                zone: 'hand',
-              },
-              reveal: true,
-            },
-            rest: 'graveyard',
-          },
-        ],
-        description:
-          'Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '233189283f5b9db4d81d9f4ec31ddbbf77dce6d8444462e5f6f2afc1aedfaa7f',
-    behaviorSha256: '29f46c0c073ed82aafe2ec13c3abe500c228cd2e6c0f9a38c079cd8c2d54414f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b891a683-2ebc-4e9c-b402-5dd9c1b42b69',
     name: 'Contested Cliffs',
     handledLines: [

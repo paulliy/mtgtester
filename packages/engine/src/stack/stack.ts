@@ -125,6 +125,15 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
   // fizzle check — an ability whose targets are all illegal is removed without anyone choosing
   // anything (CR 608.2b).
   if (top.kind === 'triggeredAbility' && top.ability?.optional === true) {
+    // "Do this only once each turn" (Ondu Spiritdancer): after a yes this turn, nothing to do.
+    const doOnceKey =
+      top.ability.doOnceEachTurn === true
+        ? `${top.sourceFacts?.objectId ?? top.sourceCardId}:doOnce:${top.ability.description ?? ''}`
+        : undefined;
+    if (doOnceKey !== undefined && s.onceEachTurnActionsTaken?.includes(doOnceKey) === true) {
+      emit(ctx, 'triggerSkippedNoChoice', { description: top.description }, top.controllerId);
+      return;
+    }
     // Nothing to choose from (Broodcaller Scourge with no card in hand at or under the damage):
     // don't ask a question whose every answer does nothing.
     if (
@@ -151,6 +160,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
       emit(ctx, 'triggerDeclined', { description: top.description }, top.controllerId);
       return;
     }
+    if (doOnceKey !== undefined) (s.onceEachTurnActionsTaken ??= []).push(doOnceKey);
   }
 
   if (top.kind === 'spell' && top.giftRecipientId !== undefined) {

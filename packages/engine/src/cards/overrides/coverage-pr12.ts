@@ -1,5 +1,5 @@
 /** PR12 authored cards reopened by the quality audit. Review status is in the manifest. */
-import { allOf, ofSubtype, ofSupertype, ofType } from '../selector';
+import { allOf, ofSubtype, ofSupertype } from '../selector';
 import { spell } from '../templates';
 import { constant } from '../value';
 import { defineSpellFace } from './index';
@@ -27,20 +27,6 @@ export function registerCoveragePr12Overrides(): void {
           },
           { op: 'shuffle' },
         ],
-      }),
-    },
-  );
-
-  // PR12.07: the Adventure face mills five, then returns a creature card milled this way. The
-  // card is exiled on an Adventure as the spell resolves, and the artifact may be cast from there.
-  defineSpellFace(
-    '6d4e7943-1fdf-4085-8af0-658badbd0cb8',
-    'Monster Manual // Zoological Study',
-    'Zoological Study',
-    ['Mill five cards, then return a creature card milled this way to your hand.'],
-    {
-      spellAbility: spell({
-        effects: [{ op: 'millThenReturnMilledCard', count: 5, filter: ofType('Creature') }],
       }),
     },
   );

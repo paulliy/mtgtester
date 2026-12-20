@@ -1027,6 +1027,29 @@ class VoteTargetRefused extends Error {}
  */
 export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] | null {
   const normalized = lower.replace(/\.$/, '');
+  // "Mill four cards. You may put a creature card from among them into your hand." (Eerie
+  // Gravestone's kin) and "Mill five cards, then return a creature card milled this way to your
+  // hand" (Zoological Study): the pick reads only the cards this mill put into the graveyard.
+  {
+    const millPick =
+      normalized.match(
+        /^mill (\w+) cards\. (you may )?put (?:a|an) (.+?) from among them into your hand$/,
+      ) ??
+      normalized.match(/^mill (\w+) cards, then (you may )?return (?:a|an) (.+?) milled this way to your hand$/);
+    if (millPick !== null) {
+      const count = parseAmount(millPick[1] as string);
+      const filter = parseSearchFilter(millPick[3] as string, card);
+      if (count === null || filter === null) return null;
+      return [
+        {
+          op: 'millThenReturnMilledCard',
+          count,
+          filter,
+          ...(millPick[2] !== undefined ? { optional: true as const } : {}),
+        },
+      ];
+    }
+  }
   // Will of the council (CR 701.38): "Starting with you, each player votes for time or
   // knowledge. If time gets more votes, …. If knowledge gets more votes or the vote is tied, …."
   // (Plea for Power). Each outcome is ordinary effect grammar; a target inside one is not read
@@ -1213,7 +1236,7 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
   }
 
   const m = normalized.match(
-    /^look at the top (\w+) cards of your library\. you may put (?:a|an) (.+?) from among them (onto the battlefield( tapped)?|into your hand)\. put the rest (on the bottom of your library in a random order|on top of your library in any order)$/,
+    /^(look at|reveal) the top (\w+) cards of your library\. you may put (?:a|an) (.+?) from among them (onto the battlefield( tapped)?|into your hand)\. put the rest (on the bottom of your library in a random order|on top of your library in any order|into your graveyard)$/,
   );
   // "You may reveal a creature card from among them and put it into your hand. Put the rest on
   // the bottom of your library in a random order." (Monumental Henge, Growing Rites of Itlimoc).
@@ -1259,23 +1282,30 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
   }
   if (m === null) return null;
 
-  const count = parseAmount(m[1] as string);
+  const count = parseAmount(m[2] as string);
   if (count === null) return null;
-  const filter = parseSearchFilter(m[2] as string, card);
+  const filter = parseSearchFilter(m[3] as string, card);
   if (filter === null) return null;
-  const where = m[3] as string;
+  const where = m[4] as string;
   const destination: SearchDestination = where.startsWith('onto the battlefield')
-    ? m[4] === undefined
+    ? m[5] === undefined
       ? { zone: 'battlefield' }
       : { zone: 'battlefield', tapped: true }
     : { zone: 'hand' };
-
+  const restText = m[6] as string;
+  // "Reveal the top N cards" shows every card (CR 701.16); "put the rest into your graveyard"
+  // (Satyr Wayfinder, Grisly Salvage) mills what isn't taken.
   return [
     {
       op: 'lookAtTopN',
       count,
       mayPut: { filter, destination },
-      rest: (m[5] as string).startsWith('on top') ? 'topAnyOrder' : 'bottomRandom',
+      rest: restText.startsWith('on top')
+        ? 'topAnyOrder'
+        : restText === 'into your graveyard'
+          ? 'graveyard'
+          : 'bottomRandom',
+      ...(m[1] === 'reveal' ? { revealAll: true as const } : {}),
     },
   ];
 }
@@ -4851,6 +4881,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   if (head === null) return null;
   let heads = head.heads;
   let body = head.body;
+  let triggersOncePerTurn = false;
+  let doOnceEachTurn = false;
   const implicitCondition = head.implicitCondition;
   const eventCondition = head.eventCondition;
 
@@ -4933,9 +4965,21 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   {
     const once = body.match(/^([\s\S]+?)\.? this ability triggers only once each turn\.?$/);
     if (once !== null) {
-      if (!heads.every((head) => 'subject' in head || head.when === 'commitsCrime')) return null;
-      heads = heads.map((head) => ({ ...head, oncePerTurn: true as const }));
+      if (heads.every((head) => 'subject' in head || head.when === 'commitsCrime'))
+        heads = heads.map((head) => ({ ...head, oncePerTurn: true as const }));
+      // Player and spell events (cast, discard, life): the limit rides on the ability instead.
+      else if (heads.some((head) => 'subject' in head || head.when === 'commitsCrime')) return null;
+      else triggersOncePerTurn = true;
       body = once[1] as string;
+    }
+  }
+  // "You may … Do this only once each turn." (Ondu Spiritdancer): checked once the rest of the
+  // body is known to be one optional ability.
+  {
+    const doOnce = body.match(/^([\s\S]+?)\.? do this only once each turn\.?$/);
+    if (doOnce !== null) {
+      doOnceEachTurn = true;
+      body = doOnce[1] as string;
     }
   }
   if (otherAttackers !== null) {
@@ -5314,6 +5358,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     if (modalBlock !== null) return null;
     effects = [{ op: 'conditionalEffect', condition: paidCondition, then: effects, else: [] }];
   }
+  // "Do this only once each turn" limits a yes; only a plain optional trigger asks one.
+  if (doOnceEachTurn && optional !== true) return null;
 
   return heads.map((head) => ({
     kind: 'triggered' as const,
@@ -5326,6 +5372,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     targets,
     effects,
     ...(modalBlock !== null ? { modes: modalBlock.modes } : {}),
+    ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
+    ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),
     description: line,
   }));
 }

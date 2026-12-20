@@ -25824,47 +25824,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "6042a806-6e6a-4f1d-9563-5932a17f32f9",
-    "name": "Commune with the Gods",
-    "handledLines": [
-      "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard.",
-        "effects": [
-          {
-            "count": 5,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  }
-                ]
-              },
-              "reveal": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "604c581e-c1ba-417c-b9de-182192cc85cb",
     "name": "Taunting Kobold",
     "handledLines": [
@@ -29081,29 +29040,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "6d4e7943-1fdf-4085-8af0-658badbd0cb8:back",
-    "name": "Zoological Study",
-    "handledLines": [
-      "Mill five cards, then return a creature card milled this way to your hand."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": 5,
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "op": "millThenReturnMilledCard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
   },
   {
     "oracleId": "6d51ebd1-ceb9-42c0-8c1e-34dbbbc7bf8a",
@@ -82244,47 +82180,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-commune-with-the-gods",
-    "name": "Commune with the Gods",
-    "handledLines": [
-      "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard.",
-        "effects": [
-          {
-            "count": 5,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  }
-                ]
-              },
-              "reveal": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-conclave-mentor",
     "name": "Conclave Mentor",
     "handledLines": [
@@ -110423,29 +110318,6 @@
           "multiplier": 2
         }
       ]
-    }
-  },
-  {
-    "oracleId": "oracle-monster-manual-zoological-study:back",
-    "name": "Zoological Study",
-    "handledLines": [
-      "Mill five cards, then return a creature card milled this way to your hand."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": 5,
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "op": "millThenReturnMilledCard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     }
   },
   {

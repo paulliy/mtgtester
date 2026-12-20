@@ -658,8 +658,18 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
   const s = ctx.state;
   if (s.pendingTriggers.length === 0) return false;
 
-  const waiting = s.pendingTriggers;
+  // "This ability triggers only once each turn" (Ability.triggersOncePerTurn): the source's first
+  // trigger this turn is the only one, extra-trigger copies included (CR 603.2d).
+  const waiting = s.pendingTriggers.filter((trigger) => {
+    if (trigger.ability.triggersOncePerTurn !== true) return true;
+    const key = `${trigger.sourceObjectId ?? trigger.sourceCardId}:triggersOnce:${trigger.ability.description ?? ''}`;
+    const taken = (s.onceEachTurnActionsTaken ??= []);
+    if (taken.includes(key)) return false;
+    taken.push(key);
+    return true;
+  });
   s.pendingTriggers = [];
+  if (waiting.length === 0) return false;
 
   for (const player of playersInApnapOrder(ctx)) {
     let mine = waiting.filter((t) => t.controllerId === player.id);

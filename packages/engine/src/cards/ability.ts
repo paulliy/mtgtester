@@ -1919,7 +1919,13 @@ export type Effect =
    * Study): mill `count`, then return one card matching `filter` from among the milled cards still
    * in the graveyard they went to. Mandatory when one exists (CR 701.17c follows a milled card).
    */
-  | { op: 'millThenReturnMilledCard'; count: number; filter: Selector }
+  | {
+      op: 'millThenReturnMilledCard';
+      count: number;
+      filter: Selector;
+      /** "You may put … from among them": the pick may be declined. */
+      optional?: true;
+    }
   | {
       op: 'handToBattlefield';
       filter: Selector;
@@ -3198,4 +3204,17 @@ export interface Ability {
    * while its source sits in the graveyard rather than the battlefield.
    */
   functionsInGraveyard?: true;
+  /**
+   * "This ability triggers only once each turn" on a head with no per-object dispatcher limit
+   * (cast, discard, life and other player events): after this source's first trigger in a turn,
+   * later ones are removed before they go on the stack. Extra-trigger effects cannot raise it
+   * above one (CR 603.2d). Object heads keep the limit on `TriggerSpec.oncePerTurn`.
+   */
+  triggersOncePerTurn?: true;
+  /**
+   * "You may … Do this only once each turn" (Ondu Spiritdancer): an optional trigger still
+   * triggers every time, but once its controller has said yes this turn, later resolutions do
+   * nothing.
+   */
+  doOnceEachTurn?: true;
 }

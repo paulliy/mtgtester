@@ -7046,7 +7046,7 @@
       "name": "Monster Manual // Zoological Study",
       "sourceFile": "packages/engine/src/cards/overrides/unsupported-spell-faces.ts",
       "restoredIn": "coverage-pr12",
-      "note": "Containment deleted: coverage-pr12.ts authors Zoological Study's mill five and mandatory creature return, and the Adventure face exiles the card with its permission; engine evidence in packages/engine/tests/pr12-spell-faces.test.ts."
+      "note": "Containment deleted: the interpreter reads Zoological Study's mill five and mandatory creature return (the coverage-pr12.ts face override was removed in coverage-batch43), and the Adventure face exiles the card with its permission; engine evidence in packages/engine/tests/pr12-spell-faces.test.ts."
     },
     {
       "oracleId": "9842734c-1eac-4509-a731-4c22017ae586",
