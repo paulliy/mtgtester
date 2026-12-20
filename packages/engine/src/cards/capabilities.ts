@@ -786,6 +786,7 @@ const shapes = {
     creature: leaf,
     subtype: leaf,
     host: leaf,
+    who: leaf,
   } satisfies Fields<Objects<Value>>,
   Condition: {
     kind: leaf,
@@ -1113,6 +1114,7 @@ const families = {
       millHalfLibraryTargetPlayer: true,
       millAndChooseArtifact: true,
       millThenReturnMilledCard: true,
+      discardOneThen: true,
       dealDamageNonbasicLands: true,
       sacrificeOneEachOpponent: true,
       sacrificeEachPlayer: true,
@@ -1629,6 +1631,7 @@ const families = {
       toughnessOfSource: true,
       powerOfTarget: true,
       opponentsLostLifeThisTurn: true,
+      mostLifeLostThisTurn: true,
       lifeGainedThisTurn: true,
       youLostLifeThisTurn: true,
       powerOfTriggerObject: true,

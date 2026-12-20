@@ -407,27 +407,7 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
   // Conclave Tribunal: restored in coverage PR02. Convoke is a real payment now (creatures
   // tapped while casting it), so no override remains.
   // Champion of Lambholt: restored in coverage PR07 (see coverage-pr07.ts).
-  // Rootborn Defenses
-  defineCard(
-    '04046ae4-5c51-434b-930c-f3b1d348bf4b',
-    'Rootborn Defenses',
-    ['Populate. Creatures you control gain indestructible until end of turn.'],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          { op: 'populate' },
-          {
-            op: 'grantKeywordEachUntilEot',
-            selector: allOf(ofType('Creature'), YOURS),
-            keyword: 'indestructible',
-          },
-        ],
-        description: 'Populate. Creatures you control gain indestructible until end of turn.',
-      },
-    },
-  );
+  // Rootborn Defenses: restored in coverage batch 44 (the interpreter reads populate).
   // Aura Mutation
   defineCard(
     '19bb51dd-2b93-45f0-927d-bbafddadd0a3',

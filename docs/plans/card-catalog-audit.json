@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 19,
+      "uniqueOracleIds": 18,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "04046ae4-5c51-434b-930c-f3b1d348bf4b",
+      "name": "Rootborn Defenses",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-batch44",
+      "note": "Registration deleted: the interpreter reads 'Populate.' as the populate op (CR 701.36) and the indestructible grant to creatures you control, the same IR the override authored."
+    },
     {
       "oracleId": "f586ecb8-310c-4f40-a766-6a7ca46a254d",
       "name": "Flare of Duplication",

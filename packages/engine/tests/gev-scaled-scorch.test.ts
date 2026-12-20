@@ -192,8 +192,8 @@ describe('Gev, Scaled Scorch', () => {
     const ctx = pod('gev-counters', 4);
     const source = spawn(ctx, 'P1', gev);
     expect(source.counters['+1/+1'] ?? 0).toBe(0);
-    ctx.state.lifeLostThisTurn['P2'] = true;
-    ctx.state.lifeLostThisTurn['P3'] = true;
+    ctx.state.lifeLostThisTurn['P2'] = 1;
+    ctx.state.lifeLostThisTurn['P3'] = 1;
 
     const other = spawn(
       ctx,

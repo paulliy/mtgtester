@@ -86,6 +86,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   toughnessOfSource: null,
   powerOfTarget: null,
   opponentsLostLifeThisTurn: null,
+  mostLifeLostThisTurn: null,
   lifeGainedThisTurn: null,
   youLostLifeThisTurn: null,
   powerOfTriggerObject: null,

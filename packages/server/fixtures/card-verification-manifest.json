@@ -29133,6 +29133,139 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "cd4db500-0017-46c6-be94-1bf48f686b6a": {
+      "name": "Sygg, River Cutthroat",
+      "oracleSha256": "c0a8dd21532598008c16887b3256215456b8162c1251fd681af720a432d6527d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)",
+          "implementation": [
+            "interpreter: each end step trigger with intervening-if mostLifeLostThisTurn (opponents) >= 3: one opponent’s losses this turn summed, damage included (CR 119.3, 120.3); optional draw"
+          ],
+          "engineTestIds": [
+            "cards/sygg-river-cutthroat.test.ts::sygg-river-cutthroat-draws-after-three",
+            "cards/sygg-river-cutthroat.test.ts::sygg-river-cutthroat-two-life-no-trigger",
+            "batch44.test.ts::sygg-river-cutthroat-three-life",
+            "batch44.test.ts::sygg-river-cutthroat-split-loss",
+            "batch44.test.ts::sygg-river-cutthroat-summed-loss"
+          ],
+          "viewerScenarioIds": [
+            "sygg-river-cutthroat-draws-after-three",
+            "sygg-river-cutthroat-two-life-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17bd7ef7-8b4b-4a2d-a667-c751e10e2a47": {
+      "name": "Bennie Bracks, Zoologist",
+      "oracleSha256": "792feb5f447ddc19552f799f3428236941e7b0c74c827bfe2917c984b0b23979",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": ["interpreter: Convoke keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of each end step, if you created a token this turn, draw a card.",
+          "implementation": [
+            "interpreter: each end step trigger with intervening-if createdTokenThisTurn; draws a card"
+          ],
+          "engineTestIds": [
+            "cards/bennie-bracks-zoologist.test.ts::bennie-bracks-zoologist-token-draws",
+            "cards/bennie-bracks-zoologist.test.ts::bennie-bracks-zoologist-no-token",
+            "batch44.test.ts::bennie-bracks-token-made",
+            "batch44.test.ts::bennie-bracks-no-token"
+          ],
+          "viewerScenarioIds": [
+            "bennie-bracks-zoologist-token-draws",
+            "bennie-bracks-zoologist-no-token"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "211868ca-662b-4054-bf50-c9e16bb58c49": {
+      "name": "Wake the Reflections",
+      "oracleSha256": "69c359857b5d9662aa41e4b792d9b685aff77adb6162c500fa01055aaa4fe97f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Populate. (Create a token that's a copy of a creature token you control.)",
+          "implementation": [
+            "interpreter: \"Populate.\" is the populate op: copy a creature token you control, chosen on resolution; with none, nothing happens (CR 701.36)"
+          ],
+          "engineTestIds": [
+            "cards/wake-the-reflections.test.ts::wake-the-reflections-copies-token",
+            "cards/wake-the-reflections.test.ts::wake-the-reflections-nontoken-not-copied",
+            "batch44.test.ts::wake-the-reflections-populate",
+            "batch44.test.ts::wake-the-reflections-no-token"
+          ],
+          "viewerScenarioIds": [
+            "wake-the-reflections-copies-token",
+            "wake-the-reflections-nontoken-not-copied"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6519dc16-4960-4220-aaa8-7e4279743714": {
+      "name": "Pia, Aether Ascetic",
+      "oracleSha256": "74211c40359579b222ea331d6fcfca5a48bb247a2be9bac810fa503614f1f8f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle.",
+          "implementation": [
+            "interpreter: optional enters trigger; discardOneThen: the search for an enchantment card (revealed, to hand, then shuffle) happens only if a card was discarded (CR 608.2c)"
+          ],
+          "engineTestIds": [
+            "cards/pia-aether-ascetic.test.ts::pia-aether-ascetic-discard-finds-enchantment",
+            "cards/pia-aether-ascetic.test.ts::pia-aether-ascetic-no-card-no-search",
+            "batch44.test.ts::pia-aether-ascetic-discard-searches",
+            "batch44.test.ts::pia-aether-ascetic-empty-hand"
+          ],
+          "viewerScenarioIds": [
+            "pia-aether-ascetic-discard-finds-enchantment",
+            "pia-aether-ascetic-no-card-no-search"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a814d4c7-2ec0-4278-8704-23b39dcead4e": {
+      "name": "Howling Moon",
+      "oracleSha256": "b1e603fe80ec111c72ee49b078cb6c906e1111e7c414e037dd094b7628011d41",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, target Wolf or Werewolf you control gets +2/+2 until end of turn.",
+          "implementation": [
+            "interpreter: beginning of combat on your turn; target creature you control that is a Wolf or a Werewolf gets +2/+2 until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/howling-moon.test.ts::howling-moon-pumps-wolf",
+            "cards/howling-moon.test.ts::howling-moon-bear-not-a-target",
+            "batch44.test.ts::howling-moon-wolf",
+            "batch44.test.ts::howling-moon-bear-not-pumped",
+            "batch44.test.ts::howling-moon-tribe-target"
+          ],
+          "viewerScenarioIds": ["howling-moon-pumps-wolf", "howling-moon-bear-not-a-target"]
+        },
+        {
+          "oracleText": "Whenever an opponent casts their second spell each turn, create a 2/2 green Wolf creature token.",
+          "implementation": [
+            "interpreter: an opponent casts their second spell each turn; creates a 2/2 green Wolf token (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

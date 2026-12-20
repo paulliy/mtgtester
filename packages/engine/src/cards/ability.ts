@@ -1232,6 +1232,12 @@ export type Effect =
   /** Sacrifice one matching controlled permanent, then perform linked effects only if it happened. */
   | { op: 'sacrificeOneThen'; selector: Selector; then: Effect[] }
   /**
+   * "[You may] discard a card. If you do, …" (Pia, Aether Ascetic): the controller discards one
+   * card of their choice, and `then` happens only if a card was discarded (CR 608.2c).
+   * `optional`: the op offers its own decline ("you may" left in the body).
+   */
+  | { op: 'discardOneThen'; then: Effect[]; optional?: true }
+  /**
    * "Sacrifice it. When you do, …" (Brokers Hideout) — a reflexive trigger (CR 603.12). If the
    * source is sacrificed, `then` triggers and goes on the stack as its own ability, with a
    * priority window in between; if it could not be sacrificed, nothing triggers.

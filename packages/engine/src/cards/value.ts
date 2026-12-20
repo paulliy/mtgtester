@@ -347,6 +347,11 @@ export type Value =
   /** Current power of an announced permanent target at resolution. */
   | { kind: 'powerOfTarget'; target: EffectRef }
   | { kind: 'opponentsLostLifeThisTurn' }
+  /**
+   * The most life any one of the named players lost this turn, each player's losses summed
+   * (CR 119.3): "if an opponent lost 3 or more life this turn".
+   */
+  | { kind: 'mostLifeLostThisTurn'; who: 'you' | 'opponents' | 'players' }
   /** Total life the controller gained this turn (CR 119.10; The Gaffer, Angelic Accord). */
   | { kind: 'lifeGainedThisTurn' }
   /** 1 if the controller lost life this turn, else 0 (Starlit Soothsayer's "gained or lost"). */
@@ -449,6 +454,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'toughnessOfSource':
     case 'powerOfTarget':
     case 'opponentsLostLifeThisTurn':
+    case 'mostLifeLostThisTurn':
     case 'lifeGainedThisTurn':
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
@@ -590,6 +596,7 @@ export function needsScope(value: Value): boolean {
     case 'toughnessOfSource':
     case 'powerOfTarget':
     case 'opponentsLostLifeThisTurn':
+    case 'mostLifeLostThisTurn':
     case 'lifeGainedThisTurn':
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
@@ -822,6 +829,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'toughnessOfSource':
     case 'powerOfTarget':
     case 'opponentsLostLifeThisTurn':
+    case 'mostLifeLostThisTurn':
     case 'lifeGainedThisTurn':
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':

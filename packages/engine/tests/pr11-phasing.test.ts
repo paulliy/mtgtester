@@ -417,7 +417,7 @@ describe("Angel's Grace", () => {
     castFromHand(ctx, 'P2', bigBolt(), new Map([[0, 'P1']]), { R: 1 });
     resolve(ctx);
     expect(player(ctx, 'P1').life).toBe(1);
-    expect(ctx.state.lifeLostThisTurn['P1']).not.toBe(true);
+    expect(ctx.state.lifeLostThisTurn['P1'] ?? 0).toBe(0);
   });
 
   it('grace-c03-negative — life loss is not damage and still goes below 1', () => {

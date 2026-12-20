@@ -86,6 +86,7 @@
     "Beloved Princess": "0c9da806871c5e385617bf78098890e7d71588765dd97c37d68b0ebdc4f8889f",
     "Benevolent Bodyguard": "b6bf4c91cf53e726a3024462419735633f560fbadd8a0a3e8149813efadfcc93",
     "Benevolent Offering": "4da93215102bbd43f1bc01e0ded2313ab4923995859e87e016e2a5481e09739a",
+    "Bennie Bracks, Zoologist": "792feb5f447ddc19552f799f3428236941e7b0c74c827bfe2917c984b0b23979",
     "Beorn, Reluctant Host // Till and Tend": "721dbf7cde3634c197fc3353c980ae9b0bd5ba0bfc635d24518ed6b90d2fb4f4",
     "Bespoke Battlewagon": "17244fc3e0a51b50c27c6b7583124bd9d6773c9a102cea36f4055792ea885d21",
     "Bess, Soul Nourisher": "00655037d7422a06b8926f8538613d5998a3c10bd7cdf633b10aa75e91e592d9",
@@ -422,6 +423,7 @@
     "Horobi, Death's Wail": "fff14d1efb84a65ef7e6aa1804d155c51aaa707b2e47d5a947de0e6ecb9ae7d3",
     "Hour of Reckoning": "5eb44a788bb619b66c8ba3006f639178af53b512c0aedf77cbbbcee0c0e8c135",
     "Howling Golem": "f6f0bbb7aec743f8598ccd586e4e39bfb23e3611a1df0261e8c4db351794b0a7",
+    "Howling Moon": "b1e603fe80ec111c72ee49b078cb6c906e1111e7c414e037dd094b7628011d41",
     "Human Torch": "f335ec2abc29e719d8092c9d014a85aaf39073c6c40d93548a0d66f8846826a4",
     "Humble Defector": "ab20c63164ea397b563967afac0fda59a57eedf602b7e4ecc3845c3cb092a3dc",
     "Hunted Bonebrute": "dfa3026556bd64246990c2339a39fcd2d9e5d2e6d7306bb584a2160f23fec682",
@@ -636,6 +638,7 @@
     "Phantasmal Image": "0e3611e932844042516fe37345ace32589f82db613c802dc9ce636092466a389",
     "Phyrexian Metamorph": "db37c1301b7b7e3a6f2e48e3ac6f446b39e2aafaae415fb01d5e63f82b129a12",
     "Phyrexian Tower": "a7c3b5164f1d8387cf0508abed41b57dedd73a2e831e98327d32155adb566321",
+    "Pia, Aether Ascetic": "74211c40359579b222ea331d6fcfca5a48bb247a2be9bac810fa503614f1f8f4",
     "Picklock Prankster // Free the Fae": "8978c741c951dc259bb2025586aa8bff8167e754b21d92f04a5ef62dbd001951",
     "Pillar Launch": "f162418730ef90329bb2d144683d20b18a3b5cf53d6490f138478bb3202e7222",
     "Plague Wind": "44596a027f2c1aff8ab4989606ba03e3d6bdd56c3bca4b62ce6e6f2e4e8ff203",
@@ -828,6 +831,7 @@
     "Sweet-Gum Recluse": "b7a06140e0022bef19a4a2e2b61c1d72dd7173f61421f1acfe414da5eee7e541",
     "Sword of Light and Shadow": "c53fb4257f1cbc702d3c4a7785e76cc95e3bd22e685b4f6582b9c9d21c75f449",
     "Sword of Sinew and Steel": "3d5e9eed3a6e9cd457d359d71467543f72caf138991a7a01b38070b2f244cc94",
+    "Sygg, River Cutthroat": "c0a8dd21532598008c16887b3256215456b8162c1251fd681af720a432d6527d",
     "Sylvan Library": "cd4deadd3315a0dc7a4fb3c9bfc11ebd861c095e0b7d5e56383c8e9ba6437678",
     "Sylvan Reclamation": "5682177705c6c6ef5b2dccfc5926514a68168bac41623daea143bf738b440274",
     "Syncopate": "3705b52e55725fe6d6d66396e8c4eb2513bc56e50b122ca75d1ea6b331f9c693",
@@ -950,6 +954,7 @@
     "Voice of Many": "63a689cdc880b92b9c729e38b25e18cdb455d1c284bbd306e20cdb6e8fa787c7",
     "Vorrac Battlehorns": "aa7bfbeb25e859b3bdfe71567a7955537625af015e43dabd938419fcaed8d7ff",
     "Vow of Duty": "ce58d34c3fdfd172303ac5a84f4647f0ac2f7f0f397b23ce8b65e150afec248a",
+    "Wake the Reflections": "69c359857b5d9662aa41e4b792d9b685aff77adb6162c500fa01055aaa4fe97f",
     "Wall of Tears": "00f50e798f0e2fb5bc6f144abb87651c501e511007b14a3c2c99ad434e1aa9cd",
     "Wandering Archaic // Explore the Vastlands": "c94c5d90da630eecadefc1d848d8d6b5ff17143dcc0cc52e96628bf3172ab308",
     "War Room": "7014d3a7b8e20db7e2a12576165361775173e73cb28f1106afa40a659d6d0c74",
@@ -13668,6 +13673,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "69c359857b5d9662aa41e4b792d9b685aff77adb6162c500fa01055aaa4fe97f": {
+      "oracleId": "211868ca-662b-4054-bf50-c9e16bb58c49",
+      "scryfallId": "e5fad4c2-7db2-4ed2-8b86-e386311512e7",
+      "name": "Wake the Reflections",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Populate. (Create a token that's a copy of a creature token you control.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Populate"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "6a043a363bbd8cea3edc186fe51228adba47bc18785899af04a2f2f5d344104b": {
       "oracleId": "e80772e2-8623-4094-81a2-70828b2b151c",
       "scryfallId": "18adbda4-8d36-47cd-afbc-c785aaa8ed80",
@@ -14796,6 +14831,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "74211c40359579b222ea331d6fcfca5a48bb247a2be9bac810fa503614f1f8f4": {
+      "oracleId": "6519dc16-4960-4220-aaa8-7e4279743714",
+      "scryfallId": "ff0bc30f-9d20-458e-808f-bdc2825905a5",
+      "name": "Pia, Aether Ascetic",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Human Druid",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Druid"
+      ],
+      "oracleText": "When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "744f8814523f5afb2e856eca6a4d7437b1bc0c61737c2a50995b2284f0a82733": {
       "oracleId": "c5bfc1b9-a55d-4608-a6f7-bb62cb8dc3c6",
       "scryfallId": "f2b2f381-86a2-42ac-b694-dcde437d574f",
@@ -15369,6 +15437,41 @@
         "Shroud",
         "Trample",
         "Islandwalk"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "792feb5f447ddc19552f799f3428236941e7b0c74c827bfe2917c984b0b23979": {
+      "oracleId": "17bd7ef7-8b4b-4a2d-a667-c751e10e2a47",
+      "scryfallId": "90645549-20f1-4fe9-8363-7f67c20fa3b6",
+      "name": "Bennie Bracks, Zoologist",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Elf Druid",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elf",
+        "Druid"
+      ],
+      "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAt the beginning of each end step, if you created a token this turn, draw a card.",
+      "power": "3",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Convoke"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -22285,6 +22388,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "b1e603fe80ec111c72ee49b078cb6c906e1111e7c414e037dd094b7628011d41": {
+      "oracleId": "a814d4c7-2ec0-4278-8704-23b39dcead4e",
+      "scryfallId": "ca50b6a5-2e58-4de3-b0e1-0b33536f69a6",
+      "name": "Howling Moon",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of combat on your turn, target Wolf or Werewolf you control gets +2/+2 until end of turn.\nWhenever an opponent casts their second spell each turn, create a 2/2 green Wolf creature token.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "b23d048f04885d184c1634cb78310f62474c642fee6fd87be43a96c9990a7d77": {
       "oracleId": "cdb84830-faf2-4beb-8d57-ad696d75876b",
       "scryfallId": "26ece013-f3ef-4c12-9dea-b2789f61f8a0",
@@ -24224,6 +24355,41 @@
       "oracleText": "This spell costs {2} less to cast if you gained life this turn.\nDestroy target nonland permanent.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "c0a8dd21532598008c16887b3256215456b8162c1251fd681af720a432d6527d": {
+      "oracleId": "cd4db500-0017-46c6-be94-1bf48f686b6a",
+      "scryfallId": "1b10e23a-7cf5-47dc-9c51-5cbe444a99c7",
+      "name": "Sygg, River Cutthroat",
+      "manaCost": "{U/B}{U/B}",
+      "cmc": 2,
+      "colors": [
+        "B",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Merfolk Rogue",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Merfolk",
+        "Rogue"
+      ],
+      "oracleText": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)",
+      "power": "1",
+      "toughness": "3",
       "loyalty": null,
       "defense": null,
       "keywords": [],

@@ -6674,41 +6674,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '173e86f4-17f3-44f5-8073-78e7e2e12c4a',
-    name: 'Bitter Reunion',
-    handledLines: [
-      'When this enchantment enters, you may discard a card. If you do, draw two cards.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'mayDiscardThenDraw',
-              count: 2,
-            },
-          ],
-          description:
-            'When this enchantment enters, you may discard a card. If you do, draw two cards.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '8270bb63760a9461e7932f178c731a6ea7aef81b5784eb2204643eed752bd20e',
-    behaviorSha256: 'beb1bd562818e17021e99bb2cf2cc4cd8de22530b9ac4083e9364715461aca5f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '08e90e85-4103-4acb-a8a7-e1329b460aa7',
     name: 'Brightstone Ritual',
     handledLines: ['Add {R} for each Goblin on the battlefield.'],
@@ -8013,35 +7978,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '97123545263eef79b492b4582759b9f298410cd456d8519048828f1b5dd6d79e',
     behaviorSha256: 'fbaa9370b941622f5c44b24511eb2b91061e3a92bb213d1e4760b4627a95d295',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'fe8fc442-ed17-40b2-8624-69f2eed3f9be',
-    name: 'Nesting Dovehawk',
-    handledLines: ['At the beginning of combat on your turn, populate.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'beginningOfCombat',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'populate',
-            },
-          ],
-          description: 'At the beginning of combat on your turn, populate.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'c58c66f7e31cc0568af82581c1bbe3148a246d53cd4084ae83df674a5a802678',
-    behaviorSha256: 'e4ad4b899a390ea68010164a665c4b54a04fbe5e100c4a7bb66ddf50aa20d76e',
     acceptedBy: 'main-thread',
   },
   {
@@ -12723,35 +12659,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'bec6fb31-60a3-432f-ba36-aebf172f8b27',
-    name: 'Growing Ranks',
-    handledLines: ['At the beginning of your upkeep, populate.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'upkeep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'populate',
-            },
-          ],
-          description: 'At the beginning of your upkeep, populate.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '68e8f04d3c6868bc3ab7c7f02a4eacfe5ef4cc48f93d705ae3de5f7be6ccea16',
-    behaviorSha256: 'd6df88e79f5d44ad3e89c5d22e1465a114a6a6972c921b2bd7ecde389d11744c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332',
     name: 'Grumgully, the Generous',
     handledLines: [
@@ -17264,35 +17171,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'fbb70f54-8c33-4de0-b05c-f0bff9ffa6ce',
-    name: 'Song of the Worldsoul',
-    handledLines: ['Whenever you cast a spell, populate.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'populate',
-            },
-          ],
-          description: 'Whenever you cast a spell, populate.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '85196fb5d46bf88abd00f7cdfae0c107294eed847726352d3006867f4e37e080',
-    behaviorSha256: '046772e0426083629f9094d47b2df8bda379a1d8661851d769ee546de72dbffa',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c5173332-68ad-456e-ad85-dd7475464d94',
     name: 'South Pole Voyager',
     handledLines: [
@@ -20673,47 +20551,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: 'a7c08e80d3cb32d401f59f8121ff4006ad0f01b0e4a6bd70edcb682083a2beaa',
     behaviorSha256: 'dbc105862c38a5a646f23a3fc813540f1799513b0879bdfc339e98b15805bed4',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f0ba9cca-b946-465c-acae-0b465d7e1622',
-    name: 'Muster the Departed',
-    handledLines: ['At the beginning of your end step, if a creature died this turn, populate.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'endStep',
-            player: 'you',
-            condition: {
-              kind: 'compareValues',
-              left: {
-                kind: 'creaturesDiedThisTurn',
-              },
-              cmp: '>=',
-              right: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'populate',
-            },
-          ],
-          description:
-            'Morbid — At the beginning of your end step, if a creature died this turn, populate.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '6f588d21d310258680d87456d78515bbb4d03935dd8de2e7f273b9af4aac0b3e',
-    behaviorSha256: '566225b83726a4a110b5f17f5dc8e2e53055bc01e3d4567cab66c724752c7feb',
     acceptedBy: 'main-thread',
   },
   {
@@ -29921,63 +29758,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'fa4f22b2-7fe4-4f7f-8afd-32add76d740d',
-    name: 'Life Finds a Way',
-    handledLines: [
-      'Whenever a nontoken creature you control with power 4 or greater enters, populate.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'not',
-                    of: {
-                      kind: 'isToken',
-                    },
-                  },
-                  {
-                    kind: 'powerAtLeast',
-                    n: 4,
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'populate',
-            },
-          ],
-          description:
-            'Whenever a nontoken creature you control with power 4 or greater enters, populate.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '6da8b4eed9f9d4d40a59143d75ea7bd3523cee06ed13512ad499e12787cdc91e',
-    behaviorSha256: 'bf5a88b83af8f180e4a0082e5be5acc2c04f3a3230dc99a2d249f1a98df781f0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '55082cd0-a33c-4f1d-9f46-9578f63e6bb6',
     name: 'Phyrexian Tyranny',
     handledLines: ['Whenever a player draws a card, that player loses 2 life unless they pay {2}.'],
@@ -32722,39 +32502,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'ce9ed1e522b54bc4f42fc32767e730d244d189b4c46c16de03d37c9895595d89',
     behaviorSha256: 'b20fb70284d4f09ba9f03ca538dac7320c9d3b79ac6a6dedaed0c59a1811ade4',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '86e0e718-82b5-4c99-9837-1b4d8729a27e',
-    name: 'Melded Moxite',
-    handledLines: ['When this artifact enters, you may discard a card. If you do, draw two cards.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'mayDiscardThenDraw',
-              count: 2,
-            },
-          ],
-          description:
-            'When this artifact enters, you may discard a card. If you do, draw two cards.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '1069a0d3456e333bf773fd41a9f62f14aa24f6a7abae34023ade833091b2273b',
-    behaviorSha256: '5a7af2cd4104d8048cb22d4f5910dcca9440d1d01417f306fa179a185a69e78a',
     acceptedBy: 'main-thread',
   },
   {

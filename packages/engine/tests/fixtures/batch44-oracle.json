@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-20",
+  "cards": [
+    {
+      "sha256": "c0a8dd21532598008c16887b3256215456b8162c1251fd681af720a432d6527d",
+      "card": {
+        "oracleId": "cd4db500-0017-46c6-be94-1bf48f686b6a",
+        "scryfallId": "1b10e23a-7cf5-47dc-9c51-5cbe444a99c7",
+        "name": "Sygg, River Cutthroat",
+        "manaCost": "{U/B}{U/B}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Merfolk Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Rogue"
+        ],
+        "oracleText": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "81f1086343f4865b0ec92d713b8ebcb3596d4b4e5beb690e2fcd1a34e64ba2c2",
+      "card": {
+        "oracleId": "3b4eaa50-dff6-4825-97da-42b2f5554218",
+        "scryfallId": "29425426-7bf2-4872-aa35-c12c22801edd",
+        "name": "Knight of the Ebon Legion",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Knight"
+        ],
+        "oracleText": "{2}{B}: This creature gets +3/+3 and gains deathtouch until end of turn.\nAt the beginning of your end step, if a player lost 4 or more life this turn, put a +1/+1 counter on this creature. (Damage causes loss of life.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "792feb5f447ddc19552f799f3428236941e7b0c74c827bfe2917c984b0b23979",
+      "card": {
+        "oracleId": "17bd7ef7-8b4b-4a2d-a667-c751e10e2a47",
+        "scryfallId": "90645549-20f1-4fe9-8363-7f67c20fa3b6",
+        "name": "Bennie Bracks, Zoologist",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elf Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAt the beginning of each end step, if you created a token this turn, draw a card.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "69c359857b5d9662aa41e4b792d9b685aff77adb6162c500fa01055aaa4fe97f",
+      "card": {
+        "oracleId": "211868ca-662b-4054-bf50-c9e16bb58c49",
+        "scryfallId": "e5fad4c2-7db2-4ed2-8b86-e386311512e7",
+        "name": "Wake the Reflections",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Populate. (Create a token that's a copy of a creature token you control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Populate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c259622faf558c8f9fad9c0494c6cc168395c6c851aa081dfddd086ddf1547d2",
+      "card": {
+        "oracleId": "c0525645-9b5a-488d-b4d1-e80f16a1e4e1",
+        "scryfallId": "77d4920f-94f7-4780-9c5f-f0df6f6d3d6e",
+        "name": "Wayfaring Temple",
+        "manaCost": "{1}{G}{W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "Wayfaring Temple's power and toughness are each equal to the number of creatures you control.\nWhenever this creature deals combat damage to a player, populate. (Create a token that's a copy of a creature token you control.)",
+        "power": "*",
+        "toughness": "*",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Populate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "74211c40359579b222ea331d6fcfca5a48bb247a2be9bac810fa503614f1f8f4",
+      "card": {
+        "oracleId": "6519dc16-4960-4220-aaa8-7e4279743714",
+        "scryfallId": "ff0bc30f-9d20-458e-808f-bdc2825905a5",
+        "name": "Pia, Aether Ascetic",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Druid"
+        ],
+        "oracleText": "When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "468ff4429c0509e0fb17066074e49b416e336e0e17cd75f870e767651b08e269",
+      "card": {
+        "oracleId": "5bd06f9e-9a42-455d-ad26-24bc04e51c7c",
+        "scryfallId": "265522eb-4f6a-40e7-b374-3833fa63c80b",
+        "name": "Formidable Speaker",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.\n{1}, {T}: Untap another target permanent.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b1e603fe80ec111c72ee49b078cb6c906e1111e7c414e037dd094b7628011d41",
+      "card": {
+        "oracleId": "a814d4c7-2ec0-4278-8704-23b39dcead4e",
+        "scryfallId": "ca50b6a5-2e58-4de3-b0e1-0b33536f69a6",
+        "name": "Howling Moon",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of combat on your turn, target Wolf or Werewolf you control gets +2/+2 until end of turn.\nWhenever an opponent casts their second spell each turn, create a 2/2 green Wolf creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b62dfa2f88f8ab3f0500a8011dde9550f23904d9fb2a98729491986867aadad",
+      "card": {
+        "oracleId": "83860749-1603-46e9-9065-e98001244193",
+        "scryfallId": "cf6be41a-1acd-4668-8f13-ccd495fbc7bd",
+        "name": "Treebeard, Gracious Host",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Treefolk",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk"
+        ],
+        "oracleText": "Trample, ward {2}\nWhen Treebeard enters, create two Food tokens.\nWhenever you gain life, put that many +1/+1 counters on target Halfling or Treefolk.",
+        "power": "0",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food",
+          "Trample",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "097cea049bcf29c23596db737c6ed27bcda353941ec33f29339934b976596c61",
+      "card": {
+        "oracleId": "98d20908-6d68-4d31-b719-207f93c9b402",
+        "scryfallId": "d76df9d0-56cf-4351-a5e8-e6ae6fc791d1",
+        "name": "Goblin-town",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {B} or {R}.\n{2}{B}{R}, {T}, Sacrifice this land: Put two +1/+1 counters on target Goblin or Orc you control. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

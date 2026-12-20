@@ -1015,8 +1015,11 @@ export interface EngineState extends GameState {
   excessDamageControllerIds: PlayerId[];
   /** Total damage dealt to each player THIS TURN (Spinerock Knoll). Reset at untap step. */
   damageDealtToPlayersThisTurn: Record<PlayerId, number>;
-  /** Whether each player has lost life THIS TURN. */
-  lifeLostThisTurn: Record<PlayerId, boolean>;
+  /**
+   * Life each player lost THIS TURN, summed over every loss (CR 119.3), damage included
+   * (CR 120.3). A player with no entry lost none. Reset at the untap step.
+   */
+  lifeLostThisTurn: Record<PlayerId, number>;
   /** Life each player gained this turn, summed over every gain event (CR 119.10). */
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */

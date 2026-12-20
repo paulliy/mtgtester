@@ -721,7 +721,6 @@ export function* dealDamageToPlayer(
     // ask who "lost life this turn" (Gev, Scaled Scorch) must see damage, not just `loseLife`.
     // The infect branch above is deliberately excluded: it gives poison counters instead.
     noteLifeLost(ctx, target.id, before - target.life);
-    if (target.life < before) ctx.state.lifeLostThisTurn[target.id] = true;
   }
   // Toxic (CR 702.164c): combat damage dealt to a player by a source with toxic also gives that
   // player poison counters equal to its total toxic value, in addition to the damage's results.
@@ -1147,8 +1146,8 @@ export function loseLife(ctx: GameContext, player: EnginePlayerState, amount: nu
  */
 function noteLifeLost(ctx: GameContext, playerId: PlayerId, amount: number): void {
   if (amount <= 0) return;
-  const first = ctx.state.lifeLostThisTurn[playerId] !== true;
-  ctx.state.lifeLostThisTurn[playerId] = true;
+  const first = (ctx.state.lifeLostThisTurn[playerId] ?? 0) === 0;
+  ctx.state.lifeLostThisTurn[playerId] = (ctx.state.lifeLostThisTurn[playerId] ?? 0) + amount;
   queuePlayerTriggersForEvent(ctx, 'losesLife', playerId, amount, undefined, first);
 }
 
@@ -5980,6 +5979,34 @@ function* executeAbilityEffects(
           countTargets,
           divisionAmounts,
         );
+        break;
+      }
+      case 'discardOneThen': {
+        const chosen = yield* chooseCard(ctx, {
+          player: controller.id,
+          prompt: `${source.name}: discard a card`,
+          cards: [...controller.hand],
+          type: 'discard',
+          verb: 'Discard',
+          ...(effect.optional === true
+            ? { decline: { type: 'decline', description: "Don't discard", verb: 'Decline' } }
+            : {}),
+        });
+        const card =
+          chosen === null ? undefined : controller.hand.find((entry) => entry.id === chosen.id);
+        if (card === undefined) break;
+        yield* discardCard(ctx, card, controller.id, 'effect');
+        if (effect.then.length > 0)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
         break;
       }
       case 'sacrificeOneThen': {

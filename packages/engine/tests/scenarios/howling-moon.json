@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Howling Moon",
+  "supportCards": [
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "howling-moon-pumps-wolf",
+      "title": "Howling Moon: your Wolf gets +2/+2 at the beginning of combat",
+      "clauses": [1],
+      "instructions": ["Move to combat with Howling Moon and Scenario Wolf out; don't attack."],
+      "expectedOutcome": "Scenario Wolf is 4/4 until end of turn.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Howling Moon", "Scenario Wolf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Wolf",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "howling-moon-bear-not-a-target",
+      "title": "Howling Moon: a Bear isn't a Wolf or Werewolf",
+      "clauses": [1],
+      "instructions": [
+        "Move to combat with Howling Moon and only Scenario Bear out; don't attack."
+      ],
+      "expectedOutcome": "The trigger has no legal target; Scenario Bear stays 2/2.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Howling Moon", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -389,11 +389,22 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'lifeGainedThisTurn':
       return ctx.state.lifeGainedThisTurn[scope.controllerId] ?? 0;
     case 'youLostLifeThisTurn':
-      return ctx.state.lifeLostThisTurn[scope.controllerId] === true ? 1 : 0;
+      return (ctx.state.lifeLostThisTurn[scope.controllerId] ?? 0) > 0 ? 1 : 0;
     case 'opponentsLostLifeThisTurn':
       return opponentsOf(ctx, scope.controllerId).filter(
-        (player) => ctx.state.lifeLostThisTurn[player.id] === true,
+        (player) => (ctx.state.lifeLostThisTurn[player.id] ?? 0) > 0,
       ).length;
+    case 'mostLifeLostThisTurn': {
+      // "if an opponent lost 3 or more life this turn" (Florian's kin): the most any one of the
+      // named players lost, summed over that player's losses this turn (CR 119.3).
+      const players =
+        value.who === 'you'
+          ? ctx.state.players.filter((player) => player.id === scope.controllerId)
+          : value.who === 'opponents'
+            ? opponentsOf(ctx, scope.controllerId)
+            : ctx.state.players;
+      return Math.max(0, ...players.map((player) => ctx.state.lifeLostThisTurn[player.id] ?? 0));
+    }
     case 'powerOfTriggerObject':
       return eventObjectFacts(ctx, scope)?.power ?? 0;
     case 'toughnessOfTriggerObject':

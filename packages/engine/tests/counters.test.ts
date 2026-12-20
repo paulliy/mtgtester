@@ -245,7 +245,7 @@ describe('enters with counters (CR 614.1c replacement)', () => {
         { combat: false, sourceIsCommander: false, sourceHasLifelink: false },
       ),
     );
-    expect(ctx.state.lifeLostThisTurn['P2']).toBe(true);
+    expect(ctx.state.lifeLostThisTurn['P2']).toBeGreaterThan(0);
 
     // The replacement now sees one opponent who lost life, so the next creature enters bigger.
     const friend = spawn(ctx, 'P1', bear());

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Wake the Reflections",
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wake-the-reflections-copies-token",
+      "title": "Wake the Reflections: populate copies your Soldier token",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Squire (create a 1/1 Soldier token), then cast Wake the Reflections."
+      ],
+      "expectedOutcome": "P1 has two Soldier tokens.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains"],
+          "hand": ["Scenario Squire", "Wake the Reflections"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Squire/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Wake the Reflections/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wake-the-reflections-nontoken-not-copied",
+      "title": "Wake the Reflections: a nontoken creature isn't copied",
+      "clauses": [1],
+      "instructions": ["With only Scenario Bear (not a token), cast Wake the Reflections."],
+      "expectedOutcome": "Populate finds no creature token, so nothing is created.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Scenario Bear"],
+          "hand": ["Wake the Reflections"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wake the Reflections/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Wake the Reflections"]
+          }
+        }
+      ]
+    }
+  ]
+}

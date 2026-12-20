@@ -2007,7 +2007,6 @@
     "ruleStatics": [],
     "scryfallId": "eb3ef4da-27c0-4364-a198-f70bea869d9b",
     "spellAbility": {
-      "description": "Populate. Creatures you control gain indestructible until end of turn.",
       "effects": [
         {
           "op": "populate"
@@ -2019,12 +2018,12 @@
             "kind": "allOf",
             "of": [
               {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
                 "kind": "controller",
                 "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
               }
             ]
           }
