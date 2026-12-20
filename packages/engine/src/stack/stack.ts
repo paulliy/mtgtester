@@ -128,7 +128,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
     // "Do this only once each turn" (Ondu Spiritdancer): after a yes this turn, nothing to do.
     const doOnceKey =
       top.ability.doOnceEachTurn === true
-        ? `${top.sourceFacts?.objectId ?? top.sourceCardId}:doOnce:${top.ability.description ?? ''}`
+        ? `${top.sourceFacts?.objectId ?? top.sourceId ?? top.sourceCardId}:doOnce:${top.ability.description ?? ''}`
         : undefined;
     if (doOnceKey !== undefined && s.onceEachTurnActionsTaken?.includes(doOnceKey) === true) {
       emit(ctx, 'triggerSkippedNoChoice', { description: top.description }, top.controllerId);

@@ -44,6 +44,13 @@ const probe = (oracleText: string, typeLine = 'Enchantment', types = ['Enchantme
   } as OracleCard);
 
 const relic = { name: 'Scenario Relic', typeLine: 'Artifact', manaCost: '{1}' };
+const blink = {
+  name: 'Scenario Blink',
+  typeLine: 'Instant',
+  manaCost: '{W}',
+  oracleText:
+    "Exile target creature you control, then return that card to the battlefield under its owner's control.",
+};
 const glyph = { name: 'Scenario Glyph', typeLine: 'Enchantment', manaCost: '{W}' };
 const balm = {
   name: 'Scenario Balm',
@@ -193,6 +200,32 @@ describe('batch 43', () => {
           ],
         },
         [glyph],
+      ),
+    ).toEqual([]);
+  });
+
+  it('ondu-spiritdancer-new-object — after a blink the returned Spiritdancer may copy again', () => {
+    // CR 400.7: the Spiritdancer that returns is a new object, with no memory of the yes.
+    expect(
+      play(
+        'Ondu Spiritdancer',
+        {
+          seats: {
+            P1: {
+              battlefield: ['Ondu Spiritdancer', 'Plains', 'Plains', 'Plains'],
+              hand: ['Scenario Glyph', 'Scenario Glyph', 'Scenario Blink'],
+            },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Scenario Glyph/' },
+            { player: 'P1', choose: 'Yes' },
+            { player: 'P1', choose: '/^Cast Scenario Blink/', targets: ['Ondu Spiritdancer'] },
+            { player: 'P1', choose: '/^Cast Scenario Glyph/' },
+            { player: 'P1', choose: 'Yes' },
+          ],
+          expect: [{ event: { type: 'tokenCreated', count: 2 } }],
+        },
+        [glyph, blink],
       ),
     ).toEqual([]);
   });
