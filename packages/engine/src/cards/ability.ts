@@ -1857,6 +1857,8 @@ export type Effect =
       /** "under its owner's control" (Gift of Immortality); the ability's controller otherwise. */
       under?: 'owner';
       gainsHaste?: true;
+      /** "… to the battlefield tapped" (Undergrowth Recon). */
+      tapped?: true;
     }
   /**
    * "Put target creature card from a graveyard onto the battlefield under your control. You
@@ -1919,7 +1921,13 @@ export type Effect =
    * Study): mill `count`, then return one card matching `filter` from among the milled cards still
    * in the graveyard they went to. Mandatory when one exists (CR 701.17c follows a milled card).
    */
-  | { op: 'millThenReturnMilledCard'; count: number; filter: Selector }
+  | {
+      op: 'millThenReturnMilledCard';
+      count: number;
+      filter: Selector;
+      /** "You may put … from among them": the pick may be declined. */
+      optional?: true;
+    }
   | {
       op: 'handToBattlefield';
       filter: Selector;
@@ -2700,7 +2708,14 @@ export type Effect =
    * 603.6a), each with one `counter` on it as it enters (CR 122.6) and, from then on, with
    * `addTypes` in addition to its other types (The War in Heaven).
    */
-  | { op: 'reanimateEachChosen'; targetSlot: number; counter?: string; addTypes?: string[] }
+  | {
+      op: 'reanimateEachChosen';
+      targetSlot: number;
+      counter?: string;
+      addTypes?: string[];
+      /** "… to the battlefield tapped". */
+      tapped?: true;
+    }
   /** "Return up to N target … cards from your graveyard to your hand": each chosen card still there. */
   | { op: 'graveyardToHandEachChosen'; targetSlot: number }
   /**
@@ -3198,4 +3213,17 @@ export interface Ability {
    * while its source sits in the graveyard rather than the battlefield.
    */
   functionsInGraveyard?: true;
+  /**
+   * "This ability triggers only once each turn" on a head with no per-object dispatcher limit
+   * (cast, discard, life and other player events): after this source's first trigger in a turn,
+   * later ones are removed before they go on the stack. Extra-trigger effects cannot raise it
+   * above one (CR 603.2d). Object heads keep the limit on `TriggerSpec.oncePerTurn`.
+   */
+  triggersOncePerTurn?: true;
+  /**
+   * "You may … Do this only once each turn" (Ondu Spiritdancer): an optional trigger still
+   * triggers every time, but once its controller has said yes this turn, later resolutions do
+   * nothing.
+   */
+  doOnceEachTurn?: true;
 }

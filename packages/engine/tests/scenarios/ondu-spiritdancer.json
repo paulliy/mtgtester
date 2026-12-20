@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Ondu Spiritdancer",
+  "supportCards": [
+    {
+      "name": "Scenario Glyph",
+      "typeLine": "Enchantment",
+      "manaCost": "{W}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ondu-spiritdancer-copies-enchantment",
+      "title": "Ondu Spiritdancer: copy the first enchantment that enters this turn",
+      "clauses": [1],
+      "instructions": [
+        "With Ondu Spiritdancer out, cast Scenario Glyph (an enchantment) and answer Yes to the trigger."
+      ],
+      "expectedOutcome": "P1 gets a token copy of Scenario Glyph. The copy entering triggers again, but that trigger does nothing.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ondu Spiritdancer", "Plains"],
+          "hand": ["Scenario Glyph"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Glyph/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Glyph", "Scenario Glyph"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "triggerSkippedNoChoice",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ondu-spiritdancer-only-once",
+      "title": "Ondu Spiritdancer: a second enchantment that turn isn't copied",
+      "clauses": [1],
+      "instructions": [
+        "With Ondu Spiritdancer out, cast Scenario Glyph and answer Yes, then cast a second Scenario Glyph."
+      ],
+      "expectedOutcome": "Do this only once each turn: there are three Glyphs (two cast, one token), and the second cast's trigger does nothing.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ondu Spiritdancer", "Plains", "Plains"],
+          "hand": ["Scenario Glyph", "Scenario Glyph"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Glyph/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Glyph/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Glyph", "Scenario Glyph", "Scenario Glyph"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "triggerSkippedNoChoice",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

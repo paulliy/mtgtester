@@ -415,6 +415,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Commune with the Gods",
+      "oracleId": "6042a806-6e6a-4f1d-9563-5932a17f32f9",
+      "patchSha256": "233189283f5b9db4d81d9f4ec31ddbbf77dce6d8444462e5f6f2afc1aedfaa7f",
+      "batch": "chunk-013",
+      "reason": "interpreter reads the reveal-top-five dig with rest into graveyard"
+    },
+    {
       "name": "Coruscation Mage",
       "oracleId": "88bb91b5-2ccd-4ce9-8cd4-e54d63c12abf",
       "patchSha256": "9a0520618aecf202015f8b92d9e73ec328e677ae4f1fd1e6aa402276da1c8032",
@@ -476,6 +483,20 @@
       "patchSha256": "abfbb39d0095cdd85211e4a3f34ff4a1ef296bf8d5e8eab5a137a7df1ee1a619",
       "batch": "chunk-013",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Cycle of Renewal",
+      "oracleId": "77eda626-5cef-496d-b291-cfa1ee6fc1fb",
+      "patchSha256": "2b90a56d4c3fe06df530febed0382ed04695c67874162fd2fe337b98cccc075c",
+      "batch": "chunk-002",
+      "reason": "interpreter reads the sacrifice-a-permanent sentence"
+    },
+    {
+      "name": "Daemogoth Titan",
+      "oracleId": "a52e73bb-47cb-4912-9b81-4ae40641eabb",
+      "patchSha256": "0a1ab25b84ebc62bbfe6d90c792f6c52f56a2288b288946f81b2c1ef5bf3fddc",
+      "batch": "chunk-006",
+      "reason": "interpreter reads the sacrifice-a-permanent sentence"
     },
     {
       "name": "Dagger Caster",
@@ -1603,6 +1624,13 @@
       "patchSha256": "6a91dab3a3fc7b86449c322e7a604f17db261ed356bbae1a422236995e9b3149",
       "batch": "chunk-004",
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
+      "name": "Palani's Hatcher",
+      "oracleId": "ce6b6869-e4d7-4156-b66d-57fc224e4b20",
+      "patchSha256": "52df3b697109f7965e07f8f0dbb71c1cb27f4ccdad8c843a2bb7e405dcabdf65",
+      "batch": "chunk-004",
+      "reason": "interpreter reads the sacrifice-a-permanent sentence"
     },
     {
       "name": "Patron Wizard",

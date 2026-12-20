@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "card": "Satyr Wayfinder",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "satyr-wayfinder-takes-land",
+      "title": "Satyr Wayfinder: take a land and mill the rest",
+      "clauses": [1],
+      "instructions": [
+        "Cast Satyr Wayfinder. Its enters trigger reveals the top four cards (Scenario Bear, Mountain, Scenario Ogre, Scenario Balm); put Mountain into your hand."
+      ],
+      "expectedOutcome": "Mountain is in P1's hand and the other three revealed cards are in the graveyard. The fifth card (Island) stays in the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Satyr Wayfinder"],
+          "libraryTop": ["Scenario Bear", "Mountain", "Scenario Ogre", "Scenario Balm", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Satyr Wayfinder/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre", "Scenario Balm"],
+            "lacks": ["Island", "Mountain"]
+          }
+        },
+        {
+          "event": {
+            "type": "revealCard",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "satyr-wayfinder-no-land",
+      "title": "Satyr Wayfinder: with no land revealed, all four are milled",
+      "clauses": [1],
+      "instructions": ["Cast Satyr Wayfinder with no land among the top four cards."],
+      "expectedOutcome": "Nothing can go to hand; all four revealed cards go to the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Satyr Wayfinder"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre", "Scenario Balm", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Satyr Wayfinder/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre", "Scenario Balm", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

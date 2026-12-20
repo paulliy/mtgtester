@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Helping Hand",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "helping-hand-returns-tapped",
+      "title": "Helping Hand: return a small creature card tapped",
+      "clauses": [1],
+      "instructions": [
+        "Cast Helping Hand targeting Scenario Bear (mana value 1) in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Bear is on the battlefield, tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains"],
+          "hand": ["Helping Hand"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Helping Hand/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Helping Hand"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "helping-hand-big-creature-not-a-target",
+      "title": "Helping Hand: a mana value 4 creature card isn't a legal target",
+      "clauses": [1],
+      "instructions": [
+        "With only Scenario Ogre (mana value 4) in the graveyard, try to cast Helping Hand."
+      ],
+      "expectedOutcome": "Helping Hand has no legal target, so it can't be cast; it stays in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains"],
+          "hand": ["Helping Hand"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Helping Hand"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

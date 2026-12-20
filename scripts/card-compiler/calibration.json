@@ -2005,45 +2005,6 @@
       }
     },
     {
-      "id": "satyr-wayfinder",
-      "name": "Satyr Wayfinder",
-      "expected": "different",
-      "origin": "chunk 002 audit: reveals only the chosen card; the card reveals all four",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "lookAtTopN",
-                "count": 4,
-                "mayPut": {
-                  "filter": {
-                    "kind": "type",
-                    "value": "Land"
-                  },
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "reveal": true
-                },
-                "rest": "graveyard"
-              }
-            ],
-            "description": "When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard."
-          }
-        ]
-      }
-    },
-    {
       "id": "minas-morgul-dark-fortress",
       "name": "Minas Morgul, Dark Fortress",
       "expected": "different",

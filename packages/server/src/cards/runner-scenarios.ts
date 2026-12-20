@@ -1167,6 +1167,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'demonic-taskmaster.json',
+    file: scenarioFile(
+      'demonic-taskmaster.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/demonic-taskmaster.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'denethor-ruling-steward.json',
     file: scenarioFile(
       'denethor-ruling-steward.json',
@@ -1428,6 +1441,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'dwarven-grunt.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/dwarven-grunt.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'eerie-gravestone.json',
+    file: scenarioFile(
+      'eerie-gravestone.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/eerie-gravestone.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2153,6 +2179,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/helm-of-the-host.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'helping-hand.json',
+    file: scenarioFile(
+      'helping-hand.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/helping-hand.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3172,6 +3208,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'ondu-spiritdancer.json',
+    file: scenarioFile(
+      'ondu-spiritdancer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ondu-spiritdancer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ophiomancer.json',
     file: scenarioFile(
       'ophiomancer.json',
@@ -3367,6 +3416,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'plea-for-power.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/plea-for-power.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'poetic-ingenuity.json',
+    file: scenarioFile(
+      'poetic-ingenuity.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/poetic-ingenuity.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3814,6 +3876,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/sarkhan-unbroken.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'satyr-wayfinder.json',
+    file: scenarioFile(
+      'satyr-wayfinder.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/satyr-wayfinder.json',
           import.meta.url,
         ),
         'utf8',

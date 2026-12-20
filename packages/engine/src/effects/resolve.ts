@@ -6935,13 +6935,23 @@ function* executeAbilityEffects(
               selectorSource,
             ),
         );
-        // "Return a creature card milled this way": mandatory whenever one exists.
+        // "Return a creature card milled this way": mandatory whenever one exists; "you may put
+        // … from among them" can be declined.
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
           prompt: `${source.name}: return a card milled this way to your hand`,
           cards: choices,
           type: 'returnToHand',
           verb: 'Return',
+          ...(effect.optional === true
+            ? {
+                decline: {
+                  type: 'returnToHand',
+                  description: "Don't put a card into your hand",
+                  verb: 'Decline',
+                },
+              }
+            : {}),
         });
         if (chosen !== null) yield* moveObject(ctx, chosen, { zone: 'hand' });
         break;
@@ -8759,6 +8769,7 @@ function* executeAbilityEffects(
         const entered = yield* moveObject(ctx, cardObj, {
           zone: 'battlefield',
           controllerId: effect.under === 'owner' ? cardObj.ownerId : source.controllerId,
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
         });
         if (effect.gainsHaste === true && entered !== null && entered.zone === 'battlefield')
           ctx.state.effects.push({
@@ -10845,6 +10856,7 @@ function* executeAbilityEffects(
           controllerId: source.controllerId,
           ...(effect.counter === undefined ? {} : { withCounters: { [effect.counter]: 1 } }),
           ...(effect.addTypes === undefined ? {} : { addTypes: effect.addTypes }),
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
         });
         break;
       }

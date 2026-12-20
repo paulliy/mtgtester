@@ -10006,8 +10006,7 @@
     "oracleId": "2469c0b7-a045-4733-bf53-28f3fdbe3797",
     "name": "Cosmic Crucible",
     "handledLines": [
-      "At the beginning of your first main phase, add four mana in any combination of colors.",
-      "Whenever you cast a noncreature spell, you may copy it. You may choose new targets for the copy. Do this only once each turn."
+      "At the beginning of your first main phase, add four mana in any combination of colors."
     ],
     "def": {
       "triggers": [
@@ -25824,47 +25823,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "6042a806-6e6a-4f1d-9563-5932a17f32f9",
-    "name": "Commune with the Gods",
-    "handledLines": [
-      "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard.",
-        "effects": [
-          {
-            "count": 5,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  }
-                ]
-              },
-              "reveal": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "604c581e-c1ba-417c-b9de-182192cc85cb",
     "name": "Taunting Kobold",
     "handledLines": [
@@ -29081,29 +29039,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "6d4e7943-1fdf-4085-8af0-658badbd0cb8:back",
-    "name": "Zoological Study",
-    "handledLines": [
-      "Mill five cards, then return a creature card milled this way to your hand."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": 5,
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "op": "millThenReturnMilledCard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
   },
   {
     "oracleId": "6d51ebd1-ceb9-42c0-8c1e-34dbbbc7bf8a",
@@ -32377,69 +32312,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "77eda626-5cef-496d-b291-cfa1ee6fc1fb",
-    "name": "Cycle of Renewal",
-    "handledLines": [
-      "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
-        "effects": [
-          {
-            "op": "sacrificeOneThen",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Land"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                }
-              ]
-            },
-            "then": []
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "destinations": [
-              {
-                "tapped": true,
-                "zone": "battlefield"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Basic"
-                },
-                {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              ]
-            },
-            "op": "searchLibrary"
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "77f1734d-ea0b-4344-8a9e-9d1a34eb6164",
@@ -43775,80 +43647,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "a52e73bb-47cb-4912-9b81-4ae40641eabb",
-    "name": "Daemogoth Titan",
-    "handledLines": [
-      "Whenever this creature attacks or blocks, sacrifice a creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks or blocks, sacrifice a creature.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              },
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        },
-        {
-          "description": "Whenever this creature attacks or blocks, sacrifice a creature.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              },
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "blocks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a54f0869-94c8-42af-9080-166efb9486a4",
@@ -55210,80 +55008,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "ce6b6869-e4d7-4156-b66d-57fc224e4b20",
-    "name": "Palani's Hatcher",
-    "handledLines": [
-      "At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Egg"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [
-                      "G"
-                    ],
-                    "name": "Dinosaur",
-                    "power": 3,
-                    "subtypes": [
-                      "Dinosaur"
-                    ],
-                    "toughness": 3,
-                    "typeLine": "Token Creature — Dinosaur",
-                    "types": [
-                      "Creature"
-                    ]
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Egg"
-              }
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
         }
       ]
     },
@@ -82244,47 +81968,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-commune-with-the-gods",
-    "name": "Commune with the Gods",
-    "handledLines": [
-      "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Reveal the top five cards of your library. You may put a creature or enchantment card from among them into your hand. Put the rest into your graveyard.",
-        "effects": [
-          {
-            "count": 5,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  }
-                ]
-              },
-              "reveal": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-conclave-mentor",
     "name": "Conclave Mentor",
     "handledLines": [
@@ -83059,8 +82742,7 @@
     "oracleId": "oracle-cosmic-crucible",
     "name": "Cosmic Crucible",
     "handledLines": [
-      "At the beginning of your first main phase, add four mana in any combination of colors.",
-      "Whenever you cast a noncreature spell, you may copy it. You may choose new targets for the copy. Do this only once each turn."
+      "At the beginning of your first main phase, add four mana in any combination of colors."
     ],
     "def": {
       "triggers": [
@@ -84233,69 +83915,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-cycle-of-renewal",
-    "name": "Cycle of Renewal",
-    "handledLines": [
-      "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
-        "effects": [
-          {
-            "op": "sacrificeOneThen",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Land"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                }
-              ]
-            },
-            "then": []
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "destinations": [
-              {
-                "tapped": true,
-                "zone": "battlefield"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Basic"
-                },
-                {
-                  "kind": "type",
-                  "value": "Land"
-                }
-              ]
-            },
-            "op": "searchLibrary"
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-cytoplast-manipulator",
     "name": "Cytoplast Manipulator",
     "handledLines": [
@@ -84389,80 +84008,6 @@
         }
       }
     }
-  },
-  {
-    "oracleId": "oracle-daemogoth-titan",
-    "name": "Daemogoth Titan",
-    "handledLines": [
-      "Whenever this creature attacks or blocks, sacrifice a creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks or blocks, sacrifice a creature.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              },
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        },
-        {
-          "description": "Whenever this creature attacks or blocks, sacrifice a creature.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              },
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "blocks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-dancing-from-dark-to-dawn",
@@ -110426,29 +109971,6 @@
     }
   },
   {
-    "oracleId": "oracle-monster-manual-zoological-study:back",
-    "name": "Zoological Study",
-    "handledLines": [
-      "Mill five cards, then return a creature card milled this way to your hand."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": 5,
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "op": "millThenReturnMilledCard"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "oracle-monstrous-vortex",
     "name": "Monstrous Vortex",
     "handledLines": [
@@ -115148,80 +114670,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-palani-s-hatcher",
-    "name": "Palani's Hatcher",
-    "handledLines": [
-      "At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token.",
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Egg"
-                  }
-                ]
-              },
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [
-                      "G"
-                    ],
-                    "name": "Dinosaur",
-                    "power": 3,
-                    "subtypes": [
-                      "Dinosaur"
-                    ],
-                    "toughness": 3,
-                    "typeLine": "Token Creature — Dinosaur",
-                    "types": [
-                      "Creature"
-                    ]
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Egg"
-              }
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
         }
       ]
     },

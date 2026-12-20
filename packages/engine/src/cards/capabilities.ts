@@ -584,6 +584,8 @@ const shapes = {
       } satisfies Fields<Objects<Property<Ability, 'modes'>>>,
     },
     functionsInGraveyard: leaf,
+    triggersOncePerTurn: leaf,
+    doOnceEachTurn: leaf,
   } satisfies Fields<Objects<Ability>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table keyed by property name, not a token
   BackFace: {
