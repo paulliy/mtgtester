@@ -25,12 +25,24 @@ export function withTemporaryFlashback(
   card: EngineCardObject,
   def: CardDefinition,
 ): CardDefinition {
-  if (
-    card.zone !== 'graveyard' ||
-    ctx.state.temporaryFlashback?.[card.cardId] !== true ||
-    def.manaCost === null
-  )
-    return def;
+  if (card.zone !== 'graveyard' || ctx.state.temporaryFlashback?.[card.cardId] !== true) return def;
+  // A split card is cast as one of its halves (CR 709.3), each for that half's mana cost
+  // (CR 709.3a): flashback offers each half from the graveyard, never fused, which only a
+  // hand allows (CR 702.102a).
+  const halves = (def.alternativeCasts ?? []).filter(
+    (alt) => alt.kind === 'split' && alt.fused !== true,
+  );
+  if (halves.length > 0)
+    return {
+      ...def,
+      alternativeCasts: [
+        ...(def.alternativeCasts ?? []),
+        // `from: 'graveyard'` marks the flashback half: no printed split half has it, and the
+        // cast is exiled as it leaves the stack (see `proposeCast`).
+        ...halves.map((half) => ({ ...half, from: 'graveyard' as const })),
+      ],
+    };
+  if (def.manaCost === null) return def;
   return {
     ...def,
     alternativeCasts: [

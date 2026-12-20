@@ -804,7 +804,13 @@ function* proposeCast(
   // CR 601.2a: the proposed spell leaves its source zone before modes, targets, and cost
   // evaluation. No cast event or cast trigger exists until the complete payment succeeds.
   removeFromCurrentZone(ctx, obj);
-  if (obj.zone === 'graveyard') recordCardLeftGraveyard(ctx, obj.ownerId);
+  if (obj.zone === 'graveyard') {
+    recordCardLeftGraveyard(ctx, obj.ownerId);
+    // The card on the stack is a new object (CR 400.7): a granted flashback stays behind, as it
+    // does when `moveObject` takes a card out of the graveyard. The casting checkpoint restores
+    // it if this proposal is rolled back.
+    if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
+  }
   const spellCard: EngineCardObject = {
     ...obj,
     id: `o-${s.nextObjectNum++}` as ObjectId,
@@ -986,6 +992,9 @@ function* proposeCast(
     cost = alt.manaCost;
     if (alt.ability === undefined)
       throw new Error('alternative spell face has no executable ability');
+    // A split half cast with a granted flashback (Snapcaster Mage) is the only half offered from
+    // a graveyard (`withTemporaryFlashback`); it is exiled as it leaves the stack (CR 702.34a).
+    exileOnResolution = alt.kind === 'split' && alt.from === 'graveyard';
     abilityDef = printedSpellDef;
   } else {
     cost =

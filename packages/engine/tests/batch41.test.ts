@@ -65,6 +65,13 @@ const big = {
   manaCost: '{3}{W}',
   oracleText: 'You gain 3 life.',
 };
+const jab = {
+  name: 'Scenario Jab',
+  typeLine: 'Sorcery',
+  manaCost: '{R}',
+  oracleText: 'Scenario Jab deals 1 damage to any target.\nRetrace',
+};
+const relic = { name: 'Scenario Relic', typeLine: 'Artifact', manaCost: '{1}' };
 const sparks = {
   name: 'Scenario Sparks',
   typeLine: 'Sorcery',
@@ -200,6 +207,81 @@ describe('batch 41', () => {
           expect: [],
         },
         [bolt],
+      ),
+    ).toThrow(/unused step/);
+  });
+
+  it('snapcaster-mage-split-card-halves — a split card is cast from the graveyard as one half, for that half’s cost, then exiled', () => {
+    expect(
+      play(
+        'Snapcaster Mage',
+        {
+          seats: {
+            P1: {
+              hand: ['Snapcaster Mage'],
+              graveyard: ['Wear // Tear'],
+              battlefield: ['Island', 'Island', 'Mountain', 'Mountain'],
+            },
+            P2: { battlefield: ['Scenario Relic'] },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Snapcaster Mage/' },
+            { player: 'P1', choose: '/Cast Wear .* as Wear/', targets: ['Scenario Relic'] },
+          ],
+          expect: [
+            { zone: { player: 'P2', zone: 'graveyard', has: ['Scenario Relic'] } },
+            { zone: { player: 'P1', zone: 'exile', has: ['Wear // Tear'] } },
+          ],
+        },
+        [relic],
+      ),
+    ).toEqual([]);
+  });
+
+  it('snapcaster-mage-split-card-never-fused — flashback does not offer the fused cast', () => {
+    expect(() =>
+      play(
+        'Snapcaster Mage',
+        {
+          seats: {
+            P1: {
+              hand: ['Snapcaster Mage'],
+              graveyard: ['Wear // Tear'],
+              battlefield: ['Island', 'Island', 'Mountain', 'Mountain', 'Plains'],
+            },
+            P2: { battlefield: ['Scenario Relic'] },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Snapcaster Mage/' },
+            { player: 'P1', choose: '/Cast Wear .* fused/' },
+          ],
+          expect: [],
+        },
+        [relic],
+      ),
+    ).toThrow(/unused step/);
+  });
+
+  it('snapcaster-mage-flashback-ends-when-cast-another-way — retraced back to the graveyard, it is a new card with no flashback', () => {
+    expect(() =>
+      play(
+        'Snapcaster Mage',
+        {
+          seats: {
+            P1: {
+              hand: ['Snapcaster Mage', 'Mountain'],
+              graveyard: ['Scenario Jab'],
+              battlefield: ['Island', 'Island', 'Mountain', 'Mountain'],
+            },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Snapcaster Mage/' },
+            { player: 'P1', choose: '/Cast Scenario Jab.*retrace/i', targets: ['P2'] },
+            { player: 'P1', choose: '/Cast Scenario Jab/', targets: ['P3'] },
+          ],
+          expect: [],
+        },
+        [jab],
       ),
     ).toThrow(/unused step/);
   });
