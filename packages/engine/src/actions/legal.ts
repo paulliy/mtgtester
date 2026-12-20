@@ -14,7 +14,7 @@ import type { RoomDoor } from '../cards/spell-faces';
 import { assertNever } from '../utils/assert-never';
 import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
-import { mayCastCommanderFromCommand } from '../casting/permissions';
+import { mayCastCommanderFromCommand, withTemporaryFlashback } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
@@ -924,7 +924,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     plotCast = false,
   ): void => {
     if (fromCommand && !mayCastCommanderFromCommand(player, obj)) return;
-    const def = getDefByOracleId(ctx, obj.oracleId, obj.name);
+    const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
+    const def = fromGraveyard ? withTemporaryFlashback(ctx, obj, printedDef) : printedDef;
     let paymentCtx = ctx;
     let paymentPlayer = player;
     let paymentSources = sources;

@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2090 | 9.40% |
-| line | 1893 | 10.33% |
-| subject | 989 | 4.55% |
+| effect | 2081 | 9.37% |
+| line | 1910 | 10.41% |
+| subject | 984 | 4.53% |
 | trigger event | 299 | 1.21% |
 | cost | 231 | 0.95% |
-| target | 146 | 0.63% |
+| target | 142 | 0.60% |
 | condition | 121 | 0.61% |
 | amount | 116 | 0.46% |
-| card filter | 21 | 0.07% |
+| card filter | 22 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2090)
+## effect (2081)
 
 - 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 
-## line (1893)
+## line (1910)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (989)
+## subject (984)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -109,9 +109,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `return a forest you control to its owner's hand` (Quirion Ranger, Scryb Ranger)
 - 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
 
-## target (146)
+## target (142)
 
-- 5 × `instant or sorcery card in your graveyard` (Snapcaster Mage, Flashback, Sphinx of Forgotten Lore)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor, Pest Infestation)
@@ -126,6 +125,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature defending player controls` (Conformer Shuriken, Sensational Spider-Man)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
 
 ## condition (121)
 
@@ -163,7 +163,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
-## card filter (21)
+## card filter (22)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
@@ -177,9 +177,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `activate abilities` (Cryptic Trilobite)
 - 1 × `card that shares a creature type with that creature` (Conjurer's Mantle)
 - 1 × `artifact creature` (Scarecrone)
+- 1 × `instant, sorcery,` (Scholar of the Lost Trove)
 - 1 × `historic permanent card` (Thran Temporal Gateway)
 - 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
-- 1 × `noncreature artifact` (Salvaging Station)
 
 ## spell filter (11)
 

@@ -2125,6 +2125,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hero-of-iroas.json',
+    file: scenarioFile(
+      'hero-of-iroas.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/hero-of-iroas.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hero-of-precinct-one.json',
     file: scenarioFile(
       'hero-of-precinct-one.json',
@@ -4106,6 +4116,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'snapcaster-mage.json',
+    file: scenarioFile(
+      'snapcaster-mage.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/snapcaster-mage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'souls-attendant.json',
     file: scenarioFile(
       'souls-attendant.json',
@@ -4684,6 +4707,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'torrential-gearhulk.json',
+    file: scenarioFile(
+      'torrential-gearhulk.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/torrential-gearhulk.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'trailblazers-boots.json',
     file: scenarioFile(
       'trailblazers-boots.json',
@@ -4692,6 +4728,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/trailblazers-boots.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'traumatize.json',
+    file: scenarioFile(
+      'traumatize.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/traumatize.json', import.meta.url),
         'utf8',
       ),
     ),

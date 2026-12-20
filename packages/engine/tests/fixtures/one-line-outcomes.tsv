@@ -366,7 +366,7 @@ rank	outcome	definition
 1252	blocked	366521a3de8bdceb
 1258	modeled	dfce0cd214c659be
 1260	blocked	a95de24a68482b92
-1262	blocked	730a663a57b6df92
+1262	modeled	7b7189248baecd4a
 1265	blocked	70850c72282513fc
 1266	blocked	e93d78413da6403d
 1267	blocked	7d7ede973ec3770c
@@ -427,7 +427,7 @@ rank	outcome	definition
 1405	blocked	599a59a124e1efa0
 1408	blocked	d9fd0a037d855b0a
 1418	blocked	2ade86c51704cfc6
-1419	blocked	d1180e0c23befbf4
+1419	modeled	ee325a2793b45157
 1422	blocked	2ee2b4be2d0fe309
 1423	blocked	8366450b22ec24c8
 1430	blocked	28b9c37e46e6877d
@@ -548,7 +548,7 @@ rank	outcome	definition
 1709	modeled	378defa30bd952cc
 1713	blocked	7655ea2d4ced7536
 1714	blocked	d851552f9e3ea2c1
-1716	blocked	279a74f6a5c43b88
+1716	modeled	c6e2a05e287de326
 1717	blocked	eeab029ba00f8609
 1722	["instant/sorcery with no interpretable effect"]	c0eff9cbe726bc53
 1725	blocked	8ac76dac6ad9f6de
@@ -941,7 +941,7 @@ rank	outcome	definition
 2633	blocked	5185c156caf962c3
 2639	blocked	b4b294494608a38a
 2640	blocked	9a05addbe04be9d5
-2641	blocked	fb904850f6d56956
+2641	modeled	f7b0009945b81a09
 2644	["instant/sorcery with no interpretable effect"]	2f10c05445a9a472
 2647	modeled	1f642034d4a26646
 2648	blocked	8b5ecdf7bd227acc
@@ -971,7 +971,7 @@ rank	outcome	definition
 2698	blocked	17a078508e55b521
 2700	modeled	111ffb85b4b4eed1
 2701	blocked	3faabbb3a1900bc1
-2703	blocked	f535bbc83e368991
+2703	modeled	58cd2d9ae9e554dd
 2704	blocked	6fb60c129893dbf3
 2706	modeled	e47035650aa39c3e
 2707	blocked	f2b3d9be9acc571b
@@ -1921,7 +1921,7 @@ rank	outcome	definition
 4748	blocked	3dc1ff3747bc7d90
 4749	blocked	4b175123cf47c55c
 4752	blocked	a16c41328de37005
-4753	blocked	57954f48bd94b13f
+4753	["unrecognized rules text: \"Whenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard.\""]	bd04f16ee6b3c33c
 4755	modeled	b1759300ecd2a8ff
 4756	modeled	068aecec8683f916
 4757	modeled	3bb10fb347bfd2be
@@ -2054,7 +2054,7 @@ rank	outcome	definition
 5034	blocked	5def740bec40831f
 5035	blocked	1354aa3fb0bc051c
 5036	blocked	dacdae3a094f6924
-5041	blocked	5c15503f8ccef107
+5041	modeled	2ab1ccced28b2c31
 5042	blocked	7e59f868664176a8
 5045	blocked	3170cb02805c4350
 5046	modeled	36e23f2b0191bc8c
@@ -3062,7 +3062,7 @@ rank	outcome	definition
 7087	blocked	a97197c6832b0621
 7090	["unrecognized rules text: \"Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"\""]	909b8117df443b67
 7092	blocked	65f9fb19fec36ec2
-7094	blocked	55737394d8f108cd
+7094	modeled	8856fed5b1f18296
 7095	blocked	41137f924f03d7ff
 7096	blocked	463a0545e88a68eb
 7101	blocked	eaeb76f8a47f4402
@@ -3250,7 +3250,7 @@ rank	outcome	definition
 7489	blocked	9f09b4474097d04f
 7490	blocked	f8ad808e50179002
 7496	blocked	5c9911f835604dac
-7497	blocked	75f16b1355ae80b6
+7497	modeled	0e18db95761d7c5d
 7498	blocked	41d21cd0026c109a
 7500	blocked	bfc68ba5b7dede8d
 7502	blocked	73b72a3356f32c6f
@@ -3450,7 +3450,7 @@ rank	outcome	definition
 7901	blocked	b662a5c77da6d13a
 7902	blocked	2e48e67f1565163b
 7903	modeled	00c03d6ebedb6aa8
-7907	blocked	2ef859937fe7fae3
+7907	["unrecognized rules text: \"Whenever this creature attacks, you may cast target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard.\""]	4d739d9e17ef96ad
 7908	blocked	c05e719f007e804c
 7910	blocked	fc742131018f3594
 7911	blocked	fe6df10e6b9bef29
@@ -3480,7 +3480,7 @@ rank	outcome	definition
 7951	blocked	6a3abc531a02b413
 7952	blocked	2f690b9ee670a471
 7958	blocked	d0c2ea82f54b9d92
-7960	blocked	0f42556ea1ce180e
+7960	modeled	8e944f9e24974ff2
 7963	blocked	914dfeaf76e6aba5
 7964	blocked	88c2b7224a400446
 7965	blocked	f6eb045faef3a50c
@@ -3882,7 +3882,7 @@ rank	outcome	definition
 8777	blocked	2ae94d859f2ea440
 8778	modeled	59442a57c7908952
 8779	blocked	13f7218396d1a43f
-8780	blocked	2c46d131c49f5b37
+8780	modeled	dd59e8573e031a92
 8785	modeled	ba2e57925cf4292a
 8786	blocked	7318088f3f41878f
 8788	blocked	4d389d0244f65f75
@@ -4015,7 +4015,7 @@ rank	outcome	definition
 9040	blocked	7760a4e5b68f9d48
 9043	blocked	bbc2db4f9f977835
 9044	modeled	912c478cfadebee0
-9045	blocked	6a57b76853f620a6
+9045	modeled	18f16fcf7eeda9a0
 9047	blocked	28ee57e682db8fdd
 9050	modeled	376d731f298065ec
 9051	blocked	5d41fbb488b849fa
@@ -4928,7 +4928,7 @@ rank	outcome	definition
 10840	blocked	8c825eb8065aefa9
 10844	modeled	d2d1331da77a6613
 10845	modeled	0e3f43aa35911570
-10846	blocked	cb44312439058412
+10846	modeled	2cb3b3363c219c5c
 10847	blocked	52a5f2fa7ecfc46d
 10849	blocked	f034ed6efaea8c16
 10851	blocked	28c900267fb63ef7
@@ -5133,14 +5133,14 @@ rank	outcome	definition
 11291	modeled	6b0f6f84a7dd3b93
 11292	blocked	04e1012632337ac8
 11294	blocked	daf84395683436a6
-11295	blocked	4a2c5df38447412a
+11295	modeled	1015eceb8240f461
 11297	blocked	2ebdd2f7fc319ac3
 11298	blocked	acf1dc33d341e49f
 11301	blocked	f09fcd6ab054d070
 11302	blocked	fa5f73ad485bb24e
 11304	blocked	404400a095b1a039
 11305	blocked	886b2ba02f28937f
-11307	blocked	62139567b5ec62ff
+11307	["unrecognized rules text: \"{T}: Put a coin counter on this artifact. When you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on this artifact from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard. Activate only as a sorcery.\""]	7f46980531890a47
 11311	modeled	02211ea28e77b09c
 11312	blocked	ab5520fcc351bac9
 11315	modeled	df59fcd02ff7a3b2
@@ -5803,7 +5803,7 @@ rank	outcome	definition
 12609	blocked	71860e461a1d4215
 12610	blocked	233d5a938253aefd
 12611	blocked	5d851c52034160db
-12613	blocked	ca7a1acc39384e9e
+12613	modeled	3a128a25d4f2ee3c
 12614	blocked	f78feddbbf30899d
 12615	blocked	0c76888ab335be3e
 12618	blocked	917082d994976ea2

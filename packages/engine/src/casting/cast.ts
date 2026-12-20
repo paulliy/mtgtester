@@ -18,7 +18,7 @@ import { evaluateCondition } from '../cards/condition';
 import type { Ability, AbilityCost, CardDefinition } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
 import { payLife, payManaCost, paySpellAdditionalCosts } from '../effects/resolve';
-import { mayCastCommanderFromCommand } from './permissions';
+import { mayCastCommanderFromCommand, withTemporaryFlashback } from './permissions';
 
 import { evaluateValueIn } from '../effects/values';
 import { emit, debug } from '../log/log';
@@ -512,7 +512,7 @@ function* proposeCast(
   ) {
     throw new Error('command-zone casting permission is not legal');
   }
-  const def = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  const def = withTemporaryFlashback(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name));
   requireModeled(def, 'casting a spell');
   if (
     resolutionPermission === undefined &&

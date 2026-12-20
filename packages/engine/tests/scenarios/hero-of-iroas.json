@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Hero of Iroas",
+  "supportCards": [
+    {
+      "name": "Scenario Blessing",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Target creature gains vigilance until end of turn."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hero-of-iroas-heroic-counter",
+      "title": "Hero of Iroas: a spell you cast that targets it gives it a +1/+1 counter",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Blessing targeting Hero of Iroas."],
+      "expectedOutcome": "Heroic triggers: Hero of Iroas gets a +1/+1 counter and vigilance.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blessing"],
+          "battlefield": ["Hero of Iroas", "Scenario Bear", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blessing/",
+          "targets": ["Hero of Iroas"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Hero of Iroas",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Hero of Iroas",
+            "has": ["vigilance"],
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero-of-iroas-other-target-no-counter",
+      "title": "Hero of Iroas: a spell targeting another creature doesn't trigger it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Blessing targeting Scenario Bear."],
+      "expectedOutcome": "Hero of Iroas gets no counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blessing"],
+          "battlefield": ["Hero of Iroas", "Scenario Bear", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blessing/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Hero of Iroas",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["vigilance"],
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

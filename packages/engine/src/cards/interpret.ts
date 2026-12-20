@@ -4015,7 +4015,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "Create two 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token:
     // Add {C}."": the quoted ability belongs to the tokens just created, so read it as the
     // one-sentence "… tokens with "…"" form the token grammar already handles.
-    .replace(/(tokens?)\. (?:It has|They have|They each have) ("[^"\n]+")/g, '$1 with $2');
+    .replace(/(tokens?)\. (?:It has|They have|They each have) ("[^"\n]+")/g, '$1 with $2')
+    // "… gains flashback until end of turn. The flashback cost is equal to its mana cost."
+    // (Snapcaster Mage): the second sentence only sets the first one's cost.
+    .replace(
+      /gains flashback until end of turn\. The flashback cost is equal to (?:its|that card's) mana cost/g,
+      'gains flashback until end of turn with a flashback cost equal to its mana cost',
+    )
+    // "… without paying its mana cost. If that spell would be put into your graveyard, exile it
+    // instead." (Torrential Gearhulk): a replacement on the spell the first sentence casts.
+    .replace(
+      /from your graveyard without paying its mana cost\. If that spell would be put into your graveyard, exile it instead/g,
+      'from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard',
+    );
 
   // Whole-card block patterns that only mean something read together: a modal spell's mode
   // choice (CR 601.2b) and Stubborn Denial's Ferocious clause, which shares line 1's target

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Snapcaster Mage",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "snapcaster-mage-flashback-bolt",
+      "title": "Snapcaster Mage: give an instant flashback and cast it from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Cast Snapcaster Mage targeting Scenario Bolt in your graveyard, then cast Scenario Bolt from your graveyard for {R} at P2."
+      ],
+      "expectedOutcome": "Scenario Bolt deals 3 damage to P2 (37 life) and is exiled as flashback says.",
+      "seats": {
+        "P1": {
+          "hand": ["Snapcaster Mage"],
+          "graveyard": ["Scenario Bolt"],
+          "battlefield": ["Island", "Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Snapcaster Mage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Bolt/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bolt"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "snapcaster-mage-creature-card-not-a-target",
+      "title": "Snapcaster Mage: a creature card in the graveyard gets no flashback",
+      "clauses": [2],
+      "instructions": [
+        "Cast Snapcaster Mage with only Scenario Bear (a creature card) in your graveyard."
+      ],
+      "expectedOutcome": "The trigger has no legal target; Scenario Bear stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Snapcaster Mage"],
+          "graveyard": ["Scenario Bear"],
+          "battlefield": ["Island", "Island", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Snapcaster Mage/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Snapcaster Mage"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

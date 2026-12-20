@@ -241,7 +241,15 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const countersPutByYou = firstLine.match(
     /^whenever you put (?:a|one or more) counters? on (.+?), (.*)$/,
   );
-  if (valiant !== null) {
+  // Heroic (Hero of Iroas, Akroan Crusader): "Whenever you cast a spell that targets this
+  // creature" — any of the spell's announced targets is this permanent (CR 115.1, 601.2c).
+  const heroic = firstLine.match(
+    /^whenever you cast a spell that targets (?:~|this creature), (.*)$/,
+  );
+  if (heroic !== null) {
+    heads = [{ when: 'castsSpell', caster: 'you', targetFilter: { kind: 'self' } }];
+    body = heroic[1] as string;
+  } else if (valiant !== null) {
     heads = [
       { when: 'becomesTargeted', subject: SELF_SUBJECT, targetedBy: 'yoursFirstTimeEachTurn' },
     ];

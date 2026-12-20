@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Traumatize",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "traumatize-mills-half-rounded-down",
+      "title": "Traumatize: P2 mills half their library, rounded down",
+      "clauses": [1],
+      "instructions": ["Cast Traumatize targeting P2."],
+      "expectedOutcome": "P2 mills half of their library (rounded down).",
+      "seats": {
+        "P1": {
+          "hand": ["Traumatize"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Traumatize/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "mill",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "traumatize-other-players-keep-libraries",
+      "title": "Traumatize: only the targeted player mills",
+      "clauses": [1],
+      "instructions": ["Cast Traumatize targeting P2."],
+      "expectedOutcome": "P3 and P4 mill nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Traumatize"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Traumatize/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "lacks": ["Forest", "Plains", "Swamp", "Island", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "graveyard",
+            "lacks": ["Forest", "Plains", "Swamp", "Island", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Forest", "Plains", "Swamp", "Island", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}
