@@ -245,7 +245,7 @@ function validateTargets(targets: TargetSpec[], path: string, issues: AuthoringI
     if (
       spec.stackKind !== undefined &&
       (spec.kind !== 'stackObject' ||
-        !['spell', 'activatedAbility', 'triggeredAbility'].includes(spec.stackKind))
+        !['spell', 'activatedAbility', 'triggeredAbility', 'ability'].includes(spec.stackKind))
     )
       issues.push({
         path: `${at}.stackKind`,

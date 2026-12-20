@@ -28827,6 +28827,153 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "6629a48b-be9a-4636-8add-69d096a1ca7e": {
+      "name": "Double Vision",
+      "oracleSha256": "3866498f6401aa197bab31e5c6c521a2f7fafcf0ab98db046227d2d2ac828517",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.",
+          "implementation": [
+            "interpreter: first-instant-or-sorcery castsSpell trigger (ordinal 1); \"copy that spell. You may choose new targets for the copy\" reads as copyCastSpell bound to the cast spell, whose copy may change its targets (CR 707.10c)"
+          ],
+          "engineTestIds": [
+            "cards/double-vision.test.ts::double-vision-copies-first-spell",
+            "cards/double-vision.test.ts::double-vision-second-spell-not-copied",
+            "batch42.test.ts::double-vision-new-targets",
+            "batch42.test.ts::double-vision-second-spell"
+          ],
+          "viewerScenarioIds": [
+            "double-vision-copies-first-spell",
+            "double-vision-second-spell-not-copied"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cf751552-156f-4f81-ac94-9814dce099f9": {
+      "name": "Strionic Resonator",
+      "oracleSha256": "8ceb9b1839c91b8943fe600d6001fc55cfbe67770e70d8ff0f2cf6f47d024794",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")",
+          "implementation": [
+            "interpreter: {2}, {T} activated ability targeting a stackObject with stackKind triggeredAbility you control; copyTargetAbility makes one copy whose targets may change (CR 707.10c)"
+          ],
+          "engineTestIds": [
+            "cards/strionic-resonator.test.ts::strionic-resonator-copies-trigger",
+            "cards/strionic-resonator.test.ts::strionic-resonator-spell-not-a-target",
+            "batch42.test.ts::strionic-resonator-copies-trigger",
+            "batch42.test.ts::strionic-resonator-not-a-spell"
+          ],
+          "viewerScenarioIds": [
+            "strionic-resonator-copies-trigger",
+            "strionic-resonator-spell-not-a-target"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ed2e8718-4b20-4310-96ce-05a29a24ef32": {
+      "name": "Drafna, Founder of Lat-Nam",
+      "oracleSha256": "f450b6b0e2934f460099f554aa307ae91aba3080fb7c9fe7750f5037c6f48c7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}{U}: Return target artifact you control to its owner's hand.",
+          "implementation": [
+            "interpreter: return target artifact you control to its owner’s hand (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}, {T}: Copy target artifact spell you control. (The copy becomes a token.)",
+          "implementation": [
+            "interpreter: {3}, {T} activated ability targeting an artifact spell you control; copyTargetSpell keeps its targets, and a permanent spell copy becomes a token (CR 707.10, 608.3f)"
+          ],
+          "engineTestIds": [
+            "cards/drafna-founder-of-lat-nam.test.ts::drafna-copies-artifact-spell",
+            "cards/drafna-founder-of-lat-nam.test.ts::drafna-instant-not-a-target",
+            "batch42.test.ts::drafna-copies-artifact-spell",
+            "batch42.test.ts::drafna-not-an-instant"
+          ],
+          "viewerScenarioIds": ["drafna-copies-artifact-spell", "drafna-instant-not-a-target"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d36acdfe-2b1b-4c19-8b81-0b3127e480fe": {
+      "name": "Necroduality",
+      "oracleSha256": "61df389eea0b2388448368b8316fd1580b69166b3d9cab7e83f18ea77013ccaa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a nontoken Zombie you control enters, create a token that's a copy of that creature.",
+          "implementation": [
+            "interpreter: nontoken Zombie you control enters trigger; \"create a token that’s a copy of that creature\" is createTokenCopyOf the trigger object"
+          ],
+          "engineTestIds": [
+            "cards/necroduality.test.ts::necroduality-copies-zombie",
+            "cards/necroduality.test.ts::necroduality-non-zombie-no-copy",
+            "batch42.test.ts::necroduality-copies-zombie"
+          ],
+          "viewerScenarioIds": ["necroduality-copies-zombie", "necroduality-non-zombie-no-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9720c63-5aa7-4fb8-8d71-8f55d8b1337b": {
+      "name": "Secrets of the Dead",
+      "oracleSha256": "c53b0fe9234d15618b42ca8ef8586cd7a9b130f2a27e65701a5c842e5f54414b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a spell from your graveyard, draw a card.",
+          "implementation": [
+            "interpreter: castsSpell trigger with castFrom yourGraveyard: the spell was cast from its caster’s own graveyard (CR 601.2a); draws a card"
+          ],
+          "engineTestIds": [
+            "cards/secrets-of-the-dead.test.ts::secrets-of-the-dead-flashback-draws",
+            "cards/secrets-of-the-dead.test.ts::secrets-of-the-dead-hand-cast-no-draw",
+            "batch42.test.ts::secrets-of-the-dead-graveyard-cast"
+          ],
+          "viewerScenarioIds": [
+            "secrets-of-the-dead-flashback-draws",
+            "secrets-of-the-dead-hand-cast-no-draw"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "60dd4233-ee50-42b8-88f5-ac5d105d83cd": {
+      "name": "Double Down",
+      "oracleSha256": "f2464349f327e2dcd007d77e356b7cfe0008333c42086b8dbf8e4f47695f8989",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast an outlaw spell, copy that spell. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws. Copies of permanent spells become tokens.)",
+          "implementation": [
+            "interpreter: castsSpell trigger for an outlaw spell (Assassin, Mercenary, Pirate, Rogue, or Warlock, CR 700.12); \"copy that spell\" with no new-targets rider is copyCastSpell keepTargets, and a permanent spell copy becomes a token"
+          ],
+          "engineTestIds": [
+            "cards/double-down.test.ts::double-down-copies-outlaw-spell",
+            "cards/double-down.test.ts::double-down-creature-copy-becomes-token",
+            "cards/double-down.test.ts::double-down-non-outlaw-not-copied",
+            "batch42.test.ts::double-down-copy-keeps-targets",
+            "batch42.test.ts::double-down-non-outlaw",
+            "batch42.test.ts::double-down-permanent-copy"
+          ],
+          "viewerScenarioIds": [
+            "double-down-copies-outlaw-spell",
+            "double-down-creature-copy-becomes-token",
+            "double-down-non-outlaw-not-copied"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

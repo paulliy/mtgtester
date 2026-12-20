@@ -224,12 +224,8 @@ export function registerMARCHESA_THE_BLACK_ROSEOverrides(): void {
       description: 'Counter target spell',
     }),
   });
-  // Catalog audit batch 5: sacrifice-a-nontoken-creature alternative costs are claimed, not authored.
-  unsupportedCard(
-    'f586ecb8-310c-4f40-a766-6a7ca46a254d',
-    'Flare of Duplication',
-    'Sacrifice alternative cost is missing, and copyTargetSpell copies original targets instead of choosing new ones.',
-  );
+  // Flare of Duplication: interpreted since coverage batch 42 (sacrifice alternative cost and a
+  // copy that may choose new targets).
   // Flare of Malice: restored in coverage PR02. The interpreter reads the sacrifice alternative
   // cost and the greatest-mana-value sacrifice, so no override remains.
   // Flayer of the Hatebound: restored in coverage PR03. The interpreter reads Undying and the

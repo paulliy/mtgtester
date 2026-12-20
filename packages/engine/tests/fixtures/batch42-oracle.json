@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-20",
+  "cards": [
+    {
+      "sha256": "8ceb9b1839c91b8943fe600d6001fc55cfbe67770e70d8ff0f2cf6f47d024794",
+      "card": {
+        "oracleId": "cf751552-156f-4f81-ac94-9814dce099f9",
+        "scryfallId": "b9edb215-f967-4968-905e-d1dc3b5d3424",
+        "name": "Strionic Resonator",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "90a12f473a067f8df2a18c2ac6c151d640b2c02d9b778f04e4f6c1102e3801f1",
+      "card": {
+        "oracleId": "c3fdfb94-2d10-4743-864c-a59fdd57d8b7",
+        "scryfallId": "578a1846-8c1a-4013-b669-1d3f4ddbbaa3",
+        "name": "Reflections of Littjara",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "As this enchantment enters, choose a creature type.\nWhenever you cast a spell of the chosen type, copy that spell. (A copy of a permanent spell becomes a token.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f9ad4e77fb84bd8d2cc9c93a33f96a684b39bc2ffa0fac3e962eace4a5458436",
+      "card": {
+        "oracleId": "6299d18e-a6a7-414c-85c0-d57a8e7d2627",
+        "scryfallId": "bd5bbfa6-e5f4-413d-b132-ebae32d38657",
+        "name": "Passionate Archaeologist",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2d397094c7f85b1e691ff6d691aa064a7ceece52933b49a5f721b636f1adfec5",
+      "card": {
+        "oracleId": "26486a42-4dc6-472b-9a9b-3c3ca78cc3b5",
+        "scryfallId": "461d9f1c-53a4-48a6-bafb-0e70099f276c",
+        "name": "Molten Echoes",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "As this enchantment enters, choose a creature type.\nWhenever a nontoken creature you control of the chosen type enters, create a token that's a copy of that creature. That token gains haste. Exile it at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3866498f6401aa197bab31e5c6c521a2f7fafcf0ab98db046227d2d2ac828517",
+      "card": {
+        "oracleId": "6629a48b-be9a-4636-8add-69d096a1ca7e",
+        "scryfallId": "1b597992-8e11-41a0-ac87-33fffd82b993",
+        "name": "Double Vision",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cast your first instant or sorcery spell each turn, copy that spell. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "61df389eea0b2388448368b8316fd1580b69166b3d9cab7e83f18ea77013ccaa",
+      "card": {
+        "oracleId": "d36acdfe-2b1b-4c19-8b81-0b3127e480fe",
+        "scryfallId": "6385509a-6814-4039-83fb-1fa5a7439696",
+        "name": "Necroduality",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a nontoken Zombie you control enters, create a token that's a copy of that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6f5057e892cb5bf94639f8e60fd2a36d4ed063591bd87a98b49a064c3f64e245",
+      "card": {
+        "oracleId": "343460ea-7999-4d9e-b425-97fa1621f9d6",
+        "scryfallId": "ae113258-288f-47d5-8f79-e2e51b6326de",
+        "name": "Flameshadow Conjuring",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a nontoken creature you control enters, you may pay {R}. If you do, create a token that's a copy of that creature. That token gains haste. Exile it at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e486d07ed5df9d28c2eec795d8b3c3df91378c4e6f0e1e11b81267899019cba4",
+      "card": {
+        "oracleId": "fd9c4ebe-cc9c-427c-8105-adb1703c191b",
+        "scryfallId": "99fff4f2-1a12-4bb5-9904-6c058e5ed595",
+        "name": "Mirrorworks",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever another nontoken artifact you control enters, you may pay {2}. If you do, create a token that's a copy of that artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8fa4bee5127018f87d287d3ddcf0abda68d8499d61f5f6ae1532f86bda97973e",
+      "card": {
+        "oracleId": "10777360-c046-43e3-ab44-9d0b926fbbf8",
+        "scryfallId": "47875dff-c046-4cb0-b1e3-f926cbe25b59",
+        "name": "Peter Parker's Camera",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "This artifact enters with three film counters on it.\n{2}, {T}, Remove a film counter from this artifact: Copy target activated or triggered ability you control. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c53b0fe9234d15618b42ca8ef8586cd7a9b130f2a27e65701a5c842e5f54414b",
+      "card": {
+        "oracleId": "b9720c63-5aa7-4fb8-8d71-8f55d8b1337b",
+        "scryfallId": "066311f5-51fc-4da9-a5fa-fa5059a88e5b",
+        "name": "Secrets of the Dead",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cast a spell from your graveyard, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0f66fe5b22e351df9029c118ec458465bf70cb683c568b2dae1363f28335d3d9",
+      "card": {
+        "oracleId": "f1ecb3d7-5ea0-45b2-b1b0-d7ae304db2a1",
+        "scryfallId": "c8a40d37-6bd7-4476-9968-36b1988f36e2",
+        "name": "Archmage of Echoes",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Wizard"
+        ],
+        "oracleText": "Flying, ward {2}\nWhenever you cast a Faerie or Wizard permanent spell, copy it. (The copy becomes a token.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f2464349f327e2dcd007d77e356b7cfe0008333c42086b8dbf8e4f47695f8989",
+      "card": {
+        "oracleId": "60dd4233-ee50-42b8-88f5-ac5d105d83cd",
+        "scryfallId": "8ecccdf3-98c6-4aed-8757-913623efb677",
+        "name": "Double Down",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cast an outlaw spell, copy that spell. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws. Copies of permanent spells become tokens.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f450b6b0e2934f460099f554aa307ae91aba3080fb7c9fe7750f5037c6f48c7d",
+      "card": {
+        "oracleId": "ed2e8718-4b20-4310-96ce-05a29a24ef32",
+        "scryfallId": "f7355905-2b3b-4191-a89c-a0fc1494928b",
+        "name": "Drafna, Founder of Lat-Nam",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Artificer Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer",
+          "Advisor"
+        ],
+        "oracleText": "{1}{U}: Return target artifact you control to its owner's hand.\n{3}, {T}: Copy target artifact spell you control. (The copy becomes a token.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4305091cbbf1c74206d84e0bc8878bfd28ba650222ac31b097509187b8f05bd0",
+      "card": {
+        "oracleId": "3a272fa9-5f28-43a4-95de-10cb511f1b43",
+        "scryfallId": "c11cb0eb-819e-4905-ad95-e43618d3c81e",
+        "name": "Kirol, Attentive First-Year",
+        "manaCost": "{1}{R/W}{R/W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Vampire Cleric",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Cleric"
+        ],
+        "oracleText": "Tap two untapped creatures you control: Copy target triggered ability you control. You may choose new targets for the copy. Activate only once each turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "80dd987f438f945d4093e8999a9e6b62c9df5c7909d05f76b0ed3dce7a53bffd",
+      "card": {
+        "oracleId": "095d9719-0db6-43de-8e4f-a0035a4c65ed",
+        "scryfallId": "66011fe8-8c5d-4990-a324-5839515dcacb",
+        "name": "Melek, Izzet Paragon",
+        "manaCost": "{4}{U}{R}",
+        "cmc": 6,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Weird Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Weird",
+          "Wizard"
+        ],
+        "oracleText": "Play with the top card of your library revealed.\nYou may cast instant and sorcery spells from the top of your library.\nWhenever you cast an instant or sorcery spell from your library, copy it. You may choose new targets for the copy.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e01fc01dd2789bffdcb3ac82e9d594bd6ccff3a0637514796fbf56ee07b907b9",
+      "card": {
+        "oracleId": "370d67f6-8d43-46ca-ae6c-00799bb0bd0c",
+        "scryfallId": "4b5d23a6-3a23-4169-aea1-f10bf5153180",
+        "name": "Lucky Clover",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cast an Adventure instant or sorcery spell, copy it. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c59cb30c3b3ae2a88588060aa465a3b02c7154d68942b325674725744acaae75",
+      "card": {
+        "oracleId": "a66d8dc6-ced4-4b24-b0c2-3557b2a851be",
+        "scryfallId": "3afce4e6-ac59-4fba-b63a-8fed96bbdc4a",
+        "name": "Vial Smasher, Gleeful Grenadier",
+        "manaCost": "{B}{R}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Goblin Mercenary",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Mercenary"
+        ],
+        "oracleText": "Whenever another outlaw you control enters, Vial Smasher deals 1 damage to target opponent. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a06082071452ef704eca3ed0a6e01f4203061b3760a75a63678081ec80ee3655",
+      "card": {
+        "oracleId": "529f259a-df66-4283-bc28-de3933c42e67",
+        "scryfallId": "f67bd5ef-305b-4bf7-990b-3014778b14a0",
+        "name": "Chancellor of Tales",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie Advisor",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Advisor"
+        ],
+        "oracleText": "Flying\nWhenever you cast an Adventure spell, you may copy it. You may choose new targets for the copy.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7cefd9d1b4506c9cb8912e0d51d242b4ba2dba54678bb97441ed92eb3eea1b86",
+      "card": {
+        "oracleId": "4d22b01b-63dd-4698-a221-0acaefb2000b",
+        "scryfallId": "7aa45bfd-7075-470d-8aaa-16e34109eb5a",
+        "name": "Dual Casting",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b4301d87d7d1a7cc63dfc15de8b4bbf72fa8f090e41d2ac1b103b204ada9797e",
+      "card": {
+        "oracleId": "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb",
+        "scryfallId": "f38eec33-a40e-4739-ad2c-2f57008cef4e",
+        "name": "Twincast",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b903fa4ae25834153fa2ff7cdaba58d24f34ac7a64a8df85ef05972e0742fdba",
+      "card": {
+        "oracleId": "a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca",
+        "scryfallId": "5996feb4-02ac-45e8-a7f2-966cf74391dc",
+        "name": "Reverberate",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7ee5cf28a1ce11be9a13913e3dca039b4ac8f66c22baa5c794f89632ea4a32da",
+      "card": {
+        "oracleId": "f586ecb8-310c-4f40-a766-6a7ca46a254d",
+        "scryfallId": "497a10c6-131b-464e-95e4-e47708a24d48",
+        "name": "Flare of Duplication",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f4863b2af31660c2e11f62176dd2290af94eb664721b4982e7c6d51e816ba20",
+      "card": {
+        "oracleId": "8eb7c0a5-6190-40de-b473-2d1daa3bbe28",
+        "scryfallId": "defcc4a3-40e0-4f5d-b23c-6cd6a614abc1",
+        "name": "Dualcaster Mage",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flash\nWhen this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9d59da60c1dcbc40e12f046c0b4165f0ae1c35afaf29e4c6ea964234e384cfcd",
+      "card": {
+        "oracleId": "4a7a5ea9-b633-459f-bcd4-40de53afce0e",
+        "scryfallId": "2c573d12-4c69-4a54-b1b9-236c003ba98a",
+        "name": "Swarm Intelligence",
+        "manaCost": "{6}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3226d302c4e920752b0eaf4a4b9fd6f7e40d714357a0791734be7c9c57f3cfe9",
+      "card": {
+        "oracleId": "562c9c68-e5a7-45ab-b098-5b649d165ff5",
+        "scryfallId": "cf44910a-4e24-4e36-a58e-ae7f463db368",
+        "name": "Naru Meha, Master Wizard",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flash\nWhen Naru Meha enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.\nOther Wizards you control get +1/+1.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

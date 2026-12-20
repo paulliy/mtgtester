@@ -517,8 +517,16 @@ const effectExpressions = {
   preventCombatDamageAll: {},
   createDamageShield: { recipients: optional(selector), sourceFilter: optional(selector) },
   copyTargetSpell: { newTargets: optional(flag) },
-  replicateCopies: { optional: optional(flag), oncePerTurn: optional(flag) },
-  copyCastSpell: { optional: optional(flag), oncePerTurn: optional(flag) },
+  replicateCopies: {
+    optional: optional(flag),
+    oncePerTurn: optional(flag),
+    keepTargets: optional(flag),
+  },
+  copyCastSpell: {
+    optional: optional(flag),
+    oncePerTurn: optional(flag),
+    keepTargets: optional(flag),
+  },
   nextCastThisTurn: { filter: selector },
   copyActivatedAbility: { mayPayLifeAgain: optional(flag) },
   copyStackAbility: { lifeCost: optional(nonnegativeInteger) },

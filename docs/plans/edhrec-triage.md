@@ -6,10 +6,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2081 | 9.37% |
-| line | 1910 | 10.41% |
-| subject | 984 | 4.53% |
-| trigger event | 299 | 1.21% |
+| effect | 2068 | 9.24% |
+| line | 1932 | 10.57% |
+| subject | 977 | 4.50% |
+| trigger event | 297 | 1.20% |
 | cost | 231 | 0.95% |
 | target | 142 | 0.60% |
 | condition | 121 | 0.61% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2081)
+## effect (2068)
 
 - 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 
-## line (1910)
+## line (1932)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (984)
+## subject (977)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## trigger event (299)
+## trigger event (297)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -83,13 +83,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `~ crews vehicles as though its power were n greater` (Shorikai, Genesis Engine, Prodigy's Prototype)
 - 2 × `~ can't block` (Experimental Confectioner, Voracious Vermin)
 - 2 × `whenever you discard n or more cards, put that many +n/+n counters on this creature` (Marauding Mako, Scrounging Skyray)
-- 2 × `when you next cast an instant or sorcery spell this turn, copy that spell. you may choose new targets for the copy` (Teach by Example, Doublecast)
 - 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
 - 1 × `at the beginning of your next upkeep, pay {m}{m}{m}. if you don't, you lose the game` (Pact of Negation)
 - 1 × `whenever an opponent searches their library, you gain n life and draw a card` (Archivist of Oghma)
 - 1 × `whenever you tap this land for mana, target opponent creates a p/t colorless spirit creature token` (Forbidden Orchard)
 - 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
 - 1 × `whenever an opponent plays a land, you may put a land card from your hand onto the battlefield` (Burgeoning)
+- 1 × `whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. if they don't, you create a p/t white vampire creature token with lifelink` (Charismatic Conqueror)
 
 ## cost (231)
 

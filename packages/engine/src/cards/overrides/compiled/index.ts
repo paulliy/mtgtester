@@ -142,59 +142,6 @@ const BATCH_API_01: readonly CompiledCard[] = [
     acceptedBy: 'claude-opus-main-thread',
   },
   {
-    oracleId: '8eb7c0a5-6190-40de-b473-2d1daa3bbe28',
-    name: 'Dualcaster Mage',
-    handledLines: [
-      'When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'spell',
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Instant',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Sorcery',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'copyTargetSpell',
-              target: 0,
-              newTargets: true,
-            },
-          ],
-          description:
-            'When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.',
-        },
-      ],
-    },
-    source: 'compiler-api@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-api-01',
-    patchSha256: '1002945e31f99b245ff11bd9f2f0b8deb779a8da85a37ec440671d5aa76ed743',
-    behaviorSha256: '175793253871b360dcbfca352564b428ef6eaebadb5adb72bc6dc39a2c1101e5',
-    acceptedBy: 'claude-opus-main-thread',
-  },
-  {
     oracleId: 'e5223a09-f732-4747-8914-e6546ab0ef4c',
     name: 'Rise of the Dark Realms',
     handledLines: [
@@ -17981,52 +17928,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '4a7a5ea9-b633-459f-bcd4-40de53afce0e',
-    name: 'Swarm Intelligence',
-    handledLines: [
-      'Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Instant',
-                },
-                {
-                  kind: 'type',
-                  value: 'Sorcery',
-                },
-              ],
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'copyCastSpell',
-              optional: true,
-            },
-          ],
-          description:
-            'Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '9efd0a213b545dfb29bc28f65c9296309686f407fd346479e822091ecb1050b2',
-    behaviorSha256: 'd5b585c13592fe41ba05c27c664d7c790126ae6466e87b4bc548ef5601d4ae89',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1d9d8028-d946-4245-ae0c-7508023f619a',
     name: 'The Odd Acorn Gang',
     handledLines: [
@@ -21033,69 +20934,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '562c9c68-e5a7-45ab-b098-5b649d165ff5',
-    name: 'Naru Meha, Master Wizard',
-    handledLines: [
-      'When ~ enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'spell',
-              controller: 'you',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Instant',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Sorcery',
-                      },
-                    ],
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'copyTargetSpell',
-              target: 0,
-              newTargets: true,
-            },
-          ],
-          description:
-            'When Naru Meha enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'd06f77b8fcd62c0f7cc0d5268ed9e7d641a8308b0344aafeb17bd9e65a852b04',
-    behaviorSha256: '53db42b149141c4a46badf906fe6fb909e95d894b96e0bee456f36e2f3113b94',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'e7bb8160-0a4b-4e46-b196-7a19fb388d8e',
     name: 'Needle Spires',
     handledLines: [
@@ -22052,50 +21890,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: 'ce55eedd66ab573bbb6c4f2e5ccb7eb33037acbb41195cb7f3d2f0dbaf3f3166',
     behaviorSha256: 'cfceb2f5229806b5633a104e842bc91851392f03a2638b7d4f40e3297f238ad7',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8f878efc-850f-43d2-a6fe-5ea8d1dd5afb',
-    name: 'Twincast',
-    handledLines: [
-      'Copy target instant or sorcery spell. You may choose new targets for the copy.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'spell',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Instant',
-                },
-                {
-                  kind: 'type',
-                  value: 'Sorcery',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'copyTargetSpell',
-            target: 0,
-            newTargets: true,
-          },
-        ],
-        description:
-          'Copy target instant or sorcery spell. You may choose new targets for the copy.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'e17b3eff10b8a7034b3138947777e7679260da5b6dc6dc77168a6db5324af6c7',
-    behaviorSha256: '2944c979fc5d52590710528993e5b04f3ca23a20c45d98116282a204cf351de8',
     acceptedBy: 'main-thread',
   },
   {

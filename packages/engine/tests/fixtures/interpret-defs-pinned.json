@@ -57311,7 +57311,6 @@
     "ruleStatics": [],
     "scryfallId": "5996feb4-02ac-45e8-a7f2-966cf74391dc",
     "spellAbility": {
-      "description": "Copy target instant or sorcery spell. You may choose new targets for the copy",
       "effects": [
         {
           "newTargets": true,
@@ -88343,7 +88342,6 @@
     "ruleStatics": [],
     "scryfallId": "497a10c6-131b-464e-95e4-e47708a24d48",
     "spellAbility": {
-      "description": "Copy target instant or sorcery spell. You may choose new targets for the copy",
       "effects": [
         {
           "newTargets": true,

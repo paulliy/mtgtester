@@ -58,6 +58,8 @@ export type SlotAllocator = (
   filter?: Selector,
   controller?: TargetSpec['controller'],
   graveyardOwnerScope?: TargetSpec['graveyardOwnerScope'],
+  /** A `stackObject` slot's kind restriction ("target activated or triggered ability"). */
+  stackKind?: TargetSpec['stackKind'],
 ) => number;
 
 /**
@@ -384,6 +386,11 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
  * Returns null for anything unrecognized, leaving the card unmodeled: a trigger with a subject
  * that silently matches nothing would never fire, which is a misplay every game.
  */
+/** "Outlaw" (CR 700.12): an Assassin, Mercenary, Pirate, Rogue, or Warlock. */
+const OUTLAW: Selector = anyOf(
+  ...['Assassin', 'Mercenary', 'Pirate', 'Rogue', 'Warlock'].map((subtype) => ofSubtype(subtype)),
+);
+
 function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector | null {
   // Aura/Equipment combat triggers refer to the permanent attached to this source.
   if (/^(equipped|enchanted) creature$/.test(phrase)) return { kind: 'attachedToSource' };
@@ -533,9 +540,12 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     } else if (noun !== 'permanent') {
       // Either a bare tribe ("a Dragon") or a tribe plus a card type ("a Dragon creature").
       const m = noun.match(/^(.+) (creature|artifact|enchantment|land|planeswalker)$/);
-      const subtype = resolveSubtype(m?.[1] ?? noun, card);
-      if (subtype === null) return null;
-      parts.push(ofSubtype(subtype));
+      const tribe = m?.[1] ?? noun;
+      // "An outlaw" (Vial Smasher): any of five creature types (CR 700.12).
+      const subtype = tribe === 'outlaw' ? null : resolveSubtype(tribe, card);
+      if (tribe === 'outlaw') parts.push(OUTLAW);
+      else if (subtype === null) return null;
+      else parts.push(ofSubtype(subtype));
       if (m !== null) parts.push(ofType(CARD_TYPE_SINGULARS[m[2] as string] as string));
     }
   }
@@ -887,10 +897,20 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
         ? manaValueAtMost(Number(manaValue[2]))
         : manaValueAtLeast(Number(manaValue[2]));
     if (manaValue[1] === undefined) return bound;
-    const base = parseTriggerSubject(manaValue[1] as string, card);
+    // "a colorless spell with mana value 7 or greater" (Kozilek's Return's kin): any spell filter.
+    const base =
+      parseTriggerSubject(manaValue[1] as string, card) ??
+      (() => {
+        const spellBase = parseSpellFilter(`${manaValue[1] as string} spell`, card);
+        return spellBase === ANY_SPELL ? null : spellBase;
+      })();
     return base === null ? null : allOf(base, bound);
   }
   if (noun === 'noncreature') return not(ofType('Creature'));
+  // "a permanent spell" (CR 110.4b): a spell with a permanent card type.
+  if (noun === 'permanent') return anyOf(...PERMANENT_CARD_TYPES.map((type) => ofType(type)));
+  // "Whenever you cast an outlaw spell" (Double Down, CR 700.12).
+  if (noun === 'outlaw') return OUTLAW;
   // "Whenever you cast a multicolored spell" (Mirrodin's Core-era payoffs): a spell's colors
   // come from its mana cost and color indicator (CR 105.2, 105.4).
   if (noun === 'multicolored') return IS_MULTICOLORED;
@@ -958,6 +978,32 @@ function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard
     const right = side(either[2] as string);
     if (left === null || right === null || left === ANY_SPELL || right === ANY_SPELL) return null;
     return anyOf(left, right);
+  }
+  // "a Faerie or Wizard permanent spell" (Archmage of Echoes), "a Beast or Bird creature spell"
+  // (Tawnos): either tribe, on a spell of that kind.
+  {
+    const tribes = noun.match(/^([a-z-]+) or ([a-z-]+) (creature|permanent)$/);
+    if (tribes !== null) {
+      const first = resolveSubtype(titleCase(tribes[1] as string), card);
+      const second = resolveSubtype(titleCase(tribes[2] as string), card);
+      if (first === null || second === null) return null;
+      const kind = parseSpellFilter(`${tribes[3] as string} spell`, card);
+      if (kind === null || kind === ANY_SPELL) return null;
+      return allOf(anyOf(ofSubtype(first), ofSubtype(second)), kind);
+    }
+  }
+  // "an Adventure instant or sorcery spell" (Lucky Clover): a subtype on the spell's types.
+  {
+    const typed = noun.match(/^([a-z-]+) (instant or sorcery|instant|sorcery|creature|artifact)$/);
+    const subtype =
+      typed === null || COLOR_WORDS[typed[1] as string] !== undefined
+        ? null
+        : resolveSubtype(titleCase(typed[1] as string), card);
+    if (typed !== null && subtype !== null) {
+      const rest = parseSpellFilter(`${typed[2] as string} spell`, card);
+      if (rest === null || rest === ANY_SPELL) return null;
+      return allOf(ofSubtype(subtype), rest);
+    }
   }
   const colored = noun.match(/^([a-z]+) (.+)$/);
   const color = colored === null ? undefined : COLOR_WORDS[colored[1] as string];

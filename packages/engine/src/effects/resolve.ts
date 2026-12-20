@@ -12937,22 +12937,33 @@ function* replicateCopies(
   const originalCounted = original?.countTargets ?? effect.spell.countTargets ?? {};
   const originalDivision = original?.divisionAmounts ?? effect.spell.divisionAmounts ?? {};
   for (let copyIndex = 0; copyIndex < effect.count; copyIndex++) {
-    const selected = yield* chooseReplicateTargets(
-      ctx,
-      controllerId,
-      effect.spell.name,
-      copyIndex,
-      effect.count,
-      ability,
-      targetingFromDefinition(def, 'spell'),
-      // The copy is a new object (its id comes later), so the original spell is a legal
-      // target for it; only a spell targeting itself is barred (CR 115.5).
-      '',
-      originalTargets,
-      originalCounted,
-      originalDivision,
-      effect.spell.targetNames,
-    );
+    // "Copy that spell" with no "you may choose new targets": the copy has the original's
+    // targets (CR 707.10, 707.10c).
+    const selected =
+      effect.keepTargets === true
+        ? {
+            targets: [...originalTargets],
+            countTargets: Object.fromEntries(
+              Object.entries(originalCounted).map(([slot, ids]) => [slot, [...ids]]),
+            ) as Record<number, ObjectId[]>,
+            divisionAmounts: { ...originalDivision } as Record<ObjectId, number>,
+          }
+        : yield* chooseReplicateTargets(
+            ctx,
+            controllerId,
+            effect.spell.name,
+            copyIndex,
+            effect.count,
+            ability,
+            targetingFromDefinition(def, 'spell'),
+            // The copy is a new object (its id comes later), so the original spell is a legal
+            // target for it; only a spell targeting itself is barred (CR 115.5).
+            '',
+            originalTargets,
+            originalCounted,
+            originalDivision,
+            effect.spell.targetNames,
+          );
     const { targets } = selected;
     const copy = queueReplicateCopy(
       ctx,

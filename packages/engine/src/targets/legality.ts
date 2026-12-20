@@ -211,7 +211,11 @@ export function targetIsLegal(
       if (kind === 'noncreatureSpell' && isCreatureSpell(ctx, entry)) return false;
       if (spec.spellHasSingleTarget === true && spellTargetOccurrences(entry).length !== 1)
         return false;
-      if (spec.stackKind !== undefined && entry.kind !== spec.stackKind) return false;
+      if (
+        spec.stackKind !== undefined &&
+        (spec.stackKind === 'ability' ? entry.kind === 'spell' : entry.kind !== spec.stackKind)
+      )
+        return false;
       if (spec.stackTargetsYouOrCreatureYouControl === true) {
         const targets = [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()];
         if (

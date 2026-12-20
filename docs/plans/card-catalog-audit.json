@@ -5593,7 +5593,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit-remaining.ts",
-      "uniqueOracleIds": 19,
+      "uniqueOracleIds": 18,
       "reviewedOracleIds": 44,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,20 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "f586ecb8-310c-4f40-a766-6a7ca46a254d",
+      "name": "Flare of Duplication",
+      "sourceFile": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
+      "restoredIn": "coverage-batch42",
+      "note": "Registrations deleted (this unsupported containment and the coverage-pr10.ts copy override): the interpreter reads the sacrifice alternative cost and 'Copy target instant or sorcery spell. You may choose new targets for the copy.' as copyTargetSpell with newTargets (CR 707.10c)."
+    },
+    {
+      "oracleId": "a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca",
+      "name": "Reverberate",
+      "sourceFile": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit-remaining.ts",
+      "restoredIn": "coverage-batch42",
+      "note": "Registrations deleted (this unsupported containment and the coverage-pr10.ts copy override): the interpreter reads 'Copy target instant or sorcery spell. You may choose new targets for the copy.' as copyTargetSpell with newTargets (CR 707.10c)."
+    },
     {
       "oracleId": "aef874fa-93c0-4f86-8b0d-dc24ec51467d",
       "name": "Beacon of Unrest",

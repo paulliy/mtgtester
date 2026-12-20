@@ -474,6 +474,7 @@ const shapes = {
     andPlaneswalkersYouControl: leaf,
     sources: leaf,
     newTargets: leaf,
+    keepTargets: leaf,
     oncePerTurn: leaf,
     position: leaf,
     who: leaf,

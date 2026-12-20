@@ -618,6 +618,13 @@
       "reason": "The interpreter now reads damage to each of up to N targets (coverage batch 30)."
     },
     {
+      "name": "Dualcaster Mage",
+      "oracleId": "8eb7c0a5-6190-40de-b473-2d1daa3bbe28",
+      "patchSha256": "1002945e31f99b245ff11bd9f2f0b8deb779a8da85a37ec440671d5aa76ed743",
+      "batch": "api-01",
+      "reason": "batch 42: the interpreter now reads copy-a-spell lines"
+    },
+    {
       "name": "Dunland Crebain",
       "oracleId": "9dd755a5-0bef-4bde-92fa-14ef2a1a1410",
       "patchSha256": "62fb1c90364d76ea0d0df238dfb1e2b1a02e1da7e856a9acc40ee6a1fd871e59",
@@ -1500,6 +1507,13 @@
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
     },
     {
+      "name": "Naru Meha, Master Wizard",
+      "oracleId": "562c9c68-e5a7-45ab-b098-5b649d165ff5",
+      "patchSha256": "d06f77b8fcd62c0f7cc0d5268ed9e7d641a8308b0344aafeb17bd9e65a852b04",
+      "batch": "chunk-007",
+      "reason": "batch 42: the interpreter now reads copy-a-spell lines"
+    },
+    {
       "name": "Natural Order",
       "oracleId": "8c1fe337-375a-4add-93b6-0ac39ed72b4f",
       "patchSha256": "c9a8557143b74b4a0126054462cba21c918b1fe0638933ba50d145f53e5f43f6",
@@ -2193,6 +2207,13 @@
       "reason": "Sweep 2026-11-19 (#95): created attacking tokens share one defender choice, limited to players already attacked (same as Leonin Warleader)."
     },
     {
+      "name": "Swarm Intelligence",
+      "oracleId": "4a7a5ea9-b633-459f-bcd4-40de53afce0e",
+      "patchSha256": "9efd0a213b545dfb29bc28f65c9296309686f407fd346479e822091ecb1050b2",
+      "batch": "chunk-006",
+      "reason": "batch 42: the interpreter now reads copy-a-spell lines"
+    },
+    {
       "name": "Swarming of Moria",
       "oracleId": "c96402dc-1509-4136-bbfd-c86a85e3ee6f",
       "patchSha256": "0b15dcae9769f4104446de7307e6145fa8092e232605f6a8d4940edd0af6c83c",
@@ -2331,6 +2352,13 @@
       "patchSha256": "fe00313cb6a770c120e036e935b0710f95359a811e94d1759dac7f694fca0e53",
       "batch": "chunk-016",
       "reason": "The interpreter now reads the spell-level exile-and-return-at-next-end-step block (batch 22)"
+    },
+    {
+      "name": "Twincast",
+      "oracleId": "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb",
+      "patchSha256": "e17b3eff10b8a7034b3138947777e7679260da5b6dc6dc77168a6db5324af6c7",
+      "batch": "chunk-007",
+      "reason": "batch 42: the interpreter now reads copy-a-spell lines"
     },
     {
       "name": "Tyvar's Stand",

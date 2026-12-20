@@ -445,6 +445,32 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if ((await rows.count()) > 1) await rows.filter({ hasText: mode }).first().click();
   }
 
+  /**
+   * Activate `ability` of the P1 permanent `source` at the stack entry showing `entry` (Strionic
+   * Resonator, Drafna): pass until the entry and the activation are both offered, then target it.
+   */
+  async function activateAtStack(
+    page: Page,
+    source: string,
+    ability: RegExp,
+    entry: RegExp,
+  ): Promise<void> {
+    const onStack = page.locator('.stack li', { hasText: entry }).first();
+    await passUntil(page, onStack);
+    const permanentTile = permanent(page, 'P1', source).first();
+    await expect(permanentTile).toHaveClass(/actionable/);
+    await permanentTile.click();
+    const rows = page.locator('.source-actions .source-action-row button');
+    if ((await rows.count()) > 1) await rows.filter({ hasText: ability }).first().click();
+    if (!(await visibleSoon(onStack.and(page.locator('.targetable'))))) {
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+    }
+    await expect(onStack).toHaveClass(/targetable/);
+    await onStack.click();
+    await confirmButton(page).click();
+  }
+
   /** Hold priority over `first` on the stack and cast `counter` at it. */
   async function counterOnStack(page: Page, counter: string, first: string): Promise<void> {
     const onStack = page.locator('.stack li', { hasText: first });
@@ -3637,6 +3663,112 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, bear.locator('.keywords').filter({ hasText: /vigilance/i }));
       await settled(page);
       await expect(permanent(page, 'P1', 'Hero of Iroas').locator('.pt')).toHaveText('2/2');
+    },
+    'double-vision-copies-first-spell': async (page) => {
+      await castAtSeat(page, 'Scenario Bolt', 'P2');
+      const p3 = page.locator('.opponent[data-seat="P3"]');
+      const p3Button = page.getByRole('button', { name: /P3/ }).first();
+      await passStackUntil(page, p3.and(page.locator('.targetable')).or(p3Button));
+      if (await p3.and(page.locator('.targetable')).isVisible())
+        await p3.locator('> header').click();
+      else await p3Button.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(life(page, 'P3')).toHaveText('37');
+    },
+    'double-vision-second-spell-not-copied': async (page) => {
+      for (const total of ['46', '49']) {
+        const balm = hand(page, 'Scenario Balm').first();
+        await passUntil(page, balm.and(actionable(page)));
+        await balm.click();
+        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+        await passStackUntil(page, life(page, 'P1').filter({ hasText: total }));
+      }
+      await settled(page);
+      await expect(life(page, 'P1')).toHaveText('49');
+    },
+    'strionic-resonator-copies-trigger': async (page) => {
+      await castOnly(page, 'Scenario Healer');
+      await activateAtStack(page, 'Strionic Resonator', /Copy target/, /When this creature enters/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+      await expect(tapBadge(page, 'P1', 'Strionic Resonator')).toHaveCount(1);
+    },
+    'strionic-resonator-spell-not-a-target': async (page) => {
+      // With only a spell on the stack the copy ability has no legal target and is not offered,
+      // so the instant resolves without a priority stop for it.
+      await cast(page, 'Scenario Balm', /Scenario Balm[^]*resolves/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await settled(page);
+      await expect(tapBadge(page, 'P1', 'Strionic Resonator')).toHaveCount(0);
+      await expect(logLine(page, /Strionic Resonator/)).toHaveCount(0);
+    },
+    'drafna-copies-artifact-spell': async (page) => {
+      await castOnly(page, 'Scenario Relic');
+      await activateAtStack(
+        page,
+        'Drafna, Founder of Lat-Nam',
+        /Copy target artifact spell/,
+        /Scenario Relic/,
+      );
+      // The token copy stacks with the original in one tile badged ×2.
+      const copies = permanent(page, 'P1', 'Scenario Relic').locator('.stack-count-badge');
+      await passStackUntil(page, copies.filter({ hasText: '2' }));
+      await expect(copies).toHaveText(/2/);
+    },
+    'drafna-instant-not-a-target': async (page) => {
+      await cast(page, 'Scenario Balm', /Scenario Balm[^]*resolves/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await settled(page);
+      await expect(tapBadge(page, 'P1', 'Drafna, Founder of Lat-Nam')).toHaveCount(0);
+      await expect(logLine(page, /copies/i)).toHaveCount(0);
+    },
+    'necroduality-copies-zombie': async (page) => {
+      await castOnly(page, 'Scenario Zombie');
+      // The token copy stacks with the original in one tile badged ×2.
+      const copies = permanent(page, 'P1', 'Scenario Zombie').locator('.stack-count-badge');
+      await passStackUntil(page, copies.filter({ hasText: '2' }));
+      await settled(page);
+      await expect(copies).toHaveText(/2/);
+    },
+    'necroduality-non-zombie-no-copy': async (page) => {
+      await castOnly(page, 'Scenario Skeleton');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Skeleton'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Skeleton')).toHaveCount(1);
+    },
+    'secrets-of-the-dead-flashback-draws': async (page) => {
+      const recall = graveyardThumb(page, 'Scenario Recall');
+      await passUntil(page, recall.and(actionable(page)));
+      await recall.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await settled(page);
+      await expect(page.locator('.human-zone .hand-card')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Recall')).toHaveCount(1);
+    },
+    'secrets-of-the-dead-hand-cast-no-draw': async (page) => {
+      await cast(page, 'Scenario Recall', /Scenario Recall[^]*resolves/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await settled(page);
+      await expect(page.locator('.human-zone .hand-card')).toHaveCount(0);
+    },
+    'double-down-copies-outlaw-spell': async (page) => {
+      await castAtSeat(page, 'Scenario Knife', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'double-down-creature-copy-becomes-token': async (page) => {
+      await castOnly(page, 'Scenario Rogue');
+      // The token copy stacks with the original in one tile badged ×2.
+      const copies = permanent(page, 'P1', 'Scenario Rogue').locator('.stack-count-badge');
+      await passStackUntil(page, copies.filter({ hasText: '2' }));
+      await settled(page);
+      await expect(copies).toHaveText(/2/);
+    },
+    'double-down-non-outlaw-not-copied': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
     },
     'sigiled-sword-of-valeron-knight-enters-attacking': async (page) => {
       await equipTo(page, 'Sigiled Sword of Valeron', 'Scenario Bear');

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Necroduality",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Skeleton",
+      "typeLine": "Creature — Skeleton",
+      "manaCost": "{B}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "necroduality-copies-zombie",
+      "title": "Necroduality: a nontoken Zombie entering makes a token copy",
+      "clauses": [1],
+      "instructions": ["With Necroduality out, cast Scenario Zombie."],
+      "expectedOutcome": "P1 gets a token copy: two Scenario Zombies. The token doesn't trigger again.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Necroduality", "Swamp"],
+          "hand": ["Scenario Zombie"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zombie/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Zombie", "Scenario Zombie"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "necroduality-non-zombie-no-copy",
+      "title": "Necroduality: a non-Zombie creature is not copied",
+      "clauses": [1],
+      "instructions": ["With Necroduality out, cast Scenario Skeleton (not a Zombie)."],
+      "expectedOutcome": "No token is created.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Necroduality", "Swamp"],
+          "hand": ["Scenario Skeleton"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Skeleton/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Skeleton"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

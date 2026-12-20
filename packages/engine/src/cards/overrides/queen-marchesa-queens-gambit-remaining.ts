@@ -271,12 +271,7 @@ export function registerQUEEN_MARCHESA_QUEENS_GAMBIT_REMAININGOverrides(): void 
   // Catalog audit queen-batch-1: threshold damage clause is claimed but not authored.
   // Olórin: restored in coverage PR08.
 
-  // Catalog audit queen-batch-1: copyTargetSpell copies original targets.
-  unsupportedCard(
-    'a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca',
-    'Reverberate',
-    'Choose-new-targets is implemented as copyTargetSpell; a copy is not a retarget.',
-  );
+  // Reverberate: interpreted since coverage batch 42 (the copy may choose new targets).
   // Scheming Symmetry: restored with private APNAP searches and shuffle-then-top in PR08.
   defineCard(
     '34b90d3e-f48c-41ff-b3e4-5cab7a9cd597',

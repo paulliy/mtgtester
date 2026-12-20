@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Drafna, Founder of Lat-Nam",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "drafna-copies-artifact-spell",
+      "title": "Drafna, Founder of Lat-Nam: copy your artifact spell",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Relic (an artifact). With it on the stack, activate Drafna's {3}, {T} ability targeting it."
+      ],
+      "expectedOutcome": "The copy becomes a token: P1 has two Scenario Relics.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Drafna, Founder of Lat-Nam", "Island", "Island", "Island", "Island"],
+          "hand": ["Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Copy target artifact spell/",
+          "targets": ["Scenario Relic"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic", "Scenario Relic"]
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "drafna-instant-not-a-target",
+      "title": "Drafna, Founder of Lat-Nam: an instant spell is not an artifact spell",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Balm, then hold priority with only the instant on the stack."
+      ],
+      "expectedOutcome": "The copy ability has no legal target; Drafna stays untapped and nothing is copied.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Drafna, Founder of Lat-Nam", "Plains", "Island", "Island", "Island"],
+          "hand": ["Scenario Balm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 0
+          }
+        },
+        {
+          "tapped": {
+            "card": "Drafna, Founder of Lat-Nam",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
