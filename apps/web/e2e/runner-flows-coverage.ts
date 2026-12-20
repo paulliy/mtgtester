@@ -177,6 +177,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await chooseUpTo(page, targets, stopEarly);
   }
 
+  /** Cast one of several same-named hand cards that need no targets. */
+  async function castFirstOf(page: Page, name: string): Promise<void> {
+    const card = hand(page, name).first();
+    await passUntil(page, card.and(actionable(page)));
+    await card.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Activate the only ability of the P1 permanent `name`, confirming when the viewer asks. */
   async function activateOnly(page: Page, name: string): Promise<void> {
     const source = permanent(page, 'P1', name).first();
@@ -3931,6 +3939,105 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       if (await visibleSoon(confirm)) await confirm.click();
       await passUntil(page, gameOver(page));
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+    },
+    'poetic-ingenuity-first-artifact': async (page) => {
+      await castFirstOf(page, 'Scenario Relic');
+      await passStackUntil(page, permanent(page, 'P1', 'Dinosaur'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Dinosaur')).toHaveCount(1);
+    },
+    'poetic-ingenuity-second-artifact': async (page) => {
+      await castFirstOf(page, 'Scenario Relic');
+      await passStackUntil(page, permanent(page, 'P1', 'Dinosaur'));
+      await castFirstOf(page, 'Scenario Relic');
+      const relics = permanent(page, 'P1', 'Scenario Relic').locator('.stack-count-badge');
+      await passStackUntil(page, relics.filter({ hasText: '2' }));
+      await settled(page);
+      // One Dinosaur only: a second token would stack the tile and show a badge.
+      await expect(permanent(page, 'P1', 'Dinosaur')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Dinosaur').locator('.stack-count-badge')).toHaveCount(0);
+    },
+    'ondu-spiritdancer-copies-enchantment': async (page) => {
+      await castFirstOf(page, 'Scenario Glyph');
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      const glyphs = permanent(page, 'P1', 'Scenario Glyph').locator('.stack-count-badge');
+      await passStackUntil(page, glyphs.filter({ hasText: '2' }));
+      await settled(page);
+      await expect(glyphs).toHaveText(/2/);
+      await expect(page.getByRole('button', { name: 'Yes', exact: true })).toHaveCount(0);
+    },
+    'ondu-spiritdancer-only-once': async (page) => {
+      await castFirstOf(page, 'Scenario Glyph');
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      const glyphs = permanent(page, 'P1', 'Scenario Glyph').locator('.stack-count-badge');
+      await passStackUntil(page, glyphs.filter({ hasText: '2' }));
+      await castFirstOf(page, 'Scenario Glyph');
+      await passStackUntil(page, glyphs.filter({ hasText: '3' }));
+      await settled(page);
+      await expect(glyphs).toHaveText(/3/);
+      await expect(page.getByRole('button', { name: 'Yes', exact: true })).toHaveCount(0);
+    },
+    'satyr-wayfinder-takes-land': async (page) => {
+      await castOnly(page, 'Satyr Wayfinder');
+      const choice = cardChoice(page, 'Mountain', 'Put into your hand');
+      await passStackUntil(page, choice);
+      await choice.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await settled(page);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Balm')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'satyr-wayfinder-no-land': async (page) => {
+      await castOnly(page, 'Satyr Wayfinder');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ogre'));
+      await settled(page);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Balm')).toHaveCount(1);
+      await expect(page.locator('.human-zone .hand-card')).toHaveCount(0);
+    },
+    'eerie-gravestone-takes-milled-creature': async (page) => {
+      await activateOnly(page, 'Eerie Gravestone');
+      const choice = cardChoice(page, 'Scenario Ogre', 'Return');
+      await passStackUntil(page, choice);
+      await choice.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await settled(page);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Eerie Gravestone')).toHaveCount(1);
+    },
+    'eerie-gravestone-old-creature-not-offered': async (page) => {
+      await activateOnly(page, 'Eerie Gravestone');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Eerie Gravestone'));
+      await settled(page);
+      await expect(page.locator('.human-zone .hand-card')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'helping-hand-returns-tapped': async (page) => {
+      await startCast(page, 'Helping Hand');
+      await graveyardThumb(page, 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'helping-hand-big-creature-not-a-target': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Helping Hand').and(actionable(page))).toHaveCount(0);
+      await expect(hand(page, 'Helping Hand')).toHaveCount(1);
+    },
+    'demonic-taskmaster-sacrifices-other': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Demonic Taskmaster')).toHaveCount(1);
+    },
+    'demonic-taskmaster-alone': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Demonic Taskmaster')).toHaveCount(1);
     },
   };
 }

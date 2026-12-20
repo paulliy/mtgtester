@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Poetic Ingenuity",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "poetic-ingenuity-first-artifact",
+      "title": "Poetic Ingenuity: the first artifact spell this turn makes a Dinosaur",
+      "clauses": [2],
+      "instructions": ["With Poetic Ingenuity out, cast Scenario Relic (an artifact)."],
+      "expectedOutcome": "The trigger creates a 3/1 red Dinosaur token.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Poetic Ingenuity", "Island"],
+          "hand": ["Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Dinosaur", "Scenario Relic"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "poetic-ingenuity-second-artifact",
+      "title": "Poetic Ingenuity: a second artifact spell that turn doesn't trigger",
+      "clauses": [2],
+      "instructions": ["With Poetic Ingenuity out, cast Scenario Relic twice in the same turn."],
+      "expectedOutcome": "This ability triggers only once each turn: P1 gets one Dinosaur, not two.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Poetic Ingenuity", "Island", "Island"],
+          "hand": ["Scenario Relic", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Dinosaur", "Scenario Relic", "Scenario Relic"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

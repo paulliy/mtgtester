@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Eerie Gravestone",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eerie-gravestone-takes-milled-creature",
+      "title": "Eerie Gravestone: mill four, then take a creature milled this way",
+      "clauses": [2],
+      "instructions": [
+        "Activate Eerie Gravestone ({1}{B}, sacrifice it). It mills four cards; put Scenario Ogre into your hand."
+      ],
+      "expectedOutcome": "Scenario Ogre is in P1's hand; Gravestone and the other three milled cards are in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Eerie Gravestone", "Swamp", "Swamp"],
+          "libraryTop": ["Scenario Balm", "Scenario Ogre", "Island", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Eerie Gravestone/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Eerie Gravestone", "Scenario Balm", "Island", "Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eerie-gravestone-old-creature-not-offered",
+      "title": "Eerie Gravestone: a creature already in the graveyard can't be taken",
+      "clauses": [2],
+      "instructions": [
+        "With Scenario Ogre already in the graveyard, activate Eerie Gravestone; no creature is among the four milled cards."
+      ],
+      "expectedOutcome": "Nothing is offered, so Scenario Ogre stays in the graveyard and P1's hand stays empty.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Eerie Gravestone", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Ogre"],
+          "libraryTop": ["Scenario Balm", "Island", "Island", "Scenario Balm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Eerie Gravestone/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Eerie Gravestone"]
+          }
+        }
+      ]
+    }
+  ]
+}

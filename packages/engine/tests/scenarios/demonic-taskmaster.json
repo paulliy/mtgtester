@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Demonic Taskmaster",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "demonic-taskmaster-sacrifices-other",
+      "title": "Demonic Taskmaster: your upkeep sacrifices another creature",
+      "clauses": [2],
+      "instructions": [
+        "Pass to P1's next upkeep with Demonic Taskmaster and Scenario Bear on the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear is sacrificed; Demonic Taskmaster stays.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Demonic Taskmaster", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Demonic Taskmaster"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "demonic-taskmaster-alone",
+      "title": "Demonic Taskmaster: with no other creature, nothing is sacrificed",
+      "clauses": [2],
+      "instructions": ["Pass to P1's next upkeep with Demonic Taskmaster as P1's only creature."],
+      "expectedOutcome": "The trigger resolves with nothing to sacrifice; Taskmaster stays on the battlefield.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Demonic Taskmaster"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Demonic Taskmaster"]
+          }
+        },
+        {
+          "event": {
+            "type": "sacrifice",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1035,7 +1035,9 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
       normalized.match(
         /^mill (\w+) cards\. (you may )?put (?:a|an) (.+?) from among them into your hand$/,
       ) ??
-      normalized.match(/^mill (\w+) cards, then (you may )?return (?:a|an) (.+?) milled this way to your hand$/);
+      normalized.match(
+        /^mill (\w+) cards, then (you may )?return (?:a|an) (.+?) milled this way to your hand$/,
+      );
     if (millPick !== null) {
       const count = parseAmount(millPick[1] as string);
       const filter = parseSearchFilter(millPick[3] as string, card);

@@ -28974,6 +28974,165 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "9780d975-acbe-40c6-b444-1e1e6b772788": {
+      "name": "Poetic Ingenuity",
+      "oracleSha256": "92024964605fd5324d59dc133786e9e2a2999e556fd1c202265a80376965d642",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever one or more Dinosaurs you control attack, create that many Treasure tokens.",
+          "implementation": [
+            "interpreter: Dinosaurs-you-control attack trigger creating that many Treasure tokens (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast an artifact spell, create a 3/1 red Dinosaur creature token. This ability triggers only once each turn.",
+          "implementation": [
+            "interpreter: artifact castsSpell trigger creating a 3/1 red Dinosaur; \"This ability triggers only once each turn\" sets triggersOncePerTurn, so a second artifact spell that turn makes no trigger (CR 603.2h)"
+          ],
+          "engineTestIds": [
+            "cards/poetic-ingenuity.test.ts::poetic-ingenuity-first-artifact",
+            "cards/poetic-ingenuity.test.ts::poetic-ingenuity-second-artifact",
+            "batch43.test.ts::poetic-ingenuity-once-each-turn",
+            "batch43.test.ts::poetic-ingenuity-next-turn"
+          ],
+          "viewerScenarioIds": [
+            "poetic-ingenuity-first-artifact",
+            "poetic-ingenuity-second-artifact"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d2ae893f-52af-4645-8712-d62fb78f901e": {
+      "name": "Ondu Spiritdancer",
+      "oracleSha256": "8535fd48a827cfa5aee4817dee253828e643b38b51755536a449bf9136d355d4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an enchantment you control enters, you may create a token that's a copy of it. Do this only once each turn.",
+          "implementation": [
+            "interpreter: optional enchantment-you-control enters trigger creating a token copy of the trigger object; \"Do this only once each turn\" sets doOnceEachTurn, so once the player has said yes that turn, later instances resolve with no effect"
+          ],
+          "engineTestIds": [
+            "cards/ondu-spiritdancer.test.ts::ondu-spiritdancer-copies-enchantment",
+            "cards/ondu-spiritdancer.test.ts::ondu-spiritdancer-only-once",
+            "batch43.test.ts::ondu-spiritdancer-do-once",
+            "batch43.test.ts::ondu-spiritdancer-declined-first"
+          ],
+          "viewerScenarioIds": [
+            "ondu-spiritdancer-copies-enchantment",
+            "ondu-spiritdancer-only-once"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ead4c01a-e2ae-49c9-95d9-651d81005907": {
+      "name": "Satyr Wayfinder",
+      "oracleSha256": "2948d494c9ba353ced6e59a3e6293be25a9c1af55d0a3125b072a62805a9622b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard.",
+          "implementation": [
+            "interpreter: enters trigger; lookAtTopN 4 with revealAll (every card is revealed, CR 701.16), an optional land pick into hand, and rest graveyard"
+          ],
+          "engineTestIds": [
+            "cards/satyr-wayfinder.test.ts::satyr-wayfinder-takes-land",
+            "cards/satyr-wayfinder.test.ts::satyr-wayfinder-no-land",
+            "batch43.test.ts::satyr-wayfinder-dig",
+            "batch43.test.ts::satyr-wayfinder-no-land"
+          ],
+          "viewerScenarioIds": ["satyr-wayfinder-takes-land", "satyr-wayfinder-no-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cbf5bd0a-20ef-4dce-9f70-13339d438ff7": {
+      "name": "Eerie Gravestone",
+      "oracleSha256": "9bbf4c762b9c42e5bc0491b69b39c8b450d6db861c36817651ad7d6b94ecb9a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this artifact enters, draw a card.",
+          "implementation": ["interpreter: enters trigger drawing a card (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}{B}, Sacrifice this artifact: Mill four cards. You may put a creature card from among them into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)",
+          "implementation": [
+            "interpreter: {1}{B}, sacrifice this artifact; millThenReturnMilledCard 4 with a creature filter and optional (the pick may be declined); only cards milled this way and still in the graveyard are offered"
+          ],
+          "engineTestIds": [
+            "cards/eerie-gravestone.test.ts::eerie-gravestone-takes-milled-creature",
+            "cards/eerie-gravestone.test.ts::eerie-gravestone-old-creature-not-offered",
+            "batch43.test.ts::eerie-gravestone-mill-pick",
+            "batch43.test.ts::eerie-gravestone-decline",
+            "batch43.test.ts::eerie-gravestone-only-milled"
+          ],
+          "viewerScenarioIds": [
+            "eerie-gravestone-takes-milled-creature",
+            "eerie-gravestone-old-creature-not-offered"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "170a5dbc-6a43-4715-9501-178b1eb7b08c": {
+      "name": "Helping Hand",
+      "oracleSha256": "a97c999f5685d413b15f815f8deaee7101df1650f8208acacc9acf25a9d848ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target creature card with mana value 3 or less from your graveyard to the battlefield tapped.",
+          "implementation": [
+            "interpreter: target creature card with mana value 3 or less in your graveyard; graveyardToBattlefield with tapped (enters tapped, CR 614.1c)"
+          ],
+          "engineTestIds": [
+            "cards/helping-hand.test.ts::helping-hand-returns-tapped",
+            "cards/helping-hand.test.ts::helping-hand-big-creature-not-a-target",
+            "batch43.test.ts::helping-hand-tapped",
+            "batch43.test.ts::helping-hand-mana-value"
+          ],
+          "viewerScenarioIds": [
+            "helping-hand-returns-tapped",
+            "helping-hand-big-creature-not-a-target"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "162e45f5-edb8-4a13-acdc-8980ce5ba8ac": {
+      "name": "Demonic Taskmaster",
+      "oracleSha256": "94ef98450492580963814e8646feb5459f0bfabc59cdd58a135b49a700af082d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: Flying keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, sacrifice a creature other than this creature.",
+          "implementation": [
+            "interpreter: your upkeep trigger; sacrificeOneThen with another creature you control, chosen on resolution; with none, nothing happens"
+          ],
+          "engineTestIds": [
+            "cards/demonic-taskmaster.test.ts::demonic-taskmaster-sacrifices-other",
+            "cards/demonic-taskmaster.test.ts::demonic-taskmaster-alone",
+            "batch43.test.ts::demonic-taskmaster-sacrifices-another",
+            "batch43.test.ts::demonic-taskmaster-alone"
+          ],
+          "viewerScenarioIds": ["demonic-taskmaster-sacrifices-other", "demonic-taskmaster-alone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
