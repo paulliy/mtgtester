@@ -1194,9 +1194,57 @@ const PRIMER_EXHUME: SupportCardSpec = {
   oracleText: 'Return target creature card from your graveyard to your hand.',
 };
 
+const PRIMER_SQUIRE: SupportCardSpec = {
+  name: 'Scaffold Squire',
+  typeLine: 'Sorcery',
+  manaCost: '{W}',
+  oracleText: 'Create a 1/1 white Soldier creature token.',
+};
+
+/** "Each opponent loses N life." for a lost-N-or-more intervening-if, N at least 1. */
+const primerDrain = (n: number): SupportCardSpec => ({
+  name: 'Scaffold Drain',
+  typeLine: 'Sorcery',
+  manaCost: '{B}',
+  oracleText: `Each opponent loses ${n} life.`,
+});
+
 /** The primer for a turn-history intervening-if, or null for any other condition. */
 function primerFor(condition: Condition | undefined): Primer | null {
   if (condition === undefined) return null;
+  // "if you created a token this turn" (Bennie Bracks): P1 makes a Soldier token first.
+  if (condition.kind === 'createdTokenThisTurn')
+    return {
+      cast: PRIMER_SQUIRE,
+      support: [PRIMER_SQUIRE],
+      lands: ['Plains'],
+      battlefield: [],
+      graveyard: [],
+      says: `P1 casts ${PRIMER_SQUIRE.name}, creating a Soldier token`,
+      expect: { zone: { player: 'P1', zone: 'battlefield', has: ['Soldier'] } },
+    };
+  // "if an opponent / a player lost N or more life this turn" (Sygg, River Cutthroat): every
+  // opponent loses exactly N first.
+  if (
+    condition.kind === 'compareValues' &&
+    condition.cmp === '>=' &&
+    condition.left.kind === 'mostLifeLostThisTurn' &&
+    condition.left.who !== 'you' &&
+    condition.right.kind === 'const' &&
+    condition.right.n >= 1 &&
+    condition.right.n < STARTING_LIFE
+  ) {
+    const drain = primerDrain(condition.right.n);
+    return {
+      cast: drain,
+      support: [drain],
+      lands: ['Swamp'],
+      battlefield: [],
+      graveyard: [],
+      says: `P1 casts ${drain.name}: each opponent loses ${condition.right.n} life`,
+      expect: { life: { player: 'P2', equals: STARTING_LIFE - condition.right.n } },
+    };
+  }
   const kill: Primer = {
     cast: SNUFF,
     support: [SNUFF, PRIMER_RECRUIT],
