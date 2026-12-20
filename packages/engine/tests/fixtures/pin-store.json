@@ -579,6 +579,7 @@
     "Necron Deathmark": "9ea0d5feb506abd7f1b877e3898f5a1aa655060699a83b69ca1753ef2eb20ae6",
     "Negate": "95d0b259f772498940d17e63d82acb30a3774388579245c6b672d6c38572fc6e",
     "Negative Zone Portal": "d015ea8e449d67e43f8df5cb1aed6c4f87a53890174921279ea2c2aed8d0f5d3",
+    "Nest Invader": "4bed7e598dced77abb6ccc7b5b1df926284f2af64d740c55d6ef971e1f42592d",
     "Nettle Guard": "1a27e540561a9e92a6912ed383907429f7d0da8689865e7b31fb4b23fbfd8756",
     "Nevinyrral's Disk": "0f36f1edfdee86ac56cc523b839fe5cbe3fccb2431596e5461db7f0c328d1027",
     "New Generation's Technique": "32d98b4752c502f2ee74f386e387f64891b5776fdf80e3a924b17fc19a2dacde",
@@ -739,6 +740,7 @@
     "Shadowmage Infiltrator": "b445c981ffd178750599e6946504455d41381cd879cfadeef6e0c85eeb031f5a",
     "Shadowspear": "8c191023b8029044c8e9f8eedc9f7bbe9b3e11231c5c15f3560897de3abc5ad4",
     "Shadrix Silverquill": "b3b27d30058d4a228950317e549d90e7bef45703c68c5015257378827bebfd5a",
+    "Shalai and Hallar": "5961b1e4b089a3ecb6a6a86b8c18e6910f7b14d0bebb005c9c81ae6aec0b7bb2",
     "Shanna, Sisay's Legacy": "be30e80acedc68cd53c18c247fe2816c890d8ff2c2523baf34373e9f7ba8b565",
     "Shard of the Nightbringer": "4c7f7779f494bcf3ef533a08cb6e5c2569a29f7845c354e2d31bb827a925ae3a",
     "Shard of the Void Dragon": "fd95a3c55790914954c24c7f1db5acb38bf6d3721993864206f3541446b7f389",
@@ -776,7 +778,9 @@
     "Soul Snare": "994bae03a713184fd5257172464dc1836785328517d213136f2f45d5c4e89855",
     "Soul-Guide Lantern": "93d00eeabc06f7b9cfb8d6d1ca01b8a6cce4ba7b83905a680d591c3aa5fb93ec",
     "Soul's Attendant": "3f6d9899065a463a00de879573aa2249d1898fc0ed130d9098137cd7ca689995",
+    "Spawning Bed": "a5af7cd94eb22ec8d8b12ea4e4003e812e90e3d7929b7150b4c53a8c67145266",
     "Spectral Denial": "31092345f6d7c0057f9d1d188e781cd77ffc5cf045dd8e52dc092ab5cbe56d7d",
+    "Spectral Steel": "5bd0a1b711db897f82171ce44cfbb7a8dd9379ef4b3906c4bebec0070c190cc0",
     "Spider-Woman, Stunning Savior": "5fdf45464730bace4fbc3f9301f5dce5b0eb6b09b158c2a04af8f2782d6b29d8",
     "Spirit Link": "6daffded9a515c08fa911ccabd7a04fbed29ef1e1578ec6f5dcd886b211e24b5",
     "Spirit Mantle": "79c2fc57e55befcba9e2dd8eb331e2c5345be9dfbfdd5d40915c0a3b23f1d543",
@@ -940,6 +944,7 @@
     "Wear // Tear": "fe984b8abf1ac010710964b66352478f43b6cb9de73b93cf0baa4b179a1e091f",
     "Weathered Wayfarer": "42ef11f806b155602ccdd9ce54d2cd2e123a4df1d42d90c83dcedad110cfaafd",
     "Whispers of Emrakul": "e6f95077a5da3657729c65b8c329cc5e93faffd0a530aee542abc934d02e7be7",
+    "Wildwood Scourge": "c476ba614eff748d6dbffb39d2352ff6db7b1b31c0f09242a37ec2b64c335e45",
     "Will of the Mardu": "282fc2b19d0d9b74ca39e2fdeeaee0e14de5314c02b3dba2cde7f55bfc813e5e",
     "Willie Lumpkin, Postman": "33c6149e7443a3b97484dc3ce01515a81e91e83af46a878ca95da0c306685429",
     "Winds of Abandon": "62f5a964ae8ac62e5f3f9ee30f5c4ca887a1b438d1af4bcf43ae256998350143",
@@ -10289,6 +10294,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4bed7e598dced77abb6ccc7b5b1df926284f2af64d740c55d6ef971e1f42592d": {
+      "oracleId": "a7584a28-0829-4897-abf4-6be1a9232347",
+      "scryfallId": "3085f5b1-d2e3-4dd4-8263-024b2b5da4b4",
+      "name": "Nest Invader",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Eldrazi Drone",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Eldrazi",
+        "Drone"
+      ],
+      "oracleText": "When this creature enters, create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\"",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "4c7f7779f494bcf3ef533a08cb6e5c2569a29f7845c354e2d31bb827a925ae3a": {
       "oracleId": "eedd5a17-d0fe-4a13-8f2c-f343bfa43f92",
       "scryfallId": "21e4140e-22b3-479f-a259-0f56ed02b8ad",
@@ -11648,6 +11684,46 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5961b1e4b089a3ecb6a6a86b8c18e6910f7b14d0bebb005c9c81ae6aec0b7bb2": {
+      "oracleId": "e7604cd9-d00d-4957-82c9-46a7cdb88209",
+      "scryfallId": "80804f25-efc3-44a2-bbae-9a97fec98009",
+      "name": "Shalai and Hallar",
+      "manaCost": "{1}{R}{G}{W}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Angel Elf",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Angel",
+        "Elf"
+      ],
+      "oracleText": "Flying, vigilance\nWhenever one or more +1/+1 counters are put on a creature you control, Shalai and Hallar deals that much damage to target opponent.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Vigilance"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "597f192ed6467b83f7eb6fb634fd1d9bd3581329a3916cd83876a495f05b207b": {
       "oracleId": "9c247a17-361c-435e-90c8-ce9c6b71f7db",
       "scryfallId": "8a665794-513f-4f78-92c9-1844ec27c79c",
@@ -11932,6 +12008,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5bd0a1b711db897f82171ce44cfbb7a8dd9379ef4b3906c4bebec0070c190cc0": {
+      "oracleId": "95f74c0d-3f89-4944-997e-1bdc408bae71",
+      "scryfallId": "cf036489-ef9e-40ee-a1bb-24ee37c554f1",
+      "name": "Spectral Steel",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature gets +2/+2.\n{1}{W}, Exile this card from your graveyard: Return another target Aura or Equipment card from your graveyard to your hand.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -19934,6 +20042,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a5af7cd94eb22ec8d8b12ea4e4003e812e90e3d7929b7150b4c53a8c67145266": {
+      "oracleId": "49e43de3-460b-4562-aef6-da43bd56debc",
+      "scryfallId": "e3a532b2-de88-40af-8961-b01eada05bd3",
+      "name": "Spawning Bed",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {C}.\n{6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\"",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea": {
       "oracleId": "c40bc9f6-2b72-4ae1-b912-50075af59628",
       "scryfallId": "665a1bd1-db82-4db9-af7d-af161d31a696",
@@ -23893,6 +24025,36 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "c476ba614eff748d6dbffb39d2352ff6db7b1b31c0f09242a37ec2b64c335e45": {
+      "oracleId": "b9dec104-c636-4770-a7fc-7a3331face15",
+      "scryfallId": "36359fb6-fb8c-4382-8555-e348422f116c",
+      "name": "Wildwood Scourge",
+      "manaCost": "{X}{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Hydra",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Hydra"
+      ],
+      "oracleText": "This creature enters with X +1/+1 counters on it.\nWhenever one or more +1/+1 counters are put on another non-Hydra creature you control, put a +1/+1 counter on this creature.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "c48b93c22b22cbd4fc9fdac7bb9504e1651e7a9025e5e3bf58d675be756241f6": {
       "oracleId": "0623c51a-e829-413f-a3a0-817c0902821e",

@@ -689,6 +689,21 @@ export function parseCreateTokenSentence(
   }
 
   const granted = m[5];
+  // "… token with "Sacrifice this token: Add {C}."" (Eldrazi Spawn and Scion): the token's own
+  // mana ability (CR 605.1a), not a trigger.
+  if (granted !== undefined && /^sacrifice this (?:token|creature): add \{c\}\.?$/i.test(granted)) {
+    return [
+      {
+        op: 'createToken',
+        spec: canonicalizeToken({
+          ...spec,
+          manaAbilities: [{ costs: [{ kind: 'sacrificeSelf' }], units: [['C']] }],
+        }),
+        count,
+        ...(tapped ? { tapped: true } : {}),
+      },
+    ];
+  }
   if (granted !== undefined) {
     const triggers = parseTriggerLine(granted.replace(/^this token /i, 'this creature '), card);
     if (triggers === null) return null;
@@ -5189,7 +5204,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     firstHead.when === 'dealtDamage' ||
     firstHead.when === 'playerDealtDamage' ||
     firstHead.when === 'gainsLife' ||
-    firstHead.when === 'losesLife'
+    firstHead.when === 'losesLife' ||
+    // "Whenever one or more +1/+1 counters are put on a creature you control, ~ deals that much
+    // damage": the counters of that kind put on it.
+    (firstHead.when === 'countersPut' && 'counter' in firstHead && firstHead.counter !== undefined)
       ? { thatMany: { kind: 'damageDealt' } as Value }
       : 'aggregate' in firstHead && firstHead.aggregate === true
         ? { thatMany: { kind: 'triggerCount' } as Value }

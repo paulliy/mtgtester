@@ -2495,9 +2495,35 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         )
       )
         continue;
-      if (activated.ability.targets.length > 0) continue; // not needed by any card in this pool
+      // CR 602.2b — an ability with no legal target for a slot cannot be activated at all
+      // (Renew: "put a +1/+1 counter on target creature"). Same enumeration as the hand path.
+      // A modal graveyard ability has no announcement path here, so it is not offered.
+      if (activated.ability.modes !== undefined) continue;
+      const slots: { slot: number; options: ObjectId[] }[] = [];
+      let missingTarget = false;
+      for (const [slot, spec] of activated.ability.targets.entries()) {
+        const targetOptions = computeTargetOptions(
+          ctx,
+          spec,
+          player.id,
+          targetingFromDefinition(def, 'ability'),
+          undefined,
+          undefined,
+          card.cardId,
+        );
+        if (spec.count !== undefined) {
+          if (targetOptions.length < spec.count.min) missingTarget = true;
+          continue;
+        }
+        if (targetOptions.length === 0) {
+          missingTarget = true;
+          break;
+        }
+        slots.push({ slot, options: targetOptions });
+      }
+      if (missingTarget) continue;
 
-      options.push({
+      const option: EngineActionOption = {
         type: 'activateAbility',
         description: `${card.name} (graveyard): ${activated.ability.description ?? 'activate ability'}`,
         payload: { kind: 'activateAbility', objectId: card.id, index, fromGraveyard: true },
@@ -2515,7 +2541,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           sourceCardId: card.cardId,
           abilityIndex: index,
         },
-      });
+      };
+      if (slots.length > 0) option.targets = slots;
+      options.push(option);
     }
   }
 

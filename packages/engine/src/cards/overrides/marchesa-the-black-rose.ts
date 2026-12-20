@@ -386,31 +386,24 @@ export function registerMARCHESA_THE_BLACK_ROSEOverrides(): void {
   // Midnight Reaper no longer needs an override: the generic parser reads
   // "this creature deals 1 damage to you and you draw a card" now that the damage-to-controller
   // sentence exists (added for City of Brass), and produces the same IR.
-  defineCard(
-    '9bcaf141-1f1f-491f-aced-13dc093b9e2c',
-    'Pawn of Ulamog',
-    [
-      'Whenever this creature or another nontoken creature you control dies, you may create a 0/1 colorless Eldrazi Spawn creature token. It has "Sacrifice this token: Add {C}."',
-    ],
-    {
-      triggers: [
-        {
-          kind: 'triggered',
-          optional: true,
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: allOf(ofType('Creature'), YOURS, not(IS_TOKEN)),
-            },
+  defineCard('9bcaf141-1f1f-491f-aced-13dc093b9e2c', 'Pawn of Ulamog', [], {
+    triggers: [
+      {
+        kind: 'triggered',
+        optional: true,
+        trigger: {
+          when: 'dies',
+          subject: {
+            kind: 'permanent',
+            selector: allOf(ofType('Creature'), YOURS, not(IS_TOKEN)),
           },
-          targets: [],
-          effects: [{ op: 'createToken', spec: ELDRAZI_SPAWN_0_1, count: constant(1) }],
-          description: 'Create an Eldrazi Spawn',
         },
-      ],
-    },
-  );
+        targets: [],
+        effects: [{ op: 'createToken', spec: ELDRAZI_SPAWN_0_1, count: constant(1) }],
+        description: 'Create an Eldrazi Spawn',
+      },
+    ],
+  });
   // Pensive Professor: restored in coverage PR04. The interpreter reads Increment and the
   // counters-put draw trigger, so no override remains.
   // Puppeteer Clique: restored in coverage PR03. The interpreter reads the reanimation with haste

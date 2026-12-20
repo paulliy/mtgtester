@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "card": "Wildwood Scourge",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Hydra",
+      "typeLine": "Creature — Hydra",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wildwood-scourge-grows-from-non-hydra",
+      "title": "Wildwood Scourge: a counter on a non-Hydra creature grows it",
+      "clauses": [2],
+      "instructions": [
+        "Wildwood Scourge has one +1/+1 counter. Cast Scenario Growth on your Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear gets a counter and Wildwood Scourge gets a second one.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": [
+            {
+              "card": "Wildwood Scourge",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Scenario Bear",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Wildwood Scourge",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wildwood-scourge-hydra-no-trigger",
+      "title": "Wildwood Scourge: a counter on another Hydra doesn't trigger it",
+      "clauses": [2],
+      "instructions": [
+        "Wildwood Scourge has one +1/+1 counter. Cast Scenario Growth on your Scenario Hydra."
+      ],
+      "expectedOutcome": "Scenario Hydra gets a counter; Wildwood Scourge keeps just one.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": [
+            {
+              "card": "Wildwood Scourge",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Scenario Hydra",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Hydra"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Hydra",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Wildwood Scourge",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

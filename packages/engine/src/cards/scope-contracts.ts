@@ -149,5 +149,5 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   leavesGraveyard: [],
   leavesBattlefield: [],
   transformsInto: [],
-  countersPut: [],
+  countersPut: ['damageDealt'],
 };

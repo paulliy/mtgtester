@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Spectral Steel",
+  "supportCards": [
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{W}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spectral-steel-graveyard-returns-aura",
+      "title": "Spectral Steel: exile it from your graveyard to return another Aura",
+      "clauses": [3],
+      "instructions": [
+        "Spectral Steel and Scenario Charm (an Aura) are in your graveyard. Pay {1}{W} and exile Spectral Steel to return Scenario Charm to your hand."
+      ],
+      "expectedOutcome": "Scenario Charm goes to P1's hand and Spectral Steel is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Spectral Steel", "Scenario Charm"],
+          "battlefield": ["Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Return another target Aura or Equipment card/",
+          "targets": ["Scenario Charm"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Spectral Steel"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spectral-steel-no-aura-not-offered",
+      "title": "Spectral Steel: no other Aura or Equipment card means no activation",
+      "clauses": [3],
+      "instructions": [
+        "Only Spectral Steel and Scenario Bear (a creature card) are in your graveyard. Spectral Steel can't target itself or the Bear."
+      ],
+      "expectedOutcome": "The ability isn't offered: Spectral Steel and Scenario Bear stay in the graveyard.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Spectral Steel", "Scenario Bear"],
+          "battlefield": ["Plains", "Plains"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Spectral Steel", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -28592,6 +28592,127 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a7584a28-0829-4897-abf4-6be1a9232347": {
+      "name": "Nest Invader",
+      "oracleSha256": "4bed7e598dced77abb6ccc7b5b1df926284f2af64d740c55d6ef971e1f42592d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\"",
+          "implementation": [
+            "interpreter: enters trigger creates a 0/1 colorless Eldrazi Spawn token whose quoted \"Sacrifice this token: Add {C}.\" is a mana ability on the token (sacrificeSelf cost, {C})"
+          ],
+          "engineTestIds": [
+            "cards/nest-invader.test.ts::nest-invader-spawn-pays-colorless",
+            "cards/nest-invader.test.ts::nest-invader-spawn-mana-is-colorless",
+            "batch40.test.ts::batch40-refusals"
+          ],
+          "viewerScenarioIds": [
+            "nest-invader-spawn-pays-colorless",
+            "nest-invader-spawn-mana-is-colorless"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "95f74c0d-3f89-4944-997e-1bdc408bae71": {
+      "name": "Spectral Steel",
+      "oracleSha256": "5bd0a1b711db897f82171ce44cfbb7a8dd9379ef4b3906c4bebec0070c190cc0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Enchant creature (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchanted creature gets +2/+2.",
+          "implementation": ["interpreter: enchanted creature gets +2/+2 (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}{W}, Exile this card from your graveyard: Return another target Aura or Equipment card from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: graveyard activated ability (zone graveyard) with mana + exileSelfFromGraveyard costs; targets chosen before costs (CR 602.2b), \"another\" excludes the card itself"
+          ],
+          "engineTestIds": [
+            "cards/spectral-steel.test.ts::spectral-steel-graveyard-returns-aura",
+            "cards/spectral-steel.test.ts::spectral-steel-no-aura-not-offered",
+            "batch40.test.ts::spectral-steel-cannot-target-itself",
+            "batch40.test.ts::spectral-steel-returns-equipment",
+            "batch40.test.ts::spectral-steel-needs-its-mana",
+            "batch40.test.ts::batch40-refusals"
+          ],
+          "viewerScenarioIds": [
+            "spectral-steel-graveyard-returns-aura",
+            "spectral-steel-no-aura-not-offered"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9dec104-c636-4770-a7fc-7a3331face15": {
+      "name": "Wildwood Scourge",
+      "oracleSha256": "c476ba614eff748d6dbffb39d2352ff6db7b1b31c0f09242a37ec2b64c335e45",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with X +1/+1 counters (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more +1/+1 counters are put on another non-Hydra creature you control, put a +1/+1 counter on this creature.",
+          "implementation": [
+            "interpreter: countersPut trigger whose subject is another non-Hydra creature you control (not(subtype Hydra)); puts a +1/+1 counter on itself"
+          ],
+          "engineTestIds": [
+            "cards/wildwood-scourge.test.ts::wildwood-scourge-grows-from-non-hydra",
+            "cards/wildwood-scourge.test.ts::wildwood-scourge-hydra-no-trigger",
+            "batch40.test.ts::wildwood-scourge-counter-on-itself-no-trigger",
+            "batch40.test.ts::batch40-refusals"
+          ],
+          "viewerScenarioIds": [
+            "wildwood-scourge-grows-from-non-hydra",
+            "wildwood-scourge-hydra-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e7604cd9-d00d-4957-82c9-46a7cdb88209": {
+      "name": "Shalai and Hallar",
+      "oracleSha256": "5961b1e4b089a3ecb6a6a86b8c18e6910f7b14d0bebb005c9c81ae6aec0b7bb2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["interpreter: flying, vigilance (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more +1/+1 counters are put on a creature you control, Shalai and Hallar deals that much damage to target opponent.",
+          "implementation": [
+            "interpreter: countersPut +1/+1 trigger on a creature you control; \"that much\" is damageDealt, the number of +1/+1 counters put on at once"
+          ],
+          "engineTestIds": [
+            "cards/shalai-and-hallar.test.ts::shalai-and-hallar-deals-that-much",
+            "cards/shalai-and-hallar.test.ts::shalai-and-hallar-opponent-creature-no-trigger",
+            "batch40.test.ts::shalai-and-hallar-minus-counters-no-trigger",
+            "batch40.test.ts::batch40-refusals"
+          ],
+          "viewerScenarioIds": [
+            "shalai-and-hallar-deals-that-much",
+            "shalai-and-hallar-opponent-creature-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

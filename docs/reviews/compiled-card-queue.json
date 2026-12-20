@@ -19225,9 +19225,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
       }
     },
     {

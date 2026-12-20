@@ -3623,6 +3623,16 @@ function queueObjectEventTriggers(
             ...(amounts.length > 0
               ? { damageDealt: amounts.reduce((sum, s) => sum + (s.amount ?? 0), 0) }
               : {}),
+            // "Whenever one or more +1/+1 counters are put on …, ~ deals that much damage": the
+            // counters of that kind this placement put on (CR 122.6).
+            ...(when === 'countersPut' && 'counter' in spec && spec.counter !== undefined
+              ? {
+                  damageDealt: group.reduce((sum, s) => {
+                    const counts = s.counterCounts?.[spec.counter as string];
+                    return sum + (counts === undefined ? 0 : counts.after - counts.before);
+                  }, 0),
+                }
+              : {}),
             // The optional costs paid for this object (squad, kicker), captured now so its own
             // trigger still counts them once it has left the battlefield (CR 113.7a).
             ...(spec.subject.kind === 'self' && source.optionalCostCounts !== undefined
