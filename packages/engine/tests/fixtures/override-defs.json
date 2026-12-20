@@ -22882,47 +22882,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5599ddb6-1404-4884-b6ca-c1852a521079",
-    "name": "Mark of Mutiny",
-    "handledLines": [
-      "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCounters",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "55b72b1f-6463-406a-8824-d99a3c028285",
     "name": "Vicious Rumors",
     "handledLines": [],
@@ -53711,39 +53670,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c98163f4-4a78-43f8-9855-4a23ebb9ceeb",
-    "name": "Fully Grown",
-    "handledLines": [
-      "Target creature gets +3/+3 until end of turn. Put a trample counter on it."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +3/+3 until end of turn. Put a trample counter on it.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 3,
-            "target": 0,
-            "toughness": 3
-          },
-          {
-            "count": 1,
-            "counter": "trample",
-            "op": "putCounters",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -93243,39 +93169,6 @@
     }
   },
   {
-    "oracleId": "oracle-fully-grown",
-    "name": "Fully Grown",
-    "handledLines": [
-      "Target creature gets +3/+3 until end of turn. Put a trample counter on it."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +3/+3 until end of turn. Put a trample counter on it.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 3,
-            "target": 0,
-            "toughness": 3
-          },
-          {
-            "count": 1,
-            "counter": "trample",
-            "op": "putCounters",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fumiko-the-lowblood",
     "name": "Fumiko the Lowblood",
     "handledLines": [
@@ -107655,47 +107548,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-mark-of-mutiny",
-    "name": "Mark of Mutiny",
-    "handledLines": [
-      "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCounters",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },

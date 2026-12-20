@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-20",
+  "cards": [
+    {
+      "sha256": "9200ae6af242ab73ae0e623ff9b94302f168dd1b4719c05f7d6ba950f7777933",
+      "card": {
+        "oracleId": "c00074ec-5b31-44d3-b69b-e2bf6f6a2477",
+        "scryfallId": "94ba8b76-8de7-46da-b641-2503903f0f8a",
+        "name": "Commissar Severina Raine",
+        "manaCost": "{1}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.\nSummary Execution — {2}, Sacrifice another creature: You gain 2 life and draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Summary Execution",
+          "Leading from the Front"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "914bae96cd26232cdd315267f999875caa9c8f884884fde0773eed8169a8fa2b",
+      "card": {
+        "oracleId": "dba3dcc1-2177-4a8c-8cf3-7d4fb83c7a16",
+        "scryfallId": "2c723fc9-d5c9-4126-a9a6-f80c247a4b6b",
+        "name": "Baloth Prime",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast"
+        ],
+        "oracleText": "This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.\n{4}, Sacrifice a land: You gain 2 life.",
+        "power": "10",
+        "toughness": "10",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "af76d180ddde48691313c693598f0fd860237039d7ff8678b1b0c34c45025f48",
+      "card": {
+        "oracleId": "ef6c0054-3a89-4fac-b822-37c7d2514489",
+        "scryfallId": "1dd61cf6-2fb5-4cff-ab00-7677ac85774c",
+        "name": "Matoya, Archon Elder",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Warlock",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Whenever you scry or surveil, draw a card. (Draw after you scry or surveil.)",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3798925e4571419d1bf4aa187905a7b713e2a9130eb7c883a0f34ffe094c0634",
+      "card": {
+        "oracleId": "1ba99ade-df8d-4654-882a-a5f4256ada3d",
+        "scryfallId": "d1f5cab3-3fc0-448d-8252-cd55abf5b596",
+        "name": "Grappling Kraken",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Kraken",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kraken"
+        ],
+        "oracleText": "Landfall — Whenever a land you control enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+        "power": "5",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "70b9e13cf5aa582b336ceafa4847066e2139c5b9dd21d95bef6124254493f9eb",
+      "card": {
+        "oracleId": "81a602b6-a4f9-4534-a84e-2fa7556c2309",
+        "scryfallId": "50088a60-642b-47ed-a289-ef0b617b688f",
+        "name": "Greatsword of Tyr",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever equipped creature attacks, put a +1/+1 counter on it and tap up to one target creature defending player controls.\nEquip {W} ({W}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9a48a4e2892c7bebfffe6756556c9a0b3756b6226bbc7fc2bc3ab1b08b98f53f",
+      "card": {
+        "oracleId": "5ffbbce1-fe38-40dc-a7c3-2055ae86c6c5",
+        "scryfallId": "c544e301-13b4-4dec-b65c-d54809bb7736",
+        "name": "Arwen Undómiel",
+        "manaCost": "{G}{U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elf Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Noble"
+        ],
+        "oracleText": "Whenever you scry, put a +1/+1 counter on target creature.\n{4}{G}{U}: Scry 2.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3c22348c673916bbf7bef56888c0967e825a2eca5b659940ea895f741b998575",
+      "card": {
+        "oracleId": "8bf90bb0-f9c1-49c8-905e-32747e921e92",
+        "scryfallId": "1a8bb9c7-2c4b-48a1-806e-742addb72b4b",
+        "name": "Freeze in Place",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Tap target creature an opponent controls and put three stun counters on it. Scry 2. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "19b1b67151398718f71191064994c3e4ce000f48efe1bfad77c805e996ae7133",
+      "card": {
+        "oracleId": "9bf2f0d9-57fb-4e44-90a5-260d735076a0",
+        "scryfallId": "7c619116-1eae-439d-9b1f-639643458a23",
+        "name": "High-Speed Hoverbike",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flash\nFlying\nWhen this Vehicle enters, tap up to one target creature.\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Crew",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8a698b6292c9cddf3957c1b88ba24d1d88dc8197279e4efaa71b3bb8c3098af",
+      "card": {
+        "oracleId": "a272f15d-caa2-40e9-894f-19638bd5f375",
+        "scryfallId": "fe4aceba-f386-457c-bc68-6382eda46754",
+        "name": "Plunge into Winter",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Tap up to one target creature. Scry 1, then draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "369f6ca54165ff69b1fa966b2810c1960ca167d849405567a44d315324ca8520",
+      "card": {
+        "oracleId": "c0239ff1-6ae6-431a-806e-7321d8272a1d",
+        "scryfallId": "259c04f7-86f2-4584-97fb-8278dca9a213",
+        "name": "Impede Momentum",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Tap target creature and put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nScry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "62e66e91f658cb52a53a78e5440f08d9c4111a5a1ead82c4b6c934c046cd8e18",
+      "card": {
+        "oracleId": "48ab8ba0-0e85-4656-a798-ceb961fb02ce",
+        "scryfallId": "60976109-30ad-4f12-99eb-c5ef560fcf1b",
+        "name": "Galvanic Giant // Storm Reading",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Giant Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Giant",
+          "Wizard"
+        ],
+        "oracleText": "Whenever you cast a spell with mana value 5 or greater, tap target creature an opponent controls and put a stun counter on it.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Storm Reading",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Draw four cards, then discard two cards. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{5}{U}{U}",
+          "colors": [
+            "U"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "9b6ed878edbdf83be79bb7fe80b75620410b5b3e21e0b5ec402c9ecf12cc8d8e",
+      "card": {
+        "oracleId": "c98163f4-4a78-43f8-9855-4a23ebb9ceeb",
+        "scryfallId": "0b683d3f-025c-4b8d-89d7-3513488649d5",
+        "name": "Fully Grown",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature gets +3/+3 until end of turn. Put a trample counter on it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ee4bcc3a2ef2cc20f2a4f1f9e52f84c6d1aa5e5838174d95fd4e216558d5bd4c",
+      "card": {
+        "oracleId": "5599ddb6-1404-4884-b6ca-c1852a521079",
+        "scryfallId": "a8882153-ad51-4bef-91bd-275a46688320",
+        "name": "Mark of Mutiny",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn. (It can attack and {T} this turn.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9e682154b339327c917e7c35f867307e9bd92a9ca55394fadce81e2479b87ad6",
+      "card": {
+        "oracleId": "23cda76b-6e47-4922-a38d-93f7aae1eb00",
+        "scryfallId": "b1d21a9a-6b0c-4fbc-a427-81be885d326b",
+        "name": "Dirgur Island Dragon // Skimming Strike",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Ward"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Skimming Strike",
+          "typeLine": "Instant — Omen",
+          "oracleText": "Tap up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)",
+          "manaCost": "{1}{U}",
+          "colors": [
+            "U"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "7237cbc8573c2438b73cf9f66ffec61e5e293680e778104f3cffa7e969563c8f",
+      "card": {
+        "oracleId": "ea27c8bf-33c5-443f-b8b2-51235efc2491",
+        "scryfallId": "c7d5e394-8e41-442e-ae97-a478a61e1b9d",
+        "name": "Ardenvale Tactician // Dizzying Swoop",
+        "manaCost": "{1}{W}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Flying",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Dizzying Swoop",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Tap up to two target creatures. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{1}{W}",
+          "colors": [
+            "W"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    }
+  ]
+}

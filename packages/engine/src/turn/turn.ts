@@ -20,6 +20,7 @@ import {
   discardCard,
   expireRegenerationShields,
   playerById,
+  untapPermanent,
 } from '../state/objects';
 import {
   gatherRuleStatics,
@@ -188,10 +189,7 @@ function untapStep(ctx: GameContext): void {
       computeCharacteristics(ctx, perm).loseAbilities !== true
     )
       continue;
-    if (perm.tapped) {
-      perm.tapped = false;
-      untapped += 1;
-    }
+    if (untapPermanent(ctx, perm)) untapped += 1;
   }
   emit(ctx, 'untap', { player: ap.id, count: untapped }, ap.id);
   // Seedborn Muse (CR 502.3): its controller's permanents untap in another player's untap step
@@ -208,9 +206,8 @@ function untapStep(ctx: GameContext): void {
         !matchesSelector(ctx, perm, rule.filter, { cardId: sourceCardId, controllerId })
       )
         continue;
-      perm.tapped = false;
       others.add(perm.id);
-      count += 1;
+      if (untapPermanent(ctx, perm)) count += 1;
     }
     if (count > 0) emit(ctx, 'untap', { player: controllerId, count }, controllerId);
   }

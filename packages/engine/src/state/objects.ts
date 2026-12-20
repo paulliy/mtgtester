@@ -925,6 +925,25 @@ export function removeShieldCounter(
 }
 
 /**
+ * Untap a permanent, honoring stun counters (CR 122.1d): "If a permanent with a stun counter on it
+ * would become untapped, instead remove a stun counter from it." An untapped permanent can't become
+ * untapped, so its stun counters stay. Returns true when the permanent actually untapped.
+ */
+export function untapPermanent(ctx: GameContext, perm: EnginePermanent): boolean {
+  if (!perm.tapped) return false;
+  const stun = counterCount(perm.counters, 'stun');
+  if (stun > 0) {
+    if (stun === 1) delete perm.counters['stun'];
+    else setCounterCount(perm.counters, 'stun', stun - 1);
+    expireCounterBoundAttackRestrictions(perm);
+    emit(ctx, 'removeCounter', { target: perm.name, counter: 'stun', count: 1 });
+    return false;
+  }
+  perm.tapped = false;
+  return true;
+}
+
+/**
  * The Auras with umbra armor attached to `perm` (CR 702.89a): each one's "if enchanted permanent
  * would be destroyed, instead remove all damage marked on it and destroy this Aura".
  */
@@ -4983,6 +5002,8 @@ export function queuePlayerTriggersForEvent(
     | 'losesLife'
     | 'drawsCard'
     | 'foretells'
+    | 'scries'
+    | 'surveils'
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'
     | 'commitsCrime'

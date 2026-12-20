@@ -36236,52 +36236,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5599ddb6-1404-4884-b6ca-c1852a521079',
-    name: 'Mark of Mutiny',
-    handledLines: [
-      'Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'putCounters',
-            target: 0,
-            counter: '+1/+1',
-            count: 1,
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-        ],
-        description:
-          'Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '4d0334f5a88ce783b89e1b55b482c954347899aed5ed82cb7e8b74d39b1fabb4',
-    behaviorSha256: '95d0afb3505a0b822126d3869adfd89f71bbf481e6becf44bc3a8a64b880ebfa',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd2605782-09f1-4d52-b3e7-5ec1442bd9b5',
     name: 'Micromancer',
     handledLines: [
@@ -41829,41 +41783,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '79fdd93de659b9399472b54086f2705adfde2c623130a71a33c740a35c845799',
     behaviorSha256: '0e92a58fad7650f439e205b5530df257257a13f04b47860cf5b2ff94fa96e698',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'c98163f4-4a78-43f8-9855-4a23ebb9ceeb',
-    name: 'Fully Grown',
-    handledLines: ['Target creature gets +3/+3 until end of turn. Put a trample counter on it.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: 3,
-            toughness: 3,
-          },
-          {
-            op: 'putCounters',
-            target: 0,
-            counter: 'trample',
-            count: 1,
-          },
-        ],
-        description: 'Target creature gets +3/+3 until end of turn. Put a trample counter on it.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'f291720b18f0b526d4e5a8a04870b6c4b243540d669e104f7cef2b6c998951a4',
-    behaviorSha256: 'ef70d94eddcef85f474a5468b277f4e0018e1beb02edb9d8b3038ce7d1a30863',
     acceptedBy: 'main-thread',
   },
   {

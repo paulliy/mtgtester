@@ -1936,14 +1936,6 @@
       "reason": "The schema has no restriction that stops this creature from attacking or blocking unless its own power is 6 or greater."
     },
     {
-      "name": "Plunge into Winter",
-      "rank": 10190,
-      "decks": 11829,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The 'up to one target creature' tap has no exact form: tapTarget names one target, and the only each-chosen variant in the schema is tapAndGoadEachChosen, which would also goad."
-    },
-    {
       "name": "Molten Birth",
       "rank": 10435,
       "decks": 11414,
@@ -2136,6 +2128,10 @@
     },
     {
       "name": "Platinum Angel",
+      "by": "modeled"
+    },
+    {
+      "name": "Plunge into Winter",
       "by": "modeled"
     },
     {

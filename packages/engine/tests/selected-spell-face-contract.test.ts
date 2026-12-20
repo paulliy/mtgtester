@@ -781,6 +781,9 @@ describe('independent selected spell face contracts', () => {
     'Hypnotic Sprite // Mesmeric Glare',
     // Batch 24 reads "each creature you don't control"; tests/batch24.test.ts.
     'Fang Dragon // Forktail Sweep',
+    // Batch 45 reads "Tap up to N target creatures."; tests/batch45.test.ts.
+    'Dirgur Island Dragon // Skimming Strike',
+    'Ardenvale Tactician // Dizzying Swoop',
   ];
 
   it.each(

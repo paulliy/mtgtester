@@ -202,6 +202,9 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const drawExceptFirst = firstLine.match(DRAW_EXCEPT_FIRST_TRIGGER_HEAD_RE);
   const draw = firstLine.match(DRAW_TRIGGER_HEAD_RE);
   const foretell = firstLine.match(FORETELL_TRIGGER_HEAD_RE);
+  // "Whenever you scry" (Arwen Undómiel) / "Whenever you scry or surveil" (Matoya): the keyword
+  // actions (CR 701.22, 701.25); scrying or surveilling 0 is no event (CR 701.22b, 701.25c).
+  const lookAction = firstLine.match(/^whenever you (scry|surveil|scry or surveil), (.*)$/);
   // "When you cast this spell" (Desolation Twin): its own cast, from the stack.
   const castSelf = firstLine.match(/^when you cast (?:this spell|~), (.*)$/);
   // "Whenever you commit a crime" (CR 700.13).
@@ -482,6 +485,13 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       { when: 'playerDealtDamage', player: 'opponent', sourceController: 'you', noncombat: true },
     ];
     body = noncombatToOpponent[1] as string;
+  } else if (lookAction !== null) {
+    const kinds = lookAction[1] as string;
+    heads = [
+      ...(kinds.includes('scry') ? [{ when: 'scries' as const, player: 'you' as const }] : []),
+      ...(kinds.includes('surveil') ? [{ when: 'surveils' as const, player: 'you' as const }] : []),
+    ];
+    body = lookAction[2] as string;
   } else if (foretell !== null) {
     heads = [{ when: 'foretells', player: 'you' }];
     body = foretell[1] as string;

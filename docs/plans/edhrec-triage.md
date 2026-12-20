@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2038 | 9.09% |
-| line | 1963 | 10.74% |
-| subject | 980 | 4.51% |
-| trigger event | 297 | 1.20% |
-| cost | 230 | 0.95% |
-| target | 140 | 0.59% |
-| condition | 118 | 0.59% |
-| amount | 118 | 0.46% |
+| effect | 2036 | 9.08% |
+| line | 1969 | 10.75% |
+| subject | 982 | 4.51% |
+| trigger event | 290 | 1.18% |
+| cost | 231 | 0.95% |
+| target | 138 | 0.59% |
+| condition | 119 | 0.59% |
+| amount | 119 | 0.46% |
 | card filter | 22 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2038)
+## effect (2036)
 
 - 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
 
-## line (1963)
+## line (1969)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (980)
+## subject (982)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## trigger event (297)
+## trigger event (290)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an opponent plays a land, you may put a land card from your hand onto the battlefield` (Burgeoning)
 - 1 × `whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. if they don't, you create a p/t white vampire creature token with lifelink` (Charismatic Conqueror)
 
-## cost (230)
+## cost (231)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 5 × `{m}, remove n storage counters from this land` (Crucible of the Spirit Dragon, Molten Slagheap, Dreadship Reef)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `return a forest you control to its owner's hand` (Quirion Ranger, Scryb Ranger)
 - 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
 
-## target (140)
+## target (138)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
@@ -125,9 +125,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature defending player controls` (Conformer Shuriken, Sensational Spider-Man)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
-- 2 × `creature an opponent controls and put a stun counter on it` (Grappling Kraken, Galvanic Giant)
+- 2 × `artifacts` (Red Sun's Twilight, Rampaging War Mammoth)
 
-## condition (118)
+## condition (119)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
@@ -145,17 +145,17 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 
-## amount (118)
+## amount (119)
 
 - 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
 - 6 × `that many` (Tolarian Winds, Elder Brain, Hex Magic)
 - 5 × `that creature's toughness` (Canopy Gargantuan, Dire Tactics, Sheltering Word)
 - 4 × `its mana value` (Sister Hospitaller, Excise the Imperfect, Graywater's Fixer)
+- 4 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Brightmare)
 - 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
-- 3 × `that creature's power` (Ziatora, the Incinerator, Grisly Spectacle, Infested Thrinax)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)

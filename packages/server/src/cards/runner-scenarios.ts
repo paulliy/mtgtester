@@ -433,6 +433,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'arwen-undomiel.json',
+    file: scenarioFile(
+      'arwen-undomiel.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/arwen-undomiel.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'arwens-gift.json',
     file: scenarioFile(
       'arwens-gift.json',
@@ -917,6 +927,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/collector-ouphe.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'commissar-severina-raine.json',
+    file: scenarioFile(
+      'commissar-severina-raine.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/commissar-severina-raine.json',
           import.meta.url,
         ),
         'utf8',
@@ -1808,6 +1831,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'four-knocks.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/four-knocks.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'freeze-in-place.json',
+    file: scenarioFile(
+      'freeze-in-place.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/freeze-in-place.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3452,6 +3488,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'plea-for-power.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/plea-for-power.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'plunge-into-winter.json',
+    file: scenarioFile(
+      'plunge-into-winter.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/plunge-into-winter.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

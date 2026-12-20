@@ -849,6 +849,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Fully Grown",
+      "oracleId": "c98163f4-4a78-43f8-9855-4a23ebb9ceeb",
+      "patchSha256": "f291720b18f0b526d4e5a8a04870b6c4b243540d669e104f7cef2b6c998951a4",
+      "batch": "chunk-014",
+      "reason": "interpreter now parses the line (put counters on the previous target)"
+    },
+    {
       "name": "Galecaster Colossus",
       "oracleId": "d8379d8f-df17-4473-938d-7ac198d17980",
       "patchSha256": "37a386ea9ca8fcbdc10e0cd0ec9d4a1635ee2900b086563974f24f636f0ae676",
@@ -1386,6 +1393,13 @@
       "patchSha256": "48c045a9ffb7993ae59f65329ac4fa2e7b11df114a13a925004773e7adbc7eef",
       "batch": "chunk-004",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Mark of Mutiny",
+      "oracleId": "5599ddb6-1404-4884-b6ca-c1852a521079",
+      "patchSha256": "4d0334f5a88ce783b89e1b55b482c954347899aed5ed82cb7e8b74d39b1fabb4",
+      "batch": "chunk-012",
+      "reason": "interpreter now parses the line (put counters on the previous target)"
     },
     {
       "name": "Market Festival",

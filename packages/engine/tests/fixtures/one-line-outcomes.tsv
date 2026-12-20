@@ -1446,7 +1446,7 @@ rank	outcome	definition
 3724	modeled	11957050ae6f5ab3
 3725	modeled	d7240d99a9f7fe7d
 3726	blocked	03e90a2c3de2065c
-3727	blocked	2fb85b12347337c6
+3727	["instant/sorcery with no interpretable effect"]	a11fb8105497fa77
 3728	blocked	18b26bc7063ec893
 3731	blocked	4547fd7ec669a8cd
 3733	blocked	a989367886ea2672
@@ -1485,7 +1485,7 @@ rank	outcome	definition
 3795	["Invalid ability IR at definition.spellAbility.effects[0].amount: sacrificedManaValue reads sacrificedManaValue, which this ability's trigger, cast or cost does not provide"]	8bd889d0ee88b91d
 3797	blocked	4520f90a7684abb8
 3804	["instant/sorcery with no interpretable effect"]	2dd24ef0e52759b8
-3805	blocked	908fce6235a51ef0
+3805	modeled	9a4196ae158fb9b8
 3807	blocked	8fc62797b3b3e7ba
 3810	blocked	9d352d5fe96a718d
 3811	blocked	7848fa7637e757ff
@@ -1585,7 +1585,7 @@ rank	outcome	definition
 4003	blocked	e2f2c238b1e2770f
 4006	modeled	41618ef2bec3d25d
 4012	blocked	0f00ea2377251af1
-4013	blocked	4b2025154cba84e8
+4013	modeled	f691e402aee90ec8
 4014	blocked	850350466b8fa03e
 4015	modeled	636a0a8f51a4849c
 4016	blocked	61e15889fe649d39
@@ -2166,7 +2166,7 @@ rank	outcome	definition
 5244	blocked	fcfef19cc074dc5c
 5247	blocked	424c677bbb65a17a
 5249	modeled	29d03b4c74c0f407
-5250	blocked	276cd8729fa630ae
+5250	modeled	cadae808b15d3d8b
 5251	modeled	b906c03474e65e4b
 5252	["instant/sorcery with no interpretable effect"]	65f8711ffa1a65f4
 5256	blocked	64ed732454b7d3d7
@@ -3124,7 +3124,7 @@ rank	outcome	definition
 7226	blocked	8e5ab4cc07f53ed9
 7227	modeled	42407fa11ed2cdb0
 7228	modeled	e11c36d92f80b770
-7232	blocked	be6700d3cd7bd51e
+7232	modeled	498964041fc24ace
 7233	modeled	83ed35324d0a9b54
 7234	["instant/sorcery with no interpretable effect"]	c8f4a1c72c834138
 7235	blocked	f057e9ea55b32175
@@ -3305,7 +3305,7 @@ rank	outcome	definition
 7610	blocked	707c4918c196ae21
 7612	blocked	fb366e943b29620c
 7613	blocked	6e6bc8e063919752
-7617	blocked	3bea7bb2536c51b4
+7617	modeled	9b8d66263047ba9e
 7618	blocked	ca3da0be7611df32
 7619	blocked	8454cf30bdc96d6a
 7621	blocked	60fef2714f389b52
@@ -3714,7 +3714,7 @@ rank	outcome	definition
 8436	modeled	4fe05cc5ca714924
 8437	blocked	2e897ceffb9eaf0b
 8438	["instant/sorcery with no interpretable effect"]	eddfbb493d110111
-8439	blocked	cdbeaea487503a08
+8439	modeled	c1e7a6845ca4aa18
 8441	modeled	94ef5e72f4d99822
 8444	blocked	a12f022eff3f4f36
 8445	blocked	6cf19243a6aec343
@@ -4280,7 +4280,7 @@ rank	outcome	definition
 9580	blocked	b3c687a0454d6a3b
 9582	blocked	3da4a4e3686a7bca
 9588	["instant/sorcery with no interpretable effect"]	d949b918a6488592
-9590	blocked	ec51f2b22d3fd521
+9590	modeled	805525c75194e2bf
 9592	blocked	bf9b374de7dcf832
 9593	blocked	56a209ca7339fc1b
 9594	blocked	0da4546ceb79d876
@@ -4320,7 +4320,7 @@ rank	outcome	definition
 9660	blocked	38b6c1910cb8dafe
 9661	blocked	7dca000e0c76cdc7
 9666	blocked	08fc32978781859a
-9668	blocked	b24aea586813fe5e
+9668	modeled	1302d71d498fa8f3
 9669	blocked	7c0cc312b2bdffb4
 9670	blocked	6168367c1ddaf38a
 9673	blocked	035fdb344c0c4081
@@ -4582,7 +4582,7 @@ rank	outcome	definition
 10186	blocked	6b700b24b95bbc7b
 10188	modeled	ac302776a9032c0c
 10189	blocked	735697a047263b40
-10190	blocked	74a87451da4aecf2
+10190	modeled	64199db4d61dcf7b
 10195	blocked	513b1d31597032b8
 10197	blocked	5ebaeb4ac966e784
 10199	["instant/sorcery with no interpretable effect"]	24c1edbec7fc6986
@@ -5104,7 +5104,7 @@ rank	outcome	definition
 11229	modeled	5872e5beac67d02a
 11230	["instant/sorcery with no interpretable effect"]	0429ec328c0854d1
 11237	modeled	a8bfde774753c2e7
-11239	blocked	6ff091f87368d110
+11239	modeled	e484712312afaea8
 11240	blocked	9d01b0e2a519359a
 11241	modeled	beae91e0b7fc3a8f
 11242	blocked	cf1301ee259864ae
@@ -5600,7 +5600,7 @@ rank	outcome	definition
 12221	blocked	03e497adf166d866
 12222	modeled	9a9bfd2943a04742
 12223	blocked	6f898ee91895681a
-12224	blocked	c356bdaafad69391
+12224	modeled	27f5a753773b6063
 12225	modeled	5fe97b502e093868
 12227	modeled	5fdbe0d14103bb18
 12228	blocked	f16277404a231909
@@ -5643,7 +5643,7 @@ rank	outcome	definition
 12303	blocked	dc5d3deba08f9c62
 12307	blocked	4c3103b8919a66d4
 12308	blocked	546babf0fdf46d91
-12309	blocked	e8ffcade9bbee2b4
+12309	modeled	9f1b7f27e2923a94
 12311	blocked	e5e0360cc7f02760
 12312	modeled	74279dbccb3b508a
 12313	modeled	5b40ea3143208fc9

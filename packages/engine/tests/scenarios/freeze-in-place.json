@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "card": "Freeze in Place",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "freeze-in-place-stuns-through-untap",
+      "title": "Freeze in Place: three stun counters keep the creature tapped through its untap step",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Freeze in Place on P2's Scenario Bear, keep both scry cards on top, don't attack, and move to P2's turn."
+      ],
+      "expectedOutcome": "Scenario Bear became tapped with three stun counters. In P2's untap step it stays tapped and one stun counter is removed instead, leaving two.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Freeze in Place"],
+          "libraryTop": ["Scenario Ogre", "Scenario Wolf"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Freeze in Place/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Keep Scenario Ogre on top"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep Scenario Wolf on top"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P2"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "stun",
+            "equals": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "freeze-in-place-own-creature-not-a-target",
+      "title": "Freeze in Place: your own creature isn't a legal target",
+      "clauses": [1],
+      "instructions": [
+        "With only P1's Scenario Bear on the battlefield, try to cast Freeze in Place."
+      ],
+      "expectedOutcome": "There is no creature an opponent controls, so Freeze in Place can't be cast and Scenario Bear stays untapped with no counters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Scenario Bear"],
+          "hand": ["Freeze in Place"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "stun",
+            "equals": 0,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Freeze in Place"]
+          }
+        }
+      ]
+    }
+  ]
+}

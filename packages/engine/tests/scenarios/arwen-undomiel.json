@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Arwen Undómiel",
+  "supportCards": [
+    {
+      "name": "Scenario Peek",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Scry 1."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arwen-undomiel-scry-counter",
+      "title": "Arwen Undómiel: scrying puts a +1/+1 counter on target creature",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Peek (scry 1), keep Scenario Ogre on top, and target Arwen with the trigger."
+      ],
+      "expectedOutcome": "Arwen gets a +1/+1 counter and is 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Arwen Undómiel", "Island"],
+          "hand": ["Scenario Peek"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Peek/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep Scenario Ogre on top"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Arwen Undómiel",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Arwen Undómiel",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arwen-undomiel-opponent-scry-no-trigger",
+      "title": "Arwen Undómiel: an opponent's scry doesn't trigger it",
+      "clauses": [1],
+      "instructions": ["Don't attack; on P2's turn P2 casts Scenario Peek and keeps the top card."],
+      "expectedOutcome": "Only P1's own scry counts, so Arwen stays 2/2 with no counter.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Arwen Undómiel"]
+        },
+        "P2": {
+          "battlefield": ["Island"],
+          "hand": ["Scenario Peek"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Peek/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Keep /"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Arwen Undómiel",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P1"
+          }
+        },
+        {
+          "event": {
+            "type": "scry",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

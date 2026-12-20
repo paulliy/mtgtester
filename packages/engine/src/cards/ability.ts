@@ -2041,6 +2041,8 @@ export type Effect =
    * creature becomes tapped and is goaded by this ability's controller (CR 701.15a).
    */
   | { op: 'tapAndGoadEachChosen'; targetSlot: number }
+  /** "Tap up to one target creature" (High-Speed Hoverbike): each legal chosen permanent taps. */
+  | { op: 'tapEachChosen'; targetSlot: number }
   | {
       op: 'blinkEachChosen';
       targetSlot: number;
@@ -3088,6 +3090,9 @@ export type TriggerHead =
       ordinalThisTurn?: number;
     }
   | { when: 'foretells'; player: 'you' }
+  /** "Whenever you scry" / "Whenever you surveil" (CR 701.22, 701.25): one event per keyword action. */
+  | { when: 'scries'; player: 'you' }
+  | { when: 'surveils'; player: 'you' }
   /**
    * "Whenever you activate an ability that isn't a mana ability" (Verrak, Rowan Kenrith's emblem):
    * queued as the ability is put on the stack (CR 602.2), after its costs are paid. Mana abilities

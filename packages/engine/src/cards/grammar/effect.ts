@@ -2393,6 +2393,20 @@ function parseEffectSentenceUntraced(
     const target = opts.lastTarget;
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
       return [{ op: 'untapTarget', target }];
+    // "Tap target creature. Put twice X stun counters on it." style follow-ups: the counters go on
+    // that same object, never on a fresh target.
+    {
+      // In a trigger, "that creature" could also name the trigger's own object, so only "it"
+      // (the nearest antecedent) is read there.
+      const put = s.match(
+        opts.triggerObject === true
+          ? /^put (\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on it$/
+          : /^put (\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on (?:it|that creature|that permanent)$/,
+      );
+      const count = put === null ? null : counterCount(put[1] as string, opts, card);
+      if (put !== null && count !== null)
+        return [{ op: 'putCounters', target, counter: put[2] as string, count }];
+    }
     const m =
       s.match(
         /^(?:it|that creature) gets ([+-]\d+)\/([+-]\d+)(?: and gains (.+))? until end of turn$/,
@@ -3948,6 +3962,25 @@ function parseEffectSentenceUntraced(
   if (s === 'tap up to one target creature and goad it' && opts.allocCount !== undefined) {
     const targetSlot = opts.allocCount('creature', { min: 0, max: 1 });
     return [{ op: 'tapAndGoadEachChosen', targetSlot }];
+  }
+  // "Tap up to one target creature" (High-Speed Hoverbike, Plunge into Winter): a variable-count
+  // slot; choosing nothing is legal (CR 115.1d).
+  {
+    const m = s.match(/^tap up to (\w+) target (.+)$/);
+    const max = m === null ? null : parseAmount(m[1] as string);
+    if (m !== null && max !== null && max > 0 && opts.allocCount !== undefined) {
+      const plural = m[2] as string;
+      const parsed = parseTargetClause(plural) ?? parseTargetClause(plural.replace(/s\b/, ''));
+      if (parsed !== null && parsed.kind !== 'player' && parsed.kind !== 'spell') {
+        const targetSlot = opts.allocCount(
+          parsed.kind,
+          { min: 0, max },
+          parsed.controller,
+          parsed.filter,
+        );
+        return [{ op: 'tapEachChosen', targetSlot }];
+      }
+    }
   }
   // "Exile up to two target creatures you control, then return those cards to the battlefield
   // under their owner's control" (Displace, Illusionist's Stratagem): a variable-count blink.
@@ -5826,11 +5859,19 @@ function parseBatch4Forms(
   // "Untap target Forest" (Arbor Elf) / "Tap target permanent" / "untap target legendary
   // permanent" (Minamo): any target noun the target grammar reads, never a player.
   {
-    const m = s.match(/^(untap|tap) (another )?target (.+)$/);
+    // "Tap target creature an opponent controls and put a stun counter on it" (Grappling Kraken):
+    // the same object gets the counters right after (CR 122.1d makes a stun counter matter).
+    const m = s.match(
+      /^(untap|tap) (another )?target (.+?)(?: and put (\w+) ([a-z0-9+/-]+) counters? on it)?$/,
+    );
     const clause = m === null ? null : parseTargetClause(`${m[2] ?? ''}${m[3] as string}`);
     if (m !== null && clause !== null && clause.kind !== 'player' && clause.kind !== 'spell') {
+      const count = m[4] === undefined ? null : parseAmount(m[4]);
+      if (m[4] !== undefined && count === null) return null;
       const target = alloc(clause.kind, clause.filter, clause.controller);
-      return [{ op: m[1] === 'untap' ? 'untapTarget' : 'tapTarget', target }];
+      const tap: Effect = { op: m[1] === 'untap' ? 'untapTarget' : 'tapTarget', target };
+      if (count === null) return [tap];
+      return [tap, { op: 'putCounters', target, counter: m[5] as string, count }];
     }
   }
   // "When this Equipment enters, attach it to target creature you control" (Maul of the

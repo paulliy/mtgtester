@@ -4117,5 +4117,71 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText(/2\/2/);
     },
+    'freeze-in-place-stuns-through-untap': async (page) => {
+      await castTargeting(page, 'Freeze in Place', ['P2', 'Scenario Bear']);
+      for (const name of ['Scenario Ogre', 'Scenario Wolf']) {
+        const keep = page.getByRole('button', { name: `Keep ${name} on top` });
+        await passStackUntil(page, keep);
+        await keep.click();
+      }
+      const order = page.getByRole('button', { name: /Keep (the )?current (top )?order/ });
+      await passStackUntil(page, order);
+      await order.click();
+      const counters = permanent(page, 'P2', 'Scenario Bear').locator('.counters');
+      await passStackUntil(page, counters.filter({ hasText: /stun/i }));
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(counters).toContainText('stun×2');
+    },
+    'freeze-in-place-own-creature-not-a-target': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Freeze in Place')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+    },
+    'plunge-into-winter-taps-and-draws': async (page) => {
+      await castChoosing(page, 'Plunge into Winter', ['Scenario Bear'], false);
+      const keep = page.getByRole('button', { name: 'Keep Scenario Ogre on top' });
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'plunge-into-winter-no-target': async (page) => {
+      await castChoosing(page, 'Plunge into Winter', [], true);
+      const keep = page.getByRole('button', { name: 'Keep Scenario Ogre on top' });
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'arwen-undomiel-scry-counter': async (page) => {
+      await castOnly(page, 'Scenario Peek');
+      const keep = page.getByRole('button', { name: 'Keep Scenario Ogre on top' });
+      await passStackUntil(page, keep);
+      await keep.click();
+      const arwen = permanent(page, 'P1', 'Arwen Undómiel');
+      await passStackUntil(page, arwen.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(arwen.locator('.counters')).toContainText('×1');
+    },
+    'arwen-undomiel-opponent-scry-no-trigger': async (page) => {
+      await passUntil(page, gameOver(page));
+      const arwen = permanent(page, 'P1', 'Arwen Undómiel');
+      await expect(arwen.locator('.counters')).toHaveCount(0);
+      await expect(arwen.locator('.pt')).toHaveText(/2\/2/);
+    },
+    'commissar-severina-raine-drains-per-attacker': async (page) => {
+      await attack(page, [
+        ['Commissar Severina Raine', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '39' }));
+      await expect(life(page, 'P4')).toContainText('39');
+    },
+    'commissar-severina-raine-alone-no-loss': async (page) => {
+      await attack(page, [['Commissar Severina Raine', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(life(page, 'P3')).toContainText('40');
+    },
   };
 }
