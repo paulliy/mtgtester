@@ -200,6 +200,7 @@ export function createGame(config: GameConfig): GameContext {
     extraCombats: [],
     monarchPlayerId: null,
     temporaryGraveyardAbilities: {},
+    temporaryFlashback: {},
     turnCap: config.turnCap ?? DEFAULT_TURN_CAP,
   };
   const provisionalNames = new Set<string>();

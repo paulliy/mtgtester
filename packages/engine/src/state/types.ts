@@ -1152,6 +1152,11 @@ export interface EngineState extends GameState {
   monarchPlayerId: PlayerId | null;
   /** Until-end-of-turn activated abilities temporarily granted to cards in graveyards. */
   temporaryGraveyardAbilities: Record<CardId, ActivatedAbility[]>;
+  /**
+   * Graveyard cards that have flashback until end of turn, its cost equal to their mana cost
+   * (Snapcaster Mage). Cleared at cleanup and when the card leaves the graveyard (CR 400.7).
+   */
+  temporaryFlashback?: Record<CardId, true>;
 }
 
 /** Everything the engine's flow code operates on. `defs` is immutable per game. */

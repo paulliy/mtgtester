@@ -6852,12 +6852,19 @@ function* executeAbilityEffects(
           source.resolvingStackObject.exileOnResolution = true;
         break;
       }
-      case 'millTargetPlayer': {
+      case 'millTargetPlayer':
+      case 'millHalfLibraryTargetPlayer': {
         const targetId = ref(effect.target);
         const target =
           targetId === null ? undefined : ctx.state.players.find((p) => p.id === targetId);
         if (target === undefined) break;
-        for (const top of millBatch(target, amountOf(effect.count))) {
+        const count =
+          effect.op === 'millTargetPlayer'
+            ? amountOf(effect.count)
+            : effect.round === 'up'
+              ? Math.ceil(target.library.length / 2)
+              : Math.floor(target.library.length / 2);
+        for (const top of millBatch(target, count)) {
           yield* moveObject(ctx, top, { zone: 'graveyard' });
           emit(
             ctx,
@@ -8780,6 +8787,73 @@ function* executeAbilityEffects(
         emit(ctx, 'graveyardToBattlefield', { target: cardObj.name, source: source.name });
         yield* moveObject(ctx, cardObj, { zone: 'battlefield', controllerId: source.controllerId });
         loseLife(ctx, controller, manaValue);
+        break;
+      }
+      case 'castTargetFromGraveyardFree': {
+        // CR 608.2g: cast while this ability resolves, so timing permissions don't apply; the
+        // card must still be in its owner's graveyard (CR 608.2b already checked the target).
+        const t = ref(effect.target);
+        if (t === null) break;
+        const card = controller.graveyard.find((candidate) => candidate.id === t);
+        if (card === undefined || !freeCardIsCastable(ctx, card, controller.id)) break;
+        // An optional trigger asked "you may" already; only a bare "you may cast" asks here.
+        const choice =
+          effect.optional !== true
+            ? { index: 0 }
+            : yield {
+                decisionType: 'general',
+                player: controller.id,
+                prompt: `${source.name}: cast ${card.name} without paying its mana cost?`,
+                options: [
+                  plainOption({
+                    type: 'castFree',
+                    description: `Cast ${card.name} for free`,
+                    verb: 'Cast',
+                  }),
+                  plainOption({
+                    type: 'decline',
+                    description: 'Leave the card in your graveyard',
+                    verb: 'Decline',
+                    role: 'decline',
+                  }),
+                ],
+              };
+        if (choice.index === 0)
+          yield* resolveFreeCard(
+            ctx,
+            card,
+            controller.id,
+            Infinity,
+            0,
+            undefined,
+            effect.exileInstead,
+          );
+        break;
+      }
+      case 'grantFlashbackUntilEot': {
+        const t = ref(effect.target);
+        if (t === null) break;
+        const card = ctx.state.players
+          .flatMap((player) => player.graveyard)
+          .find((candidate) => candidate.id === t);
+        if (card === undefined) break;
+        (ctx.state.temporaryFlashback ??= {})[card.cardId] = true;
+        emit(ctx, 'gainsFlashback', { card: card.name, source: source.name });
+        break;
+      }
+      case 'grantFlashbackUntilEotEach': {
+        // "Each instant and sorcery card in your graveyard": the cards there now (CR 611.2c).
+        for (const card of controller.graveyard) {
+          if (
+            !selectMatches(cardZoneCandidate(ctx, card, controller.id), effect.selector, {
+              cardId: source.cardId,
+              controllerId: source.controllerId,
+            })
+          )
+            continue;
+          (ctx.state.temporaryFlashback ??= {})[card.cardId] = true;
+          emit(ctx, 'gainsFlashback', { card: card.name, source: source.name });
+        }
         break;
       }
       case 'graveyardToLibraryTop':
@@ -13263,6 +13337,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   // "Gains unearth {3} until end of turn" (Ghost Ark) ends with the other until-end-of-turn
   // effects (CR 514.2).
   ctx.state.temporaryGraveyardAbilities = {};
+  ctx.state.temporaryFlashback = {};
 }
 
 /**

@@ -1467,7 +1467,10 @@ export function* moveObject(
   removeFromCurrentZone(ctx, obj, keepForLeaveProcessing);
   // An ability granted to a card in a graveyard ("gains unearth {3} until end of turn") does not
   // follow it to a new zone: it is a new object there (CR 400.7).
-  if (from === 'graveyard') delete ctx.state.temporaryGraveyardAbilities[obj.cardId];
+  if (from === 'graveyard') {
+    delete ctx.state.temporaryGraveyardAbilities[obj.cardId];
+    if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
+  }
 
   if (from === 'battlefield' && target.zone === 'graveyard') {
     (obj as unknown as EngineCardObject).rememberedCounters = {
@@ -4068,7 +4071,9 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         if (spec.filter !== undefined && !selectMatches(candidate, spec.filter, from)) continue;
         if (!ordinalMatches(spec, from)) continue;
         if (spec.targetFilter !== undefined) {
-          const hasMatchingTarget = spell.targets.some((targetId) => {
+          // Every announced target, "up to N" slots included (CR 601.2c).
+          const announced = [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()];
+          const hasMatchingTarget = announced.some((targetId) => {
             const target = ctx.state.battlefield.find(
               (permanent) => permanent.id === targetId || permanent.cardId === targetId,
             );

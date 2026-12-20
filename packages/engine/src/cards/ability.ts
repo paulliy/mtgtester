@@ -944,6 +944,11 @@ export type Effect =
   | { op: 'emptyLibraryCreatureOrLose' }
   | { op: 'exileResolvingSpell' }
   | { op: 'millTargetPlayer'; target: EffectRef; count: number | Value }
+  /**
+   * "Target player mills half their library, rounded down" (Traumatize) / "…rounded up" (Fleet
+   * Swallower): the count is that player's library size as the effect resolves.
+   */
+  | { op: 'millHalfLibraryTargetPlayer'; target: EffectRef; round: 'up' | 'down' }
   | { op: 'millAndChooseArtifact' }
   | { op: 'dealDamageNonbasicLands'; target: EffectRef }
   | { op: 'sacrificeOneEachOpponent'; filter: 'creature' | 'nonland' | Selector }
@@ -1862,6 +1867,19 @@ export type Effect =
   | { op: 'graveyardToHand'; target: EffectRef }
   /** Put target card from your graveyard on top of your library. */
   | { op: 'graveyardToLibraryTop'; target: EffectRef }
+  /**
+   * "You may cast target instant card from your graveyard without paying its mana cost. If that
+   * spell would be put into your graveyard, exile it instead." (Torrential Gearhulk): cast during
+   * resolution (CR 608.2g); `exileInstead` is the replacement on the spell it makes.
+   */
+  | { op: 'castTargetFromGraveyardFree'; target: EffectRef; exileInstead?: true; optional?: true }
+  /**
+   * "Target instant or sorcery card in your graveyard gains flashback until end of turn. The
+   * flashback cost is equal to its mana cost." (Snapcaster Mage, CR 702.34).
+   */
+  | { op: 'grantFlashbackUntilEot'; target: EffectRef }
+  /** "Each instant and sorcery card in your graveyard gains flashback …" (Past in Flames). */
+  | { op: 'grantFlashbackUntilEotEach'; selector: Selector }
   /** "Put target card from your graveyard on the bottom of your library" (Mistveil Plains). */
   | { op: 'graveyardToLibraryBottom'; target: EffectRef }
   /** "Return target creature to its owner's hand" — the general permanent-to-hand bounce. */

@@ -3577,6 +3577,67 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await settled(page);
       await expect(life(page, 'P2')).toHaveText('40');
     },
+    'torrential-gearhulk-casts-instant-free': async (page) => {
+      await cast(page, 'Torrential Gearhulk', /Torrential Gearhulk[^]*resolves/);
+      await passStackUntil(page, page.getByRole('button', { name: 'Yes', exact: true }));
+      await decide(page, 'Yes');
+      const confirm = confirmButton(page);
+      if (await visibleSoon(confirm)) await confirm.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Balm')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Balm')).toHaveCount(0);
+    },
+    'torrential-gearhulk-sorcery-not-a-target': async (page) => {
+      await cast(page, 'Torrential Gearhulk', /Torrential Gearhulk[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Torrential Gearhulk'));
+      await settled(page);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'snapcaster-mage-flashback-bolt': async (page) => {
+      await cast(page, 'Snapcaster Mage', /Snapcaster Mage[^]*resolves/);
+      const bolt = graveyardThumb(page, 'Scenario Bolt');
+      await passStackUntil(page, bolt.and(actionable(page)));
+      await bolt.click();
+      await expect(page.getByText(/Target 1 of 1/).first()).toBeVisible();
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bolt')).toHaveCount(1);
+    },
+    'snapcaster-mage-creature-card-not-a-target': async (page) => {
+      await cast(page, 'Snapcaster Mage', /Snapcaster Mage[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Snapcaster Mage'));
+      await settled(page);
+      await expect(graveyardThumb(page, 'Scenario Bear')).toHaveCount(1);
+      await expect(graveyardThumb(page, 'Scenario Bear').and(actionable(page))).toHaveCount(0);
+    },
+    'traumatize-mills-half-rounded-down': async (page) => {
+      await castAtSeat(page, 'Traumatize', 'P2');
+      await passStackUntil(page, logLine(page, /Traumatize[^]*resolves/));
+      await settled(page);
+      await expect(seatZone(page, 'P2', 'Graveyard').getByRole('img')).toHaveCount(12);
+    },
+    'traumatize-other-players-keep-libraries': async (page) => {
+      await castAtSeat(page, 'Traumatize', 'P2');
+      await passStackUntil(page, logLine(page, /Traumatize[^]*resolves/));
+      await settled(page);
+      await expect(seatZone(page, 'P3', 'Graveyard').getByRole('img')).toHaveCount(0);
+      await expect(seatZone(page, 'P4', 'Graveyard').getByRole('img')).toHaveCount(0);
+    },
+    'hero-of-iroas-heroic-counter': async (page) => {
+      await castTargeting(page, 'Scenario Blessing', ['P1', 'Hero of Iroas']);
+      const hero = permanent(page, 'P1', 'Hero of Iroas');
+      await passStackUntil(page, hero.locator('.pt').filter({ hasText: '3/3' }));
+      await expect(hero.locator('.keywords')).toContainText(/vigilance/i);
+    },
+    'hero-of-iroas-other-target-no-counter': async (page) => {
+      await castTargeting(page, 'Scenario Blessing', ['P1', 'Scenario Bear']);
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, bear.locator('.keywords').filter({ hasText: /vigilance/i }));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Hero of Iroas').locator('.pt')).toHaveText('2/2');
+    },
     'sigiled-sword-of-valeron-knight-enters-attacking': async (page) => {
       await equipTo(page, 'Sigiled Sword of Valeron', 'Scenario Bear');
       await attack(page, [['Scenario Bear', 'P2']]);

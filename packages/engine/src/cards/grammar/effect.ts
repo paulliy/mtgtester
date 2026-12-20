@@ -2521,6 +2521,18 @@ function parseEffectSentenceUntraced(
         },
       ];
   }
+  // "Target player mills half their library, rounded down" (Traumatize).
+  {
+    const m = s.match(/^target player mills half their library, rounded (up|down)$/);
+    if (m !== null)
+      return [
+        {
+          op: 'millHalfLibraryTargetPlayer',
+          target: alloc('player'),
+          round: m[1] as 'up' | 'down',
+        },
+      ];
+  }
   // "Target player mills three cards" (Hedron Crab, Thought Scour).
   {
     const m = s.match(/^target player mills (a card|(\w+) cards)$/);
@@ -5352,6 +5364,53 @@ export function parseEffectSentence(
       args[2],
       args[3],
     );
+  // "You may cast target instant card [with mana value N or less] from your graveyard without
+  // paying its mana cost[, exiling it if it would be put into your graveyard]" (Torrential
+  // Gearhulk, Goblin Dark-Dwellers; the rider is merged in by the interpreter's text pass).
+  const castFromGraveyard = lower.match(
+    /^(you may )?cast target (.+?) card(?: with mana value (\d+) or less)? from your graveyard without paying its mana cost(, exiling it if it would be put into your graveyard)?\.?$/,
+  );
+  if (castFromGraveyard !== null) {
+    const typeFilter = parseCardFilterPhrase(castFromGraveyard[2] as string, args[2]);
+    // Only spells that are instants or sorceries: a permanent card would need the rider to read
+    // "instant or sorcery spell" (Scholar of the Lost Trove), which this doesn't model.
+    if (
+      typeFilter === null ||
+      !/^instant(?: or sorcery)?$|^sorcery$/.test(castFromGraveyard[2] as string)
+    ) {
+      noteSlotFailure('effect', args[0]);
+      return null;
+    }
+    const filter =
+      castFromGraveyard[3] === undefined
+        ? typeFilter
+        : allOf(typeFilter, manaValueAtMost(Number(castFromGraveyard[3])));
+    return [
+      {
+        op: 'castTargetFromGraveyardFree',
+        target: args[1]('cardInGraveyard', filter),
+        ...(castFromGraveyard[4] === undefined ? {} : { exileInstead: true as const }),
+        // An optional trigger already asked "you may"; a bare sentence asks as it resolves.
+        ...(castFromGraveyard[1] === undefined ? {} : { optional: true as const }),
+      },
+    ];
+  }
+  // "Target instant or sorcery card in your graveyard gains flashback until end of turn" with
+  // its cost equal to its mana cost (Snapcaster Mage) / "Each instant and sorcery card in your
+  // graveyard gains flashback …" (Past in Flames).
+  const flashback = lower.match(
+    /^(target|each) (instant or sorcery|instant and sorcery|instant|sorcery) card in your graveyard gains flashback until end of turn with a flashback cost equal to its mana cost\.?$/,
+  );
+  if (flashback !== null) {
+    const filter = parseCardFilterPhrase(
+      (flashback[2] as string).replace(' and ', ' or '),
+      args[2],
+    );
+    if (filter === null) return null;
+    return flashback[1] === 'target'
+      ? [{ op: 'grantFlashbackUntilEot', target: args[1]('cardInGraveyard', filter) }]
+      : [{ op: 'grantFlashbackUntilEotEach', selector: filter }];
+  }
   // After a sentence that targeted one player, "that player" / "they" is that player, not the
   // event's: read it only where that referent is honored, and refuse it anywhere else.
   if (args[3]?.lastPlayerTarget !== undefined && /^(?:that player|they)\b/.test(lower)) {

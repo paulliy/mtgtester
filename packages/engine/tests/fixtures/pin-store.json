@@ -312,6 +312,7 @@
     "Flare of Duplication": "7ee5cf28a1ce11be9a13913e3dca039b4ac8f66c22baa5c794f89632ea4a32da",
     "Flare of Malice": "d358e361fe29eb5d7bb7a2b7150da42213f3ec722749868738013cf835d87ec0",
     "Flayer of the Hatebound": "83e8fbc4e2f4fd410df3e650ed4506fd40c65570897c3e5d7af777e88d35c7bc",
+    "Fleet Swallower": "327919e63d87d7ebb37ff9834e7651019a3e584794195abae6008ed8cf25630f",
     "Fleshbag Marauder": "6d6605fa8f52c7f96aae4a3fea46a03522819a45ee7fffe136271320b349b183",
     "Flickerwisp": "2c5047d9ba2f69bc11fae70409c7de721dce424a456f595cdd7c9705b7830404",
     "Flopsie, Bumi's Buddy": "9311cca5852592d504fa83b65cee27438a1e39d18243c83376effefe7aa1f101",
@@ -363,6 +364,7 @@
     "Glen Elendra Archmage": "13ec34cf29e69f3cc44cf9c8d95e931ce380bfb01361c0e6778e12daf91a9578",
     "Glimpse the Unthinkable": "59f2909db161b8881b303f79dae09c1cf82b2928a47912a542f1c340f2290a72",
     "Glóin the Mighty // Easy Pickings": "1a3fa5186e45225f7060aa55ad0db47276957869b58714f870f621af6f4915ad",
+    "Goblin Dark-Dwellers": "5bc6b00057d58eae2221700705329792eb119f3bf0bd83dd6b6cd97c24d6dd47",
     "Goblin King": "cec4c99c4de3f949c2c446fac10628a851b5be21ff580f54f93654ebcf83a206",
     "Goblin Spymaster": "dc6ec963c76cddaf6add831da4fd2f1eaf97c23fc0b035f66702f1ecefc40736",
     "Goblin Wardriver": "a5f8d79474593af80166fbd66eff85f0876c044e012a9b2601bc28c178a22b25",
@@ -402,6 +404,7 @@
     "Herald of Amity": "9c80cb04a907304cc5a4b3bb7c43d286f4c23345ad1abb1d5cbc149a666bbeb9",
     "Herald of Secret Streams": "6b4d444a6d00b905def277af0d239e2d03b82ed76db22978a02e438eee9d2e0b",
     "Heritage Druid": "607e06b5b2ad15631a8c2d4c34ecaa762c0804945c5d437cf05a36e7388e4060",
+    "Hero of Iroas": "7beac24990a010c2e8297f8516b2f4f105d2707a04a0f239fd998a43fb784dbe",
     "Hero of Precinct One": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
     "Hidden Stockpile": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
@@ -609,6 +612,7 @@
     "Ox Drover": "5a22bced12da68a508b9bb21f1d41c40f79f2d1e76919f62b301cb7deda4bf2d",
     "Pact of Negation": "ccabe1ad9f1dc3e285f3f3bb5afbf8570b0ba8edce5c3d955d2231813374bf48",
     "Painful Quandary": "907cddfb6e25833cdd784e159a07b112cd910c9f95d9887bc51ce79c917b1424",
+    "Past in Flames": "3b0e29065d2f2d1586dc55a52f711e32a5d98d48393a4bc1ae0ae51690fed3d3",
     "Path of Discovery": "b4bdbf47741256041b7c2497894e602a61761f70904858d66db231cec6f238f3",
     "Path to Exile": "d921af5ed86c1f56a28c317d632e2b1131b926715a387eda965ec3cecda40fda",
     "Pawn of Ulamog": "af8acd17fe57bdd54672595ecfec07557ed5fec55cc3c9d15a2a1ff578d67358",
@@ -772,6 +776,7 @@
     "Smitten Swordmaster // Curry Favor": "95c85cc00ff930a70266794bc2730818ca201c8039a2a2ffbc84459b519f2160",
     "Smokestack": "91aabae6b80a8744b6cd0ed2cb400bb224b003ed6907b5c9bebfcdbad5394cb8",
     "Smothering Tithe": "38346bcc71227873ac4c358bd89d277f9d1f94a65e7778392c5e0aefeb7ab2c4",
+    "Snapcaster Mage": "26fc659a5c5c401cbaff7dcc543246050cae03dfb14dabca915c25fc205e9767",
     "Solar Transformer": "2a416da6016481cde18645f08b0a9c28b2da620d08fe234bb82abcf7ef8719a3",
     "Soldier On": "5c067367598458f5a1d6415e141acaa9627c834f0ed4c746675709b909a8b221",
     "Songbirds' Blessing": "7d9f1b0535da2a928bbec915f98ab6f0a26234f87f4645072076ea205b2374c0",
@@ -874,9 +879,11 @@
     "Topaz Dragon // Entropic Cloud": "572d6514b08420cfb62da7bfa626b2d17218b1c7b96beb7d062af4bc4a0c1021",
     "Tormod's Crypt": "562ea7d2ff236eb1cccb71d889d7f27a604d89b64ab9c356072d491f36816561",
     "Torpor Orb": "ab318813ed9d496935acbc084c01aee3756e163d2f7beadaae3451a758f8fff0",
+    "Torrential Gearhulk": "e6f8f79e676e7fc90a511edd64435dbbee974ce3308631c506f2c2390cb61633",
     "Toxic Deluge": "8d4c686fcd606a82ad2a0dbba2ab363d1b5ca67300bf21b0a3de199ec277cad9",
     "Tragic Arrogance": "a2e733310ed1fbf125e9dc0b96ed73c2eef86583aed89eafe1c0f3c5bce8f213",
     "Trailblazer's Boots": "5266977472c192c4d990b5eeb77858feabc7a2e236f9272491760c88350a7ad2",
+    "Traumatize": "9a8d401d42aea00932004a17d5d99c7bd67d7ceab8fe73962dd842c48ca47d98",
     "Trazyn the Infinite": "0be1094151c97fe6fabd9fe994aec0b080e02b493472ffd133fc45f7e52bde50",
     "Treasure Cruise": "a5a1cc69a07046b06fcf18e62579971ffbd5e43be38b9614b5ff7111a89b355a",
     "Tri-Sentinel, Act of Vengeance": "8520d54bc174b53d2f1f1b84625b3daae720ce1ffd618ccced79663c2c428995",
@@ -5692,6 +5699,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "26fc659a5c5c401cbaff7dcc543246050cae03dfb14dabca915c25fc205e9767": {
+      "oracleId": "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+      "scryfallId": "22b36ad5-bf4d-436a-9c3c-fa4acd0052fe",
+      "name": "Snapcaster Mage",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Flash\nWhen this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "270479e15673d0bad201ee5138816522a6e7c4ad590e2c28a8ef8f6900de9c15": {
       "oracleId": "d8ad23a1-0b43-48ea-9fbe-d89b29194509",
       "scryfallId": "5da14d86-0780-4821-a799-96f64b377df4",
@@ -7180,6 +7220,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "327919e63d87d7ebb37ff9834e7651019a3e584794195abae6008ed8cf25630f": {
+      "oracleId": "52d349e7-4bd2-468a-ab26-df8cd262f6f6",
+      "scryfallId": "7edbde38-1653-4eb5-b196-8881375781cb",
+      "name": "Fleet Swallower",
+      "manaCost": "{5}{U}{U}",
+      "cmc": 7,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Fish",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fish"
+      ],
+      "oracleText": "Whenever this creature attacks, target player mills half their library, rounded up.",
+      "power": "6",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mill"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3285a6eb4d248d89a5dca0303e3511f29b97b41d132c7c5e3edef18f25fc81a1": {
       "oracleId": "ccaa44f2-96be-44e2-884f-c31baa3908d5",
       "scryfallId": "f6cd7c08-f5d4-4bdc-a254-809d900b0fc3",
@@ -8222,6 +8294,36 @@
       "keywords": [
         "Revolt",
         "Scry"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3b0e29065d2f2d1586dc55a52f711e32a5d98d48393a4bc1ae0ae51690fed3d3": {
+      "oracleId": "37a18736-5fe2-4897-809b-013497bdd890",
+      "scryfallId": "2b7472f4-37b0-439f-b4ac-80706d40d191",
+      "name": "Past in Flames",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -12012,6 +12114,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5bc6b00057d58eae2221700705329792eb119f3bf0bd83dd6b6cd97c24d6dd47": {
+      "oracleId": "bab0ab8d-74d2-49a3-b258-b93d19925d99",
+      "scryfallId": "3bb7be0d-1937-4b30-909c-df2b31a921e3",
+      "name": "Goblin Dark-Dwellers",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Goblin",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin"
+      ],
+      "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, you may cast target instant or sorcery card with mana value 3 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Menace"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "5bd0a1b711db897f82171ce44cfbb7a8dd9379ef4b3906c4bebec0070c190cc0": {
       "oracleId": "95f74c0d-3f89-4944-997e-1bdc408bae71",
       "scryfallId": "cf036489-ef9e-40ee-a1bb-24ee37c554f1",
@@ -15432,6 +15566,39 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "7beac24990a010c2e8297f8516b2f4f105d2707a04a0f239fd998a43fb784dbe": {
+      "oracleId": "0d44bd43-77da-449e-b771-8a14da88b677",
+      "scryfallId": "fcc9a63b-e7cd-404a-8d5c-0c1396e16d0b",
+      "name": "Hero of Iroas",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Soldier",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Soldier"
+      ],
+      "oracleText": "Aura spells you cast cost {1} less to cast.\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Heroic"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "7bf5b8c0401d28ea29c92c036decde9394813d7baf6e17778caeea6c925d87e8": {
       "oracleId": "1b82312c-f748-4c36-8934-ecbcfc10cc7d",
@@ -18935,6 +19102,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "9a8d401d42aea00932004a17d5d99c7bd67d7ceab8fe73962dd842c48ca47d98": {
+      "oracleId": "e2ea7d01-6564-4a7f-b935-49a5e3978dac",
+      "scryfallId": "9b8784dd-83f9-41f8-aedc-f0f81073ffcb",
+      "name": "Traumatize",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target player mills half their library, rounded down.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mill"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -28946,6 +29143,39 @@
       "keywords": [
         "First strike",
         "Treasure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e6f8f79e676e7fc90a511edd64435dbbee974ce3308631c506f2c2390cb61633": {
+      "oracleId": "a6395447-677d-4c39-8eda-2d57e527c94e",
+      "scryfallId": "92872fea-2fb4-4154-815e-cad9d966e60f",
+      "name": "Torrential Gearhulk",
+      "manaCost": "{4}{U}{U}",
+      "cmc": 6,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Artifact Creature — Construct",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Construct"
+      ],
+      "oracleText": "Flash\nWhen this creature enters, you may cast target instant card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+      "power": "5",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
       ],
       "layout": "normal",
       "commanderLegality": "legal",

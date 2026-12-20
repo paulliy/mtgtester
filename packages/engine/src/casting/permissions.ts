@@ -1,4 +1,5 @@
-import type { EngineCardObject, EnginePlayerState } from '../state/types';
+import type { CardDefinition } from '../cards/definition';
+import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
 
 /** CR 903.8: ordinary command-zone casting permission belongs to the designated owner. */
 export function mayCastCommanderFromCommand(
@@ -11,4 +12,48 @@ export function mayCastCommanderFromCommand(
     card.isCommander &&
     player.commanderCardIds.includes(card.cardId)
   );
+}
+
+/**
+ * A graveyard card that "gains flashback until end of turn" with "the flashback cost equal to its
+ * mana cost" (Snapcaster Mage, Past in Flames; CR 702.34a): its definition gains that one
+ * graveyard alternative cost, exiled as it leaves the stack like any flashback spell. A card with
+ * no mana cost has no flashback cost to pay, so it gains nothing castable.
+ */
+export function withTemporaryFlashback(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+): CardDefinition {
+  if (card.zone !== 'graveyard' || ctx.state.temporaryFlashback?.[card.cardId] !== true) return def;
+  // A split card is cast as one of its halves (CR 709.3), each for that half's mana cost
+  // (CR 709.3a): flashback offers each half from the graveyard, never fused, which only a
+  // hand allows (CR 702.102a).
+  const halves = (def.alternativeCasts ?? []).filter(
+    (alt) => alt.kind === 'split' && alt.fused !== true,
+  );
+  if (halves.length > 0)
+    return {
+      ...def,
+      alternativeCasts: [
+        ...(def.alternativeCasts ?? []),
+        // `from: 'graveyard'` marks the flashback half: no printed split half has it, and the
+        // cast is exiled as it leaves the stack (see `proposeCast`).
+        ...halves.map((half) => ({ ...half, from: 'graveyard' as const })),
+      ],
+    };
+  if (def.manaCost === null) return def;
+  return {
+    ...def,
+    alternativeCasts: [
+      ...(def.alternativeCasts ?? []),
+      {
+        kind: 'nonMana',
+        from: 'graveyard',
+        manaCost: def.manaCost,
+        exileOnResolution: true,
+        description: 'Flashback (its mana cost, until end of turn)',
+      },
+    ],
+  };
 }
