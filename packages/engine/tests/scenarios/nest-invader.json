@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "card": "Nest Invader",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}: You gain 1 life."
+    },
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nest-invader-spawn-pays-colorless",
+      "title": "Nest Invader: the Spawn token sacrifices itself for {C}",
+      "clauses": [1],
+      "instructions": [
+        "Cast Nest Invader with two Forests. Then cast Scenario Trinket ({1}) by sacrificing the Eldrazi Spawn token for {C}."
+      ],
+      "expectedOutcome": "Nest Invader makes a 0/1 Eldrazi Spawn; sacrificing it pays for Scenario Trinket, so the Spawn is gone and the Trinket is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Nest Invader", "Scenario Trinket"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nest Invader/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Nest Invader", "Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Eldrazi Spawn"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nest-invader-spawn-mana-is-colorless",
+      "title": "Nest Invader: the Spawn's mana is colorless, so it can't pay {G}",
+      "clauses": [1],
+      "instructions": [
+        "Cast Nest Invader with two Forests. Scenario Sprout costs {G}, and the Spawn only makes {C}."
+      ],
+      "expectedOutcome": "Scenario Sprout can't be cast: it stays in hand and the Spawn stays on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Nest Invader", "Scenario Sprout"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nest Invader/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Nest Invader", "Eldrazi Spawn"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Sprout"]
+          }
+        }
+      ]
+    }
+  ]
+}

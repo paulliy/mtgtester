@@ -7611,63 +7611,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1a947e4d-8a14-45f1-bb80-760a317b1ed0",
-    "name": "Morbius the Living Vampire",
-    "handledLines": [
-      "{U}{B}, Exile this card from your graveyard: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{U}{B}, Exile this card from your graveyard: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
-            "effects": [
-              {
-                "count": 3,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "allOf",
-                    "of": []
-                  },
-                  "required": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomAnyOrder"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1ac6fabb-71db-442f-8c14-ba9e659f906c",
     "name": "Chrome Companion",
     "handledLines": [
@@ -20126,85 +20069,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "49e43de3-460b-4562-aef6-da43bd56debc",
-    "name": "Spawning Bed",
-    "handledLines": [
-      "{6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\""
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\"",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [],
-                  "manaAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ],
-                      "units": [
-                        [
-                          "C"
-                        ]
-                      ]
-                    }
-                  ],
-                  "name": "Eldrazi Scion",
-                  "power": 1,
-                  "subtypes": [
-                    "Eldrazi",
-                    "Scion"
-                  ],
-                  "toughness": 1,
-                  "typeLine": "Creature — Eldrazi Scion",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 6
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "4a00f56e-e558-4239-bc75-fb0af7639042",
@@ -41741,9 +41605,7 @@
   {
     "oracleId": "9bcaf141-1f1f-491f-aced-13dc093b9e2c",
     "name": "Pawn of Ulamog",
-    "handledLines": [
-      "Whenever this creature or another nontoken creature you control dies, you may create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\""
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -41774,10 +41636,11 @@
                 "name": "Eldrazi Spawn",
                 "power": 0,
                 "subtypes": [
-                  "Eldrazi"
+                  "Eldrazi",
+                  "Spawn"
                 ],
                 "toughness": 1,
-                "typeLine": "Creature — Eldrazi",
+                "typeLine": "Creature — Eldrazi Spawn",
                 "types": [
                   "Creature"
                 ]
@@ -43723,9 +43586,7 @@
   {
     "oracleId": "a3f2c946-409f-4093-b4db-c954d3480a72",
     "name": "Runehorn Hellkite",
-    "handledLines": [
-      "{5}{R}, Exile this card from your graveyard: Each player discards their hand, then draws seven cards."
-    ],
+    "handledLines": [],
     "def": {
       "activatedAbilities": [
         {
@@ -48132,67 +47993,6 @@
     }
   },
   {
-    "oracleId": "b3e0b8a6-5de4-4988-b042-2641b1ed3e32",
-    "name": "Carrier Thrall",
-    "handledLines": [
-      "When this creature dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\"",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "C"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Eldrazi Scion",
-                "power": 1,
-                "subtypes": [
-                  "Eldrazi",
-                  "Scion"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Eldrazi Scion",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b3f3d55c-a3f6-441b-a380-60c0734dc514",
     "name": "Larval Scoutlander",
     "handledLines": [
@@ -49718,66 +49518,6 @@
             "sublayer": "d",
             "toughness": 2
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "ba21f18e-ee65-4c10-92c9-b9fb41510eba",
-    "name": "Valiant Veteran",
-    "handledLines": [
-      "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Soldier"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 2
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
         }
       ]
     },
@@ -58107,62 +57847,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d6e68414-80cb-4e08-ae84-b084a3f4b6de",
-    "name": "Faerie Dreamthief",
-    "handledLines": [
-      "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "loseLife"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
         }
       ]
     },
@@ -70600,70 +70284,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "fe742976-ef13-4c25-972f-254b1ed436de",
-    "name": "Mother Bear",
-    "handledLines": [
-      "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green Bear creature tokens. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green Bear creature tokens. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 2,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "sorcery",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "fe83087d-c6c1-40be-9295-baaa1c6b2db1",
     "name": "Mondrak, Glory Dominus",
     "handledLines": [
@@ -80608,67 +80228,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-carrier-thrall",
-    "name": "Carrier Thrall",
-    "handledLines": [
-      "When this creature dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\"",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "C"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Eldrazi Scion",
-                "power": 1,
-                "subtypes": [
-                  "Eldrazi",
-                  "Scion"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Eldrazi Scion",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -91865,62 +91424,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-faerie-dreamthief",
-    "name": "Faerie Dreamthief",
-    "handledLines": [
-      "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "loseLife"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
         }
       ]
     },
@@ -111591,63 +111094,6 @@
     }
   },
   {
-    "oracleId": "oracle-morbius-the-living-vampire",
-    "name": "Morbius the Living Vampire",
-    "handledLines": [
-      "{U}{B}, Exile this card from your graveyard: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{U}{B}, Exile this card from your graveyard: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
-            "effects": [
-              {
-                "count": 3,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "allOf",
-                    "of": []
-                  },
-                  "required": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomAnyOrder"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-mordant-dragon",
     "name": "Mordant Dragon",
     "handledLines": [
@@ -111763,70 +111209,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-mother-bear",
-    "name": "Mother Bear",
-    "handledLines": [
-      "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green Bear creature tokens. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green Bear creature tokens. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 2,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "sorcery",
-          "zone": "graveyard"
         }
       ]
     },
@@ -116397,9 +115779,7 @@
   {
     "oracleId": "oracle-pawn-of-ulamog",
     "name": "Pawn of Ulamog",
-    "handledLines": [
-      "Whenever this creature or another nontoken creature you control dies, you may create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\""
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -116430,10 +115810,11 @@
                 "name": "Eldrazi Spawn",
                 "power": 0,
                 "subtypes": [
-                  "Eldrazi"
+                  "Eldrazi",
+                  "Spawn"
                 ],
                 "toughness": 1,
-                "typeLine": "Creature — Eldrazi",
+                "typeLine": "Creature — Eldrazi Spawn",
                 "types": [
                   "Creature"
                 ]
@@ -121774,9 +121155,7 @@
   {
     "oracleId": "oracle-runehorn-hellkite",
     "name": "Runehorn Hellkite",
-    "handledLines": [
-      "{5}{R}, Exile this card from your graveyard: Each player discards their hand, then draws seven cards."
-    ],
+    "handledLines": [],
     "def": {
       "activatedAbilities": [
         {
@@ -127600,85 +126979,6 @@
         }
       }
     }
-  },
-  {
-    "oracleId": "oracle-spawning-bed",
-    "name": "Spawning Bed",
-    "handledLines": [
-      "{6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\""
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this token: Add {C}.\"",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [],
-                  "manaAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ],
-                      "units": [
-                        [
-                          "C"
-                        ]
-                      ]
-                    }
-                  ],
-                  "name": "Eldrazi Scion",
-                  "power": 1,
-                  "subtypes": [
-                    "Eldrazi",
-                    "Scion"
-                  ],
-                  "toughness": 1,
-                  "typeLine": "Creature — Eldrazi Scion",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 6
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-spectacular-pileup",
@@ -138049,66 +137349,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-valiant-veteran",
-    "name": "Valiant Veteran",
-    "handledLines": [
-      "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Soldier"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 2
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "exileSelfFromGraveyard"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-valley-mightcaller",

@@ -6,22 +6,22 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2087 | 9.39% |
-| line | 1870 | 10.27% |
-| subject | 1003 | 4.59% |
-| trigger event | 298 | 1.20% |
-| cost | 243 | 0.99% |
+| effect | 2090 | 9.40% |
+| line | 1893 | 10.33% |
+| subject | 989 | 4.55% |
+| trigger event | 299 | 1.21% |
+| cost | 231 | 0.95% |
 | target | 146 | 0.63% |
 | condition | 121 | 0.61% |
-| amount | 117 | 0.46% |
+| amount | 116 | 0.46% |
 | card filter | 21 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2087)
+## effect (2090)
 
-- 43 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
+- 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 16 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Grisly Salvage)
 - 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
 - 10 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 
-## line (1870)
+## line (1893)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1003)
+## subject (989)
 
 - 25 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## trigger event (298)
+## trigger event (299)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -91,9 +91,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
 - 1 × `whenever an opponent plays a land, you may put a land card from your hand onto the battlefield` (Burgeoning)
 
-## cost (243)
+## cost (231)
 
-- 8 × `{m}{m}, exile this card from your graveyard` (Qarsi Revenant, Faerie Dreamthief, Spectral Steel)
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 5 × `{m}, remove n storage counters from this land` (Crucible of the Spirit Dragon, Molten Slagheap, Dreadship Reef)
 - 4 × `{m}, {m}` (Umbral Mantle, Pili-Pala, Icebind Pillar)
@@ -108,6 +107,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `put a +n/+n counter on this creature` (Devoted Druid, Wall of Roots)
 - 2 × `{m}, mill a card` (Millikin, Deranged Assistant)
 - 2 × `return a forest you control to its owner's hand` (Quirion Ranger, Scryb Ranger)
+- 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
 
 ## target (146)
 
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 
-## amount (117)
+## amount (116)
 
 - 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 9 × `that spell's mana value` (Kaervek the Merciless, Spell Swindle, Chrome Host Seedshark)
@@ -160,8 +160,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
-- 2 × `that much` (Shalai and Hallar, Foul-Tongue Shriek)
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
+- 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
 ## card filter (21)
 

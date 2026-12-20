@@ -128,7 +128,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "6b4390d70d5e23f0eba63e8b70ca31b08715ed18a2b2eaab178f355fd793fca7",
+      "sha256": "b95e2bb2989725bf7101b6a8ed0ff74fc0f1aa39f41880225b8417b46acc4dca",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -168,7 +168,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "ad91f11d119627c38b43e0fa43760d1f0a8e77d82e48ed14b5fbfd458b90d5f5",
+      "sha256": "d09ded529e3332201b8f9be2c0a4aea90037af4e5e967472fa9b668655ce3824",
       "description": "Runehorn Hellkite"
     },
     {
@@ -468,7 +468,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
-      "sha256": "1449912b621ca7d584d9d297bbd5be686dac59557560f24321e010dce930f03a",
+      "sha256": "70d84edb0b9ee163dfcd9b97f706aef86a3e9cd35b649667860c99ae0d22401c",
       "description": "Pawn of Ulamog"
     },
     {

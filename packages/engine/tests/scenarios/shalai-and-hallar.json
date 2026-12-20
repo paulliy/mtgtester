@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Shalai and Hallar",
+  "supportCards": [
+    {
+      "name": "Scenario Double Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put two +1/+1 counters on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shalai-and-hallar-deals-that-much",
+      "title": "Shalai and Hallar: two counters deal 2 damage to an opponent",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Double Growth (two +1/+1 counters) on your Scenario Bear, and aim Shalai and Hallar's trigger at P2."
+      ],
+      "expectedOutcome": "Scenario Bear gets two counters, and Shalai and Hallar deals 2 damage to P2, who goes to 38 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Double Growth"],
+          "battlefield": ["Shalai and Hallar", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Double Growth/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Shalai and Hallar/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "shalai-and-hallar-opponent-creature-no-trigger",
+      "title": "Shalai and Hallar: counters on an opponent's creature don't trigger it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Double Growth on P2's Scenario Bear."],
+      "expectedOutcome": "P2's Bear gets two counters, and no one takes damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Double Growth"],
+          "battlefield": ["Shalai and Hallar", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Double Growth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2,
+            "player": "P2"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -497,7 +497,7 @@ export const HUMAN_1_1_WHITE: TokenSpec = creatureToken({
 export const ELDRAZI_SPAWN_0_1: TokenSpec = {
   ...creatureToken({
     name: 'Eldrazi Spawn',
-    subtypes: ['Eldrazi'],
+    subtypes: ['Eldrazi', 'Spawn'],
     colors: [],
     power: 0,
     toughness: 1,

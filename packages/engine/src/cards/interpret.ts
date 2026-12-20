@@ -191,6 +191,7 @@ const ABILITY_WORDS = [
   'paradox',
   'raid',
   'rally',
+  'renew',
   'revolt',
   'secret council',
   'spell mastery',
@@ -1336,6 +1337,8 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
   if (split === null) return null;
   const costs = parseActivationCosts(split.costText, card);
   if (costs === null) return null;
+  // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
+  if (costs.some((c) => c.kind === 'exileSelfFromGraveyard')) return null;
   // Omit the default so every land and mana rock's spec stays byte-identical to before.
   const tapOnly = costs.length === 1 && costs[0]?.kind === 'tap';
   const withCosts = (spec: ManaAbilitySpec): ManaAbilitySpec =>
@@ -1560,12 +1563,26 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     )
   )
     return null;
+  // "{2}{G}, Exile this card from your graveyard: You gain 5 life." (CR 113.6, 602.5c): the
+  // ability functions only from the graveyard. The graveyard payment path pays mana and the
+  // exile, nothing else, so any other cost (or a once-per-turn limit it doesn't track) fails
+  // closed.
+  const fromGraveyard = costs.some((c) => c.kind === 'exileSelfFromGraveyard');
+  if (
+    fromGraveyard &&
+    (oncePerTurn ||
+      costs.some((c) => c.kind !== 'mana' && c.kind !== 'exileSelfFromGraveyard') ||
+      // A mana ability from the graveyard doesn't use the stack (CR 605.1a): not this path.
+      effects.some((e) => e.op === 'addMana'))
+  )
+    return null;
 
   return {
     costs,
     timing,
     ...(oncePerTurn ? { oncePerTurn: true } : {}),
     ...(condition === undefined ? {} : { condition }),
+    ...(fromGraveyard ? { zone: 'graveyard' as const } : {}),
     // "Discard this card" can only be paid from the hand, so the ability functions there
     // (CR 112.6a) — channel lands, Boseiju and Otawara. Without the zone the battlefield loop
     // would offer it and `canPayNonManaCosts` would refuse the cost, making it dead either way.
@@ -3994,7 +4011,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     stripReminderText(card.oracleText),
     selfName,
     /\bLegendary\b/.test(card.typeLine),
-  );
+  )
+    // "Create two 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token:
+    // Add {C}."": the quoted ability belongs to the tokens just created, so read it as the
+    // one-sentence "… tokens with "…"" form the token grammar already handles.
+    .replace(/(tokens?)\. (?:It has|They have|They each have) ("[^"\n]+")/g, '$1 with $2');
 
   // Whole-card block patterns that only mean something read together: a modal spell's mode
   // choice (CR 601.2b) and Stubborn Denial's Ferocious clause, which shares line 1's target

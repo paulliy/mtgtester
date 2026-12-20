@@ -605,9 +605,7 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
   defineCard(
     'a3f2c946-409f-4093-b4db-c954d3480a72',
     'Runehorn Hellkite',
-    [
-      '{5}{R}, Exile this card from your graveyard: Each player discards their hand, then draws seven cards.',
-    ],
+    [],
     RUNEHORN_HELLKITE_DEF,
   );
 

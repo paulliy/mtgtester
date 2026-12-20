@@ -106,6 +106,12 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'unattachSelf' });
       continue;
     }
+    // "{2}{G}, Exile this card from your graveyard: …" (CR 113.6, 602.5c): the ability works only
+    // from the graveyard, and exiling the card is part of its cost.
+    if (part === 'exile this card from your graveyard') {
+      costs.push({ kind: 'exileSelfFromGraveyard' });
+      continue;
+    }
     // "Exile this artifact" (Perpetual Timepiece): exiling the source from the battlefield.
     const exiled = part.match(/^exile (.+)$/);
     if (exiled !== null && SELF_OBJECT_RE.test(exiled[1] as string)) {

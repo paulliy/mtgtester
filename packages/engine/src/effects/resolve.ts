@@ -13934,7 +13934,17 @@ export function* payAbilityCosts(
         // counters" triggers see it like any other placement.
         if (adjustedDelta > 0)
           queueTriggersForEvent(ctx, 'countersPut', [
-            { permanent: perm, playerId: player.id, counterKinds: ['loyalty'] },
+            {
+              permanent: perm,
+              playerId: player.id,
+              counterKinds: ['loyalty'],
+              counterCounts: {
+                loyalty: {
+                  before: counterCount(perm.counters, 'loyalty') - adjustedDelta,
+                  after: counterCount(perm.counters, 'loyalty'),
+                },
+              },
+            },
           ]);
         break;
       }

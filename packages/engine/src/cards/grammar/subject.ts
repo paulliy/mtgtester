@@ -443,6 +443,16 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     parts.push(not(IS_TOKEN));
     noun = noun.slice('nontoken '.length);
   }
+  // "another **non-Hydra** creature you control" (Hydra Trainer's kin): a hyphenated negated tribe.
+  {
+    const m = noun.match(/^non-([a-z]+) (.+)$/);
+    if (m !== null) {
+      const subtype = resolveSubtype(titleCase(m[1] as string), card);
+      if (subtype === null) return null;
+      parts.push(not(ofSubtype(subtype)));
+      noun = m[2] as string;
+    }
+  }
   // "another **black** creature you control" (Bastion of Remembrance's kin): one color word the
   // subject has as the event happens (last-known for a leaving creature, CR 603.10a).
   {

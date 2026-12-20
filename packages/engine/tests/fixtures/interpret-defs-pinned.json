@@ -56034,10 +56034,11 @@
               "name": "Eldrazi Spawn",
               "power": 0,
               "subtypes": [
-                "Eldrazi"
+                "Eldrazi",
+                "Spawn"
               ],
               "toughness": 1,
-              "typeLine": "Creature — Eldrazi",
+              "typeLine": "Creature — Eldrazi Spawn",
               "types": [
                 "Creature"
               ]

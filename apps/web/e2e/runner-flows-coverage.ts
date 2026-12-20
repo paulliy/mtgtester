@@ -48,6 +48,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   const inZone = (page: Page, seat: string, zone: string, name: string | RegExp): Locator =>
     seatZone(page, seat, zone).getByRole('img', { name, exact: typeof name === 'string' });
   const actionable = (page: Page): Locator => page.locator('.actionable');
+  /** P1's clickable graveyard thumbnail for `name` (graveyard activations start there). */
+  const graveyardThumb = (page: Page, name: string): Locator =>
+    seatZone(page, 'P1', 'Graveyard')
+      .locator('.zone-card-thumb')
+      .filter({ has: page.getByRole('img', { name, exact: true }) });
   const tapBadge = (page: Page, seat: string, name: string): Locator =>
     permanent(page, seat, name).locator('.tap-badge');
   const gameOver = (page: Page): Locator => logLine(page, /game over/);
@@ -3512,6 +3517,65 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       ).toHaveCount(0);
       await expect(permanent(page, 'P1', 'Heap Gate').first().and(actionable(page))).toHaveCount(0);
       await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+    },
+    'nest-invader-spawn-pays-colorless': async (page) => {
+      await cast(page, 'Nest Invader', /Nest Invader[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Eldrazi Spawn'));
+      await expect(permanent(page, 'P1', 'Eldrazi Spawn').locator('.pt')).toHaveText('0/1');
+      await cast(page, 'Scenario Trinket', /Scenario Trinket[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      await expect(permanent(page, 'P1', 'Eldrazi Spawn')).toHaveCount(0);
+    },
+    'nest-invader-spawn-mana-is-colorless': async (page) => {
+      await cast(page, 'Nest Invader', /Nest Invader[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Eldrazi Spawn'));
+      await settled(page);
+      await expect(hand(page, 'Scenario Sprout').and(actionable(page))).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Eldrazi Spawn')).toHaveCount(1);
+    },
+    'spectral-steel-graveyard-returns-aura': async (page) => {
+      const steel = graveyardThumb(page, 'Spectral Steel');
+      await expect(steel).toHaveClass(/actionable/, { timeout: 15_000 });
+      await steel.click();
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Charm').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Charm'));
+      await expect(inZone(page, 'P1', 'Exile', 'Spectral Steel')).toHaveCount(1);
+    },
+    'spectral-steel-no-aura-not-offered': async (page) => {
+      await settled(page);
+      await expect(graveyardThumb(page, 'Spectral Steel').and(actionable(page))).toHaveCount(0);
+      await expect(graveyardThumb(page, 'Spectral Steel')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'wildwood-scourge-grows-from-non-hydra': async (page) => {
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Scenario Bear']);
+      const scourge = permanent(page, 'P1', 'Wildwood Scourge');
+      await passStackUntil(page, scourge.locator('.pt').filter({ hasText: '2/2' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('3/3');
+    },
+    'wildwood-scourge-hydra-no-trigger': async (page) => {
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Scenario Hydra']);
+      const hydra = permanent(page, 'P1', 'Scenario Hydra');
+      await passStackUntil(page, hydra.locator('.pt').filter({ hasText: '3/3' }));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Wildwood Scourge').locator('.pt')).toHaveText('1/1');
+    },
+    'shalai-and-hallar-deals-that-much': async (page) => {
+      await castTargeting(page, 'Scenario Double Growth', ['P1', 'Scenario Bear']);
+      const p2 = page.locator('.opponent[data-seat="P2"]');
+      await passUntil(page, p2.and(page.locator('.targetable')));
+      await p2.locator('> header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('4/4');
+    },
+    'shalai-and-hallar-opponent-creature-no-trigger': async (page) => {
+      await castTargeting(page, 'Scenario Double Growth', ['P2', 'Scenario Bear']);
+      const bear = permanent(page, 'P2', 'Scenario Bear');
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '4/4' }));
+      await settled(page);
+      await expect(life(page, 'P2')).toHaveText('40');
     },
     'sigiled-sword-of-valeron-knight-enters-attacking': async (page) => {
       await equipTo(page, 'Sigiled Sword of Valeron', 'Scenario Bear');

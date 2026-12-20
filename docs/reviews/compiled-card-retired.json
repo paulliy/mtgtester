@@ -352,6 +352,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Carrier Thrall",
+      "oracleId": "b3e0b8a6-5de4-4988-b042-2641b1ed3e32",
+      "patchSha256": "7ba8f09cd8e17df1340c7de78138460004fd2f258c727871daafc8bd0d91cb7a",
+      "batch": "chunk-011",
+      "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
+    },
+    {
       "name": "Cartouche of Strength",
       "oracleId": "cba6563e-96e5-4cd3-bddf-0cf1368f9e15",
       "patchSha256": "d5981c82626a01d846a23160acae304f34600b2051c3a9b3739641990f349a3f",
@@ -707,6 +714,13 @@
       "patchSha256": "c9efdaa73e678abf154dddd73372e35e94d25eeba2a978170f901a376d53e48e",
       "batch": "chunk-002",
       "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
+      "name": "Faerie Dreamthief",
+      "oracleId": "d6e68414-80cb-4e08-ae84-b084a3f4b6de",
+      "patchSha256": "48f5b90b07fec67644c53c6b46b3cfad2a1becb2d38bb17427adaab4dc285735",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
     },
     {
       "name": "Fanatic of Mogis",
@@ -1451,11 +1465,25 @@
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
+      "name": "Morbius the Living Vampire",
+      "oracleId": "1a947e4d-8a14-45f1-bb80-760a317b1ed0",
+      "patchSha256": "3d9d536c7cef1e9637faaaa83ef38aa095a4ff3c37648925d485f7ddf3f6616c",
+      "batch": "chunk-016",
+      "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
+    },
+    {
       "name": "Mordor Muster",
       "oracleId": "492108b7-f831-4739-925f-c3a419859c52",
       "patchSha256": "96837b38ab9001ee2cadb133eb1b78459755419937a9b5ce9d8fbf1fbeb9f577",
       "batch": "chunk-009",
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
+      "name": "Mother Bear",
+      "oracleId": "fe742976-ef13-4c25-972f-254b1ed436de",
+      "patchSha256": "e9507bde6f8e398201c709f60622416be78c0054b51aea9ca7395dac20e21451",
+      "batch": "chunk-010",
+      "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
     },
     {
       "name": "Muddle the Mixture",
@@ -2032,6 +2060,13 @@
       "reason": "interpreter reads it (coverage batch 27)"
     },
     {
+      "name": "Spawning Bed",
+      "oracleId": "49e43de3-460b-4562-aef6-da43bd56debc",
+      "patchSha256": "07388cc2019e255ee519673c7385e54e8b00be924dfea94b8804948ae4811eda",
+      "batch": "chunk-005",
+      "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
+    },
+    {
       "name": "Spectral Denial",
       "oracleId": "f8536726-993b-4100-918c-e3c7177d4c65",
       "patchSha256": "13af96a25a640b9fdde1ffb48a37026b085df5c98e3ab57ce0f29b68134d971a",
@@ -2324,6 +2359,13 @@
       "patchSha256": "951b2417b72af0428faba30545e33040b73346ae922380519b420f281706bfb7",
       "batch": "chunk-002",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Valiant Veteran",
+      "oracleId": "ba21f18e-ee65-4c10-92c9-b9fb41510eba",
+      "patchSha256": "1ca1d7a71173268ccdfbaef1d641433e009640f4d6cf6d5a6608777da9518ed5",
+      "batch": "chunk-010",
+      "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
     },
     {
       "name": "Vampire Gourmand",

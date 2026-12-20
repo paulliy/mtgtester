@@ -3004,6 +3004,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'nest-invader.json',
+    file: scenarioFile(
+      'nest-invader.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/nest-invader.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'nettle-guard.json',
     file: scenarioFile(
       'nettle-guard.json',
@@ -3906,6 +3916,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'shalai-and-hallar.json',
+    file: scenarioFile(
+      'shalai-and-hallar.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/shalai-and-hallar.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'shelter.json',
     file: scenarioFile(
       'shelter.json',
@@ -4104,6 +4127,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/spectral-denial.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'spectral-steel.json',
+    file: scenarioFile(
+      'spectral-steel.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/spectral-steel.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4923,6 +4956,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/weaponcraft-enthusiast.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'wildwood-scourge.json',
+    file: scenarioFile(
+      'wildwood-scourge.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/wildwood-scourge.json',
           import.meta.url,
         ),
         'utf8',

@@ -435,6 +435,39 @@ function* applyPriorityActionBody(
           throw new Error('activated ability condition is not met');
         }
 
+        // CR 601.2c — targets first, then costs, while the card is still in the graveyard.
+        const targets: ObjectId[] = [];
+        for (const [slot, spec] of activated.ability.targets.entries()) {
+          if (spec.count !== undefined) continue;
+          const choice = outcome.targets.get(slot);
+          if (choice === undefined)
+            throw new Error(`missing target for slot ${slot} of ${card.name}`);
+          if (
+            !computeTargetOptions(
+              ctx,
+              spec,
+              player.id,
+              targetingFromDefinition(def, 'ability'),
+              undefined,
+              undefined,
+              card.cardId,
+            ).includes(choice)
+          ) {
+            throw new Error(`illegal target ${choice} for slot ${slot} of ${card.name}`);
+          }
+          targets.push(choice);
+        }
+        const counted = yield* chooseCountTargets(
+          ctx,
+          activated.ability,
+          player.id,
+          card.cardId,
+          targets,
+          undefined,
+          targetingFromDefinition(def, 'ability'),
+        );
+        const allTargets = [...targets, ...Object.values(counted.countTargets).flat()];
+
         // Every mana component, for the same purpose `computePriorityOptions` priced it with —
         // otherwise mana that may only pay for activations would make an offered action unpayable.
         const manaCost = graveyardActivationCost(ctx, player.id, manaPortionOf(activated.costs));
@@ -463,7 +496,13 @@ function* applyPriorityActionBody(
           controllerId: player.id,
           kind: 'activatedAbility' as const,
           description: `${card.name} — ${description}`,
-          targets: [],
+          targets,
+          ...(Object.keys(counted.countTargets).length > 0
+            ? { countTargets: counted.countTargets }
+            : {}),
+          ...(Object.keys(counted.divisionAmounts).length > 0
+            ? { divisionAmounts: counted.divisionAmounts }
+            : {}),
           card: null,
           ability: activated.ability,
           sourceOracleId: card.oracleId,
@@ -475,9 +514,18 @@ function* applyPriorityActionBody(
         emit(
           ctx,
           'activateAbility',
-          { player: player.id, source: card.name, cardId: card.cardId, description, targets: [] },
+          {
+            player: player.id,
+            source: card.name,
+            cardId: card.cardId,
+            description,
+            targets: allTargets,
+          },
           player.id,
         );
+        queueWardTriggers(ctx, player.id, id, allTargets);
+        queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
+        noteCrime(ctx, player.id, allTargets);
         queueActivationTriggers(ctx, stackEntry, lifePaid);
         debug(ctx, 'stack', `${player.id} activates ${card.name} (graveyard) — ${description}`);
         return;

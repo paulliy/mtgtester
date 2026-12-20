@@ -54,7 +54,6 @@ const pinnedCards = (
 /** Pinned cards that must stay unmodeled: the near misses and the lines this batch leaves out. */
 const NEGATIVES = [
   'Cauldron Familiar',
-  'Cult Conscript',
   'Grafted Butcher',
   'Squee, Goblin Nabob',
   'Phoenix Chick',
@@ -183,7 +182,7 @@ const zoneOf = (ctx: GameContext, cardId: string): string | undefined => {
 
 describe('cards this batch unblocks', () => {
   it('graveyard-hand-pinned — the fixture matches its pins, and only the near misses refuse', () => {
-    expect(pinnedCards.length).toBe(27 + NEGATIVES.length + SUPPORT.length);
+    expect(pinnedCards.length).toBe(28 + NEGATIVES.length + SUPPORT.length);
     for (const { sha256, card } of pinnedCards) {
       expect(createHash('sha256').update(canonical(card)).digest('hex'), card.name).toBe(sha256);
       const negative = NEGATIVES.includes(card.name);
@@ -330,7 +329,7 @@ describe('return this card from your graveyard to the battlefield', () => {
     for (const text of [
       'Sacrifice a Food: Return this card from your graveyard to the battlefield.',
       '{1}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield.',
-      '{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature died under your control this turn.',
+      '{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature you controlled was exiled this turn.',
       '{1}{B}: Return this card from your graveyard to the battlefield attached to target creature.',
       '{1}{B}: Return this card from your graveyard to the battlefield with a finality counter on it.',
       '{1}{B}: Return target creature card from your graveyard to the battlefield tapped.',
