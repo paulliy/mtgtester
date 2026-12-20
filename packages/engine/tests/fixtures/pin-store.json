@@ -125,6 +125,7 @@
     "Bramble Familiar // Fetch Quest": "8217032a57a5b897949603680b0ebc4da62c1c018f5155b2028cd9e893f6525c",
     "Brash Taunter": "811ca00fb845c5c1d6c5a9e1e67d6114c45a9af8f482ad5de6d04549f9dd130c",
     "Breena, the Demagogue": "1a3ea33cc0a417228dcd76cf55f55186215b4f741905684aaeeae17e74d16996",
+    "Brokers Ascendancy": "72e8b7b608f059f8a980ec897f1ff93007a34258697c9a3b0a5a711ebd87e4f9",
     "Brokers Hideout": "9bb13d41853e16160f5e38c4c1470a7b91403284e0e1306f001227d86a7435d5",
     "Bull's Strength": "9864fcb04d3b818b414c01e9bdba9611ddfd87b05deeefa82a19936e67ffc26d",
     "Burglar Rat": "d10871deff9167d8039379d8d7592288c0e22b5f63222c5734372e2de9669e47",
@@ -610,6 +611,7 @@
     "Nils, Discipline Enforcer": "4b08785cec3c0e9c1c5e4aea30160faebdf81b037e7f82fb75675151bb8a002e",
     "Niv-Mizzet, Visionary": "7100d2c07a2eefd42c230b777de785fbad66b054fad07a138953f7bcfd9ca158",
     "Noble Hierarch": "33e9585643fc0d9fc2f6bb6b2a9a44d897086e50c6b4ea1bccc88d4c70547112",
+    "Norn's Choirmaster": "287071c541c0ead6970f4386d7034e5caf888e71151fe82adb500f18f04bcb92",
     "Null Rod": "cfbe5ee8708e8a4ba90e5a826f5b49fbcadbdc4e2acffd2adb8f266ba28d5f1b",
     "Nullmage Shepherd": "9778d0c0a47ec527656f5c9551f1708cfbf65ce71b0636143efe86c288b3ba1a",
     "Oakhame Ranger // Bring Back": "597f192ed6467b83f7eb6fb634fd1d9bd3581329a3916cd83876a495f05b207b",
@@ -815,6 +817,8 @@
     "Spiteful Visions": "c90199a4a27151f7835b40871f615d2d9073ab5315abdc1def1a3fac5b81ff60",
     "Splendid Reclamation": "e5d919a00aa92e4fc3bb911fb3a7d7cf2f73ad284db8c6a623f7ecac943ab972",
     "Splinter's Technique": "b2fee5793dc43be746bd70fab85bd960c1b054fd8fff8ad18415a15daeede07e",
+    "Sporesower Thallid": "dcd59bbb241802205850eb0f944f05a6ffacccafb859e77c998d2c1d2b5d8ac6",
+    "Spyglass Siren": "ad5dd23dd87a0e0cd8f4505a6521585de5f61da523be4a36c7f91f707e5fa1ad",
     "Starlit Soothsayer": "24d8ca09ba6d8f8aeea8e65880c4008060d966e20364286495a6093cfdccd3bb",
     "Steel Golem": "6213c96743e72ea0dcc6c0b11417b3e862bc2e2a969e8b371acb4a2a33664cb4",
     "Steel Leaf Champion": "fbaade31376c33abb7ff3acfd66a1fac799fa1db5d7fb25b92b035008179ee90",
@@ -900,6 +904,7 @@
     "Tolaria West": "c2910eae78a6507e2279b724bfb14e7fe756457fd14c9af34b72946de4d156c5",
     "Tomb Blade": "ff9a089b1474562a1dc75e86a4175fb3eaf92fffb089e5e1207ed1b2a90089cf",
     "Tomb Fortress": "65ac436976204aa19616a5462be74a04d8081dd30adaddfeedfe8b3fcaef5329",
+    "Tome of Legends": "4094772a535af57303a8ddd0304d39edbb41ebd5991d24cb3371986c36d90fed",
     "Tomik, Wielder of Law": "aa74d762952c526ea0bbb4b56566782832d8946544c2c236d52f6dfc069548dc",
     "Topaz Dragon // Entropic Cloud": "572d6514b08420cfb62da7bfa626b2d17218b1c7b96beb7d062af4bc4a0c1021",
     "Tormod's Crypt": "562ea7d2ff236eb1cccb71d889d7f27a604d89b64ab9c356072d491f36816561",
@@ -958,6 +963,7 @@
     "Vigean Graftmage": "dd42fa4af6fe68996fc19d54535d43d6ef28cc4915fe353b5d36a6451a592e9b",
     "Vindictive Lich": "d04dc4ea8e3fb88bf5c805e6882677aba7418b9d72ee93aa585c7bab085f08a6",
     "Vines of the Recluse": "f2c0d781f78d8f0913015639fd49335ca94290b11bbbe8d4b6e795653e45f41e",
+    "Virtue of Loyalty // Ardenvale Fealty": "298e7f8f9dc53e0df20a7655fa11af35d05660cedebb3f919510d1ce18fead8d",
     "Virtue of Persistence // Locthwain Scorn": "dc6cfba66c09b4e0d09c4563e91dd1bfaf657bfcc2891260c9723c7ea068fb18",
     "Vivid Creek": "367ba0735ca30fc563c630465bdad29fba936399ba9f92fd28bce8548c7fecc1",
     "Voice of Many": "63a689cdc880b92b9c729e38b25e18cdb455d1c284bbd306e20cdb6e8fa787c7",
@@ -5910,6 +5916,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "287071c541c0ead6970f4386d7034e5caf888e71151fe82adb500f18f04bcb92": {
+      "oracleId": "bad6a5a9-7010-418d-b042-182926aa999d",
+      "scryfallId": "c7459da4-1081-4550-88c4-936f3662c5c8",
+      "name": "Norn's Choirmaster",
+      "manaCost": "{3}{W}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Phyrexian Angel",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Phyrexian",
+        "Angel"
+      ],
+      "oracleText": "Flying, first strike\nWhenever a commander you control enters or attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": "5",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "First strike",
+        "Proliferate"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "28d095b9f0c19da3fb5dbac97afbefffbc823f8514385388d008f9a84360e699": {
       "oracleId": "5d2acd3e-4782-42e3-bcd5-80f8b439cc28",
       "scryfallId": "50f23c47-278c-4188-8fb4-ae20a0c423c5",
@@ -6084,6 +6125,47 @@
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
+    },
+    "298e7f8f9dc53e0df20a7655fa11af35d05660cedebb3f919510d1ce18fead8d": {
+      "oracleId": "f61f4307-4eec-476a-97e5-d4d3da2b54c3",
+      "scryfallId": "ea7e7daf-7c06-4c74-8bcf-e42c1f611861",
+      "name": "Virtue of Loyalty // Ardenvale Fealty",
+      "manaCost": "{3}{W}{W}",
+      "cmc": 5,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control. Untap those creatures.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "adventure",
+      "commanderLegality": "legal",
+      "isBasicLand": false,
+      "backFace": {
+        "name": "Ardenvale Fealty",
+        "typeLine": "Instant — Adventure",
+        "oracleText": "Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the enchantment later from exile.)",
+        "manaCost": "{1}{W}",
+        "colors": [
+          "W"
+        ],
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null
+      }
     },
     "299ab3050e1f81a754bf8563d3ab6e8a258ea2682110e34f0828ebb5166799fa": {
       "oracleId": "b90bc464-a95a-42e4-9d9a-4b0882eb57ba",
@@ -9257,6 +9339,32 @@
       "oracleText": "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn.",
       "power": "1",
       "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "4094772a535af57303a8ddd0304d39edbb41ebd5991d24cb3371986c36d90fed": {
+      "oracleId": "cada2a1c-5db2-4702-9a57-cbe7da1bf208",
+      "scryfallId": "84546bb2-6c82-4e3e-8f64-cb7aa865ee60",
+      "name": "Tome of Legends",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Book",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Book"
+      ],
+      "oracleText": "This artifact enters with a page counter on it.\nWhenever your commander enters or attacks, put a page counter on this artifact.\n{1}, {T}, Remove a page counter from this artifact: Draw a card.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -14897,6 +15005,38 @@
       "keywords": [
         "Flying"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "72e8b7b608f059f8a980ec897f1ff93007a34258697c9a3b0a5a711ebd87e4f9": {
+      "oracleId": "809edfed-89a9-4327-b7db-1bcec63f3e66",
+      "scryfallId": "799de0f1-6bf2-4158-8a4f-bedc3d2f6578",
+      "name": "Brokers Ascendancy",
+      "manaCost": "{G}{W}{U}",
+      "cmc": 3,
+      "colors": [
+        "G",
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "G",
+        "U",
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -22097,6 +22237,40 @@
         "defense": null
       }
     },
+    "ad5dd23dd87a0e0cd8f4505a6521585de5f61da523be4a36c7f91f707e5fa1ad": {
+      "oracleId": "4ec9d9eb-14e2-47ea-88a2-d2394e363784",
+      "scryfallId": "41e54343-95e5-4dc4-9f18-e4a415fe5e0a",
+      "name": "Spyglass Siren",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Siren Pirate",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Siren",
+        "Pirate"
+      ],
+      "oracleText": "Flying\nWhen this creature enters, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Explore"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ad721a5ae15aa71170e41a498ce9786e7e52b631bf79b17bca22cf44c2ed44ab": {
       "oracleId": "e84837bd-4f94-43e1-876e-d82cae6ee247",
       "scryfallId": "514d1c07-e559-49c7-a95c-2fa55fa65042",
@@ -28245,6 +28419,36 @@
       "keywords": [
         "First strike"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "dcd59bbb241802205850eb0f944f05a6ffacccafb859e77c998d2c1d2b5d8ac6": {
+      "oracleId": "dd840d84-bc4a-4420-b8ac-99093a5aa253",
+      "scryfallId": "babc8043-bfed-45e3-9d04-1967534f77b2",
+      "name": "Sporesower Thallid",
+      "manaCost": "{2}{G}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Fungus",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fungus"
+      ],
+      "oracleText": "At the beginning of your upkeep, put a spore counter on each Fungus you control.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

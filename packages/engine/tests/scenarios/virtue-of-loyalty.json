@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Virtue of Loyalty // Ardenvale Fealty",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "virtue-of-loyalty-counters-and-untaps",
+      "title": "Virtue of Loyalty: counters on your creatures, then untap those creatures",
+      "clauses": [1],
+      "instructions": [
+        "With P1's Scenario Bear tapped, don't attack, and let the end step trigger resolve."
+      ],
+      "expectedOutcome": "Scenario Bear gets a +1/+1 counter and untaps.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Virtue of Loyalty // Ardenvale Fealty",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtue-of-loyalty-opponent-stays-tapped",
+      "title": "Virtue of Loyalty: an opponent's tapped creature stays tapped",
+      "clauses": [1],
+      "instructions": [
+        "With P2's Scenario Bear tapped, don't attack, and let the end step trigger resolve."
+      ],
+      "expectedOutcome": "Those creatures are only P1's, so P2's Scenario Bear stays tapped with no counter.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Virtue of Loyalty // Ardenvale Fealty"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P2"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

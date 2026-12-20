@@ -1231,11 +1231,14 @@ export function creatureTypeChoicesFor(
 
 /**
  * Where a permanent leaving the battlefield for `zone` actually goes: an unearthed permanent is
- * exiled instead (CR 702.84a). Batch moves read this before queueing "dies" triggers, since a
+ * exiled instead (CR 702.84a), and one with a finality counter that would go to a graveyard is
+ * exiled instead (CR 122.1h). Batch moves read this before queueing "dies" triggers, since a
  * permanent exiled this way never dies (CR 700.4).
  */
 export function leavesBattlefieldTo(perm: EnginePermanent, zone: Zone): Zone {
-  return perm.unearthed === true && zone !== 'exile' ? 'exile' : zone;
+  if (perm.unearthed === true && zone !== 'exile') return 'exile';
+  if (zone === 'graveyard' && counterCount(perm.counters, 'finality') > 0) return 'exile';
+  return zone;
 }
 
 /** Rest in Peace and its kin: a card that would go to a graveyard is exiled instead. */
@@ -1360,7 +1363,8 @@ export function* moveObject(
   )
     target = { ...dest, zone: 'exile' };
 
-  // CR 702.84a: an unearthed permanent that would leave the battlefield is exiled instead. Applied
+  // CR 702.84a / 122.1h: an unearthed permanent that would leave the battlefield, or one with a
+  // finality counter headed to a graveyard, is exiled instead. Applied
   // before the commander replacement below; either order ends in exile, since 903.9b only offers
   // the command zone for a move to hand or library.
   if (

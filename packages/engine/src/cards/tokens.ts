@@ -691,6 +691,31 @@ export const LANDER: TokenSpec = {
   ],
 };
 
+/**
+ * Map (CR 111.10s) — "{1}, {T}, Sacrifice this token: Target creature you control explores.
+ * Activate only as a sorcery." (CR 701.44)
+ */
+export const MAP: TokenSpec = {
+  ...artifactToken({ name: 'Map', subtypes: ['Map'] }),
+  activatedAbilities: [
+    {
+      costs: [
+        { kind: 'mana', cost: parseManaCost('{1}' as ManaCostString).cost as ParsedManaCost },
+        { kind: 'tap' },
+        { kind: 'sacrificeSelf' },
+      ],
+      timing: 'sorcery',
+      ability: {
+        kind: 'activated',
+        targets: [{ kind: 'creature', controller: 'you' }],
+        effects: [{ op: 'explore', target: 0 }],
+        description:
+          '{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.',
+      },
+    },
+  ],
+};
+
 // ---------------------------------------------------------------------------
 // The whole catalog, for structural lookup
 // ---------------------------------------------------------------------------
@@ -756,6 +781,7 @@ export const ALL_TOKENS: TokenSpec[] = [
   GOLD,
   BLOOD,
   LANDER,
+  MAP,
 ];
 
 /** A key two structurally-identical `TokenSpec`s always share, regardless of property order. */

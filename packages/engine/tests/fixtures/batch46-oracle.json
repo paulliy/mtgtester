@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-20",
+  "cards": [
+    {
+      "sha256": "4094772a535af57303a8ddd0304d39edbb41ebd5991d24cb3371986c36d90fed",
+      "card": {
+        "oracleId": "cada2a1c-5db2-4702-9a57-cbe7da1bf208",
+        "scryfallId": "84546bb2-6c82-4e3e-8f64-cb7aa865ee60",
+        "name": "Tome of Legends",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Book",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Book"
+        ],
+        "oracleText": "This artifact enters with a page counter on it.\nWhenever your commander enters or attacks, put a page counter on this artifact.\n{1}, {T}, Remove a page counter from this artifact: Draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "298e7f8f9dc53e0df20a7655fa11af35d05660cedebb3f919510d1ce18fead8d",
+      "card": {
+        "oracleId": "f61f4307-4eec-476a-97e5-d4d3da2b54c3",
+        "scryfallId": "ea7e7daf-7c06-4c74-8bcf-e42c1f611861",
+        "name": "Virtue of Loyalty // Ardenvale Fealty",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control. Untap those creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Ardenvale Fealty",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the enchantment later from exile.)",
+          "manaCost": "{1}{W}",
+          "colors": [
+            "W"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "72e8b7b608f059f8a980ec897f1ff93007a34258697c9a3b0a5a711ebd87e4f9",
+      "card": {
+        "oracleId": "809edfed-89a9-4327-b7db-1bcec63f3e66",
+        "scryfallId": "799de0f1-6bf2-4158-8a4f-bedc3d2f6578",
+        "name": "Brokers Ascendancy",
+        "manaCost": "{G}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "287071c541c0ead6970f4386d7034e5caf888e71151fe82adb500f18f04bcb92",
+      "card": {
+        "oracleId": "bad6a5a9-7010-418d-b042-182926aa999d",
+        "scryfallId": "c7459da4-1081-4550-88c4-936f3662c5c8",
+        "name": "Norn's Choirmaster",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Phyrexian Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Angel"
+        ],
+        "oracleText": "Flying, first strike\nWhenever a commander you control enters or attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "First strike",
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ddfb275e7a92d308813af452fa9626f79bf4fc85a1ba2d45317006ec69c5aff1",
+      "card": {
+        "oracleId": "3e5402bf-ce7b-4c23-9333-0acdcf349caf",
+        "scryfallId": "d896dd52-b134-4b55-ab91-ccb05ecc50f4",
+        "name": "Fanatical Offering",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw two cards and create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Explore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ad5dd23dd87a0e0cd8f4505a6521585de5f61da523be4a36c7f91f707e5fa1ad",
+      "card": {
+        "oracleId": "4ec9d9eb-14e2-47ea-88a2-d2394e363784",
+        "scryfallId": "41e54343-95e5-4dc4-9f18-e4a415fe5e0a",
+        "name": "Spyglass Siren",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Siren Pirate",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Siren",
+          "Pirate"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Explore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dcd59bbb241802205850eb0f944f05a6ffacccafb859e77c998d2c1d2b5d8ac6",
+      "card": {
+        "oracleId": "dd840d84-bc4a-4420-b8ac-99093a5aa253",
+        "scryfallId": "babc8043-bfed-45e3-9d04-1967534f77b2",
+        "name": "Sporesower Thallid",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Fungus",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Fungus"
+        ],
+        "oracleText": "At the beginning of your upkeep, put a spore counter on each Fungus you control.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "65b527582ba1a50912d481a17df907dff7d71f391718f7c0ac4c93f72eec3c6c",
+      "card": {
+        "oracleId": "a5bbfe32-2fb9-48a0-bc8a-e9899aac1fda",
+        "scryfallId": "eeeffc0b-dc92-458e-ad58-86ff6077a508",
+        "name": "Sentinel of the Nameless City",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Merfolk Warrior Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Warrior",
+          "Scout"
+        ],
+        "oracleText": "Vigilance\nWhenever this creature enters or attacks, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Explore"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "555902f5ff3fb0f93f7e004a395082cae168ae68016e296302c54e44ff7a4b56",
+      "card": {
+        "oracleId": "8141fb64-7b55-40fb-8fe4-5efd805d8fef",
+        "scryfallId": "c2e2c80d-7581-46ba-8237-7886b91c19b3",
+        "name": "Now for Wrath, Now for Ruin!",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Put a +1/+1 counter on each creature you control. They gain vigilance until end of turn. The Ring tempts you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05da16eb44ccf1fab55738fc5f1dc1c8bcc308c758857f0b93fcc11af00e19a5",
+      "card": {
+        "oracleId": "f5d9be71-91d0-4166-ba58-cbbf5d490c40",
+        "scryfallId": "6cc78151-8cb0-4521-9674-fb0c67e24a17",
+        "name": "Ajani, the Greathearted",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Planeswalker — Ajani",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Ajani"
+        ],
+        "oracleText": "Creatures you control have vigilance.\n+1: You gain 3 life.\n−2: Put a +1/+1 counter on each creature you control and a loyalty counter on each other planeswalker you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "5",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "108a0220395afa5587c2c152b27ad971e99118f8f2b10847c99a4825099370bf",
+      "card": {
+        "oracleId": "229ecaa1-b3c9-44a1-8e7a-857ea5b8b0df",
+        "scryfallId": "61c17573-437e-4ffb-811f-8390d388d5a7",
+        "name": "Spider-Man, Miles Morales",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Spider Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spider",
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Vigilance, trample (Attacking doesn't cause this creature to tap. He can deal excess combat damage to the player he's attacking.)\nWhenever Spider-Man enters or attacks, put a +1/+1 counter on each other creature you control. Those creatures gain trample until end of turn.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "11487c19816a3125bb2f42a05599f47976cab6bb14e717553a8e60b97c417fcd",
+      "card": {
+        "oracleId": "cee583b7-7cc3-40ea-a227-b760839ec291",
+        "scryfallId": "196d9287-a37d-4b27-a83b-a5489a54f081",
+        "name": "Dwalin, Weaponmaster",
+        "manaCost": "{1}{R/W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Dwarf Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf",
+          "Warrior"
+        ],
+        "oracleText": "First strike\nWhenever Dwalin enters or attacks, put a hone counter on each Equipment you control. (Each hone counter on an Equipment grants +1/+0 to equipped creature.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

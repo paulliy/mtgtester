@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Spyglass Siren",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spyglass-siren-map-explores",
+      "title": "Spyglass Siren: the Map token makes a creature you control explore",
+      "clauses": [2],
+      "instructions": [
+        "Cast Spyglass Siren, then pay {1}, tap and sacrifice the Map token so Spyglass Siren explores."
+      ],
+      "expectedOutcome": "Explore reveals Forest, a land, so it goes to P1's hand and the Map token is gone.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Spyglass Siren"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spyglass Siren/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Map: /",
+          "targets": ["Spyglass Siren"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spyglass Siren"],
+            "lacks": ["Map"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spyglass-siren-map-needs-mana",
+      "title": "Spyglass Siren: the Map token can't explore without {1}",
+      "clauses": [2],
+      "instructions": ["Cast Spyglass Siren with P1's only Island."],
+      "expectedOutcome": "The Map token is created, but with no mana left it can't be activated, so Forest stays in the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island"],
+          "hand": ["Spyglass Siren"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spyglass Siren/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spyglass Siren", "Map"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

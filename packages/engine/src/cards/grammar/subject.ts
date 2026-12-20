@@ -415,6 +415,12 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
       return anyOf(SELF, rest);
     }
   }
+  // "Whenever your commander enters or attacks" (Tome of Legends): a commander you own, whoever
+  // controls it now (CR 903.3: the designation belongs to the owner's card). "A commander you
+  // control" (Norn's Choirmaster) is any commander under your control (CR 903.3d).
+  if (phrase === 'your commander')
+    return allOf({ kind: 'isCommander' }, { kind: 'owner', who: 'you' });
+  if (phrase === 'a commander you control') return allOf({ kind: 'isCommander' }, YOURS);
   const parts: Selector[] = [];
   let noun = phrase;
 

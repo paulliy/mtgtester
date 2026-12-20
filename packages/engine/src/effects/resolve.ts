@@ -8806,6 +8806,7 @@ function* executeAbilityEffects(
           zone: 'battlefield',
           controllerId: effect.under === 'owner' ? cardObj.ownerId : source.controllerId,
           ...(effect.tapped === true ? { entersTapped: true } : {}),
+          ...(effect.withCounter !== undefined && { withCounters: { [effect.withCounter]: 1 } }),
         });
         if (effect.gainsHaste === true && entered !== null && entered.zone === 'battlefield')
           ctx.state.effects.push({

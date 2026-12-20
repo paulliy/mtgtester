@@ -1865,6 +1865,8 @@ export type Effect =
       gainsHaste?: true;
       /** "… to the battlefield tapped" (Undergrowth Recon). */
       tapped?: true;
+      /** "… with a finality counter on it" (From the Rubble): it enters with that counter. */
+      withCounter?: string;
     }
   /**
    * "Put target creature card from a graveyard onto the battlefield under your control. You
