@@ -225,6 +225,7 @@ const valueShapes = {
   toughnessOfSource: {},
   powerOfTarget: { target: reference },
   opponentsLostLifeThisTurn: {},
+  mostLifeLostThisTurn: { who: oneOf('you', 'opponents', 'players') },
   lifeGainedThisTurn: {},
   youLostLifeThisTurn: {},
   powerOfTriggerObject: {},

@@ -296,8 +296,25 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       };
   }
   if (clause === 'a creature died this turn') return atLeast({ kind: 'creaturesDiedThisTurn' }, 1);
+  // "At the beginning of each end step, if you created a token this turn, draw a card."
+  if (clause === 'you created a token this turn' || clause === "you've created a token this turn")
+    return { kind: 'createdTokenThisTurn' };
   if (clause === 'an opponent lost life this turn')
     return atLeast({ kind: 'opponentsLostLifeThisTurn' }, 1);
+  // "if an opponent lost 3 or more life this turn" / "if a player lost 4 or more life this
+  // turn" / "if you lost 2 or more life this turn": one player's losses summed (CR 119.3).
+  {
+    const m = clause.match(/^(an opponent|a player|you) lost (\w+) or more life this turn$/);
+    const n = m === null ? null : parseAmount(m[2] as string);
+    if (m !== null && n !== null && n > 0)
+      return atLeast(
+        {
+          kind: 'mostLifeLostThisTurn',
+          who: m[1] === 'you' ? 'you' : m[1] === 'a player' ? 'players' : 'opponents',
+        },
+        n,
+      );
+  }
   // Life gained this turn (CR 119.10): The Gaffer, Angelic Accord, Mortality Spear.
   if (clause === 'you gained life this turn' || clause === "you've gained life this turn")
     return atLeast({ kind: 'lifeGainedThisTurn' }, 1);

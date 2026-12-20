@@ -721,7 +721,6 @@ export function* dealDamageToPlayer(
     // ask who "lost life this turn" (Gev, Scaled Scorch) must see damage, not just `loseLife`.
     // The infect branch above is deliberately excluded: it gives poison counters instead.
     noteLifeLost(ctx, target.id, before - target.life);
-    if (target.life < before) ctx.state.lifeLostThisTurn[target.id] = true;
   }
   // Toxic (CR 702.164c): combat damage dealt to a player by a source with toxic also gives that
   // player poison counters equal to its total toxic value, in addition to the damage's results.
@@ -1147,8 +1146,8 @@ export function loseLife(ctx: GameContext, player: EnginePlayerState, amount: nu
  */
 function noteLifeLost(ctx: GameContext, playerId: PlayerId, amount: number): void {
   if (amount <= 0) return;
-  const first = ctx.state.lifeLostThisTurn[playerId] !== true;
-  ctx.state.lifeLostThisTurn[playerId] = true;
+  const first = (ctx.state.lifeLostThisTurn[playerId] ?? 0) === 0;
+  ctx.state.lifeLostThisTurn[playerId] = (ctx.state.lifeLostThisTurn[playerId] ?? 0) + amount;
   queuePlayerTriggersForEvent(ctx, 'losesLife', playerId, amount, undefined, first);
 }
 
