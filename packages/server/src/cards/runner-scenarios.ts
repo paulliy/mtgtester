@@ -547,6 +547,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'bennie-bracks-zoologist.json',
+    file: scenarioFile(
+      'bennie-bracks-zoologist.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/bennie-bracks-zoologist.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'birthing-pod.json',
     file: scenarioFile(
       'birthing-pod.json',
@@ -2273,6 +2286,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'howling-moon.json',
+    file: scenarioFile(
+      'howling-moon.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/howling-moon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hunted-bonebrute.json',
     file: scenarioFile(
       'hunted-bonebrute.json',
@@ -3404,6 +3427,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/phyrexian-metamorph.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'pia-aether-ascetic.json',
+    file: scenarioFile(
+      'pia-aether-ascetic.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/pia-aether-ascetic.json',
           import.meta.url,
         ),
         'utf8',
@@ -4568,6 +4604,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sygg-river-cutthroat.json',
+    file: scenarioFile(
+      'sygg-river-cutthroat.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sygg-river-cutthroat.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sylvan-library.json',
     file: scenarioFile(
       'sylvan-library.json',
@@ -5112,6 +5161,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'vow-of-duty.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/vow-of-duty.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'wake-the-reflections.json',
+    file: scenarioFile(
+      'wake-the-reflections.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/wake-the-reflections.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

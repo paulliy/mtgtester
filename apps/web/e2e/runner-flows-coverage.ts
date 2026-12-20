@@ -4039,5 +4039,83 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, gameOver(page));
       await expect(permanent(page, 'P1', 'Demonic Taskmaster')).toHaveCount(1);
     },
+    'sygg-river-cutthroat-draws-after-three': async (page) => {
+      await castAtSeat(page, 'Scenario Bolt', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await attack(page, []);
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passUntil(page, yes);
+      await yes.click();
+      await passUntil(page, hand(page, 'Scenario Ogre'));
+    },
+    'sygg-river-cutthroat-two-life-no-trigger': async (page) => {
+      await castAtSeat(page, 'Scenario Shock', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Yes', exact: true })).toHaveCount(0);
+    },
+    'bennie-bracks-zoologist-token-draws': async (page) => {
+      await cast(page, 'Scenario Squire', /Scenario Squire[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Soldier'));
+      await attack(page, []);
+      await passUntil(page, hand(page, 'Scenario Ogre'));
+    },
+    'bennie-bracks-zoologist-no-token': async (page) => {
+      await cast(page, 'Scenario Study', /Scenario Study[^]*resolves/);
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(0);
+    },
+    'wake-the-reflections-copies-token': async (page) => {
+      await cast(page, 'Scenario Squire', /Scenario Squire[^]*resolves/);
+      await passStackUntil(page, permanent(page, 'P1', 'Soldier'));
+      await castOnly(page, 'Wake the Reflections');
+      const soldiers = permanent(page, 'P1', 'Soldier').locator('.stack-count-badge');
+      await passStackUntil(page, soldiers.filter({ hasText: '2' }));
+      await expect(soldiers).toHaveText(/2/);
+    },
+    'wake-the-reflections-nontoken-not-copied': async (page) => {
+      await castOnly(page, 'Wake the Reflections');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Wake the Reflections'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(
+        permanent(page, 'P1', 'Scenario Bear').locator('.stack-count-badge'),
+      ).toHaveCount(0);
+    },
+    'pia-aether-ascetic-discard-finds-enchantment': async (page) => {
+      await castOnly(page, 'Pia, Aether Ascetic');
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      const choice = cardChoice(page, 'Scenario Glyph', 'Put into your hand');
+      await passStackUntil(page, choice);
+      await choice.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Glyph'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'pia-aether-ascetic-no-card-no-search': async (page) => {
+      await castOnly(page, 'Pia, Aether Ascetic');
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Pia, Aether Ascetic'));
+      await settled(page);
+      await expect(hand(page, 'Scenario Glyph')).toHaveCount(0);
+    },
+    'howling-moon-pumps-wolf': async (page) => {
+      const wolf = permanent(page, 'P1', 'Scenario Wolf');
+      await passUntil(page, wolf.locator('.pt').filter({ hasText: '4/4' }));
+      await expect(wolf.locator('.pt')).toHaveText(/4\/4/);
+    },
+    'howling-moon-bear-not-a-target': async (page) => {
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText(/2\/2/);
+    },
   };
 }

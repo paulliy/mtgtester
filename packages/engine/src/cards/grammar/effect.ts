@@ -1333,7 +1333,9 @@ export function parseDiscardIfYouDoBlock(
   if (parsed === null) return null;
   const then: Effect[] = [];
   appendSentenceEffects(then, sentence, parsed);
-  return [{ op: 'discardOneThen', then, ...(m[1] !== undefined ? { optional: true as const } : {}) }];
+  return [
+    { op: 'discardOneThen', then, ...(m[1] !== undefined ? { optional: true as const } : {}) },
+  ];
 }
 
 /**
@@ -3437,7 +3439,8 @@ function parseEffectSentenceUntraced(
       if (m[4] !== undefined) {
         const keywords = pumpKeywords(m[4]);
         if (keywords === null) return null;
-        for (const keyword of keywords) effects.push({ op: 'grantKeywordUntilEot', target, keyword });
+        for (const keyword of keywords)
+          effects.push({ op: 'grantKeywordUntilEot', target, keyword });
       }
       return effects;
     }
@@ -5444,7 +5447,9 @@ function parseRummageBlock(body: string): Effect[] | null {
   const m = body.match(RUMMAGE_RE);
   if (m === null) return null;
   // "… If you do, draw two cards." (Bitter Reunion): the same op, drawing that many.
-  return [{ op: 'mayDiscardThenDraw', count: m[1] === 'a card' ? 1 : m[1] === 'two cards' ? 2 : 3 }];
+  return [
+    { op: 'mayDiscardThenDraw', count: m[1] === 'a card' ? 1 : m[1] === 'two cards' ? 2 : 3 },
+  ];
 }
 
 /** `parseEffectSentenceUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */

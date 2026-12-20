@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "card": "Pia, Aether Ascetic",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Glyph",
+      "typeLine": "Enchantment",
+      "manaCost": "{W}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pia-aether-ascetic-discard-finds-enchantment",
+      "title": "Pia, Aether Ascetic: discard a card to find an enchantment",
+      "clauses": [1],
+      "instructions": [
+        "Cast Pia, answer Yes, discard Scenario Bear, and take Scenario Glyph from the search."
+      ],
+      "expectedOutcome": "Scenario Glyph is in P1's hand and Scenario Bear is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest"],
+          "hand": ["Pia, Aether Ascetic", "Scenario Bear"],
+          "libraryTop": ["Scenario Ogre", "Scenario Glyph"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pia/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "choose": "Put Scenario Glyph into your hand"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Glyph"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pia-aether-ascetic-no-card-no-search",
+      "title": "Pia, Aether Ascetic: with nothing to discard there's no search",
+      "clauses": [1],
+      "instructions": ["Cast Pia with no other card in hand and answer Yes."],
+      "expectedOutcome": "Nothing is discarded, so there is no search: Scenario Glyph stays in the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest"],
+          "hand": ["Pia, Aether Ascetic"],
+          "libraryTop": ["Scenario Glyph"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pia/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Glyph"]
+          }
+        },
+        {
+          "event": {
+            "type": "shuffle",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

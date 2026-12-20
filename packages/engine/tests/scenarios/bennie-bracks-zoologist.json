@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "card": "Bennie Bracks, Zoologist",
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bennie-bracks-zoologist-token-draws",
+      "title": "Bennie Bracks, Zoologist: you created a token, so draw at the end step",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Squire (create a 1/1 Soldier token) and don't attack."],
+      "expectedOutcome": "At the end step, P1 draws Scenario Ogre.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Bennie Bracks, Zoologist", "Plains"],
+          "hand": ["Scenario Squire"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Squire/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bennie-bracks-zoologist-no-token",
+      "title": "Bennie Bracks, Zoologist: no token this turn, no draw",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Study (draw a card) and don't attack."],
+      "expectedOutcome": "P1 draws Scenario Bear from Study, but Bennie doesn't trigger, so Scenario Ogre stays in the library.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Bennie Bracks, Zoologist", "Island"],
+          "hand": ["Scenario Study"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

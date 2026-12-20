@@ -1175,7 +1175,11 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
       const words = [pair[1] as string, pair[2] as string];
       if (words.every((word) => CARD_TYPE_SINGULARS[word] === undefined)) {
         const subtypes = words.map((word) => resolveSubtype(titleCase(word), NO_CARD));
-        if (subtypes.every((subtype) => subtype !== null && CREATURE_TYPE_BY_LOWER.has(subtype.toLowerCase())))
+        if (
+          subtypes.every(
+            (subtype) => subtype !== null && CREATURE_TYPE_BY_LOWER.has(subtype.toLowerCase()),
+          )
+        )
           return {
             kind: 'permanent',
             filter: anyOf(...subtypes.map((subtype) => ofSubtype(subtype as string))),
