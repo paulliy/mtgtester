@@ -485,6 +485,20 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Cycle of Renewal",
+      "oracleId": "77eda626-5cef-496d-b291-cfa1ee6fc1fb",
+      "patchSha256": "2b90a56d4c3fe06df530febed0382ed04695c67874162fd2fe337b98cccc075c",
+      "batch": "chunk-002",
+      "reason": "interpreter reads the sacrifice-a-permanent sentence"
+    },
+    {
+      "name": "Daemogoth Titan",
+      "oracleId": "a52e73bb-47cb-4912-9b81-4ae40641eabb",
+      "patchSha256": "0a1ab25b84ebc62bbfe6d90c792f6c52f56a2288b288946f81b2c1ef5bf3fddc",
+      "batch": "chunk-006",
+      "reason": "interpreter reads the sacrifice-a-permanent sentence"
+    },
+    {
       "name": "Dagger Caster",
       "oracleId": "f1352a81-6fd5-4c4d-ada4-b81d3a9f74c0",
       "patchSha256": "856f71ca642dca4e9929fc073dc35849b214c597ba9ba48d8757808944d94fd0",
@@ -1610,6 +1624,13 @@
       "patchSha256": "6a91dab3a3fc7b86449c322e7a604f17db261ed356bbae1a422236995e9b3149",
       "batch": "chunk-004",
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
+      "name": "Palani's Hatcher",
+      "oracleId": "ce6b6869-e4d7-4156-b66d-57fc224e4b20",
+      "patchSha256": "52df3b697109f7965e07f8f0dbb71c1cb27f4ccdad8c843a2bb7e405dcabdf65",
+      "batch": "chunk-004",
+      "reason": "interpreter reads the sacrifice-a-permanent sentence"
     },
     {
       "name": "Patron Wizard",

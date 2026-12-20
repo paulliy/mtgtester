@@ -1857,6 +1857,8 @@ export type Effect =
       /** "under its owner's control" (Gift of Immortality); the ability's controller otherwise. */
       under?: 'owner';
       gainsHaste?: true;
+      /** "… to the battlefield tapped" (Undergrowth Recon). */
+      tapped?: true;
     }
   /**
    * "Put target creature card from a graveyard onto the battlefield under your control. You
@@ -2706,7 +2708,14 @@ export type Effect =
    * 603.6a), each with one `counter` on it as it enters (CR 122.6) and, from then on, with
    * `addTypes` in addition to its other types (The War in Heaven).
    */
-  | { op: 'reanimateEachChosen'; targetSlot: number; counter?: string; addTypes?: string[] }
+  | {
+      op: 'reanimateEachChosen';
+      targetSlot: number;
+      counter?: string;
+      addTypes?: string[];
+      /** "… to the battlefield tapped". */
+      tapped?: true;
+    }
   /** "Return up to N target … cards from your graveyard to your hand": each chosen card still there. */
   | { op: 'graveyardToHandEachChosen'; targetSlot: number }
   /**

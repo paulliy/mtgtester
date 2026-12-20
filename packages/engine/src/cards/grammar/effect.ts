@@ -4065,9 +4065,11 @@ function parseEffectSentenceUntraced(
     // between "target" and "card" at all — the filter group is optional, and its absence means
     // an unrestricted `cardInGraveyard` slot (any card, CR 608.2b), not "any permanent card".
     const m = s.match(
-      /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)$/,
+      /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)( tapped)?$/,
     );
-    if (m) {
+    // "… to the battlefield tapped" (Undergrowth Recon, Helping Hand).
+    if (m && (m[8] === undefined || m[7] === 'the battlefield')) {
+      const tapped = m[8] === undefined ? {} : { tapped: true as const };
       const typePhrase = m[3];
       const typeFilter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
       // "with mana value 3 or less" (Sun Titan): a bound on the same graveyard card.
@@ -4098,7 +4100,7 @@ function parseEffectSentenceUntraced(
           );
           return [
             m[7] === 'the battlefield'
-              ? { op: 'reanimateEachChosen', targetSlot }
+              ? { op: 'reanimateEachChosen', targetSlot, ...tapped }
               : { op: 'graveyardToHandEachChosen', targetSlot },
           ];
         }
@@ -4110,7 +4112,7 @@ function parseEffectSentenceUntraced(
         );
         return [
           m[7] === 'the battlefield'
-            ? { op: 'graveyardToBattlefield', target }
+            ? { op: 'graveyardToBattlefield', target, ...tapped }
             : { op: 'graveyardToHand', target },
         ];
       }
@@ -5675,6 +5677,26 @@ function parseBatch4Forms(
     !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
   )
     return [{ op: 'sacrifice', target: 'source' }];
+  // "At the beginning of your upkeep, sacrifice a creature other than this creature." (Demonic
+  // Taskmaster): the controller sacrifices one permanent of theirs matching the noun, chosen on
+  // resolution; with none, nothing happens.
+  {
+    const m = s.match(
+      /^sacrifice (another|an?) ([a-z -]+?)( other than (?:~|this (?:artifact|creature|enchantment|permanent)))?$/,
+    );
+    if (m !== null) {
+      const parsed = parseSubject(m[2] as string, card);
+      const other = m[1] === 'another' || m[3] !== undefined;
+      if (parsed !== null && !(other && card.types.some((t) => t === 'Instant' || t === 'Sorcery')))
+        return [
+          {
+            op: 'sacrificeOneThen',
+            selector: other ? allOf(parsed, OTHER, YOURS) : allOf(parsed, YOURS),
+            then: [],
+          },
+        ];
+    }
+  }
   // "Creatures your opponents control can't block this turn." (Hazardous Blast), "Creatures
   // without flying can't block this turn." (Fire of Orthanc): a rule for the turn (CR 611.2c).
   {

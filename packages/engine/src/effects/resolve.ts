@@ -8769,6 +8769,7 @@ function* executeAbilityEffects(
         const entered = yield* moveObject(ctx, cardObj, {
           zone: 'battlefield',
           controllerId: effect.under === 'owner' ? cardObj.ownerId : source.controllerId,
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
         });
         if (effect.gainsHaste === true && entered !== null && entered.zone === 'battlefield')
           ctx.state.effects.push({
@@ -10855,6 +10856,7 @@ function* executeAbilityEffects(
           controllerId: source.controllerId,
           ...(effect.counter === undefined ? {} : { withCounters: { [effect.counter]: 1 } }),
           ...(effect.addTypes === undefined ? {} : { addTypes: effect.addTypes }),
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
         });
         break;
       }
