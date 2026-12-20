@@ -146,10 +146,7 @@ export function registerPr10CastCopyOverrides(): void {
   replaceCard(
     '2469c0b7-a045-4733-bf53-28f3fdbe3797',
     'Cosmic Crucible',
-    [
-      'At the beginning of your first main phase, add four mana in any combination of colors.',
-      'Whenever you cast a noncreature spell, you may copy it. You may choose new targets for the copy. Do this only once each turn.',
-    ],
+    ['At the beginning of your first main phase, add four mana in any combination of colors.'],
     {
       triggers: [
         triggered(

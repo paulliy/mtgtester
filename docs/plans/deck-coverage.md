@@ -6,7 +6,7 @@ A deck halts on its first unmodeled card, so this counts whole decks rather than
 
 | Population | Decks | Playable exactly | With provisional | Exact within 1 / 2 / 5 | Provisional within 1 / 2 / 5 |
 | ---------- | ----: | ---------------: | ---------------: | ---------------------: | ---------------------------: |
-| fixture decks | 13 | 12 | 12 | 13 / 13 / 13 | 13 / 13 / 13 |
+| fixture decks | 13 | 13 | 13 | 13 / 13 / 13 | 13 / 13 / 13 |
 | EDHREC average decks | 500 | 0 | 0 | 1 / 1 / 4 | 1 / 1 / 4 |
 
 ## fixture decks
@@ -24,18 +24,10 @@ Source: the coverage deck fixtures, Oracle text from `packages/server/fixtures/c
 | queen-marchesa-queens-gambit | exact | 93/93 |  |  |
 | ruby-the-most-daring-of-trackers | exact | 74/74 |  |  |
 | silverquill-influence | exact | 86/86 |  |  |
-| the-fantastic-four-marvel-super-heroes-commander-precon-decklist | blocked | 86/87 |  | Cosmic Crucible |
+| the-fantastic-four-marvel-super-heroes-commander-precon-decklist | exact | 87/87 |  |  |
 | token-triumph | exact | 73/73 |  |  |
 | urdragon | exact | 93/93 |  |  |
 | white-black-control | exact | 79/79 |  |  |
-
-### Cards that unblock the most decks
-
-Ranked by decks where the card is the only unmodeled card, then by decks where it is one of two. *(p)* marks a card with a provisional definition in review: accepting it is the cheaper fix.
-
-| Card | Only blocker | One of two | Decks blocked |
-| ---- | -----------: | ---------: | ------------: |
-| Cosmic Crucible | 1 | 0 | 1 |
 
 ## EDHREC average decks
 
