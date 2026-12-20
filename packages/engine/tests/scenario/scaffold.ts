@@ -214,6 +214,8 @@ interface Draft {
   destroyed?: { count: number; creature: boolean };
   /** Tokens created tapped and attacking P2: only an attack trigger's combat has them deal damage. */
   attackingTokens?: boolean;
+  /** Token copies of the watched permanent ("a copy of that creature"); the watch start places them. */
+  copiesOfWatched?: number;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -807,6 +809,19 @@ function addEffect(
         { zone: { player: 'P2', zone: 'battlefield', lacks: [spec.name] } },
       );
       draft.outcome.push(`P2's ${spec.name} is destroyed`);
+      return null;
+    }
+    case 'createTokenCopyOf': {
+      // "Create a token that's a copy of that creature" (Necroduality): the watched permanent.
+      if (e['ref'] !== 'triggerObject')
+        return 'a token copy of something other than the trigger object';
+      const extras = ['tapped', 'exceptNonLegendary', 'addTypes', 'addKeywords', 'powerOverride'];
+      if (extras.some((key) => e[key] !== undefined)) return 'a token copy with exceptions';
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'token copies of a non-constant count';
+      draft.copiesOfWatched = (draft.copiesOfWatched ?? 0) + n;
+      draft.expect.push({ event: { type: 'tokenCreated', count: n } });
+      draft.outcome.push(`P1 creates ${n} token cop${n === 1 ? 'y' : 'ies'} of it`);
       return null;
     }
     case 'createToken': {
@@ -1411,6 +1426,19 @@ const WATCHERS: Watcher[] = [
     p4Life: 1,
   },
   {
+    // A Zombie creature, for "whenever a nontoken Zombie you control enters" (Necroduality).
+    spec: {
+      name: 'Scaffold Ghoul',
+      typeLine: 'Creature — Zombie',
+      manaCost: '{B}',
+      power: '2',
+      toughness: '2',
+    },
+    lands: ['Swamp'],
+    play: false,
+    p4Life: 0,
+  },
+  {
     spec: { name: 'Scaffold Heirloom', typeLine: 'Legendary Artifact', manaCost: '{1}' },
     lands: ['Plains'],
     play: false,
@@ -1511,6 +1539,8 @@ function draftPart(
   for (const slot of slots)
     if (!draft.slotChoice.has(slot)) return { gap: `target slot ${slot + 1} is used by no effect` };
 
+  if ((draft.copiesOfWatched ?? 0) > 0 && part.start !== 'watch')
+    return { gap: 'a token copy of a trigger object no watcher places' };
   const isPermanent = !definition.types.some((type) => type === 'Instant' || type === 'Sorcery');
   const id = `${slugOf(card.name)}-scaffold-${slugOf(part.part)}${
     part.mode === undefined ? '' : `-mode-${part.mode.index + 1}`
@@ -1560,9 +1590,16 @@ function draftPart(
     instructions.push(
       `${watcher.play ? 'Play' : 'Cast'} ${watcher.spec.name}${watcher.p4Life > 0 ? ' targeting P4' : ''} with ${card.name} on the battlefield, and let everything resolve.`,
     );
+    const copies = draft.copiesOfWatched ?? 0;
+    if (copies > 0 && (watcher.play || /Sorcery|Instant/.test(watcher.spec.typeLine)))
+      return { gap: NOT_OFFERED };
     if (watcher.spec.typeLine !== 'Sorcery' && watcher.spec.typeLine !== 'Instant')
       draft.expect.unshift({
-        zone: { player: 'P1', zone: 'battlefield', has: [watcher.spec.name] },
+        zone: {
+          player: 'P1',
+          zone: 'battlefield',
+          has: Array<string>(1 + copies).fill(watcher.spec.name),
+        },
       });
   } else if (part.start === 'phase') {
     const phase = part.phase!;

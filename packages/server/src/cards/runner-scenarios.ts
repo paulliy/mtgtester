@@ -1321,6 +1321,26 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'double-down.json',
+    file: scenarioFile(
+      'double-down.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/double-down.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'double-vision.json',
+    file: scenarioFile(
+      'double-vision.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/double-vision.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dowsing-dagger.json',
     file: scenarioFile(
       'dowsing-dagger.json',
@@ -1346,6 +1366,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'draconic-lore.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/draconic-lore.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'drafna-founder-of-lat-nam.json',
+    file: scenarioFile(
+      'drafna-founder-of-lat-nam.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/drafna-founder-of-lat-nam.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3014,6 +3047,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'necroduality.json',
+    file: scenarioFile(
+      'necroduality.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/necroduality.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'nest-invader.json',
     file: scenarioFile(
       'nest-invader.json',
@@ -3827,6 +3870,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'secrets-of-the-dead.json',
+    file: scenarioFile(
+      'secrets-of-the-dead.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/secrets-of-the-dead.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'seedborn-muse.json',
     file: scenarioFile(
       'seedborn-muse.json',
@@ -4338,6 +4394,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/stridehangar-automaton.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'strionic-resonator.json',
+    file: scenarioFile(
+      'strionic-resonator.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/strionic-resonator.json',
           import.meta.url,
         ),
         'utf8',

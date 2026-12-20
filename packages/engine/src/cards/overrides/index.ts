@@ -490,9 +490,18 @@ export function handledLineOf(reason: string): string {
 }
 
 function normalizeLine(line: string): string {
-  return line.replace(
-    /\bthis (?:creature|artifact|enchantment|land|permanent|token|Vehicle|Equipment|Saga|planeswalker|Aura)\b/gi,
-    '~',
+  return (
+    line
+      .replace(
+        /\bthis (?:creature|artifact|enchantment|land|permanent|token|Vehicle|Equipment|Saga|planeswalker|Aura)\b/gi,
+        '~',
+      )
+      // The interpreter reads "Copy it. You may choose new targets for the copy." as one sentence;
+      // a claim written with the printed two sentences still names the same line.
+      .replace(
+        /\. You may choose new targets for the copy\b/g,
+        ', choosing new targets for the copy',
+      )
   );
 }
 
@@ -581,7 +590,9 @@ export function applyOverride(def: CardDefinition): CardDefinition {
       if (r === line || quotedBody(r) === line) return true;
       const q = quotedBody(r);
       const rBody = q ?? r;
-      return normalizeLine(rBody) === normalizeLine(line);
+      return (
+        normalizeLine(rBody) === normalizeLine(line) || normalizeLine(r) === normalizeLine(line)
+      );
     });
     if (index === -1) unmatched.push(line);
     else remaining.splice(index, 1);

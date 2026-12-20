@@ -104,7 +104,7 @@ rank	outcome	definition
 592	blocked	d0804af15fd94723
 599	blocked	d7a7253772ed473f
 601	modeled	509f1781112fd4d3
-602	blocked	68ade8ba57789de1
+602	modeled	a649c265e39fdf1a
 605	modeled	96cbbf05c9ae8958
 607	["instant/sorcery with no interpretable effect"]	39f4087e38b48804
 608	blocked	58567b7a30474632
@@ -140,13 +140,13 @@ rank	outcome	definition
 679	blocked	fbb96c7ed501018c
 680	modeled	1f96555fea65d75e
 682	blocked	55a78104220860d0
-683	blocked	085628221b765414
+683	modeled	2745605bf41cfc96
 685	blocked	51e4ab56da427486
 687	blocked	edccc1c3452e0808
 688	modeled	27e45a35e5802d67
 689	blocked	76cc7800315dbc8e
 691	blocked	d10247da958e4661
-693	blocked	7c59376df0770048
+693	modeled	f06f1af5c6d723c2
 694	blocked	983e5c32476fcde7
 696	blocked	c5d72aba13a0fbdb
 698	modeled	aed68f16b1820697
@@ -597,7 +597,7 @@ rank	outcome	definition
 1838	blocked	1ea3293196fa79fa
 1840	modeled	57387f548812f453
 1841	blocked	c677b8d7c5bcf2c2
-1846	blocked	f0637899b4cdbd37
+1846	modeled	42381fdabaf27f25
 1847	blocked	1de96b73e4be09f5
 1848	blocked	a5437eceaf8cde3d
 1849	blocked	8b37e88f34bb3ccc
@@ -855,7 +855,7 @@ rank	outcome	definition
 2433	modeled	523f0713b4e8c3e8
 2435	blocked	adba09f1ca97a4eb
 2437	modeled	ed9aad747ee84a5c
-2442	blocked	642f1669e6676d8f
+2442	modeled	e451a192bd58da81
 2444	modeled	fa82ae1c1a2919c0
 2445	modeled	59a1892984a2a98d
 2446	blocked	4eb8331002c2d624
@@ -966,7 +966,7 @@ rank	outcome	definition
 2687	blocked	08fbea6a0e064e36
 2692	blocked	6bfe35091d03ab79
 2693	blocked	d4c7abdb7d12b0a6
-2694	blocked	c4acb45e27eb2718
+2694	["unrecognized rules text: \"Whenever you cast a spell from exile, copy it, choosing new targets for the copy. If it's a permanent spell, the copy gains haste and \"At the beginning of the end step, sacrifice this permanent.\"\""]	04e5f6e54b5e25c2
 2695	blocked	bdde7d68ec9b463f
 2698	blocked	17a078508e55b521
 2700	modeled	111ffb85b4b4eed1
@@ -996,7 +996,7 @@ rank	outcome	definition
 2747	blocked	cd167962e565ba05
 2752	blocked	dd5c5fa53ba6db61
 2754	blocked	bfdf8c1259f7e891
-2755	blocked	6c1ac7dcb44c5d1f
+2755	modeled	b02712b9808fb399
 2759	blocked	a976154c7bc19bae
 2760	blocked	081e1bb919cf23e0
 2761	modeled	7350c113ac3df19a
@@ -1102,7 +1102,7 @@ rank	outcome	definition
 2983	blocked	1cfe569535aee77a
 2984	blocked	948ff1b192edf374
 2986	blocked	06331e5dd0aaab71
-2988	blocked	f7c32174471c1254
+2988	modeled	82af7053198d2b0a
 2992	blocked	236b53feff27d980
 2996	blocked	ad48b976674c00d9
 3001	modeled	dc827ed0370232c4
@@ -1119,7 +1119,7 @@ rank	outcome	definition
 3021	modeled	b532be92a0ef2c85
 3025	modeled	4f33b288fc27069a
 3026	blocked	cc2060c260d0ab19
-3027	blocked	0815bbbc98d4f209
+3027	modeled	7a7840cce6961a12
 3030	blocked	3ddefb701b16cc06
 3032	modeled	365a890aa8a85f66
 3034	blocked	0db2c674a51a46ad
@@ -1139,11 +1139,11 @@ rank	outcome	definition
 3066	modeled	5ecc91c7a6321c74
 3068	modeled	cf148e36520438e2
 3069	blocked	284e18ae141e35fe
-3070	blocked	bf45c19855d18ddd
+3070	modeled	ae29d33d5487de0a
 3074	blocked	9c89acf275df5e4f
 3076	blocked	9def98af0ae828c3
 3079	modeled	874913cadc525945
-3083	blocked	aebd06e05e18783b
+3083	modeled	4cd273b642281238
 3084	blocked	97353be573a087e9
 3085	blocked	ec12da213716090d
 3086	modeled	2a2b0cbefd47eef4
@@ -1397,7 +1397,7 @@ rank	outcome	definition
 3622	blocked	d24fbc9bc8cb76fc
 3623	modeled	995f76f5064ccea2
 3628	modeled	bcec29c436c13b2a
-3629	blocked	f0f98a49a064f108
+3629	modeled	b335c05dda9d1a2b
 3630	blocked	f4ba10fe0b00dc14
 3631	modeled	ef428839e7968e95
 3633	blocked	11421b45c3662426
@@ -1579,7 +1579,7 @@ rank	outcome	definition
 3984	blocked	5992c99bd155c895
 3989	modeled	1f53ec19ade9e7ea
 3991	blocked	224cccc551a587fc
-3993	blocked	7f04e634ed0b6f4a
+3993	["unrecognized rules text: \"You may choose new targets for target instant or sorcery spell. Then copy that spell, choosing new targets for the copy.\""]	bd4e799f79a09e78
 3995	blocked	1c03287ebe309b13
 3996	blocked	478b0203e099e217
 4003	blocked	e2f2c238b1e2770f
@@ -1667,7 +1667,7 @@ rank	outcome	definition
 4187	modeled	19656f9f048fb9be
 4190	blocked	dc5aa2f374a90b49
 4192	modeled	9e6d81401bc2b6b4
-4198	blocked	210b74e2d39dec82
+4198	modeled	c6777ae423fc3a08
 4202	blocked	428eae54a8c5388b
 4207	blocked	d8fbc86cdd1db5be
 4208	modeled	e3dc62ba5aa9c6d8
@@ -1927,7 +1927,7 @@ rank	outcome	definition
 4757	modeled	3bb10fb347bfd2be
 4759	blocked	c710121e21870889
 4760	modeled	c4ccca6c9b8e60eb
-4761	blocked	c49e81d543ef9ee6
+4761	modeled	3c8b570bff226539
 4763	blocked	e7829813db6c3c74
 4764	blocked	a198f52ab37ffa4e
 4765	blocked	071c31828d4e9362
@@ -2189,7 +2189,7 @@ rank	outcome	definition
 5290	blocked	fa92e62b4c957b1c
 5291	modeled	a33a16a3ad8cb1c0
 5296	blocked	4e7e7f0045090737
-5297	blocked	6b97159065230a8d
+5297	["unrecognized rules text: \"Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than ~ you've cast this turn, you may have target opponent draw a card. If you do, copy that spell, choosing new targets for the copy.\""]	06338ca05aaa4e96
 5298	blocked	111cac0cee3cff7c
 5302	blocked	ef9a09566fae700b
 5305	blocked	81daf1c4e699d9ce
@@ -2384,7 +2384,7 @@ rank	outcome	definition
 5676	blocked	5d1ea9b43b3bf2b4
 5678	blocked	bcafc0fc0b5ae5cd
 5681	blocked	3ac13dfb0df2cecd
-5682	blocked	c33da962fa1b00ad
+5682	["unrecognized rules text: \"Whenever this creature deals combat damage to a player, you may remove two oil counters from it. If you do, when you next cast an instant or sorcery spell this turn, copy that spell, choosing new targets for the copy.\""]	d720dfb0de2abc2c
 5683	modeled	d583d666a9debea0
 5685	blocked	661ce428a66e7dfe
 5689	modeled	a92e68e491add1c2
@@ -2586,7 +2586,7 @@ rank	outcome	definition
 6095	modeled	6a63ffe0170be891
 6097	blocked	2ed2a1f161cfbb5f
 6099	blocked	72f6155d90f1bf3a
-6100	blocked	d3e7cab2ff434470
+6100	modeled	384efc57846d19cd
 6101	blocked	6092c6e1f3e39ce0
 6103	blocked	653e765204d21d72
 6105	blocked	9480cb45763f158d
@@ -2605,7 +2605,7 @@ rank	outcome	definition
 6122	blocked	7667772da7bd1b54
 6127	blocked	02529bc4dfda644d
 6128	blocked	ef0543be941bf53c
-6130	blocked	4cf07944e8875ba6
+6130	modeled	b94c8bf250b68996
 6131	["instant/sorcery with no interpretable effect"]	b2895615f17b1c39
 6134	blocked	44f287a747c77363
 6135	modeled	210592d07dbb979d
@@ -2622,7 +2622,7 @@ rank	outcome	definition
 6165	blocked	036a9679b514cc5c
 6168	modeled	27c33d1eedfc44fd
 6170	blocked	f7fecb31efc4496a
-6176	blocked	df7ed87ac58fd0ff
+6176	modeled	d77b3846746686b4
 6177	blocked	c2b980c2a98e2b45
 6179	blocked	dde3c4bdfe611763
 6182	blocked	e19a0a89408676b3
@@ -2943,7 +2943,7 @@ rank	outcome	definition
 6854	["instant/sorcery with no interpretable effect"]	f9dc5eb9351623ab
 6857	modeled	9f6d4f7093290fc4
 6858	blocked	0e9c199dcf1b76ba
-6859	blocked	8c51028c7c6eb50f
+6859	modeled	38e87725187cf507
 6862	blocked	b98cf0abab6a65ad
 6863	blocked	35d92bdfc01fabbd
 6864	blocked	e62a33cebf42a19a
@@ -3152,7 +3152,7 @@ rank	outcome	definition
 7289	modeled	cac881c1ad4093a2
 7291	blocked	b6bcce1fa562bb1f
 7293	blocked	41fd45c716ace0fe
-7297	blocked	2f77f7b4b6c01690
+7297	modeled	adfa219a5cdda6de
 7298	blocked	98e5cf847df06dee
 7299	blocked	d21a4cf2ee741ae1
 7301	blocked	407e97d7001a3e16
@@ -3268,7 +3268,7 @@ rank	outcome	definition
 7534	blocked	d06649e33f54c022
 7536	blocked	998145ee311b324b
 7538	modeled	cf2722c695caf8f4
-7539	blocked	e66b8b83855b8d78
+7539	["unrecognized rules text: \"When you next cast an instant or sorcery spell this turn, copy that spell, choosing new targets for the copy.\""]	7cb61a0bdb693ad0
 7540	blocked	556d43235a539410
 7543	blocked	858e8a64a7c9180c
 7544	blocked	24e9e57b5b65f420
@@ -3288,7 +3288,7 @@ rank	outcome	definition
 7566	blocked	5cbe73401e297df1
 7567	blocked	cdb521252524eb47
 7568	blocked	ba213560a4d9c502
-7570	blocked	5baaad3cc7e5018e
+7570	["unrecognized rules text: \"Whenever you cast your first spell with {X} in its mana cost each turn, you may copy it, choosing new targets for the copy.\""]	5bba99feee51e685
 7572	modeled	15468625592bd6d3
 7579	blocked	6897ce31f0ac9c83
 7582	blocked	2317cf4da5b1627c
@@ -3476,7 +3476,7 @@ rank	outcome	definition
 7944	blocked	970ebb57bb1d067d
 7945	blocked	841ab9c61d4ccd28
 7947	blocked	9caac18d03502947
-7950	blocked	5a3de8d5aaf17ebe
+7950	modeled	ad3e18b0af2ccf04
 7951	blocked	6a3abc531a02b413
 7952	blocked	2f690b9ee670a471
 7958	blocked	d0c2ea82f54b9d92
@@ -3809,7 +3809,7 @@ rank	outcome	definition
 8634	blocked	5353fc85fdc738f0
 8635	blocked	b7648cf4b9fcba5a
 8637	["instant/sorcery with no interpretable effect"]	7b2f02133aaa35df
-8643	blocked	0f40838de1d1bbcf
+8643	["unrecognized rules text: \"Whenever you cast your second spell each turn, you may sacrifice an artifact. If you do, flip a coin. When you win the flip, copy that spell, choosing new targets for the copy. When you lose the flip, ~ deals damage equal to that spell's mana value to any target.\""]	2372b92253e1c55e
 8645	blocked	1f764c801da875b9
 8646	blocked	60de2d100107d67c
 8650	blocked	7d53962a74e9f6a7
@@ -4697,7 +4697,7 @@ rank	outcome	definition
 10420	["instant/sorcery with no interpretable effect"]	4e217aa1fd674ce0
 10423	blocked	76fee07cec85add4
 10427	blocked	bedcf442560d47c0
-10431	blocked	1e4a0bd6582d9060
+10431	modeled	84e20494c652634f
 10434	blocked	7c17743533f20dcc
 10435	blocked	c74295b9111c89d2
 10438	blocked	35e36a5eb06da99f
@@ -4795,7 +4795,7 @@ rank	outcome	definition
 10606	modeled	0f1f5617b0fd95b1
 10607	blocked	4fca17b29b02e6f9
 10608	modeled	688babc3a3faa1ea
-10609	blocked	e4bf6500d10803b1
+10609	modeled	95e7a117c584fdc1
 10610	modeled	a1837c08d13d2e12
 10613	["instant/sorcery with no interpretable effect"]	4473d64934ade70f
 10614	modeled	42cc6f2de0772cc6
@@ -5167,7 +5167,7 @@ rank	outcome	definition
 11351	blocked	2d7ae16400cd56cf
 11352	blocked	2ed751f75e6b5ead
 11354	blocked	a7723c3eac75896e
-11357	blocked	f6b2d31960d1aedd
+11357	["unrecognized rules text: \"When you next cast an instant or sorcery spell this turn, copy that spell, choosing new targets for the copy.\""]	3e03bded60f41ce3
 11358	modeled	41a7d9985f4ead53
 11359	blocked	a3bbda7c32ffd5c7
 11363	blocked	3235a12997aa0d60
@@ -5611,7 +5611,7 @@ rank	outcome	definition
 12243	blocked	d167bda43d99221f
 12244	blocked	c09ede63eef20beb
 12247	modeled	6a6b4a5971382347
-12248	blocked	bb05f64aa55088e3
+12248	modeled	4b42a56fc58980d8
 12249	blocked	d19a5ab86d8ec310
 12250	blocked	510bdb4254cd5dfd
 12251	blocked	052b22752949f2d9
@@ -5848,7 +5848,7 @@ rank	outcome	definition
 12692	blocked	314bc7ba70f67bf8
 12693	blocked	c29083d1262b1ff3
 12694	blocked	b90eddcb0e1a176c
-12697	blocked	0a6ddd2add120ece
+12697	modeled	ad0310aa3c890453
 12699	blocked	a0f053e218f31615
 12700	blocked	24cfdff52a33751a
 12702	blocked	d1fb9ad5e5281214

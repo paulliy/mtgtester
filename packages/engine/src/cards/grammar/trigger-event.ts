@@ -564,8 +564,10 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     // "… casts a spell from a graveyard" / "from anywhere other than your hand": the origin is a
     // restriction on the cast event, not part of the spell's characteristics.
     const origin = (cast[2] as string).match(
-      /^(.+?) from (a graveyard|anywhere other than your hand)$/,
+      /^(.+?) from (a graveyard|anywhere other than your hand|exile|your graveyard|your library|your hand)$/,
     );
+    // The caster's own zones are only "your" zones when you are the caster.
+    if (origin !== null && /^your /.test(origin[2] as string) && cast[1] !== 'you') return null;
     const filter = parseSpellFilter(
       origin === null ? (cast[2] as string) : (origin[1] as string),
       card,
@@ -579,7 +581,16 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
         ...(origin === null
           ? {}
           : {
-              castFrom: origin[2] === 'a graveyard' ? ('graveyard' as const) : ('notHand' as const),
+              castFrom: (
+                {
+                  'a graveyard': 'graveyard',
+                  'anywhere other than your hand': 'notHand',
+                  exile: 'exile',
+                  'your graveyard': 'yourGraveyard',
+                  'your library': 'yourLibrary',
+                  'your hand': 'hand',
+                } as const
+              )[origin[2] as 'exile'],
             }),
       },
     ];

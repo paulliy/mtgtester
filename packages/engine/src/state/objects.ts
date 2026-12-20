@@ -3954,6 +3954,13 @@ function castFromMatches(
   const origin = spell.card?.castFromZone;
   if (origin === undefined) return false;
   if (spec.castFrom === 'hand') return origin === 'hand';
+  if (spec.castFrom === 'exile') return origin === 'exile';
+  // "From your graveyard / library": the card was in the caster's own zone, so it is theirs.
+  if (spec.castFrom === 'yourGraveyard' || spec.castFrom === 'yourLibrary')
+    return (
+      origin === (spec.castFrom === 'yourGraveyard' ? 'graveyard' : 'library') &&
+      spell.card?.ownerId === spell.controllerId
+    );
   return spec.castFrom === 'graveyard' ? origin === 'graveyard' : origin !== 'hand';
 }
 
@@ -4349,6 +4356,7 @@ function bindCastSpell(ctx: GameContext, ability: Ability, spell: EngineStackObj
           spell: snapshot,
           ...(effect.optional === true ? { optional: true as const } : {}),
           ...(effect.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
+          ...(effect.keepTargets === true ? { keepTargets: true as const } : {}),
         }
       : effect.op === 'unlessPays'
         ? { ...effect, then: effect.then.map(bind) }

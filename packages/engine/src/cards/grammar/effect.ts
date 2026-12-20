@@ -568,7 +568,11 @@ export function parseCreateTokenSentence(
     if (copy !== null) return copy;
   }
 
-  const copy = s.match(/^create (a|that many|\w+) tokens? that's a copy of it(, except .+)?$/i);
+  // "… a copy of that creature" (Necroduality, Mirrorworks's "that artifact") names the same
+  // trigger object as "it".
+  const copy = s.match(
+    /^create (a|that many|\w+) tokens? that's a copy of (?:it|that (?:creature|artifact|enchantment|permanent|land))(, except .+)?$/i,
+  );
   if (copy !== null) {
     if (opts.triggerObject !== true) return null;
     const except = copy[2] ?? '';
@@ -1407,7 +1411,7 @@ export function parseReflexiveAbility(text: string, card: OracleCard): Ability |
   const targets: TargetSpec[] = [];
   let countSlotSeen = false;
   let ordinaryAfterCount = false;
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
     if (countSlotSeen) ordinaryAfterCount = true;
     targets.push(
       kind === 'cardInGraveyard'
@@ -1419,6 +1423,7 @@ export function parseReflexiveAbility(text: string, card: OracleCard): Ability |
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
+            ...(stackKind !== undefined ? { stackKind } : {}),
           },
     );
     return targets.length - 1;
@@ -1476,7 +1481,7 @@ export function parseModalSpellBlock(
   if (maxChoicesIf === null) return null;
 
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -1487,6 +1492,7 @@ export function parseModalSpellBlock(
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
+            ...(stackKind !== undefined ? { stackKind } : {}),
           },
     );
     return targets.length - 1;
@@ -1835,6 +1841,8 @@ function parseEffectSentenceUntraced(
     attachedDies?: boolean;
     /** Every head is one other permanent dying ("Whenever a creature you control dies"). */
     diedTriggerObject?: boolean;
+    /** Every head is a spell being cast: "it" / "that spell" is the spell (CR 603.2). */
+    castSpellTrigger?: boolean;
     /** Every head is this Aura's enchanted player being attacked; the event player attacks. */
     enchantedPlayerAttacked?: boolean;
     thatMany?: Value;
@@ -5130,7 +5138,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // stack (CR 603.3d), which `placePendingTriggers` surfaces as a decision.
   const targets: TargetSpec[] = [];
   if (modalBlock !== null) targets.push(...modalBlock.targets);
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -5141,6 +5149,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
+            ...(stackKind !== undefined ? { stackKind } : {}),
           },
     );
     return targets.length - 1;
@@ -5189,6 +5198,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
             head.leavesTo[0] === 'graveyard')),
     ),
     enchantedPlayerAttacked: heads.every((head) => head.when === 'enchantedPlayerAttacked'),
+    castSpellTrigger: heads.every((head) => head.when === 'castsSpell'),
     diedTriggerObject: heads.every(
       (head) =>
         head.when === 'dies' &&
@@ -5364,6 +5374,59 @@ export function parseEffectSentence(
       args[2],
       args[3],
     );
+  // "Whenever you cast …, copy it[. You may choose new targets for the copy.]" (Double Vision,
+  // Chancellor of Tales): a copy of the spell that was cast, bound to it as the trigger is put on
+  // the stack (CR 707.10c). With no new-targets rider the copy keeps the original's targets.
+  {
+    const castCopy = lower.match(
+      /^copy (?:it|that spell)(, choosing new targets for the copy)?\.?$/,
+    );
+    if (castCopy !== null) {
+      if (args[3]?.castSpellTrigger !== true) return null;
+      return [
+        {
+          op: 'copyCastSpell',
+          ...(castCopy[1] === undefined ? { keepTargets: true as const } : {}),
+        },
+      ];
+    }
+  }
+  // "Copy target activated or triggered ability you control. You may choose new targets for the
+  // copy." (Strionic Resonator, Kirol): one copy, whose targets may change (CR 707.10c).
+  {
+    const abilityCopy = lower.match(
+      /^copy target (activated or triggered|triggered|activated) ability you control, choosing new targets for the copy\.?$/,
+    );
+    if (abilityCopy !== null) {
+      const stackKind =
+        abilityCopy[1] === 'triggered'
+          ? 'triggeredAbility'
+          : abilityCopy[1] === 'activated'
+            ? 'activatedAbility'
+            : 'ability';
+      const target = args[1]('stackObject', undefined, 'you', undefined, stackKind);
+      return [{ op: 'copyTargetAbility', target, count: 1, newTargets: true }];
+    }
+  }
+  // "Copy target instant or sorcery spell [you control]. [You may choose new targets for the
+  // copy.]" (Dual Casting, Drafna): one copy of a spell on the stack (CR 707.10).
+  {
+    const spellCopy = lower.match(
+      /^copy target ([a-z ]+?) spell( you control)?(, choosing new targets for the copy)?\.?$/,
+    );
+    if (spellCopy !== null) {
+      const filter = parseSpellFilter(`${spellCopy[1] as string} spell`, args[2]);
+      if (filter === null || filter === ANY_SPELL) return null;
+      const target = args[1]('spell', filter, spellCopy[2] === undefined ? undefined : 'you');
+      return [
+        {
+          op: 'copyTargetSpell',
+          target,
+          ...(spellCopy[3] === undefined ? {} : { newTargets: true as const }),
+        },
+      ];
+    }
+  }
   // "You may cast target instant card [with mana value N or less] from your graveyard without
   // paying its mana cost[, exiling it if it would be put into your graveyard]" (Torrential
   // Gearhulk, Goblin Dark-Dwellers; the rider is merged in by the interpreter's text pass).

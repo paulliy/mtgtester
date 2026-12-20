@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "card": "Double Down",
+  "supportCards": [
+    {
+      "name": "Scenario Knife",
+      "typeLine": "Kindred Instant — Rogue",
+      "manaCost": "{U}",
+      "oracleText": "Scenario Knife deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Rogue",
+      "typeLine": "Creature — Human Rogue",
+      "manaCost": "{U}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{U}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "double-down-copies-outlaw-spell",
+      "title": "Double Down: an outlaw spell is copied with the same target",
+      "clauses": [1],
+      "instructions": [
+        "With Double Down out, cast Scenario Knife (a Rogue instant: 2 damage to any target) at P2."
+      ],
+      "expectedOutcome": "The copy keeps the original's target: P2 takes 2 + 2 damage (36).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Down", "Island"],
+          "hand": ["Scenario Knife"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Knife/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "double-down-creature-copy-becomes-token",
+      "title": "Double Down: a Rogue creature spell's copy becomes a token",
+      "clauses": [1],
+      "instructions": ["With Double Down out, cast Scenario Rogue."],
+      "expectedOutcome": "P1 has two Scenario Rogues, one of them a token.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Down", "Island"],
+          "hand": ["Scenario Rogue"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rogue/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Rogue", "Scenario Rogue"]
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "double-down-non-outlaw-not-copied",
+      "title": "Double Down: a Bear isn't an outlaw",
+      "clauses": [1],
+      "instructions": ["With Double Down out, cast Scenario Bear."],
+      "expectedOutcome": "Nothing is copied.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Down", "Island"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

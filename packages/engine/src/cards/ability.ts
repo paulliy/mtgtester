@@ -532,8 +532,11 @@ export interface TargetSpec {
    * (Siren Stormtamer). Checked as it is chosen and again on resolution (CR 608.2b).
    */
   stackTargetsYouOrCreatureYouControl?: true;
-  /** Only this kind of stack object: "target triggered ability" (Mister Fantastic). */
-  stackKind?: 'spell' | 'activatedAbility' | 'triggeredAbility';
+  /**
+   * Only this kind of stack object: "target triggered ability" (Mister Fantastic). `ability` is
+   * "target activated or triggered ability" (Strionic Resonator's kin): either, never a spell.
+   */
+  stackKind?: 'spell' | 'activatedAbility' | 'triggeredAbility' | 'ability';
   /**
    * "target creature you control" / "target creature an opponent controls". Omitted for an
    * unrestricted slot. Kept as a field rather than more `TargetKind` literals, which would
@@ -1106,7 +1109,8 @@ export type Effect =
    * spell when the trigger is put on the stack: it becomes a one-copy `replicateCopies`, which
    * copies the spell's last known information if it has left the stack (CR 707.10).
    */
-  | { op: 'copyCastSpell'; optional?: true; oncePerTurn?: true }
+  /** `keepTargets`: "copy that spell" with no "you may choose new targets" (CR 707.10c). */
+  | { op: 'copyCastSpell'; optional?: true; oncePerTurn?: true; keepTargets?: true }
   /**
    * "When you next cast a [filter] spell this turn, [ability]" (Galvanic Iteration): a delayed
    * cast trigger that fires once, for its controller's next matching cast, and lapses at cleanup.
@@ -1149,6 +1153,8 @@ export type Effect =
       optional?: true;
       /** "Do this only once each turn": at most one resolution per source object per turn. */
       oncePerTurn?: true;
+      /** The copies keep the original's targets: no "you may choose new targets" (CR 707.10c). */
+      keepTargets?: true;
       spell: {
         stackObjectId: string;
         oracleId: string;
@@ -3006,9 +3012,10 @@ export type TriggerHead =
       /**
        * Where the spell was cast from, read from its cast record (CR 601.2a): "casts a spell
        * from a graveyard" (River Kelpie) or "from anywhere other than your hand" (Keeper of
-       * Secrets — the command zone, exile and the library all count).
+       * Secrets — the command zone, exile and the library all count). `exile` is "from exile"
+       * (Nalfeshnee); `yourGraveyard` / `yourLibrary` are the caster's own zone (Melek).
        */
-      castFrom?: 'graveyard' | 'notHand' | 'hand';
+      castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
     }
   /**
    * "At the beginning of your/each upkeep|end step" — `player` says whose step counts.

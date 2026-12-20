@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Double Vision",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "double-vision-copies-first-spell",
+      "title": "Double Vision: the first instant each turn is copied, and the copy may pick a new target",
+      "clauses": [1],
+      "instructions": [
+        "With Double Vision out, cast Scenario Bolt (3 damage to any target) at P2. The trigger copies it; aim the copy at P3."
+      ],
+      "expectedOutcome": "The original deals 3 to P2 (37) and the copy deals 3 to P3 (37).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Vision", "Mountain"],
+          "hand": ["Scenario Bolt"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "P3"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "double-vision-second-spell-not-copied",
+      "title": "Double Vision: the second instant that turn is not copied",
+      "clauses": [1],
+      "instructions": ["With Double Vision out, cast Scenario Balm (gain 3 life) twice."],
+      "expectedOutcome": "Only the first Balm is copied: P1 gains 3 + 3 + 3 life (49).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Double Vision", "Plains", "Plains"],
+          "hand": ["Scenario Balm", "Scenario Balm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

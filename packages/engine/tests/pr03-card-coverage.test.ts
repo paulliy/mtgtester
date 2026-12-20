@@ -1436,7 +1436,7 @@ describe('Keeper of Secrets', () => {
   it('cast-origin-primitive-contract — an unknown origin restriction is rejected', () => {
     const issues: AuthoringIssue[] = [];
     validateTriggerHead(
-      { when: 'castsSpell', caster: 'you', castFrom: 'exile' },
+      { when: 'castsSpell', caster: 'you', castFrom: 'sideboard' },
       'trigger',
       issues,
     );

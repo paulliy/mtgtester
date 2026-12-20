@@ -8710,8 +8710,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "claude-opus-main-thread"
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: batch 42: the interpreter now reads copy-a-spell lines"
       }
     },
     {

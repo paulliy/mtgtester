@@ -83,27 +83,9 @@ export function registerPr10RetargetAndCopyOverrides(): void {
   );
 
   // PR10.06, 10.14, 10.12: a copy whose controller may choose new targets (CR 707.10c).
+  // Reverberate and Flare of Duplication: the interpreter reads "Copy target instant or sorcery
+  // spell. You may choose new targets for the copy." (coverage batch 42), so no override remains.
   const instantOrSorcery = anyOf(ofType('Instant'), ofType('Sorcery'));
-  const copyOne = targetSlots({ spell: counterSpellTarget('spell', { filter: instantOrSorcery }) });
-  const copyOneAbility = spell({
-    targets: copyOne.targets,
-    effects: [{ op: 'copyTargetSpell', target: copyOne.slot.spell, newTargets: true }],
-    description: 'Copy target instant or sorcery spell. You may choose new targets for the copy',
-  });
-  replaceCard(
-    'a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca',
-    'Reverberate',
-    ['Copy target instant or sorcery spell. You may choose new targets for the copy.'],
-    { spellAbility: copyOneAbility },
-    'PR10 lets the copy choose new targets instead of keeping the original ones.',
-  );
-  replaceCard(
-    'f586ecb8-310c-4f40-a766-6a7ca46a254d',
-    'Flare of Duplication',
-    ['Copy target instant or sorcery spell. You may choose new targets for the copy.'],
-    { spellAbility: copyOneAbility },
-    'PR10 lets the copy choose new targets; the interpreter reads the sacrifice alternative cost.',
-  );
   const copyMany = targetSlots({
     spells: {
       ...counterSpellTarget('spell', { filter: instantOrSorcery }),

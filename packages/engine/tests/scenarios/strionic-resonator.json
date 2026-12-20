@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Strionic Resonator",
+  "supportCards": [
+    {
+      "name": "Scenario Healer",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{W}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 2 life."
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "strionic-resonator-copies-trigger",
+      "title": "Strionic Resonator: copy your creature's enters trigger",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Healer (when it enters, you gain 2 life). With its trigger on the stack, activate Strionic Resonator targeting that trigger."
+      ],
+      "expectedOutcome": "The trigger and its copy both resolve: P1 gains 4 life (44).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Strionic Resonator", "Plains", "Island", "Island"],
+          "hand": ["Scenario Healer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Healer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Strionic Resonator/",
+          "targets": ["Scenario Healer — When this creature enters, you gain 2 life."]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "event": {
+            "type": "abilityCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "strionic-resonator-spell-not-a-target",
+      "title": "Strionic Resonator: a spell is not a triggered ability",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Balm, then hold priority with only the spell on the stack."],
+      "expectedOutcome": "Strionic Resonator has no legal target, so it can't be activated; P1 gains 3 life (43).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Strionic Resonator", "Plains", "Island", "Island"],
+          "hand": ["Scenario Balm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "abilityCopied",
+            "count": 0
+          }
+        },
+        {
+          "tapped": {
+            "card": "Strionic Resonator",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

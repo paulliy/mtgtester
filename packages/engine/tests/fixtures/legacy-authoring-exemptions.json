@@ -583,7 +583,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit-remaining.ts",
-      "sha256": "75bdb6ae0f6107f21e6fdf01e531319739ee7e06c793092299aec77c124184f8",
+      "sha256": "b4f14753bc8bc6093f6bb199fbfc17b98c4c2235a04537a1ea918f67b8b5cd53",
       "description": "registerQUEEN_MARCHESA_QUEENS_GAMBIT_REMAININGOverrides"
     },
     {

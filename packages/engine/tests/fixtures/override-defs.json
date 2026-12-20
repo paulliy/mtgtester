@@ -20170,47 +20170,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4a7a5ea9-b633-459f-bcd4-40de53afce0e",
-    "name": "Swarm Intelligence",
-    "handledLines": [
-      "Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.",
-          "effects": [
-            {
-              "op": "copyCastSpell",
-              "optional": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4a8e1f8e-3740-4ff3-b7fa-390ea278fb95",
     "name": "Herbal Poultice",
     "handledLines": [
@@ -23285,64 +23244,6 @@
                   }
                 ]
               }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "562c9c68-e5a7-45ab-b098-5b649d165ff5",
-    "name": "Naru Meha, Master Wizard",
-    "handledLines": [
-      "When ~ enters, copy target instant or sorcery spell you control. You may choose new targets for the copy."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Naru Meha enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.",
-          "effects": [
-            {
-              "newTargets": true,
-              "op": "copyTargetSpell",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              },
-              "kind": "spell"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
             },
             "when": "enters"
           }
@@ -37543,54 +37444,6 @@
     }
   },
   {
-    "oracleId": "8eb7c0a5-6190-40de-b473-2d1daa3bbe28",
-    "name": "Dualcaster Mage",
-    "handledLines": [
-      "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
-          "effects": [
-            {
-              "newTargets": true,
-              "op": "copyTargetSpell",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "kind": "spell"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8ec03b88-8d3a-4a32-8b7c-7da59b0c03d0",
     "name": "Colossus Hammer",
     "handledLines": [
@@ -37699,45 +37552,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb",
-    "name": "Twincast",
-    "handledLines": [
-      "Copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
-        "effects": [
-          {
-            "newTargets": true,
-            "op": "copyTargetSpell",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "kind": "spell"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -43126,44 +42940,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca",
-    "name": "Reverberate",
-    "handledLines": [
-      "Copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Copy target instant or sorcery spell. You may choose new targets for the copy",
-        "effects": [
-          {
-            "newTargets": true,
-            "op": "copyTargetSpell",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "kind": "spell"
-          }
-        ]
-      }
-    }
   },
   {
     "oracleId": "a2196bc3-2fe6-49d4-8c79-d6beb3d6c5d8",
@@ -67689,44 +67465,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f586ecb8-310c-4f40-a766-6a7ca46a254d",
-    "name": "Flare of Duplication",
-    "handledLines": [
-      "Copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Copy target instant or sorcery spell. You may choose new targets for the copy",
-        "effects": [
-          {
-            "newTargets": true,
-            "op": "copyTargetSpell",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "kind": "spell"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "f5d32e5f-066b-42cf-8dd1-072a96275313",
     "name": "Harmless Offering",
     "handledLines": [
@@ -88683,54 +88421,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-dualcaster-mage",
-    "name": "Dualcaster Mage",
-    "handledLines": [
-      "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
-          "effects": [
-            {
-              "newTargets": true,
-              "op": "copyTargetSpell",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "kind": "spell"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-duelist-s-heritage",
     "name": "Duelist's Heritage",
     "handledLines": [
@@ -93006,44 +92696,6 @@
         "kind": "spell",
         "targets": [
           {
-            "kind": "spell"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "oracleId": "oracle-flare-of-duplication",
-    "name": "Flare of Duplication",
-    "handledLines": [
-      "Copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Copy target instant or sorcery spell. You may choose new targets for the copy",
-        "effects": [
-          {
-            "newTargets": true,
-            "op": "copyTargetSpell",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
             "kind": "spell"
           }
         ]
@@ -112033,64 +111685,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-naru-meha-master-wizard",
-    "name": "Naru Meha, Master Wizard",
-    "handledLines": [
-      "When ~ enters, copy target instant or sorcery spell you control. You may choose new targets for the copy."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Naru Meha enters, copy target instant or sorcery spell you control. You may choose new targets for the copy.",
-          "effects": [
-            {
-              "newTargets": true,
-              "op": "copyTargetSpell",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              },
-              "kind": "spell"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-nature-s-way",
     "name": "Nature's Way",
     "handledLines": [
@@ -120151,44 +119745,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-reverberate",
-    "name": "Reverberate",
-    "handledLines": [
-      "Copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Copy target instant or sorcery spell. You may choose new targets for the copy",
-        "effects": [
-          {
-            "newTargets": true,
-            "op": "copyTargetSpell",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "kind": "spell"
-          }
-        ]
-      }
-    }
   },
   {
     "oracleId": "oracle-riddlekeeper",
@@ -129471,47 +129027,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-swarm-intelligence",
-    "name": "Swarm Intelligence",
-    "handledLines": [
-      "Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.",
-          "effects": [
-            {
-              "op": "copyCastSpell",
-              "optional": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-swarmyard",
     "name": "Swarmyard",
     "handledLines": [
@@ -135815,45 +135330,6 @@
               "min": 1
             },
             "kind": "anyTarget"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-twincast",
-    "name": "Twincast",
-    "handledLines": [
-      "Copy target instant or sorcery spell. You may choose new targets for the copy."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
-        "effects": [
-          {
-            "newTargets": true,
-            "op": "copyTargetSpell",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "kind": "spell"
           }
         ]
       }

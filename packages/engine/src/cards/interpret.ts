@@ -288,7 +288,7 @@ function parseSpreeSpellBlock(
     .filter(Boolean);
   if (lines.length < 3 || lines[0]?.toLowerCase() !== 'spree') return null;
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -299,6 +299,7 @@ function parseSpreeSpellBlock(
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
+            ...(stackKind !== undefined ? { stackKind } : {}),
           },
     );
     return targets.length - 1;
@@ -680,7 +681,7 @@ function parseTargetThenUntapBlock(
   const match = text.trim().match(/^(.+?)(?:\.\s+| and |, then )untap it\.?$/i);
   if (match === null) return null;
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -691,6 +692,7 @@ function parseTargetThenUntapBlock(
             kind,
             ...(filter === undefined ? {} : { filter }),
             ...(controller === undefined ? {} : { controller }),
+            ...(stackKind === undefined ? {} : { stackKind }),
           },
     );
     return targets.length - 1;
@@ -1477,7 +1479,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   }
 
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -1488,6 +1490,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
+            ...(stackKind !== undefined ? { stackKind } : {}),
           },
     );
     return targets.length - 1;
@@ -1496,9 +1499,15 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // activated (CR 115.1d, 602.2b), after every ordinary slot, or the line fails closed.
   let countSlotSeen = false;
   let ordinaryAfterCount = false;
-  const ordinaryAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+  const ordinaryAlloc: SlotAllocator = (
+    kind,
+    filter,
+    controller,
+    graveyardOwnerScope,
+    stackKind,
+  ) => {
     if (countSlotSeen) ordinaryAfterCount = true;
-    return alloc(kind, filter, controller, graveyardOwnerScope);
+    return alloc(kind, filter, controller, graveyardOwnerScope, stackKind);
   };
   const allocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
     // Per-player slots are expanded only for a triggered ability (CR 603.3d).
@@ -4027,6 +4036,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     .replace(
       /from your graveyard without paying its mana cost\. If that spell would be put into your graveyard, exile it instead/g,
       'from your graveyard without paying its mana cost, exiling it if it would be put into your graveyard',
+    )
+    // "Copy it. You may choose new targets for the copy." (Double Vision, Strionic Resonator): the
+    // second sentence only says the one copy's targets may change (CR 707.10c).
+    .replace(
+      /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?))\. You may choose new targets for the copy(?=\.|$)/g,
+      '$1, choosing new targets for the copy',
     );
 
   // Whole-card block patterns that only mean something read together: a modal spell's mode
@@ -6055,7 +6070,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const lineEffects: Effect[] = [];
       const lineTargets: TargetSpec[] = [];
       const base = spellTargets.length;
-      const lineAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+      const lineAlloc: SlotAllocator = (
+        kind,
+        filter,
+        controller,
+        graveyardOwnerScope,
+        stackKind,
+      ) => {
         lineTargets.push(
           kind === 'cardInGraveyard'
             ? graveyardCardTarget(
@@ -6066,6 +6087,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
                 kind,
                 ...(filter !== undefined ? { filter } : {}),
                 ...(controller !== undefined ? { controller } : {}),
+                ...(stackKind !== undefined ? { stackKind } : {}),
               },
         );
         return base + lineTargets.length - 1;
@@ -6075,9 +6097,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       // one fails the line closed rather than renumber.
       let countSlotSeen = false;
       let ordinaryAfterCount = false;
-      const ordinaryAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+      const ordinaryAlloc: SlotAllocator = (
+        kind,
+        filter,
+        controller,
+        graveyardOwnerScope,
+        stackKind,
+      ) => {
         if (countSlotSeen) ordinaryAfterCount = true;
-        return lineAlloc(kind, filter, controller, graveyardOwnerScope);
+        return lineAlloc(kind, filter, controller, graveyardOwnerScope, stackKind);
       };
       const lineAllocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
         // Per-player slots are expanded only for a triggered ability (CR 603.3d).
