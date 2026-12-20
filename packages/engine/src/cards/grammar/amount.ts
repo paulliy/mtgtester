@@ -63,6 +63,13 @@ function parseDynamicCountValueUntraced(
   // an earlier instruction of the same resolution actually dealt. Validation refuses it without
   // one (`damageDealtThisWay` scope).
   if (text === 'the damage dealt this way') return { kind: 'damageDealtThisWay' };
+  // "equal to the amount of excess damage dealt to that creature this way" (Hell to Pay, Goblin
+  // Negotiation): the excess part of that damage (CR 120.10).
+  if (
+    text === 'the amount of excess damage dealt to that creature this way' ||
+    text === 'the amount of excess damage dealt this way'
+  )
+    return { kind: 'excessDamageDealtThisWay' };
   // "the number of creatures that died this turn" (Spymaster's Vault): the state-level tally of
   // creatures put into a graveyard from the battlefield this turn, whoever controlled them
   // (CR 700.4).

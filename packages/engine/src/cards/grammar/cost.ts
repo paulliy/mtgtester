@@ -63,17 +63,38 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'tapOther', selector: allOf(ofType('Artifact'), YOURS), allowSelf: true });
       continue;
     }
-    const tapOthers = part.match(/^tap (two|three|four) untapped (.+) you control$/);
+    // "Tap five untapped Vampires you control" (Captivating Vampire), "Tap an untapped Gate you
+    // control" (Heap Gate): a tribe or subtype, the source itself included when it is one.
+    const tapTribe = part.match(/^tap an untapped ([a-z]+) you control$/);
+    if (tapTribe !== null && card !== undefined) {
+      const subtype = resolveSubtype(tapTribe[1] as string, card);
+      if (subtype === null) return null;
+      // With {T} in the same cost the source is already tapped, so it can't be the one tapped.
+      costs.push({
+        kind: 'tapOther',
+        selector: allOf(ofSubtype(subtype), YOURS),
+        ...(/\{t\}/.test(costText) ? {} : { allowSelf: true }),
+      });
+      continue;
+    }
+    const tapOthers = part.match(
+      /^tap (two|three|four|five|six|seven|eight|nine|ten) untapped (.+) you control$/,
+    );
     if (tapOthers !== null) {
       const count = parseAmount(tapOthers[1] as string) as number;
       const noun = tapOthers[2] as string;
       const type = noun === 'artifacts' ? 'Artifact' : noun === 'creatures' ? 'Creature' : null;
-      if (type === null) return null;
+      const subtype =
+        type !== null || card === undefined || !/^[a-z]+$/.test(noun)
+          ? null
+          : resolveSubtype(noun, card);
+      if (type === null && subtype === null) return null;
       costs.push({
         kind: 'tapOthers',
-        selector: allOf(ofType(type), YOURS),
+        selector: allOf(type !== null ? ofType(type) : ofSubtype(subtype as string), YOURS),
         count,
-        allowSelf: true,
+        // "{T}, Tap ten untapped Elves you control" (Lathril): the tapped source isn't one of them.
+        ...(type === null && /\{t\}/.test(costText) ? {} : { allowSelf: true }),
       });
       continue;
     }

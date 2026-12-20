@@ -200,6 +200,7 @@ const valueShapes = {
   energyPaid: {},
   dieRolled: {},
   damageDealtThisWay: {},
+  excessDamageDealtThisWay: {},
   destroyedThisWay: {
     controlledByYou: optional(flag),
     nontoken: optional(flag),

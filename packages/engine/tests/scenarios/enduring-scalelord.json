@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Enduring Scalelord",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enduring-scalelord-counter-on-other-creature",
+      "title": "Enduring Scalelord: a counter on another creature grows it too",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Growth (put a +1/+1 counter on target creature) on your Scenario Bear and choose to put a counter on Enduring Scalelord."
+      ],
+      "expectedOutcome": "Scenario Bear gets a +1/+1 counter, and Enduring Scalelord's trigger puts a +1/+1 counter on it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Enduring Scalelord", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Enduring Scalelord",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "enduring-scalelord-counter-on-itself-no-trigger",
+      "title": "Enduring Scalelord: a counter on itself doesn't trigger it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Growth on Enduring Scalelord itself."],
+      "expectedOutcome": "Enduring Scalelord gets just the one counter; its trigger needs another creature.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Enduring Scalelord", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Enduring Scalelord"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Enduring Scalelord",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 0,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

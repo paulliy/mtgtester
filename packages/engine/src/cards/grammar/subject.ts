@@ -927,6 +927,15 @@ function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard
   }
   // "and" joins two plural groups ("Aura and Equipment spells"); a singular "a red and green
   // spell" would instead be one spell with both, so only "or" is read there.
+  // "an instant, sorcery, or Wizard spell" (Rockslide Sorcerer): any one of three single words.
+  const three = noun.match(/^([a-z]+), ([a-z]+),? or ([a-z]+)$/);
+  if (three !== null) {
+    const sides = [three[1], three[2], three[3]].map((word) =>
+      parseSpellFilter(`${word as string} spells`, card),
+    );
+    if (sides.some((side) => side === null || side === ANY_SPELL)) return null;
+    return anyOf(...(sides as Selector[]));
+  }
   const joiner = /\bspells$/.test(phrase) ? '(?:and|or)' : 'or';
   const either =
     noun.match(new RegExp(`^(.+?) spells ${joiner} (.+)$`)) ??

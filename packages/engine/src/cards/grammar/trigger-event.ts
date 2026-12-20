@@ -89,8 +89,9 @@ export const GRAVEYARD_CROSSING_TRIGGER_HEAD_RE =
 export const ORDINAL_CAST_TRIGGER_HEAD_RE =
   /^whenever (you|an opponent) casts? (?:your|their) (first|second|third|fourth|fifth|sixth) (.+?) each turn, (.*)$/;
 
+// The spell phrase may itself hold a comma list: "an instant, sorcery, or Wizard spell".
 export const CAST_TRIGGER_HEAD_RE =
-  /^whenever (you|an opponent|a player) casts?(?: or copy)? (.+?), (.*)$/;
+  /^whenever (you|an opponent|a player) casts?(?: or copy)? (.+?(?:, [a-z]+,? or [a-z]+ spells?)?), (.*)$/;
 
 /**
  * Self-reference in a trigger head. `~` is the substituted card name; the "this <type>" forms
@@ -227,6 +228,14 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const countersPutOnSelf = firstLine.match(
     /^whenever one or more ([+-]\d+\/[+-]\d+|[a-z]+) counters are put on (?:~|this creature), (.*)$/,
   );
+  // "Whenever one or more +1/+1 counters are put on another creature you control" (Enduring
+  // Scalelord): one event per permanent per placement, whoever put them there (CR 122.6).
+  const countersPutOnOther =
+    countersPutOnSelf === null
+      ? firstLine.match(
+          /^whenever one or more ([+-]\d+\/[+-]\d+|[a-z]+) counters are put on (an? .+?|another .+?), (.*)$/,
+        )
+      : null;
   // "Whenever you put a counter on a creature you control" (Mikey & Leo): any kind, placed by
   // you (CR 122.6a: an entering permanent's counters are put on it by its controller).
   const countersPutByYou = firstLine.match(
@@ -242,6 +251,17 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     if (selector === null) return null;
     heads = [{ when: 'countersPut', subject: { kind: 'permanent', selector }, byYou: true }];
     body = countersPutByYou[2] as string;
+  } else if (countersPutOnOther !== null) {
+    const selector = parseTriggerSubject(countersPutOnOther[2] as string, card);
+    if (selector === null) return null;
+    heads = [
+      {
+        when: 'countersPut',
+        subject: { kind: 'permanent', selector },
+        counter: countersPutOnOther[1] as string,
+      },
+    ];
+    body = countersPutOnOther[3] as string;
   } else if (countersPutOnSelf !== null) {
     heads = [
       { when: 'countersPut', subject: SELF_SUBJECT, counter: countersPutOnSelf[1] as string },

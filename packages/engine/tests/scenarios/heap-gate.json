@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Heap Gate",
+  "supportCards": [
+    {
+      "name": "Scenario Gate",
+      "typeLine": "Land — Gate",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heap-gate-taps-another-gate-for-treasure",
+      "title": "Heap Gate: tap it and another Gate to make a Treasure",
+      "clauses": [3],
+      "instructions": [
+        "Activate Heap Gate's last ability: pay {1} from a Plains, tap Heap Gate, and tap Scenario Gate."
+      ],
+      "expectedOutcome": "P1 creates a Treasure; Heap Gate and Scenario Gate are both tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Heap Gate", "Scenario Gate", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Create a Treasure token/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Gate",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Heap Gate",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heap-gate-tapped-gate-cant-pay",
+      "title": "Heap Gate: an already tapped Gate can't pay the cost",
+      "clauses": [3],
+      "instructions": [
+        "Scenario Gate is already tapped, so Heap Gate's Treasure ability can't be activated."
+      ],
+      "expectedOutcome": "The ability isn't offered and no Treasure is made.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Heap Gate",
+            {
+              "card": "Scenario Gate",
+              "tapped": true
+            },
+            "Plains"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -305,6 +305,23 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirm)) await confirm.click();
   }
 
+  /** Cast `name` with `x` at the permanent `target` ([player, card]). */
+  async function castWithXAt(
+    page: Page,
+    name: string,
+    x: number,
+    target: [string, string],
+  ): Promise<void> {
+    await startCast(page, name);
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    const chosen = permanent(page, target[0], target[1]).first();
+    await expect(chosen).toHaveClass(/targetable|actionable/);
+    await chosen.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Cast Slice from the Shadows with `x` on P2's `target`. */
   async function sliceWithX(page: Page, x: number, target: string): Promise<void> {
     await startCast(page, 'Slice from the Shadows');
@@ -3432,6 +3449,69 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         /Scenario Banish[^]*resolves/,
       );
       await passStackUntil(page, inZone(page, 'P1', 'Exile', /Murderous Rider/));
+    },
+    'hell-to-pay-excess-makes-treasures': async (page) => {
+      await castWithXAt(page, 'Hell to Pay', 5, ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await settled(page);
+      const treasures = permanent(page, 'P1', 'Treasure');
+      await expect(treasures.locator('.stack-count-badge')).toHaveText('×3');
+      await expect(treasures.locator('.tap-badge')).toHaveCount(1);
+    },
+    'hell-to-pay-no-excess-no-treasure': async (page) => {
+      await castWithXAt(page, 'Hell to Pay', 2, ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+    },
+    'enduring-scalelord-counter-on-other-creature': async (page) => {
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Scenario Bear']);
+      await decide(page, 'Yes');
+      const scalelord = permanent(page, 'P1', 'Enduring Scalelord');
+      await passStackUntil(page, scalelord.locator('.pt').filter({ hasText: '5/5' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('3/3');
+    },
+    'enduring-scalelord-counter-on-itself-no-trigger': async (page) => {
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Enduring Scalelord']);
+      const scalelord = permanent(page, 'P1', 'Enduring Scalelord');
+      await passStackUntil(page, scalelord.locator('.pt').filter({ hasText: '5/5' }));
+      await settled(page);
+      await expect(scalelord.locator('.pt')).toHaveText('5/5');
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('2/2');
+    },
+    'rockslide-sorcerer-instant-deals-damage': async (page) => {
+      await castTargeting(page, 'Scenario Wings', ['P1', 'Scenario Bear']);
+      const p2 = page.locator('.opponent[data-seat="P2"]');
+      await passUntil(page, p2.and(page.locator('.targetable')));
+      await p2.locator('> header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'rockslide-sorcerer-creature-spell-no-trigger': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'heap-gate-taps-another-gate-for-treasure': async (page) => {
+      await activateOnly(page, 'Heap Gate');
+      const other = permanent(page, 'P1', 'Scenario Gate').first();
+      if (await visibleSoon(other.and(page.locator('.targetable')))) {
+        await other.click();
+        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      }
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+      await expect(tapBadge(page, 'P1', 'Scenario Gate')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Heap Gate')).toHaveCount(1);
+    },
+    'heap-gate-tapped-gate-cant-pay': async (page) => {
+      await settled(page);
+      await expect(
+        page.locator('.pending, .decision-panel').filter({ hasText: /Activate Heap Gate/ }),
+      ).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Heap Gate').first().and(actionable(page))).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
     },
     'sigiled-sword-of-valeron-knight-enters-attacking': async (page) => {
       await equipTo(page, 'Sigiled Sword of Valeron', 'Scenario Bear');

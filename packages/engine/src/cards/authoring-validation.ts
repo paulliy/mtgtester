@@ -519,7 +519,11 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       if (/damage/i.test(String(effect['op'])))
         currentScope = {
           ...currentScope,
-          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'damageDealtThisWay']),
+          scopeFields: new Set([
+            ...(currentScope.scopeFields ?? []),
+            'damageDealtThisWay',
+            'excessDamageDealtThisWay',
+          ]),
         };
       // A mass destroy records what it destroyed, for "for each creature destroyed this way".
       if (effect['op'] === 'destroyEach')

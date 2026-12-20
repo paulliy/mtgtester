@@ -3930,55 +3930,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '16f75a65-d067-4f79-81b9-833c373cf4d2',
-    name: 'Cryptbreaker',
-    handledLines: ['Tap three untapped Zombies you control: You draw a card and lose 1 life.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOthers',
-              selector: {
-                kind: 'subtype',
-                value: 'Zombie',
-              },
-              count: 3,
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'draw',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-              {
-                op: 'loseLife',
-                amount: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description: 'Tap three untapped Zombies you control: You draw a card and lose 1 life.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'efc59c0195b1b6d41b7b5a823593d02bcd235f7d5da900d5c214ae01e8e3e46e',
-    behaviorSha256: '4280a9c497414890fb1c0c5d2aa0105947508d5b5a13af5553553b2cc5ff5e93',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b1f8eb7b-7e01-4bf8-a557-64e16a6052af',
     name: 'Crystal Skull, Isu Spyglass',
     handledLines: [
@@ -12174,56 +12125,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '5d89762cc02ed83e5c73ba539258f94da076caf53bd9d7ca65ba20df41512901',
     behaviorSha256: '79a41d8e7bfaaaa58556bfe7705bc08b6c1ca675f31dd0f20b70694312cc2552',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '0f8b97fe-3e5e-47c2-9a9d-7f77482aa159',
-    name: 'Azami, Lady of Scrolls',
-    handledLines: ['Tap an untapped Wizard you control: Draw a card.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Wizard',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'draw',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description: 'Tap an untapped Wizard you control: Draw a card.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '5be3cad747cc3a8749f994501df79b03b0b5ce16f3cb1acf8c1a17603fe7fbf2',
-    behaviorSha256: '570e87aab0d0e1e7f92de2b34897331cb010a6868bf32fd5188b98754222bd72',
     acceptedBy: 'main-thread',
   },
   {
@@ -32982,63 +32883,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1e575a82-e128-4637-87cd-f075654bc41b',
-    name: 'Devout Chaplain',
-    handledLines: [
-      '{T}, Tap two untapped Humans you control: Exile target artifact or enchantment.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'tapOthers',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Human',
-                  },
-                ],
-              },
-              count: 2,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'artifactOrEnchantment',
-              },
-            ],
-            effects: [
-              {
-                op: 'exile',
-                target: 0,
-              },
-            ],
-            description:
-              '{T}, Tap two untapped Humans you control: Exile target artifact or enchantment.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '41bde4f15a44b1283447c687b0ff43b2838d1074546eae0a52c37fed587674a7',
-    behaviorSha256: 'ff0727b6642742568872ba8a6ea5051f2c2e8818ac36e1c90df5d3fa5a69a99d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1eb4c001-1115-4b99-bbbf-703eb551a381',
     name: 'District Guide',
     handledLines: [
@@ -33184,62 +33028,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: '16ba1c2a293b633e81b0201d207a325e8021aab56e1ba9a9e9b0ef2e3383088c',
     behaviorSha256: 'ba5edf519a849834af8c5c8676a76707302d20c1eef109f01949a421245b0d46',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'cbbca098-0b33-4693-8ea7-a2005b79af3d',
-    name: 'Dwarven Bloodboiler',
-    handledLines: [
-      'Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Dwarf',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'pumpUntilEot',
-                target: 0,
-                power: 2,
-                toughness: 0,
-              },
-            ],
-            description:
-              'Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '372a714d1527bb3692696959d2b39df8511406b8e20bceedca83456304edc20f',
-    behaviorSha256: 'beed5e9f1bce53ccc6f9a74b5c2240977c53aa1a4d198aae0c7766c107ee7144',
     acceptedBy: 'main-thread',
   },
   {
@@ -39990,61 +39778,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd8379d8f-df17-4473-938d-7ac198d17980',
-    name: 'Galecaster Colossus',
-    handledLines: [
-      "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Wizard',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'nonlandPermanent',
-                controller: 'opponent',
-              },
-            ],
-            effects: [
-              {
-                op: 'returnToHand',
-                target: 0,
-              },
-            ],
-            description:
-              "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '37a386ea9ca8fcbdc10e0cd0ec9d4a1635ee2900b086563974f24f636f0ae676',
-    behaviorSha256: 'fe1bf08ab2efb1496cc735b762f65e401b8bd9fb337e652383066b01271002cb',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a80519c4-f778-4b8e-9920-64013e98c95b',
     name: 'Get a Leg Up',
     handledLines: [
@@ -41180,71 +40913,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: 'd49bf9759a142737037d0d597d18b00050926b34b265f898bcb380bc0a54e21d',
     behaviorSha256: '01f84a5d9bdbf409402a346664a8e6b9cc27ffe5b19cebbd272fad8304e87644',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '2d70b4fe-7aaf-4ffd-920c-023b44707e1f',
-    name: 'Patron Wizard',
-    handledLines: [
-      'Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Wizard',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'spell',
-              },
-            ],
-            effects: [
-              {
-                op: 'counterUnlessControllerPays',
-                target: 0,
-                cost: {
-                  generic: 1,
-                  colored: {
-                    W: 0,
-                    U: 0,
-                    B: 0,
-                    R: 0,
-                    G: 0,
-                  },
-                  colorless: 0,
-                },
-              },
-            ],
-            description:
-              'Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'd424f99a78f318e36483ebf5adb4348bbb721622df94be2585d0cee3b1f0bf60',
-    behaviorSha256: '526875df16241f9641fb0b368b5b5a30edacf02de46d3f31cdf7bfcb5580a351',
     acceptedBy: 'main-thread',
   },
   {
@@ -43994,63 +43662,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '39c4357b-6093-486b-8131-041a3f89af75',
-    name: 'Keeper of the Nine Gales',
-    handledLines: [
-      "{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'tapOthers',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Bird',
-                  },
-                ],
-              },
-              count: 2,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'permanent',
-              },
-            ],
-            effects: [
-              {
-                op: 'returnToHand',
-                target: 0,
-              },
-            ],
-            description:
-              "{T}, Tap two untapped Birds you control: Return target permanent to its owner's hand.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '6ded7c690ed2c80ddcb45e90697ab4be93857e7df1371ec771cb19813474b748',
-    behaviorSha256: 'ce7752720a2c6284b69a187acbabefe9a76c8b3e165d093b2064880369d9d2ac',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7e4931f4-f518-4200-aad4-4ac8acf202e5',
     name: 'Knockout Maneuver',
     handledLines: [
@@ -45521,113 +45132,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '5c1ea6d7e123a5ac65c92fc193603ddaa6ad822d07abea8e5e9979344046f265',
     behaviorSha256: '423d1e3c0b5410ce41d86cf72c8690edc5fb833ec02a75b1afc29fd5200ce54e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '020963ef-24c0-48cc-8776-bc257df684bc',
-    name: "April O'Neil, Human Element",
-    handledLines: [
-      'Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'each',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Instant',
-                },
-                {
-                  kind: 'type',
-                  value: 'Sorcery',
-                },
-              ],
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Mutagen',
-                typeLine: 'Artifact — Mutagen',
-                types: ['Artifact'],
-                subtypes: ['Mutagen'],
-                colors: [],
-                power: null,
-                toughness: null,
-                activatedAbilities: [
-                  {
-                    costs: [
-                      {
-                        kind: 'mana',
-                        cost: {
-                          generic: 1,
-                          colored: {
-                            W: 0,
-                            U: 0,
-                            B: 0,
-                            R: 0,
-                            G: 0,
-                          },
-                          colorless: 0,
-                        },
-                      },
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                    timing: 'sorcery',
-                    ability: {
-                      kind: 'activated',
-                      targets: [
-                        {
-                          kind: 'creature',
-                        },
-                      ],
-                      effects: [
-                        {
-                          op: 'putCounters',
-                          target: 0,
-                          counter: '+1/+1',
-                          count: 1,
-                        },
-                      ],
-                      description:
-                        '{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.',
-                    },
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '0497ee46d12d26465f595e9e174bb14dec37bbad9bc799067e2831e796937b40',
-    behaviorSha256: 'af5015090367652e8ccbfe21272038078d40ff6dc2090c6db9e6974b2f1b9eda',
     acceptedBy: 'main-thread',
   },
   {

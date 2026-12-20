@@ -3421,12 +3421,26 @@ async function awaitResolution(page: Page, resolves: string, before: number): Pr
   const resolved = page.getByText(`${resolves} resolves`);
   const empty = page.getByText('empty', { exact: true });
   const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
+  const stack = page.locator('.stack li');
   await expect
     .poll(
       async () => {
         if ((await resolved.count()) > before) return true;
-        if ((await empty.count()) === 0 && (await pass.isEnabled()))
+        if ((await empty.count()) === 0 && (await pass.isEnabled())) {
+          const onStack = await stack.count();
           await pass.click({ timeout: 1_000 }).catch(() => undefined);
+          // Let that pass land before deciding again: passing a second time while the viewer
+          // still shows the resolved item would pass on an empty stack and end the turn.
+          await expect
+            .poll(
+              async () => (await stack.count()) !== onStack || (await resolved.count()) > before,
+              {
+                timeout: 5_000,
+              },
+            )
+            .toBe(true)
+            .catch(() => undefined);
+        }
         return false;
       },
       { timeout: 15_000 },

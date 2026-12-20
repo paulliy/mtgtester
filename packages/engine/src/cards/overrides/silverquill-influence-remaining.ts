@@ -300,9 +300,8 @@ export function registerSILVERQUILL_INFLUENCE_REMAININGOverrides(): void {
   defineCard(
     '7e00b0cd-d212-4604-ba07-da21f4fe00b0',
     'Sram, Senior Edificer',
-    [
-      'unrecognized rules text: "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."',
-    ],
+    // The interpreter reads the three-way spell filter now; the reviewed trigger below stays.
+    [],
     {
       triggers: [
         {

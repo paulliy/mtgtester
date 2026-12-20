@@ -28476,6 +28476,122 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "7dc7d90d-5979-4c4a-9183-392e0e0b878a": {
+      "name": "Hell to Pay",
+      "oracleSha256": "30b9b81081580ba423957d72d894d9005e93adf6f451a1fcd668d3695c1b92ea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.",
+          "implementation": [
+            "interpreter: X damage to target creature, then tapped Treasures counted by excessDamageDealtThisWay: noncombat damage beyond lethal (toughness minus marked damage, 1 with deathtouch; loyalty or defense for a planeswalker or battle; from any damage source), CR 120.4a/120.10"
+          ],
+          "engineTestIds": [
+            "cards/hell-to-pay.test.ts::hell-to-pay-excess-makes-treasures",
+            "cards/hell-to-pay.test.ts::hell-to-pay-no-excess-no-treasure",
+            "batch39.test.ts::hell-to-pay-counts-damage-already-marked",
+            "batch39.test.ts::hell-to-pay-treasures-enter-tapped",
+            "batch39.test.ts::batch39-refusals"
+          ],
+          "viewerScenarioIds": [
+            "hell-to-pay-excess-makes-treasures",
+            "hell-to-pay-no-excess-no-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "270a21c1-4c44-46ef-8c4f-e08484f360e1": {
+      "name": "Enduring Scalelord",
+      "oracleSha256": "beb280e9a872e6a8ae6e5b92a4327bb47807aa1cb89d7de0a5eda913c3932d20",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more +1/+1 counters are put on another creature you control, you may put a +1/+1 counter on this creature.",
+          "implementation": [
+            "interpreter: countersPut trigger with a permanent subject (another creature you control) and counter +1/+1; optional putCountersEach on itself"
+          ],
+          "engineTestIds": [
+            "cards/enduring-scalelord.test.ts::enduring-scalelord-counter-on-other-creature",
+            "cards/enduring-scalelord.test.ts::enduring-scalelord-counter-on-itself-no-trigger",
+            "batch39.test.ts::enduring-scalelord-opponents-creature-no-trigger",
+            "batch39.test.ts::enduring-scalelord-may-decline",
+            "batch39.test.ts::batch39-refusals"
+          ],
+          "viewerScenarioIds": [
+            "enduring-scalelord-counter-on-other-creature",
+            "enduring-scalelord-counter-on-itself-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d8b7b78e-91b2-4ad5-aeb8-6ebdca363e71": {
+      "name": "Rockslide Sorcerer",
+      "oracleSha256": "80c8dfa9489481af8580f1cc2367d3f9147682668a60863f13d5ce57f9bd2fb1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast an instant, sorcery, or Wizard spell, this creature deals 1 damage to any target.",
+          "implementation": [
+            "interpreter: cast trigger with a three-way spell filter (instant, sorcery, or Wizard: anyOf); 1 damage to any target"
+          ],
+          "engineTestIds": [
+            "cards/rockslide-sorcerer.test.ts::rockslide-sorcerer-instant-deals-damage",
+            "cards/rockslide-sorcerer.test.ts::rockslide-sorcerer-creature-spell-no-trigger",
+            "batch39.test.ts::rockslide-sorcerer-sorcery-triggers",
+            "batch39.test.ts::batch39-refusals"
+          ],
+          "viewerScenarioIds": [
+            "rockslide-sorcerer-instant-deals-damage",
+            "rockslide-sorcerer-creature-spell-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35922a30-6b84-44dd-a2f0-306554a1ae90": {
+      "name": "Heap Gate",
+      "oracleSha256": "1cc90c0bf9a4a8ecb13fdbde86bc749c44bd92f55cb7cc7e82dd24024cdca6bf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C} (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Add one mana of any color.",
+          "implementation": ["interpreter: {1}, {T}: add one mana of any color (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}, Tap an untapped Gate you control: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+          "implementation": [
+            "interpreter: tapOther cost with a Gate subtype selector; the source, tapped by {T}, cannot pay it; then a predefined Treasure token"
+          ],
+          "engineTestIds": [
+            "cards/heap-gate.test.ts::heap-gate-taps-another-gate-for-treasure",
+            "cards/heap-gate.test.ts::heap-gate-tapped-gate-cant-pay",
+            "batch39.test.ts::heap-gate-cannot-tap-itself-for-the-gate-cost",
+            "batch39.test.ts::batch39-refusals"
+          ],
+          "viewerScenarioIds": [
+            "heap-gate-taps-another-gate-for-treasure",
+            "heap-gate-tapped-gate-cant-pay"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

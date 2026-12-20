@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Rockslide Sorcerer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wings",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Target creature gains flying until end of turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rockslide-sorcerer-instant-deals-damage",
+      "title": "Rockslide Sorcerer: casting an instant deals 1 damage",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Wings (an instant) on your Scenario Bear, and aim Rockslide Sorcerer's trigger at P2."
+      ],
+      "expectedOutcome": "Rockslide Sorcerer deals 1 damage to P2, who goes to 39 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wings"],
+          "battlefield": ["Rockslide Sorcerer", "Scenario Bear", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wings/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Rockslide Sorcerer/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["flying"],
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockslide-sorcerer-creature-spell-no-trigger",
+      "title": "Rockslide Sorcerer: casting a creature spell doesn't trigger it",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear, a creature spell that isn't a Wizard."],
+      "expectedOutcome": "Nothing triggers; every player stays at 40 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Rockslide Sorcerer", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -87,6 +87,8 @@ export interface ValueScope {
   dieRolled?: number;
   /** Noncombat damage this resolution's source has dealt so far in it ("dealt this way"). */
   damageDealtThisWay?: number;
+  /** The excess part of that damage to creatures and planeswalkers (CR 120.10). */
+  excessDamageDealtThisWay?: number;
   /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
   destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
   stationPower?: number;
@@ -166,6 +168,7 @@ export type TriggerScope = Pick<
   | 'energyPaid'
   | 'dieRolled'
   | 'damageDealtThisWay'
+  | 'excessDamageDealtThisWay'
   | 'lifePaid'
   | 'triggerCount'
   | 'spellManaValue'
@@ -304,6 +307,11 @@ export type Value =
   /** "the damage dealt this way": damage an earlier instruction of this resolution dealt. */
   | { kind: 'damageDealtThisWay' }
   /**
+   * "the amount of excess damage dealt to that creature this way" (Hell to Pay): of the damage
+   * this resolution's source dealt so far, what exceeded lethal damage (CR 120.10).
+   */
+  | { kind: 'excessDamageDealtThisWay' }
+  /**
    * "For each creature destroyed this way" (Fumigate): the permanents a `destroyEach` earlier in
    * this resolution put into a graveyard, optionally only those its controller controlled
    * ("creatures you controlled that were destroyed this way", Kaya's Wrath) or nontoken ones
@@ -420,6 +428,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
+    case 'excessDamageDealtThisWay':
     case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
@@ -560,6 +569,7 @@ export function needsScope(value: Value): boolean {
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
+    case 'excessDamageDealtThisWay':
     case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':
@@ -796,6 +806,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
+    case 'excessDamageDealtThisWay':
     case 'destroyedThisWay':
     case 'energyAvailable':
     case 'stationPower':

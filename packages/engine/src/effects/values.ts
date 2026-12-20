@@ -270,6 +270,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'dieRolled');
     case 'damageDealtThisWay':
       return scopeFact(scope, 'damageDealtThisWay');
+    case 'excessDamageDealtThisWay':
+      return scopeFact(scope, 'excessDamageDealtThisWay');
     case 'destroyedThisWay': {
       const destroyed = scope.destroyedThisWay;
       if (destroyed === undefined)

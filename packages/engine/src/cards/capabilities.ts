@@ -1599,6 +1599,7 @@ const families = {
       energyPaid: true,
       dieRolled: true,
       damageDealtThisWay: true,
+      excessDamageDealtThisWay: true,
       destroyedThisWay: true,
       energyAvailable: true,
       stationPower: true,
