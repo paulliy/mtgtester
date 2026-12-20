@@ -1231,14 +1231,21 @@ export function creatureTypeChoicesFor(
 
 /**
  * Where a permanent leaving the battlefield for `zone` actually goes: an unearthed permanent is
- * exiled instead (CR 702.84a), and one with a finality counter that would go to a graveyard is
- * exiled instead (CR 122.1h). Batch moves read this before queueing "dies" triggers, since a
- * permanent exiled this way never dies (CR 700.4).
+ * exiled instead (CR 702.84a). Batch moves read this before queueing "dies" triggers, since a
+ * permanent exiled this way never dies (CR 700.4). A finality counter (CR 122.1h) is a graveyard
+ * replacement like Rest in Peace's, read in `graveyardDestination` so its controller can choose
+ * between it and a competing one (CR 616.1).
  */
 export function leavesBattlefieldTo(perm: EnginePermanent, zone: Zone): Zone {
   if (perm.unearthed === true && zone !== 'exile') return 'exile';
-  if (zone === 'graveyard' && counterCount(perm.counters, 'finality') > 0) return 'exile';
   return zone;
+}
+
+/** CR 122.1h: a permanent with a finality counter that would go to a graveyard is exiled instead. */
+function finalityApplies(obj: EngineObject): boolean {
+  return (
+    obj.zone === 'battlefield' && counterCount((obj as EnginePermanent).counters, 'finality') > 0
+  );
 }
 
 /** Rest in Peace and its kin: a card that would go to a graveyard is exiled instead. */
@@ -1324,7 +1331,7 @@ function* graveyardDestination(
   zone: Zone,
 ): GameGen<GraveyardReplacement> {
   if (zone !== 'graveyard') return { zone };
-  const exile = graveyardToExileApplies(ctx, obj);
+  const exile = graveyardToExileApplies(ctx, obj) || finalityApplies(obj);
   const shuffle = shufflesInsteadOfGraveyard(ctx, obj);
   if (exile && shuffle) {
     const outcome = yield {
@@ -1363,9 +1370,8 @@ export function* moveObject(
   )
     target = { ...dest, zone: 'exile' };
 
-  // CR 702.84a / 122.1h: an unearthed permanent that would leave the battlefield, or one with a
-  // finality counter headed to a graveyard, is exiled instead. Applied
-  // before the commander replacement below; either order ends in exile, since 903.9b only offers
+  // CR 702.84a: an unearthed permanent that would leave the battlefield is exiled instead.
+  // Applied before the commander replacement below; either order ends in exile, since 903.9b only offers
   // the command zone for a move to hand or library.
   if (
     from === 'battlefield' &&

@@ -99,6 +99,15 @@ const doom = {
   manaCost: '{B}',
   oracleText: 'Destroy target creature.',
 };
+const colossus = {
+  name: 'Scenario Colossus',
+  typeLine: 'Artifact Creature — Golem',
+  manaCost: '{4}',
+  power: '4',
+  toughness: '4',
+  oracleText:
+    "If Scenario Colossus would be put into a graveyard from anywhere, reveal Scenario Colossus and shuffle it into its owner's library instead.",
+};
 const bounce = {
   name: 'Scenario Bounce',
   typeLine: 'Sorcery',
@@ -203,6 +212,54 @@ describe('batch 46', () => {
           ],
         },
         [bear, rise, doom],
+      ),
+    ).toEqual([]);
+  });
+
+  it('finality-counter-competing-replacement — a finality counter and a shuffle-instead replacement let the controller choose (CR 616.1)', () => {
+    expect(
+      play(
+        'Tome of Legends',
+        {
+          seats: {
+            P1: {
+              battlefield: ['Swamp', 'Swamp'],
+              hand: ['Scenario Rise', 'Scenario Doom'],
+              graveyard: ['Scenario Colossus'],
+            },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Scenario Rise/', targets: ['Scenario Colossus'] },
+            { player: 'P1', choose: '/^Cast Scenario Doom/', targets: ['Scenario Colossus'] },
+            { player: 'P1', choose: 'Shuffle Scenario Colossus into your library' },
+          ],
+          expect: [
+            { zone: { player: 'P1', zone: 'library', has: ['Scenario Colossus'] } },
+            { zone: { player: 'P1', zone: 'exile', lacks: ['Scenario Colossus'] } },
+          ],
+        },
+        [colossus, rise, doom],
+      ),
+    ).toEqual([]);
+    expect(
+      play(
+        'Tome of Legends',
+        {
+          seats: {
+            P1: {
+              battlefield: ['Swamp', 'Swamp'],
+              hand: ['Scenario Rise', 'Scenario Doom'],
+              graveyard: ['Scenario Colossus'],
+            },
+          },
+          script: [
+            { player: 'P1', choose: '/^Cast Scenario Rise/', targets: ['Scenario Colossus'] },
+            { player: 'P1', choose: '/^Cast Scenario Doom/', targets: ['Scenario Colossus'] },
+            { player: 'P1', choose: 'Exile Scenario Colossus' },
+          ],
+          expect: [{ zone: { player: 'P1', zone: 'exile', has: ['Scenario Colossus'] } }],
+        },
+        [colossus, rise, doom],
       ),
     ).toEqual([]);
   });
