@@ -19,6 +19,7 @@ import {
   additionalTypedTriggerCopies,
   discardCard,
   expireRegenerationShields,
+  graveyardWatchers,
   playerById,
   untapPermanent,
 } from '../state/objects';
@@ -267,6 +268,7 @@ export function queueStepTriggers(
       for (const ability of triggersOf(ctx, perm)) {
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when) continue;
+        if (ability.functionsInGraveyard === true) continue;
         if (spec.player === 'you' && perm.controllerId !== apId) continue;
         if (spec.player === 'enchanted' && perm.attachedTo !== apId) continue;
         if (spec.player === 'opponent' && perm.controllerId === apId) continue;
@@ -291,6 +293,36 @@ export function queueStepTriggers(
           });
           debug(ctx, 'stack', `${when} trigger queued: ${perm.name}`);
         }
+      }
+    }
+    // Abilities that function in the graveyard (Squee, Goblin Nabob), under the owner's control.
+    for (const card of graveyardWatchers(ctx)) {
+      for (const ability of card.abilities) {
+        const spec = ability.trigger;
+        if (spec === undefined || spec.when !== when) continue;
+        if (spec.player === 'enchanted') continue;
+        if (spec.player === 'you' && card.controllerId !== apId) continue;
+        if (spec.player === 'opponent' && card.controllerId === apId) continue;
+        if (
+          spec.condition !== undefined &&
+          !evaluateCondition(ctx, spec.condition, {
+            cardId: card.cardId,
+            objectId: card.id,
+            controllerId: card.controllerId,
+            eventPlayerId: apId,
+          })
+        )
+          continue;
+        ctx.state.pendingTriggers.push({
+          controllerId: card.controllerId,
+          sourceCardId: card.cardId,
+          sourceObjectId: card.id,
+          sourceOracleId: card.oracleId,
+          sourceName: card.name,
+          ability,
+          scope: { eventPlayerId: apId },
+        });
+        debug(ctx, 'stack', `${when} graveyard trigger queued: ${card.name}`);
       }
     }
   });

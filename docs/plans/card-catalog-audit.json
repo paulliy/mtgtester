@@ -5565,7 +5565,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "uniqueOracleIds": 24,
+      "uniqueOracleIds": 23,
       "reviewedOracleIds": 32,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 18,
+      "uniqueOracleIds": 17,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7159,6 +7159,20 @@
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
       "restoredIn": "coverage-batch26",
       "note": "Registration deleted: the interpreter reads \"if you control your commander, create a … Thopter … token. That token gains haste until end of turn\" as the same IR the override authored (createToken with grantHasteUntilEot); its test in packages/engine/tests/living-energy-engine-batch2.test.ts still passes."
+    },
+    {
+      "oracleId": "f63278e0-3c67-421d-87ce-67725e5e74df",
+      "name": "Spit Flame",
+      "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
+      "restoredIn": "coverage-batch48",
+      "note": "Registration deleted: the interpreter reads \"you may pay {R}. If you do, return this card from your graveyard to your hand\" as the same graveyard-functioning trigger the override authored; its tests in packages/engine/tests/draconic-engine-batch3.test.ts still pass."
+    },
+    {
+      "oracleId": "9ba89c25-5302-414f-a2ec-436b8981999d",
+      "name": "Overwhelming Instinct",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-batch48",
+      "note": "Registration deleted: the interpreter reads \"whenever you attack with three or more creatures\" as one attack-declaration event with a minimum attacker count; its tests in packages/engine/tests/token-triumph-engine-batch1.test.ts still pass."
     }
   ]
 }

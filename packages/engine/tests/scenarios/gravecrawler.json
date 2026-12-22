@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Gravecrawler",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gravecrawler-cast-from-graveyard-with-zombie",
+      "title": "Gravecrawler: cast from the graveyard while you control a Zombie",
+      "clauses": [2],
+      "instructions": ["With Scenario Zombie out, cast Gravecrawler from P1's graveyard for {B}."],
+      "expectedOutcome": "Gravecrawler resolves onto the battlefield and Swamp is tapped for it.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Gravecrawler"],
+          "battlefield": ["Scenario Zombie", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gravecrawler/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gravecrawler"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Gravecrawler"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravecrawler-needs-a-zombie-on-battlefield",
+      "title": "Gravecrawler: only castable once a Zombie is on the battlefield",
+      "clauses": [2],
+      "instructions": [
+        "P1 controls only Scenario Bear. Cast Scenario Zombie from hand; once it resolves, cast Gravecrawler from the graveyard."
+      ],
+      "expectedOutcome": "Both Zombies are on the battlefield.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Gravecrawler"],
+          "hand": ["Scenario Zombie"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zombie/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Gravecrawler/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gravecrawler", "Scenario Zombie"]
+          }
+        }
+      ]
+    }
+  ]
+}

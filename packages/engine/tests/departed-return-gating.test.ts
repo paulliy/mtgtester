@@ -29,16 +29,12 @@ const aura = (oracleText: string) =>
 
 describe('departed-card returns are gated on the trigger head', () => {
   it('"return this card" needs the source leaving or its creature dying', () => {
-    expect(
-      creature(
-        'At the beginning of your upkeep, return this card from your graveyard to the battlefield.',
-      ).modeled,
-    ).toBe(false);
-    expect(
-      creature(
-        'Whenever a land you control enters, return this card from your graveyard to the battlefield.',
-      ).modeled,
-    ).toBe(false);
+    // Any other head is the graveyard card's own ability, watching from there (CR 113.6k).
+    for (const head of ['At the beginning of your upkeep', 'Whenever a land you control enters']) {
+      const def = creature(`${head}, return this card from your graveyard to the battlefield.`);
+      expect(def.modeled, head).toBe(true);
+      expect(def.triggers[0]?.functionsInGraveyard, head).toBe(true);
+    }
     expect(
       creature(
         'When this creature dies, return this card to the battlefield at the beginning of the next end step.',

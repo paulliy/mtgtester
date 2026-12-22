@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Cauldron Familiar",
+  "supportCards": [
+    {
+      "name": "Scenario Loaf",
+      "typeLine": "Artifact — Food",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cauldron-familiar-sacrifice-food-returns",
+      "title": "Cauldron Familiar: sacrifice a Food to return it from the graveyard",
+      "clauses": [1, 2],
+      "instructions": [
+        "With Cauldron Familiar in P1's graveyard, activate it by sacrificing Scenario Loaf (a Food)."
+      ],
+      "expectedOutcome": "Scenario Loaf is in the graveyard, Cauldron Familiar is on the battlefield, and its enters trigger drains each opponent for 1 (P1 at 41, P2 to P4 at 39).",
+      "seats": {
+        "P1": {
+          "graveyard": ["Cauldron Familiar"],
+          "battlefield": ["Scenario Loaf", "Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cauldron Familiar \\(graveyard\\)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Cauldron Familiar", "Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Loaf"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "cauldron-familiar-hand-cast-drains",
+      "title": "Cauldron Familiar: cast normally, its enters trigger drains",
+      "clauses": [1],
+      "instructions": ["Cast Cauldron Familiar with one Swamp."],
+      "expectedOutcome": "Each opponent loses 1 life and P1 gains 1.",
+      "seats": {
+        "P1": {
+          "hand": ["Cauldron Familiar"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cauldron Familiar/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

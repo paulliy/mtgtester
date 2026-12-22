@@ -1358,34 +1358,6 @@
     },
     {
       "rank": 35,
-      "feature": "Put onto battlefield tapped and attacking or attached",
-      "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 37502,
-      "slotShare": 0.00004461,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Winota, Joiner of Forces",
-          "rank": 7482,
-          "decks": 19069,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot put a card onto the battlefield tapped and attacking from a look at the top cards, or grant indestructible to that specific card."
-        },
-        {
-          "name": "Gryff's Boon",
-          "rank": 7665,
-          "decks": 18433,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No op returns this departed Aura from the graveyard attached to a chosen target creature; returnDepartedSourceToBattlefield can only attach to the trigger object."
-        }
-      ]
-    },
-    {
-      "rank": 36,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 3,
@@ -1422,7 +1394,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Incubate",
       "description": "Add an incubate effect creating an Incubator token with X +1/+1 counters and its {2} transform into a 0/0 artifact creature.",
       "cards": 3,
@@ -1458,7 +1430,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1486,7 +1458,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 2,
@@ -1514,7 +1486,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1542,7 +1514,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1578,7 +1550,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 2,
@@ -1602,6 +1574,26 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No Value or Condition counts the number of different powers among creatures you control."
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "feature": "Put onto battlefield tapped and attacking or attached",
+      "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 19069,
+      "slotShare": 0.00002268,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Winota, Joiner of Forces",
+          "rank": 7482,
+          "decks": 19069,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot put a card onto the battlefield tapped and attacking from a look at the top cards, or grant indestructible to that specific card."
         }
       ]
     },
@@ -2056,6 +2048,10 @@
     },
     {
       "name": "Greater Sandwurm",
+      "by": "modeled"
+    },
+    {
+      "name": "Gryff's Boon",
       "by": "modeled"
     },
     {

@@ -348,13 +348,20 @@ const conditionShapes = {
   youAttackedThisTurn: {},
   turnHistoryCount: {
     event: oneOf('entered', 'died'),
+    anyPlayer: optional(flag),
     selector: selector,
     cmp: oneOf('>=', '<=', '=='),
     n: finite,
   },
   turnHistoryHappened: {
-    event: oneOf('permanentLeftBattlefield', 'descended', 'cardLeftGraveyard'),
+    event: oneOf(
+      'permanentLeftBattlefield',
+      'descended',
+      'cardLeftGraveyard',
+      'enchantmentToGraveyard',
+    ),
   },
+  sourceInGraveyard: {},
   not: { of: condition },
 } satisfies Shapes<Condition>;
 
@@ -564,11 +571,12 @@ const effectExpressions = {
   counterAndCreateTokenForController: { count: numberValue },
   sacrifice: {},
   sacrificeOneThen: { selector: selector },
-  discardOneThen: {},
+  discardOneThen: { count: optional(positiveInteger) },
   chooseCreatureTypeThen: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: { selector: selector },
   exileDepartedSourceThen: {},
+  exileSelfFromGraveyardThen: {},
   mayPayManaThenReflexive: {},
   mayPayEnergyThenReflexive: { min: finite, exact: optional(flag) },
   putCountersOnSourceThenReflexive: { counter: text, count: finite },
@@ -836,6 +844,8 @@ const effectExpressions = {
   },
   returnSelfFromGraveyardToBattlefield: {
     tapped: optional(flag),
+    attacking: optional(flag),
+    attachTo: optional(oneOf('triggerObject')),
     counter: optional(text),
     counterCount: optional(positiveInteger),
   },

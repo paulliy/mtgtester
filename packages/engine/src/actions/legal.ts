@@ -14,7 +14,11 @@ import type { RoomDoor } from '../cards/spell-faces';
 import { assertNever } from '../utils/assert-never';
 import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
-import { mayCastCommanderFromCommand, withTemporaryFlashback } from '../casting/permissions';
+import {
+  castsItselfFromGraveyard,
+  mayCastCommanderFromCommand,
+  withTemporaryFlashback,
+} from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
@@ -772,6 +776,11 @@ export function activationCostReductionFor(
   return { generic };
 }
 
+/** A graveyard activation's costs other than mana and exiling the source card itself. */
+export function graveyardOtherCosts(costs: readonly AbilityCost[]): AbilityCost[] {
+  return costs.filter((cost) => cost.kind !== 'mana' && cost.kind !== 'exileSelfFromGraveyard');
+}
+
 /**
  * The mana an activated ability of a card in `controllerId`'s graveyard costs after
  * "activated abilities of cards in your graveyard cost {2} less" (Convergence of Dominion). A
@@ -1192,16 +1201,15 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // (CR 702.143a), never for its mana cost or another alternative cost.
     const foretold =
       fromExile && obj.ownerId === player.id && obj.foretold !== undefined ? obj.foretold : null;
+    const ownGraveyardCast = fromGraveyard && castsItselfFromGraveyard(ctx, obj, def);
     const spellAdditionalCosts = [
       ...(def.spellAdditionalCosts ?? []),
       // The card's own graveyard permission carries its extra cost (Dragon Man).
-      ...(fromGraveyard && def.castFromGraveyard === true
-        ? (def.castFromGraveyardCosts ?? [])
-        : []),
+      ...(ownGraveyardCast ? (def.castFromGraveyardCosts ?? []) : []),
     ];
     if (
       fromGraveyard &&
-      def.castFromGraveyard !== true &&
+      !ownGraveyardCast &&
       !(def.alternativeCasts?.some((alt) => alt.from === 'graveyard') ?? false) &&
       !canPlayFromZone(ctx, player.id, obj, 'graveyard')
     )
@@ -1737,7 +1745,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     }
     // A card's own "you may cast this card from your graveyard" needs no outside permission and
     // spends no budget of one.
-    if ((fromGraveyard && def.castFromGraveyard !== true) || fromLibraryTop) {
+    if ((fromGraveyard && !ownGraveyardCast) || fromLibraryTop) {
       const permission = playFromZonePermission(
         ctx,
         player.id,
@@ -2480,13 +2488,24 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         kind: 'activateAbility',
         sourceOracleId: card.oracleId,
       });
-      // Mana and exiling the card itself are the only costs the graveyard payment path pays;
-      // anything else must not be offered rather than offered for free (fail closed, like the
-      // hand path above).
-      if (activated.costs.some((c) => c.kind !== 'mana' && c.kind !== 'exileSelfFromGraveyard'))
-        continue;
       const manaCost = graveyardActivationCost(ctx, player.id, manaPortionOf(activated.costs));
-      if (
+      // Costs besides mana and exiling the card itself (Cauldron Familiar's "Sacrifice a Food")
+      // are planned jointly with the mana, as a spell's are: a cost that planner can't pay is
+      // not offered rather than offered for free (fail closed, like the hand path above).
+      const otherCosts = graveyardOtherCosts(activated.costs);
+      if (otherCosts.length > 0) {
+        if (
+          planSpellPayment(ctx, player, {
+            mana: manaCost,
+            costs: otherCosts,
+            sourceCardId: card.cardId,
+            sourceOracleId: card.oracleId,
+            sourceIsCommander: card.isCommander,
+            activation: true,
+          }) === null
+        )
+          continue;
+      } else if (
         !canPay(
           manaCost,
           player.manaEntries,

@@ -1389,16 +1389,23 @@ export function parseDiscardIfYouDoBlock(
   opts: Parameters<typeof parseEffectSentence>[3],
 ): Effect[] | null {
   if (RUMMAGE_RE.test(body)) return null;
-  const m = body.match(/^(you may )?discard a card\. if you do, ([^.]+?)\.?$/);
+  const m = body.match(
+    /^(you may )?discard (a card|two cards|three cards)\. if you do, ([^.]+?)\.?$/,
+  );
   if (m === null) return null;
-  const sentence = m[2] as string;
+  const sentence = m[3] as string;
   if (/\b(?:discarded|that card)\b/.test(sentence)) return null;
   const parsed = parseEffectSentence(sentence, alloc, card, opts);
   if (parsed === null) return null;
   const then: Effect[] = [];
   appendSentenceEffects(then, sentence, parsed);
   return [
-    { op: 'discardOneThen', then, ...(m[1] !== undefined ? { optional: true as const } : {}) },
+    {
+      op: 'discardOneThen',
+      then,
+      ...(m[1] !== undefined ? { optional: true as const } : {}),
+      ...(m[2] === 'a card' ? {} : { count: m[2] === 'two cards' ? 2 : 3 }),
+    },
   ];
 }
 
@@ -1850,13 +1857,15 @@ export function parseExileDepartedSelfIfYouDoBlock(
   opts: Parameters<typeof parseEffectSentence>[3],
   heads: readonly TriggerHead[],
 ): Effect[] | null {
-  const m = body.match(/^exile (?:it|~)\. if you do, ([^.]+?)\.?$/);
+  const m = body.match(/^exile (it|~|this card from your graveyard)\. if you do, ([^.]+?)\.?$/);
   if (m === null) return null;
+  // "Whenever you scry, …, you may exile this card from your graveyard" (Council's Deliberation).
+  const fromGraveyard = opts?.sourceInGraveyard === true && m[1]!.startsWith('this card');
   const dies = heads.every(
     (head) => head.when === 'dies' && 'subject' in head && head.subject.kind === 'self',
   );
-  if (!dies) return null;
-  const sentence = m[1] as string;
+  if (!fromGraveyard && (!dies || m[1]!.startsWith('this card'))) return null;
+  const sentence = m[2] as string;
   // "it" after the exile would name the exiled card, which the follow-up can't bind.
   // A library search's own "put it" names the found card, which the search binds.
   const searchesOwnCard = /^search your library for [^,]+, put it /.test(sentence);
@@ -1865,7 +1874,7 @@ export function parseExileDepartedSelfIfYouDoBlock(
   if (parsed === null) return null;
   const then: Effect[] = [];
   appendSentenceEffects(then, sentence, parsed);
-  return [{ op: 'exileDepartedSourceThen', then }];
+  return [{ op: fromGraveyard ? 'exileSelfFromGraveyardThen' : 'exileDepartedSourceThen', then }];
 }
 
 export function parseDepartedSourceToLibraryBlock(
@@ -1985,6 +1994,8 @@ function parseEffectSentenceUntraced(
     attachedDies?: boolean;
     /** Every head is one other permanent dying ("Whenever a creature you control dies"). */
     diedTriggerObject?: boolean;
+    /** The ability functions while its source is in the graveyard (CR 113.6k). */
+    sourceInGraveyard?: boolean;
     /** Every head is a spell being cast: "it" / "that spell" is the spell (CR 603.2). */
     castSpellTrigger?: boolean;
     /** Every head is this Aura's enchanted player being attacked; the event player attacks. */
@@ -4438,6 +4449,22 @@ function parseEffectSentenceUntraced(
   // "When this Aura is put into a graveyard from the battlefield, return it to its owner's hand"
   // (Fallen Ideal): "it" is the card the departed source became (CR 400.7e), looked for only in the
   // graveyard when every head puts it there.
+  if (opts.sourceInGraveyard === true) {
+    // "it" is the card itself while nothing else has been named (Master of Death).
+    const named =
+      opts.triggerObject !== true && opts.lastTarget === undefined
+        ? s.replace(/^return it to /, 'return this card from your graveyard to ')
+        : s;
+    const returned = parseReturnSelfFromGraveyard(named);
+    if (returned !== null) return returned;
+    // "… to the battlefield attached to that creature" (Smoke Shroud) / "…, then attach it to that
+    // creature" (Sword of the Meek): the creature the trigger watched.
+    const attach = named.match(
+      /^(return this card from your graveyard to the battlefield)(?: attached|, then attach it) to that creature$/,
+    );
+    if (attach !== null && opts.triggerObject === true)
+      return [{ op: 'returnSelfFromGraveyardToBattlefield', attachTo: 'triggerObject' }];
+  }
   if (opts.departedSelf === true && s === "return it to its owner's hand")
     return [
       {
@@ -5087,8 +5114,75 @@ function parseEffectSentenceUntraced(
   return null;
 }
 
+/**
+ * "Return this card from your graveyard to your hand" / "… to the battlefield [tapped [and
+ * attacking]] [with two +1/+1 counters on it]", on an ability that functions in the graveyard.
+ */
+export function parseReturnSelfFromGraveyard(text: string): Effect[] | null {
+  const m = text.match(
+    /^return this card from your graveyard to (?:(your hand)|the battlefield( tapped)?( and attacking)?(?: with (\w+) ([+-]\d+\/[+-]\d+|finality) counters? on it)?)$/,
+  );
+  if (m === null) return null;
+  if (m[1] !== undefined) return [{ op: 'returnSelfFromGraveyardToHand' }];
+  if (m[3] !== undefined && m[2] === undefined) return null;
+  const counterCount = m[4] === undefined ? undefined : parseAmount(m[4]);
+  if (counterCount === null) return null;
+  return [
+    {
+      op: 'returnSelfFromGraveyardToBattlefield',
+      ...(m[2] === undefined ? {} : { tapped: true as const }),
+      ...(m[3] === undefined ? {} : { attacking: true as const }),
+      ...(counterCount === undefined ? {} : { counter: m[5] as string, counterCount }),
+    },
+  ];
+}
+
+/** Trigger events a graveyard-functioning ability is scanned for (`graveyardWatchers`). */
+const GRAVEYARD_TRIGGER_EVENTS: ReadonlySet<TriggerHead['when']> = new Set([
+  'enters',
+  'dies',
+  'attacks',
+  'attackDeclared',
+  'castsSpell',
+  'upkeep',
+  'endStep',
+  'precombatMain',
+  'drawsCard',
+  'gainsLife',
+  'losesLife',
+  'scries',
+  'surveils',
+  'commitsCrime',
+  'fullyUnlocksRoom',
+]);
+
+/** Whether the graveyard scans honor everything this head asks (they refuse rather than ignore). */
+function graveyardHeadSupported(head: TriggerHead): boolean {
+  if (!GRAVEYARD_TRIGGER_EVENTS.has(head.when)) return false;
+  if ('subject' in head)
+    return (
+      head.subject.kind === 'permanent' &&
+      Object.keys(head).every((key) => key === 'when' || key === 'subject')
+    );
+  if ('oncePerTurn' in head || 'targetFilter' in head) return false;
+  return !('player' in head && head.player === 'enchanted');
+}
+
 export function parseTriggerLine(line: string, card: OracleCard): Ability[] | null {
   let lower = line.toLowerCase();
+  // An ability that names its own graveyard functions there (CR 113.6k). When its own departure or
+  // its host's is the event ("When enchanted creature dies, return this card from your graveyard
+  // …", Screams from Within) it triggers from the battlefield instead (CR 603.10a).
+  const fromGraveyard =
+    /\b(?:return|exile) this card from your graveyard\b|\bthis (?:card|creature) is in your graveyard\b/.test(
+      lower,
+    ) &&
+    !/^when(?:ever)? (?:~|this [a-z]+|(?:enchanted|equipped) [a-z]+) (?:dies|leaves|is put)\b/.test(
+      lower,
+    );
+  // "Whenever a Dragon you control dies while this card is in your graveyard" (Boneyard Scourge):
+  // where the ability functions, not a condition checked again as it resolves.
+  if (fromGraveyard) lower = lower.replace(' while this card is in your graveyard, ', ', ');
   if (
     lower.replace(/\.$/, '') === REANIMATE_ATTACH_TRIGGER &&
     /^enchant creature card in a graveyard$/im.test(card.oracleText)
@@ -5173,6 +5267,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // (Guild Artisan): the attacked player, against every opponent, checked as it triggers and
     // as it resolves (CR 603.4).
     condition = { kind: 'attackedPlayerHasMostLifeAmongOpponents' };
+    body = iff[2] as string;
+  } else if (iff !== null && /^this (?:card|creature) is in your graveyard$/.test(iff[1]!)) {
+    condition = { kind: 'sourceInGraveyard' };
     body = iff[2] as string;
   } else if (iff !== null && iff[1] === '~ has counters on it') {
     // "if ~ has counters on it" (The Ozolith): any kind of counter on the ability's own source,
@@ -5456,6 +5553,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   const opts = {
     triggerObject: 'subject' in firstHead && firstHead.subject.kind === 'permanent',
     selfSubject: heads.every((head) => 'subject' in head && head.subject.kind === 'self'),
+    ...(fromGraveyard ? { sourceInGraveyard: true } : {}),
     eventPlayer: heads.every((head) => triggerProvidesEventPlayer(head.when)),
     departedSelf: heads.every(
       (head) =>
@@ -5601,6 +5699,11 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   }
   // "Do this only once each turn" limits a yes; only a plain optional trigger asks one.
   if (doOnceEachTurn && optional !== true) return null;
+  if (fromGraveyard) {
+    // The graveyard scans keep no per-turn limit, and offer no modes.
+    if (triggersOncePerTurn || doOnceEachTurn || modalBlock !== null) return null;
+    if (eventCondition !== undefined || !heads.every(graveyardHeadSupported)) return null;
+  }
 
   return heads.map((head) => ({
     kind: 'triggered' as const,
@@ -5615,6 +5718,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ...(modalBlock !== null ? { modes: modalBlock.modes } : {}),
     ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
     ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),
+    ...(fromGraveyard ? { functionsInGraveyard: true as const } : {}),
     description: line,
   }));
 }

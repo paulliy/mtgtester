@@ -55918,7 +55918,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Draw a card",
+        "description": "Whenever you attack with three or more creatures, draw a card.",
         "effects": [
           {
             "count": {
@@ -55929,48 +55929,12 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
-          "aggregate": true,
-          "eventCondition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 3,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "inCombat"
-                }
-              ]
-            }
-          },
-          "subject": {
-            "kind": "permanent",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                }
-              ]
-            }
-          },
-          "when": "attacks"
+          "attacker": "you",
+          "minAttackers": 3,
+          "when": "attackDeclared"
         }
       }
     ],
@@ -59574,7 +59538,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever you cast a spell with cascade, return this card from your graveyard to your hand",
+        "description": "Whenever you cast a spell with cascade, return this card from your graveyard to your hand.",
         "effects": [
           {
             "op": "returnSelfFromGraveyardToHand"
@@ -59582,6 +59546,7 @@
         ],
         "functionsInGraveyard": true,
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "caster": "you",
@@ -88600,7 +88565,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "A Dragon you control enters — you may pay {R}; if you do, return this card from your graveyard to your hand",
+        "description": "Whenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand.",
         "effects": [
           {
             "condition": {
@@ -88628,6 +88593,7 @@
         ],
         "functionsInGraveyard": true,
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -88636,12 +88602,12 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "subtype",
-                  "value": "Dragon"
-                },
-                {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "subtype",
+                  "value": "Dragon"
                 }
               ]
             }

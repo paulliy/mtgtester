@@ -53,11 +53,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "20576ec322029130b83f6d4d760b9d6ad4595334d6bb22926fdb97500d5ec8df",
-      "description": "SPIT_FLAME_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "2ee1763073ca20849851328e088bd2ce3b113a673edfc72ff5924253004c7bb5",
       "description": "CLAN_DEFIANCE_DEF"
     },
@@ -128,7 +123,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "b95e2bb2989725bf7101b6a8ed0ff74fc0f1aa39f41880225b8417b46acc4dca",
+      "sha256": "3c63e565a186259f285e2a1c7a7d633fa691ec264f05976dd9584246b306e31c",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -170,11 +165,6 @@
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "d09ded529e3332201b8f9be2c0a4aea90037af4e5e967472fa9b668655ce3824",
       "description": "Runehorn Hellkite"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "fb0db9638c2ad5f5f23ad211639e98545c89bd218704b0bbc554e295ac8caa25",
-      "description": "Spit Flame"
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",

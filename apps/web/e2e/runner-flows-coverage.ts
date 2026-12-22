@@ -4336,6 +4336,98 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, ainok.locator('.pt').filter({ hasText: '2/2' }));
       await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(1);
     },
+    'squee-goblin-nabob-returns-in-upkeep': async (page) => {
+      await passUntil(page, page.getByRole('button', { name: 'Yes', exact: true }));
+      await decide(page, 'Yes');
+      await passStackUntil(page, hand(page, 'Squee, Goblin Nabob'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Squee, Goblin Nabob')).toHaveCount(0);
+    },
+    'squee-goblin-nabob-battlefield-no-trigger': async (page) => {
+      await castOnly(page, 'Squee, Goblin Nabob');
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Squee, Goblin Nabob')).toHaveCount(1);
+      await expect(hand(page, 'Squee, Goblin Nabob')).toHaveCount(0);
+    },
+    'cauldron-familiar-sacrifice-food-returns': async (page) => {
+      const familiar = graveyardThumb(page, 'Cauldron Familiar');
+      await expect(familiar).toHaveClass(/actionable/, { timeout: 15_000 });
+      await familiar.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(life(page, 'P2')).toContainText('39');
+      await expect(permanent(page, 'P1', 'Cauldron Familiar')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Trinket')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Loaf')).toHaveCount(1);
+    },
+    'cauldron-familiar-hand-cast-drains': async (page) => {
+      await castOnly(page, 'Cauldron Familiar');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(life(page, 'P3')).toContainText('39');
+    },
+    'gravecrawler-cast-from-graveyard-with-zombie': async (page) => {
+      const crawler = graveyardThumb(page, 'Gravecrawler');
+      await expect(crawler).toHaveClass(/actionable/, { timeout: 15_000 });
+      await crawler.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Gravecrawler'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Gravecrawler')).toHaveCount(0);
+    },
+    'gravecrawler-needs-a-zombie-on-battlefield': async (page) => {
+      await settled(page);
+      const crawler = graveyardThumb(page, 'Gravecrawler');
+      await expect(crawler).toHaveCount(1);
+      await expect(crawler.and(actionable(page))).toHaveCount(0);
+      await castOnly(page, 'Scenario Zombie');
+      await passStackUntil(page, crawler.and(actionable(page)));
+      await crawler.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Gravecrawler'));
+      await expect(permanent(page, 'P1', 'Scenario Zombie')).toHaveCount(1);
+    },
+    'phoenix-chick-returns-attacking': async (page) => {
+      await attackWithEach(page, 'Scenario Bear', 3);
+      const pay = page.getByRole('button', { name: /^Pay \{R\}\{R\}/ });
+      await passStackUntil(page, pay);
+      await pay.click();
+      const attackP3 = page
+        .locator('.decision-panel .panel-group')
+        .filter({ hasText: 'P3' })
+        .getByRole('button', { name: 'Attack', exact: true });
+      await passStackUntil(page, attackP3);
+      await attackP3.click();
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P2')).toContainText('34');
+      await expect(permanent(page, 'P1', 'Phoenix Chick').locator('.pt')).toHaveText('2/2');
+    },
+    'phoenix-chick-two-attackers-no-trigger': async (page) => {
+      await attackWithEach(page, 'Scenario Bear', 2);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(page.getByRole('button', { name: /^Pay \{R\}\{R\}/ })).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Phoenix Chick')).toHaveCount(1);
+    },
+    'sword-of-the-meek-returns-attached': async (page) => {
+      await castOnly(page, 'Scenario Squire');
+      await passStackUntil(page, page.getByRole('button', { name: 'Yes', exact: true }));
+      await decide(page, 'Yes');
+      const squire = permanent(page, 'P1', 'Scenario Squire');
+      await passStackUntil(page, squire.locator('.pt').filter({ hasText: '2/3' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Sword of the Meek')).toHaveCount(0);
+    },
+    'sword-of-the-meek-two-two-no-trigger': async (page) => {
+      await cast(page, 'Scenario Bear', /Scenario Bear[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText('2/2');
+      await expect(page.getByRole('button', { name: 'Yes', exact: true })).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Sword of the Meek')).toHaveCount(1);
+    },
+    'm-o-d-o-k-connives-on-your-turn': async (page) => {
+      await activateOnly(page, 'M.O.D.O.K.');
+      const bear = cardChoice(page, 'Scenario Bear', 'Discard');
+      await passStackUntil(page, bear);
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P1')).toContainText('37');
+    },
     'meloku-returns-land-for-illusion': async (page) => {
       await castOnly(page, 'Meloku the Clouded Mirror');
       await passStackUntil(page, permanent(page, 'P1', 'Meloku the Clouded Mirror'));

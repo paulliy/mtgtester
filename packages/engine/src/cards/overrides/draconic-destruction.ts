@@ -3,7 +3,7 @@
  */
 
 import { constant } from '../value';
-import { EXILE_SELF_FROM_GRAVEYARD, mana, manaCost, targetSlots, triggered } from '../templates';
+import { EXILE_SELF_FROM_GRAVEYARD, mana, targetSlots, triggered } from '../templates';
 import { defineCard, unsupportedCard } from './index';
 import { allOf, anyOf, not, ofSubtype, ofType, SELF, withKeyword, YOURS } from '../selector';
 
@@ -89,30 +89,6 @@ const RUNEHORN_HELLKITE_DEF = {
         description:
           'Exile this card from your graveyard — each player discards their hand, then draws seven cards',
       },
-    },
-  ],
-};
-
-const SPIT_FLAME_DEF = {
-  triggers: [
-    {
-      kind: 'triggered' as const,
-      trigger: {
-        when: 'enters' as const,
-        subject: { kind: 'permanent' as const, selector: allOf(ofSubtype('Dragon'), YOURS) },
-      },
-      functionsInGraveyard: true as const,
-      targets: [],
-      effects: [
-        {
-          op: 'conditionalEffect' as const,
-          condition: { kind: 'mayPayMana' as const, cost: manaCost('{R}') },
-          then: [{ op: 'returnSelfFromGraveyardToHand' as const }],
-          else: [],
-        },
-      ],
-      description:
-        'A Dragon you control enters — you may pay {R}; if you do, return this card from your graveyard to your hand',
     },
   ],
 };
@@ -643,15 +619,6 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
   );
 
   // Scourge of Valkas: restored in coverage PR06 (no override remains).
-
-  defineCard(
-    'f63278e0-3c67-421d-87ce-67725e5e74df',
-    'Spit Flame',
-    [
-      'Whenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand.',
-    ],
-    SPIT_FLAME_DEF,
-  );
 
   defineCard(
     '6e64f1e0-ddd6-4ee7-8797-086e234b02e8',

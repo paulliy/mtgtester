@@ -1,6 +1,6 @@
 import { CAT_BEAST_2_2_WHITE, SAPROLING_1_1_GREEN, SOLDIER_1_1_LIFELINK } from '../tokens';
 import { defineCard } from './index';
-import { TAP, mana, manaCost, spell, triggered } from '../templates';
+import { TAP, mana, manaCost, spell } from '../templates';
 import { constant } from '../value';
 import {
   HAS_ANY_COUNTER,
@@ -9,7 +9,6 @@ import {
   ofType,
   allOf,
   anyOf,
-  IN_COMBAT,
   toughnessAtLeast,
 } from '../selector';
 
@@ -124,36 +123,6 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
         kind: 'mayRevealCardFromHand',
         subtypes: ['Forest', 'Plains'],
       },
-    },
-  );
-  // Overwhelming Instinct
-  defineCard(
-    '9ba89c25-5302-414f-a2ec-436b8981999d',
-    'Overwhelming Instinct',
-    ['Whenever you attack with three or more creatures, draw a card.'],
-    {
-      triggers: [
-        triggered(
-          {
-            when: 'attacks',
-            subject: { kind: 'permanent', selector: allOf(ofType('Creature'), YOURS) },
-            aggregate: true,
-          },
-          {
-            // Not an intervening-if: the attack count qualifies the event only, so removing an
-            // attacker before resolution keeps the draw.
-            eventCondition: {
-              kind: 'countPermanents',
-              selector: allOf(ofType('Creature'), YOURS, IN_COMBAT),
-              scope: 'you',
-              cmp: '>=',
-              n: 3,
-            },
-            effects: [{ op: 'draw', count: constant(1) }],
-            description: 'Draw a card',
-          },
-        ),
-      ],
     },
   );
   // Commander's Insignia

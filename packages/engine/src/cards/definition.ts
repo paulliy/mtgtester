@@ -223,6 +223,12 @@ export interface CardDefinition {
    */
   castFromGraveyard?: true;
   /**
+   * "… as long as you control a Zombie" (Gravecrawler) / "… if you gained life this turn"
+   * (Oathsworn Vampire): the `castFromGraveyard` permission exists only while this holds, read as
+   * its owner begins to cast it (CR 601.3).
+   */
+  castFromGraveyardCondition?: Condition;
+  /**
    * Costs added when the card is cast from the graveyard under its own `castFromGraveyard`
    * permission ("by discarding a card in addition to paying its other costs" — Dragon Man).
    */
