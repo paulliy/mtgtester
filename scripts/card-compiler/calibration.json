@@ -2082,7 +2082,7 @@
       "id": "elvish-reclaimer~const-n-n",
       "name": "Elvish Reclaimer",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].condition.right: const 3 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].condition.right: const 3 + 1",
       "def": {
         "staticEffects": [
           {
@@ -2109,7 +2109,7 @@
               "cmp": ">=",
               "right": {
                 "kind": "const",
-                "n": 2
+                "n": 4
               }
             }
           }
@@ -2268,7 +2268,7 @@
       "id": "ominous-seas~const-n-n",
       "name": "Ominous Seas",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 - 1",
       "def": {
         "activatedAbilities": [
           {
@@ -2297,7 +2297,7 @@
                   },
                   "count": {
                     "kind": "const",
-                    "n": 2
+                    "n": 0
                   }
                 }
               ],
