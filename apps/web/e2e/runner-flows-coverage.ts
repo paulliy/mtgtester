@@ -5446,5 +5446,109 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
       await expect(tapBadge(page, 'P1', 'Scenario Grove')).toHaveCount(1);
     },
+    'bloodletter-doubles-combat-damage-loss': async (page) => {
+      await castOnly(page, 'Scenario Bond');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await attack(page, [['Bloodletter of Aclazotz', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(life(page, 'P1').filter({ hasText: '38' })).toHaveCount(1);
+    },
+    'bloodletter-only-on-its-controllers-turn': async (page) => {
+      await castOnly(page, 'Scenario Bond');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+    },
+    'bruvac-doubles-an-opponents-mill': async (page) => {
+      await castAtSeat(page, 'Scenario Grind', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Forest'));
+      await expect(seatZone(page, 'P2', 'Graveyard').getByRole('img')).toHaveCount(4);
+    },
+    'bruvac-leaves-your-own-mill-alone': async (page) => {
+      await startCast(page, 'Scenario Grind');
+      await page.locator('.human-zone > header').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Swamp'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Mountain')).toHaveCount(0);
+    },
+    'feline-sovereign-dogs-cannot-block': async (page) => {
+      await expect(powerToughness(page, 'P1', 'Scenario Cat', '3/3')).toHaveCount(1);
+      await attack(page, [['Scenario Cat', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await chooseUpTo(page, ['Scenario Relic'], false);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Relic'));
+    },
+    'brass-squire-attaches-equipment': async (page) => {
+      const squire = permanent(page, 'P1', 'Brass Squire').first();
+      await passUntil(page, squire.and(actionable(page)));
+      await squire.click();
+      await permanent(page, 'P1', 'Scenario Strap').first().click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Bear', 'vigilance'));
+      await expect(tapBadge(page, 'P1', 'Brass Squire')).toHaveCount(1);
+    },
+    'viridian-joiner-taps-for-its-power': async (page) => {
+      await expect(powerToughness(page, 'P1', 'Viridian Joiner', '2/2')).toHaveCount(1);
+      await castOnly(page, 'Scenario Twin');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Twin'));
+      await expect(tapBadge(page, 'P1', 'Viridian Joiner')).toHaveCount(1);
+    },
+    'urzas-mine-complete-set-makes-seven': async (page) => {
+      await castOnly(page, 'Scenario Engine');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Engine'));
+    },
+    'urzas-mine-alone-makes-one': async (page) => {
+      await castOnly(page, 'Scenario Cog');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cog'));
+      await expect(tapBadge(page, 'P1', "Urza's Mine")).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', "Urza's Tower")).toHaveCount(1);
+    },
+    'river-of-tears-black-after-a-land-drop': async (page) => {
+      await playLand(page, 'River of Tears');
+      await castOnly(page, 'Scenario Shade');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Shade'));
+      await expect(tapBadge(page, 'P1', 'River of Tears')).toHaveCount(1);
+    },
+    'river-of-tears-blue-before-a-land-drop': async (page) => {
+      await castAtSeat(page, 'Scenario Grind', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Swamp'));
+      await expect(tapBadge(page, 'P1', 'River of Tears')).toHaveCount(1);
+    },
+    'kher-keep-makes-a-named-kobold': async (page) => {
+      await activateOnly(page, 'Kher Keep');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Kobolds of Kher Keep', '0/1'));
+    },
+    'shalai-protects-others-and-grows-all': async (page) => {
+      await activateOnly(page, 'Shalai, Voice of Plenty');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Shalai, Voice of Plenty', '4/5'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '3/3')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'hexproof')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Shalai, Voice of Plenty', 'hexproof')).toHaveCount(0);
+    },
+    'harbinger-of-the-seas-turns-a-land-into-an-island': async (page) => {
+      await castOnly(page, 'Harbinger of the Seas');
+      await passStackUntil(page, permanent(page, 'P1', 'Harbinger of the Seas'));
+      await castAtSeat(page, 'Scenario Grind', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Swamp'));
+      await expect(tapBadge(page, 'P1', 'Scenario Grove')).toHaveCount(1);
+    },
+    'yavimaya-hollow-regenerates-a-creature': async (page) => {
+      await activateAtPermanent(page, 'Yavimaya Hollow', /Regenerate/, ['P1', 'Scenario Bear']);
+      await castAt(page, 'Scenario Bolt', ['P1', 'Scenario Bear'], /Scenario Bolt[^]*resolves/);
+      await passStackUntil(page, tapBadge(page, 'P1', 'Scenario Bear'));
+    },
+    'pendelhaven-pumps-a-one-one': async (page) => {
+      await activateAtPermanent(page, 'Pendelhaven', /gets/, ['P1', 'Scenario Squire']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Squire', '2/3'));
+    },
+    'liquimetal-coating-makes-an-artifact': async (page) => {
+      await activateAtPermanent(page, 'Liquimetal Coating', /becomes/, ['P2', 'Scenario Bear']);
+      await castAt(
+        page,
+        'Scenario Shatter',
+        ['P2', 'Scenario Bear'],
+        /Scenario Shatter[^]*resolves/,
+      );
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+    },
   };
 }
