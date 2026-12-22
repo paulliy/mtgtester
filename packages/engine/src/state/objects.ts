@@ -1122,9 +1122,14 @@ export function restoreCopyBeneath(ctx: GameContext, perm: EnginePermanent): voi
 
 /** The copied values with the exceptions that rewrite abilities or size folded in (CR 707.9b). */
 function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardDefinition {
+  // An exception that gives a size leaves out the ability that defines it (CR 707.9d).
+  const setsSize = opts.power !== undefined || opts.toughness !== undefined;
+  const copiedStatics = setsSize
+    ? base.staticEffects.filter(({ op }) => !(op.layer === 7 && op.sublayer === 'a'))
+    : base.staticEffects;
   return {
     ...base,
-    staticEffects: [...base.staticEffects, ...(opts.addStaticEffects ?? [])],
+    staticEffects: [...copiedStatics, ...(opts.addStaticEffects ?? [])],
     activatedAbilities: [...base.activatedAbilities, ...(opts.addActivatedAbilities ?? [])],
     manaAbilities: [...base.manaAbilities, ...(opts.addManaAbilities ?? [])],
     ...(opts.cantBeBlocked === true ? { cantBeBlocked: true } : {}),
