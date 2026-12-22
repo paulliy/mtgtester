@@ -24,8 +24,8 @@ import { computeTargetOptions } from '../actions/legal';
 import { BESTOW_ENCHANT } from '../cards/spell-faces';
 import type {
   Ability,
+  CopyExceptions,
   Effect,
-  KeywordAbility,
   ObjectTriggerWhen,
   StackAbilitySnapshot,
   TokenSpec,
@@ -34,13 +34,13 @@ import type {
 import { captureObjectFacts, eventObjectScope } from '../cards/source-identity';
 import type { ObjectFacts } from '../cards/source-identity';
 import { evaluateCondition, resolveCondition } from '../cards/condition';
-import type { BackFace, CardDefinition, StaticEffect } from '../cards/definition';
+import type { BackFace, CardDefinition } from '../cards/definition';
 import type { DoubledTriggerEvent, RuleStatic } from '../cards/rule-statics';
 import { assertValidModeledDefinition } from '../cards/authoring-validation';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
-import { selectMatches } from '../cards/selector';
+import { allOf, manaValueAtMost, selectMatches } from '../cards/selector';
 import type { TriggerScope } from '../cards/value';
-import { evaluateValue } from '../cards/value';
+import { evaluateValue, type Value } from '../cards/value';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { plainOption } from '../present';
@@ -76,6 +76,7 @@ import type {
   CardId,
   ControlChange,
   ControlChangeDuration,
+  CopyLayer,
   EngineCardObject,
   EngineObject,
   EnginePermanent,
@@ -1078,28 +1079,58 @@ export function transformPermanent(ctx: GameContext, perm: EnginePermanent): boo
   queueTriggersForObject(ctx, 'transformsInto', perm);
   return true;
 }
-export interface ApplyCopyOptions {
+/** A copy effect's exceptions (CR 707.9), as its IR states them. */
+type CopyExceptionOptions = {
+  [K in keyof Omit<CopyExceptions, 'hasThisAbility'>]?: CopyExceptions[K] | undefined;
+};
+
+export interface ApplyCopyOptions extends CopyExceptionOptions {
   /** Reverted at cleanup instead of persisting (Living Energy's temporary clone). */
   untilEot?: boolean | undefined;
-  /** "…except it's also an artifact" (Phyrexian Metamorph)-style additions. */
-  addTypes?: string[] | undefined;
-  /** Keywords the copy has that the copied object doesn't (Dack's Duplicate's "and has haste"). */
-  addKeywords?: KeywordAbility[] | undefined;
-  /** Triggered abilities the copy has that the copied object doesn't, for mechanics with no
-   * generic keyword representation (Dack's Duplicate's "and has dethrone"). */
-  addTriggers?: Ability[] | undefined;
-  /** Supertypes stripped from the copy ("except it isn't legendary" — Spark Double). */
-  removeSupertypes?: string[] | undefined;
-  /** Static abilities folded into the copiable values (CR 707.9b — Mocking Doppelganger). */
-  addStaticEffects?: StaticEffect[] | undefined;
-  /** Supertypes the copy has that the copied object doesn't ("it's legendary in addition to
-   * its other types" — Sarkhan, Soul Aflame). */
-  addSupertypes?: string[] | undefined;
-  /** Subtypes the copy has that the copied object doesn't (Glasspool Mimic). */
-  addSubtypes?: string[] | undefined;
-  /** Name kept instead of the copied object's ("except its name is Sarkhan, Soul Aflame" —
-   * Sarkhan, Soul Aflame). */
-  nameOverride?: string | undefined;
+}
+
+const COPY_LAYER_FIELDS = [
+  'oracleId',
+  'name',
+  'typeLine',
+  'oracleText',
+  'manaCost',
+  'power',
+  'toughness',
+  'cantBlock',
+  'cantBeBlocked',
+  'copyImageFace',
+  'copyAddTypes',
+  'copyAddSubtypes',
+  'copyAddKeywords',
+  'copyAddTriggers',
+  'copyRemoveSupertypes',
+  'copyAddSupertypes',
+  'copyNameOverride',
+] as const satisfies readonly (keyof CopyLayer)[];
+
+/** Put back the lasting copy effect a now ended until-end-of-turn copy was applied over. */
+export function restoreCopyBeneath(ctx: GameContext, perm: EnginePermanent): void {
+  const beneath = perm.copyBeneath;
+  if (beneath === undefined) return;
+  for (const field of COPY_LAYER_FIELDS) if (beneath[field] === undefined) delete perm[field];
+  Object.assign(perm, beneath);
+  perm.timestamp = ctx.state.nextTimestamp++;
+  perm.copyUntilEot = false;
+  delete perm.copyBeneath;
+}
+
+/** The copied values with the exceptions that rewrite abilities or size folded in (CR 707.9b). */
+function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardDefinition {
+  return {
+    ...base,
+    staticEffects: [...base.staticEffects, ...(opts.addStaticEffects ?? [])],
+    activatedAbilities: [...base.activatedAbilities, ...(opts.addActivatedAbilities ?? [])],
+    manaAbilities: [...base.manaAbilities, ...(opts.addManaAbilities ?? [])],
+    ...(opts.cantBeBlocked === true ? { cantBeBlocked: true } : {}),
+    ...(opts.power === undefined ? {} : { power: opts.power }),
+    ...(opts.toughness === undefined ? {} : { toughness: opts.toughness }),
+  };
 }
 
 /**
@@ -1113,12 +1144,15 @@ export function applyCopy(
   target: EnginePermanent,
   opts: ApplyCopyOptions = {},
 ): void {
-  const base = copiableDefinition(ctx, target);
-  const copied =
-    opts.addStaticEffects === undefined || opts.addStaticEffects.length === 0
-      ? base
-      : { ...base, staticEffects: [...base.staticEffects, ...opts.addStaticEffects] };
+  const copied = withCopyExceptions(copiableDefinition(ctx, target), opts);
   const imageFace = copyImageFace(ctx, target);
+  if (opts.untilEot !== true) delete perm.copyBeneath;
+  else if (perm.copyOriginal !== undefined && perm.copyUntilEot !== true)
+    perm.copyBeneath = Object.fromEntries(
+      COPY_LAYER_FIELDS.flatMap((field) =>
+        perm[field] === undefined ? [] : [[field, perm[field]]],
+      ),
+    ) as CopyLayer;
   perm.copyOriginal ??= {
     oracleId: perm.oracleId,
     name: perm.name,
@@ -1174,6 +1208,47 @@ export function applyCopyOfCard(
     transformed: false,
   } as unknown as EnginePermanent;
   applyCopy(ctx, perm, printed, opts);
+}
+
+/**
+ * The counters a permanent entering as a copy enters with: the copied object's own (CR 707.5,
+ * 614.1c), with no value for an X in its cost (CR 107.3f), and the copy effect's exceptions, whose
+ * X is the one announced for the entering spell (Altered Ego).
+ */
+function* putCopiedEntryCounters(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  def: CardDefinition,
+  losesAbilities: boolean,
+  additional: Record<string, number | Value>,
+  announcedX: number,
+): GameGen<void> {
+  const totals = new Map<string, number>();
+  const add = (counter: string, count: number) => {
+    if (count > 0) totals.set(counter, (totals.get(counter) ?? 0) + count);
+  };
+  const scope = { controllerId: perm.controllerId, sourceCardId: perm.cardId };
+  const amountOf = (value: number | Value, x: number): number =>
+    typeof value === 'number' ? value : evaluateValueIn(ctx, value, { ...scope, x });
+  if (def.types.includes('Planeswalker')) add('loyalty', def.loyalty ?? 0);
+  if (def.types.includes('Battle')) add('defense', def.defense ?? 0);
+  if (def.subtypes.includes('Saga')) add('lore', 1);
+  if (!losesAbilities)
+    for (const [counter, value] of Object.entries(def.entersWithCounters ?? {}))
+      add(counter, amountOf(value, 0));
+  for (const [counter, value] of Object.entries(additional))
+    add(counter, amountOf(value, announcedX));
+  for (const [counter, amount] of totals) {
+    const count = yield* chooseCounterReplacementOrder(
+      ctx,
+      perm.controllerId,
+      perm.name,
+      counter,
+      amount,
+      counterReplacementsFor(ctx, perm, counter),
+    );
+    setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
+  }
 }
 
 /**
@@ -1605,39 +1680,75 @@ export function* moveObject(
       });
     }
 
-    yield* chooseAsItEnters(ctx, perm, controllerId, target.faceDown === true ? undefined : def);
-
     // "You may have this enter the battlefield as a copy of …" (CR 707.2, as-enters
     // replacement — Dack's Duplicate, Spark Double, Sculpting Steel). Resolved after the
     // permanent exists (so it can be excluded from its own candidate list) but before
     // `queueTriggersForObject(ctx, 'enters', …)` below, so ETB triggers reflect the copied
-    // identity rather than the entering card's own.
+    // identity rather than the entering card's own, and before its other as-enters replacements
+    // and choices, which are the copied object's (CR 707.5).
+    let entryDef = def;
     if (!target.faceDown && def.entersAsCopy !== undefined) {
       const config = def.entersAsCopy;
-      // A permanent entering in the same simultaneous event is not there to copy (CR 614.12).
-      const candidates = selectPermanents(ctx, config.selector, {
-        cardId: perm.cardId,
-        controllerId,
-      }).filter((p) => p.cardId !== perm.cardId && ctx.enteringTogether?.has(p.cardId) !== true);
+      const view = { cardId: perm.cardId, controllerId };
+      const eligible =
+        config.maxManaValueSpent === true
+          ? allOf(config.selector, manaValueAtMost((obj as EngineCardObject).manaSpentToCast ?? 0))
+          : config.selector;
+      const candidates: EngineCardObject[] =
+        config.from === 'graveyards'
+          ? ctx.state.players.flatMap((player) =>
+              player.graveyard.filter(
+                (card) =>
+                  // A card put into the graveyard by the same event is not there to copy.
+                  card.id !== obj.id &&
+                  selectMatches(
+                    cardZoneCandidate(
+                      ctx,
+                      card,
+                      player.id,
+                      getDefByOracleId(ctx, card.oracleId, card.name),
+                    ),
+                    eligible,
+                    view,
+                  ),
+              ),
+            )
+          : // A permanent entering in the same simultaneous event is not there to copy (CR 614.12).
+            selectPermanents(ctx, eligible, view).filter(
+              (p) => p.cardId !== perm.cardId && ctx.enteringTogether?.has(p.cardId) !== true,
+            );
       const originalName = perm.name;
       const copyTarget = yield* chooseCard(ctx, {
         player: controllerId,
-        prompt: `${originalName}: you may have it enter as a copy of another permanent`,
+        prompt: `${originalName}: you may have it enter as a copy of ${config.from === 'graveyards' ? 'a card in a graveyard' : 'another permanent'}`,
         cards: candidates,
         type: 'entersAsCopy',
         verb: 'Copy',
         decline: { type: 'decline', description: 'Enter normally', verb: 'Decline' },
       });
       if (copyTarget !== null) {
-        const copyTargetPerm = copyTarget as EnginePermanent;
-        applyCopy(ctx, perm, copyTargetPerm, {
-          addTypes: config.addTypes,
-          addSubtypes: config.addSubtypes,
-          addKeywords: config.addKeywords,
-          addTriggers: config.addTriggers,
-          removeSupertypes: config.removeSupertypes,
-          addStaticEffects: config.addStaticEffects,
-        });
+        if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
+        else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
+        entryDef = copiableDefinition(ctx, perm);
+        const losesAbilities = computeCharacteristics(ctx, perm).loseAbilities === true;
+        // The copy enters as the copied object would (CR 707.5): tapped, and with its counters.
+        if (config.tapped === true) perm.tapped = true;
+        else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true;
+        else if (!losesAbilities && entryDef.entersTappedUnless !== undefined)
+          perm.tapped = !(yield* resolveCondition(
+            ctx,
+            entryDef.entersTappedUnless,
+            { cardId: obj.cardId, controllerId },
+            perm.name,
+          ));
+        yield* putCopiedEntryCounters(
+          ctx,
+          perm,
+          entryDef,
+          losesAbilities,
+          config.entersWithCounters ?? {},
+          (obj as EngineCardObject).announcedX ?? 0,
+        );
         if (config.addCounterByType !== undefined) {
           const copiedTypes = computeCharacteristics(ctx, perm).types;
           const counter = copiedTypes.includes('Planeswalker')
@@ -1655,17 +1766,17 @@ export function* moveObject(
         }
         emit(ctx, 'becomeCopy', {
           source: originalName,
-          target: copyTargetPerm.name,
-          untilEot: false,
+          target: copyTarget.name,
+          untilEot: config.untilEot === true,
         });
         // The copied characteristics bring their own entry replacement (CR 707.5, 614.12):
         // entering as a copy of Mox Diamond, it must discard a land card or go to its owner's
         // graveyard instead, never having entered (no enters trigger has been queued yet).
-        const copiedCost = copiableDefinition(ctx, copyTargetPerm).entersUnlessDiscard;
+        const copiedCost = entryDef.entersUnlessDiscard;
         if (
           copiedCost !== undefined &&
           def.entersUnlessDiscard === undefined &&
-          computeCharacteristics(ctx, perm).loseAbilities !== true &&
+          !losesAbilities &&
           !(yield* paysEntersUnlessDiscard(ctx, obj, controllerId, copiedCost))
         ) {
           ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(perm), 1);
@@ -1685,6 +1796,15 @@ export function* moveObject(
         }
       }
     }
+
+    // It may have gone to a graveyard instead of entering (a copy of Mox Diamond).
+    if (ctx.state.battlefield.includes(perm))
+      yield* chooseAsItEnters(
+        ctx,
+        perm,
+        controllerId,
+        target.faceDown === true ? undefined : entryDef,
+      );
   } else {
     next = reincarnate(ctx, obj, target.zone);
     const owner = playerById(ctx, obj.ownerId);
@@ -3504,6 +3624,7 @@ function queueCardZoneTriggers(
           controllerId: source.controllerId,
           // "Of the chosen type" (Kindred Discovery, Vanquisher's Banner): the watcher's own choice.
           ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
+          sourceName: source.name,
           attachedToCardId:
             source.attachedTo === null
               ? null
@@ -3655,6 +3776,7 @@ function queueObjectEventTriggers(
         controllerId: source.controllerId,
         // "Of the chosen type" (Kindred Discovery, Vanquisher's Banner): the watcher's own choice.
         ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
+        sourceName: source.name,
         // "When enchanted creature dies" looks back (CR 603.10a): the dying permanent has left
         // the battlefield, but the Aura is still attached to it until state-based actions run.
         attachedToCardId:

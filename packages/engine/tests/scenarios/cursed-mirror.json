@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "card": "Cursed Mirror",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Banner",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}{R}",
+      "oracleText": "Creatures you control have haste."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cursed-mirror-attacks-as-a-copy",
+      "title": "Cursed Mirror: it attacks right away as a copy",
+      "clauses": [2],
+      "instructions": [
+        "Cast Cursed Mirror and copy P2's Scenario Ogre (5/5).",
+        "Attack P3 with the copy."
+      ],
+      "expectedOutcome": "The copy has haste and P3 takes 5.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "hand": ["Cursed Mirror"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cursed Mirror/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 35
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cursed-mirror-is-itself-again-next-turn",
+      "title": "Cursed Mirror: the copy ends with the turn",
+      "clauses": [1, 2],
+      "instructions": ["Cast Cursed Mirror and copy P2's Scenario Ogre, then let the turn end."],
+      "expectedOutcome": "On the next turn it is Cursed Mirror, an artifact, and P2's Scenario Ogre is unchanged.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "hand": ["Cursed Mirror"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cursed Mirror/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Cursed Mirror"],
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cursed-mirror-taps-for-red",
+      "title": "Cursed Mirror: it taps for red mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Banner with Cursed Mirror and a Mountain."],
+      "expectedOutcome": "Scenario Banner is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Cursed Mirror", "Mountain"],
+          "hand": ["Scenario Banner"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Banner/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Banner"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Cursed Mirror",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

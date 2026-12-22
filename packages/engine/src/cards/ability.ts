@@ -674,6 +674,40 @@ export interface CharacteristicChange {
   condition?: Condition;
 }
 
+/**
+ * "… except …": what a copy has, lacks or replaces beyond the copied values. All of it becomes
+ * part of the copy's copiable values (CR 707.9b), so a copy of the copy has it too.
+ */
+export interface CopyExceptions {
+  /** "it's an artifact in addition to its other types" (Phyrexian Metamorph). */
+  addTypes?: string[];
+  /** "it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic). */
+  addSubtypes?: string[];
+  /** "it's legendary in addition to its other types" (Sarkhan, Soul Aflame). */
+  addSupertypes?: string[];
+  /** "it isn't legendary" (Spark Double). */
+  removeSupertypes?: string[];
+  /** Keywords it has beyond the copied object's (Dack's Duplicate's "and has haste"). */
+  addKeywords?: KeywordAbility[];
+  /** Triggered abilities it has, quoted or behind a keyword with no representation (dethrone). */
+  addTriggers?: Ability[];
+  /** Static abilities it has (Mocking Doppelganger's goad). */
+  addStaticEffects?: StaticEffect[];
+  /** 'it has "{U}{B}, {T}: Destroy target creature with the same name as this creature."' */
+  addActivatedAbilities?: ActivatedAbility[];
+  /** 'it has "{T}: Add {U}."' (Machine God's Effigy). */
+  addManaAbilities?: ManaAbilitySpec[];
+  /** 'it has "This creature can't be blocked."' (Cephalid Facetaker). */
+  cantBeBlocked?: true;
+  /** "it's 1/4": the size replaces the copied one (CR 707.9b). */
+  power?: number;
+  toughness?: number;
+  /** "its name is Sarkhan, Soul Aflame". */
+  nameOverride?: string;
+  /** "it has this ability" (Thespian's Stage, Cryptoplasm): the ability that made the copy. */
+  hasThisAbility?: true;
+}
+
 /** Where an effect puts the card it just revealed from the top of a library. */
 export interface RevealedCardMove {
   to: 'battlefield' | 'hand' | 'graveyard' | 'libraryBottom';
@@ -1971,24 +2005,28 @@ export type Effect =
       basePower?: number;
       baseToughness?: number;
     }
-  /** Source permanent becomes a copy of the referent's copiable values (CR 707.2). */
-  | {
-      op: 'becomeCopyOf';
-      ref: EffectRef;
-      untilEot?: boolean;
-      addTypes?: string[];
-      addSupertypes?: string[];
-      nameOverride?: string;
-    }
-  | {
+  /**
+   * Source permanent becomes a copy of the referent's copiable values (CR 707.2): a permanent, or
+   * a targeted card in a graveyard ("target permanent card in your graveyard", Shifting Woodland).
+   */
+  | ({ op: 'becomeCopyOf'; ref: EffectRef; untilEot?: boolean } & CopyExceptions)
+  | ({
       op: 'becomeCopyOfTarget';
       target: EffectRef;
       ref: EffectRef;
       untilEot?: boolean;
-      addTypes?: string[];
-      addSupertypes?: string[];
-      nameOverride?: string;
-    }
+    } & CopyExceptions)
+  /**
+   * "Each other creature you control becomes a copy of that creature" (Naga Fleshcrafter,
+   * Nanogene Conversion): the permanents `selector` matches, other than the copied one, fixed as
+   * it resolves (CR 611.2c), all copying the values it had before any of them changed.
+   */
+  | ({
+      op: 'becomeCopyEach';
+      selector: Selector;
+      ref: EffectRef;
+      untilEot?: boolean;
+    } & CopyExceptions)
   /** "Untap all lands you control" (Beledros). */
   | { op: 'untapEach'; selector: Selector }
   /** Untap the exact permanents stored by an earlier bound effect if the condition is true. */

@@ -514,7 +514,8 @@ function parseTokenCopyWithExceptions(
   const exceptions =
     except === '' ? {} : parseCopyExceptions(except.replace(/\bit's not\b/g, "it isn't"), card);
   if (exceptions === null) return null;
-  if (exceptions.addSubtypes !== undefined || exceptions.addTriggers !== undefined) return null;
+  const carried: ReadonlySet<string> = new Set(['removeSupertypes', 'addTypes', 'addKeywords']);
+  if (Object.keys(exceptions).some((field) => !carried.has(field))) return null;
   return [
     {
       op: 'createTokenCopyOf',
@@ -3045,12 +3046,6 @@ function parseEffectSentenceUntraced(
   if (s === 'each opponent gets a poison counter') {
     return [{ op: 'giveTargetPoisonCounters', target: 'eachOpponent', count: 1 }];
   }
-  if (s === '~ becomes a copy of target permanent') {
-    return [{ op: 'becomeCopyOf', ref: alloc('permanent') }];
-  }
-  if (s === '~ becomes a copy of target permanent until end of turn') {
-    return [{ op: 'becomeCopyOf', ref: alloc('permanent'), untilEot: true }];
-  }
   if (s === 'untap two other target legendary creatures') {
     const filter = allOf(OTHER, ofSupertype('Legendary'));
     const first = alloc('creature', filter);
@@ -5555,6 +5550,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       .slice('you may have '.length)
       .replace(/^this (creature|artifact|enchantment|land|permanent)\b/, '~')
       .replace(/^~ deal\b/, '~ deals')
+      .replace(/^(~|it) become\b/, '$1 becomes')
       // "you may have that player lose 1 life" (Suture Priest): the player verb in its
       // third-person form, the same instruction made optional (CR 603.5).
       .replace(
@@ -6039,6 +6035,7 @@ export function parseEffectSentence(
     parseDamageSentence(lower, args[1], args[2], args[3] ?? {}) ??
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
     parseCharacteristicSentence(...args) ??
+    parseBecomesCopySentence(...args) ??
     parseAmountForm(...args);
   if (result === null) noteSlotFailure('effect', args[0]);
   return result;
@@ -6432,6 +6429,98 @@ function parseCharacteristicSentence(
   if (selector === null) return null;
   return [{ op: 'changeCharacteristics', selector, changes, ...lasting }];
 }
+
+/**
+ * "This land becomes a copy of target land, except it has this ability" (Thespian's Stage), "Each
+ * other creature you control becomes a copy of that creature until end of turn" (Naga
+ * Fleshcrafter): a copy effect on permanents already on the battlefield (CR 707.2). With no
+ * duration printed it lasts for as long as the permanent does.
+ */
+function parseBecomesCopySentence(
+  ...args: Parameters<typeof parseEffectSentenceUntraced>
+): ReturnType<typeof parseEffectSentenceUntraced> {
+  const [sentence, alloc, card, opts = {}] = args;
+  let s = sentence.toLowerCase().replace(/’/g, "'").replace(/\.$/, '');
+  // "Choose target creature you control." (Nanogene Conversion): the target a later sentence reads.
+  const choose = s.match(/^choose target (.+)$/);
+  if (choose !== null && COPIES_THAT_CREATURE_RE.test(card.oracleText)) {
+    const clause = parseTargetClause(choose[1] as string);
+    if (clause === null || !TOKEN_COPY_TARGET_KINDS.has(clause.kind)) return null;
+    alloc(clause.kind, clause.filter, clause.controller);
+    return [];
+  }
+  let untilEot = false;
+  if (s.startsWith('until end of turn, ')) {
+    untilEot = true;
+    s = s.slice('until end of turn, '.length);
+  }
+  const m = s.match(/^(.+?) becomes a copy of (.+?)(?:, except (.+))?$/);
+  if (m === null) return null;
+  let object = m[2] as string;
+  if (object.endsWith(' until end of turn')) {
+    if (untilEot) return null;
+    untilEot = true;
+    object = object.slice(0, -' until end of turn'.length);
+  }
+  const exceptions =
+    m[3] === undefined
+      ? {}
+      : parseCopyExceptions(m[3], card, { activated: opts.quotedActivated ?? null });
+  if (exceptions === null) return null;
+  const rider = { ...(untilEot ? { untilEot: true } : {}), ...exceptions };
+  const subject = m[1] as string;
+  const isSpell = card.types.includes('Instant') || card.types.includes('Sorcery');
+  const self =
+    !isSpell &&
+    (/^(?:~|this (?:land|artifact|creature|enchantment|permanent))$/.test(subject) ||
+      (subject === 'it' && opts.selfSubject === true));
+
+  /** The slot of a permanent an instruction targets, or null for a phrase that isn't one. */
+  const permanentSlot = (phrase: string): number | null => {
+    const target = phrase.match(/^(another |a second )?target (.+)$/);
+    if (target === null) return null;
+    const other = target[1] === 'another ' ? 'another ' : '';
+    const clause = parseTargetClause(`${other}${target[2] as string}`);
+    if (clause === null || !TOKEN_COPY_TARGET_KINDS.has(clause.kind)) return null;
+    return alloc(clause.kind, clause.filter, clause.controller);
+  };
+
+  if (self) {
+    // "target permanent card in your graveyard" (Shifting Woodland).
+    const inGraveyard = object.match(/^target (.+ card) in your graveyard$/);
+    if (inGraveyard !== null) {
+      const filter = parseCardFilterPhrase(inGraveyard[1] as string, card);
+      if (filter === null) return null;
+      return [{ op: 'becomeCopyOf', ref: alloc('cardInGraveyard', filter), ...rider }];
+    }
+    const ref = permanentSlot(object);
+    return ref === null ? null : [{ op: 'becomeCopyOf', ref, ...rider }];
+  }
+  if (subject.startsWith('target ')) {
+    // "Target artifact you control becomes a copy of a second target artifact" (Shuri).
+    if (!/^(?:a second )?target /.test(object)) return null;
+    const target = permanentSlot(subject);
+    if (target === null) return null;
+    const ref = permanentSlot(object);
+    return ref === null ? null : [{ op: 'becomeCopyOfTarget', target, ref, ...rider }];
+  }
+  const each = subject.match(/^each (other )?(.+?)( other than the chosen creature)?$/);
+  if (each === null) return null;
+  const selector = parseMassSubject(each[2] as string, card);
+  if (selector === null) return null;
+  // "Each other creature": other than the one copied, which the op leaves alone.
+  if (object === 'that creature') {
+    if (each[1] === undefined && each[3] === undefined) return null;
+    if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
+    return [{ op: 'becomeCopyEach', selector, ref: opts.lastTarget, ...rider }];
+  }
+  if (each[1] !== undefined || each[3] !== undefined) return null;
+  const ref = permanentSlot(object);
+  return ref === null ? null : [{ op: 'becomeCopyEach', selector, ref, ...rider }];
+}
+
+/** The later sentence of a "Choose target creature …" that copies the chosen creature. */
+const COPIES_THAT_CREATURE_RE = /becomes a copy of that creature/i;
 
 /**
  * An ability an object gains in quotes, as changes that stay live: a triggered or activated

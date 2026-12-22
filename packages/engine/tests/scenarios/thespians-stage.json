@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Thespian's Stage",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {G}{G}."
+    },
+    {
+      "name": "Scenario Quarry",
+      "typeLine": "Land",
+      "oracleText": "This land enters with two charge counters on it.\n{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Rest",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Untap target land."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thespians-stage-becomes-a-copy",
+      "title": "Thespian's Stage: it becomes a copy of a land",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Thespian's Stage on P2's Scenario Quarry, which enters with two charge counters."
+      ],
+      "expectedOutcome": "P1's land is a Scenario Quarry. It didn't enter, so it has no counters, and it stays tapped from the cost.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Thespian's Stage", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Quarry"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Thespian's Stage: /",
+          "targets": ["P2:Scenario Quarry"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Quarry"],
+            "lacks": ["Thespian's Stage"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Quarry",
+            "player": "P1",
+            "counter": "charge",
+            "equals": 0
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Quarry",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "thespians-stage-keeps-this-ability",
+      "title": "Thespian's Stage: the copy can copy again",
+      "clauses": [2],
+      "instructions": [
+        "Activate Thespian's Stage on P2's Scenario Quarry, and untap it with Scenario Rest.",
+        "Activate the ability it kept on P2's Scenario Grove."
+      ],
+      "expectedOutcome": "P1's land is now a Scenario Grove.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Thespian's Stage", "Island", "Island", "Island", "Island", "Island"],
+          "hand": ["Scenario Rest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Quarry", "Scenario Grove"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Thespian's Stage: /",
+          "targets": ["P2:Scenario Quarry"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rest/",
+          "targets": ["P1:Scenario Quarry"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Quarry: .*becomes a copy/",
+          "targets": ["P2:Scenario Grove"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Grove"],
+            "lacks": ["Scenario Quarry", "Thespian's Stage"]
+          }
+        }
+      ]
+    }
+  ]
+}

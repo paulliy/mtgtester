@@ -197,6 +197,13 @@ const shapes = {
     slotGroup: leaf,
   } satisfies Fields<Objects<TargetSpec>>,
   Effect: {
+    removeSupertypes: { array: leaf },
+    addTriggers: { array: { node: 'Ability' } },
+    addStaticEffects: { array: { node: 'StaticEffect' } },
+    addActivatedAbilities: { array: { node: 'ActivatedAbility' } },
+    addManaAbilities: { array: { node: 'ManaAbilitySpec' } },
+    cantBeBlocked: leaf,
+    hasThisAbility: leaf,
     changes: {
       array: {
         object: {
@@ -752,6 +759,19 @@ const shapes = {
         addTriggers: { array: { node: 'Ability' } },
         removeSupertypes: { array: leaf },
         addStaticEffects: { array: { node: 'StaticEffect' } },
+        addSupertypes: { array: leaf },
+        addActivatedAbilities: { array: { node: 'ActivatedAbility' } },
+        addManaAbilities: { array: { node: 'ManaAbilitySpec' } },
+        cantBeBlocked: leaf,
+        power: leaf,
+        toughness: leaf,
+        nameOverride: leaf,
+        hasThisAbility: leaf,
+        from: leaf,
+        tapped: leaf,
+        untilEot: leaf,
+        maxManaValueSpent: leaf,
+        entersWithCounters: { record: { union: [leaf, { node: 'Value' }] } },
         addCounterByType: {
           object: {
             creatureCounter: leaf,
@@ -1341,6 +1361,7 @@ const families = {
       createTokenCopyOf: true,
       becomeCopyOf: true,
       becomeCopyOfTarget: true,
+      becomeCopyEach: true,
       untapEach: true,
       untapBoundIf: true,
       gainControl: true,

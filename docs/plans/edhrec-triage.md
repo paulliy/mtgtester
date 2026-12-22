@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2166 | 11.57% |
-| effect | 1807 | 7.95% |
-| subject | 1105 | 5.25% |
+| line | 2179 | 11.69% |
+| effect | 1803 | 7.92% |
+| subject | 1090 | 5.12% |
 | trigger event | 254 | 1.04% |
-| cost | 184 | 0.76% |
-| target | 146 | 0.64% |
+| cost | 186 | 0.77% |
+| target | 150 | 0.67% |
 | amount | 114 | 0.44% |
 | condition | 104 | 0.45% |
 | card filter | 26 | 0.09% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2166)
+## line (2179)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## effect (1807)
+## effect (1803)
 
 - 42 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -45,7 +45,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
-- 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `earthbend n` (Haru, Hidden Talent, Earthbending Lesson, The Boulder, Ready to Rumble)
 - 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
@@ -54,12 +53,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `reveal the top card of your library` (Ad Nauseam, Rashmi, Eternities Crafter, Dark Tutelage)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
+- 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 
-## subject (1105)
+## subject (1090)
 
 - 26 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
-- 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
 - 17 × `target creature you control` (Sylvan Safekeeper, Zack Fair, Royal Treatment)
+- 15 × `you may` (Sakashima the Impostor, Imposter Mech, Flesh Duplicate)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 10 × `opponent` (Fanatic of Mogis, Goblin Chainwhirler, Voldaren Epicure)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. if they don't, you create a p/t white vampire creature token with lifelink` (Charismatic Conqueror)
 - 1 × `whenever a permanent becomes untapped, that permanent's controller mills a card` (Mesmeric Orb)
 
-## cost (184)
+## cost (186)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 5 × `{m}, remove n storage counters from this land` (Crucible of the Spirit Dragon, Molten Slagheap, Dreadship Reef)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 - 1 × `{m}, sacrifice n treasures` (Grim Hireling)
 
-## target (146)
+## target (150)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
@@ -120,12 +120,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 3 × `creature or vehicle` (Agonasaur Rex, Kari Zev's Expertise, Bounce Off)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `creature card in your graveyard` (Feldon of the Third Path, Cursecloth Wrappings)
+- 2 × `creature card in your graveyard with mana value n` (Likeness Looter, Lazav, the Multifarious)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `creature for as long as you control this creature` (Roil Elemental, Mind Flayer)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
-- 2 × `artifacts` (Red Sun's Twilight, Rampaging War Mammoth)
 
 ## amount (114)
 
