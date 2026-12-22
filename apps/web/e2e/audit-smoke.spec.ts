@@ -18,6 +18,7 @@ test('an unknown address says so and leads back to a new game', async ({ page })
   await page.goto('/no-such-page');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
   await expect(page.getByText('/no-such-page')).toBeVisible();
+  await expect(page).toHaveTitle('Page not found · Decktank');
   await page.getByRole('link', { name: 'Start a new game' }).click();
   await expect(page).toHaveURL(/\/$/);
 });

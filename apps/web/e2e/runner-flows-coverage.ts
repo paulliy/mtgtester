@@ -4559,7 +4559,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     // Each creature that dies triggers for its own controller, and the caster orders the triggers.
     'wurm-opponents-lose-life': async (page) => {
       await castOnly(page, 'Massacre Wurm');
-      const first = page.getByRole('button', { name: /event player: P2/ });
+      const first = page.getByRole('button', { name: /\(for P2\)/ });
       await passStackUntil(page, first);
       await first.click();
       await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));

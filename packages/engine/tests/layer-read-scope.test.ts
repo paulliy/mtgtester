@@ -112,4 +112,26 @@ describe('layer read scopes', () => {
       /layer input changed inside a read scope/,
     );
   });
+
+  it('layer-read-scope-strict-sample-once — many strict reads do not keep walking the board', () => {
+    const ctx = game();
+    ctx.strictInvariants = true;
+    const perm = spawn(ctx, 'P1', bear());
+    // The digest reads this flag once per walk of the board.
+    let walks = 0;
+    Object.defineProperty(perm, 'hadToAttackThisCombat', {
+      configurable: true,
+      enumerable: true,
+      get: () => {
+        walks++;
+        return undefined;
+      },
+    });
+    withReadScope(ctx, () => {
+      for (let i = 0; i < 2_000; i++) computeCharacteristics(ctx, perm);
+    });
+    expect(walks).toBeGreaterThan(0);
+    // One re-check in 64 reads walked the board about 30 times here before each was capped.
+    expect(walks).toBeLessThan(12);
+  });
 });

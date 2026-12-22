@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { LOCAL_GAMES } from './lib/localMode';
-import { IMPORT_REPORT_PATH } from './lib/navigation';
+import { documentTitle, IMPORT_REPORT_PATH } from './lib/navigation';
 import { tableRoutes } from './table/routes';
 
 /**
@@ -78,4 +78,8 @@ const routes: RouteRecordRaw[] = [
 export const router = createRouter({
   history: createWebHistory(),
   routes,
+});
+
+router.afterEach((to) => {
+  document.title = documentTitle(typeof to.name === 'string' ? to.name : undefined);
 });

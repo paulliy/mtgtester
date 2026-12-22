@@ -173,7 +173,7 @@ test("Geth's Grimoire: normal cast draws for two discards from an opponent's Hym
   await expect(permanent(page, "Geth's Grimoire")).toBeVisible();
 
   const pendingDrawTriggers = page.getByRole('button', {
-    name: /Geth's Grimoire: You may draw a card \(event player: P3\)/,
+    name: /Geth's Grimoire: You may draw a card \(for P3\)/,
   });
   await expect(pendingDrawTriggers).toHaveCount(2);
   const yes = page.getByRole('button', { name: 'Yes', exact: true });
