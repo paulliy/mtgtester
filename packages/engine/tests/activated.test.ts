@@ -575,12 +575,21 @@ describe('crewing on a wide board', () => {
 
     let crewed = false;
     const before = engineWork();
-    const { decisions } = pump(runPrioritySequence(ctx), (d) => {
-      const crew = d.options.findIndex((o) => o.description.includes('Crew 2'));
-      if (crewed || crew < 0) return undefined;
-      crewed = true;
-      return { index: crew, targets: new Map() };
-    });
+    const { decisions } = pump(
+      runPrioritySequence(ctx),
+      (d) => {
+        // Crew once, tap the first creature offered each time, then pass.
+        const crew = d.options.findIndex((o) => o.description.includes('Crew 2'));
+        if (!crewed && crew >= 0) {
+          crewed = true;
+          return { index: crew, targets: new Map() };
+        }
+        if (d.prompt.includes('to tap to crew')) return { index: 0, targets: new Map() };
+        const pass = d.options.findIndex((o) => o.type === 'pass');
+        return pass < 0 ? undefined : { index: pass, targets: new Map() };
+      },
+      { strict: true },
+    );
     const prompts = decisions.filter((d) => d.prompt.includes('to tap to crew'));
     expect(prompts).toHaveLength(2);
     expect(prompts[0]!.options).toHaveLength(30);
