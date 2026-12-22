@@ -193,11 +193,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "7344ab6ae5fc618e48d9f42e570086a6d94cee61a29493aee01792d600eb0cce",
-      "description": "BOOTLEGGERS_STASH_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "9b3fa46db1018418739ac067da15f851c20334bc91634ad67d6286bb9ee7182d",
       "description": "DECOCTION_MODULE_DEF"
     },
@@ -293,7 +288,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "541e8c724d29b3fa03a2429e4a8d9a3d13fa27265493ae6597e4950252188b21",
+      "sha256": "860bdaf83c414ad5960e0a4c9ef175bf5d2176d39cd9816d385f171489176aa2",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -360,11 +355,6 @@
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "5cc34ccb46720099f62b5cdc6d70422e07eb2ceb55e47196a693fe8015ca49be",
       "description": "Aetherwind Basker"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "61b61104e03eff8a4abcac088381df6c8fd25f11b540413b01386a507e7a44fd",
-      "description": "Bootleggers' Stash"
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",

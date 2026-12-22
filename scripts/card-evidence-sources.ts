@@ -187,6 +187,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/grammar/effect.ts',
   'packages/engine/src/cards/grammar/linked-sentences.ts',
   'packages/engine/src/cards/grammar/player-verb.ts',
+  'packages/engine/src/cards/grammar/static-sentence.ts',
   'packages/engine/src/cards/grammar/subject.ts',
   'packages/engine/src/cards/grammar/trigger-event.ts',
   'packages/engine/src/cards/grammar/words.ts',

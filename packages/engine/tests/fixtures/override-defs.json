@@ -1264,51 +1264,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "04f2c320-dfcc-440a-9e24-3c2083d74e7c",
-    "name": "Jiang Yanggu, Wildcrafter",
-    "handledLines": [
-      "Each creature you control with a +1/+1 counter on it has \"{T}: Add one mana of any color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "counter": "+1/+1",
-                "kind": "hasCounter"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addManaAbility": {
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0561043a-3896-4bb1-8ff5-ee674ddfea2a",
     "name": "Sengir Autocrat",
     "handledLines": [
@@ -7829,49 +7784,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1c06c093-18ab-49e6-a82d-38e826d25016",
-    "name": "Harmonic Sliver",
-    "handledLines": [
-      "All Slivers have \"When this permanent enters, destroy target artifact or enchantment.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "When this permanent enters, destroy target artifact or enchantment.",
-              "effects": [
-                {
-                  "op": "destroy",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "kind": "artifactOrEnchantment"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "enters"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1c77b4da-b580-4ce9-b127-76de674f5694",
     "name": "Iron-Shield Elf",
     "handledLines": [
@@ -8063,70 +7975,6 @@
           ],
           "oncePerTurn": true,
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1d9d8028-d946-4245-ae0c-7508023f619a",
-    "name": "The Odd Acorn Gang",
-    "handledLines": [
-      "Squirrels you control have \"{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Squirrel"
-              }
-            ]
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery.",
-                "effects": [
-                  {
-                    "op": "pumpUntilEot",
-                    "power": 2,
-                    "target": 0,
-                    "toughness": 2
-                  },
-                  {
-                    "keyword": "trample",
-                    "op": "grantKeywordUntilEot",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "filter": {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    },
-                    "kind": "creature"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "sorcery"
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -8879,40 +8727,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "21254bdb-7b1f-4ac6-8fdd-f0ac2c35f47d",
-    "name": "Grim Flayer",
-    "handledLines": [
-      "~ gets +2/+2 as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "2143f413-7baa-4fd6-a7ca-32f52bfa553f",
@@ -10339,38 +10153,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "26e555f1-e0ed-4b84-8783-1c0c968f462d",
-    "name": "Deathcap Cultivator",
-    "handledLines": [
-      "~ has deathtouch as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "addKeyword": "deathtouch",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2750451f-348e-452f-88d0-bc921c46e8cc",
     "name": "Undercity Scrounger",
     "handledLines": [
@@ -11374,50 +11156,6 @@
     }
   },
   {
-    "oracleId": "2be9c1e6-0226-497a-b548-21bf1cfbc286",
-    "name": "Scuttletide",
-    "handledLines": [
-      "Crabs you control get +1/+1 as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Crab"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2bee2508-cd5d-4c62-a205-12d8bbb3143d",
     "name": "Felidar Savior",
     "handledLines": [
@@ -11606,41 +11344,6 @@
     }
   },
   {
-    "oracleId": "2c91c236-34d7-4454-a55a-784db7f68bde",
-    "name": "Divinity of Pride",
-    "handledLines": [
-      "~ gets +4/+4 as long as you have 25 or more life."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "lifeTotal",
-              "scope": "you"
-            },
-            "right": {
-              "kind": "const",
-              "n": 25
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 4,
-            "sublayer": "d",
-            "toughness": 4
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2d0c73da-ed8c-44fc-abd9-7c344b1f890d",
     "name": "Silklash Spider",
     "handledLines": [
@@ -11693,63 +11396,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2d584333-b25e-4291-a2c9-80c6d9f8732a",
-    "name": "Squirrel Nest",
-    "handledLines": [
-      "Enchanted land has \"{T}: Create a 1/1 green Squirrel creature token.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Create a 1/1 green Squirrel creature token.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "createToken",
-                    "spec": {
-                      "colors": [
-                        "G"
-                      ],
-                      "name": "Squirrel",
-                      "power": 1,
-                      "subtypes": [
-                        "Squirrel"
-                      ],
-                      "toughness": 1,
-                      "typeLine": "Token Creature — Squirrel",
-                      "types": [
-                        "Creature"
-                      ]
-                    }
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -13636,73 +13282,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "334f673e-7cfa-432c-93aa-41adfbb99113",
-    "name": "Lavabelly Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              }
-            ]
-          },
-          "op": {
-            "addTrigger": {
-              "description": "When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                },
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "gainLife"
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "kind": "playerOrPlaneswalker"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "enters"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "3364bad6-6d0a-4141-b410-86e3d9e1916e",
@@ -15628,52 +15207,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "39c10798-9dfc-47a2-9da3-b4038509aebe",
-    "name": "Underworld Connections",
-    "handledLines": [
-      "Enchanted land has \"{T}, Pay 1 life: Draw a card.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}, Pay 1 life: Draw a card.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                },
-                {
-                  "amount": 1,
-                  "kind": "payLife"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "3a198a16-17b9-481e-b516-5bc945c7e247",
@@ -20376,35 +19909,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "4e1bc03c-e131-4422-beba-0a45a26fdf43",
-    "name": "Nut Collector",
-    "handledLines": [
-      "All Squirrels get +2/+2 as long as there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Squirrel"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -25302,39 +24806,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "61dd63b7-11dc-49db-8106-36d455a182be",
-    "name": "Crash of Rhino Beetles",
-    "handledLines": [
-      "~ gets +10/+10 as long as you control ten or more lands."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 10,
-            "scope": "you",
-            "selector": {
-              "kind": "type",
-              "value": "Land"
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 10,
-            "sublayer": "d",
-            "toughness": 10
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "627c9546-85b0-4b4d-93c6-e2ca8c3adf4f",
     "name": "Sleeper Agent",
     "handledLines": [
@@ -28168,39 +27639,6 @@
     }
   },
   {
-    "oracleId": "6deba6e8-077b-4602-86af-64db766fbbd9",
-    "name": "Drover of the Mighty",
-    "handledLines": [
-      "~ gets +2/+2 as long as you control a Dinosaur."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 1,
-            "scope": "you",
-            "selector": {
-              "kind": "subtype",
-              "value": "Dinosaur"
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "6dfb50d7-359b-4644-90e3-7ecdacee7c12",
     "name": "Scheming Symmetry",
     "handledLines": [
@@ -29875,65 +29313,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "739ad367-a4ff-4779-8888-3c27f0f60253",
-    "name": "Hollowhead Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"{T}, Discard a card: Draw a card.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}, Discard a card: Draw a card.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                },
-                {
-                  "kind": "discardCard"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "73b3682f-396a-4ebe-aaac-6ce3ee36283a",
     "name": "Weatherlight",
     "handledLines": [
@@ -30688,36 +30067,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "773b40b1-72f0-48a0-b210-2afa5df5485e",
-    "name": "Gimli's Axe",
-    "handledLines": [
-      "As long as equipped creature is legendary, it has menace."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "attachedToSource"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "menace",
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -33714,49 +33063,6 @@
               "kind": "self"
             },
             "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "872bebff-720d-459b-8f86-fb9129a8d1fb",
-    "name": "Svyelun of Sea and Sky",
-    "handledLines": [
-      "~ has indestructible as long as you control at least two other Merfolk."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 2,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "other"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Merfolk"
-                }
-              ]
-            }
-          },
-          "op": {
-            "addKeyword": "indestructible",
-            "layer": 6
           }
         }
       ]
@@ -37182,37 +36488,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "947a2665-2f4d-4193-8768-118f85334549",
-    "name": "Abundant Growth",
-    "handledLines": [
-      "Enchanted land has \"{T}: Add one mana of any color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addManaAbility": {
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "94b1e7ed-87f3-44e6-bf34-186dd9a1a0d1",
     "name": "Mage's Attendant",
     "handledLines": [
@@ -37593,64 +36868,6 @@
     }
   },
   {
-    "oracleId": "9655569d-bfa5-4665-9371-9f275b8d223e",
-    "name": "Necrotic Sliver",
-    "handledLines": [
-      "All Slivers have \"{3}, Sacrifice this permanent: Destroy target permanent.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{3}, Sacrifice this permanent: Destroy target permanent.",
-                "effects": [
-                  {
-                    "op": "destroy",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "kind": "permanent"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "cost": {
-                    "colored": {
-                      "B": 0,
-                      "G": 0,
-                      "R": 0,
-                      "U": 0,
-                      "W": 0
-                    },
-                    "colorless": 0,
-                    "generic": 3
-                  },
-                  "kind": "mana"
-                },
-                {
-                  "kind": "sacrificeSelf"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "967897db-a34b-493c-bd48-04e2650902d2",
     "name": "Jor Kadeen, First Goldwarden",
     "handledLines": [
@@ -37786,34 +37003,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "96cf3320-c730-4618-8768-28a179f4d9c0",
-    "name": "Werebear",
-    "handledLines": [
-      "~ gets +3/+3 as long as there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": 3,
-            "sublayer": "d",
-            "toughness": 3
-          }
         }
       ]
     },
@@ -41460,87 +40649,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a4d751e0-41c1-4e90-853d-512f385acd81",
-    "name": "All That Glitters",
-    "handledLines": [
-      "Enchanted creature gets +1/+1 for each artifact and/or enchantment you control."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "type",
-                          "value": "Artifact"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Enchantment"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            },
-            "sublayer": "d",
-            "toughness": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "type",
-                          "value": "Artifact"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Enchantment"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            }
           }
         }
       ]
@@ -46868,41 +45976,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ba08b4cf-9a13-40fd-8522-9504d2ff1a19",
-    "name": "Spider-Suit",
-    "handledLines": [
-      "Equipped creature gets +2/+2 and is a Spider Hero in addition to its other types."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addSubtypes": [
-              "Spider",
-              "Hero"
-            ],
-            "layer": 4
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ba4e4afb-24bb-47de-aba8-89d21b11d45c",
     "name": "War's Toll",
     "handledLines": [
@@ -47247,48 +46320,6 @@
               "kind": "self"
             },
             "when": "sacrificed"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "bbfd0de0-3558-4833-bae4-8efae44b7fff",
-    "name": "Dreadwing Scavenger",
-    "handledLines": [
-      "~ gets +1/+1 and has deathtouch as long as there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "addKeyword": "deathtouch",
-            "layer": 6
           }
         }
       ]
@@ -50293,65 +49324,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c4d2c804-1448-4639-b41b-0a86bac083b9",
-    "name": "Spiteful Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "damageDealt"
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "kind": "playerOrPlaneswalker"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealtDamage"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c4fa89c7-f00d-42ef-bd67-407a288cd054",
     "name": "Step Through",
     "handledLines": [
@@ -51531,55 +50503,6 @@
           },
           "kind": "counterPlacementReplacement",
           "multiplier": 2
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "ca4fdf89-a74e-4086-8109-b0f9dd91710e",
-    "name": "Footfall Crater",
-    "handledLines": [
-      "Enchanted land has \"{T}: Target creature gains trample and haste until end of turn.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Target creature gains trample and haste until end of turn.",
-                "effects": [
-                  {
-                    "keyword": "trample",
-                    "op": "grantKeywordUntilEot",
-                    "target": 0
-                  },
-                  {
-                    "keyword": "haste",
-                    "op": "grantKeywordUntilEot",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "kind": "creature"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -53132,37 +52055,6 @@
     }
   },
   {
-    "oracleId": "d1255776-b88b-4f05-9b71-ff89a2eba453",
-    "name": "Goblin Assault",
-    "handledLines": [
-      "Goblin creatures attack each combat if able."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Goblin"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "layer": 6,
-            "setMustAttackEachCombat": true
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d139294c-36bb-4a1e-800d-50c4a4ae9877",
     "name": "Congregate",
     "handledLines": [
@@ -53312,91 +52204,6 @@
         "kind": "spell",
         "targets": []
       }
-    }
-  },
-  {
-    "oracleId": "d1deba03-b26a-4a0d-b242-24bb3a3f9ea6",
-    "name": "Bootleggers' Stash",
-    "handledLines": [
-      "Lands you control have \"{T}: Create a Treasure token.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Land"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "Tap — create a Treasure token",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "createToken",
-                    "spec": {
-                      "colors": [],
-                      "manaAbilities": [
-                        {
-                          "costs": [
-                            {
-                              "kind": "tap"
-                            },
-                            {
-                              "kind": "sacrificeSelf"
-                            }
-                          ],
-                          "units": [
-                            [
-                              "W",
-                              "U",
-                              "B",
-                              "R",
-                              "G"
-                            ]
-                          ]
-                        }
-                      ],
-                      "name": "Treasure",
-                      "power": null,
-                      "subtypes": [
-                        "Treasure"
-                      ],
-                      "toughness": null,
-                      "typeLine": "Artifact — Treasure",
-                      "types": [
-                        "Artifact"
-                      ]
-                    }
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
     }
   },
   {
@@ -60367,40 +59174,6 @@
     }
   },
   {
-    "oracleId": "e823639f-1308-47f6-9b51-8fd9a682489a",
-    "name": "Gnarlwood Dryad",
-    "handledLines": [
-      "~ gets +2/+2 as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e88027a6-24cc-4a8b-86db-734f26149ea8",
     "name": "Oran-Rief, the Vastwood",
     "handledLines": [
@@ -61827,47 +60600,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "edb8a6d6-9e25-4048-a842-e854eece42c2",
-    "name": "Hibernation Sliver",
-    "handledLines": [
-      "All Slivers have \"Pay 2 life: Return this permanent to its owner's hand.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "Pay 2 life: Return this permanent to its owner's hand.",
-                "effects": [
-                  {
-                    "op": "returnToHand",
-                    "target": "source"
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "amount": 2,
-                  "kind": "payLife"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -64296,54 +63028,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f707dfb5-dfa9-471b-ac29-5435c30069cc",
-    "name": "Hero's Heirloom",
-    "handledLines": [
-      "As long as equipped creature is legendary, it has trample and haste."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "attachedToSource"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "attachedToSource"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "haste",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f718e507-296b-4f22-842b-5fb91322069b",
     "name": "Feign Death",
     "handledLines": [
@@ -65668,39 +64352,6 @@
     }
   },
   {
-    "oracleId": "fbbc3acb-c917-44ff-ac6f-9dd6ebe3f4ad",
-    "name": "Kird Ape",
-    "handledLines": [
-      "~ gets +1/+2 as long as you control a Forest."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 1,
-            "scope": "you",
-            "selector": {
-              "kind": "subtype",
-              "value": "Forest"
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "fbe190eb-fd4b-40e7-9a17-48c96b60f653",
     "name": "Michiko Konda, Truth Seeker",
     "handledLines": [
@@ -65900,59 +64551,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "fd26f893-6f45-44df-aa4e-c919fc118aff",
-    "name": "Constricting Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              }
-            ]
-          },
-          "op": {
-            "addTrigger": {
-              "description": "When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.",
-              "effects": [
-                {
-                  "op": "exileUntilSourceLeaves",
-                  "targetSlot": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": true,
-              "targets": [
-                {
-                  "controller": "opponent",
-                  "kind": "creature"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "enters"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "fd4f0315-567a-4cc5-bc7e-88a9d2cee910",
@@ -67512,37 +66110,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-abundant-growth",
-    "name": "Abundant Growth",
-    "handledLines": [
-      "Enchanted land has \"{T}: Add one mana of any color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addManaAbility": {
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-academy-manufactor",
     "name": "Academy Manufactor",
     "handledLines": [
@@ -69001,87 +67568,6 @@
             "caster": "you",
             "ordinal": 2,
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-all-that-glitters",
-    "name": "All That Glitters",
-    "handledLines": [
-      "Enchanted creature gets +1/+1 for each artifact and/or enchantment you control."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "type",
-                          "value": "Artifact"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Enchantment"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            },
-            "sublayer": "d",
-            "toughness": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "type",
-                          "value": "Artifact"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Enchantment"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            }
           }
         }
       ]
@@ -73757,91 +72243,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-bootleggers-stash",
-    "name": "Bootleggers' Stash",
-    "handledLines": [
-      "Lands you control have \"{T}: Create a Treasure token.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Land"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "Tap — create a Treasure token",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "createToken",
-                    "spec": {
-                      "colors": [],
-                      "manaAbilities": [
-                        {
-                          "costs": [
-                            {
-                              "kind": "tap"
-                            },
-                            {
-                              "kind": "sacrificeSelf"
-                            }
-                          ],
-                          "units": [
-                            [
-                              "W",
-                              "U",
-                              "B",
-                              "R",
-                              "G"
-                            ]
-                          ]
-                        }
-                      ],
-                      "name": "Treasure",
-                      "power": null,
-                      "subtypes": [
-                        "Treasure"
-                      ],
-                      "toughness": null,
-                      "typeLine": "Artifact — Treasure",
-                      "types": [
-                        "Artifact"
-                      ]
-                    }
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-boros-charm",
     "name": "Boros Charm",
     "handledLines": [],
@@ -78368,59 +76769,6 @@
     }
   },
   {
-    "oracleId": "oracle-constricting-sliver",
-    "name": "Constricting Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              }
-            ]
-          },
-          "op": {
-            "addTrigger": {
-              "description": "When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.",
-              "effects": [
-                {
-                  "op": "exileUntilSourceLeaves",
-                  "targetSlot": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": true,
-              "targets": [
-                {
-                  "controller": "opponent",
-                  "kind": "creature"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "enters"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-contested-cliffs",
     "name": "Contested Cliffs",
     "handledLines": [
@@ -79103,39 +77451,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-crash-of-rhino-beetles",
-    "name": "Crash of Rhino Beetles",
-    "handledLines": [
-      "~ gets +10/+10 as long as you control ten or more lands."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 10,
-            "scope": "you",
-            "selector": {
-              "kind": "type",
-              "value": "Land"
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 10,
-            "sublayer": "d",
-            "toughness": 10
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-craterclaw-colossus",
@@ -80885,38 +79200,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-deathcap-cultivator",
-    "name": "Deathcap Cultivator",
-    "handledLines": [
-      "~ has deathtouch as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "addKeyword": "deathtouch",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-deathleaper-terror-weapon",
     "name": "Deathleaper, Terror Weapon",
     "handledLines": [
@@ -82477,41 +80760,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-divinity-of-pride",
-    "name": "Divinity of Pride",
-    "handledLines": [
-      "~ gets +4/+4 as long as you have 25 or more life."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "lifeTotal",
-              "scope": "you"
-            },
-            "right": {
-              "kind": "const",
-              "n": 25
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 4,
-            "sublayer": "d",
-            "toughness": 4
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dollmaker-s-shop-porcelain-gallery",
     "name": "Dollmaker's Shop // Porcelain Gallery",
     "handledLines": [
@@ -83638,48 +81886,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-dreadwing-scavenger",
-    "name": "Dreadwing Scavenger",
-    "handledLines": [
-      "~ gets +1/+1 and has deathtouch as long as there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "addKeyword": "deathtouch",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dream-pillager",
     "name": "Dream Pillager",
     "handledLines": [
@@ -83864,39 +82070,6 @@
               }
             },
             "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-drover-of-the-mighty",
-    "name": "Drover of the Mighty",
-    "handledLines": [
-      "~ gets +2/+2 as long as you control a Dinosaur."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 1,
-            "scope": "you",
-            "selector": {
-              "kind": "subtype",
-              "value": "Dinosaur"
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
           }
         }
       ]
@@ -88679,55 +86852,6 @@
     }
   },
   {
-    "oracleId": "oracle-footfall-crater",
-    "name": "Footfall Crater",
-    "handledLines": [
-      "Enchanted land has \"{T}: Target creature gains trample and haste until end of turn.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Target creature gains trample and haste until end of turn.",
-                "effects": [
-                  {
-                    "keyword": "trample",
-                    "op": "grantKeywordUntilEot",
-                    "target": 0
-                  },
-                  {
-                    "keyword": "haste",
-                    "op": "grantKeywordUntilEot",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "kind": "creature"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-force-of-despair",
     "name": "Force of Despair",
     "handledLines": [
@@ -90864,36 +88988,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-gimli-s-axe",
-    "name": "Gimli's Axe",
-    "handledLines": [
-      "As long as equipped creature is legendary, it has menace."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "attachedToSource"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "menace",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-gimli-s-fury",
     "name": "Gimli's Fury",
     "handledLines": [
@@ -91265,40 +89359,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-gnarlwood-dryad",
-    "name": "Gnarlwood Dryad",
-    "handledLines": [
-      "~ gets +2/+2 as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-go-for-the-throat",
     "name": "Go for the Throat",
     "handledLines": [],
@@ -91326,37 +89386,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-goblin-assault",
-    "name": "Goblin Assault",
-    "handledLines": [
-      "Goblin creatures attack each combat if able."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Goblin"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "layer": 6,
-            "setMustAttackEachCombat": true
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-goblin-bushwhacker",
@@ -92412,40 +90441,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-grim-flayer",
-    "name": "Grim Flayer",
-    "handledLines": [
-      "~ gets +2/+2 as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-grim-poppet",
     "name": "Grim Poppet",
     "handledLines": [
@@ -93193,49 +91188,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-harmonic-sliver",
-    "name": "Harmonic Sliver",
-    "handledLines": [
-      "All Slivers have \"When this permanent enters, destroy target artifact or enchantment.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "When this permanent enters, destroy target artifact or enchantment.",
-              "effects": [
-                {
-                  "op": "destroy",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "kind": "artifactOrEnchantment"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "enters"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-harvest-season",
@@ -94038,54 +91990,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hero-s-heirloom",
-    "name": "Hero's Heirloom",
-    "handledLines": [
-      "As long as equipped creature is legendary, it has trample and haste."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "attachedToSource"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "attachedToSource"
-              },
-              {
-                "kind": "supertype",
-                "value": "Legendary"
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "haste",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-heroes-bane",
     "name": "Heroes' Bane",
     "handledLines": [
@@ -94222,47 +92126,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-hibernation-sliver",
-    "name": "Hibernation Sliver",
-    "handledLines": [
-      "All Slivers have \"Pay 2 life: Return this permanent to its owner's hand.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "Pay 2 life: Return this permanent to its owner's hand.",
-                "effects": [
-                  {
-                    "op": "returnToHand",
-                    "target": "source"
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "amount": 2,
-                  "kind": "payLife"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-hidden-blade",
@@ -94658,65 +92521,6 @@
             }
           ],
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hollowhead-sliver",
-    "name": "Hollowhead Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"{T}, Discard a card: Draw a card.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}, Discard a card: Draw a card.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                },
-                {
-                  "kind": "discardCard"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -97566,51 +95370,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-jiang-yanggu-wildcrafter",
-    "name": "Jiang Yanggu, Wildcrafter",
-    "handledLines": [
-      "Each creature you control with a +1/+1 counter on it has \"{T}: Add one mana of any color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "counter": "+1/+1",
-                "kind": "hasCounter"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addManaAbility": {
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-jinxed-idol",
     "name": "Jinxed Idol",
     "handledLines": [
@@ -99050,39 +96809,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-kird-ape",
-    "name": "Kird Ape",
-    "handledLines": [
-      "~ gets +1/+2 as long as you control a Forest."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 1,
-            "scope": "you",
-            "selector": {
-              "kind": "subtype",
-              "value": "Forest"
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-knockout-maneuver",
     "name": "Knockout Maneuver",
     "handledLines": [
@@ -100073,73 +97799,6 @@
             },
             "colorless": 0,
             "generic": 0
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-lavabelly-sliver",
-    "name": "Lavabelly Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              }
-            ]
-          },
-          "op": {
-            "addTrigger": {
-              "description": "When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                },
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "gainLife"
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "kind": "playerOrPlaneswalker"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "enters"
-              }
-            },
-            "layer": 6
           }
         }
       ]
@@ -106488,64 +104147,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-necrotic-sliver",
-    "name": "Necrotic Sliver",
-    "handledLines": [
-      "All Slivers have \"{3}, Sacrifice this permanent: Destroy target permanent.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{3}, Sacrifice this permanent: Destroy target permanent.",
-                "effects": [
-                  {
-                    "op": "destroy",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "kind": "permanent"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "cost": {
-                    "colored": {
-                      "B": 0,
-                      "G": 0,
-                      "R": 0,
-                      "U": 0,
-                      "W": 0
-                    },
-                    "colorless": 0,
-                    "generic": 3
-                  },
-                  "kind": "mana"
-                },
-                {
-                  "kind": "sacrificeSelf"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-negative-zone-portal",
     "name": "Negative Zone Portal",
     "handledLines": [
@@ -107575,35 +105176,6 @@
         },
         "mechanic": "kicker"
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-nut-collector",
-    "name": "Nut Collector",
-    "handledLines": [
-      "All Squirrels get +2/+2 as long as there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Squirrel"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -116136,50 +113708,6 @@
     }
   },
   {
-    "oracleId": "oracle-scuttletide",
-    "name": "Scuttletide",
-    "handledLines": [
-      "Crabs you control get +1/+1 as long as there are four or more card types among cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Crab"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "cardTypesInYourGraveyard"
-            },
-            "right": {
-              "kind": "const",
-              "n": 4
-            }
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-scythecat-cub",
     "name": "Scythecat Cub",
     "handledLines": [
@@ -120270,41 +117798,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-spider-suit",
-    "name": "Spider-Suit",
-    "handledLines": [
-      "Equipped creature gets +2/+2 and is a Spider Hero in addition to its other types."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addSubtypes": [
-              "Spider",
-              "Hero"
-            ],
-            "layer": 4
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-spiteful-banditry",
     "name": "Spiteful Banditry",
     "handledLines": [
@@ -120380,65 +117873,6 @@
               }
             },
             "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spiteful-sliver",
-    "name": "Spiteful Sliver",
-    "handledLines": [
-      "Sliver creatures you control have \"Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Sliver"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "damageDealt"
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "kind": "playerOrPlaneswalker"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealtDamage"
-              }
-            },
-            "layer": 6
           }
         }
       ]
@@ -120651,63 +118085,6 @@
                 }
               }
             }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-squirrel-nest",
-    "name": "Squirrel Nest",
-    "handledLines": [
-      "Enchanted land has \"{T}: Create a 1/1 green Squirrel creature token.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Create a 1/1 green Squirrel creature token.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "createToken",
-                    "spec": {
-                      "colors": [
-                        "G"
-                      ],
-                      "name": "Squirrel",
-                      "power": 1,
-                      "subtypes": [
-                        "Squirrel"
-                      ],
-                      "toughness": 1,
-                      "typeLine": "Token Creature — Squirrel",
-                      "types": [
-                        "Creature"
-                      ]
-                    }
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
           }
         }
       ]
@@ -122132,49 +119509,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-svyelun-of-sea-and-sky",
-    "name": "Svyelun of Sea and Sky",
-    "handledLines": [
-      "~ has indestructible as long as you control at least two other Merfolk."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 2,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "other"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Merfolk"
-                }
-              ]
-            }
-          },
-          "op": {
-            "addKeyword": "indestructible",
-            "layer": 6
           }
         }
       ]
@@ -124470,70 +121804,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-the-odd-acorn-gang",
-    "name": "The Odd Acorn Gang",
-    "handledLines": [
-      "Squirrels you control have \"{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "subtype",
-                "value": "Squirrel"
-              }
-            ]
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery.",
-                "effects": [
-                  {
-                    "op": "pumpUntilEot",
-                    "power": 2,
-                    "target": 0,
-                    "toughness": 2
-                  },
-                  {
-                    "keyword": "trample",
-                    "op": "grantKeywordUntilEot",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "filter": {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    },
-                    "kind": "creature"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "sorcery"
-            },
-            "layer": 6
           }
         }
       ]
@@ -128823,52 +126093,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-underworld-connections",
-    "name": "Underworld Connections",
-    "handledLines": [
-      "Enchanted land has \"{T}, Pay 1 life: Draw a card.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}, Pay 1 life: Draw a card.",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ],
-                "kind": "activated",
-                "targets": []
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                },
-                {
-                  "amount": 1,
-                  "kind": "payLife"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-undying-malice",
     "name": "Undying Malice",
     "handledLines": [
@@ -132489,34 +129713,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-werebear",
-    "name": "Werebear",
-    "handledLines": [
-      "~ gets +3/+3 as long as there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "op": {
-            "layer": 7,
-            "power": 3,
-            "sublayer": "d",
-            "toughness": 3
-          }
         }
       ]
     },
