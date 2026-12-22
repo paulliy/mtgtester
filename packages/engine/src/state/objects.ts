@@ -3707,7 +3707,11 @@ function queueObjectEventTriggers(
         if (ability.functionsInGraveyard !== true) continue;
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when || !('subject' in spec)) continue;
-        const from: SelectorSource = { cardId: card.cardId, controllerId: card.ownerId };
+        const from: SelectorSource = {
+          cardId: card.cardId,
+          objectId: card.id,
+          controllerId: card.ownerId,
+        };
         const matched = subjects.filter((s) =>
           spec.subject.kind === 'self'
             ? false
@@ -4056,6 +4060,9 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     // permanent, so nothing that gets here can be one.
     isToken: false,
     enteredThisTurn: false,
+    // "When you cast your commander" (Skyfire Phoenix), wherever it is cast from.
+    ...(spell.card?.isCommander === true ? { isCommander: true } : {}),
+    ...(spell.card === null || spell.card === undefined ? {} : { ownerId: spell.card.ownerId }),
   };
   const manaValue = spellManaValue(def, spell.announcedX);
   const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
@@ -4621,7 +4628,12 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
 
 /** Count a dying creature, and whether it died modified (CR 700.9), before it leaves. */
 function recordCreatureDeath(ctx: GameContext, perm: EnginePermanent): void {
-  if (!computeCharacteristics(ctx, perm).types.includes('Creature')) return;
+  const { types } = computeCharacteristics(ctx, perm);
+  // "If an enchantment was put into your graveyard from the battlefield this turn" (Kami of
+  // Transience): its owner's graveyard, whoever controlled it.
+  if (types.includes('Enchantment'))
+    ((ctx.state.turnHistory ??= {}).enchantmentToGraveyard ??= {})[perm.ownerId] = true;
+  if (!types.includes('Creature')) return;
   ctx.state.creaturesDiedThisTurn += 1;
   if (isModified(ctx, perm))
     (ctx.state.modifiedCreatureDiedThisTurn ??= {})[perm.controllerId] = true;
@@ -4720,6 +4732,45 @@ const PERMANENT_CARD_TYPES = [
   'Planeswalker',
 ] as const;
 
+/** What a trigger scan reads of an ability's source, on the battlefield or in a graveyard. */
+interface TriggerWatcher {
+  id: ObjectId;
+  cardId: CardId;
+  oracleId: OracleId;
+  name: string;
+  controllerId: PlayerId;
+  abilities: readonly Ability[];
+  /** How many times one event makes its abilities trigger. */
+  copies: () => number;
+}
+
+/**
+ * The graveyard cards with a triggered ability that functions there (CR 113.6k, Squee, Goblin
+ * Nabob), under their owner's control. Effects that make a permanent's abilities trigger
+ * additional times do not reach them.
+ */
+export function graveyardWatchers(ctx: GameContext): TriggerWatcher[] {
+  const watchers: TriggerWatcher[] = [];
+  for (const player of ctx.state.players) {
+    for (const card of player.graveyard) {
+      const abilities = ctx.defs
+        .get(card.oracleId)
+        ?.triggers.filter((ability) => ability.functionsInGraveyard === true);
+      if (abilities === undefined || abilities.length === 0) continue;
+      watchers.push({
+        id: card.id,
+        cardId: card.cardId,
+        oracleId: card.oracleId,
+        name: card.name,
+        controllerId: card.ownerId,
+        abilities,
+        copies: () => 1,
+      });
+    }
+  }
+  return watchers;
+}
+
 /**
  * Queue the `attackDeclared` triggers (CR 508.2a) for one declaration: `declared` is every creature
  * declared as an attacker, of any player. Per watcher ability and attacking player the attackers
@@ -4742,8 +4793,21 @@ function queueAttackDeclarationTriggersIn(
   declared: readonly EnginePermanent[],
 ): void {
   const attackingPlayers = [...new Set(declared.map((a) => a.controllerId))];
-  for (const source of ctx.state.battlefield) {
-    for (const ability of triggersOf(ctx, source)) {
+  const watchers: (TriggerWatcher & { attachedTo: string | null })[] = [
+    ...ctx.state.battlefield.map((source) => ({
+      id: source.id,
+      cardId: source.cardId,
+      oracleId: source.oracleId,
+      name: source.name,
+      controllerId: source.controllerId,
+      attachedTo: source.attachedTo,
+      abilities: triggersOf(ctx, source).filter((ability) => ability.functionsInGraveyard !== true),
+      copies: () => 1 + additionalTypedTriggerCopies(ctx, source),
+    })),
+    ...graveyardWatchers(ctx).map((watcher) => ({ ...watcher, attachedTo: null })),
+  ];
+  for (const source of watchers) {
+    for (const ability of source.abilities) {
       const spec = ability.trigger;
       if (spec === undefined || spec.when !== 'attackDeclared') continue;
       const watcherId = source.controllerId;
@@ -4828,7 +4892,7 @@ function queueAttackDeclarationTriggersIn(
           };
           if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from))
             continue;
-          const copies = 1 + additionalTypedTriggerCopies(ctx, source);
+          const copies = source.copies();
           for (let copy = 0; copy < copies; copy++) {
             ctx.state.pendingTriggers.push({
               controllerId: watcherId,
@@ -5028,86 +5092,104 @@ export function queuePlayerTriggersForEvent(
   combatDamage?: boolean,
 ): void {
   assertTriggerEventFamily(when, 'player');
+  /** The event as `ability` sees it from a source `controllerId` controls, or null: no trigger. */
+  const eventFor = (
+    ability: Ability,
+    watcher: { cardId: CardId; id: ObjectId; controllerId: PlayerId },
+  ): { eventPlayerId: PlayerId; oncePerTurn: boolean } | null => {
+    const spec = ability.trigger;
+    if (spec === undefined || spec.when !== when) return null;
+    if (
+      (spec.when === 'losesLife' || spec.when === 'gainsLife') &&
+      spec.firstTimeEachTurn === true &&
+      firstThisTurn !== true
+    )
+      return null;
+    if (
+      spec.when === 'drawsCard' &&
+      spec.ordinalThisTurn !== undefined &&
+      ctx.state.players.find((candidate) => candidate.id === playerId)?.cardsDrawnThisTurn !==
+        spec.ordinalThisTurn
+    )
+      return null;
+    if (spec.player === 'you' && watcher.controllerId !== playerId) return null;
+    if (
+      spec.player === 'opponent' &&
+      !opponentsOf(ctx, watcher.controllerId).some((opponent) => opponent.id === playerId)
+    )
+      return null;
+    if (
+      spec.when === 'playerDealtDamage' &&
+      spec.sourceController === 'opponent' &&
+      !opponentsOf(ctx, watcher.controllerId).some((opponent) => opponent.id === sourceControllerId)
+    )
+      return null;
+    if (
+      spec.when === 'playerDealtDamage' &&
+      spec.sourceController === 'you' &&
+      sourceControllerId !== watcher.controllerId
+    )
+      return null;
+    if (spec.when === 'playerDealtDamage' && spec.noncombat === true && combatDamage !== false)
+      return null;
+    const eventPlayerId =
+      spec.when === 'playerDealtDamage' && sourceControllerId !== undefined
+        ? sourceControllerId
+        : playerId;
+    const source: SelectorSource = {
+      cardId: watcher.cardId,
+      objectId: watcher.id,
+      controllerId: watcher.controllerId,
+      eventPlayerId,
+    };
+    if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, source))
+      return null;
+    return {
+      eventPlayerId,
+      oncePerTurn: spec.when === 'commitsCrime' && spec.oncePerTurn === true,
+    };
+  };
+  const queue = (
+    ability: Ability,
+    watcher: Pick<TriggerWatcher, 'id' | 'cardId' | 'oracleId' | 'name' | 'controllerId'>,
+    eventPlayerId: PlayerId,
+  ): void => {
+    ctx.state.pendingTriggers.push({
+      controllerId: watcher.controllerId,
+      sourceCardId: watcher.cardId,
+      sourceObjectId: watcher.id,
+      sourceOracleId: watcher.oracleId,
+      sourceName: watcher.name,
+      ability,
+      scope: { eventPlayerId, ...(amount !== undefined ? { damageDealt: amount } : {}) },
+    });
+    debug(ctx, 'stack', `${when} trigger queued: ${watcher.name}`);
+  };
   // One read scope for the scan: it only queues triggers, so the board's characteristics are
   // digested once rather than once per permanent (quadratic on a wide board).
   withReadScope(ctx, () => {
     for (const perm of ctx.state.battlefield) {
       for (const ability of triggersOf(ctx, perm)) {
-        const spec = ability.trigger;
-        if (spec === undefined || spec.when !== when) continue;
-        if (
-          (spec.when === 'losesLife' || spec.when === 'gainsLife') &&
-          spec.firstTimeEachTurn === true &&
-          firstThisTurn !== true
-        )
-          continue;
-        if (
-          spec.when === 'drawsCard' &&
-          spec.ordinalThisTurn !== undefined &&
-          ctx.state.players.find((candidate) => candidate.id === playerId)?.cardsDrawnThisTurn !==
-            spec.ordinalThisTurn
-        )
-          continue;
-        if (spec.player === 'you' && perm.controllerId !== playerId) continue;
-        if (
-          spec.player === 'opponent' &&
-          !opponentsOf(ctx, perm.controllerId).some((opponent) => opponent.id === playerId)
-        )
-          continue;
-        if (
-          spec.when === 'playerDealtDamage' &&
-          spec.sourceController === 'opponent' &&
-          !opponentsOf(ctx, perm.controllerId).some(
-            (opponent) => opponent.id === sourceControllerId,
-          )
-        )
-          continue;
-        if (
-          spec.when === 'playerDealtDamage' &&
-          spec.sourceController === 'you' &&
-          sourceControllerId !== perm.controllerId
-        )
-          continue;
-        if (spec.when === 'playerDealtDamage' && spec.noncombat === true && combatDamage !== false)
-          continue;
-        const eventPlayerId =
-          spec.when === 'playerDealtDamage' && sourceControllerId !== undefined
-            ? sourceControllerId
-            : playerId;
-        const source: SelectorSource = {
-          cardId: perm.cardId,
-          controllerId: perm.controllerId,
-          eventPlayerId,
-        };
-        if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, source))
-          continue;
+        if (ability.functionsInGraveyard === true) continue;
+        const event = eventFor(ability, perm);
+        if (event === null) continue;
         // "This ability triggers only once each turn" (Hardbristle Bandit), per object.
-        if (spec.when === 'commitsCrime' && spec.oncePerTurn === true) {
+        if (event.oncePerTurn) {
           const index = triggersOf(ctx, perm).indexOf(ability);
           if (perm.triggeredOnceThisTurn?.includes(index) === true) continue;
           perm.triggeredOnceThisTurn = [...(perm.triggeredOnceThisTurn ?? []), index];
         }
         // A once-each-turn trigger is capped at one, however many extra times an effect would
         // make it trigger (CR 603.2d).
-        const copies =
-          spec.when === 'commitsCrime' && spec.oncePerTurn === true
-            ? 1
-            : 1 + additionalTypedTriggerCopies(ctx, perm);
-        for (let copy = 0; copy < copies; copy++) {
-          ctx.state.pendingTriggers.push({
-            controllerId: perm.controllerId,
-            sourceCardId: perm.cardId,
-            sourceObjectId: perm.id,
-            sourceOracleId: perm.oracleId,
-            sourceName: perm.name,
-            ability,
-            scope: {
-              eventPlayerId,
-              ...(amount !== undefined ? { damageDealt: amount } : {}),
-            },
-          });
-          debug(ctx, 'stack', `${when} trigger queued: ${perm.name}`);
-        }
+        const copies = event.oncePerTurn ? 1 : 1 + additionalTypedTriggerCopies(ctx, perm);
+        for (let copy = 0; copy < copies; copy++) queue(ability, perm, event.eventPlayerId);
+      }
+    }
+    // Abilities that function in the graveyard (Forsaken Miner, Dogged Detective).
+    for (const watcher of graveyardWatchers(ctx)) {
+      for (const ability of watcher.abilities) {
+        const event = eventFor(ability, watcher);
+        if (event !== null) queue(ability, watcher, event.eventPlayerId);
       }
     }
   });

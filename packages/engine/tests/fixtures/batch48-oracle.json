@@ -1,0 +1,1247 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "c85b06d7cbde8679249a459bceca5670fd37e1f416dee35d1ec195af41f8d402",
+      "card": {
+        "oracleId": "09ff28b1-b6c9-48e6-b12e-2f0e644f709f",
+        "scryfallId": "6987d609-ba0f-42bf-9b61-bdfb943c03b5",
+        "name": "Gravecrawler",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie"
+        ],
+        "oracleText": "This creature can't block.\nYou may cast this card from your graveyard as long as you control a Zombie.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5285500c2e48e1587d1aea072448f21e911dfb1997acccd4c3092e6bd601f33e",
+      "card": {
+        "oracleId": "05551d91-50c6-46d1-86a4-cd3d177d0923",
+        "scryfallId": "868856b7-8875-43c1-8249-0f8fb2c8319b",
+        "name": "Anim Pakal, Thousandth Moon",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Whenever you attack with one or more non-Gnome creatures, put a +1/+1 counter on Anim Pakal, then create X 1/1 colorless Gnome artifact creature tokens that are tapped and attacking, where X is the number of +1/+1 counters on Anim Pakal.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dc8d016bf55e77f63d149f381257df364be0efd40c24a3b7f44af618594e0d5a",
+      "card": {
+        "oracleId": "d37e0127-6f68-438e-8b9e-a71bb3c34733",
+        "scryfallId": "1679f74d-00f8-436c-9f8c-aa3f843a546c",
+        "name": "Forsaken Miner",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Skeleton Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Skeleton",
+          "Rogue"
+        ],
+        "oracleText": "This creature can't block.\nWhenever you commit a crime, you may pay {B}. If you do, return this card from your graveyard to the battlefield. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf672b0b9a6c9b77e490c3d50d586b30e38e0ae2ea4314f96710b672b1b2409f",
+      "card": {
+        "oracleId": "276dc5c8-c8cf-4b9c-ad75-31876e6e040a",
+        "scryfallId": "e6456329-b521-474b-bfb5-bfcd7e52b5f8",
+        "name": "The Indomitable",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Trample\nWhenever a creature you control deals combat damage to a player, draw a card.\nCrew 3\nYou may cast this card from your graveyard as long as you control three or more tapped Pirates and/or Vehicles.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "799454f5fe87ba179ab039174522b0b2a27c5567f62a02e989373c15adc90cc7",
+      "card": {
+        "oracleId": "a7dc2e62-1c50-4ed7-b71f-2d782a447a5e",
+        "scryfallId": "32cf273e-b8f7-434b-9d5d-883dfd6f7423",
+        "name": "Cauldron Familiar",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Cat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat"
+        ],
+        "oracleText": "When this creature enters, each opponent loses 1 life and you gain 1 life.\nSacrifice a Food: Return this card from your graveyard to the battlefield.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "24f3b812c9d708984d46d700cc400008b0cb91ea0ee31a8f4d6f604f8a47c20e",
+      "card": {
+        "oracleId": "0ef760f4-bbec-4735-8d60-fc24d973452a",
+        "scryfallId": "8aabc541-ff2a-416f-a973-44eda8ec4706",
+        "name": "Squee, Goblin Nabob",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Goblin",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin"
+        ],
+        "oracleText": "At the beginning of your upkeep, you may return this card from your graveyard to your hand.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6c5d20cefcfdb93ec77086d1bf7c713a5e75d04eba0249af24d1b128b87c7e5d",
+      "card": {
+        "oracleId": "77eb76cf-a361-44e0-aeee-e8ef4b695799",
+        "scryfallId": "8b900c71-713b-4b7e-b4be-ad9f4aa0c139",
+        "name": "Persistent Marshstalker",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Rat Berserker",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Rat",
+          "Berserker"
+        ],
+        "oracleText": "This creature gets +1/+0 for each other Rat you control.\nThreshold — Whenever you attack with one or more Rats, if there are seven or more cards in your graveyard, you may pay {2}{B}. If you do, return this card from your graveyard to the battlefield tapped and attacking.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Threshold"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "08ec02a983b00b748303e2c90c2fdcb69ae37b2adee075933ad5a9a7dd7ab940",
+      "card": {
+        "oracleId": "fd4a1f4b-674d-41f3-a9a6-c2b65bf5c1ab",
+        "scryfallId": "be6ba2e4-e657-4a2d-8f5f-255376d861b3",
+        "name": "Vivi's Persistence",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"\nWhenever your commander enters or attacks, you may pay {2}. If you do, return this card from your graveyard to your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20189db137c1f9efdab70fa748a6f82b1e706f394d423a3e12d04052951b3996",
+      "card": {
+        "oracleId": "40bb7b6b-a75d-4b59-ba45-a5801dcd59a1",
+        "scryfallId": "76bdc912-61da-428d-b0d7-3a38676a402a",
+        "name": "Phoenix Chick",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Phoenix",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phoenix"
+        ],
+        "oracleText": "Flying, haste\nThis creature can't block.\nWhenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "83180288afbd8cf0c2a41e690ca0e20ccb0447462e9c31ec3392063e30e64e04",
+      "card": {
+        "oracleId": "e1fb696f-1df8-4571-9710-0d79001326d3",
+        "scryfallId": "cde542de-0b87-4eb1-be05-abdb729ada10",
+        "name": "Oathsworn Vampire",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Knight"
+        ],
+        "oracleText": "This creature enters tapped.\nYou may cast this card from your graveyard if you gained life this turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb5b328230e46239f34364f9d35cb13b00f7310f191e07a061bcb01d90b76540",
+      "card": {
+        "oracleId": "15afdd88-05fc-4335-8a55-c6ee702f3bef",
+        "scryfallId": "9b741d88-513a-4f47-a4fd-af42c5e44b6d",
+        "name": "Genesis",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Incarnation"
+        ],
+        "oracleText": "At the beginning of your upkeep, if this creature is in your graveyard, you may pay {2}{G}. If you do, return target creature card from your graveyard to your hand.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "870742cc16a5b5167290ba301995a8d29d9e2915744ab07fe7f1d54589d300c7",
+      "card": {
+        "oracleId": "1a6fce11-e77c-41f1-9ff7-9a93b18071db",
+        "scryfallId": "e6b3f460-92ba-4af0-aad9-cf86615d4177",
+        "name": "Ebondeath, Dracolich",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Zombie Dragon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Dragon"
+        ],
+        "oracleText": "Flash\nFlying\nEbondeath enters tapped.\nYou may cast this card from your graveyard if a creature not named Ebondeath, Dracolich died this turn.",
+        "power": "5",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5218784d93ecd214981b26e3a0edfbae00edcff49ce48faeb37c3ad487254be2",
+      "card": {
+        "oracleId": "86ef2ceb-b7e6-4451-92ec-8528ea191d3a",
+        "scryfallId": "b5aaaee0-9a61-45df-821e-cce516f8de6a",
+        "name": "Old One Eye",
+        "manaCost": "{5}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Tyranid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Tyranid"
+        ],
+        "oracleText": "Trample\nOther creatures you control have trample.\nWhen Old One Eye enters, create a 5/5 green Tyranid creature token.\nFast Healing — At the beginning of your first main phase, you may discard two cards. If you do, return this card from your graveyard to your hand.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Fast Healing",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7b13dd9e02bc47f1f7e79b0b509158af803cece894b3a907d63c94d5b02748b1",
+      "card": {
+        "oracleId": "a621c5f6-c1c6-4bc9-88b1-f459efa07a39",
+        "scryfallId": "e07c876e-ae1c-4b54-8d8a-9f3fd76ca64c",
+        "name": "Smoke Shroud",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 and has flying.\nWhen a Ninja you control enters, you may return this card from your graveyard to the battlefield attached to that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a1908709ad271b80da7b762363dfaa1367240fd47704c4c3f0ad46518e9ef79a",
+      "card": {
+        "oracleId": "c5a1516a-5e01-48c5-88c7-2178f4b2ad24",
+        "scryfallId": "57d1f729-0d7c-4122-9bca-f3b08cf6fe4f",
+        "name": "Dogged Detective",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rogue"
+        ],
+        "oracleText": "When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nWhenever an opponent draws their second card each turn, you may return this card from your graveyard to your hand.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e3e340cca9807a7d9d913c5ed8b326896c234800e2854fca334ef40d0d857c0c",
+      "card": {
+        "oracleId": "3a16bdda-8499-47e4-b870-b9576f4c1a83",
+        "scryfallId": "73903784-06c9-48ec-9d4a-e78461903617",
+        "name": "Master of Death",
+        "manaCost": "{1}{U}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Zombie Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Wizard"
+        ],
+        "oracleText": "When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nAt the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "edd2ea65cacd9ae834caa72ba92d61963a66d0e0cc184e891e650ca07872eb63",
+      "card": {
+        "oracleId": "215c287d-56a5-46da-b49e-8524b6d320a4",
+        "scryfallId": "5a0c2773-3205-4ac4-b31c-c54fb06fdd7c",
+        "name": "Sword of the Meek",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+2.\nEquip {2}\nWhenever a 1/1 creature you control enters, you may return this card from your graveyard to the battlefield, then attach it to that creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "193e3b8a647d87b25b5c230985a59d89fdb1a91b9eeb6ca85a4155f630828e55",
+      "card": {
+        "oracleId": "fe7cc414-42d0-4dad-8516-7a0be0860a67",
+        "scryfallId": "38e87542-50f7-4812-9338-84e4b9b7bb44",
+        "name": "M.O.D.O.K.",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Artifact Creature — Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Villain"
+        ],
+        "oracleText": "Flying, lifelink\nMental Organism — Pay 3 life: M.O.D.O.K. connives. Activate only during your turn. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nDesigned Only for Killing — Creatures your opponents control get -1/-1.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mental Organism",
+          "Flying",
+          "Lifelink",
+          "Designed Only for Killing",
+          "Connive"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5dededbb391eca795849a1725defabce691a1c50e2649cbbaf57cb53e6b8fc83",
+      "card": {
+        "oracleId": "f62f3f4e-d506-43a9-91d8-bbc86e0a9167",
+        "scryfallId": "a01e7a3f-9654-4f72-8adc-20dad0b5d14e",
+        "name": "Gryff's Boon",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +1/+0 and has flying.\n{3}{W}: Return this card from your graveyard to the battlefield attached to target creature. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e26283cc3985d1e7e40cca554d5fc43c9a3d48c348a1e165ca7c02fcd853f01e",
+      "card": {
+        "oracleId": "e28a3f0e-40bd-4293-b5eb-ec9d185c1e1c",
+        "scryfallId": "e91c4509-918e-44ba-aa13-1991199fee9f",
+        "name": "Essence Anchor",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n{T}: Create a 2/2 black Zombie Druid creature token. Activate only during your turn and only if a card left your graveyard this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b213f41ff8999c441404be0b4cca5ccabafee0ed3b064bce897d835931d041d3",
+      "card": {
+        "oracleId": "e4275202-4960-4cde-b941-27be8163ad6e",
+        "scryfallId": "ca79cd21-daaa-4a1c-bab5-cc4c783994ae",
+        "name": "Poxwalkers",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie"
+        ],
+        "oracleText": "Deathtouch\nCurse of the Walking Pox — Whenever you cast a spell from anywhere other than your hand, return this card from your graveyard to the battlefield tapped.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Curse of the Walking Pox",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "916146543516b091bb0827cdf88bf07376ab798dfb2d6ed5ce9f3baed4e4d470",
+      "card": {
+        "oracleId": "32972d7a-c7c6-437c-8e7c-6c7d56b130e4",
+        "scryfallId": "8b39ee60-c467-4145-8ca7-123eef01791e",
+        "name": "Scourge of Nel Toth",
+        "manaCost": "{5}{B}{B}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Dragon"
+        ],
+        "oracleText": "Flying\nYou may cast this creature from your graveyard by paying {B}{B} and sacrificing two creatures rather than paying its mana cost.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ac09e4f307e8cd853a94b09dd803247e2236f92c6220c7e28ef2ade1d9279eb2",
+      "card": {
+        "oracleId": "6c4a0e3d-c63c-4acf-8386-b51f1ec37463",
+        "scryfallId": "e22f11a1-0cbd-4b36-8dbd-37ba29ad4608",
+        "name": "Grafted Butcher",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Phyrexian Samurai",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Samurai"
+        ],
+        "oracleText": "When this creature enters, Phyrexians you control gain menace until end of turn.\nOther Phyrexians you control get +1/+1.\n{3}{B}, Sacrifice an artifact or creature: Return this card from your graveyard to the battlefield. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "03ecb574fc46c53999aa3a2439a20847f9bf270ad91815feb09cdd88cc32da04",
+      "card": {
+        "oracleId": "76ae3779-c821-4cd3-8d0f-8c42d1206ce4",
+        "scryfallId": "6a1c710b-bd67-4174-ab02-6ae98a7575ac",
+        "name": "Gutterbones",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Skeleton Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Skeleton",
+          "Warrior"
+        ],
+        "oracleText": "This creature enters tapped.\n{1}{B}: Return this card from your graveyard to your hand. Activate only during your turn and only if an opponent lost life this turn.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0eef14d16679bae77fed2b222abd070696aaefd262a44713a1603d10a325f051",
+      "card": {
+        "oracleId": "eef40ab2-9e17-4e8d-9e58-1a82ab871b5b",
+        "scryfallId": "55a3a094-48c5-4da5-8626-e30a0e8d8f3a",
+        "name": "Boneyard Scourge",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWhenever a Dragon you control dies while this card is in your graveyard, you may pay {1}{B}. If you do, return this card from your graveyard to the battlefield.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89fdb7d86525aa34a13f84473710ecce5c02fc3522f502ccd0a3679a6cd27f54",
+      "card": {
+        "oracleId": "8571bd94-66c0-4cca-b10f-2c34062d008e",
+        "scryfallId": "30be9a07-5803-4bef-9313-391c926bfcec",
+        "name": "Interceptor, Shadow's Hound",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Dog",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dog"
+        ],
+        "oracleText": "Menace\nAssassins you control have menace.\nWhenever you attack with one or more legendary creatures, you may pay {2}{B}. If you do, return this card from your graveyard to the battlefield tapped and attacking.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "39bc65a9f94a05b41c1cbc20ab4856172fc31adf69ba9deac7579865b65d7226",
+      "card": {
+        "oracleId": "67d55b4f-944e-4376-93ed-1a240bca1eae",
+        "scryfallId": "c50a8053-7e79-4e0f-8e72-8df089377cd1",
+        "name": "Silversmote Ghoul",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Vampire"
+        ],
+        "oracleText": "At the beginning of your end step, if you gained 3 or more life this turn, return this card from your graveyard to the battlefield tapped.\n{1}{B}, Sacrifice this creature: Draw a card.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5656a1e356e141d601ce100066baa600f7ffcac41837f63b7cfa867c4394f101",
+      "card": {
+        "oracleId": "66de5b97-0de0-422c-a351-bfe55ad4503a",
+        "scryfallId": "98319aec-f95b-4343-beb9-7804551369f3",
+        "name": "Master's Guidance",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you attack with two or more legendary creatures, put a +1/+1 counter on each of up to two target attacking creatures.\nAt the beginning of your end step, if you control a creature with power 4 or greater, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8889002b8667ea3e270156c0ebc8f797baefc56b9795ed74a42e01e1328f0e69",
+      "card": {
+        "oracleId": "7baffe00-78a4-4675-9c74-29eb3882bd01",
+        "scryfallId": "7d038a59-e589-45f4-b5ef-6d2f9875d560",
+        "name": "Kami of Transience",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "oracleText": "Trample\nWhenever you cast an enchantment spell, put a +1/+1 counter on this creature.\nAt the beginning of each end step, if an enchantment was put into your graveyard from the battlefield this turn, you may return this card from your graveyard to your hand.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "40738373fc9e704d693609a9ae64056c61dee808536573cbf2d43ab85d98048f",
+      "card": {
+        "oracleId": "8d83dfb3-5662-4109-b465-bf5f257e58a5",
+        "scryfallId": "dee1d595-a998-4652-931f-a1a72446f3a6",
+        "name": "Tide Skimmer",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Drake",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Drake"
+        ],
+        "oracleText": "Flying\nWhenever you attack with two or more creatures with flying, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a59993cc7de0f3260e216a0258a85e719cf17a15aa74c4754b640d4220ab371e",
+      "card": {
+        "oracleId": "3280488d-e94b-4d53-b279-c32ed711d4bc",
+        "scryfallId": "651503a2-5d1e-408a-9cdc-0cee05ab3ef0",
+        "name": "Council's Deliberation",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw a card.\nWhenever you scry, if you control an Island, you may exile this card from your graveyard. If you do, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4ab78fc4ed70e73769c2a5d4814590c2629a04183383d8e123ecf7ec275ac775",
+      "card": {
+        "oracleId": "04d8615c-3883-4251-9790-1d8a4a40e142",
+        "scryfallId": "0f57fc0c-cab1-4eb0-a58a-0c7a762f1572",
+        "name": "Eternal Dragon",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Dragon Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Spirit"
+        ],
+        "oracleText": "Flying\n{3}{W}{W}: Return this card from your graveyard to your hand. Activate only during your upkeep.\nPlainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Plainscycling",
+          "Landcycling",
+          "Typecycling",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cc3def9114f8e8ffaac0d5d1f9adb55c587d76ed49771e3021c73044f3e15a6e",
+      "card": {
+        "oracleId": "8fdb3350-a6ff-4d02-a649-10663436c40f",
+        "scryfallId": "605b0d7d-4ece-4ad8-bf59-86ac121ccafe",
+        "name": "Skyfire Phoenix",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Phoenix",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phoenix"
+        ],
+        "oracleText": "Flying, haste\nWhen you cast your commander, return this card from your graveyard to the battlefield.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8e16a9aa1a888378868bffe77b2e5ac8f72d5fd547cd1d1609c4744f358d456",
+      "card": {
+        "oracleId": "018327d1-a3ba-4912-9c88-f0f0c54a1750",
+        "scryfallId": "81756844-c642-406f-842d-35c1e404fec0",
+        "name": "Fear of Infinity",
+        "manaCost": "{1}{U}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Enchantment Creature — Nightmare",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare"
+        ],
+        "oracleText": "Flying, lifelink\nThis creature can't block.\nEerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, you may return this card from your graveyard to your hand.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink",
+          "Eerie"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1c60c2cb2d08cd29a73e9c05208bfc629c86e3289f9e8e6055d1a875a4d10fda",
+      "card": {
+        "oracleId": "2dd32fec-5bc3-4cc0-a9b4-814229a64914",
+        "scryfallId": "76610e6e-b60f-494f-bb11-68371eb494f2",
+        "name": "Balustrade Wurm",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Wurm",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wurm"
+        ],
+        "oracleText": "This spell can't be countered.\nTrample, haste\nDelirium — {2}{G}{G}: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if there are four or more card types among cards in your graveyard and only as a sorcery.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delirium",
+          "Haste",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

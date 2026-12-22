@@ -477,6 +477,18 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     }
   }
 
+  // "Whenever a 1/1 creature you control enters" (Sword of the Meek): exactly those numbers, as
+  // the event sees them.
+  const sizeMatch = noun.match(/^(\d+)\/(\d+) (.*creature.*)$/);
+  if (sizeMatch !== null) {
+    const power = Number(sizeMatch[1]);
+    const toughness = Number(sizeMatch[2]);
+    parts.push(powerAtLeast(power), powerAtMost(power), toughnessAtLeast(toughness), {
+      kind: 'toughnessAtMost',
+      n: toughness,
+    });
+    noun = sizeMatch[3] as string;
+  }
   // "…with power 4 or greater" is the outermost clause, so it comes off before the control
   // suffix it wraps. Event-only — see `powerAtLeast` in `cards/selector.ts`.
   // "…with power 2 or less" (Raid Bombardment) is the same event-time check, bounded above.

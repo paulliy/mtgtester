@@ -1,5 +1,5 @@
 import { playerLifeLocked } from '../state/phasing';
-import type { ObjectId } from '@mtg/shared';
+import type { ObjectId, OracleId } from '@mtg/shared';
 import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { chooseCard } from '../effects/choose';
@@ -28,6 +28,8 @@ export interface SpellPaymentRequest {
   sourceOracleId: string;
   sourceIsCommander: boolean;
   spellDefinition?: import('../cards/definition').CardDefinition;
+  /** The costs are an activated ability's (a graveyard card's), not a spell's. */
+  activation?: true;
   x?: number;
   targetLifeTax?: number;
   energyAlternativeCost?: number;
@@ -185,12 +187,20 @@ export function planSpellPayment(
   const taps = new Set<string>();
   const consumed = new Set<string>();
   const choices: SpellPaymentChoice[] = [];
-  const allows = allowanceFor(ctx, player.id, {
-    kind: 'castSpell',
-    oracleId: request.sourceOracleId,
-    isCommander: request.sourceIsCommander,
-    ...(request.spellDefinition === undefined ? {} : { spellDefinition: request.spellDefinition }),
-  });
+  const allows = allowanceFor(
+    ctx,
+    player.id,
+    request.activation === true
+      ? { kind: 'activateAbility', sourceOracleId: request.sourceOracleId as OracleId }
+      : {
+          kind: 'castSpell',
+          oracleId: request.sourceOracleId,
+          isCommander: request.sourceIsCommander,
+          ...(request.spellDefinition === undefined
+            ? {}
+            : { spellDefinition: request.spellDefinition }),
+        },
+  );
   function search(index: number): SpellPaymentWitness | null {
     const group = groups[index];
     if (group === undefined) {
@@ -355,7 +365,7 @@ export function* chooseSpellPayment(
               : 'Exile';
     const chosen = yield* chooseCard(ctx, {
       player: player.id,
-      prompt: `${player.id}: choose a card to ${verb.toLowerCase()} as a spell cost.`,
+      prompt: `${player.id}: choose a card to ${verb.toLowerCase()} as ${request.activation === true ? 'an activation' : 'a spell'} cost.`,
       cards: candidates,
       type: kind === 'tapOther' ? 'tapCost' : verb.toLowerCase(),
       verb,

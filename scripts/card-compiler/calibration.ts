@@ -7,7 +7,8 @@
  * is a card that is not among the trial's own targets, entered at the back-translation stage with
  * an ordinary prompt file, so the worker cannot tell it from a real card.
  *
- * - `same` cases are patches a hand audit found correct (trial 01's and trial 02's audits).
+ * - `same` cases are patches a hand audit found correct (trial 01's and trial 02's audits, and the
+ *   campaign's pilot chunk audits).
  * - `different` cases are the two patches those audits found wrong, and one deliberately broken
  *   variant of each correct patch, made with the IR mutation operators
  *   (`packages/engine/tests/mutation/operators.ts`): a flipped "you may", a widened target, a
@@ -115,6 +116,22 @@ const TRIAL_02_AUDITED = [
   'the-fifth-doctor',
 ];
 
+/** Campaign chunks 001 and 002: patches the pilot chunks' full audits read and found correct. */
+const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
+  ...['champion-s-helm', 'kenrith-s-transformation'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-001',
+  })),
+  ...[
+    'combat-research',
+    'elvish-reclaimer',
+    'loyal-warhound',
+    'ominous-seas',
+    'oversold-cemetery',
+    'vaultborn-tyrant',
+  ].map((slug) => ({ slug, trial: 'docs/reviews/card-compiler-trial-chunk-002' })),
+];
+
 interface PatchFile {
   name: string;
   def: Partial<CardDefinition>;
@@ -186,6 +203,7 @@ export function buildCalibrationSet(): CalibrationCase[] {
     ...TRIAL_01_PATCHES.map((slug) => ({ slug, trial: TRIAL_01, audit: 'trial 01 audit' })),
     ...TRIAL_02_AUDITED.map((slug) => ({ slug, trial: TRIAL_02, audit: 'trial 02 audit' })),
     ...CAMPAIGN_WRONG.map(({ slug, trial }) => ({ slug, trial, audit: 'campaign audit' })),
+    ...CAMPAIGN_AUDITED.map(({ slug, trial }) => ({ slug, trial, audit: 'pilot chunk audit' })),
   ];
   const campaignWrong = new Map(CAMPAIGN_WRONG.map((entry) => [entry.slug, entry.origin]));
   for (const { slug, trial, audit } of sources) {

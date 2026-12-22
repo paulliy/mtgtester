@@ -1479,59 +1479,6 @@
       }
     },
     {
-      "id": "dogged-detective",
-      "name": "Dogged Detective",
-      "expected": "same",
-      "origin": "trial 02 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "drawsCard",
-              "player": "opponent",
-              "ordinalThisTurn": 2
-            },
-            "optional": true,
-            "functionsInGraveyard": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "description": "Whenever an opponent draws their second card each turn, you may return this card from your graveyard to your hand."
-          }
-        ]
-      }
-    },
-    {
-      "id": "dogged-detective~flip-optional-to-false",
-      "name": "Dogged Detective",
-      "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: triggers[0]: flip optional to false",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "drawsCard",
-              "player": "opponent",
-              "ordinalThisTurn": 2
-            },
-            "functionsInGraveyard": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "description": "Whenever an opponent draws their second card each turn, you may return this card from your graveyard to your hand."
-          }
-        ]
-      }
-    },
-    {
       "id": "astral-cornucopia",
       "name": "Astral Cornucopia",
       "expected": "same",
@@ -2190,6 +2137,648 @@
           ],
           "description": "Sacrifice two lands. Search your library for four basic land cards, put them onto the battlefield tapped, then shuffle."
         }
+      }
+    },
+    {
+      "id": "champion-s-helm",
+      "name": "Champion's Helm",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "attachedToSource"
+                },
+                {
+                  "kind": "supertype",
+                  "value": "Legendary"
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addKeyword": "hexproof"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenrith-s-transformation",
+      "name": "Kenrith's Transformation",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 4,
+              "setTypes": ["Creature"],
+              "setSubtypes": ["Elk"]
+            }
+          },
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 5,
+              "setColors": ["G"]
+            }
+          },
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 6,
+              "loseAllAbilities": true
+            }
+          },
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "b",
+              "power": {
+                "kind": "const",
+                "n": 3
+              },
+              "toughness": {
+                "kind": "const",
+                "n": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenrith-s-transformation~const-n-n",
+      "name": "Kenrith's Transformation",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[3].op.power: const 3 - 1",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 4,
+              "setTypes": ["Creature"],
+              "setSubtypes": ["Elk"]
+            }
+          },
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 5,
+              "setColors": ["G"]
+            }
+          },
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 6,
+              "loseAllAbilities": true
+            }
+          },
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "b",
+              "power": {
+                "kind": "const",
+                "n": 2
+              },
+              "toughness": {
+                "kind": "const",
+                "n": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "combat-research",
+      "name": "Combat Research",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "attachedToSource"
+                },
+                {
+                  "kind": "supertype",
+                  "value": "Legendary"
+                }
+              ]
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "d",
+              "power": 1,
+              "toughness": 1
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "attachedToSource"
+                },
+                {
+                  "kind": "supertype",
+                  "value": "Legendary"
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addWard": {
+                "kind": "mana",
+                "cost": {
+                  "generic": 1,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "elvish-reclaimer",
+      "name": "Elvish Reclaimer",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "self"
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "d",
+              "power": 2,
+              "toughness": 2
+            },
+            "condition": {
+              "kind": "compareValues",
+              "left": {
+                "kind": "countCardsInZone",
+                "zone": "graveyard",
+                "selector": {
+                  "kind": "type",
+                  "value": "Land"
+                },
+                "owner": "you"
+              },
+              "cmp": ">=",
+              "right": {
+                "kind": "const",
+                "n": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "elvish-reclaimer~const-n-n",
+      "name": "Elvish Reclaimer",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].condition.right: const 3 + 1",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "self"
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "d",
+              "power": 2,
+              "toughness": 2
+            },
+            "condition": {
+              "kind": "compareValues",
+              "left": {
+                "kind": "countCardsInZone",
+                "zone": "graveyard",
+                "selector": {
+                  "kind": "type",
+                  "value": "Land"
+                },
+                "owner": "you"
+              },
+              "cmp": ">=",
+              "right": {
+                "kind": "const",
+                "n": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "loyal-warhound",
+      "name": "Loyal Warhound",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "self"
+              },
+              "condition": {
+                "kind": "opponentControlsMore",
+                "selector": {
+                  "kind": "type",
+                  "value": "Land"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "searchLibrary",
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Plains"
+                    }
+                  ]
+                },
+                "destinations": [
+                  {
+                    "zone": "battlefield",
+                    "tapped": true
+                  }
+                ]
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "description": "When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "loyal-warhound~drop-trigger-condition",
+      "name": "Loyal Warhound",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "searchLibrary",
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Plains"
+                    }
+                  ]
+                },
+                "destinations": [
+                  {
+                    "zone": "battlefield",
+                    "tapped": true
+                  }
+                ]
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "description": "When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ominous-seas",
+      "name": "Ominous Seas",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "removeCounters",
+                "counter": "foreshadow",
+                "count": 8
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [],
+              "effects": [
+                {
+                  "op": "createToken",
+                  "spec": {
+                    "name": "Kraken",
+                    "typeLine": "Token Creature — Kraken",
+                    "types": ["Creature"],
+                    "subtypes": ["Kraken"],
+                    "colors": ["U"],
+                    "power": 8,
+                    "toughness": 8
+                  },
+                  "count": {
+                    "kind": "const",
+                    "n": 1
+                  }
+                }
+              ],
+              "description": "Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ominous-seas~const-n-n",
+      "name": "Ominous Seas",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 - 1",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "removeCounters",
+                "counter": "foreshadow",
+                "count": 8
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [],
+              "effects": [
+                {
+                  "op": "createToken",
+                  "spec": {
+                    "name": "Kraken",
+                    "typeLine": "Token Creature — Kraken",
+                    "types": ["Creature"],
+                    "subtypes": ["Kraken"],
+                    "colors": ["U"],
+                    "power": 8,
+                    "toughness": 8
+                  },
+                  "count": {
+                    "kind": "const",
+                    "n": 0
+                  }
+                }
+              ],
+              "description": "Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "oversold-cemetery",
+      "name": "Oversold Cemetery",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you",
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "countCardsInZone",
+                  "zone": "graveyard",
+                  "selector": {
+                    "kind": "type",
+                    "value": "Creature"
+                  },
+                  "owner": "you"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 4
+                }
+              }
+            },
+            "optional": true,
+            "targets": [
+              {
+                "kind": "cardInGraveyard",
+                "filter": {
+                  "kind": "type",
+                  "value": "Creature"
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "graveyardToHand",
+                "target": 0
+              }
+            ],
+            "description": "At the beginning of your upkeep, if you have four or more creature cards in your graveyard, you may return target creature card from your graveyard to your hand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oversold-cemetery~flip-optional-to-false",
+      "name": "Oversold Cemetery",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you",
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "countCardsInZone",
+                  "zone": "graveyard",
+                  "selector": {
+                    "kind": "type",
+                    "value": "Creature"
+                  },
+                  "owner": "you"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 4
+                }
+              }
+            },
+            "targets": [
+              {
+                "kind": "cardInGraveyard",
+                "filter": {
+                  "kind": "type",
+                  "value": "Creature"
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "graveyardToHand",
+                "target": 0
+              }
+            ],
+            "description": "At the beginning of your upkeep, if you have four or more creature cards in your graveyard, you may return target creature card from your graveyard to your hand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vaultborn-tyrant",
+      "name": "Vaultborn Tyrant",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              },
+              "condition": {
+                "kind": "sourceMatches",
+                "selector": {
+                  "kind": "not",
+                  "of": {
+                    "kind": "isToken"
+                  }
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createTokenCopyOf",
+                "ref": "source",
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "addTypes": ["Artifact"]
+              }
+            ],
+            "description": "When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vaultborn-tyrant~drop-trigger-condition",
+      "name": "Vaultborn Tyrant",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createTokenCopyOf",
+                "ref": "source",
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "addTypes": ["Artifact"]
+              }
+            ],
+            "description": "When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types."
+          }
+        ]
       }
     }
   ]

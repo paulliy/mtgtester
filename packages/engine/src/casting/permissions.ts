@@ -1,3 +1,4 @@
+import { evaluateCondition } from '../cards/condition';
 import type { CardDefinition } from '../cards/definition';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
 
@@ -11,6 +12,27 @@ export function mayCastCommanderFromCommand(
     card.ownerId === player.id &&
     card.isCommander &&
     player.commanderCardIds.includes(card.cardId)
+  );
+}
+
+/**
+ * Whether the card's own "you may cast this card from your graveyard" applies now: always, or only
+ * while its condition holds ("as long as you control a Zombie", Gravecrawler), read as its owner
+ * begins to cast it (CR 601.3).
+ */
+export function castsItselfFromGraveyard(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+): boolean {
+  if (def.castFromGraveyard !== true) return false;
+  return (
+    def.castFromGraveyardCondition === undefined ||
+    evaluateCondition(ctx, def.castFromGraveyardCondition, {
+      cardId: card.cardId,
+      objectId: card.id,
+      controllerId: card.ownerId,
+    })
   );
 }
 

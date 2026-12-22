@@ -298,6 +298,8 @@ export type Condition =
   | {
       kind: 'turnHistoryCount';
       event: 'entered' | 'died';
+      /** Records under any player's control, not only the source's controller's. */
+      anyPlayer?: true;
       selector: Selector;
       cmp: Comparison;
       n: number;
@@ -309,8 +311,14 @@ export type Condition =
    */
   | {
       kind: 'turnHistoryHappened';
-      event: 'permanentLeftBattlefield' | 'descended' | 'cardLeftGraveyard';
+      event:
+        'permanentLeftBattlefield' | 'descended' | 'cardLeftGraveyard' | 'enchantmentToGraveyard';
     }
+  /**
+   * "If this card is in your graveyard" (Genesis, Master of Death): the very object the ability
+   * came from is still in its owner's graveyard (CR 400.7), checked again on resolution.
+   */
+  | { kind: 'sourceInGraveyard' }
   /**
    * "if an opponent controls no basic lands" (Hagra Mauling): SOME single opponent's matching
    * permanents, compared against `n`. Not `countPermanents`' pooled 'opponents' total, which in a
@@ -421,6 +429,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'youAttackedThisTurn':
     case 'turnHistoryCount':
     case 'turnHistoryHappened':
+    case 'sourceInGraveyard':
     case 'controlsLandsWithSameName':
     case 'controlsGreatest':
       return false;
@@ -479,13 +488,20 @@ export function evaluateCondition(
       const records = ctx.state.turnHistory?.[condition.event] ?? [];
       const count = records.filter(
         (record) =>
-          record.controllerId === source.controllerId &&
+          (condition.anyPlayer === true || record.controllerId === source.controllerId) &&
           selectMatches(record, condition.selector, source),
       ).length;
       return compare(count, condition.cmp, condition.n);
     }
     case 'turnHistoryHappened':
       return ctx.state.turnHistory?.[condition.event]?.[source.controllerId] === true;
+    case 'sourceInGraveyard':
+      return (
+        source.objectId !== undefined &&
+        ctx.state.players.some((player) =>
+          player.graveyard.some((card) => card.id === source.objectId),
+        )
+      );
     case 'castSpellThisTurn': {
       const player = ctx.state.players.find((candidate) => candidate.id === source.controllerId);
       if (player === undefined) return false;

@@ -80,6 +80,7 @@ import {
   myriadAbility,
   splitMyriadGrant,
   splitSentences,
+  parseReturnSelfFromGraveyard,
 } from './grammar/effect';
 import { parseForEachCount } from './grammar/amount-forms';
 import { collectSlotDiagnostics, type SlotFailure } from './grammar/diagnostics';
@@ -1392,6 +1393,14 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
  * costs or the effect are not fully readable â€” a partially-understood activated ability would
  * be an ability the engine charges the wrong price for.
  */
+/** The costs a graveyard activation can pay: mana, and what `planSpellPayment` assigns. */
+const GRAVEYARD_ACTIVATION_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
+  'mana',
+  'sacrificeOther',
+  'discardCard',
+  'payLife',
+]);
+
 function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | null {
   // A modal activation arrives as its header line plus the bullet lines. Its "Activate only …"
   // restrictions trail the header ("{4}, {T}: Choose one. Activate only as a sorcery." —
@@ -1399,7 +1408,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   const newline = line.indexOf('\n');
   const modeLines = newline < 0 ? '' : line.slice(newline).toLowerCase();
   let lower = (newline < 0 ? line : line.slice(0, newline)).toLowerCase().replace(/\.$/, '');
-  let timing: 'any' | 'sorcery' = 'any';
+  let timing: 'any' | 'sorcery' | 'yourTurn' = 'any';
   let oncePerTurn = false;
   // The two "Activate only â€¦" restrictions are independent and can both appear, so they are
   // stripped in sequence rather than as alternatives of one pattern.
@@ -1407,6 +1416,19 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   if (onceOnly !== null) {
     oncePerTurn = true;
     lower = onceOnly[1] as string;
+  }
+  // "… only if <condition> and only as a sorcery" (Balustrade Wurm) is both restrictions, as is
+  // "… only during your turn and only if <condition>" (Gutterbones).
+  lower = lower
+    .replace(/(\. activate only if .+) and only as a sorcery$/, '$1. activate only as a sorcery')
+    .replace(
+      /\. activate only during your turn and only if (.+)$/,
+      '. activate only if $1. activate only during your turn',
+    );
+  const yourTurnOnly = lower.match(/^(.+)\. activate only during your (turn|upkeep)$/);
+  if (yourTurnOnly !== null) {
+    timing = 'yourTurn';
+    lower = yourTurnOnly[1] as string;
   }
   const sorceryOnly = lower.match(/^(.+)\. activate only as a sorcery$/);
   if (sorceryOnly !== null) {
@@ -1422,6 +1444,10 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     condition = parsed;
     lower = onlyIf[1] as string;
   }
+  if (yourTurnOnly?.[2] === 'upkeep') {
+    if (condition !== undefined) return null;
+    condition = { kind: 'duringStep', step: 'upkeep' };
+  }
   // The header keeps its own punctuation: "choose one —" as printed, "choose one." restored.
   if (modeLines !== '') lower = `${lower}${/[\u2014-]$/.test(lower) ? '' : '.'}${modeLines}`;
 
@@ -1435,17 +1461,21 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   }
 
   // "{1}{B}: Return this card from your graveyard to the battlefield [tapped] [with two +1/+1
-  // counters on it]." (Reassembling Skeleton, Retrofitted Transmogrant) — an ability that
-  // functions only from the graveyard (CR 113.6). The graveyard activation path pays mana only,
-  // so a sacrifice or other cost (Cauldron Familiar, Grafted Butcher) stays unmodeled.
+  // counters on it]." (Reassembling Skeleton, Retrofitted Transmogrant), "… to your hand"
+  // (Gutterbones) — an ability that functions only from the graveyard (CR 113.6). Its costs are
+  // mana and whatever the joint payment planner can pay (Cauldron Familiar's sacrificed Food).
   {
-    const m = split.effectText.match(
-      /^return this card from your graveyard to the battlefield( tapped)?(?: with (\w+) ([+-]\d+\/[+-]\d+) counters? on it)?$/,
-    );
-    if (m !== null) {
-      if (oncePerTurn || costs.some((c) => c.kind !== 'mana')) return null;
-      const counterCount = m[2] === undefined ? undefined : parseAmount(m[2]);
-      if (counterCount === null || (m[2] !== undefined && m[3] === undefined)) return null;
+    const effects = parseReturnSelfFromGraveyard(split.effectText);
+    const attached = /^(.+) attached to target creature$/.exec(split.effectText);
+    const attachedEffects =
+      attached === null || !card.subtypes.includes('Aura')
+        ? null
+        : parseReturnSelfFromGraveyard(attached[1] as string);
+    const returned = effects ?? attachedEffects;
+    if (returned !== null) {
+      if (oncePerTurn || !costs.every((c) => GRAVEYARD_ACTIVATION_COSTS.has(c.kind))) return null;
+      const effect = returned[0] as Effect;
+      if (effects === null && effect.op !== 'returnSelfFromGraveyardToBattlefield') return null;
       return {
         costs,
         timing,
@@ -1453,14 +1483,11 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
         ...(condition === undefined ? {} : { condition }),
         ability: {
           kind: 'activated',
-          targets: [],
-          effects: [
-            {
-              op: 'returnSelfFromGraveyardToBattlefield',
-              ...(m[1] === undefined ? {} : { tapped: true as const }),
-              ...(counterCount === undefined ? {} : { counter: m[3] as string, counterCount }),
-            },
-          ],
+          targets: effects === null ? [{ kind: 'creature' }] : [],
+          effects:
+            effects === null && effect.op === 'returnSelfFromGraveyardToBattlefield'
+              ? [{ ...effect, target: 0 }]
+              : returned,
           description: line,
         },
       };
@@ -3831,6 +3858,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let announcesX = false;
   let ravenous = false;
   let castFromGraveyard = false;
+  let castFromGraveyardCondition: Condition | undefined;
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
   let morphCost: ParsedManaCost | undefined;
   let foretellCost: ParsedManaCost | undefined;
@@ -4167,21 +4195,42 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       castFromGraveyard = true;
       continue;
     }
+    // "… as long as you control a Zombie" (Gravecrawler) / "… if you gained life this turn"
+    // (Oathsworn Vampire): the same permission, only while the condition holds.
+    {
+      const m = lower.match(/^you may cast this card from your graveyard (?:as long as|if) (.+)$/);
+      const held = m === null || castFromGraveyard ? null : m[1]!;
+      const when =
+        held === null
+          ? null
+          : (parseActivationCondition(held, card) ?? parseConditionClause(held, card));
+      if (when !== null) {
+        castFromGraveyard = true;
+        castFromGraveyardCondition = when;
+        continue;
+      }
+    }
     // "You may cast this card from your graveyard by paying {2}{W} rather than paying its mana
     // cost" (Raffine's Guidance): a graveyard alternative cost with no flashback exile, so the
     // card returns to the graveyard (or stays on the battlefield) and can be cast this way again.
     {
       const recast = lower.match(
-        /^you may cast this card from your graveyard by paying ((?:\{[^}]+\})+) rather than paying its mana cost$/,
+        /^you may cast this (?:card|creature) from your graveyard by paying ((?:\{[^}]+\})+)(?: and (sacrificing [a-z ]+))? rather than paying its mana cost$/,
       );
+      // "… by paying {B}{B} and sacrificing two creatures" (Scourge of Nel Toth).
+      const extra =
+        recast?.[2] === undefined
+          ? []
+          : parseActivationCosts(recast[2].replace(/^sacrificing /, 'sacrifice '), card);
       const cost =
         recast === null ? null : parseManaCost((recast[1] as string).toUpperCase() as never).cost;
-      if (cost !== null) {
+      if (cost !== null && extra !== null) {
         if (alternativeCasts === undefined) alternativeCasts = [];
         alternativeCasts.push({
           kind: 'nonMana',
           from: 'graveyard',
           manaCost: cost,
+          ...(extra.length === 0 ? {} : { costs: extra }),
           description: line,
         });
         continue;
@@ -6337,6 +6386,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(alternativeCasts ? { alternativeCasts } : {}),
       ...(cantBlock ? { cantBlock: true } : {}),
       ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),
+      ...(castFromGraveyardCondition === undefined ? {} : { castFromGraveyardCondition }),
       ...(announcesX ? { announcesX: true } : {}),
       ...(ravenous ? { ravenous: true as const } : {}),
       ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),

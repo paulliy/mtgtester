@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Sword of the Meek",
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sword-of-the-meek-returns-attached",
+      "title": "Sword of the Meek: a 1/1 enters, so it returns attached to it",
+      "clauses": [3],
+      "instructions": [
+        "Sword of the Meek is in P1's graveyard. Cast Scenario Squire (1/1) and accept the trigger."
+      ],
+      "expectedOutcome": "Sword of the Meek is on the battlefield attached to Scenario Squire, which is 2/3.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Sword of the Meek"],
+          "hand": ["Scenario Squire"],
+          "battlefield": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Squire/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Sword of the Meek"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Squire",
+            "power": 2,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sword-of-the-meek-two-two-no-trigger",
+      "title": "Sword of the Meek: a 2/2 entering doesn't trigger it",
+      "clauses": [3],
+      "instructions": ["Sword of the Meek is in P1's graveyard. Cast Scenario Bear (2/2)."],
+      "expectedOutcome": "Nothing is offered and Sword of the Meek stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Sword of the Meek"],
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Sword of the Meek"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

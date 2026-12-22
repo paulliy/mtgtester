@@ -1349,4 +1349,6 @@ export interface TurnHistory {
   descended?: Record<PlayerId, true>;
   /** Players a card left the graveyard of. */
   cardLeftGraveyard?: Record<PlayerId, true>;
+  /** Players an enchantment was put into the graveyard of from the battlefield (by owner). */
+  enchantmentToGraveyard?: Record<PlayerId, true>;
 }

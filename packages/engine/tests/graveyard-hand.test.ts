@@ -51,15 +51,6 @@ const pinnedCards = (
   ) as PinnedFixture
 ).cards;
 
-/** Pinned cards that must stay unmodeled: the near misses and the lines this batch leaves out. */
-const NEGATIVES = [
-  'Cauldron Familiar',
-  'Grafted Butcher',
-  'Squee, Goblin Nabob',
-  'Phoenix Chick',
-  'Sword of the Meek',
-];
-
 /** Already-modeled pinned cards the behavior tests play alongside. */
 const SUPPORT = ['Rest in Peace', 'Counterspell', 'Thoughtseize'];
 
@@ -181,15 +172,13 @@ const zoneOf = (ctx: GameContext, cardId: string): string | undefined => {
 };
 
 describe('cards this batch unblocks', () => {
-  it('graveyard-hand-pinned — the fixture matches its pins, and only the near misses refuse', () => {
-    expect(pinnedCards.length).toBe(28 + NEGATIVES.length + SUPPORT.length);
+  it('graveyard-hand-pinned — the fixture matches its pins, and every card reads', () => {
+    expect(pinnedCards.length).toBe(33 + SUPPORT.length);
     for (const { sha256, card } of pinnedCards) {
       expect(createHash('sha256').update(canonical(card)).digest('hex'), card.name).toBe(sha256);
-      const negative = NEGATIVES.includes(card.name);
       for (const candidate of [card, { ...card, oracleId: fixtureOracleId(card.name) }]) {
         const def = interpretCard(candidate);
-        if (negative) expect(def.unmodeledReasons.length, card.name).toBeGreaterThan(0);
-        else expect(def.unmodeledReasons, `${card.name} ${candidate.oracleId}`).toEqual([]);
+        expect(def.unmodeledReasons, `${card.name} ${candidate.oracleId}`).toEqual([]);
       }
       if (!SUPPORT.includes(card.name))
         expect(getOverride(card.oracleId), card.name).toBeUndefined();
@@ -325,13 +314,27 @@ describe('return this card from your graveyard to the battlefield', () => {
     ]);
   });
 
-  it('graveyard-hand-return-negatives — non-mana costs and other conditions stay unmodeled', () => {
+  it('graveyard-hand-return-costs — sacrifice costs and a finality counter read', () => {
     for (const text of [
       'Sacrifice a Food: Return this card from your graveyard to the battlefield.',
       '{1}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield.',
+      '{1}{B}: Return this card from your graveyard to the battlefield with a finality counter on it.',
+    ]) {
+      const def = interpretCard(lineCard(text));
+      expect(def.modeled, text).toBe(true);
+      expect(def.activatedAbilities[0]?.zone, text).toBe('graveyard');
+    }
+    expect(
+      interpretCard(
+        lineCard('Sacrifice a Food: Return this card from your graveyard to the battlefield.'),
+      ).activatedAbilities[0]?.costs.map((cost) => cost.kind),
+    ).toEqual(['sacrificeOther']);
+  });
+
+  it('graveyard-hand-return-negatives — other conditions and riders stay unmodeled', () => {
+    for (const text of [
       '{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature you controlled was exiled this turn.',
       '{1}{B}: Return this card from your graveyard to the battlefield attached to target creature.',
-      '{1}{B}: Return this card from your graveyard to the battlefield with a finality counter on it.',
       '{1}{B}: Return target creature card from your graveyard to the battlefield tapped and attacking.',
     ])
       expect(interpretCard(lineCard(text)).modeled, text).toBe(false);

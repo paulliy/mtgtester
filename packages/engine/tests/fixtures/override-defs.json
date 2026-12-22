@@ -12420,74 +12420,6 @@
     }
   },
   {
-    "oracleId": "2f0d797e-d897-453d-92b6-a90e1a548dc5",
-    "name": "Hell's Caretaker",
-    "handledLines": [
-      "{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep.",
-            "effects": [
-              {
-                "op": "graveyardToBattlefield",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                "kind": "cardInGraveyard"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "yourTurn"
-              },
-              {
-                "kind": "duringStep",
-                "step": "upkeep"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "allowSelf": true,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2f4abc5e-5aad-455e-b1ec-137d7ac4a10c",
     "name": "Root Maze",
     "handledLines": [
@@ -18524,38 +18456,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "464bfcdb-a82b-4573-92a4-c5e463724fbe",
-    "name": "Military Intelligence",
-    "handledLines": [
-      "Whenever you attack with two or more creatures, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack with two or more creatures, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "minAttackers": 2,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "46b1a169-bc32-47bf-b379-fa0c3d13878f",
     "name": "Cori-Steel Cutter",
     "handledLines": [
@@ -18650,75 +18550,6 @@
           },
           "kind": "playFromZone",
           "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "46d6bc30-9a21-4476-947b-87951cd9c882",
-    "name": "Falkenrath Pit Fighter",
-    "handledLines": [
-      "{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "opponentsLostLifeThisTurn"
-            },
-            "right": {
-              "kind": "const",
-              "n": 1
-            }
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 1,
-              "kind": "discardCard"
-            },
-            {
-              "allowSelf": true,
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "subtype",
-                "value": "Vampire"
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -23707,71 +23538,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "59a10335-72df-44a5-a514-5bac392cd282",
-    "name": "Professor Zei, Anthropologist",
-    "handledLines": [
-      "{1}, {T}, Sacrifice ~: Return target instant or sorcery card from your graveyard to your hand. Activate only during your turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}, Sacrifice ~: Return target instant or sorcery card from your graveyard to your hand. Activate only during your turn.",
-            "effects": [
-              {
-                "op": "graveyardToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Instant"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Sorcery"
-                    }
-                  ]
-                },
-                "kind": "cardInGraveyard"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "yourTurn"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "59b2a90e-542f-4fb0-b290-ac79dc2892a4",
     "name": "Stitch in Time",
     "handledLines": [
@@ -26594,39 +26360,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "63e2cba7-ec1a-44bf-b915-d2ae75851430",
-    "name": "Hermes, Overseer of Elpis",
-    "handledLines": [
-      "Whenever you attack with one or more Birds, scry 2."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack with one or more Birds, scry 2.",
-          "effects": [
-            {
-              "count": 2,
-              "op": "scry"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Bird"
-            },
-            "minAttackers": 1,
-            "when": "attackDeclared"
           }
         }
       ]
@@ -40774,38 +40507,6 @@
     }
   },
   {
-    "oracleId": "9b8d9236-0452-4509-aca4-a53a399fff85",
-    "name": "Chivalric Alliance",
-    "handledLines": [
-      "Whenever you attack with two or more creatures, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack with two or more creatures, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "minAttackers": 2,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9b9a10ff-5a5d-4df8-88aa-18d84ff9117c",
     "name": "Inspiring Call",
     "handledLines": [
@@ -40864,73 +40565,6 @@
         "kind": "spell",
         "targets": []
       }
-    }
-  },
-  {
-    "oracleId": "9ba89c25-5302-414f-a2ec-436b8981999d",
-    "name": "Overwhelming Instinct",
-    "handledLines": [
-      "Whenever you attack with three or more creatures, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Draw a card",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "eventCondition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 3,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "inCombat"
-                  }
-                ]
-              }
-            },
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     }
   },
   {
@@ -44333,36 +43967,6 @@
     }
   },
   {
-    "oracleId": "a98cc4d0-a322-4142-aee0-83f39b137616",
-    "name": "Aurora Phoenix",
-    "handledLines": [
-      "Whenever you cast a spell with cascade, return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell with cascade, return this card from your graveyard to your hand",
-          "effects": [
-            {
-              "op": "returnSelfFromGraveyardToHand"
-            }
-          ],
-          "functionsInGraveyard": true,
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "keyword": "cascade",
-              "kind": "hasKeyword"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "a9a35c77-637f-4d56-afa2-6c8a4ded4838",
     "name": "Stinging Cave Crawler",
     "handledLines": [
@@ -45098,8 +44702,7 @@
     "oracleId": "ac675899-25bb-4f06-9c8c-bf188024495f",
     "name": "Firemane Commando",
     "handledLines": [
-      "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you.",
-      "Whenever you attack with two or more creatures, draw a card."
+      "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you."
     ],
     "def": {
       "triggers": [
@@ -46528,45 +46131,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b1c56e23-eae6-47a1-a1cd-3a2d01621768",
-    "name": "Vona, Butcher of Magan",
-    "handledLines": [
-      "{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.",
-            "effects": [
-              {
-                "op": "destroy",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "nonlandPermanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "amount": 7,
-              "kind": "payLife"
-            }
-          ],
-          "timing": "yourTurn"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b1d70845-869b-45f7-b4bf-1549bac51d58",
@@ -55089,48 +54653,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d09b0648-e324-4a16-b78c-d1849177c04f",
-    "name": "Sanitarium Skeleton",
-    "handledLines": [
-      "{2}{B}: Return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}: Return this card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d09c9cba-fdd2-479b-ad5d-d05181c3e3f9",
     "name": "Fierce Guardianship",
     "handledLines": [],
@@ -57434,48 +56956,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d88f249f-5bf1-448a-91d1-f81538dfd475",
-    "name": "Clattering Augur",
-    "handledLines": [
-      "{2}{B}{B}: Return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}{B}: Return this card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 2,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d8df9813-0376-4d30-8cdc-30451fb67726",
     "name": "Will of the Mardu",
     "handledLines": [
@@ -58122,48 +57602,6 @@
               }
             }
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "db961314-fe78-4362-902f-aa0dbf6c487d",
-    "name": "Crown of Skemfar",
-    "handledLines": [
-      "{2}{G}: Return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}: Return this card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
         }
       ]
     },
@@ -66891,67 +66329,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f63278e0-3c67-421d-87ce-67725e5e74df",
-    "name": "Spit Flame",
-    "handledLines": [
-      "Whenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "A Dragon you control enters — you may pay {R}; if you do, return this card from your graveyard to your hand",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 1,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 0
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "op": "returnSelfFromGraveyardToHand"
-                }
-              ]
-            }
-          ],
-          "functionsInGraveyard": true,
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Dragon"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "f6747295-d21d-40d7-bc70-baa4a37ae668",
     "name": "Gimli of the Glittering Caves",
     "handledLines": [
@@ -74144,36 +73521,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-aurora-phoenix",
-    "name": "Aurora Phoenix",
-    "handledLines": [
-      "Whenever you cast a spell with cascade, return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell with cascade, return this card from your graveyard to your hand",
-          "effects": [
-            {
-              "op": "returnSelfFromGraveyardToHand"
-            }
-          ],
-          "functionsInGraveyard": true,
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "keyword": "cascade",
-              "kind": "hasKeyword"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-avacyn-angel-of-horror",
     "name": "Avacyn, Angel of Horror",
     "handledLines": [
@@ -79790,38 +79137,6 @@
     }
   },
   {
-    "oracleId": "oracle-chivalric-alliance",
-    "name": "Chivalric Alliance",
-    "handledLines": [
-      "Whenever you attack with two or more creatures, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack with two or more creatures, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "minAttackers": 2,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-chocobo-knights",
     "name": "Chocobo Knights",
     "handledLines": [
@@ -80235,48 +79550,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-clattering-augur",
-    "name": "Clattering Augur",
-    "handledLines": [
-      "{2}{B}{B}: Return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}{B}: Return this card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 2,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-claws-out",
@@ -82492,48 +81765,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-crown-of-skemfar",
-    "name": "Crown of Skemfar",
-    "handledLines": [
-      "{2}{G}: Return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}: Return this card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
         }
       ]
     },
@@ -90049,75 +89280,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-falkenrath-pit-fighter",
-    "name": "Falkenrath Pit Fighter",
-    "handledLines": [
-      "{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "opponentsLostLifeThisTurn"
-            },
-            "right": {
-              "kind": "const",
-              "n": 1
-            }
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 1,
-              "kind": "discardCard"
-            },
-            {
-              "allowSelf": true,
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "subtype",
-                "value": "Vampire"
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fall-of-the-hammer",
     "name": "Fall of the Hammer",
     "handledLines": [
@@ -91140,8 +90302,7 @@
     "oracleId": "oracle-firemane-commando",
     "name": "Firemane Commando",
     "handledLines": [
-      "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you.",
-      "Whenever you attack with two or more creatures, draw a card."
+      "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you."
     ],
     "def": {
       "triggers": [
@@ -97428,74 +96589,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hell-s-caretaker",
-    "name": "Hell's Caretaker",
-    "handledLines": [
-      "{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep.",
-            "effects": [
-              {
-                "op": "graveyardToBattlefield",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                "kind": "cardInGraveyard"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "yourTurn"
-              },
-              {
-                "kind": "duringStep",
-                "step": "upkeep"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "allowSelf": true,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-herald-of-amity",
     "name": "Herald of Amity",
     "handledLines": [
@@ -97683,39 +96776,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hermes-overseer-of-elpis",
-    "name": "Hermes, Overseer of Elpis",
-    "handledLines": [
-      "Whenever you attack with one or more Birds, scry 2."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack with one or more Birds, scry 2.",
-          "effects": [
-            {
-              "count": 2,
-              "op": "scry"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Bird"
-            },
-            "minAttackers": 1,
-            "when": "attackDeclared"
-          }
         }
       ]
     },
@@ -108084,38 +107144,6 @@
     }
   },
   {
-    "oracleId": "oracle-military-intelligence",
-    "name": "Military Intelligence",
-    "handledLines": [
-      "Whenever you attack with two or more creatures, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack with two or more creatures, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "minAttackers": 2,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-mind-s-dilation",
     "name": "Mind's Dilation",
     "handledLines": [
@@ -113219,73 +112247,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-overwhelming-instinct",
-    "name": "Overwhelming Instinct",
-    "handledLines": [
-      "Whenever you attack with three or more creatures, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Draw a card",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "eventCondition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 3,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "inCombat"
-                  }
-                ]
-              }
-            },
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-overwhelming-stampede",
     "name": "Overwhelming Stampede",
     "handledLines": [
@@ -115413,71 +114374,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-professor-zei-anthropologist",
-    "name": "Professor Zei, Anthropologist",
-    "handledLines": [
-      "{1}, {T}, Sacrifice ~: Return target instant or sorcery card from your graveyard to your hand. Activate only during your turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}, Sacrifice ~: Return target instant or sorcery card from your graveyard to your hand. Activate only during your turn.",
-            "effects": [
-              {
-                "op": "graveyardToHand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Instant"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Sorcery"
-                    }
-                  ]
-                },
-                "kind": "cardInGraveyard"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "yourTurn"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-progenitor-mimic",
@@ -119758,48 +118654,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sanitarium-skeleton",
-    "name": "Sanitarium Skeleton",
-    "handledLines": [
-      "{2}{B}: Return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{B}: Return this card from your graveyard to your hand.",
-            "effects": [
-              {
-                "op": "returnSelfFromGraveyardToHand"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any",
-          "zone": "graveyard"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -125226,67 +124080,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spit-flame",
-    "name": "Spit Flame",
-    "handledLines": [
-      "Whenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "A Dragon you control enters — you may pay {R}; if you do, return this card from your graveyard to your hand",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 1,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 0
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "op": "returnSelfFromGraveyardToHand"
-                }
-              ]
-            }
-          ],
-          "functionsInGraveyard": true,
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Dragon"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-spiteful-banditry",
@@ -136517,45 +135310,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-vona-butcher-of-magan",
-    "name": "Vona, Butcher of Magan",
-    "handledLines": [
-      "{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.",
-            "effects": [
-              {
-                "op": "destroy",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "nonlandPermanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "amount": 7,
-              "kind": "payLife"
-            }
-          ],
-          "timing": "yourTurn"
         }
       ]
     },

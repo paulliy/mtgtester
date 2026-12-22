@@ -255,6 +255,7 @@ function* enterExtrasAttacking(
       sourceName,
       defenderIds,
       true,
+      token.isToken ? 'the token' : token.name,
     );
     if (tapped) token.tapped = true;
     token.attacking = choice.defenderId;
@@ -912,6 +913,7 @@ function* chooseEnteringAttackTarget(
   sourceName: string,
   defenderIds: readonly PlayerId[],
   allowPlaneswalkers: boolean,
+  attacker = 'the token',
 ): GameGen<{ defenderId: PlayerId; planeswalkerId: ObjectId | null }> {
   const choices: { defenderId: PlayerId; planeswalker: EnginePermanent | null }[] =
     defenderIds.flatMap((defenderId) => [
@@ -931,7 +933,7 @@ function* chooseEnteringAttackTarget(
     const outcome = yield {
       decisionType: 'general',
       player: controller.id,
-      prompt: `${sourceName}: choose who the token attacks`,
+      prompt: `${sourceName}: choose who ${attacker} attacks`,
       options: choices.map(({ defenderId, planeswalker }) =>
         planeswalker === null
           ? playerOption(defenderId, defenderId, {
@@ -6012,20 +6014,33 @@ function* executeAbilityEffects(
         break;
       }
       case 'discardOneThen': {
-        const chosen = yield* chooseCard(ctx, {
-          player: controller.id,
-          prompt: `${source.name}: discard a card`,
-          cards: [...controller.hand],
-          type: 'discard',
-          verb: 'Discard',
-          ...(effect.optional === true
-            ? { decline: { type: 'decline', description: "Don't discard", verb: 'Decline' } }
-            : {}),
-        });
-        const card =
-          chosen === null ? undefined : controller.hand.find((entry) => entry.id === chosen.id);
-        if (card === undefined) break;
-        yield* discardCard(ctx, card, controller.id, 'effect');
+        const count = effect.count ?? 1;
+        // "Discard two cards. If you do, …" with one card in hand can't be done as written.
+        if (controller.hand.length < count) break;
+        const chosenIds: ObjectId[] = [];
+        for (let index = 0; index < count; index++) {
+          const chosen = yield* chooseCard(ctx, {
+            player: controller.id,
+            prompt:
+              count === 1
+                ? `${source.name}: discard a card`
+                : `${source.name}: discard ${count} cards (${index + 1} of ${count})`,
+            cards: controller.hand.filter((entry) => !chosenIds.includes(entry.id)),
+            type: 'discard',
+            verb: 'Discard',
+            // The whole discard is one choice, declined before the first card is named.
+            ...(effect.optional === true && index === 0
+              ? { decline: { type: 'decline', description: "Don't discard", verb: 'Decline' } }
+              : {}),
+          });
+          if (chosen === null) break;
+          chosenIds.push(chosen.id);
+        }
+        if (chosenIds.length < count) break;
+        for (const id of chosenIds) {
+          const card = controller.hand.find((entry) => entry.id === id);
+          if (card !== undefined) yield* discardCard(ctx, card, controller.id, 'effect');
+        }
         if (effect.then.length > 0)
           yield* executeAbility(
             ctx,
@@ -10675,6 +10690,27 @@ function* executeAbilityEffects(
           );
         break;
       }
+      case 'exileSelfFromGraveyardThen': {
+        // The graveyard object the ability came from (CR 400.7), or nothing was exiled.
+        const card = controller.graveyard.find(
+          (candidate) => candidate.cardId === source.cardId && candidate.id === source.id,
+        );
+        if (card === undefined) break;
+        const moved = yield* moveObject(ctx, card, { zone: 'exile' });
+        if (moved === null || moved.zone !== 'exile') break;
+        if (effect.then.length > 0)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
+        break;
+      }
       case 'returnDepartedSourceToHand': {
         // Only the card this very permanent became in a graveyard or exile (CR 400.7e).
         const departed = source.id;
@@ -11113,15 +11149,54 @@ function* executeAbilityEffects(
           noop(ctx, 'returnSelfFromGraveyardToBattlefield', 'objectGone');
           break;
         }
-        emit(ctx, 'graveyardToBattlefield', { target: card.name, source: source.name });
-        yield* moveObject(ctx, card, {
+        const attaches = effect.attachTo !== undefined || effect.target !== undefined;
+        const hostId =
+          effect.attachTo === 'triggerObject'
+            ? ref('triggerObject')
+            : effect.target === undefined
+              ? null
+              : ref(effect.target);
+        const host = hostId === null ? undefined : findPermanent(ctx, hostId);
+        const isAura = getDefByOracleId(ctx, card.oracleId, card.name).subtypes.includes('Aura');
+        // An Aura with no legal host named by the effect stays where it is (CR 303.4g).
+        if (attaches && isAura && host === undefined) {
+          noop(ctx, 'returnSelfFromGraveyardToBattlefield', 'objectGone');
+          break;
+        }
+        if (!(attaches && isAura))
+          emit(ctx, 'graveyardToBattlefield', { target: card.name, source: source.name });
+        const entered = yield* moveObject(ctx, card, {
           zone: 'battlefield',
           controllerId: controller.id,
           ...(effect.tapped === true ? { entersTapped: true } : {}),
+          ...(attaches && isAura && host !== undefined ? { attachedTo: host.id } : {}),
           ...(effect.counter === undefined
             ? {}
             : { withCounters: { [effect.counter]: effect.counterCount ?? 1 } }),
         });
+        if (entered === null || entered.zone !== 'battlefield') break;
+        if (attaches && isAura)
+          emit(ctx, 'graveyardToBattlefield', { target: card.name, source: source.name });
+        const permanent = findPermanent(ctx, entered.id);
+        if (permanent === undefined) break;
+        if (attaches && !isAura && host !== undefined) attachPermanent(ctx, permanent, host);
+        if (effect.attacking === true) {
+          // Only a creature its controller could have attacking now (CR 506.3b, 508.4a).
+          const combat = ctx.state.combat;
+          const defenders = opponentsOf(ctx, controller.id)
+            .filter((opponent) => !opponent.hasLost)
+            .map((opponent) => opponent.id);
+          if (combat !== null && combat !== undefined && defenders.length > 0)
+            if (controller.id === ctx.state.currentTurnPlayer)
+              yield* enterExtrasAttacking(
+                ctx,
+                controller,
+                source.name,
+                [permanent],
+                defenders,
+                effect.tapped === true,
+              );
+        }
         break;
       }
       case 'shuffleChosenGraveyardCardsIntoLibrary': {

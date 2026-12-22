@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "card": "Phoenix Chick",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phoenix-chick-returns-attacking",
+      "title": "Phoenix Chick: attack with three creatures, pay {R}{R}, and it returns attacking",
+      "clauses": [3],
+      "instructions": [
+        "Phoenix Chick is in P1's graveyard. Attack P2 with three Scenario Bears, pay {R}{R}, and have Phoenix Chick attack P3."
+      ],
+      "expectedOutcome": "Phoenix Chick returns tapped and attacking with a +1/+1 counter (2/2). Unblocked, P2 takes 6 (34) and P3 takes 2 (38).",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Phoenix Chick"],
+          "battlefield": ["Scenario Bear", "Scenario Bear", "Scenario Bear", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pay {R}{R}"
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P3"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Phoenix Chick",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Phoenix Chick",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "phoenix-chick-two-attackers-no-trigger",
+      "title": "Phoenix Chick: attacking with two creatures doesn't trigger it",
+      "clauses": [3],
+      "instructions": [
+        "Phoenix Chick is in P1's graveyard. Attack P2 with only two Scenario Bears."
+      ],
+      "expectedOutcome": "No payment is offered, Phoenix Chick stays in the graveyard, and P2 takes 4 (36).",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Phoenix Chick"],
+          "battlefield": ["Scenario Bear", "Scenario Bear", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Phoenix Chick"]
+          }
+        }
+      ]
+    }
+  ]
+}

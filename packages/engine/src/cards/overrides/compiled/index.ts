@@ -6590,40 +6590,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '9b8d9236-0452-4509-aca4-a53a399fff85',
-    name: 'Chivalric Alliance',
-    handledLines: ['Whenever you attack with two or more creatures, draw a card.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-            minAttackers: 2,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever you attack with two or more creatures, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '635615aa4944ecfb0ee35a9f3f95a12e2a5b5efc338d22f2d5909aa645065b1b',
-    behaviorSha256: '9874a2a32746a5267606eb2b596c72718b0de401311b2a5c0ceeb9a8d5c24a73',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a2fe5937-212c-4e71-8d6e-f408b38100aa',
     name: 'Conclave Mentor',
     handledLines: ['When this creature dies, you gain life equal to its power.'],
@@ -10047,41 +10013,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'b239f91c3490fd93ca393d24799c9ac7b162760fc9064764d0a5b788ae03c086',
     behaviorSha256: '93e77600242712baf16215444025fc26234ab0c866ae198cbfbe1b698e8ee46e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '63e2cba7-ec1a-44bf-b915-d2ae75851430',
-    name: 'Hermes, Overseer of Elpis',
-    handledLines: ['Whenever you attack with one or more Birds, scry 2.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-            minAttackers: 1,
-            attackerFilter: {
-              kind: 'subtype',
-              value: 'Bird',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'scry',
-              count: 2,
-            },
-          ],
-          description: 'Whenever you attack with one or more Birds, scry 2.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '626b9d048b1d723aa9b2a60a8c329bb5c7d7c5251d0284a1f393f43373c26e0c',
-    behaviorSha256: '26aed20d45eff5866ef04899f6cea9ad031d56ce43564af43fc01798d7bfba79',
     acceptedBy: 'main-thread',
   },
   {
@@ -21384,50 +21315,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b1c56e23-eae6-47a1-a1cd-3a2d01621768',
-    name: 'Vona, Butcher of Magan',
-    handledLines: [
-      '{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'payLife',
-              amount: 7,
-            },
-          ],
-          timing: 'yourTurn',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'nonlandPermanent',
-              },
-            ],
-            effects: [
-              {
-                op: 'destroy',
-                target: 0,
-              },
-            ],
-            description:
-              '{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '451ac3104ee0859611596a4cbcb568d819936819a8ce6edf4ec54bfa312c926a',
-    behaviorSha256: 'b58a7d1526954987d1fdc9f120cefd23582188909b7ae3c04ed5b537936df9a6',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5859fd59-8732-414a-8932-007980af495d',
     name: 'Woodland Bellower',
     handledLines: [
@@ -22851,40 +22738,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: 'a344483aeeb5aab54d69d0098a6bad5b80a6ae8b01b5eba8e42fa170478d7b55',
     behaviorSha256: '7ce6db96e48df999bbcde1631d035c1af223e91d224205a015e9296f98e2db59',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '464bfcdb-a82b-4573-92a4-c5e463724fbe',
-    name: 'Military Intelligence',
-    handledLines: ['Whenever you attack with two or more creatures, draw a card.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-            minAttackers: 2,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever you attack with two or more creatures, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'fab5551076fc2436a96ba81aec48b8503d018adaf7f4c09eb49a5f6f53c3b43d',
-    behaviorSha256: '1832120ac63f451eb41cee64b7bb91ed83c70422695d347d3253ab77843e1aac',
     acceptedBy: 'main-thread',
   },
   {
@@ -28572,50 +28425,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'db961314-fe78-4362-902f-aa0dbf6c487d',
-    name: 'Crown of Skemfar',
-    handledLines: ['{2}{G}: Return this card from your graveyard to your hand.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'returnSelfFromGraveyardToHand',
-              },
-            ],
-            description: '{2}{G}: Return this card from your graveyard to your hand.',
-          },
-          timing: 'any',
-          zone: 'graveyard',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '0657f461547edeff37976da1068394ae7f4de63f7e323623adeeadbf4d2ef95d',
-    behaviorSha256: '360c1a1cac9d6ae0339e89fa52a3ccbb73edba7e871f9f3385d1062ab51ec419',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '162bcc9d-6edf-4b3b-83e6-2c933e2a5967',
     name: 'Demonic Gifts',
     handledLines: [
@@ -34286,50 +34095,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd88f249f-5bf1-448a-91d1-f81538dfd475',
-    name: 'Clattering Augur',
-    handledLines: ['{2}{B}{B}: Return this card from your graveyard to your hand.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 2,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          zone: 'graveyard',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'returnSelfFromGraveyardToHand',
-              },
-            ],
-            description: '{2}{B}{B}: Return this card from your graveyard to your hand.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '2526c789e3693f1a1e5895cbbb0dad551a83ee16a7f900cf1adcaa364682e943',
-    behaviorSha256: '8e98e5806eab779846e5ff14dbc54ab643f006bdf000c0389bc46d874bb3a42f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a30d076b-c942-45e4-b943-3749ce955291',
     name: 'Confirm Suspicions',
     handledLines: ['Investigate three times.'],
@@ -34611,80 +34376,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '95ac4cd9c8213b281c53373050b1833ba21036d53795a509df4b3b95a8afb6a1',
     behaviorSha256: 'add82a00f7b83e44f4670766d5c98daf524b0e2fc7ef21695869be3f6636f30c',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '46d6bc30-9a21-4476-947b-87951cd9c882',
-    name: 'Falkenrath Pit Fighter',
-    handledLines: [
-      '{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'discardCard',
-              count: 1,
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'subtype',
-                value: 'Vampire',
-              },
-              count: 1,
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'opponentsLostLifeThisTurn',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'draw',
-                count: {
-                  kind: 'const',
-                  n: 2,
-                },
-              },
-            ],
-            description:
-              '{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '6c69361d1da6a0e6d83da6ac3e47da241fdb953e5d970b51a39c43a86a041c8d',
-    behaviorSha256: '91d0f42d9b1f254f29fb65857941bd98c28b4ce07d5189a19903ac84c767ddbe',
     acceptedBy: 'main-thread',
   },
   {
@@ -35180,79 +34871,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: 'd0b22255a06ffa04f6046bd9ab13d5113602a6110f64a3a5511e812b209df6c9',
     behaviorSha256: '5583fee4d32e99889dbb57149ba6ef097d590e4c36c389368eb86e3215ca6f0a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '2f0d797e-d897-453d-92b6-a90e1a548dc5',
-    name: "Hell's Caretaker",
-    handledLines: [
-      '{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          condition: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'yourTurn',
-              },
-              {
-                kind: 'duringStep',
-                step: 'upkeep',
-              },
-            ],
-          },
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'cardInGraveyard',
-                filter: {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'graveyardToBattlefield',
-                target: 0,
-              },
-            ],
-            description:
-              '{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '7235213e0c2bafafbca01fa35163ae3edeade669c498edf6e5a86ef4ee341750',
-    behaviorSha256: '2eb74627d499472ad94f42ddb18b69f63e9f4acea4cc163ff8ec37080225e32f',
     acceptedBy: 'main-thread',
   },
   {
@@ -39511,76 +39129,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '59a10335-72df-44a5-a514-5bac392cd282',
-    name: 'Professor Zei, Anthropologist',
-    handledLines: [
-      '{1}, {T}, Sacrifice ~: Return target instant or sorcery card from your graveyard to your hand. Activate only during your turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'yourTurn',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'cardInGraveyard',
-                filter: {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Instant',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Sorcery',
-                    },
-                  ],
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'graveyardToHand',
-                target: 0,
-              },
-            ],
-            description:
-              '{1}, {T}, Sacrifice ~: Return target instant or sorcery card from your graveyard to your hand. Activate only during your turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'f6efbe6635b8ad4f496dd0c3c81f95f7b8a0d8ffe3b895288517ea3a7eec3851',
-    behaviorSha256: '45010520583b2d31a93c3e2176127b004a0e8e3521939a9639b8c773d9345830',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd0732ebf-91ad-4e3c-a09a-f410d20587fc',
     name: 'Ragged Playmate',
     handledLines: ["{1}, {T}: Target creature with power 2 or less can't be blocked this turn."],
@@ -42750,50 +42298,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '42c0c855105760a3dddc710079b33ef226923e485f6f7ef8afe4430fbb5bc344',
     behaviorSha256: 'ab6d7d98064d7e7acc95c7aabd3af634725adfe7cef8df25a951797f3a8d0b15',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd09b0648-e324-4a16-b78c-d1849177c04f',
-    name: 'Sanitarium Skeleton',
-    handledLines: ['{2}{B}: Return this card from your graveyard to your hand.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          zone: 'graveyard',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'returnSelfFromGraveyardToHand',
-              },
-            ],
-            description: '{2}{B}: Return this card from your graveyard to your hand.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '726d7b615c1fb268ae6d5b992aec70b3cd0d05a5529af514b970477151112c91',
-    behaviorSha256: '4d4e6f870922656a50b5940f30c5cd17443f760ee14749d971dd6565807ee9b5',
     acceptedBy: 'main-thread',
   },
   {

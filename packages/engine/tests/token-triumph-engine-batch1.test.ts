@@ -11,7 +11,7 @@ import { computeCharacteristics } from '../src/effects/continuous';
 import { executeAbility } from '../src/effects/resolve';
 import { addMana } from '../src/mana/pool';
 import { createGame } from '../src/state/game';
-import { moveObject, queueTriggersForEvent } from '../src/state/objects';
+import { moveObject, queueAttackDeclarationTriggers } from '../src/state/objects';
 import { manaSourcesFor } from '../src/state/queries';
 import type { GameContext } from '../src/state/types';
 import { priorityCheckpoint } from '../src/sba/sba';
@@ -260,11 +260,7 @@ describe('Overwhelming Instinct', () => {
     ];
     for (const attacker of attackers) attacker.attacking = 'P2';
     const hand = playerOf(ctx, 'P1').hand.length;
-    queueTriggersForEvent(
-      ctx,
-      'attacks',
-      attackers.map((permanent) => ({ permanent, playerId: 'P2' })),
-    );
+    queueAttackDeclarationTriggers(ctx, attackers);
     expect(ctx.state.pendingTriggers).toHaveLength(1);
     resolvePending(ctx);
     expect(playerOf(ctx, 'P1').hand.length).toBe(hand + 1);
@@ -282,11 +278,7 @@ describe('Overwhelming Instinct', () => {
     ];
     for (const attacker of attackers) attacker.attacking = 'P2';
     const hand = playerOf(ctx, 'P1').hand.length;
-    queueTriggersForEvent(
-      ctx,
-      'attacks',
-      attackers.map((permanent) => ({ permanent, playerId: 'P2' })),
-    );
+    queueAttackDeclarationTriggers(ctx, attackers);
     pump(priorityCheckpoint(ctx));
     expect(ctx.state.stack).toHaveLength(1);
     attackers[0]!.attacking = null;
@@ -301,10 +293,7 @@ describe('Overwhelming Instinct', () => {
     const b = spawn(ctx, 'P1', bear());
     a.attacking = 'P2';
     b.attacking = 'P2';
-    queueTriggersForEvent(ctx, 'attacks', [
-      { permanent: a, playerId: 'P2' },
-      { permanent: b, playerId: 'P2' },
-    ]);
+    queueAttackDeclarationTriggers(ctx, [a, b]);
     expect(ctx.state.pendingTriggers).toHaveLength(0);
 
     const ctx2 = pod('instinct-opp');
@@ -315,11 +304,7 @@ describe('Overwhelming Instinct', () => {
       spawn(ctx2, 'P2', bear()),
     ];
     for (const attacker of theirs) attacker.attacking = 'P1';
-    queueTriggersForEvent(
-      ctx2,
-      'attacks',
-      theirs.map((permanent) => ({ permanent, playerId: 'P1' })),
-    );
+    queueAttackDeclarationTriggers(ctx2, theirs);
     expect(ctx2.state.pendingTriggers).toHaveLength(0);
   });
 });
