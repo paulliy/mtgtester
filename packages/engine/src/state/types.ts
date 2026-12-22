@@ -460,6 +460,8 @@ export interface CastSpellRecord {
   objectId: ObjectId;
   candidate: SelectorCandidate;
   manaValue: number;
+  /** The zone it was cast from, for "the first spell you cast from exile each turn". */
+  castFromZone?: Zone;
 }
 
 /**

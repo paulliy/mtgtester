@@ -1096,7 +1096,7 @@ function* proposeCast(
   // Payment preview narrows targeting continuations before anything is paid.
   const beforeTargetReduction = applyRed(addManaCosts(cost, manaPortionOf(castingAdditionalCosts)));
   // Convoke (CR 702.51): untapped creatures may help pay for this spell.
-  const convokeSources = spellHasConvoke(printedSpellDef)
+  const convokeSources = spellHasConvoke(ctx, player.id, printedSpellDef)
     ? {
         sources: [
           ...manaSourcesFor(ctx, player.id),
@@ -1165,7 +1165,7 @@ function* proposeCast(
   );
   const targetLifeTax = targetLifeTaxFor(ctx, player.id, allTargets);
   const payment = yield* chooseSpellPayment(ctx, player, {
-    ...(spellHasConvoke(printedSpellDef)
+    ...(spellHasConvoke(ctx, player.id, printedSpellDef)
       ? {
           sources: [
             ...manaSourcesFor(ctx, player.id),
@@ -1369,11 +1369,30 @@ function* castFaceDown(
     reduction.colored === undefined ? base : subtractColored(base, reduction.colored),
     reduction.generic,
   );
-  const manaPayment = yield* payManaCost(ctx, player, cost, {
-    kind: 'castSpell',
-    oracleId: faceDownId,
-    isCommander: false,
-  });
+  // Granted convoke or improvise (Chief Engineer, Inspiring Statuary) covers a face-down spell too.
+  const aided = spellHasConvoke(ctx, player.id, faceDownDef)
+    ? yield* chooseSpellPayment(ctx, player, {
+        sources: [
+          ...manaSourcesFor(ctx, player.id),
+          ...convokeSourcesFor(ctx, player.id, faceDownDef, obj.cardId),
+        ],
+        mana: cost,
+        costs: [],
+        sourceCardId: obj.cardId,
+        sourceOracleId: faceDownId,
+        sourceIsCommander: false,
+        spellDefinition: faceDownDef,
+      })
+    : undefined;
+  const manaPayment = yield* payManaCost(
+    ctx,
+    player,
+    cost,
+    { kind: 'castSpell', oracleId: faceDownId, isCommander: false },
+    [],
+    aided?.reservedObjectIds,
+    aided?.manaPlan,
+  );
   removeFromCurrentZone(ctx, obj);
   const spellCard: EngineCardObject = {
     ...obj,
@@ -1416,6 +1435,8 @@ function* castFaceDown(
   );
   debug(ctx, 'stack', `${player.id} casts a face-down creature spell`);
   queueCastTriggers(ctx, spellEntry);
+  // It has no abilities of its own, but a static may give it cascade (Maelstrom Nexus).
+  queueKeywordCastTriggers(ctx, spellEntry);
 }
 
 /** Complete a cast exactly once; errors and interrupted supported proposals restore in place. */

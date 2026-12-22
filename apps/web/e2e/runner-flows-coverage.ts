@@ -36,7 +36,9 @@ type Helpers = {
  * trigger for creatures with defender, a basic land card from your hand, "as long as" statics,
  * "can't attack or block unless", pump keyword lists, and "you may sacrifice …; when/if you do"),
  * abilities that trigger an additional time, magecraft copies, permanents that don't untap, Auras
- * and creatures that stop attacks and blocks, and statics that work from the graveyard.
+ * and creatures that stop attacks and blocks, statics that work from the graveyard, discounted
+ * activations, granted cascade and convoke, smaller hand sizes, toughness as combat damage, and
+ * attackers every able creature must block.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -4639,6 +4641,81 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, bear);
       await expect(bear.locator('.keywords[title*="haste" i]')).toHaveCount(0);
       await expect(inZone(page, 'P1', 'Graveyard', 'Anger')).toHaveCount(1);
+    },
+    'training-grounds-discounts-creature-ability': async (page) => {
+      await castOnly(page, 'Training Grounds');
+      await passStackUntil(page, permanent(page, 'P1', 'Training Grounds'));
+      await activateOnly(page, 'Scenario Trainee');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(tapBadge(page, 'P1', 'Scenario Trainee')).toHaveCount(1);
+    },
+    'training-grounds-only-creatures': async (page) => {
+      await activateOnly(page, 'Scenario Font');
+      for (const land of ['Island', 'Swamp', 'Forest'])
+        await expect(tapBadge(page, 'P1', land)).toHaveCount(1);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+    },
+    'maelstrom-nexus-first-spell-cascades': async (page) => {
+      await castOnly(page, 'Scenario Giant');
+      const free = page.getByRole('button', { name: /Cast Scenario Cub without paying/ }).first();
+      await passStackUntil(page, free);
+      await free.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+    },
+    'maelstrom-nexus-second-spell-does-not': async (page) => {
+      await castOnly(page, 'Maelstrom Nexus');
+      await passStackUntil(page, permanent(page, 'P1', 'Maelstrom Nexus'));
+      await castOnly(page, 'Scenario Giant');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      await expect(permanent(page, 'P1', 'Scenario Cub')).toHaveCount(0);
+    },
+    'chief-engineer-artifact-convokes': async (page) => {
+      await castOnly(page, 'Chief Engineer');
+      await passStackUntil(page, permanent(page, 'P1', 'Chief Engineer'));
+      await castOnly(page, 'Scenario Relic');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Relic'));
+      await expect(tapBadge(page, 'P1', 'Chief Engineer')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'chief-engineer-creature-spell-does-not': async (page) => {
+      await castOnly(page, 'Scenario Giant');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      await expect(tapBadge(page, 'P1', 'Chief Engineer')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+    },
+    'gnat-miser-opponent-discards-to-six': async (page) => {
+      await castOnly(page, 'Gnat Miser');
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Gnat Miser')).toHaveCount(1);
+    },
+    'gnat-miser-not-its-controller': async (page) => {
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Swamp')).toHaveCount(0);
+    },
+    'doran-attacker-deals-its-toughness': async (page) => {
+      await castOnly(page, 'Doran, the Siege Tower');
+      await passStackUntil(page, permanent(page, 'P1', 'Doran, the Siege Tower'));
+      await attack(page, [['Scenario Wall', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'doran-blocker-with-more-power-deals-less': async (page) => {
+      await attack(page, [['Doran, the Siege Tower', 'P2']]);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await expect(permanent(page, 'P1', 'Doran, the Siege Tower')).toHaveCount(1);
+    },
+    'lure-every-able-creature-blocks': async (page) => {
+      await castAt(page, 'Lure', ['P1', 'Scenario Wall'], /Lure[^]*resolves/);
+      await attack(page, [
+        ['Scenario Wall', 'P2'],
+        ['Scenario Ogre', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'lure-only-creatures-able-to-block': async (page) => {
+      await attack(page, [['Scenario Flyer', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
     },
   };
 }

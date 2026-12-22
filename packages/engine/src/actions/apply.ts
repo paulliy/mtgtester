@@ -55,6 +55,7 @@ import {
 } from '../state/objects';
 import {
   activatingAbilitiesBlockedFor,
+  activationCostReductionFor,
   colorsOf,
   getDefByOracleId,
   abilityOfPermanent,
@@ -71,10 +72,10 @@ import type {
 } from '../state/types';
 import type { PriorityActionPayload } from './legal';
 import {
-  activationCostReductionFor,
   foretellCostOf,
   computeTargetOptions,
   handActivationCost,
+  isCyclingAbility,
   manaPortionOf,
   graveyardActivationCost,
   graveyardOtherCosts,
@@ -83,9 +84,6 @@ import {
 } from './legal';
 import { breakYieldsForStop } from '../turn/stops';
 import { announceProvisionalUse, provisionalUseOf } from '../state/provisional-use';
-
-/** A cycling or typecycling ability, by its reminder line ("Cycling {2}", "Basic landcycling {1}"). */
-const CYCLING_ABILITY_RE = /^(?:[a-z]+ )?[a-z]*cycling (?:\{[^}]+\})+/i;
 
 /** Run an activation's cost payment, returning the life paid as part of it (Verrak). */
 function* withLifePaidTally<T>(ctx: GameContext, pay: GameGen<T>): GameGen<[T, number]> {
@@ -340,9 +338,7 @@ function* applyPriorityActionBody(
                 ctx,
                 card,
                 player.id,
-                CYCLING_ABILITY_RE.test(activated.ability.description ?? '')
-                  ? 'cyclingCost'
-                  : 'cost',
+                isCyclingAbility(activated) ? 'cyclingCost' : 'cost',
               );
             }
             if (totalPips(manaCost) > 0) {
@@ -698,16 +694,12 @@ function* applyPriorityActionBody(
       // Boast's activation cost reduction, and {X} announced as part of this activation (CR
       // 602.1b) — folded into the `mana` cost component before payment, the same treatment
       // `costSpell`'s X gets.
-      const activationReduction = activationCostReductionFor(
-        ctx,
-        player.id,
-        perm.oracleId,
-        perm.cardId,
-        activated,
-      );
       // The reduction applies once to the TOTAL mana cost with X announced (CR 601.2f), the way
       // `computePriorityOptions` priced it — spread across mana components, never applied twice.
-      let reductionLeft = activationReduction.generic;
+      const announcedMana = withX(manaPortionOf(activated.costs), payload.x ?? 0);
+      let reductionLeft =
+        announcedMana.generic -
+        activationCostReductionFor(ctx, player.id, perm, activated)(announcedMana).generic;
       const costsToPay = activated.costs.map((c) => {
         if (c.kind !== 'mana') return c;
         const announced = withX(c.cost, payload.x ?? 0);

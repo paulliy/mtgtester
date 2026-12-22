@@ -104,6 +104,7 @@ import {
   abilityOfPermanent,
   targetingFromDefinition,
   preparedCopyHolder,
+  activationCostReductionFor,
   unblockedAttackersOf,
 } from '../state/queries';
 import { faceDownSpellOracleId } from '../state/objects';
@@ -673,11 +674,13 @@ export function targetedReductionAmount(
     .reduce((sum, reduction) => sum + reduction.generic, 0);
 }
 
-/**
- * Like `costReductionFor`, but for ACTIVATING an ability — "Boast abilities you activate cost
- * {1} less to activate for each Dragon you control" (Dragonkin Berserker). Matched against the
- * ACTIVATED ABILITY'S SOURCE permanent's characteristics, not a spell's.
- */
+const CYCLING_ABILITY_RE = /^(?:[a-z]+ )?[a-z]*cycling (?:\{[^}]+\})+/i;
+
+/** A cycling or typecycling ability, by its reminder line ("Cycling {2}", "Basic landcycling {1}"). */
+export function isCyclingAbility(activated: ActivatedAbility): boolean {
+  return CYCLING_ABILITY_RE.test(activated.ability.description ?? '');
+}
+
 /**
  * The mana an ability activated FROM HAND actually costs.
  *
@@ -714,66 +717,20 @@ export function handActivationCost(
       sourceCardId: cardId,
     });
   }
+  // "Cycling abilities you activate cost {2} less to activate" (Fluctuator).
+  if (isCyclingAbility(activated)) {
+    for (const entry of gatherRuleStatics(ctx)) {
+      const rule = entry.static;
+      if (rule.kind !== 'costReduction' || rule.cyclingOnly !== true) continue;
+      if (entry.controllerId !== playerId) continue;
+      reduction += evaluateValueIn(ctx, rule.amount, {
+        controllerId: playerId,
+        sourceCardId: entry.sourceCardId,
+      });
+    }
+  }
   // CR 601.2f — a reduction can never take a cost below zero, which `subtractGeneric` enforces.
   return reduction > 0 ? subtractGeneric(base, reduction) : base;
-}
-
-export function activationCostReductionFor(
-  ctx: GameContext,
-  controllerId: PlayerId,
-  sourceOracleId: OracleId,
-  sourceCardId: string,
-  /** The ability being activated, for reductions that name a kind of ability (Boast). */
-  ability?: ActivatedAbility,
-): CostReductionResult {
-  const def = getDefByOracleId(ctx, sourceOracleId, sourceOracleId);
-  const candidate: SelectorCandidate = {
-    cardId: sourceCardId,
-    controllerId,
-    types: def.types,
-    supertypes: def.supertypes,
-    subtypes: def.subtypes,
-    colors: def.colors,
-    power: def.power ?? 0,
-    keywords: def.keywords,
-    isToken: false,
-    enteredThisTurn: false,
-  };
-  const source: SelectorSource = { cardId: sourceCardId, controllerId };
-
-  let generic = 0;
-  for (const entry of gatherRuleStatics(ctx)) {
-    if (entry.static.kind !== 'costReduction' || entry.static.appliesTo !== 'activate') continue;
-    if (entry.controllerId !== controllerId) continue;
-    // Graveyard-zone reductions are priced by `graveyardActivationCost`.
-    if (entry.static.graveyardAbilities === true) continue;
-    if (entry.static.boastOnly === true && ability?.boast !== true) continue;
-    if (entry.static.filter !== undefined) {
-      // The same per-entry re-source the CAST side does above: a "of the chosen type" filter
-      // reads the REDUCTION SOURCE's own recorded choice, not the ability's source. Without
-      // this, any chosen-type activation discount silently never matches — the cast side was
-      // fixed for Cloud Key and this twin was not.
-      const ruleSourcePerm = ctx.state.battlefield.find((p) => p.cardId === entry.sourceCardId);
-      const entrySource: SelectorSource =
-        ruleSourcePerm?.chosenOption !== undefined
-          ? { ...source, chosenOption: ruleSourcePerm.chosenOption }
-          : source;
-      if (!selectMatches(candidate, entry.static.filter, entrySource)) continue;
-    }
-    generic += evaluateValueIn(ctx, entry.static.amount, {
-      controllerId: entry.controllerId,
-      sourceCardId: entry.sourceCardId,
-    });
-  }
-  // "This ability costs {1} less to activate for each …" (Sanctum of Tranquil Light): the
-  // ability's own discount, counted from its source's point of view (CR 602.2b, 601.2f).
-  if (ability?.costReduction !== undefined) {
-    generic += Math.max(
-      0,
-      evaluateValueIn(ctx, ability.costReduction, { controllerId, sourceCardId }),
-    );
-  }
-  return { generic };
 }
 
 /** A graveyard activation's costs other than mana and exiling the source card itself. */
@@ -1145,6 +1102,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           : subtractColored(unreduced, faceDownReduction.colored),
         faceDownReduction.generic,
       );
+      // Convoke or improvise granted to the vanilla face-down spell helps pay (Inspiring Statuary).
+      const faceDownDef = getDefByOracleId(ctx, faceDownId, 'face-down spell');
+      const faceDownSources = spellHasConvoke(ctx, player.id, faceDownDef)
+        ? [
+            ...manaSourcesFor(ctx, player.id),
+            ...convokeSourcesFor(ctx, player.id, faceDownDef, obj.cardId),
+          ]
+        : baseCastSources;
       const faceDownAllows = allowanceFor(ctx, player.id, {
         kind: 'castSpell',
         oracleId: faceDownId,
@@ -1154,7 +1119,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         canPay(
           cost,
           player.manaEntries,
-          baseCastSources,
+          faceDownSources,
           faceDownAllows,
           playerLifeLocked(ctx, player.id) ? 0 : player.life,
         )
@@ -1173,7 +1138,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             sourceName: obj.name,
             sourceZone: 'hand',
             manaCost: describeManaCost(cost),
-            ...paymentPreview(ctx, player, cost, baseCastSources, faceDownAllows),
+            ...paymentPreview(ctx, player, cost, faceDownSources, faceDownAllows),
             castVariant: 'faceDown',
             // What other players may learn of this action (CR 708.5): `formatPlayerLog`.
             publicDescription: `Cast a face-down creature spell for ${describeManaCost(cost)}`,
@@ -1340,7 +1305,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // Inside the option's read scope, so the bound and the sources share its layer digest.
         let ruledOutAt: number | null = null;
         const castSources = ((): ManaSource[] | null => {
-          if (!spellHasConvoke(castingDef) && castingDef.announcesX !== true) {
+          if (!spellHasConvoke(castCtx, player.id, castingDef) && castingDef.announcesX !== true) {
             const floor = reduceBest(addManaCosts(costWithX(0), additionalManaCost));
             const capacity = fixedManaCapacity(castCtx, paymentPlayer);
             if (capacity !== null && totalPips(floor) - (floor.phyrexian?.length ?? 0) > capacity) {
@@ -1348,7 +1313,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               ruledOutAt = options.length;
             }
           }
-          return spellHasConvoke(castingDef)
+          return spellHasConvoke(castCtx, player.id, castingDef)
             ? [
                 ...manaSourcesFor(castCtx, player.id),
                 ...convokeSourcesFor(castCtx, player.id, castingDef, obj.cardId),
@@ -2202,17 +2167,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         kind: 'activateAbility',
         sourceOracleId: perm.oracleId,
       });
-      const reduction = activationCostReductionFor(
-        ctx,
-        player.id,
-        perm.oracleId,
-        perm.cardId,
-        activated,
-      );
+      const reduceActivation = activationCostReductionFor(ctx, player.id, perm, activated);
       const baseManaCost = manaPortionOf(activated.costs);
       // CR 601.2f (via 602.2b): the reduction applies once X is part of the total.
-      const reducedWithX = (x: number): ParsedManaCost =>
-        subtractGeneric(withX(baseManaCost, x), reduction.generic);
+      const reducedWithX = (x: number): ParsedManaCost => reduceActivation(withX(baseManaCost, x));
 
       // {X} is announced as part of activating (CR 602.1b), same treatment casting gives it —
       // every affordable value is its own option (Steel Hellkite).

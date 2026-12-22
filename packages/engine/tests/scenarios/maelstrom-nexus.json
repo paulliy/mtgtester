@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Maelstrom Nexus",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "maelstrom-nexus-first-spell-cascades",
+      "title": "Maelstrom Nexus: the first spell each turn cascades",
+      "clauses": [1],
+      "instructions": [
+        "With Maelstrom Nexus on the battlefield, cast Scenario Giant and take the free cast."
+      ],
+      "expectedOutcome": "Scenario Giant cascades into Scenario Cub, and both are on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Maelstrom Nexus", "Forest", "Forest", "Forest"],
+          "hand": ["Scenario Giant"],
+          "libraryTop": ["Island", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub without paying/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant", "Scenario Cub"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "maelstrom-nexus-second-spell-does-not",
+      "title": "Maelstrom Nexus: a spell after it is the second one",
+      "clauses": [1],
+      "instructions": ["Cast Maelstrom Nexus, then Scenario Giant."],
+      "expectedOutcome": "Maelstrom Nexus was the first spell this turn, so Scenario Giant does not cascade.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Island",
+            "Swamp",
+            "Mountain",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": ["Maelstrom Nexus", "Scenario Giant"],
+          "libraryTop": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Maelstrom Nexus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Maelstrom Nexus", "Scenario Giant"],
+            "lacks": ["Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

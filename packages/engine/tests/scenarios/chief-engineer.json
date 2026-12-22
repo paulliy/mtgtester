@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Chief Engineer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{2}"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chief-engineer-artifact-convokes",
+      "title": "Chief Engineer: an artifact spell has convoke",
+      "clauses": [1],
+      "instructions": ["Cast Chief Engineer, then cast Scenario Relic by tapping two creatures."],
+      "expectedOutcome": "With no lands left, Chief Engineer and Scenario Bear pay for Scenario Relic.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Scenario Bear"],
+          "hand": ["Chief Engineer", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Chief Engineer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Chief Engineer",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "chief-engineer-creature-spell-does-not",
+      "title": "Chief Engineer: a nonartifact spell needs mana",
+      "clauses": [1],
+      "instructions": ["With Chief Engineer, Scenario Bear and two lands, cast Scenario Giant."],
+      "expectedOutcome": "Scenario Giant has no convoke: the lands pay for it and the creatures stay untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Chief Engineer", "Scenario Bear", "Island", "Forest"],
+          "hand": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Chief Engineer",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -29899,6 +29899,140 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "8de3eabe-9a8f-4865-beef-a4888c081d39": {
+      "name": "Training Grounds",
+      "oracleSha256": "a120995a81b5552619921a9c3e1b8050dd89d201997e841837380305ad9bdf3d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+          "implementation": [
+            "interpreter: costReduction on activating abilities of creatures you control, with a floor of one mana"
+          ],
+          "engineTestIds": [
+            "cards/training-grounds.test.ts::training-grounds-discounts-creature-ability",
+            "cards/training-grounds.test.ts::training-grounds-only-creatures"
+          ],
+          "viewerScenarioIds": [
+            "training-grounds-discounts-creature-ability",
+            "training-grounds-only-creatures"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b1c346a4-fc9b-474a-9d51-cac168e363fa": {
+      "name": "Maelstrom Nexus",
+      "oracleSha256": "e99cb6012cff78502a283b4f77600d10542e37a6f9e08927b269c98005c6653c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The first spell you cast each turn has cascade. (When you cast your first spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+          "implementation": [
+            "interpreter: spellsHaveCascade (the first spell its controller casts each turn)"
+          ],
+          "engineTestIds": [
+            "cards/maelstrom-nexus.test.ts::maelstrom-nexus-first-spell-cascades",
+            "cards/maelstrom-nexus.test.ts::maelstrom-nexus-second-spell-does-not"
+          ],
+          "viewerScenarioIds": [
+            "maelstrom-nexus-first-spell-cascades",
+            "maelstrom-nexus-second-spell-does-not"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "02dbb6f8-ef84-4156-87dc-34033e64fdb7": {
+      "name": "Chief Engineer",
+      "oracleSha256": "c00b1749b73cd24d37a426877f9025e09ef931345a0c42e55f726b1da76a1313",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)",
+          "implementation": [
+            "interpreter: spellsHavePaymentAid (artifact spells you cast have convoke)"
+          ],
+          "engineTestIds": [
+            "cards/chief-engineer.test.ts::chief-engineer-artifact-convokes",
+            "cards/chief-engineer.test.ts::chief-engineer-creature-spell-does-not"
+          ],
+          "viewerScenarioIds": [
+            "chief-engineer-artifact-convokes",
+            "chief-engineer-creature-spell-does-not"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cfb5da72-9f00-4ae2-8d59-f997faab451b": {
+      "name": "Gnat Miser",
+      "oracleSha256": "9b2993104c9a38182eefcde5a87773a19ace2e8e75bac131ff1a115e29b1a9dd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent's maximum hand size is reduced by one.",
+          "implementation": [
+            "interpreter: maximumHandSizeReduced (each opponent, by one), read at the cleanup step"
+          ],
+          "engineTestIds": [
+            "cards/gnat-miser.test.ts::gnat-miser-opponent-discards-to-six",
+            "cards/gnat-miser.test.ts::gnat-miser-not-its-controller"
+          ],
+          "viewerScenarioIds": [
+            "gnat-miser-opponent-discards-to-six",
+            "gnat-miser-not-its-controller"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a46d96d9-8e59-4777-8208-7730b9e33240": {
+      "name": "Doran, the Siege Tower",
+      "oracleSha256": "ca832830add08ab3a817d5bee325ab6e208ff6b2cb9c7f594abb6b24b4961c1d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each creature assigns combat damage equal to its toughness rather than its power.",
+          "implementation": ["interpreter: assignsDamageByToughness (every creature)"],
+          "engineTestIds": [
+            "cards/doran-the-siege-tower.test.ts::doran-attacker-deals-its-toughness",
+            "cards/doran-the-siege-tower.test.ts::doran-blocker-with-more-power-deals-less"
+          ],
+          "viewerScenarioIds": [
+            "doran-attacker-deals-its-toughness",
+            "doran-blocker-with-more-power-deals-less"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7a7425ba-4478-4bc4-855f-abf947ea4fa2": {
+      "name": "Lure",
+      "oracleSha256": "bfb7083b10059b53d98e5a1b918c2fdb97732af651fae5a653b419d7c91bd383",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Enchant creature"],
+          "engineTestIds": ["cards/lure.test.ts::lure-every-able-creature-blocks"],
+          "viewerScenarioIds": ["lure-every-able-creature-blocks"]
+        },
+        {
+          "oracleText": "All creatures able to block enchanted creature do so.",
+          "implementation": ["interpreter: mustBeBlockedByAll (the enchanted creature)"],
+          "engineTestIds": [
+            "cards/lure.test.ts::lure-every-able-creature-blocks",
+            "cards/lure.test.ts::lure-only-creatures-able-to-block"
+          ],
+          "viewerScenarioIds": [
+            "lure-every-able-creature-blocks",
+            "lure-only-creatures-able-to-block"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "0ef760f4-bbec-4735-8d60-fc24d973452a": {
       "name": "Squee, Goblin Nabob",
       "oracleSha256": "24f3b812c9d708984d46d700cc400008b0cb91ea0ee31a8f4d6f604f8a47c20e",
