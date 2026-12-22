@@ -806,6 +806,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cauldron-familiar.json',
+    file: scenarioFile(
+      'cauldron-familiar.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cauldron-familiar.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cavalier-of-night.json',
     file: scenarioFile(
       'cavalier-of-night.json',
@@ -2124,6 +2137,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'gravecrawler.json',
+    file: scenarioFile(
+      'gravecrawler.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gravecrawler.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'gravepurge.json',
     file: scenarioFile(
       'gravepurge.json',
@@ -2823,6 +2846,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'm-o-d-o-k.json',
+    file: scenarioFile(
+      'm-o-d-o-k.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/m-o-d-o-k.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'maelstrom-pulse.json',
     file: scenarioFile(
       'maelstrom-pulse.json',
@@ -3511,6 +3544,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/phantasmal-image.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'phoenix-chick.json',
+    file: scenarioFile(
+      'phoenix-chick.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/phoenix-chick.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4512,6 +4555,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'squee-goblin-nabob.json',
+    file: scenarioFile(
+      'squee-goblin-nabob.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/squee-goblin-nabob.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'starlit-soothsayer.json',
     file: scenarioFile(
       'starlit-soothsayer.json',
@@ -4715,6 +4771,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/sword-of-sinew-and-steel.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sword-of-the-meek.json',
+    file: scenarioFile(
+      'sword-of-the-meek.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sword-of-the-meek.json',
           import.meta.url,
         ),
         'utf8',

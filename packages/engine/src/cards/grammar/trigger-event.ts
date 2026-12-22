@@ -8,7 +8,7 @@
 import type { OracleCard } from '@mtg/shared';
 import { SELF_SUBJECT } from '../ability';
 import type { ObjectTriggerWhen, TriggerHead, TriggerSubject } from '../ability';
-import { CARD_TYPE_SINGULARS } from './words';
+import { CARD_TYPE_SINGULARS, parseAmount } from './words';
 import {
   ANY_SPELL,
   parseCardFilterPhrase,
@@ -768,6 +768,41 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
     if (player === 'enchanted' && !card.subtypes.includes('Aura')) return null;
     return { heads: [{ when, player }], body: step[3] as string, ...none };
   }
+  // "Whenever you attack with three or more creatures" / "with one or more Rats": the attackers
+  // you declared that match, counted as they are declared (CR 508.1, 603.2c).
+  const attackWith = firstLine.match(/^whenever you attack with (\w+) or more ([^,]+), (.*)$/);
+  if (attackWith !== null) {
+    const minAttackers = parseAmount(attackWith[1] as string);
+    const attackerFilter = parseSubject(attackWith[2] as string, card);
+    if (minAttackers === null || minAttackers < 1 || attackerFilter === null) return null;
+    return {
+      heads: [
+        {
+          when: 'attackDeclared',
+          attacker: 'you',
+          minAttackers,
+          // Every attacker is a creature, so plain "creatures" filters nothing.
+          ...(attackWith[2] === 'creatures' ? {} : { attackerFilter }),
+        },
+      ],
+      body: attackWith[3] as string,
+      ...none,
+    };
+  }
+  // "When you cast your commander" (Skyfire Phoenix): a commander you own.
+  const castCommander = firstLine.match(/^when(?:ever)? you cast your commander, (.*)$/);
+  if (castCommander !== null)
+    return {
+      heads: [
+        {
+          when: 'castsSpell',
+          caster: 'you',
+          filter: allOf(IS_COMMANDER, { kind: 'owner', who: 'you' }),
+        },
+      ],
+      body: castCommander[1] as string,
+      ...none,
+    };
   // "Whenever you attack" (with no "for each opponent"): the aggregate attack (CR 508.1).
   const attack = firstLine.match(/^whenever you attack, (.*)$/);
   if (attack !== null)

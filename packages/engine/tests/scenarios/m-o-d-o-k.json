@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "M.O.D.O.K.",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "m-o-d-o-k-connives-on-your-turn",
+      "title": "M.O.D.O.K.: pay 3 life to connive on your turn",
+      "clauses": [2],
+      "instructions": [
+        "On P1's turn, activate M.O.D.O.K. by paying 3 life. It draws Island; discard Scenario Bear, a nonland card."
+      ],
+      "expectedOutcome": "P1 is at 37 life, Scenario Bear is in the graveyard, and M.O.D.O.K. has a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["M.O.D.O.K."],
+          "hand": ["Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^M\\.O\\.D\\.O\\.K\\.: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "counters": {
+            "card": "M.O.D.O.K.",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1238,7 +1238,11 @@ export type Effect =
    * card of their choice, and `then` happens only if a card was discarded (CR 608.2c).
    * `optional`: the op offers its own decline ("you may" left in the body).
    */
-  | { op: 'discardOneThen'; then: Effect[]; optional?: true }
+  /**
+   * `count` (default one): "discard two cards. If you do, …" needs that many cards to discard;
+   * with fewer the instruction can't be followed, so nothing is discarded and `then` is skipped.
+   */
+  | { op: 'discardOneThen'; then: Effect[]; optional?: true; count?: number }
   /**
    * "Sacrifice it. When you do, …" (Brokers Hideout) — a reflexive trigger (CR 603.12). If the
    * source is sacrificed, `then` triggers and goes on the stack as its own ability, with a
@@ -2566,6 +2570,18 @@ export type Effect =
   | {
       op: 'returnSelfFromGraveyardToBattlefield';
       tapped?: true;
+      /**
+       * "tapped and attacking" (Phoenix Chick): its controller chooses the defending player or
+       * planeswalker it attacks (CR 508.4). Outside a combat they attack in, it just enters.
+       */
+      attacking?: true;
+      /**
+       * "attached to that creature" (Smoke Shroud) / "attached to target creature" (Gryff's Boon):
+       * an Aura that can't be attached there stays in the graveyard (CR 303.4g); an Equipment
+       * enters anyway, unattached (CR 301.5c).
+       */
+      attachTo?: 'triggerObject';
+      target?: EffectRef;
       /** A counter kind put on it as it enters, `counterCount` of them (default 1). */
       counter?: string;
       counterCount?: number;
@@ -2611,6 +2627,11 @@ export type Effect =
    * exiled, do `then`. A card that already left the graveyard can't be exiled, so nothing follows.
    */
   | { op: 'exileDepartedSourceThen'; then: Effect[] }
+  /**
+   * "You may exile this card from your graveyard. If you do, …" on an ability that functions in
+   * the graveyard (Council's Deliberation): only the object the ability came from (CR 400.7).
+   */
+  | { op: 'exileSelfFromGraveyardThen'; then: Effect[] }
   /**
    * "Exile <target>. Return that card to the battlefield under its owner's control at the
    * beginning of the next end step" (Flickerwisp; Venser, the Sojourner returns it under "your"

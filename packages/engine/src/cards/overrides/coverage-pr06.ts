@@ -59,7 +59,6 @@ export function registerCoveragePr06Overrides(): void {
     'ac675899-25bb-4f06-9c8c-bf188024495f',
     'Firemane Commando',
     [
-      'Whenever you attack with two or more creatures, draw a card.',
       'Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you.',
     ],
     {

@@ -29575,6 +29575,195 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "0ef760f4-bbec-4735-8d60-fc24d973452a": {
+      "name": "Squee, Goblin Nabob",
+      "oracleSha256": "24f3b812c9d708984d46d700cc400008b0cb91ea0ee31a8f4d6f604f8a47c20e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, you may return this card from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: upkeep trigger that functions in the graveyard (functionsInGraveyard, CR 113.6k); optional returnSelfFromGraveyardToHand of that very card (CR 400.7)"
+          ],
+          "engineTestIds": [
+            "cards/squee-goblin-nabob.test.ts::squee-goblin-nabob-returns-in-upkeep",
+            "cards/squee-goblin-nabob.test.ts::squee-goblin-nabob-battlefield-no-trigger",
+            "batch48.test.ts::squee-graveyard-refusals"
+          ],
+          "viewerScenarioIds": [
+            "squee-goblin-nabob-returns-in-upkeep",
+            "squee-goblin-nabob-battlefield-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a7dc2e62-1c50-4ed7-b71f-2d782a447a5e": {
+      "name": "Cauldron Familiar",
+      "oracleSha256": "799454f5fe87ba179ab039174522b0b2a27c5567f62a02e989373c15adc90cc7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, each opponent loses 1 life and you gain 1 life.",
+          "implementation": [
+            "interpreter: enters trigger; each opponent loses 1 life and you gain 1 (existing grammar)"
+          ],
+          "engineTestIds": [
+            "cards/cauldron-familiar.test.ts::cauldron-familiar-sacrifice-food-returns",
+            "cards/cauldron-familiar.test.ts::cauldron-familiar-hand-cast-drains"
+          ],
+          "viewerScenarioIds": [
+            "cauldron-familiar-sacrifice-food-returns",
+            "cauldron-familiar-hand-cast-drains"
+          ]
+        },
+        {
+          "oracleText": "Sacrifice a Food: Return this card from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: activated ability of the graveyard card; its sacrifice cost is planned jointly with its mana (planSpellPayment), then returnSelfFromGraveyardToBattlefield"
+          ],
+          "engineTestIds": [
+            "cards/cauldron-familiar.test.ts::cauldron-familiar-sacrifice-food-returns",
+            "batch48.test.ts::cauldron-familiar-needs-food",
+            "batch48.test.ts::grafted-butcher-sacrifice-cost"
+          ],
+          "viewerScenarioIds": ["cauldron-familiar-sacrifice-food-returns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "09ff28b1-b6c9-48e6-b12e-2f0e644f709f": {
+      "name": "Gravecrawler",
+      "oracleSha256": "c85b06d7cbde8679249a459bceca5670fd37e1f416dee35d1ec195af41f8d402",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature can't block.",
+          "implementation": ["interpreter: can't block (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You may cast this card from your graveyard as long as you control a Zombie.",
+          "implementation": [
+            "interpreter: castFromGraveyard with castFromGraveyardCondition, you control a Zombie, read as the cast begins (CR 601.3)"
+          ],
+          "engineTestIds": [
+            "cards/gravecrawler.test.ts::gravecrawler-cast-from-graveyard-with-zombie",
+            "cards/gravecrawler.test.ts::gravecrawler-needs-a-zombie-on-battlefield",
+            "batch48.test.ts::gravecrawler-condition"
+          ],
+          "viewerScenarioIds": [
+            "gravecrawler-cast-from-graveyard-with-zombie",
+            "gravecrawler-needs-a-zombie-on-battlefield"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "40bb7b6b-a75d-4b59-ba45-a5801dcd59a1": {
+      "name": "Phoenix Chick",
+      "oracleSha256": "20189db137c1f9efdab70fa748a6f82b1e706f394d423a3e12d04052951b3996",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, haste",
+          "implementation": ["interpreter: Flying and haste keywords"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "This creature can't block.",
+          "implementation": ["interpreter: can't block (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: attackDeclared trigger with minAttackers 3 that functions in the graveyard; mayPayMana {R}{R}, then returnSelfFromGraveyardToBattlefield tapped, attacking (CR 508.4) and with a +1/+1 counter"
+          ],
+          "engineTestIds": [
+            "cards/phoenix-chick.test.ts::phoenix-chick-returns-attacking",
+            "cards/phoenix-chick.test.ts::phoenix-chick-two-attackers-no-trigger",
+            "batch48.test.ts::tide-skimmer-counts-flyers"
+          ],
+          "viewerScenarioIds": [
+            "phoenix-chick-returns-attacking",
+            "phoenix-chick-two-attackers-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "215c287d-56a5-46da-b49e-8524b6d320a4": {
+      "name": "Sword of the Meek",
+      "oracleSha256": "edd2ea65cacd9ae834caa72ba92d61963a66d0e0cc184e891e650ca07872eb63",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+2.",
+          "implementation": ["interpreter: equipped creature gets +1/+2 (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: Equip {2} (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a 1/1 creature you control enters, you may return this card from your graveyard to the battlefield, then attach it to that creature.",
+          "implementation": [
+            "interpreter: enters trigger for a 1/1 creature you control that functions in the graveyard; returnSelfFromGraveyardToBattlefield attached to that creature"
+          ],
+          "engineTestIds": [
+            "cards/sword-of-the-meek.test.ts::sword-of-the-meek-returns-attached",
+            "cards/sword-of-the-meek.test.ts::sword-of-the-meek-two-two-no-trigger",
+            "batch48.test.ts::smoke-shroud-host-gone"
+          ],
+          "viewerScenarioIds": [
+            "sword-of-the-meek-returns-attached",
+            "sword-of-the-meek-two-two-no-trigger"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fe7cc414-42d0-4dad-8516-7a0be0860a67": {
+      "name": "M.O.D.O.K.",
+      "oracleSha256": "193e3b8a647d87b25b5c230985a59d89fdb1a91b9eeb6ca85a4155f630828e55",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, lifelink",
+          "implementation": ["interpreter: Flying and lifelink keywords"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Mental Organism — Pay 3 life: M.O.D.O.K. connives. Activate only during your turn. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+          "implementation": [
+            "interpreter: pay 3 life, connive, timing yourTurn (\"Activate only during your turn\")"
+          ],
+          "engineTestIds": [
+            "cards/m-o-d-o-k.test.ts::m-o-d-o-k-connives-on-your-turn",
+            "batch48.test.ts::gutterbones-your-turn"
+          ],
+          "viewerScenarioIds": ["m-o-d-o-k-connives-on-your-turn"]
+        },
+        {
+          "oracleText": "Designed Only for Killing — Creatures your opponents control get -1/-1.",
+          "implementation": [
+            "interpreter: creatures your opponents control get -1/-1 (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

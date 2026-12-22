@@ -11,7 +11,7 @@ import type { Condition } from '../condition';
 import { anyOfConditions, countPermanents } from '../condition';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
-import { OTHER, allOf, anyOf, ofSubtype, ofSupertype, ofType } from '../selector';
+import { OTHER, allOf, anyOf, named, not, ofSubtype, ofSupertype, ofType } from '../selector';
 import { noteSlotFailure } from './diagnostics';
 
 /** The intervening-if clause (CR 603.4): "…, if you control a Dragon, draw a card". */
@@ -38,6 +38,18 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
     return { kind: 'turnHistoryHappened', event: 'descended' };
   if (text === 'a card left your graveyard this turn')
     return { kind: 'turnHistoryHappened', event: 'cardLeftGraveyard' };
+  if (text === 'an enchantment was put into your graveyard from the battlefield this turn')
+    return { kind: 'turnHistoryHappened', event: 'enchantmentToGraveyard' };
+  // "a creature not named ~ died this turn" (Ebondeath, Dracolich): under anyone's control.
+  if (text === 'a creature not named ~ died this turn')
+    return {
+      kind: 'turnHistoryCount',
+      event: 'died',
+      anyPlayer: true,
+      selector: not(named(card.name)),
+      cmp: '>=',
+      n: 1,
+    };
   const m = text.match(
     /^(an?|\w+ or more) (.+) (entered the battlefield|died) under your control this turn$/,
   );
@@ -178,6 +190,13 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
   if (text === 'you attacked this turn') return { kind: 'youAttackedThisTurn' };
   const history = parseTurnHistoryClause(text, card);
   if (history !== null) return history;
+  // Facts about players and zones an activation reads exactly as an intervening-if does
+  // (Gutterbones; Balustrade Wurm's delirium).
+  if (
+    text === 'an opponent lost life this turn' ||
+    /^there are \w+ or more card types among cards in your graveyard$/.test(text)
+  )
+    return parseConditionClause(text, card);
   // "you control a legendary creature" (Haunt of the Dead Marshes): at least one such permanent.
   const controlsOne = text.match(/^you control an? (.+)$/);
   if (controlsOne !== null) {
@@ -187,6 +206,15 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
   const counted = text.match(/^you control (\w+) or more (.+)$/);
   if (counted !== null) {
     const n = parseAmount(counted[1] as string);
+    // "three or more tapped Pirates and/or Vehicles" (The Indomitable).
+    const either = (counted[2] as string).match(/^tapped (\w+) and\/or (\w+)$/);
+    if (either !== null) {
+      const a = parseSubject(either[1] as string, card);
+      const b = parseSubject(either[2] as string, card);
+      return n === null || a === null || b === null
+        ? null
+        : countPermanents(allOf({ kind: 'tapped' }, anyOf(a, b)), 'you', '>=', n);
+    }
     const selector = parseSubject(counted[2] as string, card);
     return n === null || selector === null ? null : countPermanents(selector, 'you', '>=', n);
   }

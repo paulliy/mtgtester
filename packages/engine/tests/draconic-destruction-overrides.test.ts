@@ -353,6 +353,8 @@ describe('Spit Flame', () => {
         name: 'Spit Flame',
         typeLine: 'Sorcery',
         manaCost: '{1}{R}',
+        oracleText:
+          'Spit Flame deals 4 damage to target creature.\nWhenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand.',
       }),
     );
 

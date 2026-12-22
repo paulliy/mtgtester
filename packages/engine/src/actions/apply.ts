@@ -31,6 +31,7 @@ import type { DecisionOutcome, GameGen } from '../decisions';
 import {
   payAbilityCosts,
   payManaCost,
+  paySpellAdditionalCosts,
   placeCountersOn,
   type CostPaymentFacts,
 } from '../effects/resolve';
@@ -39,6 +40,7 @@ import { chooseCard } from '../effects/choose';
 
 import { emit, debug } from '../log/log';
 
+import { chooseSpellPayment } from '../mana/spell-payment';
 import { emptyCost, subtractGeneric, totalPips, withX } from '../mana/cost';
 import { manualManaPlan } from '../mana/manual';
 import {
@@ -75,6 +77,7 @@ import {
   handActivationCost,
   manaPortionOf,
   graveyardActivationCost,
+  graveyardOtherCosts,
   roomUnlockCosts,
   turnFaceUpCosts,
 } from './legal';
@@ -474,11 +477,41 @@ function* applyPriorityActionBody(
         const [, lifePaid] = yield* withLifePaidTally(
           ctx,
           (function* (): GameGen<void> {
-            if (totalPips(manaCost) > 0) {
-              yield* payManaCost(ctx, player, manaCost, {
-                kind: 'activateAbility',
+            const otherCosts = graveyardOtherCosts(activated.costs);
+            const purpose = {
+              kind: 'activateAbility' as const,
+              sourceOracleId: card.oracleId,
+            };
+            if (otherCosts.length > 0) {
+              // Chosen together, mana first, then the sacrifice or discard (CR 601.2g-h).
+              const payment = yield* chooseSpellPayment(ctx, player, {
+                mana: manaCost,
+                costs: otherCosts,
+                sourceCardId: card.cardId,
                 sourceOracleId: card.oracleId,
+                sourceIsCommander: card.isCommander,
+                activation: true,
               });
+              yield* payManaCost(
+                ctx,
+                player,
+                manaCost,
+                purpose,
+                [],
+                payment.reservedObjectIds,
+                payment.manaPlan,
+              );
+              yield* paySpellAdditionalCosts(
+                ctx,
+                player,
+                payment.lockedCosts,
+                card.cardId,
+                false,
+                0,
+                payment.choices,
+              );
+            } else if (totalPips(manaCost) > 0) {
+              yield* payManaCost(ctx, player, manaCost, purpose);
             }
             if (activated.costs.some((c) => c.kind === 'exileSelfFromGraveyard')) {
               yield* moveObject(ctx, card, { zone: 'exile' });

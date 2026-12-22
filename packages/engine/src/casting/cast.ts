@@ -18,7 +18,11 @@ import { evaluateCondition } from '../cards/condition';
 import type { Ability, AbilityCost, CardDefinition } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
 import { payLife, payManaCost, paySpellAdditionalCosts } from '../effects/resolve';
-import { mayCastCommanderFromCommand, withTemporaryFlashback } from './permissions';
+import {
+  castsItselfFromGraveyard,
+  mayCastCommanderFromCommand,
+  withTemporaryFlashback,
+} from './permissions';
 
 import { evaluateValueIn } from '../effects/values';
 import { emit, debug } from '../log/log';
@@ -618,7 +622,7 @@ function* proposeCast(
     const zonePermissionAlternative =
       (selectedAlternative.kind === 'bestow' &&
         (payload.fromLibraryTop === true ||
-          (payload.fromGraveyard === true && def.castFromGraveyard !== true))) ||
+          (payload.fromGraveyard === true && !castsItselfFromGraveyard(ctx, obj, def)))) ||
       (payload.fromGraveyard === true &&
         from === undefined &&
         selectedAlternative.kind === 'split' &&
@@ -711,7 +715,7 @@ function* proposeCast(
     payload.fromGraveyard === true &&
     selectedAlternative?.from !== 'graveyard' &&
     // A card's own "you may cast this card from your graveyard" needs no outside permission.
-    printedSpellDef.castFromGraveyard !== true
+    !castsItselfFromGraveyard(ctx, obj, printedSpellDef)
   ) {
     validatePlayFromZonePermission(
       ctx,

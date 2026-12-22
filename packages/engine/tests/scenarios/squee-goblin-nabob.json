@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Squee, Goblin Nabob",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "squee-goblin-nabob-returns-in-upkeep",
+      "title": "Squee, Goblin Nabob: returns from the graveyard at your upkeep",
+      "clauses": [1],
+      "instructions": [
+        "Squee, Goblin Nabob is in P1's graveyard on P4's turn. Pass to P1's upkeep and accept the trigger."
+      ],
+      "expectedOutcome": "Squee is back in P1's hand.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Squee, Goblin Nabob"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Squee, Goblin Nabob"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Squee, Goblin Nabob"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "squee-goblin-nabob-battlefield-no-trigger",
+      "title": "Squee, Goblin Nabob: does nothing while on the battlefield",
+      "clauses": [1],
+      "instructions": ["Cast Squee, Goblin Nabob, then pass around the table to P1's next upkeep."],
+      "expectedOutcome": "Squee's ability functions only in the graveyard, so nothing is offered and Squee stays on the battlefield.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Squee, Goblin Nabob"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Squee, Goblin Nabob/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Squee, Goblin Nabob"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Squee, Goblin Nabob"]
+          }
+        }
+      ]
+    }
+  ]
+}
