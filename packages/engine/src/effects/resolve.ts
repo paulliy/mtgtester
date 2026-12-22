@@ -92,8 +92,8 @@ import type {
 } from '../cards/ability';
 import type {
   Ability,
+  ActivatedAbility,
   AbilityCost,
-  CardDefinition,
   Effect,
   EffectRef,
   SearchDestination,
@@ -9099,9 +9099,7 @@ function* executeAbilityEffects(
         }
         const options: ApplyCopyOptions = {
           ...effect,
-          ...(effect.hasThisAbility === true
-            ? thisCopyAbility(getDefByOracleId(ctx, source.oracleId, source.name), effect)
-            : {}),
+          ...(effect.hasThisAbility === true ? thisCopyAbility(ctx, source, ability, effect) : {}),
         };
         for (const copier of copiers) {
           if (copier.cardId === copied.cardId) continue;
@@ -13927,21 +13925,46 @@ function* proliferate(
 }
 
 /**
- * "… and it has this ability": the ability of the source's definition that carries this copy
- * effect, added to the exceptions so the copy keeps it (CR 707.9a).
+ * "… and it has this ability": the one ability that is resolving, added to the exceptions so the
+ * copy keeps it (CR 707.9a). It is looked for among the source's copiable abilities as they are
+ * now, which include one an earlier copy kept, then among its definition's, and a trigger whose
+ * source has since become something else is itself the ability it retains.
  */
 function thisCopyAbility(
-  def: CardDefinition,
+  ctx: GameContext,
+  source: EffectSource,
+  resolving: Ability,
   exceptions: CopyExceptions,
 ): Pick<CopyExceptions, 'addActivatedAbilities' | 'addTriggers'> {
   const carriesIt = (value: unknown): boolean =>
     JSON.stringify(value).includes('"hasThisAbility":true');
+  const permanent = ctx.state.battlefield.find(
+    (perm) => perm.cardId === source.cardId && (source.id === undefined || perm.id === source.id),
+  );
+  const activated: ActivatedAbility[] = [];
+  const triggered: Ability[] = [];
+  for (const def of [
+    ...(permanent === undefined ? [] : [copiableDefinition(ctx, permanent)]),
+    getDefByOracleId(ctx, source.oracleId, source.name),
+  ]) {
+    activated.push(...def.activatedAbilities.filter(carriesIt));
+    triggered.push(...def.triggers.filter(carriesIt));
+  }
+  const trigger =
+    resolving.kind === 'triggered'
+      ? (triggered.find((each) => each.description === resolving.description) ?? resolving)
+      : undefined;
+  const activation =
+    resolving.kind === 'triggered'
+      ? undefined
+      : (activated.find((each) => each.ability.description === resolving.description) ??
+        activated[0]);
   return {
     addActivatedAbilities: [
       ...(exceptions.addActivatedAbilities ?? []),
-      ...def.activatedAbilities.filter(carriesIt),
+      ...(activation === undefined ? [] : [activation]),
     ],
-    addTriggers: [...(exceptions.addTriggers ?? []), ...def.triggers.filter(carriesIt)],
+    addTriggers: [...(exceptions.addTriggers ?? []), ...(trigger === undefined ? [] : [trigger])],
   };
 }
 

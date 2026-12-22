@@ -1225,7 +1225,7 @@ function* putCopiedEntryCounters(
   perm: EnginePermanent,
   def: CardDefinition,
   losesAbilities: boolean,
-  additional: Record<string, number | Value>,
+  additional: readonly Record<string, number | Value>[],
   announcedX: number,
 ): GameGen<void> {
   const totals = new Map<string, number>();
@@ -1241,7 +1241,7 @@ function* putCopiedEntryCounters(
   if (!losesAbilities)
     for (const [counter, value] of Object.entries(def.entersWithCounters ?? {}))
       add(counter, amountOf(value, 0));
-  for (const [counter, value] of Object.entries(additional))
+  for (const [counter, value] of additional.flatMap((each) => Object.entries(each)))
     add(counter, amountOf(value, announcedX));
   for (const [counter, amount] of totals) {
     const count = yield* chooseCounterReplacementOrder(
@@ -1692,8 +1692,16 @@ export function* moveObject(
     // identity rather than the entering card's own, and before its other as-enters replacements
     // and choices, which are the copied object's (CR 707.5).
     let entryDef = def;
-    if (!target.faceDown && def.entersAsCopy !== undefined) {
-      const config = def.entersAsCopy;
+    // The copied card's own "enter as a copy" applies too, before anything has entered (CR 614.12,
+    // 616.1f): Body Double copying a Clone card may then copy a creature on the battlefield. An
+    // object already copied is not offered again, which would change nothing.
+    const copyConfigs: NonNullable<CardDefinition['entersAsCopy']>[] = [];
+    const alreadyCopied = new Set<string>();
+    const nameAsItEntered = perm.name;
+    let copiedName = perm.name;
+    while (!target.faceDown && entryDef.entersAsCopy !== undefined) {
+      if (copyConfigs.length > 0 && computeCharacteristics(ctx, perm).loseAbilities === true) break;
+      const config = entryDef.entersAsCopy;
       const view = { cardId: perm.cardId, controllerId };
       const eligible =
         config.maxManaValueSpent === true
@@ -1726,79 +1734,84 @@ export function* moveObject(
       const copyTarget = yield* chooseCard(ctx, {
         player: controllerId,
         prompt: `${originalName}: you may have it enter as a copy of ${config.from === 'graveyards' ? 'a card in a graveyard' : 'another permanent'}`,
-        cards: candidates,
+        cards: candidates.filter((candidate) => !alreadyCopied.has(candidate.id)),
         type: 'entersAsCopy',
         verb: 'Copy',
         decline: { type: 'decline', description: 'Enter normally', verb: 'Decline' },
       });
-      if (copyTarget !== null) {
-        if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
-        else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
-        entryDef = copiableDefinition(ctx, perm);
-        const losesAbilities = computeCharacteristics(ctx, perm).loseAbilities === true;
-        // The copy enters as the copied object would (CR 707.5): tapped, and with its counters.
-        if (config.tapped === true) perm.tapped = true;
-        else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true;
-        else if (!losesAbilities && entryDef.entersTappedUnless !== undefined)
-          perm.tapped = !(yield* resolveCondition(
-            ctx,
-            entryDef.entersTappedUnless,
-            { cardId: obj.cardId, controllerId },
-            perm.name,
-          ));
-        yield* putCopiedEntryCounters(
+      if (copyTarget === null) break;
+      alreadyCopied.add(copyTarget.id);
+      copyConfigs.push(config);
+      copiedName = copyTarget.name;
+      if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
+      else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
+      entryDef = copiableDefinition(ctx, perm);
+    }
+    if (copyConfigs.length > 0) {
+      const losesAbilities = computeCharacteristics(ctx, perm).loseAbilities === true;
+      // The copy enters as the copied object would (CR 707.5): tapped, and with its counters.
+      if (copyConfigs.some((config) => config.tapped === true)) perm.tapped = true;
+      else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true;
+      else if (!losesAbilities && entryDef.entersTappedUnless !== undefined)
+        perm.tapped = !(yield* resolveCondition(
           ctx,
-          perm,
-          entryDef,
-          losesAbilities,
-          config.entersWithCounters ?? {},
-          (obj as EngineCardObject).announcedX ?? 0,
+          entryDef.entersTappedUnless,
+          { cardId: obj.cardId, controllerId },
+          perm.name,
+        ));
+      yield* putCopiedEntryCounters(
+        ctx,
+        perm,
+        entryDef,
+        losesAbilities,
+        copyConfigs.map((config) => config.entersWithCounters ?? {}),
+        (obj as EngineCardObject).announcedX ?? 0,
+      );
+      for (const config of copyConfigs) {
+        if (config.addCounterByType === undefined) continue;
+        const copiedTypes = computeCharacteristics(ctx, perm).types;
+        const counter = copiedTypes.includes('Planeswalker')
+          ? config.addCounterByType.planeswalkerCounter
+          : config.addCounterByType.creatureCounter;
+        const count = yield* chooseCounterReplacementOrder(
+          ctx,
+          perm.controllerId,
+          perm.name,
+          counter,
+          config.addCounterByType.count,
+          counterReplacementsFor(ctx, perm, counter),
         );
-        if (config.addCounterByType !== undefined) {
-          const copiedTypes = computeCharacteristics(ctx, perm).types;
-          const counter = copiedTypes.includes('Planeswalker')
-            ? config.addCounterByType.planeswalkerCounter
-            : config.addCounterByType.creatureCounter;
-          const count = yield* chooseCounterReplacementOrder(
-            ctx,
-            perm.controllerId,
-            perm.name,
-            counter,
-            config.addCounterByType.count,
-            counterReplacementsFor(ctx, perm, counter),
-          );
-          setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
-        }
-        emit(ctx, 'becomeCopy', {
-          source: originalName,
-          target: copyTarget.name,
-          untilEot: config.untilEot === true,
-        });
-        // The copied characteristics bring their own entry replacement (CR 707.5, 614.12):
-        // entering as a copy of Mox Diamond, it must discard a land card or go to its owner's
-        // graveyard instead, never having entered (no enters trigger has been queued yet).
-        const copiedCost = entryDef.entersUnlessDiscard;
-        if (
-          copiedCost !== undefined &&
-          def.entersUnlessDiscard === undefined &&
-          !losesAbilities &&
-          !(yield* paysEntersUnlessDiscard(ctx, obj, controllerId, copiedCost))
-        ) {
-          ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(perm), 1);
-          releaseFixedEffects(ctx, perm.cardId);
-          const replaced = yield* graveyardDestination(ctx, obj, 'graveyard');
-          target = {
-            zone: replaced.zone,
-            ...(target.reason !== undefined ? { reason: target.reason } : {}),
-          };
-          next = reincarnate(ctx, obj, target.zone);
-          if (target.zone === 'exile') ctx.state.exile.push(next);
-          else if (target.zone === 'library') {
-            const owner = playerById(ctx, obj.ownerId);
-            owner.library.unshift(next);
-            revealAndShuffleIn(ctx, owner, next);
-          } else playerById(ctx, obj.ownerId).graveyard.push(next);
-        }
+        setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
+      }
+      emit(ctx, 'becomeCopy', {
+        source: nameAsItEntered,
+        target: copiedName,
+        untilEot: copyConfigs.some((config) => config.untilEot === true),
+      });
+      // The copied characteristics bring their own entry replacement (CR 707.5, 614.12):
+      // entering as a copy of Mox Diamond, it must discard a land card or go to its owner's
+      // graveyard instead, never having entered (no enters trigger has been queued yet).
+      const copiedCost = entryDef.entersUnlessDiscard;
+      if (
+        copiedCost !== undefined &&
+        def.entersUnlessDiscard === undefined &&
+        !losesAbilities &&
+        !(yield* paysEntersUnlessDiscard(ctx, obj, controllerId, copiedCost))
+      ) {
+        ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(perm), 1);
+        releaseFixedEffects(ctx, perm.cardId);
+        const replaced = yield* graveyardDestination(ctx, obj, 'graveyard');
+        target = {
+          zone: replaced.zone,
+          ...(target.reason !== undefined ? { reason: target.reason } : {}),
+        };
+        next = reincarnate(ctx, obj, target.zone);
+        if (target.zone === 'exile') ctx.state.exile.push(next);
+        else if (target.zone === 'library') {
+          const owner = playerById(ctx, obj.ownerId);
+          owner.library.unshift(next);
+          revealAndShuffleIn(ctx, owner, next);
+        } else playerById(ctx, obj.ownerId).graveyard.push(next);
       }
     }
 

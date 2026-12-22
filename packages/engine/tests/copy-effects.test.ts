@@ -48,6 +48,13 @@ const support = [
     "Scenario Lurker's power and toughness are each equal to the number of lands you control.",
     ['*', '*'],
   ),
+  card(
+    'Scenario Mimic',
+    'Creature — Shapeshifter',
+    '{3}{U}',
+    'You may have Scenario Mimic enter as a copy of any creature on the battlefield, except it enters with an additional +1/+1 counter on it.',
+    ['0', '0'],
+  ),
   card('Scenario Shrine', 'Enchantment', '{1}'),
   card('Scenario Altar', 'Enchantment', '{1}'),
   card('Scenario Banner', 'Enchantment', '{1}{R}', 'Creatures you control have haste.'),
@@ -344,6 +351,64 @@ describe('copy effects: play', () => {
         ],
         expect: [stats('Scenario Angel', 4, 4), keywords('Scenario Angel', ['flying'])],
       }),
+    ).toEqual([]);
+  });
+
+  it('Protean Thaumaturge still copies after its second copy', () => {
+    expect(
+      play('Protean Thaumaturge', {
+        seats: {
+          P1: {
+            battlefield: [...lands({ Island: 3, Mountain: 1 }), 'Protean Thaumaturge'],
+            hand: ['Scenario Shrine', 'Scenario Altar', 'Scenario Banner'],
+          },
+          P2: { battlefield: ['Scenario Bear', 'Scenario Angel', 'Scenario Ogre'] },
+        },
+        script: [
+          p1('/^Cast Scenario Shrine/'),
+          p1('Targets for Protean Thaumaturge', ['Scenario Bear']),
+          p1('Yes'),
+          p1('/^Cast Scenario Altar/'),
+          p1('Targets for Scenario Bear', ['Scenario Angel']),
+          p1('Yes'),
+          p1('/^Cast Scenario Banner/'),
+          p1('Targets for Scenario Angel', ['Scenario Ogre']),
+          p1('Yes'),
+        ],
+        expect: [stats('Scenario Ogre', 5, 5), keywords('Scenario Ogre', ['haste'], ['flying'])],
+      }),
+    ).toEqual([]);
+  });
+
+  it('Body Double as a Clone card may then copy a creature on the battlefield', () => {
+    const doubled = (script: unknown[], expected: unknown[]) =>
+      play('Body Double', {
+        seats: {
+          P1: {
+            battlefield: lands({ Island: 5 }),
+            hand: ['Body Double'],
+            graveyard: ['Scenario Mimic'],
+          },
+          P2: { battlefield: ['Scenario Bear'] },
+        },
+        script: [p1('/^Cast Body Double/'), p1('/Copy Scenario Mimic/'), ...script],
+        expect: expected,
+      });
+    expect(
+      doubled(
+        [p1('/Copy Scenario Bear/')],
+        [
+          stats('Scenario Bear', 3, 3),
+          { counters: { card: 'Scenario Bear', player: 'P1', counter: '+1/+1', equals: 1 } },
+        ],
+      ),
+    ).toEqual([]);
+    // Declining the second copy leaves a 0/0 Scenario Mimic, which dies.
+    expect(
+      doubled(
+        [p1('Enter normally')],
+        [{ zone: { player: 'P1', zone: 'graveyard', has: ['Body Double', 'Scenario Mimic'] } }],
+      ),
     ).toEqual([]);
   });
 
