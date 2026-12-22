@@ -2060,7 +2060,7 @@ describe('Sylvan Reclamation', () => {
     const def = interpretCard(reclamation.card);
     expect(def.modeled).toBe(true);
     expect(def.spellAbility?.targets).toEqual([
-      expect.objectContaining({ kind: 'permanent', count: { min: 0, max: 2 } }),
+      expect.objectContaining({ kind: 'artifactOrEnchantment', count: { min: 0, max: 2 } }),
     ]);
     expect(def.spellAbility?.effects).toEqual([{ op: 'exileEachChosen', targetSlot: 0 }]);
     expect(def.activatedAbilities).toHaveLength(1);

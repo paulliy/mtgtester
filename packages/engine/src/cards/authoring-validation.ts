@@ -170,7 +170,13 @@ function checkReference(
   }
 }
 
-function validateTargets(targets: TargetSpec[], path: string, issues: AuthoringIssue[]): void {
+function validateTargets(
+  targets: TargetSpec[],
+  path: string,
+  issues: AuthoringIssue[],
+  /** A spell or activated ability can announce X; a triggered ability can't. */
+  announcesX: boolean,
+): void {
   let seenCounted = false;
   for (const [slot, spec] of targets.entries()) {
     const at = `${path}[${slot}]`;
@@ -296,6 +302,17 @@ function validateTargets(targets: TargetSpec[], path: string, issues: AuthoringI
         issues.push({
           path: `${at}.count`,
           message: 'target count must have integer bounds with 0 <= min <= max',
+        });
+      if (
+        spec.xTargets !== undefined &&
+        (!['exactly', 'upTo'].includes(spec.xTargets) ||
+          spec.count.min !== 0 ||
+          spec.count.max !== Infinity ||
+          !announcesX)
+      )
+        issues.push({
+          path: `${at}.xTargets`,
+          message: 'X targets need a 0 to Infinity count on a spell or activated ability',
         });
     } else if (seenCounted) {
       issues.push({
@@ -613,7 +630,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       return;
     }
     const targets = record['targets'] as TargetSpec[];
-    validateTargets(targets, `${path}.targets`, issues);
+    validateTargets(targets, `${path}.targets`, issues, record['kind'] !== 'triggered');
     // Only a triggered ability expands a per-player target, as it goes on the stack (CR 603.3d).
     if (record['kind'] !== 'triggered' && targets.some((spec) => spec?.perPlayer !== undefined))
       issues.push({

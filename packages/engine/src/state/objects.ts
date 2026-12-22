@@ -635,6 +635,15 @@ export interface EnteringCounterChoice {
   collect?: { counter: string; amount: number; replacements: CounterReplacement[] }[];
 }
 
+/** Whether two or more printed counter replacements are on the battlefield. */
+function counterOrderMayMatter(ctx: GameContext): boolean {
+  let printed = 0;
+  for (const perm of ctx.state.battlefield)
+    for (const rule of ctx.defs.get(perm.oracleId)?.ruleStatics ?? [])
+      if (rule.kind === 'counterPlacementReplacement') printed++;
+  return printed >= 2;
+}
+
 /**
  * The entering-counter totals `controllerId` chooses for `obj` as it would enter (CR 614.12,
  * 616.1): a probe build lists each counter kind whose replacements' order changes the total,
@@ -649,11 +658,7 @@ export function* chooseEnteringCounterTotals(
 ): GameGen<Record<string, number> | undefined> {
   // Only two or more counter replacements can disagree on order: skip the probe build unless the
   // battlefield prints that many (a cheap scan of definitions, no layer pass).
-  let printed = 0;
-  for (const perm of ctx.state.battlefield)
-    for (const rule of ctx.defs.get(perm.oracleId)?.ruleStatics ?? [])
-      if (rule.kind === 'counterPlacementReplacement') printed++;
-  if (printed < 2) return undefined;
+  if (!counterOrderMayMatter(ctx)) return undefined;
   const collect: NonNullable<EnteringCounterChoice['collect']> = [];
   const { nextObjectNum, nextTimestamp } = ctx.state;
   makePermanent(ctx, obj, controllerId, undefined, faceDown, entryCounters, { collect });
@@ -1225,7 +1230,7 @@ function* putCopiedEntryCounters(
   perm: EnginePermanent,
   def: CardDefinition,
   losesAbilities: boolean,
-  additional: Record<string, number | Value>,
+  additional: readonly Record<string, number | Value>[],
   announcedX: number,
 ): GameGen<void> {
   const totals = new Map<string, number>();
@@ -1241,7 +1246,7 @@ function* putCopiedEntryCounters(
   if (!losesAbilities)
     for (const [counter, value] of Object.entries(def.entersWithCounters ?? {}))
       add(counter, amountOf(value, 0));
-  for (const [counter, value] of Object.entries(additional))
+  for (const [counter, value] of additional.flatMap((each) => Object.entries(each)))
     add(counter, amountOf(value, announcedX));
   for (const [counter, amount] of totals) {
     const count = yield* chooseCounterReplacementOrder(
@@ -1692,8 +1697,16 @@ export function* moveObject(
     // identity rather than the entering card's own, and before its other as-enters replacements
     // and choices, which are the copied object's (CR 707.5).
     let entryDef = def;
-    if (!target.faceDown && def.entersAsCopy !== undefined) {
-      const config = def.entersAsCopy;
+    // The copied card's own "enter as a copy" applies too, before anything has entered (CR 614.12,
+    // 616.1f): Body Double copying a Clone card may then copy a creature on the battlefield. An
+    // object already copied is not offered again, which would change nothing.
+    const copyConfigs: NonNullable<CardDefinition['entersAsCopy']>[] = [];
+    const alreadyCopied = new Set<string>();
+    const nameAsItEntered = perm.name;
+    let copiedName = perm.name;
+    while (!target.faceDown && entryDef.entersAsCopy !== undefined) {
+      if (copyConfigs.length > 0 && computeCharacteristics(ctx, perm).loseAbilities === true) break;
+      const config = entryDef.entersAsCopy;
       const view = { cardId: perm.cardId, controllerId };
       const eligible =
         config.maxManaValueSpent === true
@@ -1726,79 +1739,84 @@ export function* moveObject(
       const copyTarget = yield* chooseCard(ctx, {
         player: controllerId,
         prompt: `${originalName}: you may have it enter as a copy of ${config.from === 'graveyards' ? 'a card in a graveyard' : 'another permanent'}`,
-        cards: candidates,
+        cards: candidates.filter((candidate) => !alreadyCopied.has(candidate.id)),
         type: 'entersAsCopy',
         verb: 'Copy',
         decline: { type: 'decline', description: 'Enter normally', verb: 'Decline' },
       });
-      if (copyTarget !== null) {
-        if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
-        else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
-        entryDef = copiableDefinition(ctx, perm);
-        const losesAbilities = computeCharacteristics(ctx, perm).loseAbilities === true;
-        // The copy enters as the copied object would (CR 707.5): tapped, and with its counters.
-        if (config.tapped === true) perm.tapped = true;
-        else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true;
-        else if (!losesAbilities && entryDef.entersTappedUnless !== undefined)
-          perm.tapped = !(yield* resolveCondition(
-            ctx,
-            entryDef.entersTappedUnless,
-            { cardId: obj.cardId, controllerId },
-            perm.name,
-          ));
-        yield* putCopiedEntryCounters(
+      if (copyTarget === null) break;
+      alreadyCopied.add(copyTarget.id);
+      copyConfigs.push(config);
+      copiedName = copyTarget.name;
+      if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
+      else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
+      entryDef = copiableDefinition(ctx, perm);
+    }
+    if (copyConfigs.length > 0) {
+      const losesAbilities = computeCharacteristics(ctx, perm).loseAbilities === true;
+      // The copy enters as the copied object would (CR 707.5): tapped, and with its counters.
+      if (copyConfigs.some((config) => config.tapped === true)) perm.tapped = true;
+      else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true;
+      else if (!losesAbilities && entryDef.entersTappedUnless !== undefined)
+        perm.tapped = !(yield* resolveCondition(
           ctx,
-          perm,
-          entryDef,
-          losesAbilities,
-          config.entersWithCounters ?? {},
-          (obj as EngineCardObject).announcedX ?? 0,
+          entryDef.entersTappedUnless,
+          { cardId: obj.cardId, controllerId },
+          perm.name,
+        ));
+      yield* putCopiedEntryCounters(
+        ctx,
+        perm,
+        entryDef,
+        losesAbilities,
+        copyConfigs.map((config) => config.entersWithCounters ?? {}),
+        (obj as EngineCardObject).announcedX ?? 0,
+      );
+      for (const config of copyConfigs) {
+        if (config.addCounterByType === undefined) continue;
+        const copiedTypes = computeCharacteristics(ctx, perm).types;
+        const counter = copiedTypes.includes('Planeswalker')
+          ? config.addCounterByType.planeswalkerCounter
+          : config.addCounterByType.creatureCounter;
+        const count = yield* chooseCounterReplacementOrder(
+          ctx,
+          perm.controllerId,
+          perm.name,
+          counter,
+          config.addCounterByType.count,
+          counterReplacementsFor(ctx, perm, counter),
         );
-        if (config.addCounterByType !== undefined) {
-          const copiedTypes = computeCharacteristics(ctx, perm).types;
-          const counter = copiedTypes.includes('Planeswalker')
-            ? config.addCounterByType.planeswalkerCounter
-            : config.addCounterByType.creatureCounter;
-          const count = yield* chooseCounterReplacementOrder(
-            ctx,
-            perm.controllerId,
-            perm.name,
-            counter,
-            config.addCounterByType.count,
-            counterReplacementsFor(ctx, perm, counter),
-          );
-          setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
-        }
-        emit(ctx, 'becomeCopy', {
-          source: originalName,
-          target: copyTarget.name,
-          untilEot: config.untilEot === true,
-        });
-        // The copied characteristics bring their own entry replacement (CR 707.5, 614.12):
-        // entering as a copy of Mox Diamond, it must discard a land card or go to its owner's
-        // graveyard instead, never having entered (no enters trigger has been queued yet).
-        const copiedCost = entryDef.entersUnlessDiscard;
-        if (
-          copiedCost !== undefined &&
-          def.entersUnlessDiscard === undefined &&
-          !losesAbilities &&
-          !(yield* paysEntersUnlessDiscard(ctx, obj, controllerId, copiedCost))
-        ) {
-          ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(perm), 1);
-          releaseFixedEffects(ctx, perm.cardId);
-          const replaced = yield* graveyardDestination(ctx, obj, 'graveyard');
-          target = {
-            zone: replaced.zone,
-            ...(target.reason !== undefined ? { reason: target.reason } : {}),
-          };
-          next = reincarnate(ctx, obj, target.zone);
-          if (target.zone === 'exile') ctx.state.exile.push(next);
-          else if (target.zone === 'library') {
-            const owner = playerById(ctx, obj.ownerId);
-            owner.library.unshift(next);
-            revealAndShuffleIn(ctx, owner, next);
-          } else playerById(ctx, obj.ownerId).graveyard.push(next);
-        }
+        setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
+      }
+      emit(ctx, 'becomeCopy', {
+        source: nameAsItEntered,
+        target: copiedName,
+        untilEot: copyConfigs.some((config) => config.untilEot === true),
+      });
+      // The copied characteristics bring their own entry replacement (CR 707.5, 614.12):
+      // entering as a copy of Mox Diamond, it must discard a land card or go to its owner's
+      // graveyard instead, never having entered (no enters trigger has been queued yet).
+      const copiedCost = entryDef.entersUnlessDiscard;
+      if (
+        copiedCost !== undefined &&
+        def.entersUnlessDiscard === undefined &&
+        !losesAbilities &&
+        !(yield* paysEntersUnlessDiscard(ctx, obj, controllerId, copiedCost))
+      ) {
+        ctx.state.battlefield.splice(ctx.state.battlefield.indexOf(perm), 1);
+        releaseFixedEffects(ctx, perm.cardId);
+        const replaced = yield* graveyardDestination(ctx, obj, 'graveyard');
+        target = {
+          zone: replaced.zone,
+          ...(target.reason !== undefined ? { reason: target.reason } : {}),
+        };
+        next = reincarnate(ctx, obj, target.zone);
+        if (target.zone === 'exile') ctx.state.exile.push(next);
+        else if (target.zone === 'library') {
+          const owner = playerById(ctx, obj.ownerId);
+          owner.library.unshift(next);
+          revealAndShuffleIn(ctx, owner, next);
+        } else playerById(ctx, obj.ownerId).graveyard.push(next);
       }
     }
 
@@ -2260,53 +2278,12 @@ function clueFoodTreasurePlan(
   return kinds.map((kind) => ({ spec: kind, count: each, named: kind === named }));
 }
 
-/**
- * Put a token onto the battlefield (CR 111.1). Returns the new permanent.
- *
- * It goes through `makePermanent` and `queueTriggersForObject` exactly as a resolving permanent
- * spell does, so a token with an ETB trigger fires it and a token entering under an anthem is
- * pumped. It does NOT go through `moveObject`, because a token has no previous zone to leave.
- */
-function queueTokenCreatedEvent(ctx: GameContext, tokens: EnginePermanent[]): void {
-  if (tokens.length === 0) return;
-  queueTriggersForEvent(
-    ctx,
-    'tokenCreated',
-    tokens.map((permanent) => ({ permanent })),
-  );
-}
-
-export function createToken(
+/** The object a token enters as, and the definition id its permanent keeps. */
+function tokenObject(
   ctx: GameContext,
   spec: TokenSpec,
   controllerId: PlayerId,
-  applyTokenReplacements = true,
-  queueEvent = true,
-  queueEntersEvent = true,
-  entersTapped = false,
-  /** The CR 616.1 order its controller chose (`chooseTokenReplacementOrder`); else the default. */
-  order?: readonly string[],
-): EnginePermanent {
-  if (applyTokenReplacements) {
-    // The caller asked for `spec`: hand back one of those, not a token a replacement added.
-    const { created, named } = createPlannedTokens(
-      ctx,
-      planTokenCreation(ctx, spec, 1, controllerId, order),
-      controllerId,
-      entersTapped,
-    );
-    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
-    // enter simultaneously with the rest and every observer sees one event.
-    queueTokenCreatedEvent(ctx, created);
-    queueTriggersForEvent(
-      ctx,
-      'enters',
-      created.map((permanent) => ({ permanent })),
-    );
-    const first = named[0];
-    if (first === undefined) throw new Error('engine bug: token multiplier created no token');
-    return first;
-  }
+): { oracleId: string; stub: EngineObject } {
   const oracleId = registerTokenDef(ctx, spec);
   const copySpec = spec as CopyTokenSpec;
   const def = getDefByOracleId(ctx, oracleId, spec.name);
@@ -2341,8 +2318,70 @@ export function createToken(
     isCommander: false,
     zone: 'battlefield',
   };
+  return { oracleId, stub };
+}
+
+/**
+ * Put a token onto the battlefield (CR 111.1). Returns the new permanent.
+ *
+ * It goes through `makePermanent` and `queueTriggersForObject` exactly as a resolving permanent
+ * spell does, so a token with an ETB trigger fires it and a token entering under an anthem is
+ * pumped. It does NOT go through `moveObject`, because a token has no previous zone to leave.
+ */
+function queueTokenCreatedEvent(ctx: GameContext, tokens: EnginePermanent[]): void {
+  if (tokens.length === 0) return;
+  queueTriggersForEvent(
+    ctx,
+    'tokenCreated',
+    tokens.map((permanent) => ({ permanent })),
+  );
+}
+
+export function createToken(
+  ctx: GameContext,
+  spec: TokenSpec,
+  controllerId: PlayerId,
+  applyTokenReplacements = true,
+  queueEvent = true,
+  queueEntersEvent = true,
+  entersTapped = false,
+  /** The CR 616.1 order its controller chose (`chooseTokenReplacementOrder`); else the default. */
+  order?: readonly string[],
+  /** Entering-counter totals its controller chose (`chooseEnteringCounterTotals`). */
+  counterTotals?: Record<string, number>,
+): EnginePermanent {
+  if (applyTokenReplacements) {
+    // The caller asked for `spec`: hand back one of those, not a token a replacement added.
+    const { created, named } = createPlannedTokens(
+      ctx,
+      planTokenCreation(ctx, spec, 1, controllerId, order),
+      controllerId,
+      entersTapped,
+    );
+    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
+    // enter simultaneously with the rest and every observer sees one event.
+    queueTokenCreatedEvent(ctx, created);
+    queueTriggersForEvent(
+      ctx,
+      'enters',
+      created.map((permanent) => ({ permanent })),
+    );
+    const first = named[0];
+    if (first === undefined) throw new Error('engine bug: token multiplier created no token');
+    return first;
+  }
+  const copySpec = spec as CopyTokenSpec;
+  const { oracleId, stub } = tokenObject(ctx, spec, controllerId);
   noteTokenDepth(ctx, stub.cardId);
-  const perm = makePermanent(ctx, stub, controllerId, entersTapped ? true : undefined);
+  const perm = makePermanent(
+    ctx,
+    stub,
+    controllerId,
+    entersTapped ? true : undefined,
+    undefined,
+    undefined,
+    counterTotals === undefined ? undefined : { totals: counterTotals },
+  );
   perm.oracleId = oracleId;
   perm.transformed = copySpec.startsTransformed === true;
   if (copySpec.imageFace !== undefined) perm.copyImageFace = copySpec.imageFace;
@@ -2634,6 +2673,8 @@ function createPlannedTokens(
   groups: readonly TokenGroup[],
   controllerId: PlayerId,
   entersTapped: boolean,
+  /** Each token's chosen entering-counter totals, in creation order. */
+  counterTotals: readonly (Record<string, number> | undefined)[] = [],
 ): { created: EnginePermanent[]; named: EnginePermanent[]; effects: EnginePermanent[] } {
   const created: EnginePermanent[] = [];
   const named: EnginePermanent[] = [];
@@ -2643,7 +2684,17 @@ function createPlannedTokens(
   try {
     for (const group of groups)
       for (let i = 0; i < group.count; i++) {
-        const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
+        const token = createToken(
+          ctx,
+          group.spec,
+          controllerId,
+          false,
+          false,
+          false,
+          entersTapped,
+          undefined,
+          counterTotals[created.length],
+        );
         ctx.enteringTogether = new Set([...(ctx.enteringTogether ?? []), token.cardId]);
         created.push(token);
         if (group.named) named.push(token);
@@ -2921,6 +2972,25 @@ export function* createTokensForPlayers(
   );
 }
 
+/** `chooseEnteringCounterTotals` for every token of a planned creation event, in order. */
+function* choosePlannedCounterTotals(
+  ctx: GameContext,
+  groups: readonly TokenGroup[],
+  controllerId: PlayerId,
+): GameGen<(Record<string, number> | undefined)[]> {
+  const totals: (Record<string, number> | undefined)[] = [];
+  if (!counterOrderMayMatter(ctx)) return totals;
+  for (const { spec, count } of groups)
+    for (let i = 0; i < count; i++) {
+      // A probe object only: the real token takes its ids when it is created.
+      const { nextObjectNum } = ctx.state;
+      const { stub } = tokenObject(ctx, spec, controllerId);
+      ctx.state.nextObjectNum = nextObjectNum;
+      totals.push(yield* chooseEnteringCounterTotals(ctx, stub, controllerId));
+    }
+  return totals;
+}
+
 /**
  * One creation event in which each creator makes their own tokens, which may differ ("For each
  * creature destroyed this way, its controller creates …", "for each token you control, create a
@@ -2951,12 +3021,16 @@ export function* createTokenGroups(
       planTokenCreationIn(ctx, groupsOf(tokens), id, orders.get(id)),
     ),
   }));
+  // Each token's controller orders its entering-counter replacements before any token enters.
+  const totals: (Record<string, number> | undefined)[][] = [];
+  for (const { id, groups } of plans)
+    totals.push(yield* choosePlannedCounterTotals(ctx, groups, id));
   const created: EnginePermanent[] = [];
   // Every creator's tokens enter together (CR 614.12), as within `createPlannedTokens`.
   const outer = ctx.enteringTogether;
   try {
-    for (const plan of plans) {
-      const made = createPlannedTokens(ctx, plan.groups, plan.id, false).created;
+    for (const [index, plan] of plans.entries()) {
+      const made = createPlannedTokens(ctx, plan.groups, plan.id, false, totals[index]).created;
       created.push(...made);
       ctx.enteringTogether = new Set([
         ...(ctx.enteringTogether ?? []),
