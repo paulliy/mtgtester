@@ -190,12 +190,20 @@ describe('rule-static lines', () => {
         filter: anyOf(ofType('Artifact'), ofType('Creature'), ofType('Planeswalker')),
       },
     ]);
-    // "you control" / "your opponents control" narrow who is locked: not this shape.
-    for (const text of [
-      "Activated abilities of artifacts you control can't be activated.",
-      "Activated abilities of artifacts your opponents control can't be activated.",
-    ]) {
-      expect(interpretCard(lineCard(text)).modeled, text).toBe(false);
+    // "you control" / "your opponents control" narrow whose permanents are locked (Linvala).
+    for (const [whose, who] of [
+      ['you control', 'you'],
+      ['your opponents control', 'opponents'],
+    ] as const) {
+      const text = `Activated abilities of artifacts ${whose} can't be activated.`;
+      expect(interpretCard(lineCard(text)).ruleStatics, text).toEqual([
+        {
+          kind: 'cantActivateAbilities',
+          who: 'all',
+          yourTurnOnly: false,
+          filter: allOf({ kind: 'controller', who }, ofType('Artifact')),
+        },
+      ]);
     }
   });
 

@@ -29738,6 +29738,167 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "95b53836-18aa-451a-992d-2a111deeeab2": {
+      "name": "Yarok, the Desecrated",
+      "oracleSha256": "f123d4a77d3289543c8eb862d2c802b2e72e2cfb5d472ed30414b1e525b1d10e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch, lifelink",
+          "implementation": ["interpreter: deathtouch and lifelink keywords"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+          "implementation": [
+            "interpreter: triggerAdditionalOnEvent (enters, any permanent) gives each ability of your permanents that triggers on it one more firing"
+          ],
+          "engineTestIds": [
+            "cards/yarok-the-desecrated.test.ts::yarok-doubles-your-enters-trigger",
+            "cards/yarok-the-desecrated.test.ts::yarok-not-an-opponents-permanent"
+          ],
+          "viewerScenarioIds": [
+            "yarok-doubles-your-enters-trigger",
+            "yarok-not-an-opponents-permanent"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d57a6b19-bd06-4b07-8ee1-0b45612ba9e4": {
+      "name": "Veyran, Voice of Duality",
+      "oracleSha256": "90caa79863d1fa6391b4c52f37a323ddfe6f72461017829b8d8878223d3c42d9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran gets +1/+1 until end of turn.",
+          "implementation": [
+            "interpreter: castsSpell with orCopies (an instant or sorcery you cast or copy): +1/+1 until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/veyran-voice-of-duality.test.ts::veyran-counts-casts-and-copies",
+            "cards/veyran-voice-of-duality.test.ts::veyran-ignores-a-creature-spell"
+          ],
+          "viewerScenarioIds": ["veyran-counts-casts-and-copies", "veyran-ignores-a-creature-spell"]
+        },
+        {
+          "oracleText": "If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+          "implementation": [
+            "interpreter: triggerAdditionalOnEvent (castsOrCopiesSpell, instant or sorcery) gives each ability of your permanents that triggers on it one more firing"
+          ],
+          "engineTestIds": [
+            "cards/veyran-voice-of-duality.test.ts::veyran-counts-casts-and-copies",
+            "cards/veyran-voice-of-duality.test.ts::veyran-ignores-a-creature-spell"
+          ],
+          "viewerScenarioIds": ["veyran-counts-casts-and-copies", "veyran-ignores-a-creature-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05c2dec2-d2f7-4036-b91f-4fccba10a8bb": {
+      "name": "Back to Basics",
+      "oracleSha256": "5048dc5d6baad29d341ea887ff2cb5f742b6185067deeb6292fb358c7dc86984",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nonbasic lands don't untap during their controllers' untap steps.",
+          "implementation": [
+            "interpreter: doesntUntapMatching (nonbasic lands) holds them tapped in their controllers' untap steps"
+          ],
+          "engineTestIds": [
+            "cards/back-to-basics.test.ts::back-to-basics-nonbasic-stays-tapped",
+            "cards/back-to-basics.test.ts::back-to-basics-only-lands"
+          ],
+          "viewerScenarioIds": ["back-to-basics-nonbasic-stays-tapped", "back-to-basics-only-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81728b98-8cf9-4734-a318-69184bb4d15c": {
+      "name": "Arrest",
+      "oracleSha256": "04ff7a52cc7aae26dc0b4af66504b7e32b18c0413872ef244176196628f36453",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Enchant creature"],
+          "engineTestIds": ["cards/arrest.test.ts::arrest-enchanted-creature-cannot-block"],
+          "viewerScenarioIds": ["arrest-enchanted-creature-cannot-block"]
+        },
+        {
+          "oracleText": "Enchanted creature can't attack or block, and its activated abilities can't be activated.",
+          "implementation": [
+            "interpreter: cantAttackMatching, cantBlockMatching and cantActivateAbilities for the enchanted creature"
+          ],
+          "engineTestIds": [
+            "cards/arrest.test.ts::arrest-enchanted-creature-cannot-block",
+            "cards/arrest.test.ts::arrest-other-creatures-still-block",
+            "extra-triggers-and-locks.test.ts::arrest-stops-activated-abilities"
+          ],
+          "viewerScenarioIds": [
+            "arrest-enchanted-creature-cannot-block",
+            "arrest-other-creatures-still-block"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "82a70e4c-01ed-4280-80e4-86cb2bf6e63d": {
+      "name": "Blazing Archon",
+      "oracleSha256": "94b3a27e83bf9711493e933361169653e216501967d144017a0d10637bef077a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: Flying keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Creatures can't attack you.",
+          "implementation": [
+            "interpreter: attackRestriction (every creature, attacks on this permanent's controller only)"
+          ],
+          "engineTestIds": [
+            "cards/blazing-archon.test.ts::blazing-archon-protects-you",
+            "cards/blazing-archon.test.ts::blazing-archon-your-creatures-attack",
+            "extra-triggers-and-locks.test.ts::archon-planeswalkers-stay-open"
+          ],
+          "viewerScenarioIds": [
+            "blazing-archon-protects-you",
+            "blazing-archon-your-creatures-attack"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eaabd151-2160-4bff-82c0-3fa88659be98": {
+      "name": "Anger",
+      "oracleSha256": "01c3356a969c6cf440ad87d43eb521162c61dbac2b6589a675f2fa08876a3c57",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: Haste keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+          "implementation": [
+            "interpreter: graveyardStatics (from its owner's graveyard, while they control a Mountain): creatures you control have haste"
+          ],
+          "engineTestIds": [
+            "cards/anger.test.ts::anger-gives-haste-from-graveyard",
+            "cards/anger.test.ts::anger-needs-a-mountain",
+            "extra-triggers-and-locks.test.ts::anger-stops-when-it-leaves"
+          ],
+          "viewerScenarioIds": ["anger-gives-haste-from-graveyard", "anger-needs-a-mountain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "0ef760f4-bbec-4735-8d60-fc24d973452a": {
       "name": "Squee, Goblin Nabob",
       "oracleSha256": "24f3b812c9d708984d46d700cc400008b0cb91ea0ee31a8f4d6f604f8a47c20e",
