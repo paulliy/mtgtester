@@ -1835,8 +1835,8 @@ function fillRequiredBlockGroup(
 /**
  * Engine-owned repair (ADR 0023 item 17, blocker-side) — the `repairAttackDeclaration` pattern
  * applied to menace: repeatedly pick the lowest-power violating blocker (ties broken by id) and
- * fix just it. If it's `mustBlock`, first try redirecting it to a different legal attacker that
- * isn't itself under-blocked (never manufacturing a second menace violation); otherwise, or if no
+ * fix just it. If it's `mustBlock`, first try redirecting it to a different legal attacker whose
+ * group is big enough once it joins (never manufacturing a second menace violation); otherwise, or if no
  * such attacker exists, stand it down. A too-small group holding a `mustBlock` creature is first
  * grown to its minimum when enough idle creatures can join it. Bounded by the candidate count so
  * it always terminates.
@@ -1874,13 +1874,23 @@ function repairBlockDeclaration(
         candidates.filter((c) => repaired.get(c.blocker.id) === attacker.id).length < most
       );
     };
+    // One more blocker on `attacker` leaves a group big enough for menace and "can't be blocked
+    // except by N or more creatures": it may join a group that is already big enough, or finish one.
+    const joinable = (attacker: EnginePermanent): boolean => {
+      const size = candidates.filter((c) => repaired.get(c.blocker.id) === attacker.id).length + 1;
+      return (
+        size >= (hasKeyword(ctx, attacker, 'menace') ? 2 : 1) &&
+        size >= minBlockersOf(ctx, attacker) &&
+        hasRoom(attacker)
+      );
+    };
     // A lone blocker that can't block alone stands down; no other attacker fixes that.
     const alone = violations.some(
       (v) => v.subjectId === pick.blocker.id && v.kind === 'blockAlone',
     );
     // A required blocker that can't block alone keeps its block when another of its controller's
     // idle creatures can block too (CR 506.5 counts every blocker that player declares): beside
-    // it on the same attacker, or else on any attacker that one creature may block by itself.
+    // it on the same attacker, or else on any attacker whose group it leaves legal.
     if (alone && pick.mustBlock && currentAttackerId != null) {
       const idle = candidates.filter(
         (c) => c.blocker.id !== pick.blocker.id && (repaired.get(c.blocker.id) ?? null) === null,
@@ -1895,9 +1905,7 @@ function repairBlockDeclaration(
           ? idle
               .map((c) => ({
                 c,
-                attacker: c.blockable.find(
-                  (a) => !hasKeyword(ctx, a, 'menace') && minBlockersOf(ctx, a) === 0 && hasRoom(a),
-                ),
+                attacker: c.blockable.find((a) => joinable(a)),
               }))
               .find((entry) => entry.attacker !== undefined)
           : undefined;
@@ -1929,13 +1937,7 @@ function repairBlockDeclaration(
     }
     const alternative =
       pick.mustBlock && !alone
-        ? pick.blockable.find(
-            (a) =>
-              a.id !== currentAttackerId &&
-              !hasKeyword(ctx, a, 'menace') &&
-              minBlockersOf(ctx, a) === 0 &&
-              hasRoom(a),
-          )
+        ? pick.blockable.find((a) => a.id !== currentAttackerId && joinable(a))
         : undefined;
     repaired.set(pick.blocker.id, alternative?.id ?? null);
     violations = validateBlockDeclaration(ctx, candidates, repaired);
