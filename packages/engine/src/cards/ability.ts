@@ -82,6 +82,24 @@ export type AbilityCost =
    * one controlled permanent matching `selector`, chosen while paying, which may be the source.
    */
   | { kind: 'removeCountersFromAmong'; counter: string; count: number; selector: Selector }
+  /**
+   * "Remove a counter from a permanent you control" (O'aka, Fain, Soul Diviner): one counter of
+   * any kind, off one controlled permanent matching `selector`, both chosen while paying.
+   */
+  | { kind: 'removeAnyCounterFromAmong'; selector: Selector }
+  /** "Put a -1/-1 counter on this creature" (Devoted Druid): one counter, on the source. */
+  | { kind: 'putCounterOnSelf'; counter: string }
+  /**
+   * "Return a land you control to its owner's hand" (Meloku): one controlled permanent matching
+   * `selector`, the source included when it matches. A battlefield activation cost only.
+   */
+  | { kind: 'returnPermanentToHand'; selector: Selector }
+  /**
+   * "Exile two cards from your graveyard" (Bearscape), "Exile a creature card from your
+   * graveyard" (Moorland Haunt). A battlefield activation cost only; the Escape and Flashback
+   * casting cost is `exileOtherCardsFromGraveyard`.
+   */
+  | { kind: 'exileCardsFromGraveyard'; count: number; selector?: Selector }
   /** "Pay 10 life" (CR 118.8) — payable only if the controller's life is at least this much. */
   | { kind: 'payLife'; amount: number }
   /** Pay a state-derived amount of life, evaluated when the cost is checked and paid. */

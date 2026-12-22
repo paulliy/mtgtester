@@ -4854,59 +4854,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "12db6263-75c2-442f-a1a5-7af7915f8f9f",
-    "name": "Umbral Collar Zealot",
-    "handledLines": [
-      "Sacrifice another creature or artifact: Surveil 1."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice another creature or artifact: Surveil 1.",
-            "effects": [
-              {
-                "count": 1,
-                "op": "surveil"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1313da2f-92bb-4862-9153-373972cc1520",
     "name": "Descent into Avernus",
     "handledLines": [
@@ -65948,63 +65895,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f47e4c56-0a0b-422d-bf3d-7a20ee289f15",
-    "name": "Bartolomé del Presidio",
-    "handledLines": [
-      "Sacrifice another creature or artifact: Put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice another creature or artifact: Put a +1/+1 counter on Bartolomé del Presidio.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "self"
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f488f679-f5d5-4e61-b0c8-0b0eb622df0d",
     "name": "Oppression",
     "handledLines": [],
@@ -74337,63 +74227,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-bartolom-del-presidio",
-    "name": "Bartolomé del Presidio",
-    "handledLines": [
-      "Sacrifice another creature or artifact: Put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice another creature or artifact: Put a +1/+1 counter on Bartolomé del Presidio.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "self"
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -132951,59 +132784,6 @@
             },
             {
               "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-umbral-collar-zealot",
-    "name": "Umbral Collar Zealot",
-    "handledLines": [
-      "Sacrifice another creature or artifact: Surveil 1."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice another creature or artifact: Surveil 1.",
-            "effects": [
-              {
-                "count": 1,
-                "op": "surveil"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      }
-                    ]
-                  }
-                ]
-              }
             }
           ],
           "timing": "any"

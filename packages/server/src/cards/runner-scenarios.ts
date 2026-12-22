@@ -1304,6 +1304,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'devoted-druid.json',
+    file: scenarioFile(
+      'devoted-druid.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/devoted-druid.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'diary-of-dreams.json',
     file: scenarioFile(
       'diary-of-dreams.json',
@@ -2598,6 +2608,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'khalni-heart-expedition.json',
+    file: scenarioFile(
+      'khalni-heart-expedition.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/khalni-heart-expedition.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'kindred-discovery.json',
     file: scenarioFile(
       'kindred-discovery.json',
@@ -2984,6 +3007,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'meloku-the-clouded-mirror.json',
+    file: scenarioFile(
+      'meloku-the-clouded-mirror.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/meloku-the-clouded-mirror.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'memory-erosion.json',
     file: scenarioFile(
       'memory-erosion.json',
@@ -3091,6 +3127,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/monastery-swiftspear.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'moorland-haunt.json',
+    file: scenarioFile(
+      'moorland-haunt.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/moorland-haunt.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3328,6 +3374,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'null-rod.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/null-rod.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'oaka-traveling-merchant.json',
+    file: scenarioFile(
+      'oaka-traveling-merchant.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/oaka-traveling-merchant.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4643,6 +4702,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/stormchaser-drake.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'stormclaw-rager.json',
+    file: scenarioFile(
+      'stormclaw-rager.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/stormclaw-rager.json',
           import.meta.url,
         ),
         'utf8',

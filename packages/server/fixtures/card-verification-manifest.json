@@ -29576,6 +29576,168 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "3b96b8c3-b9c8-4712-a3b1-243a67cc013a": {
+      "name": "Meloku the Clouded Mirror",
+      "oracleSha256": "3af48b7f06f061a85412081360a5ba99953e9c79f4c350a4f7f4ce561ac9f88b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: Flying keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, Return a land you control to its owner's hand: Create a 1/1 blue Illusion creature token with flying.",
+          "implementation": [
+            "interpreter: {1} and returnPermanentToHand (a land you control, chosen as the cost is paid) create a 1/1 blue Illusion token with flying"
+          ],
+          "engineTestIds": [
+            "cards/meloku-the-clouded-mirror.test.ts::meloku-returns-land-for-illusion",
+            "cards/meloku-the-clouded-mirror.test.ts::meloku-returns-only-a-land",
+            "activation-costs.test.ts::return-land-already-tapped-for-mana",
+            "activation-costs.test.ts::return-cost-needs-a-land"
+          ],
+          "viewerScenarioIds": ["meloku-returns-land-for-illusion", "meloku-returns-only-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5324192b-6687-41e4-8e56-326b21a5dbf3": {
+      "name": "Moorland Haunt",
+      "oracleSha256": "831592fc2440fe031f514030722d68d6b2237b0d775215c7cf1b38c480c9d92f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{W}{U}, {T}, Exile a creature card from your graveyard: Create a 1/1 white Spirit creature token with flying.",
+          "implementation": [
+            "interpreter: {W}{U}, {T} and exileCardsFromGraveyard (one creature card of yours) create a 1/1 white Spirit token with flying"
+          ],
+          "engineTestIds": [
+            "cards/moorland-haunt.test.ts::moorland-haunt-exiles-creature-card",
+            "cards/moorland-haunt.test.ts::moorland-haunt-chooses-which-card",
+            "activation-costs.test.ts::exile-cost-needs-enough-cards"
+          ],
+          "viewerScenarioIds": [
+            "moorland-haunt-exiles-creature-card",
+            "moorland-haunt-chooses-which-card"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ed0fc294-de9b-4c64-b97d-e3a41fd2f46a": {
+      "name": "O'aka, Traveling Merchant",
+      "oracleSha256": "b27e49ded1c89daa9bfdd11380dfef3458e2c7135923b4363d3e815bc124910e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Remove a counter from a nonland permanent you control: Draw a card.",
+          "implementation": [
+            "interpreter: {T} and removeAnyCounterFromAmong (one counter of any kind from a nonland permanent you control) draw a card"
+          ],
+          "engineTestIds": [
+            "cards/oaka-traveling-merchant.test.ts::oaka-removes-any-kind-of-counter",
+            "cards/oaka-traveling-merchant.test.ts::oaka-removes-only-one-counter",
+            "activation-costs.test.ts::any-counter-not-from-a-land"
+          ],
+          "viewerScenarioIds": ["oaka-removes-any-kind-of-counter", "oaka-removes-only-one-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cb814e16-acf7-41d5-a357-1323dcc369f3": {
+      "name": "Devoted Druid",
+      "oracleSha256": "65bd3716d428dc2b0f25971279e0973cd15a2de97cc404dd68a340e09eca79b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {G}.",
+          "implementation": ["interpreter: {T}: Add {G}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Put a -1/-1 counter on this creature: Untap this creature.",
+          "implementation": [
+            "interpreter: putCounterOnSelf (-1/-1, paid as a cost) untaps this creature"
+          ],
+          "engineTestIds": [
+            "cards/devoted-druid.test.ts::devoted-druid-untaps",
+            "cards/devoted-druid.test.ts::devoted-druid-dies-to-second-counter",
+            "activation-costs.test.ts::counter-cost-paid-before-responses"
+          ],
+          "viewerScenarioIds": ["devoted-druid-untaps", "devoted-druid-dies-to-second-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d1a77708-7ddf-4645-bf1e-1d8147a57f23": {
+      "name": "Stormclaw Rager",
+      "oracleSha256": "47f421dcdfd5e35d250568df94f7eef68fce5495e0ebffeac937af7f3e80673f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature and draw a card. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: {1} and sacrificeOther (another creature or artifact you control), sorcery timing: a +1/+1 counter on this creature and draw a card"
+          ],
+          "engineTestIds": [
+            "cards/stormclaw-rager.test.ts::stormclaw-rager-sacrifices-artifact",
+            "cards/stormclaw-rager.test.ts::stormclaw-rager-does-not-sacrifice-itself",
+            "activation-costs.test.ts::sacrifice-another-never-itself"
+          ],
+          "viewerScenarioIds": [
+            "stormclaw-rager-sacrifices-artifact",
+            "stormclaw-rager-does-not-sacrifice-itself"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "be6155de-c5b2-415c-ad83-142f9926462a": {
+      "name": "Khalni Heart Expedition",
+      "oracleSha256": "7609cd84cf2430d251927a43acd760d128f6f590fb0bd8930e4e37d008eec1d9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Landfall — Whenever a land you control enters, you may put a quest counter on this enchantment.",
+          "implementation": [
+            "interpreter: landfall trigger, optional quest counter (existing grammar)"
+          ],
+          "engineTestIds": [
+            "cards/khalni-heart-expedition.test.ts::khalni-heart-expedition-third-counter",
+            "cards/khalni-heart-expedition.test.ts::khalni-heart-expedition-first-counter"
+          ],
+          "viewerScenarioIds": [
+            "khalni-heart-expedition-third-counter",
+            "khalni-heart-expedition-first-counter"
+          ]
+        },
+        {
+          "oracleText": "Remove three quest counters from this enchantment and sacrifice it: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: remove three quest counters and sacrificeSelf as one cost phrase; search for up to two basic lands onto the battlefield tapped, then shuffle"
+          ],
+          "engineTestIds": [
+            "cards/khalni-heart-expedition.test.ts::khalni-heart-expedition-third-counter",
+            "cards/khalni-heart-expedition.test.ts::khalni-heart-expedition-first-counter",
+            "activation-costs.test.ts::three-counters-needed"
+          ],
+          "viewerScenarioIds": [
+            "khalni-heart-expedition-third-counter",
+            "khalni-heart-expedition-first-counter"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "0ef760f4-bbec-4735-8d60-fc24d973452a": {
       "name": "Squee, Goblin Nabob",
       "oracleSha256": "24f3b812c9d708984d46d700cc400008b0cb91ea0ee31a8f4d6f604f8a47c20e",

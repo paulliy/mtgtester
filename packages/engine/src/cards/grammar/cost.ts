@@ -9,12 +9,19 @@ import type { Color, OracleCard } from '@mtg/shared';
 import { parseManaCost } from '../../mana/cost';
 import type { ParsedManaCost } from '../../mana/cost';
 import type { AbilityCost } from '../ability';
-import { COLOR_WORDS, parseAmount, resolveSubtype, SELF_OBJECT_RE } from './words';
+import {
+  CARD_TYPE_SINGULARS,
+  COLOR_WORDS,
+  parseAmount,
+  resolveSubtype,
+  SELF_OBJECT_RE,
+} from './words';
 import { parseSubject } from './subject';
 import { parseConditionClause } from './condition';
 import type { Condition } from '../condition';
 import type { Selector } from '../selector';
 import {
+  CHOSEN_SUBTYPE,
   IS_TOKEN,
   YOURS,
   allOf,
@@ -37,6 +44,49 @@ export function splitActivation(lower: string): { costText: string; effectText: 
   return { costText: lower.slice(0, i), effectText: lower.slice(i + 2) };
 }
 
+/** One permanent noun: a card type ("land"), else a subtype ("Forest", "Elf"). */
+function permanentNoun(noun: string, card: OracleCard): Selector | null {
+  const type = CARD_TYPE_SINGULARS[noun];
+  if (type !== undefined) return type === 'Instant' || type === 'Sorcery' ? null : ofType(type);
+  const subtype = resolveSubtype(noun, card);
+  return subtype === null ? null : ofSubtype(subtype);
+}
+
+/**
+ * The sacrificed object of a cost where one plain noun does not name it: two alternatives, a
+ * nontoken artifact, an enchantment, or "of the chosen type". Null for every other phrase,
+ * including the ones the caller reads itself.
+ */
+function sacrificeNoun(phrase: string, card: OracleCard): Selector | null {
+  if (phrase === 'enchantment') return ofType('Enchantment');
+  if (phrase === 'nontoken artifact') return allOf(ofType('Artifact'), not(IS_TOKEN));
+  if (phrase === 'creature of the chosen type') return allOf(ofType('Creature'), CHOSEN_SUBTYPE);
+  // The older reading of this one is pinned by existing definitions.
+  if (phrase === 'artifact or creature') return null;
+  const either = phrase.match(/^([a-z]+) or ([a-z]+)$/);
+  if (either === null) return null;
+  const first = permanentNoun(either[1] as string, card);
+  const second = permanentNoun(either[2] as string, card);
+  return first === null || second === null ? null : anyOf(first, second);
+}
+
+/** Costs only a permanent's activated ability can pay; no spell, flashback or mana path pays them. */
+const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
+  'removeAnyCounterFromAmong',
+  'putCounterOnSelf',
+  'returnPermanentToHand',
+  'exileCardsFromGraveyard',
+]);
+
+export function hasPermanentOnlyCost(costs: readonly AbilityCost[]): boolean {
+  return costs.some((cost) => PERMANENT_ONLY_COSTS.has(cost.kind));
+}
+
+/** `costs` for a spell or a graveyard cast, or null when one of them only a permanent can pay. */
+function spellPayable(costs: AbilityCost[] | null): AbilityCost[] | null {
+  return costs === null || hasPermanentOnlyCost(costs) ? null : costs;
+}
+
 /**
  * The cost segment of an activated ability — "{1}, {T}, Sacrifice this creature" — as a list of
  * `AbilityCost`s. Returns null if ANY component is unrecognized: a cost the engine cannot charge
@@ -44,7 +94,19 @@ export function splitActivation(lower: string): { costText: string; effectText: 
  */
 function parseActivationCostsUntraced(costText: string, card?: OracleCard): AbilityCost[] | null {
   const costs: AbilityCost[] = [];
-  for (const raw of costText.split(',')) {
+  // "Remove three quest counters from this enchantment and sacrifice it" (Khalni Heart
+  // Expedition) is two costs; "an artifact, creature, land, or planeswalker you control" (Soul
+  // Diviner) is one object phrase whose commas don't separate costs.
+  const components = costText
+    .replace(
+      /^((?:.+, )?remove [^,]+ counters? from (?:~|this [a-z]+)) and (sacrifice|exile) it$/,
+      '$1, $2 this permanent',
+    )
+    .replace(
+      'from an artifact, creature, land, or planeswalker you control',
+      'from an artifact or creature or land or planeswalker you control',
+    );
+  for (const raw of components.split(',')) {
     const part = raw.trim();
     if (part === 'tap an untapped legendary creature you control') {
       costs.push({
@@ -74,6 +136,70 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
         kind: 'tapOther',
         selector: allOf(ofSubtype(subtype), YOURS),
         ...(/\{t\}/.test(costText) ? {} : { allowSelf: true }),
+      });
+      continue;
+    }
+    // "Tap two untapped artifacts and/or creatures you control" (Sunshot Militia).
+    if (part === 'tap two untapped artifacts and/or creatures you control') {
+      costs.push({
+        kind: 'tapOthers',
+        selector: allOf(anyOf(ofType('Artifact'), ofType('Creature')), YOURS),
+        count: 2,
+        allowSelf: true,
+      });
+      continue;
+    }
+    // "Return a land you control to its owner's hand" (Meloku), "Return an Elf you control …"
+    // (Wirewood Symbiote).
+    const returned = part.match(/^return an? ([a-z]+) you control to its owner's hand$/);
+    if (returned !== null) {
+      const noun = card === undefined ? null : permanentNoun(returned[1] as string, card);
+      if (noun === null) return null;
+      costs.push({ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) });
+      continue;
+    }
+    // "Exile a creature card from your graveyard" (Moorland Haunt), "Exile two cards from your
+    // graveyard" (Bearscape).
+    const exiledCards = part.match(
+      /^exile (an?|one|two|three|four|five|six|seven|eight|nine|ten) (?:([a-z]+) )?cards? from your graveyard$/,
+    );
+    if (exiledCards !== null) {
+      const word = exiledCards[1] as string;
+      const count = word === 'a' || word === 'an' ? 1 : parseAmount(word);
+      const type = exiledCards[2];
+      if (count === null) return null;
+      if (type !== undefined && CARD_TYPE_SINGULARS[type] === undefined) return null;
+      costs.push({
+        kind: 'exileCardsFromGraveyard',
+        count,
+        ...(type === undefined ? {} : { selector: ofType(CARD_TYPE_SINGULARS[type] as string) }),
+      });
+      continue;
+    }
+    // "Put a -1/-1 counter on this creature" (Devoted Druid), "Put a verse counter on ~" (Yisan).
+    const putCounter = part.match(/^put an? ([+-]\d+\/[+-]\d+|[a-z]+) counter on (.+)$/);
+    if (putCounter !== null) {
+      if (!SELF_OBJECT_RE.test(putCounter[2] as string)) return null;
+      costs.push({ kind: 'putCounterOnSelf', counter: putCounter[1] as string });
+      continue;
+    }
+    // "Remove a counter from a creature you control" (Fain, the Broker): any kind of counter.
+    const anyCounter = part.match(/^remove a counter from an? (.+) you control$/);
+    if (anyCounter !== null) {
+      const names = (anyCounter[1] as string).split(/, or |, | or /);
+      const nouns = names.map((name) =>
+        name === 'permanent'
+          ? YOURS
+          : name === 'nonland permanent'
+            ? not(ofType('Land'))
+            : CARD_TYPE_SINGULARS[name] === undefined
+              ? null
+              : ofType(CARD_TYPE_SINGULARS[name] as string),
+      );
+      if (nouns.some((noun) => noun === null)) return null;
+      costs.push({
+        kind: 'removeAnyCounterFromAmong',
+        selector: allOf(anyOf(...(nouns as Selector[])), YOURS),
       });
       continue;
     }
@@ -135,6 +261,18 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       if (picked === null) return null;
       const countWord = picked[1] ?? 'one';
       const count = countWord === 'a' || countWord === 'an' ? 1 : (parseAmount(countWord) ?? 1);
+      // "an artifact or land", "another creature or artifact", "a Forest or Plains", "a nontoken
+      // artifact", "a creature of the chosen type": nouns the single-word reading below lacks.
+      const compound =
+        count === 1 && card !== undefined ? sacrificeNoun(picked[3] as string, card) : null;
+      if (compound !== null) {
+        costs.push({
+          kind: 'sacrificeOther',
+          selector: allOf(YOURS, compound),
+          ...(picked[2] === undefined ? { allowSelf: true } : {}),
+        });
+        continue;
+      }
       const noun = (picked[3] as string).replace(/s$/, '');
       const subtype = card === undefined ? null : resolveSubtype(noun, card);
       // "Sacrifice a nontoken blue creature" (the Flares' alternative cost): a token or color
@@ -206,6 +344,15 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'discardCard', selector: ofType(type as 'Land') });
       continue;
     }
+    // "Discard a land card or Shrine card" (Sanctum of Shattered Heights).
+    const discardEither = part.match(/^discard an? ([a-z]+) card or ([a-z]+) card$/);
+    if (discardEither !== null && card !== undefined) {
+      const first = permanentNoun(discardEither[1] as string, card);
+      const second = permanentNoun(discardEither[2] as string, card);
+      if (first === null || second === null) return null;
+      costs.push({ kind: 'discardCard', selector: anyOf(first, second) });
+      continue;
+    }
     const payLife = part.match(/^pay (\d+) life$/);
     if (payLife !== null) {
       costs.push({ kind: 'payLife', amount: Number(payLife[1]) });
@@ -268,7 +415,7 @@ export function parseGraveyardAlternativeCosts(costText: string): AbilityCost[] 
     const count = parseAmount(exileOther[1] as string);
     return count === null ? null : [{ kind: 'exileOtherCardsFromGraveyard', count }];
   }
-  return parseActivationCosts(costText);
+  return spellPayable(parseActivationCosts(costText));
 }
 
 /** Parse a non-mana alternate-cost line such as Force of Will's pitch cost. */
@@ -345,7 +492,7 @@ function parseSpellAdditionalCostUntraced(line: string): AbilityCost[] | null {
   // "pay X life" (Toxic Deluge): X is announced with the spell (CR 601.2b) and paid as a cost
   // while casting (CR 601.2h). The caller marks the spell as announcing X.
   if (m[1] === 'pay x life') return [{ kind: 'payLifeValue', amount: { kind: 'xValue' } }];
-  return parseActivationCosts(m[1] as string);
+  return spellPayable(parseActivationCosts(m[1] as string));
 }
 
 /**
@@ -376,7 +523,7 @@ export function parseSpellAdditionalCostChoices(
       });
       continue;
     }
-    const costs = parseActivationCostsUntraced(side);
+    const costs = spellPayable(parseActivationCostsUntraced(side));
     if (costs === null || costs.length === 0) return null;
     // Only costs a spell can pay: nothing that taps or sacrifices the spell itself.
     if (

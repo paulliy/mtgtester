@@ -184,6 +184,13 @@
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
+      "name": "Bartolomé del Presidio",
+      "oracleId": "f47e4c56-0a0b-422d-bf3d-7a20ee289f15",
+      "patchSha256": "0f458c564ad6cfda954acc9944a47afcb30607743ccba5a19614eb36b0886268",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads 'Sacrifice another creature or artifact' as a cost"
+    },
+    {
       "name": "Basilisk Gate",
       "oracleId": "8733a4fc-4068-4af4-9598-dc3d895e8556",
       "patchSha256": "1bbf53f87d9e5203e5cdf0912774713270eef99a06d653bd2036974305529def",
@@ -2534,6 +2541,13 @@
       "patchSha256": "302b99b0a78877734e263c7fa7c1c90ad29a2a7893c1bf73020dbeba756f786b",
       "batch": "chunk-001",
       "reason": "The interpreter now reads +X/+X and -X/-X target pumps (batch 34)."
+    },
+    {
+      "name": "Umbral Collar Zealot",
+      "oracleId": "12db6263-75c2-442f-a1a5-7af7915f8f9f",
+      "patchSha256": "c49bcadeb9c4c4471f9e3c4adbbee200c5ed6e66a542db59540003c88878e43e",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads 'Sacrifice another creature or artifact' as a cost"
     },
     {
       "name": "Uncivil Unrest",

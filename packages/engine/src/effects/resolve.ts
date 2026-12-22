@@ -54,6 +54,9 @@ import {
   untapPermanent,
 } from '../state/objects';
 import {
+  costSource,
+  graveyardCostCards,
+  removableCounters,
   findObjectByCardId,
   gatherRuleStatics,
   lifeGainProhibited,
@@ -1806,6 +1809,7 @@ function* addCounterPlacements(
   ctx: GameContext,
   source: EffectSource,
   placements: readonly CounterPlacement[],
+  asCost = false,
 ): GameGen<Map<ObjectId, number>> {
   const planned: {
     placement: CounterPlacement;
@@ -1827,7 +1831,7 @@ function* addCounterPlacements(
         placement.perm.name,
         placement.counter,
         placement.count,
-        counterReplacementsFor(ctx, placement.perm, placement.counter),
+        counterReplacementsFor(ctx, placement.perm, placement.counter, asCost),
       ),
     });
   }
@@ -13706,10 +13710,7 @@ export function* payManaCost(
                 (p) =>
                   p.controllerId === player.id &&
                   sacrificeCandidateAllowed(ctx, remaining, perm, p) &&
-                  matchesSelector(ctx, p, remaining.selector, {
-                    cardId: perm.cardId,
-                    controllerId: player.id,
-                  }),
+                  matchesSelector(ctx, p, remaining.selector, costSource(perm)),
               )
               .map((p) => p.cardId);
             for (let i = 0; i < (remaining.count ?? 1); i++) groups.push(candidates);
@@ -13901,10 +13902,7 @@ export function* payAbilityCosts(
             (selfMayTap(cost, costs) || candidate.id !== perm.id) &&
             candidate.controllerId === player.id &&
             !candidate.tapped &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: player.id,
-            }) &&
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)) &&
             (canTap?.(candidate, costs.slice(costIndex + 1)) ?? true),
         );
         if (options.length === 0)
@@ -13934,10 +13932,7 @@ export function* payAbilityCosts(
               (selfMayTap(cost, costs) || candidate.id !== perm.id) &&
               candidate.controllerId === player.id &&
               !candidate.tapped &&
-              matchesSelector(ctx, candidate, cost.selector, {
-                cardId: perm.cardId,
-                controllerId: player.id,
-              }) &&
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)) &&
               (canTap?.(candidate, [
                 {
                   kind: 'tapOthers',
@@ -13977,10 +13972,7 @@ export function* payAbilityCosts(
               candidate.id !== perm.id &&
               candidate.controllerId === player.id &&
               !candidate.tapped &&
-              matchesSelector(ctx, candidate, cost.selector, {
-                cardId: perm.cardId,
-                controllerId: player.id,
-              }) &&
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)) &&
               (canTap?.(candidate, [
                 { kind: 'tapOthers', selector: cost.selector, count: announcedX - i - 1 },
                 ...costs.slice(costIndex + 1),
@@ -14013,10 +14005,7 @@ export function* payAbilityCosts(
             (candidate) =>
               sacrificeCandidateAllowed(ctx, cost, perm, candidate) &&
               candidate.controllerId === player.id &&
-              matchesSelector(ctx, candidate, cost.selector, {
-                cardId: perm.cardId,
-                controllerId: player.id,
-              }),
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
           );
           // Owing exactly as many as remain eligible is no choice: every one of them goes
           // (Bolas's Citadel with exactly ten nonland permanents asks nothing). They leave in
@@ -14090,10 +14079,7 @@ export function* payAbilityCosts(
           (candidate) =>
             candidate.controllerId === player.id &&
             (candidate.counters[cost.counter] ?? 0) >= cost.count &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: player.id,
-            }),
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
         );
         if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
         let chosen = options[0] as EnginePermanent;
@@ -14128,6 +14114,94 @@ export function* payAbilityCosts(
           },
           player.id,
         );
+        break;
+      }
+      case 'removeAnyCounterFromAmong': {
+        const options = removableCounters(ctx, perm, cost.selector);
+        if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
+        const outcome = yield {
+          decisionType: 'general',
+          player: player.id,
+          prompt: `${perm.name}: choose a counter to remove as an activation cost.`,
+          options: options.map(({ permanent, counter }) => ({
+            type: 'removeCounterCost',
+            description: `Remove a ${counter} counter from ${permanent.name}`,
+            payload: permanent.id,
+          })),
+        };
+        const chosen = options[outcome.index];
+        if (chosen === undefined) throw new Error('engine bug: counter cost choice was invalid');
+        const { permanent, counter } = chosen;
+        const before = counterCount(permanent.counters, counter);
+        setCounterCount(permanent.counters, counter, before - 1);
+        expireCounterBoundAttackRestrictions(permanent);
+        if (counter === 'time') queueVanishingSacrifice(ctx, permanent, before);
+        emit(
+          ctx,
+          'counters',
+          {
+            target: permanent.name,
+            targetCardId: permanent.cardId,
+            counter,
+            added: -1,
+            total: before - 1,
+          },
+          player.id,
+        );
+        break;
+      }
+      case 'putCounterOnSelf':
+        // Counters put as a cost aren't put by an effect, so "if an effect would put" (Doubling
+        // Season) doesn't apply to them.
+        yield* addCounterPlacements(
+          ctx,
+          {
+            cardId: perm.cardId,
+            name: perm.name,
+            oracleId: perm.oracleId,
+            controllerId: player.id,
+          },
+          [{ perm, counter: cost.counter, count: 1, placingPlayerId: player.id }],
+          true,
+        );
+        break;
+      case 'returnPermanentToHand': {
+        const options = ctx.state.battlefield.filter(
+          (candidate) =>
+            candidate.controllerId === player.id &&
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
+        );
+        const chosen = yield* chooseCard(ctx, {
+          player: player.id,
+          prompt: `${perm.name}: choose a permanent to return to its owner's hand as an activation cost.`,
+          cards: options,
+          type: 'returnToHand',
+          verb: 'Return',
+        });
+        if (chosen === null) throw new Error('engine bug: return cost became unpayable');
+        emit(ctx, 'returnToHand', { target: chosen.name, source: perm.name });
+        yield* moveObject(ctx, chosen, { zone: 'hand' });
+        break;
+      }
+      case 'exileCardsFromGraveyard': {
+        for (let i = 0; i < cost.count; i++) {
+          const card = yield* chooseCard(ctx, {
+            player: player.id,
+            prompt: `${perm.name}: choose card ${i + 1} of ${cost.count} to exile from your graveyard as an activation cost.`,
+            cards: graveyardCostCards(ctx, perm, cost.selector),
+            type: 'exile',
+            verb: 'Exile',
+          });
+          if (card === null)
+            throw new Error('engine bug: exile-from-graveyard cost became unpayable');
+          emit(
+            ctx,
+            'exile',
+            { player: player.id, name: card.name, cardId: card.cardId },
+            player.id,
+          );
+          yield* moveObject(ctx, card, { zone: 'exile' });
+        }
         break;
       }
       case 'payLife':
@@ -14224,10 +14298,7 @@ export function* payAbilityCosts(
           selector === undefined
             ? undefined
             : (card) =>
-                selectMatches(cardZoneCandidate(ctx, card, player.id), selector, {
-                  cardId: perm.cardId,
-                  controllerId: player.id,
-                }),
+                selectMatches(cardZoneCandidate(ctx, card, player.id), selector, costSource(perm)),
         );
         break;
       }

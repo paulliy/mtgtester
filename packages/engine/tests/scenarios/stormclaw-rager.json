@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "card": "Stormclaw Rager",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stormclaw-rager-sacrifices-artifact",
+      "title": "Stormclaw Rager: sacrifice an artifact",
+      "clauses": [1],
+      "instructions": ["Cast Stormclaw Rager, then activate it, sacrificing Scenario Relic."],
+      "expectedOutcome": "Scenario Relic is in the graveyard, Stormclaw Rager is 3/3, and P1 drew a card.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Mountain",
+            "Mountain",
+            "Scenario Relic",
+            "Scenario Bear"
+          ],
+          "hand": ["Stormclaw Rager"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stormclaw Rager/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Stormclaw Rager: .*Sacrifice another/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Relic"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Relic"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Stormclaw Rager",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stormclaw-rager-does-not-sacrifice-itself",
+      "title": "Stormclaw Rager: it cannot sacrifice itself",
+      "clauses": [1],
+      "instructions": ["With Scenario Bear as the only other creature, activate Stormclaw Rager."],
+      "expectedOutcome": "Scenario Bear is sacrificed without a choice and Stormclaw Rager stays, 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Stormclaw Rager", "Scenario Bear"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Stormclaw Rager: .*Sacrifice another/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"],
+            "lacks": ["Stormclaw Rager"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Stormclaw Rager",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}
