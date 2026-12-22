@@ -74,6 +74,32 @@ const support = [
     '{B}',
     'Return target creature card from your graveyard to the battlefield.',
   ),
+  card(
+    'Scenario Rebirth',
+    'Sorcery',
+    '{B}',
+    'Return target creature card from your graveyard to the battlefield with a +1/+1 counter on it.',
+  ),
+  card(
+    'Scenario Worker',
+    'Artifact Creature — Construct',
+    '{1}',
+    'Scenario Worker enters with a +1/+1 counter on it.',
+    ['0', '0'],
+  ),
+  card(
+    'Scenario Scales',
+    'Enchantment',
+    '{G}',
+    'If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.',
+  ),
+  card(
+    'Scenario Foreman',
+    'Creature — Human',
+    '{2}{G}',
+    'Each other Construct you control enters with an additional +1/+1 counter on it.',
+    ['2', '2'],
+  ),
   card('Scenario Shrine', 'Enchantment', '{1}'),
   card('Scenario Altar', 'Enchantment', '{1}'),
   card('Scenario Banner', 'Enchantment', '{1}{R}', 'Creatures you control have haste.'),
@@ -430,6 +456,30 @@ describe('copy effects: play', () => {
       ),
     ).toEqual([]);
   });
+
+  it.each([
+    { others: [], size: 2 },
+    { others: ['Scenario Scales'], size: 3 },
+    { others: ['Scenario Foreman'], size: 3 },
+    { others: ['Scenario Foreman', 'Scenario Scales'], size: 4 },
+  ])(
+    'Body Double returned with a counter places it together with the copied ones ($others)',
+    ({ others, size }) => {
+      expect(
+        play('Body Double', {
+          seats: {
+            P1: {
+              battlefield: [...lands({ Swamp: 1 }), ...others],
+              hand: ['Scenario Rebirth'],
+              graveyard: ['Body Double', 'Scenario Worker'],
+            },
+          },
+          script: [p1('/^Cast Scenario Rebirth/', ['Body Double']), p1('/Copy Scenario Worker/')],
+          expect: [stats('Scenario Worker', size, size)],
+        }),
+      ).toEqual([]);
+    },
+  );
 
   it('Body Double returned tapped stays tapped as a copy whose own condition is met', () => {
     const returned = (tapped: boolean) =>
