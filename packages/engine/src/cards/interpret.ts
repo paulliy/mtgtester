@@ -4755,18 +4755,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
         const tierTriggers = parseTriggerLine(tierText, card);
         if (tierTriggers !== null) {
-          for (const ability of tierTriggers) {
-            if (ability.trigger !== undefined) {
-              ability.trigger = {
-                ...ability.trigger,
-                condition:
-                  ability.trigger.condition === undefined
-                    ? threshold
-                    : { kind: 'allOf', of: [threshold, ability.trigger.condition] },
-              };
-            }
-          }
-          triggers.push(...tierTriggers);
+          // The permanent has the ability while it has the counters (CR 721.2a). The threshold is
+          // no intervening-if: a trigger already on the stack resolves whatever happens to them.
+          staticEffects.push(
+            ...tierTriggers.map((ability): StaticEffect => ({
+              affects: SELF,
+              op: { layer: 6, addTrigger: ability },
+              condition: threshold,
+            })),
+          );
           continue;
         }
         const tierStatics = parseStaticLine(tierText.toLowerCase().replace(/\.$/, ''), card);

@@ -581,7 +581,8 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     entry: RegExp,
   ): Promise<void> {
     const onStack = page.locator('.stack li', { hasText: entry }).first();
-    await passUntil(page, onStack);
+    // A spell just cast may not be drawn yet: passing before it shows would resolve it.
+    if (!(await visibleSoon(onStack))) await passUntil(page, onStack);
     const permanentTile = permanent(page, 'P1', source).first();
     await expect(permanentTile).toHaveClass(/actionable/);
     await permanentTile.click();

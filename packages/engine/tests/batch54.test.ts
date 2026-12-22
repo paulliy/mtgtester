@@ -59,6 +59,7 @@ const SUPPORT = [
   spell('Scenario Theft', 'Sorcery', 'Gain control of target permanent.'),
   spell('Scenario Recall', 'Instant', "Return target spell or permanent to its owner's hand."),
   spell('Scenario Undo', 'Instant', 'Destroy target enchantment.'),
+  spell('Scenario Wane', 'Instant', 'Remove a charge counter from target artifact.'),
 ];
 
 const P1 = (choose: string, targets?: string[]) => ({
@@ -592,10 +593,23 @@ describe('batch 54', () => {
 
   it('sledge-class-seedship — Sledge-Class Seedship has its attack ability only at seven counters', () => {
     const def = interpretCard(pinned('Sledge-Class Seedship'));
-    expect(def.triggers[0]?.trigger).toMatchObject({
-      when: 'attacks',
-      condition: { kind: 'hasCounters', counter: 'charge', cmp: '>=', n: 7 },
-    });
+    expect(def.staticEffects).toContainEqual(
+      expect.objectContaining({
+        op: {
+          layer: 6,
+          addTrigger: expect.objectContaining({
+            trigger: expect.objectContaining({ when: 'attacks' }),
+          }),
+        },
+        condition: {
+          kind: 'hasCounters',
+          selector: { kind: 'self' },
+          counter: 'charge',
+          cmp: '>=',
+          n: 7,
+        },
+      }),
+    );
     // Six counters are not enough to be a creature, so there is no attack to declare.
     expect(
       play('Sledge-Class Seedship', {
@@ -764,5 +778,32 @@ describe('batch 54', () => {
     expect(cast(5, 'Scenario Bear')).toEqual([]);
     expect(cast(4, 'Forest')).toEqual([]);
     expect(() => cast(4, 'Scenario Bear')).toThrow();
+  });
+
+  it('batch54-station-threshold — Sledge-Class Seedship: a triggered ability survives losing the threshold', () => {
+    const attackWith = (charge: number, script: unknown[]) =>
+      play('Sledge-Class Seedship', {
+        ...COMBAT,
+        seats: {
+          P1: {
+            hand: ['Scenario Bear', 'Scenario Wane'],
+            battlefield: [{ card: 'Sledge-Class Seedship', counters: { charge } }, 'Mountain'],
+          },
+        },
+        script,
+        expect: [
+          zone('P1', 'battlefield', ['Scenario Bear']),
+          zone('P1', 'graveyard', ['Scenario Wane']),
+        ],
+      });
+    // The threshold says when it has the ability (CR 721.2a); it is not an intervening if.
+    expect(
+      attackWith(7, [
+        P1('Declare attackers', ['P2']),
+        P1('/Cast Scenario Wane/', ['Sledge-Class Seedship']),
+        P1('/^(Yes|Use|Accept)/'),
+        P1('Put Scenario Bear onto the battlefield'),
+      ]),
+    ).toEqual([]);
   });
 });
