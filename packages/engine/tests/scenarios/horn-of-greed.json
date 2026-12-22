@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Horn of Greed",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "horn-of-greed-land-draws",
+      "title": "Horn of Greed: playing a land draws a card",
+      "clauses": [1],
+      "instructions": ["Play Forest with Island on top of your library."],
+      "expectedOutcome": "P1 draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Horn of Greed"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

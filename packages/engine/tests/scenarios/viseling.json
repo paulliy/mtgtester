@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Viseling",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "viseling-counts-past-four",
+      "title": "Viseling: six cards in hand means 2 damage",
+      "clauses": [1],
+      "instructions": ["Continue to P2's upkeep while P2 has six cards in hand."],
+      "expectedOutcome": "Viseling deals 2 damage to P2.",
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Viseling"]
+        },
+        "P2": {
+          "hand": ["Island", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "viseling-never-below-zero",
+      "title": "Viseling: three cards in hand means no damage",
+      "clauses": [1],
+      "instructions": ["Continue to P2's upkeep while P2 has three cards in hand."],
+      "expectedOutcome": "P2 stays at 40 life.",
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Viseling"]
+        },
+        "P2": {
+          "hand": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

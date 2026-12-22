@@ -10,6 +10,7 @@
   "multiFeatureCards": 5,
   "clearedFeatures": [
     "Blocker restriction by creature selector",
+    "Incubate",
     "Win/lose-game effects and static"
   ],
   "features": [
@@ -1323,42 +1324,6 @@
     },
     {
       "rank": 36,
-      "feature": "Incubate",
-      "description": "Add an incubate effect creating an Incubator token with X +1/+1 counters and its {2} transform into a 0/0 artifact creature.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 36594,
-      "slotShare": 0.00004353,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Essence of Orthodoxy",
-          "rank": 8266,
-          "decks": 16455,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no incubate effect: there is no Incubator token with two +1/+1 counters and a {2} transform ability, and TokenSpec cannot describe a double-faced transforming token."
-        },
-        {
-          "name": "Blight Titan",
-          "rank": 11086,
-          "decks": 10227,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The incubate action (an Incubator token with X +1/+1 counters that transforms for {2} into a 0/0 artifact creature) has no schema form."
-        },
-        {
-          "name": "Bloated Processor",
-          "rank": 11287,
-          "decks": 9912,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The incubate action (an Incubator token with X +1/+1 counters that transforms for {2} into a 0/0 artifact creature) has no schema form."
-        }
-      ]
-    },
-    {
-      "rank": 37,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1386,7 +1351,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 2,
@@ -1414,7 +1379,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1442,7 +1407,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1478,7 +1443,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 2,
@@ -1506,7 +1471,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1526,7 +1491,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1546,7 +1511,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 43,
       "feature": "Sacrificed cost object's power/mana value",
       "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
       "cards": 1,
@@ -1566,7 +1531,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 44,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1594,7 +1559,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 45,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1760,14 +1725,6 @@
       "reason": "The schema has no cumulative upkeep whose per-counter cost is an opponent gaining life."
     },
     {
-      "name": "Super Intelligence",
-      "rank": 8658,
-      "decks": 15368,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "An upkeep trigger can address only the enchanted player, not the controller of the enchanted creature."
-    },
-    {
       "name": "Bill the Pony",
       "rank": 9001,
       "decks": 14458,
@@ -1887,6 +1844,14 @@
       "by": "modeled"
     },
     {
+      "name": "Blight Titan",
+      "by": "modeled"
+    },
+    {
+      "name": "Bloated Processor",
+      "by": "modeled"
+    },
+    {
       "name": "Broadside Bombardiers",
       "by": "modeled"
     },
@@ -1936,6 +1901,10 @@
     },
     {
       "name": "Enterprising Scallywag",
+      "by": "modeled"
+    },
+    {
+      "name": "Essence of Orthodoxy",
       "by": "modeled"
     },
     {
@@ -2080,6 +2049,10 @@
     },
     {
       "name": "Splendor Mare",
+      "by": "modeled"
+    },
+    {
+      "name": "Super Intelligence",
       "by": "modeled"
     },
     {

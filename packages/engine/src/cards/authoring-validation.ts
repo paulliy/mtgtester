@@ -806,7 +806,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       const contract = EFFECT_REFERENCE_CONTRACTS[op] as Record<string, ReferenceContract>;
       for (const [field, reference] of Object.entries(contract)) {
         const ref = record[field];
-        if (op === 'giveTargetPoisonCounters' && ref === 'eachOpponent') continue;
+        if (op === 'giveTargetPoisonCounters' && (ref === 'eachOpponent' || ref === 'eachPlayer'))
+          continue;
         checkReference(ref, `${path}.${field}`, reference, owningScope, issues);
       }
     }

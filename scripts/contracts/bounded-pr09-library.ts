@@ -301,9 +301,9 @@ export function boundedPr09Library(id: Pr09LibraryCompositionId): CardDefinition
       triggered(
         {
           when: 'enters',
-          subject: { kind: 'permanent', selector: allOf(ofType('Creature'), YOURS) },
+          subject: { kind: 'permanent', selector: allOf(YOURS, ofType('Creature')) },
         },
-        { effects: [{ op: 'explore', target: 'triggerObject' }] },
+        { optional: false, effects: [{ op: 'explore', target: 'triggerObject' }] },
       ),
     ];
     return definition;
