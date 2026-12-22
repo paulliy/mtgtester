@@ -1,4 +1,4 @@
-import { CAT_BEAST_2_2_WHITE, SAPROLING_1_1_GREEN, SOLDIER_1_1_LIFELINK } from '../tokens';
+import { CAT_BEAST_2_2_WHITE, SOLDIER_1_1_LIFELINK } from '../tokens';
 import { defineCard } from './index';
 import { TAP, mana, manaCost, spell } from '../templates';
 import { constant } from '../value';
@@ -377,29 +377,7 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
   // tapped while casting it), so no override remains.
   // Champion of Lambholt: restored in coverage PR07 (see coverage-pr07.ts).
   // Rootborn Defenses: restored in coverage batch 44 (the interpreter reads populate).
-  // Aura Mutation
-  defineCard(
-    '19bb51dd-2b93-45f0-927d-bbafddadd0a3',
-    'Aura Mutation',
-    [
-      "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.",
-    ],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [{ kind: 'enchantment' }],
-        effects: [
-          {
-            op: 'destroyAndCreateTokensEqualToManaValue',
-            target: 0,
-            spec: SAPROLING_1_1_GREEN,
-          },
-        ],
-        description:
-          "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.",
-      },
-    },
-  );
+  // Aura Mutation: restored in coverage batch 49 (the interpreter reads "that enchantment's mana value").
   // Citywide Bust
   defineCard(
     '3ac01298-e45b-4ea0-8379-2074279716a4',

@@ -3,7 +3,16 @@
  */
 
 import { constant } from '../value';
-import { SAC_SELF, TAP, activated, manaCost, spell, targetSlots, triggered } from '../templates';
+import {
+  SAC_SELF,
+  TAP,
+  activated,
+  manaCost,
+  payEnergy,
+  spell,
+  targetSlots,
+  triggered,
+} from '../templates';
 import {
   BEAST_3_3_GREEN,
   BEAST_6_6_ARTIFACT,
@@ -480,35 +489,6 @@ const ELDER_GARGAROTH_DEF: Partial<CardDefinition> = {
   ],
 };
 
-const PEEMA_AETHER_SEER_DEF: Partial<CardDefinition> = {
-  triggers: [
-    {
-      kind: 'triggered',
-      trigger: { when: 'enters', subject: { kind: 'self' } },
-      targets: [],
-      effects: [
-        {
-          op: 'gainEnergy',
-          amount: { kind: 'greatestPowerAmong', selector: ofType('Creature'), scope: 'you' },
-        },
-      ],
-      description: 'Enters — gain energy equal to the greatest power among creatures you control',
-    },
-  ],
-  activatedAbilities: [
-    {
-      costs: [{ kind: 'payEnergy', amount: 3 }],
-      timing: 'any',
-      ability: {
-        kind: 'activated',
-        targets: [{ kind: 'creature' }],
-        effects: [{ op: 'setMustBlockThisTurn', target: 0 }],
-        description: 'Pay three energy — target creature must block this turn if able',
-      },
-    },
-  ],
-};
-
 const COMBUSTIBLE_GEARHULK_DEF: Partial<CardDefinition> = {
   triggers: [
     {
@@ -847,14 +827,22 @@ export function registerLIVING_ENERGYOverrides(): void {
     'Look-at-top-six free-cast does not put the rest on the bottom in a random order, and skips that reordering when no spell is castable.',
   );
 
-  defineCard(
+  // The interpreter reads the enters trigger; only the forced-block ability is authored.
+  const aetherSeerBlock = targetSlots({ creature: { kind: 'creature' } });
+  extendCard(
     '4a00f56e-e558-4239-bc75-fb0af7639042',
     'Peema Aether-Seer',
-    [
-      'When this creature enters, you get an amount of {E} equal to the greatest power among creatures you control.',
-      'Pay {E}{E}{E}: Target creature blocks this turn if able.',
-    ],
-    PEEMA_AETHER_SEER_DEF,
+    ['Pay {E}{E}{E}: Target creature blocks this turn if able.'],
+    {
+      activatedAbilities: [
+        activated({
+          costs: [payEnergy(3)],
+          targets: aetherSeerBlock.targets,
+          effects: [{ op: 'setMustBlockThisTurn', target: aetherSeerBlock.slot.creature }],
+          description: 'Pay three energy: target creature blocks this turn if able.',
+        }),
+      ],
+    },
   );
 
   // Coverage PR02: the energy mana ability is appended to the parsed {T}: Add {C} instead of

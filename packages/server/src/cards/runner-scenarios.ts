@@ -623,6 +623,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'biorhythm.json',
+    file: scenarioFile(
+      'biorhythm.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/biorhythm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'birthing-pod.json',
     file: scenarioFile(
       'birthing-pod.json',
@@ -3442,6 +3452,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'nissa-leyline-tamer.json',
+    file: scenarioFile(
+      'nissa-leyline-tamer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/nissa-leyline-tamer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'niv-mizzet-visionary.json',
     file: scenarioFile(
       'niv-mizzet-visionary.json',
@@ -3771,6 +3794,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/poetic-ingenuity.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'polymorph.json',
+    file: scenarioFile(
+      'polymorph.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/polymorph.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4638,6 +4671,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'spell-swindle.json',
+    file: scenarioFile(
+      'spell-swindle.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/spell-swindle.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'spider-woman-stunning-savior.json',
     file: scenarioFile(
       'spider-woman-stunning-savior.json',
@@ -5074,6 +5117,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'the-gold-saucer.json',
+    file: scenarioFile(
+      'the-gold-saucer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/the-gold-saucer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'the-ozolith.json',
     file: scenarioFile(
       'the-ozolith.json',
@@ -5386,6 +5442,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'turn-to-frog.json',
+    file: scenarioFile(
+      'turn-to-frog.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/turn-to-frog.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'tuya-bearclaw.json',
     file: scenarioFile(
       'tuya-bearclaw.json',
@@ -5473,6 +5539,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'vapor-snag.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/vapor-snag.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'vendetta.json',
+    file: scenarioFile(
+      'vendetta.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/vendetta.json', import.meta.url),
         'utf8',
       ),
     ),

@@ -7,32 +7,6 @@ import { EXILE_SELF_FROM_GRAVEYARD, mana, targetSlots, triggered } from '../temp
 import { defineCard, unsupportedCard } from './index';
 import { allOf, anyOf, not, ofSubtype, ofType, SELF, withKeyword, YOURS } from '../selector';
 
-const HOARD_SMELTER_DRAGON_DEF = {
-  activatedAbilities: [
-    {
-      costs: [mana('{3}{R}')],
-      timing: 'any' as const,
-      ability: {
-        kind: 'activated' as const,
-        targets: [{ kind: 'artifact' as const }],
-        // Pump BEFORE destroy: the mana-value read has to happen while the artifact is still
-        // on the battlefield, or `manaValueOfTarget` has nothing left to look up.
-        effects: [
-          {
-            op: 'pumpUntilEot' as const,
-            target: 'source' as const,
-            power: { kind: 'manaValueOfTarget' as const, target: 0 },
-            toughness: 0,
-          },
-          { op: 'destroy' as const, target: 0 },
-        ],
-        description:
-          "Destroy target artifact; ~ gets +X/+0 until end of turn, X is that artifact's mana value",
-      },
-    },
-  ],
-};
-
 const LOAMING_SHAMAN_DEF = {
   triggers: [
     {
@@ -484,15 +458,6 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
         },
       ],
     },
-  );
-
-  defineCard(
-    'cf9db2be-3c95-45a2-ab85-694e3bd3bf1d',
-    'Hoard-Smelter Dragon',
-    [
-      "{3}{R}: Destroy target artifact. ~ gets +X/+0 until end of turn, where X is that artifact's mana value.",
-    ],
-    HOARD_SMELTER_DRAGON_DEF,
   );
 
   defineCard(

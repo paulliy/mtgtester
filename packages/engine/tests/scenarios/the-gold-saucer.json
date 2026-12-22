@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "The Gold Saucer",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-gold-saucer-win-the-flip",
+      "title": "The Gold Saucer: winning the flip makes a Treasure",
+      "clauses": [2],
+      "instructions": [
+        "Pay {2} and tap The Gold Saucer to flip a coin. This game's flip is a win."
+      ],
+      "expectedOutcome": "P1 has one Treasure token.",
+      "seed": "gold-saucer-1",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Gold Saucer", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^The Gold Saucer: \\{2\\}/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-gold-saucer-lose-the-flip",
+      "title": "The Gold Saucer: losing the flip makes nothing",
+      "clauses": [2],
+      "instructions": [
+        "Pay {2} and tap The Gold Saucer to flip a coin. This game's flip is a loss."
+      ],
+      "expectedOutcome": "P1 has no Treasure token, and The Gold Saucer is tapped.",
+      "seed": "gold-saucer-2",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Gold Saucer", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^The Gold Saucer: \\{2\\}/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Treasure"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "The Gold Saucer",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

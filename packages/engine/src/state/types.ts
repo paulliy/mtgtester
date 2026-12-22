@@ -809,6 +809,7 @@ export interface UntilEotEffect extends ContinuousEffect {
     | 'grantProtection'
     | 'denyKeywords'
     | 'loseKeywords'
+    | 'rewrite'
     | 'grantAbility'
     | 'cantBeBlocked'
     | 'becomeCreature'
@@ -828,6 +829,14 @@ export interface UntilEotEffect extends ContinuousEffect {
   deniedKeywords?: KeywordAbility[];
   /** Keywords the affected permanents lose until end of turn (`loseKeywords`, Shadowspear). */
   lostKeywords?: KeywordAbility[];
+  /** `rewrite`: "loses all abilities and becomes a blue Frog with base P/T 1/1" (Turn to Frog). */
+  rewrite?: {
+    loseAbilities?: true;
+    creatureTypes?: string[];
+    colors?: Color[];
+    power?: number;
+    toughness?: number;
+  };
   ability?: Ability;
   /** `grantActivatedAbility` / `grantManaAbility`: "This Saga gains '{T}: Add {C}.'" */
   activatedAbility?: ActivatedAbility;

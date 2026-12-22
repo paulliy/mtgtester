@@ -5605,78 +5605,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '76cb1912-3791-44b8-b594-b92dab21bafc',
-    name: 'Tannuk, Memorial Ensign',
-    handledLines: [
-      'Whenever a land you control enters, ~ deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Land',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'byResolutionCountThisTurn',
-              key: 'Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.',
-              cases: [
-                {
-                  n: 2,
-                  effects: [
-                    {
-                      op: 'eachOpponentDamage',
-                      amount: 1,
-                    },
-                    {
-                      op: 'draw',
-                      count: {
-                        kind: 'const',
-                        n: 1,
-                      },
-                    },
-                  ],
-                },
-              ],
-              otherwise: [
-                {
-                  op: 'eachOpponentDamage',
-                  amount: 1,
-                },
-              ],
-            },
-          ],
-          description:
-            'Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '176d705140c0c9b8b2fcc1e0807b2ed7ec9a505102e02daa1ff0cbc19e3af193',
-    behaviorSha256: '10b45801b583aafd9be6e38cf8d617e81ebce7e83b755b73420fcd85ff0c514c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '2fdc0d17-b683-4263-949e-4f74ec76badf',
     name: 'Temur Battle Rage',
     handledLines: [
@@ -14584,51 +14512,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '85b8902f-2515-4ded-b28a-a83334f089f1',
-    name: 'Boompile',
-    handledLines: ['{T}: Flip a coin. If you win the flip, destroy all nonland permanents.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'flipCoin',
-                onWin: [
-                  {
-                    op: 'destroyEach',
-                    selector: {
-                      kind: 'not',
-                      of: {
-                        kind: 'type',
-                        value: 'Land',
-                      },
-                    },
-                  },
-                ],
-                onLose: [],
-              },
-            ],
-            description: '{T}: Flip a coin. If you win the flip, destroy all nonland permanents.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '1c5907970d2808dc0390db099c2b876467022fce472f91f814af3e63fa30adac',
-    behaviorSha256: 'f42b24ab2970109ff716230efd669524e0771521f5c093a3d0acdcd393bfa28d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b13f97b3-56ae-4131-a93b-b162c8ff7cca',
     name: 'Caltrops',
     handledLines: ['Whenever a creature attacks, this artifact deals 1 damage to it.'],
@@ -16914,95 +16797,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c5173332-68ad-456e-ad85-dd7475464d94',
-    name: 'South Pole Voyager',
-    handledLines: [
-      'Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Ally',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'byResolutionCountThisTurn',
-              key: 'Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.',
-              cases: [
-                {
-                  n: 2,
-                  effects: [
-                    {
-                      op: 'gainLife',
-                      amount: {
-                        kind: 'const',
-                        n: 1,
-                      },
-                    },
-                    {
-                      op: 'draw',
-                      count: {
-                        kind: 'const',
-                        n: 1,
-                      },
-                    },
-                  ],
-                },
-              ],
-              otherwise: [
-                {
-                  op: 'gainLife',
-                  amount: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-              ],
-            },
-          ],
-          description:
-            'Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '9bf2a1f5b44bf82c7a2b058947c076c1f2168bd3e9b08c127c1b1762abf8846b',
-    behaviorSha256: '092fbf648cf6c37515a53bbece920bde752671842482a1ed2e687d925a6f494a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '00b50215-e832-417f-9c80-2bc3050b6ebb',
     name: 'Spider-Ham, Peter Porker',
     handledLines: [
@@ -17244,34 +17038,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '3117654d4f5351d4584657e8f611b4b5b6727b07233bba55feddc69e45891cc9',
     behaviorSha256: '0b184f7d85aaf24548dab80fcf9f34ff5612bcd3d3f3c2cd818d97fb888c0fd1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '59b2a90e-542f-4fb0-b290-ac79dc2892a4',
-    name: 'Stitch in Time',
-    handledLines: ['Flip a coin. If you win the flip, take an extra turn after this one.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'flipCoin',
-            onWin: [
-              {
-                op: 'takeExtraTurn',
-              },
-            ],
-            onLose: [],
-          },
-        ],
-        description: 'Flip a coin. If you win the flip, take an extra turn after this one.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '11c07c3dca9d54ca9ddf87c97b48b27ab5b31999f96ec1ca65fc997fb9665a1a',
-    behaviorSha256: '581e617a4180975c493bc143c7a2c803b98ca9374e74df670727dd1dfc4c3c3b',
     acceptedBy: 'main-thread',
   },
   {
@@ -34615,75 +34381,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7d61dd63-7c39-4d43-ba8e-a4e1b98c2192',
-    name: 'Goblin Archaeologist',
-    handledLines: [
-      '{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'artifact',
-              },
-            ],
-            effects: [
-              {
-                op: 'flipCoin',
-                onWin: [
-                  {
-                    op: 'destroy',
-                    target: 0,
-                  },
-                  {
-                    op: 'untapTarget',
-                    target: 'source',
-                  },
-                ],
-                onLose: [
-                  {
-                    op: 'sacrifice',
-                    target: 'source',
-                  },
-                ],
-              },
-            ],
-            description:
-              '{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '3c03f38add16968362a6ed401bfc3ba913088504225fdf59cad77ca7ec720696',
-    behaviorSha256: '62814de69913b1ec00e1284fd0020ff073e2f515853e2d04bba34d789d94783c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd1255776-b88b-4f05-9b71-ff89a2eba453',
     name: 'Goblin Assault',
     handledLines: ['Goblin creatures attack each combat if able.'],
@@ -45853,52 +45550,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '9714961d4a656fd14de2822369c4aab3262d4694539271f2fbaa315b41fba2d8',
     behaviorSha256: '7c1a9134e34998707c8469abafbf07816fbf16c62bcd580aa92e350a49ffdfaa',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '81674138-08d0-4126-9e6d-27f6e7dd2403',
-    name: 'Tavern Swindler',
-    handledLines: ['{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'payLife',
-              amount: 3,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'flipCoin',
-                onWin: [
-                  {
-                    op: 'gainLife',
-                    amount: {
-                      kind: 'const',
-                      n: 6,
-                    },
-                  },
-                ],
-                onLose: [],
-              },
-            ],
-            description: '{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'ca23418de0b835095c7fd000946b3c93d95988cbedcd7d45f4aa1663a84859b9',
-    behaviorSha256: '8293c9d2a506f5b475948db03267d44c1e80d34259fa0d3b79448e92f6154ecd',
     acceptedBy: 'main-thread',
   },
   {
