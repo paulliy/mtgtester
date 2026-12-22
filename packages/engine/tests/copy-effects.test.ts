@@ -41,6 +41,13 @@ const support = [
   card('Scenario Golem', 'Artifact Creature — Golem', '{3}', '', ['3', '3']),
   card('Scenario Crown', 'Legendary Artifact', '{1}', '{T}: You gain 2 life.'),
   card('Scenario Relic', 'Artifact', '{1}'),
+  card(
+    'Scenario Lurker',
+    'Creature — Horror',
+    '{1}{B}',
+    "Scenario Lurker's power and toughness are each equal to the number of lands you control.",
+    ['*', '*'],
+  ),
   card('Scenario Shrine', 'Enchantment', '{1}'),
   card('Scenario Altar', 'Enchantment', '{1}'),
   card('Scenario Banner', 'Enchantment', '{1}{R}', 'Creatures you control have haste.'),
@@ -204,6 +211,25 @@ describe('copy effects: play', () => {
           stats('Cephalid Facetaker', 1, 4),
           keywords('Cephalid Facetaker', [], ['flying']),
           { event: { type: 'becomeCopy', count: 1 } },
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('Cephalid Facetaker stays 1/4 as a copy of a creature whose ability defines its size', () => {
+    // CR 707.9d: with the size given, the characteristic-defining ability isn't copied.
+    expect(
+      play('Cephalid Facetaker', {
+        seats: {
+          P1: { battlefield: ['Cephalid Facetaker'] },
+          P2: { battlefield: ['Scenario Lurker', 'Island'] },
+        },
+        continue: { throughCombat: true, toPostcombatMain: true },
+        script: [p1('Yes'), p1('Declare attackers', ['P2'])],
+        expect: [
+          life('P2', 39),
+          stats('Scenario Lurker', 1, 4, 'P1'),
+          stats('Scenario Lurker', 1, 1, 'P2'),
         ],
       }),
     ).toEqual([]);
