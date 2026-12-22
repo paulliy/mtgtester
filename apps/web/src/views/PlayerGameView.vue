@@ -1378,6 +1378,13 @@ function chooseAction(action: LegalAction): void {
   }
 }
 
+/** The one action of a trigger that only needs its targets: it stays open until they are chosen. */
+const committedTargeting = computed<LegalAction | null>(() => {
+  const req = request.value;
+  if (req?.decisionType !== 'chooseTargets' || req.legalActions.length !== 1) return null;
+  return req.legalActions[0] ?? null;
+});
+
 /**
  * A `chooseTargets` request is a triggered ability already committed to the stack — there is
  * nothing to decide except which targets, so making the player click the source permanent
@@ -1391,11 +1398,8 @@ watch(
     focusedSourceId.value = null;
     chosenTargets.value = {};
     pendingPass.value = null;
-    const req = request.value;
-    if (req?.decisionType === 'chooseTargets' && req.legalActions.length === 1) {
-      const [only] = req.legalActions;
-      if (only !== undefined) chooseAction(only);
-    }
+    const only = committedTargeting.value;
+    if (only !== null) chooseAction(only);
   },
   // A trigger's targets may be the first thing asked, already pending when the board mounts.
   { immediate: true },
@@ -1539,6 +1543,8 @@ function selectSource(id: ObjectId, ownerSeat?: string): void {
     return;
   }
   if (chooseTarget(id)) return;
+  // A click on anything else must not close a trigger's targeting: nothing would reopen it.
+  if (selectedAction.value !== null && committedTargeting.value !== null) return;
   const nextSource = focusedSourceId.value === id ? null : id;
   focusedSourceId.value = nextSource;
   selectedActionId.value = null;
@@ -1578,7 +1584,8 @@ function confirm(): void {
 }
 
 function cancel(): void {
-  selectedActionId.value = null;
+  // A trigger is already on its way to the stack, so only its chosen targets can be taken back.
+  if (committedTargeting.value === null) selectedActionId.value = null;
   chosenTargets.value = {};
 }
 
@@ -2848,7 +2855,14 @@ function abandon(): void {
                     >
                       {{ selectedAction.type === 'playLand' ? 'Play land' : 'Confirm' }}
                     </button>
-                    <button type="button" class="link" @click="cancel">Cancel</button>
+                    <button
+                      v-if="committedTargeting === null || selectedTargetCount > 0"
+                      type="button"
+                      class="link"
+                      @click="cancel"
+                    >
+                      {{ committedTargeting === null ? 'Cancel' : 'Clear targets' }}
+                    </button>
                   </div>
                 </template>
                 <template v-else-if="combatPlan.mode === 'composing'">
