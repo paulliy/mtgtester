@@ -167,11 +167,9 @@ export function registerW2RemainingOverrides(): void {
     'fe83087d-c6c1-40be-9295-baaa1c6b2db1',
     'Mondrak, Glory Dominus',
     [
-      'If one or more tokens would be created under your control, twice that many of those tokens are created instead.',
       '{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on ~.',
     ],
     {
-      ruleStatics: [{ kind: 'tokenCountMultiplier', multiplier: 2 }],
       activatedAbilities: [
         {
           costs: [

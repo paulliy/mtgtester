@@ -181,16 +181,6 @@ const ARCHITECT_OF_THE_UNTAMED_DEF: Partial<CardDefinition> = {
   ],
 };
 
-const BLASPHEMOUS_ACT_DEF: Partial<CardDefinition> = {
-  ruleStatics: [
-    {
-      kind: 'costReduction',
-      amount: { kind: 'countPermanents', selector: ofType('Creature'), scope: 'all' },
-      selfOnly: true,
-    },
-  ],
-};
-
 // Decoction Module's activated ability is no longer overridden: "return target creature you
 // control to its owner's hand" parses generically now that the return-to-hand sentence reads its
 // target noun through `parseTargetClause` (which handles the "you control" suffix) instead of a
@@ -998,13 +988,6 @@ export function registerLIVING_ENERGYOverrides(): void {
     'ea86abfa-6cab-4ef0-8463-34136fc25b59',
     'Duplicant',
     'Optional exile is a required target.',
-  );
-
-  defineCard(
-    '7a2484a9-04fd-41a0-8224-610c1c07ed10',
-    'Blasphemous Act',
-    ['This spell costs {1} less to cast for each creature on the battlefield.'],
-    BLASPHEMOUS_ACT_DEF,
   );
 
   defineCard(

@@ -182,6 +182,13 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   return countPermanents(selector, 'you', '>=', 1);
 }
 
+/** The land types of the Urza's lands (CR 205.3i), in their printed casing. */
+const URZAS_TYPES: Record<string, string> = {
+  mine: 'Mine',
+  'power-plant': 'Power-Plant',
+  tower: 'Tower',
+};
+
 /**
  * The condition of an "Activate only if …" restriction (CR 602.5b), lowercased with no trailing
  * period. Returns null for any phrasing it does not know, so the ability stays unmodeled rather
@@ -231,7 +238,7 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
       const urzas = noun.match(/^urza's (mine|power-plant|tower)$/);
       return urzas === null
         ? parseSubject(noun, card)
-        : allOf(ofSubtype("Urza's"), ofSubtype(titleCase(urzas[1] as string)));
+        : allOf(ofSubtype("Urza's"), ofSubtype(URZAS_TYPES[urzas[1] as string] as string));
     });
     if (parts.some((part) => part === null)) return null;
     return {

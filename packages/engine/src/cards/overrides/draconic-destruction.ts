@@ -271,26 +271,6 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
   // identical authored definition was deleted (overrides/index.ts rule 5).
 
   defineCard(
-    '086b2564-9114-4ba2-94fd-b490f98f38a7',
-    'Chain Reaction',
-    ['~ deals X damage to each creature, where X is the number of creatures on the battlefield.'],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'damageEach',
-            selector: ofType('Creature'),
-            amount: { kind: 'countPermanents', selector: ofType('Creature'), scope: 'all' },
-          },
-        ],
-        description: 'Deal damage to each creature equal to creatures on the battlefield',
-      },
-    },
-  );
-
-  defineCard(
     'abcf5e77-88fc-4b76-a1e8-907a5b27d612',
     'Clan Defiance',
     [
