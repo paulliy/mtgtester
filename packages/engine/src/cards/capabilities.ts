@@ -5,6 +5,7 @@ import type {
   AlternativeCast,
   MdfcLandFace,
   ActivatedAbility,
+  CharacteristicChange,
   ManaRestriction,
   ManaSpendTrigger,
   ManaAbilitySpec,
@@ -197,6 +198,15 @@ const shapes = {
     slotGroup: leaf,
   } satisfies Fields<Objects<TargetSpec>>,
   Effect: {
+    changes: {
+      array: {
+        object: {
+          op: { node: 'ContinuousOp' },
+          live: leaf,
+          condition: { node: 'Condition' },
+        } satisfies Fields<Objects<CharacteristicChange>>,
+      },
+    },
     damageIfGraveyardSpellsAtLeast: leaf,
     exileInstead: leaf,
     round: leaf,
@@ -1464,6 +1474,7 @@ const families = {
       playExiledCardFree: true,
       fightUpToOneChosen: true,
       becomeCreatureUntilEot: true,
+      changeCharacteristics: true,
       discardHand: true,
       eachPlayerDiscardHandThenDraw: true,
       shuffleChosenGraveyardCardsIntoLibrary: true,

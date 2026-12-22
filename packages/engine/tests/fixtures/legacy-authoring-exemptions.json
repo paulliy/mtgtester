@@ -118,7 +118,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "c5bd522b511eef789d885360445fe78850096137448dad9055d8b7381c73ac44",
+      "sha256": "c834b3bedbbfe9741f07df1d8341a6c36d1805ef8edc1013d48a8340ae507d93",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {

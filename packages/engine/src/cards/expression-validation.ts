@@ -849,6 +849,7 @@ const effectExpressions = {
   playExiledCardFree: {},
   fightUpToOneChosen: {},
   becomeCreatureUntilEot: {},
+  changeCharacteristics: { selector: optional(selector) },
   discardHand: {},
   eachPlayerDiscardHandThenDraw: { count: optional(numberValue) },
   putAnyFromHandOnBottomThenDraw: { extra: nonnegativeInteger },

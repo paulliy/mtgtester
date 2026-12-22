@@ -26,6 +26,8 @@ import type { ManaRestriction, SearchDestination } from '../ability';
 import { IMPLEMENTED_KEYWORDS, SELF_SUBJECT } from '../ability';
 import type {
   Ability,
+  ActivatedAbility,
+  CharacteristicChange,
   Effect,
   EffectRef,
   KeywordAbility,
@@ -103,6 +105,7 @@ import {
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { parseDamageSentence } from './damage';
 import { parseCopyExceptions } from './copy';
+import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
 /**
@@ -137,13 +140,16 @@ const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
   'putCounters',
   'pumpUntilEot',
   'grantKeywordUntilEot',
+  'changeCharacteristics',
 ]);
 
 /** Whether every effect so far that names `target` left that permanent on the battlefield. */
 export function targetStaysOnBattlefield(effects: readonly Effect[], target: number): boolean {
   return effects.every(
     (effect) =>
-      !('target' in effect) || effect.target !== target || TARGET_STAYS_OPS.has(effect.op),
+      // An "up to N" slot's objects are read through `targetSlot`, never as one target.
+      !('targetSlot' in effect && effect.targetSlot === target) &&
+      (!('target' in effect) || effect.target !== target || TARGET_STAYS_OPS.has(effect.op)),
   );
 }
 
@@ -2123,6 +2129,8 @@ function parseEffectSentenceUntraced(
     reflexiveThen?: Ability;
     /** This spell or activated ability announces X, so "X target …" has a number (CR 601.2b). */
     announcesX?: true;
+    /** Reads an activated ability an object gains in quotes (the activated grammar is above us). */
+    quotedActivated?: (text: string) => ActivatedAbility | null;
   } = {},
 ): Effect[] | null {
   const s = sentence
@@ -6269,6 +6277,7 @@ export function parseEffectSentence(
     parsePlayerVerbSentence(lower, args[1], args[2], args[3] ?? {}) ??
     parseDamageSentence(lower, args[1], args[2], args[3] ?? {}) ??
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
+    parseCharacteristicSentence(...args) ??
     parseAmountForm(...args);
   if (result === null) noteSlotFailure('effect', args[0]);
   return result;
@@ -6585,6 +6594,119 @@ function parseAmountForm(
     return parsed === null ? null : scaleByCount(parsed, per);
   }
   return null;
+}
+
+/**
+ * "This land becomes a 2/2 creature with all creature types until end of turn that's still a land"
+ * (Mutavault), "creatures you control have base power and toughness X/X until end of turn"
+ * (Biomass Mutation), "target creature loses all abilities until end of turn": what the subject
+ * becomes is read by `parseCharacteristicPredicates`; this reads the subject and the duration.
+ */
+function parseCharacteristicSentence(
+  ...args: Parameters<typeof parseEffectSentenceUntraced>
+): ReturnType<typeof parseEffectSentenceUntraced> {
+  const [sentence, alloc, card, opts = {}] = args;
+  let s = sentence.toLowerCase().replace(/’/g, "'").replace(/\.$/, '');
+  let duration: 'untilYourNextTurn' | 'permanent' | undefined = 'permanent';
+  const fronted = s.match(/^until (end of turn|your next turn), (.+)$/);
+  if (fronted !== null) {
+    duration = fronted[1] === 'end of turn' ? undefined : 'untilYourNextTurn';
+    s = fronted[2] as string;
+  } else {
+    // The quoted ability's own "until end of turn" is not this effect's duration.
+    const outside = s.replace(/"[^"]*"/g, (quote) => '_'.repeat(quote.length));
+    const at = outside.indexOf(' until end of turn');
+    if (at >= 0) {
+      duration = undefined;
+      s = s.slice(0, at) + s.slice(at + ' until end of turn'.length);
+    }
+  }
+  const m = s.match(
+    /^(.+?) ((?:becomes?|loses? all abilities|(?:has|have) base power|gains? all creature types)\b.*)$/,
+  );
+  if (m === null) return null;
+  const changes = parseCharacteristicPredicates(m[2] as string, {
+    xAllowed: knowsX(card, opts),
+    quoted: (text) => parseGainedAbility(text, card, opts),
+  });
+  if (changes === null) return null;
+  const lasting = duration === undefined ? {} : { duration };
+  const subject = m[1] as string;
+  const on = (target: EffectRef): Effect[] => [
+    { op: 'changeCharacteristics', target, changes, ...lasting },
+  ];
+  if (/^(?:~|this (?:land|artifact|creature|enchantment|vehicle|permanent))$/.test(subject))
+    return card.types.includes('Instant') || card.types.includes('Sorcery') ? null : on('source');
+  if (subject === 'it' || subject === 'that creature') {
+    if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
+    return on(opts.lastTarget);
+  }
+  const target = subject.match(/^(another )?target (.+)$/);
+  if (target !== null) {
+    const clause = parseTargetClause(`${target[1] ?? ''}${target[2] as string}`);
+    if (
+      clause === null ||
+      clause.kind === 'player' ||
+      clause.kind === 'spell' ||
+      clause.kind === 'cardInGraveyard'
+    )
+      return null;
+    return on(alloc(clause.kind, clause.filter, clause.controller));
+  }
+  // "Creatures target player controls lose all abilities" (Sudden Spoiling), "each creature target
+  // opponent controls" (Curious Colossus): one player is the target, the creatures are not.
+  const theirs = subject.match(/^(?:each )?(creatures?) target (player|opponent) controls$/);
+  if (theirs !== null)
+    return [
+      {
+        op: 'changeCharacteristics',
+        selector: ofType('Creature'),
+        controlledBy: alloc('player', undefined, theirs[2] === 'opponent' ? 'opponent' : undefined),
+        changes,
+        ...lasting,
+      },
+    ];
+  const mass = subject.replace(/^(?:all|each) /, '');
+  const selector = parseMassSubject(subject, card) ?? parseMassSubject(mass, card);
+  if (selector === null) return null;
+  return [{ op: 'changeCharacteristics', selector, changes, ...lasting }];
+}
+
+/**
+ * An ability an object gains in quotes, as changes that stay live: a triggered or activated
+ * ability, "During your turn, this creature has first strike" (Restless Spire), or "This
+ * creature's power and toughness are each equal to …" (Svogthos), which is not a
+ * characteristic-defining ability once another effect grants it, so it applies in layer 7b
+ * (CR 604.3a, 613.4b).
+ */
+function parseGainedAbility(
+  text: string,
+  card: OracleCard,
+  opts: Parameters<typeof parseEffectSentenceUntraced>[3],
+): CharacteristicChange[] | null {
+  const during = text.match(/^during your turn, this creature has ([a-z ,]+)$/);
+  if (during !== null) {
+    const keywords = parseGrantedKeywordList(during[1] as string);
+    return keywords === null
+      ? null
+      : keywords.map((keyword) => ({
+          op: { layer: 6, addKeyword: keyword },
+          live: true,
+          condition: { kind: 'yourTurn' },
+        }));
+  }
+  const size = text.match(/^(?:~|this creature)'s power and toughness are each equal to (.+)$/);
+  if (size !== null) {
+    const value = parseDynamicCountValue(size[1] as string, card);
+    return value === null
+      ? null
+      : [{ op: { layer: 7, sublayer: 'b', power: value, toughness: value }, live: true }];
+  }
+  const activated = opts?.quotedActivated?.(text) ?? null;
+  if (activated !== null) return [{ op: { layer: 6, addActivatedAbility: activated } }];
+  const triggers = parseTriggerLine(text, card);
+  if (triggers === null || triggers.length === 0) return null;
+  return triggers.map((ability) => ({ op: { layer: 6, addTrigger: ability } }));
 }
 
 /**

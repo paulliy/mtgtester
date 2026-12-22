@@ -741,6 +741,41 @@ function addEffect(
       draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
       return null;
     }
+    case 'changeCharacteristics': {
+      // "This land becomes a 2/2 creature …": the base power and toughness it sets, and the
+      // keywords it adds, on the source or on one target creature.
+      const ref = e['target'];
+      const changes = e['changes'] as {
+        op: { layer: number; power?: Value; toughness?: Value; addKeyword?: string };
+        condition?: unknown;
+      }[];
+      if (changes.some((change) => change.condition !== undefined))
+        return 'a conditional change of characteristics';
+      const sets = changes.find((change) => change.op.power !== undefined)?.op;
+      const power = sets?.power === undefined ? null : constant(sets.power);
+      const toughness = sets?.toughness === undefined ? null : constant(sets.toughness);
+      if (power === null || toughness === null || toughness <= 0)
+        return 'a change without a constant power and toughness';
+      let name = sourceName;
+      let owner: Seat = 'P1';
+      if (ref !== 'source') {
+        const target = targetSlot(ref);
+        if (target?.spec.kind !== 'creature') return 'a change of a non-creature target';
+        const side = (target.spec as { controller?: string }).controller;
+        const placed = permanentFor('creature', side !== 'you');
+        if (placed === null || draft.support.has(placed))
+          return 'a change of a target another effect uses';
+        placeTarget(draft, target.slot, placed, 2);
+        name = placed;
+        owner = ownerOf(placed);
+      }
+      draft.expect.push({ stats: { card: name, power, toughness, player: owner } });
+      const keywords = changes.flatMap(({ op }) => op.addKeyword ?? []);
+      if (keywords.length > 0)
+        draft.expect.push({ keywords: { card: name, has: keywords, player: owner } });
+      draft.outcome.push(`${name} becomes ${power}/${toughness}`);
+      return null;
+    }
     case 'doubleCountersTarget': {
       // Doubles what an earlier effect of the same ability put on the same target (Growth Curve).
       const target = targetSlot(e['target']);

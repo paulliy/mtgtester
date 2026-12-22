@@ -266,12 +266,6 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
     },
   );
 
-  unsupportedCard(
-    'eb287c04-97f5-4e47-beb1-66cc7d15e748',
-    'Atarka Monument',
-    'The animation does not make it red and green.',
-  );
-
   // Blossoming Defense: since coverage PR03 the interpreter reads "target creature you control
   // gets +2/+2 and gains hexproof until end of turn" as this same single-slot pump, so the
   // identical authored definition was deleted (overrides/index.ts rule 5).

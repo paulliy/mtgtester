@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2193 | 11.68% |
-| effect | 1892 | 8.46% |
-| subject | 973 | 4.57% |
-| trigger event | 270 | 1.12% |
+| line | 2200 | 11.71% |
+| effect | 1785 | 7.86% |
+| subject | 1097 | 5.24% |
+| trigger event | 254 | 1.04% |
 | cost | 184 | 0.76% |
-| target | 146 | 0.63% |
+| target | 145 | 0.62% |
 | amount | 113 | 0.42% |
-| condition | 111 | 0.47% |
+| condition | 104 | 0.45% |
 | card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2193)
+## line (2200)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,14 +37,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## effect (1892)
+## effect (1785)
 
-- 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
+- 42 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
 - 10 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
-- 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Dragonhawk, Fate's Tempest)
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
-- 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
+- 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
+- 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `earthbend n` (Haru, Hidden Talent, Earthbending Lesson, The Boulder, Ready to Rumble)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 
-## subject (973)
+## subject (1097)
 
 - 26 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -67,13 +67,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
 - 6 × `target creature` (Fists of Flame, Basilisk Gate, Timberwatch Elf)
+- 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
 - 6 × `it` (Idolized, Justiciar's Portal, Angelic Exaltation)
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `of those creatures` (Sphere of Safety, Baird, Steward of Argive, Monstrosity of the Lake)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
-- 5 × `opponents you have` (Chittering Witch, Ethereal Investigator, Silverwing Squadron)
 
-## trigger event (270)
+## trigger event (254)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 - 1 × `{m}, sacrifice n treasures` (Grim Hireling)
 
-## target (146)
+## target (145)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 5 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
@@ -122,10 +122,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature card in your graveyard` (Feldon of the Third Path, Cursecloth Wrappings)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `creature for as long as you control this creature` (Roil Elemental, Mind Flayer)
-- 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 2 × `opponent or planeswalker` (Burning Sun's Avatar, Mogg Maniac)
 
 ## amount (113)
 
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 
-## condition (111)
+## condition (104)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)

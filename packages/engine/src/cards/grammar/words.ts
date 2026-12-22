@@ -59,6 +59,13 @@ export const ORDINALS_FROM_TOP: Record<string, number> = {
 export const FIVE_COLORS: readonly Color[] = ['W', 'U', 'B', 'R', 'G'];
 
 /** Color adjectives a subject can carry ("Black creatures get +1/+1" — Bad Moon). */
+/**
+ * "… until end of turn[, where X is …]. It's still a land.": the last sentence is folded into the
+ * one it qualifies, ahead of what defines X, so the whole change reads as one sentence.
+ */
+export const STILL_A_LAND_RE =
+  /(, where X is [^."\n]+)?(?:\.|(?<=\.")) (?:It's still a land|They're still lands)(?=\.|$)/gm;
+
 export const COLOR_WORDS: Record<string, Color> = {
   white: 'W',
   blue: 'U',

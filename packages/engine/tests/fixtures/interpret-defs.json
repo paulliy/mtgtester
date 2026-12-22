@@ -3010,7 +3010,7 @@
         }
       },
       {
-        "description": "Dragon ETB: counter, becomes a flying Dragon until end of turn",
+        "description": "Whenever a Dragon you control enters, put a +1/+1 counter on ~. Until end of turn, ~ becomes a Dragon in addition to its other types and gains flying.",
         "effects": [
           {
             "count": 1,
@@ -3021,19 +3021,28 @@
             }
           },
           {
-            "op": "addSubtypesUntilEot",
-            "subtypes": [
-              "Dragon"
+            "changes": [
+              {
+                "op": {
+                  "addSubtypes": [
+                    "Dragon"
+                  ],
+                  "layer": 4
+                }
+              },
+              {
+                "op": {
+                  "addKeyword": "flying",
+                  "layer": 6
+                }
+              }
             ],
-            "target": "source"
-          },
-          {
-            "keyword": "flying",
-            "op": "grantKeywordUntilEot",
+            "op": "changeCharacteristics",
             "target": "source"
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -3042,12 +3051,12 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "subtype",
-                  "value": "Dragon"
-                },
-                {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "subtype",
+                  "value": "Dragon"
                 }
               ]
             }

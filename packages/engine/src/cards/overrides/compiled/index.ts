@@ -345,67 +345,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a4280cea-386b-450d-a7e9-29c7aa58ce5a',
-    name: 'Amphibian Downpour',
-    handledLines: [
-      'Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 4,
-            setTypes: ['Creature'],
-            setSubtypes: ['Frog'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 5,
-            setColors: ['U'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 1,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: 'e84d12d580337fdc1621f667b2e623dd73496ffd3617cf5e3af428741ca54029',
-    behaviorSha256: '66a64b5adcf007473370bdfea64631dbcc524e45bd9c93768f0dff58304b7b1f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '9396546c-d067-4ce3-9c3d-b62cca970b4f',
     name: 'Asceticism',
     handledLines: ['{1}{G}: Regenerate target creature.'],
@@ -7846,82 +7785,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8d38194e-b607-4ff4-9c19-0e8636d463bf',
-    name: 'Raging Ravine',
-    handledLines: [
-      '{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with "Whenever this creature attacks, put a +1/+1 counter on it." It\'s still a land.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 3,
-                toughness: 3,
-                keywords: [],
-                colors: ['R', 'G'],
-              },
-              {
-                op: 'grantAbilityUntilEot',
-                target: 'source',
-                ability: {
-                  kind: 'triggered',
-                  trigger: {
-                    when: 'attacks',
-                    subject: {
-                      kind: 'self',
-                    },
-                  },
-                  optional: false,
-                  targets: [],
-                  effects: [
-                    {
-                      op: 'putCounters',
-                      target: 'source',
-                      counter: '+1/+1',
-                      count: 1,
-                    },
-                  ],
-                  description: 'Whenever this creature attacks, put a +1/+1 counter on it.',
-                },
-              },
-            ],
-            description:
-              '{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with "Whenever this creature attacks, put a +1/+1 counter on it." It\'s still a land.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '9c1ab6f523f6ff37017aa4c500c74df5f9167ce1da5d03f48ed8d5b1f6c12ac7',
-    behaviorSha256: '4bbe5233674ee7130ddb6ebd0879cc3876f444c7afdc2bd9be00fff9b74ad6b0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a69a24d0-ca58-4a44-8af1-a3bd1608d2f9',
     name: 'Raise the Past',
     handledLines: [
@@ -9499,67 +9362,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c37eae65-1afe-4242-b677-24dd40e6f401',
-    name: 'Eaten by Piranhas',
-    handledLines: [
-      'Enchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 4,
-            setTypes: ['Creature'],
-            setSubtypes: ['Skeleton'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 5,
-            setColors: ['B'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 1,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '373d54368d6595ec5ecf228f8239b0a090835e109fb31a622553de3680e6cb57',
-    behaviorSha256: '44cb753938e893eceee6b6ddb19be6801784609daf9930d854f8b03cfd0b3ada',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'cce3dcc3-57bb-4b95-8b70-337c67bb3c4e',
     name: 'Extinguisher Battleship',
     handledLines: [
@@ -10110,51 +9912,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'dc9fe1d43c4adc17d3eea75f59aaddebc88328ddfaa3f5539d713277a405c116',
     behaviorSha256: 'c09191fd43510773d5a6386eb090f810221f733c4b806dd165c264519036f9e4',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '08377424-619e-48ae-bc3c-fb199cd77cf9',
-    name: 'Llanowar Loamspeaker',
-    handledLines: [
-      "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'land',
-                controller: 'you',
-              },
-            ],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 0,
-                subtypes: ['Elemental'],
-                power: 3,
-                toughness: 3,
-                keywords: ['haste'],
-              },
-            ],
-            description:
-              "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '51e0e4ebc1a679b47f34cd7348770c8e127b26d3cccc0aabe8283ae07f0025ab',
-    behaviorSha256: '18dc8e53a8f32979e89c1c294c598fd0d2b96f2d913f6bbf754783bf10ce71d6',
     acceptedBy: 'main-thread',
   },
   {
@@ -12020,67 +11777,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: 'e0d445db3f61d1408c0d856671d4f7d18faa70a629aca072f18e7aec9055db30',
     behaviorSha256: '73be8656adabdc37604654c038f3d0119392568b42728d3a93a8445aee5cc138',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '32249228-e300-4865-b977-5e1f285d02f2',
-    name: 'Frogify',
-    handledLines: [
-      'Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 4,
-            setTypes: ['Creature'],
-            setSubtypes: ['Frog'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 5,
-            setColors: ['U'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 1,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '2b140235306e1f1d62ffe57dc81da0090a13f6221122c3d3e7ba206d01f5519c',
-    behaviorSha256: 'addd1e18284c3ef180c92ce17417d42220c249d0638acdd4f1b1981dbfaa07af',
     acceptedBy: 'main-thread',
   },
   {
@@ -14395,58 +14091,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '876ac6f6-74de-4666-84c6-83d81f054723',
-    name: 'Celestial Colonnade',
-    handledLines: [
-      "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 1,
-                  U: 1,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 4,
-                toughness: 4,
-                keywords: ['flying', 'vigilance'],
-                colors: ['W', 'U'],
-              },
-            ],
-            description:
-              "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '7390d761ddd1540a9ce679be21c5a55925fb23fc12c8c232f5016ddebd487923',
-    behaviorSha256: 'c08c55688c58032891eb16e9e5239bb9401ab152dc13120d39e827b858a25402',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '283f743f-6e79-49de-b7ed-08e6ffb64cc6',
     name: "Clive's Hideaway",
     handledLines: [
@@ -15018,58 +14662,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '0c25f6b1-8fb3-4406-9605-0282d2dbbcec',
-    name: 'Faerie Conclave',
-    handledLines: [
-      "{1}{U}: ~ becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 1,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Faerie'],
-                power: 2,
-                toughness: 1,
-                keywords: ['flying'],
-                colors: ['U'],
-              },
-            ],
-            description:
-              "{1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'e8090c0a7b167d1dc18505edefe83bdd10025f1594b52e451aa05165d5dc2523',
-    behaviorSha256: '8223ee360939c89def5d1873e814aa22328070b5d1f9646ed31f3c33d6788efc',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '44b90948-e85a-4f69-a9e2-aba63775ba40',
     name: 'Filigree Vector',
     handledLines: [
@@ -15624,58 +15216,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c2878f4e-3044-4d60-8ec1-b325edfca397',
-    name: 'Lumbering Falls',
-    handledLines: [
-      "{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 1,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 3,
-                toughness: 3,
-                keywords: ['hexproof'],
-                colors: ['G', 'U'],
-              },
-            ],
-            description:
-              "{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'd4a355bc4aa7c45f8fa076d9ef4e0737c2ed6fd8619e17c78aedbdadd857b81f',
-    behaviorSha256: 'a386f6fca0864edaf075a34c283d67d38528bdd06a73ad9d19a7d81968050511',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '985f9dd7-e693-48ff-9dd6-a1a3cbaa236b',
     name: 'Magma Opus',
     handledLines: [
@@ -16203,110 +15743,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '66e7e2e73503dcb329c292003b390cbfd3986d1e8801471c94acabdddbcc023c',
     behaviorSha256: 'a71363cd1d31e3ef656481cd78164e40eaf25499d8d7c8716979f0a100ee3826',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b3c7b46f-c9ab-40ca-b50b-a4e0d0bd9be8',
-    name: 'Restless Bivouac',
-    handledLines: [
-      "{1}{R}{W}: ~ becomes a 2/2 red and white Ox creature until end of turn. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Ox'],
-                power: 2,
-                toughness: 2,
-                keywords: [],
-                colors: ['R', 'W'],
-              },
-            ],
-            description:
-              "{1}{R}{W}: This land becomes a 2/2 red and white Ox creature until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'b248172b3e88a0f7fd2d1f12acbb27439d59eb47332d81af2f8101884f383864',
-    behaviorSha256: 'a24a6a142526d54fa42ed1ee7c1bd2e836acb4768558796646fa1116fd95d251',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'c071257a-63e7-48d0-a677-0b396a09b624',
-    name: 'Restless Prairie',
-    handledLines: [
-      "{2}{G}{W}: ~ becomes a 3/3 green and white Llama creature until end of turn. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Llama'],
-                power: 3,
-                toughness: 3,
-                keywords: [],
-                colors: ['G', 'W'],
-              },
-            ],
-            description:
-              "{2}{G}{W}: This land becomes a 3/3 green and white Llama creature until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '6c1751eaa0b4b30ecf80a442e897880ae404bdb425616d68e6dd26ea47c995bb',
-    behaviorSha256: '93d4786d9c267a6bbc5212d04633a4f2158017a417dc354c7ca48357e1667bc9',
     acceptedBy: 'main-thread',
   },
   {
@@ -19906,58 +19342,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e7bb8160-0a4b-4e46-b196-7a19fb388d8e',
-    name: 'Needle Spires',
-    handledLines: [
-      "{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 2,
-                toughness: 1,
-                keywords: ['double strike'],
-                colors: ['R', 'W'],
-              },
-            ],
-            description:
-              "{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'c029a16a2739384954f2deb5b70822ff188b8680ee8b0fdd078885b7d33cf734',
-    behaviorSha256: '3993bb1259d14910ff5d5381400b8d24216d8a87e85e5cc1b376ddac238b9461',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f3f10173-fead-48a2-9726-a4e7efec3951',
     name: "Noble's Purse",
     handledLines: ['~ enters tapped and with three coin counters on it.'],
@@ -20331,58 +19715,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '445dfef5-358e-49b1-880c-b30fc45f0a9a',
-    name: 'Reprobation',
-    handledLines: [
-      'Enchanted creature loses all abilities and is a Coward creature with base power and toughness 0/1.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 4,
-            setTypes: ['Creature'],
-            setSubtypes: ['Coward'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 0,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '59d95c1f748a04a17e39dcf734fb0b51c8e498e9f8e32c4ced9a86174d40d304',
-    behaviorSha256: 'a0bb52f177595e31cabba7a4584a20c25c993c0058e51615277e565128183e05',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7eadffcb-1e15-44c1-b1db-78c71b8ec1ce',
     name: 'Rupture Spire',
     handledLines: ['When this land enters, sacrifice it unless you pay {1}.'],
@@ -20448,58 +19780,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: 'af9a496ed1f18d30c3d2c5b96cffd2c5af51222d86feff9e2d0b512e3c15d57e',
     behaviorSha256: '5ca1d436e9b32a6b5e1022842440313b033288e0ceee82de200031dbc9ce5fb0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4725abd4-06bc-464a-bc5b-c9e0f71ec079',
-    name: 'Shambling Vent',
-    handledLines: [
-      "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 2,
-                toughness: 3,
-                keywords: ['lifelink'],
-                colors: ['W', 'B'],
-              },
-            ],
-            description:
-              "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '490bb678f01d6eb65ee4e679b318b02b015c39f2ace7eaa8ed31179e8bb63c4c',
-    behaviorSha256: '8906ff59664441dbb2de2eba01cf32793a3917262b68baef4b03b48c6592654f',
     acceptedBy: 'main-thread',
   },
   {
@@ -20777,58 +20057,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '3b0bd73362b86a64cf37d4e87a36e0d434029aaea8356896a8f9c96761360f12',
     behaviorSha256: '848afd3b4983d0aa392102924b502b16f1fb8fb3d9a542fc00c91431d0bddd01',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b53f216d-1592-4eee-b204-502a805fbc8c',
-    name: 'Treetop Village',
-    handledLines: [
-      "{1}{G}: ~ becomes a 3/3 green Ape creature with trample until end of turn. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Ape'],
-                power: 3,
-                toughness: 3,
-                keywords: ['trample'],
-                colors: ['G'],
-              },
-            ],
-            description:
-              "{1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '3dc3e6c99bfdd038446a6f839491bbfcd82d1261986c1aa128e819b02364bded',
-    behaviorSha256: '921ffa80d486c5bccfb42a4c9694aa1876bb307742d5c5e96f63aa63a811e83b',
     acceptedBy: 'main-thread',
   },
   {
@@ -21905,58 +21133,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '2a024968033740539dbad1c41c2253a721c8d8d314456ce1ce5b2e6c9200e1cf',
     behaviorSha256: '323c65ebc642c9fc165d3c9933a36037acea173e0d7fbead18af573882093d78',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '7fff5224-c002-4a32-86fe-9a4b18d78b50',
-    name: 'Hissing Quagmire',
-    handledLines: [
-      "{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 2,
-                toughness: 2,
-                keywords: ['deathtouch'],
-                colors: ['B', 'G'],
-              },
-            ],
-            description:
-              "{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '4a5a994c94b9a0e94c7f02343836d31ee8ffc4f0bb69fc222fc7b6458a29ce91',
-    behaviorSha256: '7716a88d98971f8a6b3b57fae6436142a5bb7e8ddf0dc9e53cbd11fedee2ed75',
     acceptedBy: 'main-thread',
   },
   {
@@ -23635,69 +22811,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '4a71da5e8375d3823d55d778cecc54129e9be856bb2126b5bd10cb77df7363e4',
     behaviorSha256: '481fcb4aac93330124ba749652242e37b9b9f8aeb155bc4c6fa74325209da646',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8a1a5862-c027-4c15-99a7-1795d0da96da',
-    name: 'Tough Cookie',
-    handledLines: [
-      '{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'artifact',
-                controller: 'you',
-                filter: {
-                  kind: 'not',
-                  of: {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 0,
-                subtypes: [],
-                power: 4,
-                toughness: 4,
-                keywords: [],
-              },
-            ],
-            description:
-              '{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '61cd4ac574072200c0b7319928258a1d31716149db371da31f62bb1b1903691f',
-    behaviorSha256: '3fe0ddbae49073f424de03f7926a075eb2e8b5facd1a0fc2eba6884da108b83a',
     acceptedBy: 'main-thread',
   },
   {
@@ -25536,46 +24649,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a9be16d1-5e53-4b85-8921-c6fe9473f923',
-    name: "Kasmina's Transmutation",
-    handledLines: ['Enchanted creature loses all abilities and has base power and toughness 1/1.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 1,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '24d2f8991ffb963767355fc9f9df6b71ffe42d54039b53b10316b2add5bd391b',
-    behaviorSha256: 'e345946eb5ce8c6ac421e39dd602ebbc623db0600e571fcf9b5c822b17fe902a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c0cdc333-6c5a-401c-9810-220d2027f2fe',
     name: 'Kyoshi Island Plaza',
     handledLines: [
@@ -27006,58 +26079,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e900f211-dc8b-40f7-a217-1b1462b15c26',
-    name: 'Stirring Wildwood',
-    handledLines: [
-      "{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Elemental'],
-                power: 3,
-                toughness: 4,
-                keywords: ['reach'],
-                colors: ['G', 'W'],
-              },
-            ],
-            description:
-              "{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '1ae102fa396d4d0810e02cb0993d8db3b6db6cdc952b0224790272758f3e1829',
-    behaviorSha256: 'a343e3180bc8b4ea4ef3c4516379d0ad79987a05e49e4ce7411097eef0ef8e6f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd85ba214-fa05-44ca-a7f9-ab2c5dc07962',
     name: 'Teach by Example',
     handledLines: [
@@ -27370,46 +26391,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: 'cd673ae72473c0d5028144f8e6c2083ac53a07c0e0ac394bb439e70eac172428',
     behaviorSha256: 'b30ffd3f87240028dc66a1091b4a119f7016c7f8b51c040a709f8e771019355b',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '44074791-da32-498b-879f-22192b94a9b0',
-    name: 'Utter Insignificance',
-    handledLines: ['Enchanted creature loses all abilities and has base power and toughness 1/1.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 1,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'fc551e80e280ce1323c3970692f666eb101393109b40cded844eaa8ccfa2cd10',
-    behaviorSha256: '763378ea81dc3a69e965c1afe216d36368e530d13835f320e87c379695397e56',
     acceptedBy: 'main-thread',
   },
   {
@@ -28261,55 +27242,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: 'eab739a6b06719e9b0e8565e484b66faa1445c4b8a582c85f1e26710c9d50a71',
     behaviorSha256: '29c38ea8e1df927662b9615da9ee453448897ce096b408db0ffc4dcd7dc63df0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '829d2e11-192f-4093-99f8-e13767b321a2',
-    name: 'Guardian Idol',
-    handledLines: ['{2}: ~ becomes a 2/2 Golem artifact creature until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Golem'],
-                power: 2,
-                toughness: 2,
-                keywords: [],
-              },
-            ],
-            description:
-              '{2}: This artifact becomes a 2/2 Golem artifact creature until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '65b2a27c0256cada100e2618131298a2a56b92b908bc686efc78a9ba0c3c8918',
-    behaviorSha256: '6f619c15baf69612b64e7671ffcc655ae7dc8787e1fb49f97d95dd5cb62122e7',
     acceptedBy: 'main-thread',
   },
   {
@@ -30213,46 +29145,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: '7f50a4ce895f84c2af9c459b38835397f807c3da8ffb8089c985a53a340bfc1a',
     behaviorSha256: 'db1ac96a979b6ba0764e56c3ccd97933c2e5b7337f7e882d1e3a7a7ce5c30096',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '617eae63-b5f8-4014-8269-7c66f4388ac7',
-    name: 'Almost Perfect',
-    handledLines: ['Enchanted creature has base power and toughness 9/10 and has indestructible.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 9,
-            },
-            toughness: {
-              kind: 'const',
-              n: 10,
-            },
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'indestructible',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '86c52a11e5e3d3d16ed748a71c02f1bff9f13dcfdfe361eee82c39a43d2dc020',
-    behaviorSha256: '52db63c4fbcc0820b6de51670a7e3163780439fd17828301bcab4f4c1cc0f147',
     acceptedBy: 'main-thread',
   },
   {
@@ -34394,59 +33286,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8b21146d-3e92-46e7-b5d9-8240fba5088e',
-    name: 'Kamahl, Fist of Krosa',
-    handledLines: ["{G}: Target land becomes a 1/1 creature until end of turn. It's still a land."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'land',
-              },
-            ],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 0,
-                subtypes: [],
-                power: 1,
-                toughness: 1,
-                keywords: [],
-              },
-            ],
-            description:
-              "{G}: Target land becomes a 1/1 creature until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '8107f640fe96e5c94226f7791a59a8feed860ed3d61d1362e7d39fd8c114b678',
-    behaviorSha256: 'fb739f737835a40e6138f4ee21fb4d0e568aac398ff6df31eb258a2015e1c1a8',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '27ffa6e9-c161-4f53-8b41-7fae5f199f41',
     name: "Kataki, War's Wage",
     handledLines: [
@@ -34503,66 +33342,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '892e7efb552fc99bd54773dfee6b29776c92d29fb252997bc83d3fd70580b914',
     behaviorSha256: 'e52b8fffb3fb72377dabeb921e6c2ac54a2e4bfdd1459b208127b910344ba478',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '070d22cf-2eed-4d04-b932-4b8339ea9b7a',
-    name: 'Kudo, King Among Bears',
-    handledLines: [
-      'Other creatures have base power and toughness 2/2 and are Bears in addition to their other types.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'other',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-            ],
-          },
-          op: {
-            layer: 4,
-            addSubtypes: ['Bear'],
-          },
-        },
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'other',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-            ],
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 2,
-            },
-            toughness: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'e7672e3da794c5cb4bc6cbc22756692ffe1ffa909f196e422e1069c63261b258',
-    behaviorSha256: '70329d1f7179ce0054392fd96087e1f0386b9c99d62bdfa718bba6f06c25e862',
     acceptedBy: 'main-thread',
   },
   {
@@ -40109,58 +38888,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'cabf7953-0fac-4dbb-b3ae-05e85e02b3fc',
-    name: 'Forbidding Watchtower',
-    handledLines: [
-      "{1}{W}: ~ becomes a 1/5 white Soldier creature until end of turn. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Soldier'],
-                power: 1,
-                toughness: 5,
-                keywords: [],
-                colors: ['W'],
-              },
-            ],
-            description:
-              "{1}{W}: This land becomes a 1/5 white Soldier creature until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '8026070cbb932de47fe06862376bbddc8b6cbeba760cbb72e74179f7290c5d0e',
-    behaviorSha256: 'ca7768a35cd4b552449e66e82953e88c2ab01ae549725e464895c865b8cda675',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a4dc1fea-427c-424c-99c8-af2e6d3ad2a9',
     name: 'Foul-Tongue Shriek',
     handledLines: [
@@ -40475,48 +39202,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'd269bc3e546aa7c0f5306c67f7309bca6d5159a4b8fca7ab53569334fcb42a9f',
     behaviorSha256: '54ac4d26cb7306e1daa4ced04bb7f735a206bb95a0fc133f36350507fed79244',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ed7bdb3e-5c51-4547-9266-76a791e0b2b0',
-    name: 'Humility',
-    handledLines: ['All creatures lose all abilities and have base power and toughness 1/1.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'type',
-            value: 'Creature',
-          },
-          op: {
-            layer: 6,
-            loseAllAbilities: true,
-          },
-        },
-        {
-          affects: {
-            kind: 'type',
-            value: 'Creature',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'b',
-            power: {
-              kind: 'const',
-              n: 1,
-            },
-            toughness: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'a6adaca44af9b97c34bca592f767b42573160d2267f6b97c85b29fe05d3d55f7',
-    behaviorSha256: '111c1fd8e795d6ba746da672197a180af4e8c656f9ce3ff7e8ea5d067e7ca79d',
     acceptedBy: 'main-thread',
   },
   {
@@ -43588,58 +42273,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: 'd21fe59bb43e1ef62dacafd737e0111ad227e05ff2749d853da43dce3781091a',
     behaviorSha256: '370908789646560c05e3d6dc4ac7dab314f00c4526f521df8991fe5db4b5f3ce',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9cc02c16-8cf9-4ac7-9475-231c27121968',
-    name: 'Ghitu Encampment',
-    handledLines: [
-      "{1}{R}: ~ becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeCreatureUntilEot',
-                target: 'source',
-                subtypes: ['Warrior'],
-                power: 2,
-                toughness: 1,
-                keywords: ['first strike'],
-                colors: ['R'],
-              },
-            ],
-            description:
-              "{1}{R}: This land becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'ead00d33184ce7fb216be884133d3e1d8ee51219108f787669d53e2edb7af629',
-    behaviorSha256: '043fd9a43d38393fe5480a8c4c913230679645443e2758c3450c1a9515a8a250',
     acceptedBy: 'main-thread',
   },
   {
@@ -47513,73 +46146,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'ec439630-e18b-45f6-8034-2ecbea27772f',
-    name: 'Nin, the Pain Artist',
-    handledLines: [
-      "{X}{U}{R}, {T}: ~ deals X damage to target creature. That creature's controller draws X cards.",
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 1,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-                x: 1,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'dealDamage',
-                target: 0,
-                amount: {
-                  kind: 'xValue',
-                },
-              },
-              {
-                op: 'drawTarget',
-                target: {
-                  controllerOf: 0,
-                },
-                count: {
-                  kind: 'xValue',
-                },
-              },
-            ],
-            description:
-              "{X}{U}{R}, {T}: Nin deals X damage to target creature. That creature's controller draws X cards.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '2776a630d9c77d56e682da5e52f95dd2cc6c49b02196173522093d921226cb23',
-    behaviorSha256: 'e5eecf0b7f95b0f917740d2bb1889873e9dbc96af46677262c85308ec6275ca9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0bbceb51-1fb8-44d7-8afc-b4746d292262',
     name: 'Political Triumph',
     handledLines: [
@@ -48201,41 +46767,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'b4a8c8dee83f909fd2e02954af9f2acdb90ed6d4896d3dd6c82613e69a83f02f',
     behaviorSha256: '888827c73d505c3140e551278a643b9b8a8e7ee0cf7ce46e769479ae199894ff',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '17f8e8cb-cd1b-4d94-9efa-ce268e8e7096',
-    name: 'Water Wings',
-    handledLines: [
-      'Until end of turn, target creature you control has base power and toughness 4/4 and gains flying and hexproof.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'becomeCreatureUntilEot',
-            target: 0,
-            subtypes: [],
-            power: 4,
-            toughness: 4,
-            keywords: ['flying', 'hexproof'],
-          },
-        ],
-        description:
-          'Until end of turn, target creature you control has base power and toughness 4/4 and gains flying and hexproof.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '4cf3ef2b87cb00a45f358230ebaa8dfb49b27281bd4f875e2c71a14186507048',
-    behaviorSha256: 'fda89512bc6a7f71d1238e2e1b6e4de6b5c59ded380c5e9054abec9d340dc037',
     acceptedBy: 'main-thread',
   },
 ];

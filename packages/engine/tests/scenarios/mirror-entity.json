@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "card": "Mirror Entity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elder",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Other Elves you control get +1/+1."
+    },
+    {
+      "name": "Scenario Bird",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{U}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mirror-entity-changes-your-creatures",
+      "title": "Mirror Entity: creatures become X/X of every type",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Mirror Entity, then activate it with X=3 with Scenario Elder and Scenario Bear on the battlefield."
+      ],
+      "expectedOutcome": "Every creature is 3/3 and an Elf: Scenario Bear and Mirror Entity get +1/+1 from Scenario Elder.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear",
+            "Scenario Elder"
+          ],
+          "hand": ["Mirror Entity"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mirror Entity/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Mirror Entity: .*X=3/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Mirror Entity",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Elder",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "mirror-entity-misses-later-creatures",
+      "title": "Mirror Entity: a creature that enters later is unchanged",
+      "clauses": [2],
+      "instructions": ["Activate Mirror Entity with X=4, then cast Scenario Bird."],
+      "expectedOutcome": "Mirror Entity is 4/4; Scenario Bird wasn't there as the ability resolved and stays 1/1. P2's creature is unchanged too.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Island", "Mirror Entity"],
+          "hand": ["Scenario Bird"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Mirror Entity: .*X=4/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bird/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mirror Entity",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bird",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

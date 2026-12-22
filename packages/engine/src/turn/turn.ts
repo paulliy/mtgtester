@@ -72,6 +72,7 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
     s.attackLifeTaxes = s.attackLifeTaxes.filter((entry) => !ends(entry.expires));
   if (s.blockRestrictions !== undefined)
     s.blockRestrictions = s.blockRestrictions.filter((entry) => !ends(entry.expires));
+  s.effects = s.effects.filter((entry) => entry.expires === undefined || !ends(entry.expires));
   for (const perm of [...s.battlefield, ...(s.phasedOut ?? []).map((record) => record.permanent)]) {
     if (perm.goadedBy === undefined) continue;
     const remaining = perm.goadedBy.filter(
@@ -141,6 +142,15 @@ function untapStep(ctx: GameContext): void {
     ctx.state.attackRequirements = ctx.state.attackRequirements.filter(
       (entry) =>
         entry.expires.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
+  // "Until your next turn, all lands you control become 2/2 Elemental creatures" (Sylvan Awakening).
+  if (ctx.state.effects.some((entry) => entry.expires !== undefined))
+    ctx.state.effects = ctx.state.effects.filter(
+      (entry) =>
+        entry.expires?.kind !== 'untilNextTurn' ||
         entry.expires.playerId !== ap.id ||
         entry.expires.setTurn >= ctx.state.turnNumber,
     );

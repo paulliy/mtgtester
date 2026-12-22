@@ -20292,9 +20292,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
       }
     },
     {
@@ -33573,9 +33573,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
       }
     },
     {
