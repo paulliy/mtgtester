@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Stab Wound",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stab-wound-upkeep-loss",
+      "title": "Stab Wound: the enchanted creature's controller loses 2 life each upkeep",
+      "clauses": [2, 3],
+      "instructions": ["Cast Stab Wound on P2's Scenario Ogre, then continue to P2's upkeep."],
+      "expectedOutcome": "Scenario Ogre is 1/1 and P2 loses 2 life. P1 loses none.",
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Stab Wound"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stab Wound/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

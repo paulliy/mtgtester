@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Rat Out",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rat-out-shrinks-and-makes-a-rat",
+      "title": "Rat Out: give a creature -1/-1 and make a Rat",
+      "clauses": [1],
+      "instructions": ["Cast Rat Out on P2's Scenario Elf."],
+      "expectedOutcome": "Scenario Elf dies and P1 has a Rat token.",
+      "seats": {
+        "P1": {
+          "hand": ["Rat Out"],
+          "battlefield": ["Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Elf", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rat Out/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Elf"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Elf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Rat"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat-out-no-target",
+      "title": "Rat Out: choose no creature and still get the Rat",
+      "clauses": [1],
+      "instructions": ["Cast Rat Out without a target."],
+      "expectedOutcome": "P1 has a Rat token and P2's creatures are unchanged.",
+      "seats": {
+        "P1": {
+          "hand": ["Rat Out"],
+          "battlefield": ["Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Elf", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rat Out/"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Elf", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Rat"]
+          }
+        }
+      ]
+    }
+  ]
+}

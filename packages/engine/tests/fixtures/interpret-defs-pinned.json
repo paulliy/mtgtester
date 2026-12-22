@@ -29347,7 +29347,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "The entering creature explores",
+        "description": "Whenever a creature you control enters, it explores.",
         "effects": [
           {
             "op": "explore",
@@ -29355,6 +29355,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -29363,12 +29364,12 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }

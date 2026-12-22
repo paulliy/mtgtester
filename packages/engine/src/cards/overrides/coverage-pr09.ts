@@ -423,26 +423,6 @@ export function registerCoveragePr09Overrides(): void {
     'PR09 composes exact library, casting, and keyword instructions through the production engine.',
   );
   replaceCard(
-    '52714c3c-6821-44dd-88ba-813554df9914',
-    'Path of Discovery',
-    ['unrecognized rules text: "Whenever a creature you control enters, it explores."'],
-    {
-      triggers: [
-        triggered(
-          {
-            when: 'enters',
-            subject: { kind: 'permanent', selector: allOf(ofType('Creature'), YOURS) },
-          },
-          {
-            effects: [{ op: 'explore', target: 'triggerObject' }],
-            description: 'The entering creature explores',
-          },
-        ),
-      ],
-    },
-    'PR09 composes exact library, casting, and keyword instructions through the production engine.',
-  );
-  replaceCard(
     '10d482fd-e034-4187-b148-51fe15885360',
     "Sunbird's Invocation",
     [

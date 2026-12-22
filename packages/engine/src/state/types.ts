@@ -1081,6 +1081,8 @@ export interface EngineState extends GameState {
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
   createdTokenThisTurn: Record<PlayerId, boolean>;
+  /** Players who put a counter on a creature this turn (Lasting Tarfire). Reset at untap step. */
+  putCounterOnCreatureThisTurn?: PlayerId[];
   /** Number of creatures put into graveyards this turn. */
   creaturesDiedThisTurn: number;
   /**

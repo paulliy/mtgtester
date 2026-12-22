@@ -19,12 +19,13 @@ import { attackedPlaneswalker, spellDefinitionOf, canBeSacrificed, isModified } 
  * (CR 903.9a) handled by the SBA loop, not here.
  */
 
-import type { ObjectId, OracleId, PlayerId, Zone } from '@mtg/shared';
+import type { ManaCostString, ObjectId, OracleId, PlayerId, Zone } from '@mtg/shared';
 import { computeTargetOptions } from '../actions/legal';
 import { BESTOW_ENCHANT } from '../cards/spell-faces';
 import type {
   Ability,
   CopyExceptions,
+  ActivatedAbility,
   Effect,
   ObjectTriggerWhen,
   StackAbilitySnapshot,
@@ -55,7 +56,8 @@ import {
 } from '../effects/continuous';
 import { CREATURE_TYPES } from '../cards/creature-types';
 import { debug, emit } from '../log/log';
-import { manaCostTextOf } from '../mana/cost';
+import { manaCostTextOf, parseManaCost } from '../mana/cost';
+import type { ParsedManaCost } from '../mana/cost';
 import {
   cardZoneCandidate,
   counterReplacementsForCandidate,
@@ -965,8 +967,13 @@ export function removeShieldCounter(
  * Untap a permanent, honoring stun counters (CR 122.1d): "If a permanent with a stun counter on it
  * would become untapped, instead remove a stun counter from it." An untapped permanent can't become
  * untapped, so its stun counters stay. Returns true when the permanent actually untapped.
+ * `together` collects it for one simultaneous event its caller queues (`queueBecameUntapped`).
  */
-export function untapPermanent(ctx: GameContext, perm: EnginePermanent): boolean {
+export function untapPermanent(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  together?: EnginePermanent[],
+): boolean {
   if (!perm.tapped) return false;
   const stun = counterCount(perm.counters, 'stun');
   if (stun > 0) {
@@ -977,7 +984,36 @@ export function untapPermanent(ctx: GameContext, perm: EnginePermanent): boolean
     return false;
   }
   perm.tapped = false;
+  if (together === undefined) queueBecameUntapped(ctx, [perm]);
+  else together.push(perm);
   return true;
+}
+
+/** Whether a definition prints or grants a "becomes untapped" trigger, read once per definition. */
+const WATCHES_UNTAP = new WeakMap<CardDefinition, boolean>();
+
+/**
+ * Queue "becomes untapped" triggers (CR 603.2) for permanents that untapped at once. Everything
+ * untaps each turn, so the board scan runs only when something on the battlefield watches for it.
+ */
+export function queueBecameUntapped(ctx: GameContext, untapped: EnginePermanent[]): void {
+  if (untapped.length === 0) return;
+  const watched = ctx.state.battlefield.some((perm) => {
+    const def = ctx.defs.get(perm.oracleId);
+    if (def === undefined) return false;
+    let watches = WATCHES_UNTAP.get(def);
+    if (watches === undefined) {
+      watches = JSON.stringify(def).includes('"becomesUntapped"');
+      WATCHES_UNTAP.set(def, watches);
+    }
+    return watches;
+  });
+  if (!watched) return;
+  queueTriggersForEvent(
+    ctx,
+    'becomesUntapped',
+    untapped.map((permanent) => ({ permanent })),
+  );
 }
 
 /**
@@ -2256,6 +2292,7 @@ function registerTokenDef(ctx: GameContext, spec: TokenSpec): OracleId {
         triggers: spec.triggers ?? [],
         staticEffects: [...(copyDefinition?.staticEffects ?? []), ...(spec.staticEffects ?? [])],
         ruleStatics: [...(copyDefinition?.ruleStatics ?? []), ...(spec.ruleStatics ?? [])],
+        ...(spec.toxic === undefined ? {} : { toxic: spec.toxic }),
         modeled: true,
         unmodeledReasons: [],
       }),
@@ -2395,6 +2432,8 @@ export function createToken(
   order?: readonly string[],
   /** Entering-counter totals its controller chose (`chooseEnteringCounterTotals`). */
   counterTotals?: Record<string, number>,
+  /** Counters the creating effect has it enter with. */
+  withCounters?: Record<string, number>,
 ): EnginePermanent {
   if (applyTokenReplacements) {
     // The caller asked for `spec`: hand back one of those, not a token a replacement added.
@@ -2425,7 +2464,7 @@ export function createToken(
     controllerId,
     entersTapped ? true : undefined,
     undefined,
-    undefined,
+    withCounters,
     counterTotals === undefined ? undefined : { totals: counterTotals },
   );
   perm.oracleId = oracleId;
@@ -2474,6 +2513,8 @@ export interface TokenGroup {
   added?: true;
   /** `count` already includes the doublers (its creator paid for each token, Mox Diamond copies). */
   multiplied?: true;
+  /** Counters each token enters with ("create an Incubator token with N +1/+1 counters on it"). */
+  withCounters?: Record<string, number>;
 }
 
 export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): TokenReplacement[] {
@@ -2622,6 +2663,7 @@ function planTokenCreationIn(
       count: plan.count,
       named: group.named && plan.named,
       ...(group.added === true ? { added: true as const } : {}),
+      ...(group.withCounters !== undefined ? { withCounters: group.withCounters } : {}),
     })),
   );
 }
@@ -2740,6 +2782,7 @@ function createPlannedTokens(
           entersTapped,
           undefined,
           counterTotals[created.length],
+          group.withCounters,
         );
         ctx.enteringTogether = new Set([...(ctx.enteringTogether ?? []), token.cardId]);
         created.push(token);
@@ -3026,13 +3069,13 @@ function* choosePlannedCounterTotals(
 ): GameGen<(Record<string, number> | undefined)[]> {
   const totals: (Record<string, number> | undefined)[] = [];
   if (!counterOrderMayMatter(ctx)) return totals;
-  for (const { spec, count } of groups)
+  for (const { spec, count, withCounters } of groups)
     for (let i = 0; i < count; i++) {
       // A probe object only: the real token takes its ids when it is created.
       const { nextObjectNum } = ctx.state;
       const { stub } = tokenObject(ctx, spec, controllerId);
       ctx.state.nextObjectNum = nextObjectNum;
-      totals.push(yield* chooseEnteringCounterTotals(ctx, stub, controllerId));
+      totals.push(yield* chooseEnteringCounterTotals(ctx, stub, controllerId, false, withCounters));
     }
   return totals;
 }
@@ -3048,7 +3091,12 @@ export function* createTokenGroups(
   ctx: GameContext,
   creators: readonly {
     id: PlayerId;
-    tokens: readonly { spec: TokenSpec; count: number; multiplied?: true }[];
+    tokens: readonly {
+      spec: TokenSpec;
+      count: number;
+      multiplied?: true;
+      withCounters?: Record<string, number>;
+    }[];
   }[],
 ): GameGen<EnginePermanent[]> {
   const orders = new Map<PlayerId, string[]>();
@@ -3103,6 +3151,90 @@ export function* createTokenGroups(
     created.map((permanent) => ({ permanent })),
   );
   return created;
+}
+
+/** The Incubator double-faced token (CR 111.10i, 701.53). Its faces are fixed, so one spec serves. */
+const INCUBATOR: CopyTokenSpec = (() => {
+  const text = '{2}: Transform this token.';
+  const activatedAbilities: ActivatedAbility[] = [
+    {
+      costs: [
+        {
+          kind: 'mana',
+          cost: parseManaCost('{2}' as ManaCostString).cost as ParsedManaCost,
+        },
+      ],
+      timing: 'any',
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [{ op: 'transformSelf' }],
+        description: text,
+      },
+    },
+  ];
+  const face = {
+    hasUnsupportedCost: false,
+    manaCost: null,
+    supertypes: [],
+    colors: [],
+    loyalty: null,
+    defense: null,
+    keywords: [],
+    manaAbilities: [],
+    entersTapped: false,
+    triggers: [],
+    staticEffects: [],
+    ruleStatics: [],
+  };
+  const front = {
+    name: 'Incubator',
+    typeLine: 'Token Artifact — Incubator',
+    types: ['Artifact'],
+    subtypes: ['Incubator'],
+    power: null,
+    toughness: null,
+  };
+  return {
+    ...front,
+    colors: [],
+    activatedAbilities,
+    oracleText: text,
+    copyDefinition: {
+      ...face,
+      ...front,
+      oracleId: 'token:incubator' as OracleId,
+      colorIdentity: [],
+      activatedAbilities,
+      spellAbility: null,
+      modeled: true,
+      unmodeledReasons: [],
+      backFace: {
+        ...face,
+        name: 'Phyrexian Token',
+        typeLine: 'Token Artifact Creature — Phyrexian',
+        types: ['Artifact', 'Creature'],
+        subtypes: ['Phyrexian'],
+        power: 0,
+        toughness: 0,
+        oracleText: '',
+        frontOracleText: text,
+        manaCostText: null,
+        frontManaCostText: null,
+        activatedAbilities: [],
+      },
+    },
+  };
+})();
+
+/** "Incubate N" (CR 701.53a), once: the token enters with the counters, or with none for 0. */
+export function* incubate(ctx: GameContext, controllerId: PlayerId, n: number): GameGen<void> {
+  yield* createTokenGroups(ctx, [
+    {
+      id: controllerId,
+      tokens: [{ spec: INCUBATOR, count: 1, ...(n > 0 ? { withCounters: { '+1/+1': n } } : {}) }],
+    },
+  ]);
 }
 
 /**
@@ -3849,6 +3981,17 @@ export function queueTriggersForEvent(
   if (when === 'enters' && subjects.length > 0) applyAttachedControl(ctx);
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
   withReadScope(ctx, () => queueObjectEventTriggers(ctx, when, subjects));
+  if (when === 'countersPut') notePutCounters(ctx, subjects);
+}
+
+/** Remember who put a counter on a creature this turn (Lasting Tarfire). */
+function notePutCounters(ctx: GameContext, subjects: TriggerEventSubject[]): void {
+  for (const { permanent, playerId } of subjects) {
+    if (playerId === undefined || ctx.state.putCounterOnCreatureThisTurn?.includes(playerId))
+      continue;
+    if (computeCharacteristics(ctx, permanent).types.includes('Creature'))
+      (ctx.state.putCounterOnCreatureThisTurn ??= []).push(playerId);
+  }
 }
 
 function queueObjectEventTriggers(
@@ -5626,6 +5769,7 @@ export function queuePlayerTriggersForEvent(
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'
     | 'commitsCrime'
+    | 'playsLand'
     | 'fullyUnlocksRoom',
   playerId: PlayerId,
   amount?: number,
