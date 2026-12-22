@@ -428,143 +428,6 @@
       }
     },
     {
-      "id": "horrific-assault",
-      "name": "Horrific Assault",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "creature",
-              "controller": "you"
-            },
-            {
-              "kind": "permanent",
-              "controller": "opponent",
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Planeswalker"
-                  }
-                ]
-              }
-            }
-          ],
-          "effects": [
-            {
-              "op": "dealDamage",
-              "target": 1,
-              "amount": {
-                "kind": "powerOfTarget",
-                "target": 0
-              },
-              "source": 0
-            },
-            {
-              "op": "conditionalEffect",
-              "condition": {
-                "kind": "countPermanents",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Eldrazi"
-                },
-                "scope": "you",
-                "cmp": ">=",
-                "n": 1
-              },
-              "then": [
-                {
-                  "op": "gainLife",
-                  "amount": {
-                    "kind": "const",
-                    "n": 3
-                  }
-                }
-              ],
-              "else": []
-            }
-          ],
-          "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control. If you control an Eldrazi, you gain 3 life."
-        }
-      }
-    },
-    {
-      "id": "horrific-assault~widen-target-n-to-its-kind-drop-controller-",
-      "name": "Horrific Assault",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: widen target 0 to its kind (drop controller)",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "creature"
-            },
-            {
-              "kind": "permanent",
-              "controller": "opponent",
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Planeswalker"
-                  }
-                ]
-              }
-            }
-          ],
-          "effects": [
-            {
-              "op": "dealDamage",
-              "target": 1,
-              "amount": {
-                "kind": "powerOfTarget",
-                "target": 0
-              },
-              "source": 0
-            },
-            {
-              "op": "conditionalEffect",
-              "condition": {
-                "kind": "countPermanents",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Eldrazi"
-                },
-                "scope": "you",
-                "cmp": ">=",
-                "n": 1
-              },
-              "then": [
-                {
-                  "op": "gainLife",
-                  "amount": {
-                    "kind": "const",
-                    "n": 3
-                  }
-                }
-              ],
-              "else": []
-            }
-          ],
-          "description": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control. If you control an Eldrazi, you gain 3 life."
-        }
-      }
-    },
-    {
       "id": "on-thin-ice",
       "name": "On Thin Ice",
       "expected": "same",
@@ -877,10 +740,10 @@
       }
     },
     {
-      "id": "thundering-raiju~drop-effect-n",
+      "id": "thundering-raiju~widen-target-n-to-its-kind-drop-controller-",
       "name": "Thundering Raiju",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
       "def": {
         "triggers": [
           {
@@ -894,11 +757,16 @@
             "optional": false,
             "targets": [
               {
-                "kind": "creature",
-                "controller": "you"
+                "kind": "creature"
               }
             ],
             "effects": [
+              {
+                "op": "putCounters",
+                "target": 0,
+                "counter": "+1/+1",
+                "count": 1
+              },
               {
                 "op": "eachOpponentDamage",
                 "amount": {
@@ -1015,10 +883,10 @@
       }
     },
     {
-      "id": "treeguard-duo~widen-target-n-to-its-kind-drop-controller-",
+      "id": "treeguard-duo~drop-effect-n",
       "name": "Treeguard Duo",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -1032,15 +900,11 @@
             "optional": false,
             "targets": [
               {
-                "kind": "creature"
+                "kind": "creature",
+                "controller": "you"
               }
             ],
             "effects": [
-              {
-                "op": "grantKeywordUntilEot",
-                "target": 0,
-                "keyword": "vigilance"
-              },
               {
                 "op": "pumpUntilEot",
                 "target": 0,
@@ -2404,81 +2268,6 @@
               }
             ],
             "description": "At the beginning of your upkeep, if you have four or more creature cards in your graveyard, you may return target creature card from your graveyard to your hand."
-          }
-        ]
-      }
-    },
-    {
-      "id": "vaultborn-tyrant",
-      "name": "Vaultborn Tyrant",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              },
-              "condition": {
-                "kind": "sourceMatches",
-                "selector": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "isToken"
-                  }
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createTokenCopyOf",
-                "ref": "source",
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "addTypes": ["Artifact"]
-              }
-            ],
-            "description": "When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types."
-          }
-        ]
-      }
-    },
-    {
-      "id": "vaultborn-tyrant~drop-trigger-condition",
-      "name": "Vaultborn Tyrant",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createTokenCopyOf",
-                "ref": "source",
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "addTypes": ["Artifact"]
-              }
-            ],
-            "description": "When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types."
           }
         ]
       }

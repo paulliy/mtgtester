@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Goblin Ringleader",
+  "supportCards": [
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "goblin-ringleader-takes-every-goblin",
+      "title": "Goblin Ringleader: put every revealed Goblin card into your hand",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Goblin Ringleader. The top four cards are two Scenario Goblins, Scenario Bear and Island."
+      ],
+      "expectedOutcome": "Both Scenario Goblins go to P1's hand. Scenario Bear and Island do not.",
+      "seats": {
+        "P1": {
+          "hand": ["Goblin Ringleader"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Scenario Goblin", "Scenario Bear", "Scenario Goblin", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Goblin Ringleader/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current bottom order"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Goblin", "Scenario Goblin"],
+            "lacks": ["Scenario Bear", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

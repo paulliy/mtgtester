@@ -143,7 +143,13 @@ export function parseCopyExceptions(
         addActivatedAbilities.push(activated);
         continue;
       }
-      const abilities = parseTriggerLine(printed, card);
+      // "At the beginning of the end step, sacrifice this token." (Electroduplicate): the ability
+      // is the creature's own, whatever kind of card printed it.
+      const holder = { ...card, types: ['Creature'] };
+      const abilities =
+        parseTriggerLine(printed.replace(/\bthis token\b/g, 'this creature'), holder)?.map(
+          (parsed) => ({ ...parsed, description: printed }),
+        ) ?? null;
       if (abilities === null || abilities.length !== 1) return null;
       const [ability] = abilities;
       if (ability === undefined || ability.kind !== 'triggered') return null;
