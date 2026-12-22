@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Sledge-Class Seedship",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sledge-class-seedship-attacks-at-seven",
+      "title": "Sledge-Class Seedship: a creature with an attack ability at seven counters",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Sledge-Class Seedship has seven charge counters. Attack P2 with it and put Scenario Bear onto the battlefield."
+      ],
+      "expectedOutcome": "It attacks as a 4/5 creature with flying, and Scenario Bear enters from your hand.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": [
+            {
+              "card": "Sledge-Class Seedship",
+              "counters": {
+                "charge": 7
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put Scenario Bear onto the battlefield"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -106,6 +106,13 @@ const controlDuration: Check = (value, path, issues) => {
     issue(path, issues, 'expected permanent | untilEndOfTurn | whileSourceOnBattlefield');
 };
 
+/** A mass effect's group and the limits printed on it (`MassLimits`). */
+const massFields = {
+  selector,
+  maxManaValue: optional(numberValue),
+  maxToughness: optional(numberValue),
+};
+
 const selectorShapes = {
   self: {},
   other: {},
@@ -163,6 +170,7 @@ const valueShapes = {
   const: { n: finite },
   cardTypesInAllGraveyards: {},
   cardTypesInYourGraveyard: {},
+  manaValuesInYourGraveyard: {},
   cardTypesInOpponentsGraveyards: {},
   greatestNoncreatureManaValueYouControlOrInGraveyard: {},
   plus: { of: numberValue, n: finite },
@@ -215,6 +223,7 @@ const valueShapes = {
   sacrificedPower: {},
   sacrificedToughness: {},
   sacrificedManaValue: {},
+  sacrificedLegendary: {},
   countersOnSelf: { counter: text },
   allCountersOnSelf: {},
   countersOnTarget: { target: reference, counter: text },
@@ -288,6 +297,7 @@ const conditionShapes = {
   evoked: {},
   evolves: {},
   castDuringYourMainPhase: {},
+  castFromGraveyard: {},
   hasCounters: { selector: selector, counter: text, cmp: oneOf('>=', '<='), n: finite },
   enteredThisTurn: {},
   createdTokenThisTurn: {},
@@ -512,7 +522,9 @@ const effectExpressions = {
   millThenReturnMilledCard: { filter: selector },
   dealDamageNonbasicLands: {},
   sacrificeOneEachOpponent: { filter: selectorOr('creature', 'nonland') },
-  sacrificeEachPlayer: { filter: selectorOr('creature', 'any') },
+  sacrificeEachPlayer: { count: numericExpression, filter: selectorOr('creature', 'any') },
+  shuffleHandIntoLibraryThenDraw: { scope: oneOf('you', 'all') },
+  eachPlayerReanimatesOne: { filter: selector },
   eventPlayerSacrificesPermanents: { count: numericExpression },
   keepChosenSacrificeRest: { pool: selector },
   playersSearchLibrary: { filter: selector },
@@ -616,7 +628,7 @@ const effectExpressions = {
   removeCountersEach: { selector: selector, count: numericExpression },
   crewVehicle: {},
   becomeArtifactCreature: {},
-  exileEach: { selector: selector },
+  exileEach: massFields,
   exileEachOpponentGraveyard: {},
   exileAllGraveyards: {},
   resolvingSpellToLibraryBottom: {},
@@ -624,8 +636,12 @@ const effectExpressions = {
   shuffleSourceFromGraveyardIntoLibrary: {},
   resolvingSpellShuffleIntoLibrary: {},
   exileTargetPlayerGraveyard: {},
-  returnToHandEach: { selector: selector },
-  graveyardToBattlefieldEach: { filter: selector },
+  returnToHandEach: massFields,
+  graveyardToBattlefieldEach: {
+    filter: selector,
+    minManaValue: optional(numberValue),
+    maxManaValue: optional(numberValue),
+  },
   returnOneFromYourGraveyardToBattlefield: { filter: selector },
   graveyardToHandEach: { filter: selector },
   unearth: {},
@@ -724,7 +740,15 @@ const effectExpressions = {
   untapEach: { selector: selector },
   untapBoundIf: { condition: condition },
   gainControl: { selector: selector },
-  graveyardToBattlefield: {},
+  graveyardToBattlefield: {
+    entersWith: optional(
+      arrayOf((group, path, issues) => {
+        const { counter, count } = group as { counter?: unknown; count?: unknown };
+        text(counter, `${path}.counter`, issues);
+        positiveInteger(count, `${path}.count`, issues);
+      }),
+    ),
+  },
   reanimateAndLoseLife: {},
   graveyardToHand: {},
   graveyardToLibraryTop: {},
@@ -737,7 +761,7 @@ const effectExpressions = {
   sacrificeSelfUnless: { selector: selector },
   handToBattlefield: { filter: selector, maxManaValue: optional(numberValue) },
   lookAtTopN: { count: numericExpression },
-  destroyEach: { selector: selector },
+  destroyEach: massFields,
   dealDamageEachChosen: { amount: numberValue },
   returnToHandEachChosen: {},
   transformSelf: {},
@@ -844,13 +868,14 @@ const effectExpressions = {
   exileGraveyardCardWithSource: { drawIfCardType: text },
   flipCoin: {},
   returnRandomExiledWithSourceToHand: {},
+  returnExiledWithSource: {},
   exileAndManifestTarget: {},
   blinkTarget: { returnUnder: optional(oneOf('owner', 'you')) },
   blinkOneCreatureYouControl: {},
   untapTarget: {},
   skipNextUntapTarget: {},
   tapTarget: {},
-  tapEach: { selector: selector },
+  tapEach: massFields,
   bounceUpTo6MV: {},
   millAndReturnSpells: {},
   hideawayExileTop4: {},

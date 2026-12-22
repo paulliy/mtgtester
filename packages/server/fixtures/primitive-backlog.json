@@ -7,10 +7,11 @@
     "docs/reviews/card-compiler-trial-01",
     "docs/reviews/card-compiler-trial-02"
   ],
-  "multiFeatureCards": 5,
+  "multiFeatureCards": 4,
   "clearedFeatures": [
     "Blocker restriction by creature selector",
     "Incubate",
+    "Sacrificed cost object's power/mana value",
     "Win/lose-game effects and static"
   ],
   "features": [
@@ -47,10 +48,10 @@
       "rank": 2,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 320945,
-      "slotShare": 0.00038175,
+      "cards": 4,
+      "weightedCards": 4,
+      "weightedDecks": 192961,
+      "slotShare": 0.00022952,
       "xmageKnown": 1,
       "members": [
         {
@@ -60,14 +61,6 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No trigger fires when you play a land; the land triggers fire when a land enters the battlefield, which is not the same event."
-        },
-        {
-          "name": "Amulet of Vigor",
-          "rank": 1249,
-          "decks": 127984,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No event filter for a permanent entering tapped exists (entersUntapped covers only the untapped case), so the trigger cannot be limited to tapped entries."
         },
         {
           "name": "Font of Agonies",
@@ -141,58 +134,6 @@
     },
     {
       "rank": 4,
-      "feature": "Turn-history conditions",
-      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 154058,
-      "slotShare": 0.00018324,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Chart a Course",
-          "rank": 1958,
-          "decks": 84604,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether you attacked this turn, so the discard cannot be made conditional on it exactly."
-        },
-        {
-          "name": "Needle Drop",
-          "rank": 6572,
-          "decks": 22845,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
-        },
-        {
-          "name": "Admiral Beckett Brass",
-          "rank": 7181,
-          "decks": 20226,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
-        },
-        {
-          "name": "Gorma, the Gullet",
-          "rank": 7598,
-          "decks": 18660,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
-        },
-        {
-          "name": "Tragic Trajectory",
-          "rank": 12808,
-          "decks": 7723,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
-        }
-      ]
-    },
-    {
-      "rank": 5,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -237,7 +178,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 6,
@@ -298,13 +239,41 @@
       ]
     },
     {
+      "rank": 6,
+      "feature": "Mana production variants",
+      "description": "Add single-shared-color X mana and optional addMana.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 129310,
+      "slotShare": 0.00015381,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "The Eternity Elevator",
+          "rank": 1484,
+          "decks": 110067,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot make a counter-scaled amount of mana all of one chosen color, since an amount repetition does not tie its symbols to a single shared color."
+        },
+        {
+          "name": "Soulbright Flamekin",
+          "rank": 7438,
+          "decks": 19243,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The third-resolution 'you may add eight {R}' is an optional mana addition, and addMana has no optional form, so the choice cannot be stated."
+        }
+      ]
+    },
+    {
       "rank": 7,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
-      "cards": 6,
-      "weightedCards": 6,
-      "weightedDecks": 137350,
-      "slotShare": 0.00016337,
+      "cards": 5,
+      "weightedCards": 5,
+      "weightedDecks": 127378,
+      "slotShare": 0.00015151,
       "xmageKnown": 4,
       "members": [
         {
@@ -346,107 +315,11 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
-        },
-        {
-          "name": "Immortal Servitude",
-          "rank": 11243,
-          "decks": 9972,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No selector matches creature cards whose mana value equals X, since manaValueAtMost and manaValueAtLeast take only fixed numbers."
         }
       ]
     },
     {
       "rank": 8,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 6,
-      "weightedCards": 6,
-      "weightedDecks": 133251,
-      "slotShare": 0.00015849,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Skullwinder",
-          "rank": 3657,
-          "decks": 45022,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The opponent chooses and returns a card from their own graveyard, but returnCardFromGraveyardToHand is chosen by the ability's controller, and no effect lets a chosen opponent make that choice."
-        },
-        {
-          "name": "Smallpox",
-          "rank": 5272,
-          "decks": 29846,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "Each-player sacrifice ops take only a creature or any permanent, so the schema cannot say that each player sacrifices a land of their choice."
-        },
-        {
-          "name": "Blightwing Bandit",
-          "rank": 6114,
-          "decks": 25005,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The card looks at the opponent's library (the active player whose turn it is), but a castsSpell trigger's event player is the caster, and the schema offers no way to name the active opponent as the library owner without an announced target the card does not have."
-        },
-        {
-          "name": "Belbe, Corrupted Observer",
-          "rank": 9849,
-          "decks": 12523,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
-        },
-        {
-          "name": "Mana Breach",
-          "rank": 10506,
-          "decks": 11267,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "returnOneToHand has no chooser field, so the schema cannot say that the event player, not the controller, chooses and returns the land."
-        },
-        {
-          "name": "Expedited Inheritance",
-          "rank": 11484,
-          "decks": 9588,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 9,
-      "feature": "Mana production variants",
-      "description": "Add single-shared-color X mana and optional addMana.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 129310,
-      "slotShare": 0.00015381,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "The Eternity Elevator",
-          "rank": 1484,
-          "decks": 110067,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot make a counter-scaled amount of mana all of one chosen color, since an amount repetition does not tie its symbols to a single shared color."
-        },
-        {
-          "name": "Soulbright Flamekin",
-          "rank": 7438,
-          "decks": 19243,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The third-resolution 'you may add eight {R}' is an optional mana addition, and addMana has no optional form, so the choice cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 10,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 5,
@@ -498,7 +371,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 9,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 3,
@@ -534,7 +407,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 10,
       "feature": "Global alternative cost for spells",
       "description": "Add a static alternative cost for all/some spells (pay WUBRG, pay {0} once per turn for colorless from hand).",
       "cards": 2,
@@ -562,7 +435,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 11,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 2,
@@ -590,7 +463,59 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 12,
+      "feature": "Per-player scope and chooser on effects",
+      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
+      "cards": 5,
+      "weightedCards": 5,
+      "weightedDecks": 103405,
+      "slotShare": 0.00012299,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Skullwinder",
+          "rank": 3657,
+          "decks": 45022,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The opponent chooses and returns a card from their own graveyard, but returnCardFromGraveyardToHand is chosen by the ability's controller, and no effect lets a chosen opponent make that choice."
+        },
+        {
+          "name": "Blightwing Bandit",
+          "rank": 6114,
+          "decks": 25005,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The card looks at the opponent's library (the active player whose turn it is), but a castsSpell trigger's event player is the caster, and the schema offers no way to name the active opponent as the library owner without an announced target the card does not have."
+        },
+        {
+          "name": "Belbe, Corrupted Observer",
+          "rank": 9849,
+          "decks": 12523,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
+        },
+        {
+          "name": "Mana Breach",
+          "rank": 10506,
+          "decks": 11267,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "returnOneToHand has no chooser field, so the schema cannot say that the event player, not the controller, chooses and returns the land."
+        },
+        {
+          "name": "Expedited Inheritance",
+          "rank": 11484,
+          "decks": 9588,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
+        }
+      ]
+    },
+    {
+      "rank": 13,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -618,7 +543,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -646,14 +571,14 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 96818,
-      "slotShare": 0.00011516,
-      "xmageKnown": 2,
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 88882,
+      "slotShare": 0.00010572,
+      "xmageKnown": 1,
       "members": [
         {
           "name": "Sandstone Oracle",
@@ -678,19 +603,11 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "No Value counts opponents by their hand size, so 'the number of your opponents with four or more cards in hand' cannot be expressed exactly."
-        },
-        {
-          "name": "Anticognition",
-          "rank": 12630,
-          "decks": 7936,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The check 'an opponent has eight or more cards in their graveyard' pools all opponents' graveyard cards (countCardsInZone with owner opponents) rather than testing each opponent, so it is not exact in multiplayer."
         }
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -718,7 +635,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -746,7 +663,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -774,7 +691,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -810,7 +727,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -842,6 +759,50 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No replacement covers only Food token creation: tokenCreationReplacement is limited to creature tokens, and createClueFoodAndTreasure also adds Clues and Treasures."
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "feature": "Turn-history conditions",
+      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
+      "cards": 4,
+      "weightedCards": 4,
+      "weightedDecks": 69454,
+      "slotShare": 0.00008261,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Needle Drop",
+          "rank": 6572,
+          "decks": 22845,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
+        },
+        {
+          "name": "Admiral Beckett Brass",
+          "rank": 7181,
+          "decks": 20226,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
+        },
+        {
+          "name": "Gorma, the Gullet",
+          "rank": 7598,
+          "decks": 18660,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
+        },
+        {
+          "name": "Tragic Trajectory",
+          "rank": 12808,
+          "decks": 7723,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
         }
       ]
     },
@@ -1222,43 +1183,6 @@
     },
     {
       "rank": 33,
-      "feature": "Count of objects affected by the previous effect",
-      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
-      "cards": 3,
-      "weightedCards": 2.5,
-      "weightedDecks": 39051,
-      "slotShare": 0.00004645,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Voracious Fell Beast",
-          "rank": 6730,
-          "decks": 22163,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
-        },
-        {
-          "name": "Overwhelming Forces",
-          "rank": 9881,
-          "decks": 12470,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "destroyEach takes a selector with no way to name the targeted opponent's creatures, and no value counts the creatures actually destroyed by that effect, so 'destroy all creatures target opponent controls, draw a card for each destroyed' cannot be stated exactly."
-        },
-        {
-          "name": "Surrounded by Orcs",
-          "rank": 10847,
-          "decks": 10653,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no reference to the amassed Army's power (amass returns no object reference), and the targeted mill op takes only a fixed number, so 'mills X cards where X is the Army's power' cannot be said."
-        }
-      ]
-    },
-    {
-      "rank": 34,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 1,
@@ -1278,44 +1202,7 @@
       ]
     },
     {
-      "rank": 35,
-      "feature": "Select-by-target-player scope",
-      "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
-      "cards": 3,
-      "weightedCards": 2.5,
-      "weightedDecks": 36686,
-      "slotShare": 0.00004364,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Leadership Vacuum",
-          "rank": 8022,
-          "decks": 17231,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "returnToCommandZone takes a single target, and the schema has no effect that returns each commander a target player controls to the command zone."
-        },
-        {
-          "name": "Tempest Caller",
-          "rank": 9532,
-          "decks": 13220,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect taps every creature controlled by a targeted player; tapEach selects only by the resolving player's or the event player's control, not by an announced player target."
-        },
-        {
-          "name": "Overwhelming Forces",
-          "rank": 9881,
-          "decks": 12470,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "destroyEach takes a selector with no way to name the targeted opponent's creatures, and no value counts the creatures actually destroyed by that effect, so 'destroy all creatures target opponent controls, draw a card for each destroyed' cannot be stated exactly."
-        }
-      ]
-    },
-    {
-      "rank": 36,
+      "rank": 34,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1343,7 +1230,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 35,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 2,
@@ -1371,7 +1258,35 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 36,
+      "feature": "Count of objects affected by the previous effect",
+      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 32816,
+      "slotShare": 0.00003903,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Voracious Fell Beast",
+          "rank": 6730,
+          "decks": 22163,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
+        },
+        {
+          "name": "Surrounded by Orcs",
+          "rank": 10847,
+          "decks": 10653,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no reference to the amassed Army's power (amass returns no object reference), and the targeted mill op takes only a fixed number, so 'mills X cards where X is the Army's power' cannot be said."
+        }
+      ]
+    },
+    {
+      "rank": 37,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1399,7 +1314,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1435,7 +1350,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 2,
@@ -1463,7 +1378,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1483,7 +1398,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1503,27 +1418,27 @@
       ]
     },
     {
-      "rank": 43,
-      "feature": "Sacrificed cost object's power/mana value",
-      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
+      "rank": 42,
+      "feature": "Select-by-target-player scope",
+      "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
       "weightedCards": 1,
-      "weightedDecks": 16663,
-      "slotShare": 0.00001982,
-      "xmageKnown": 1,
+      "weightedDecks": 17231,
+      "slotShare": 0.0000205,
+      "xmageKnown": 0,
       "members": [
         {
-          "name": "Morbid Curiosity",
-          "rank": 8195,
-          "decks": 16663,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
+          "name": "Leadership Vacuum",
+          "rank": 8022,
+          "decks": 17231,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "returnToCommandZone takes a single target, and the schema has no effect that returns each commander a target player controls to the command zone."
         }
       ]
     },
     {
-      "rank": 44,
+      "rank": 43,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1551,7 +1466,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 44,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1820,7 +1735,15 @@
       "by": "modeled"
     },
     {
+      "name": "Amulet of Vigor",
+      "by": "modeled"
+    },
+    {
       "name": "Ancient Greenwarden",
+      "by": "modeled"
+    },
+    {
+      "name": "Anticognition",
       "by": "modeled"
     },
     {
@@ -1853,6 +1776,10 @@
     },
     {
       "name": "Cataclysmic Gearhulk",
+      "by": "modeled"
+    },
+    {
+      "name": "Chart a Course",
       "by": "modeled"
     },
     {
@@ -1948,6 +1875,10 @@
       "by": "modeled"
     },
     {
+      "name": "Immortal Servitude",
+      "by": "modeled"
+    },
+    {
       "name": "Jin-Gitaxias, Core Augur",
       "by": "modeled"
     },
@@ -1992,11 +1923,19 @@
       "by": "modeled"
     },
     {
+      "name": "Morbid Curiosity",
+      "by": "modeled"
+    },
+    {
       "name": "Mulldrifter",
       "by": "modeled"
     },
     {
       "name": "Ninja of the Deep Hours",
+      "by": "modeled"
+    },
+    {
+      "name": "Overwhelming Forces",
       "by": "modeled"
     },
     {
@@ -2032,6 +1971,10 @@
       "by": "modeled"
     },
     {
+      "name": "Smallpox",
+      "by": "modeled"
+    },
+    {
       "name": "Spawnbed Protector",
       "by": "modeled"
     },
@@ -2057,6 +2000,10 @@
     },
     {
       "name": "Synapse Sliver",
+      "by": "modeled"
+    },
+    {
+      "name": "Tempest Caller",
       "by": "modeled"
     },
     {

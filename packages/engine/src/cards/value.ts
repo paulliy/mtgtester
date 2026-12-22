@@ -99,6 +99,7 @@ export interface ValueScope {
   sacrificedPower?: number;
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
+  sacrificedLegendary?: number;
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
   /**
@@ -193,6 +194,7 @@ export type TriggerScope = Pick<
   | 'sacrificedPower'
   | 'sacrificedToughness'
   | 'sacrificedManaValue'
+  | 'sacrificedLegendary'
   | 'sourceCountersTotal'
   | 'triggerObjectId'
   | 'eventObjectId'
@@ -207,6 +209,8 @@ export type Value =
   /** Number of card types among cards in all graveyards (Tarmogoyf, CR 208.2b). */
   | { kind: 'cardTypesInAllGraveyards' }
   | { kind: 'cardTypesInYourGraveyard' }
+  /** "there are five or more mana values among cards in your graveyard" (Tainted Indulgence). */
+  | { kind: 'manaValuesInYourGraveyard' }
   /** "card types among cards in your opponents' graveyards" (Nighthawk Scavenger). */
   | { kind: 'cardTypesInOpponentsGraveyards' }
   /** `of` plus a constant, e.g. Tarmogoyf's toughness = types + 1. */
@@ -334,6 +338,8 @@ export type Value =
   | { kind: 'sacrificedPower' }
   | { kind: 'sacrificedToughness' }
   | { kind: 'sacrificedManaValue' }
+  /** 1 if the permanent sacrificed as a cost was legendary, 0 if not (Nasty End). */
+  | { kind: 'sacrificedLegendary' }
   | { kind: 'countersOnSelf'; counter: string }
   /** Total number of counters of every kind on the source permanent. */
   | { kind: 'allCountersOnSelf' }
@@ -415,6 +421,7 @@ export function isDynamicValue(value: Value): boolean {
       return isDynamicValue(value.of);
     case 'cardTypesInAllGraveyards':
     case 'cardTypesInYourGraveyard':
+    case 'manaValuesInYourGraveyard':
     case 'cardTypesInOpponentsGraveyards':
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'countPermanents':
@@ -452,6 +459,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'sacrificedPower':
     case 'sacrificedToughness':
     case 'sacrificedManaValue':
+    case 'sacrificedLegendary':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -502,6 +510,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'const':
     case 'cardTypesInAllGraveyards':
     case 'cardTypesInYourGraveyard':
+    case 'manaValuesInYourGraveyard':
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'cardTypesInOpponentsGraveyards':
     case 'timesAttackedThisTurn':
@@ -537,6 +546,7 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'const':
     case 'cardTypesInAllGraveyards':
     case 'cardTypesInYourGraveyard':
+    case 'manaValuesInYourGraveyard':
     case 'cardTypesInOpponentsGraveyards':
     case 'countersOnSelf':
     case 'countPermanents':
@@ -561,6 +571,7 @@ export function needsScope(value: Value): boolean {
     case 'times':
       return needsScope(value.of);
     case 'cardTypesInYourGraveyard':
+    case 'manaValuesInYourGraveyard':
     case 'cardTypesInOpponentsGraveyards':
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'countPermanents':
@@ -598,6 +609,7 @@ export function needsScope(value: Value): boolean {
     case 'sacrificedPower':
     case 'sacrificedToughness':
     case 'sacrificedManaValue':
+    case 'sacrificedLegendary':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
@@ -838,7 +850,9 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'stationPower':
     case 'sacrificedPower':
     case 'sacrificedToughness':
+    case 'manaValuesInYourGraveyard':
     case 'sacrificedManaValue':
+    case 'sacrificedLegendary':
     case 'allCountersOnSelf':
     case 'countersOnTarget':
     case 'manaValueOfTarget':

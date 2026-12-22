@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Skola Grovedancer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "skola-grovedancer-mills-a-land",
+      "title": "Skola Grovedancer: mill a land card",
+      "clauses": [1, 2],
+      "instructions": ["Activate Skola Grovedancer with Island on top of your library."],
+      "expectedOutcome": "Island goes to the graveyard and P1 gains 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Skola Grovedancer", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Skola Grovedancer/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "skola-grovedancer-mills-a-creature",
+      "title": "Skola Grovedancer: mill a card that is not a land",
+      "clauses": [1, 2],
+      "instructions": ["Activate Skola Grovedancer with Scenario Bear on top of your library."],
+      "expectedOutcome": "Scenario Bear goes to the graveyard and P1 gains no life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Skola Grovedancer", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Skola Grovedancer/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

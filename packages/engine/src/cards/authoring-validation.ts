@@ -1694,7 +1694,12 @@ function nestedScope(
   if (paysOneSacrifice(sacrificeCosts))
     return {
       ...(owningScope ?? { targets: [] }),
-      providedScopeFields: ['sacrificedPower', 'sacrificedToughness', 'sacrificedManaValue'],
+      providedScopeFields: [
+        'sacrificedPower',
+        'sacrificedToughness',
+        'sacrificedManaValue',
+        'sacrificedLegendary',
+      ],
     };
   if (
     key === 'ability' &&

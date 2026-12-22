@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Perennation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "perennation-returns-with-two-counters",
+      "title": "Perennation: the permanent returns with two counters",
+      "clauses": [1],
+      "instructions": ["Cast Perennation on the Scenario Bear in your graveyard."],
+      "expectedOutcome": "Scenario Bear returns with a hexproof counter and an indestructible counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Perennation"],
+          "battlefield": ["Swamp", "Swamp", "Forest", "Forest", "Plains", "Plains"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Perennation/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["hexproof", "indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

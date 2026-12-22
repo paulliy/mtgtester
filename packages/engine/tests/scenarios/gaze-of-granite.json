@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Gaze of Granite",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gaze-of-granite-x-two",
+      "title": "Gaze of Granite: X is 2",
+      "clauses": [1],
+      "instructions": ["Cast Gaze of Granite with X = 2."],
+      "expectedOutcome": "Scenario Bear and Scenario Trinket cost 2 or less, so they are destroyed. Scenario Ogre costs 3 and stays, and so do the lands.",
+      "seats": {
+        "P1": {
+          "hand": ["Gaze of Granite"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Forest", "Forest", "Scenario Trinket"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gaze of Granite.*X ?= ?2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

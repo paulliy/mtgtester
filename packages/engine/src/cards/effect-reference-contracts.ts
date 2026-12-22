@@ -25,6 +25,7 @@ type ReferenceField =
   | 'cardsSlot'
   | 'playerSlot'
   | 'controlledBy'
+  | 'ownedBy'
   | 'relativeToPlayer'
   | 'forPlayer';
 type EffectContracts = {
@@ -82,6 +83,8 @@ const spellOrPermanent: ReferenceContract = {
   domains: ['permanent', 'spell'],
   selection: 'ordinary',
 };
+
+const massLimits = { controlledBy: optionalRef(player), ownedBy: optionalRef(player) };
 
 /** Each operation and each explicit reference field must declare a contract. */
 export const EFFECT_REFERENCE_CONTRACTS = {
@@ -176,6 +179,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   dealDamageNonbasicLands: { target: player },
   sacrificeOneEachOpponent: {},
   sacrificeEachPlayer: {},
+  shuffleHandIntoLibraryThenDraw: {},
+  eachPlayerReanimatesOne: {},
   eventPlayerSacrificesPermanents: {},
   keepChosenSacrificeRest: {},
   playersSearchLibrary: {},
@@ -260,7 +265,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   removeCountersEach: {},
   crewVehicle: {},
   becomeArtifactCreature: {},
-  exileEach: {},
+  exileEach: massLimits,
   exileEachOpponentGraveyard: {},
   exileAllGraveyards: {},
   resolvingSpellToLibraryBottom: {},
@@ -268,7 +273,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   shuffleSourceFromGraveyardIntoLibrary: {},
   resolvingSpellShuffleIntoLibrary: {},
   exileTargetPlayerGraveyard: { target: player },
-  returnToHandEach: {},
+  returnToHandEach: massLimits,
   graveyardToBattlefieldEach: {},
   returnOneFromYourGraveyardToBattlefield: {},
   graveyardToHandEach: {},
@@ -363,7 +368,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   sacrificeSelfUnless: {},
   handToBattlefield: {},
   lookAtTopN: {},
-  destroyEach: {},
+  destroyEach: massLimits,
   dealDamageEachChosen: { targetSlot: many(damage) },
   returnToHandEachChosen: { targetSlot: many(permanent) },
   transformSelf: {},
@@ -468,13 +473,14 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   exileGraveyardCardWithSource: { target: graveyard },
   flipCoin: {},
   returnRandomExiledWithSourceToHand: {},
+  returnExiledWithSource: {},
   exileAndManifestTarget: { target: permanent },
   blinkTarget: { target: permanent },
   blinkOneCreatureYouControl: {},
   untapTarget: { target: permanent },
   skipNextUntapTarget: { target: permanent },
   tapTarget: { target: permanent },
-  tapEach: {},
+  tapEach: massLimits,
   bounceUpTo6MV: {},
   millAndReturnSpells: {},
   hideawayExileTop4: {},
@@ -538,6 +544,7 @@ const REFERENCE_FIELDS: ReadonlySet<string> = new Set<ReferenceField>([
   'cardsSlot',
   'playerSlot',
   'controlledBy',
+  'ownedBy',
   'relativeToPlayer',
   'forPlayer',
 ]);
@@ -591,6 +598,8 @@ export function targetDomains(kind: TargetKind): readonly TargetDomain[] {
     case 'stackObject':
       return ['spell', 'stackAbility'];
     case 'spellOrNonlandPermanent':
+    case 'spellOrCreature':
+    case 'spellOrPermanent':
       return ['spell', 'permanent'];
     case 'cardInGraveyard':
       return ['graveyard'];
