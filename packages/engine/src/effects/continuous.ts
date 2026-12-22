@@ -935,7 +935,10 @@ function scopeOf(
           if (hostId === undefined || hostId === null) return 0;
           let count = 0;
           for (const entry of work.values()) {
-            if (entry.perm.attachedTo === hostId && isCountedAttachment(value, entry.chars.subtypes))
+            if (
+              entry.perm.attachedTo === hostId &&
+              isCountedAttachment(value, entry.chars.subtypes)
+            )
               count += 1;
           }
           return count;

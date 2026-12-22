@@ -441,7 +441,11 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
         return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);
     }
   }
-  if (/^(?:~|this (?:artifact|aura|creature|enchantment|land|permanent)) entered this turn$/.test(clause))
+  if (
+    /^(?:~|this (?:artifact|aura|creature|enchantment|land|permanent)) entered this turn$/.test(
+      clause,
+    )
+  )
     return { kind: 'enteredThisTurn' };
   {
     const m = clause.match(/^there are (\w+) or more card types among cards in your graveyard$/);
