@@ -4545,5 +4545,18 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(counters).toContainText('quest');
       await expect(permanent(page, 'P1', 'Khalni Heart Expedition')).not.toHaveClass(/actionable/);
     },
+    // Each creature that dies triggers for its own controller, and the caster orders the triggers.
+    'wurm-opponents-lose-life': async (page) => {
+      await castOnly(page, 'Massacre Wurm');
+      const first = page.getByRole('button', { name: /event player: P2/ });
+      await passStackUntil(page, first);
+      await first.click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P4')).toHaveText('40');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ox')).toHaveCount(1);
+    },
   };
 }

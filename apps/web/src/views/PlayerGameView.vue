@@ -5366,6 +5366,7 @@ button.selected,
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
+    column-gap: 1rem;
   }
   .rail-piles {
     flex: 1 1 14rem;

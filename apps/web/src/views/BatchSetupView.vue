@@ -10,6 +10,7 @@ import { computed, ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import type { BatchSpec, ProviderKind, SeatSource } from '@mtg/shared';
 import { MAX_BATCH_NAME_LENGTH } from '@mtg/shared';
+import { fetchJson } from '../lib/api';
 import { PROVIDER_LABELS } from '../lib/providerLabels';
 import { SEAT_LETTERS, plural } from '../lib/batchModel';
 
@@ -92,13 +93,13 @@ async function start(): Promise<void> {
     })),
   };
   try {
-    const response = await fetch('/api/batches', {
+    const reply = await fetchJson('/api/batches', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
     });
-    const payload = (await response.json()) as { batchId?: string; message?: string };
-    if (!response.ok || payload.batchId === undefined)
+    const payload = reply.body as { batchId?: string; message?: string };
+    if (!reply.ok || payload.batchId === undefined)
       throw new Error(payload.message ?? 'Could not start batch.');
     await router.push(`/batch/${encodeURIComponent(payload.batchId)}`);
   } catch (reason) {

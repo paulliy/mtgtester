@@ -67,6 +67,12 @@ const routes: RouteRecordRaw[] = [
         },
       ]
     : []),
+  // Any other address says so, instead of an empty page under the header.
+  {
+    path: '/:unknown(.*)*',
+    name: 'not-found',
+    component: () => import('./views/NotFoundView.vue'),
+  },
 ];
 
 export const router = createRouter({

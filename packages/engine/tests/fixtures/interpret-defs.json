@@ -43,7 +43,7 @@
     "toughness": 7,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, it deals 4 damage to any target and 3 damage to each of up to two other targets.",
+        "description": "Whenever Drakuseth, Maw of Flames attacks, it deals 4 damage to any target and 3 damage to each of up to two other targets.",
         "effects": [
           {
             "amount": {
@@ -701,7 +701,7 @@
     "toughness": 10,
     "triggers": [
       {
-        "description": "When ~ enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.",
+        "description": "When Ureni, the Song Unending enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.",
         "effects": [
           {
             "op": "dealDamageDivided",
@@ -938,7 +938,7 @@
     "toughness": 7,
     "triggers": [
       {
-        "description": "When ~ enters, gain control of all Dragons, then untap all Dragons.",
+        "description": "When Karrthus, Tyrant of Jund enters, gain control of all Dragons, then untap all Dragons.",
         "effects": [
           {
             "op": "gainControl",
@@ -2217,7 +2217,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "When ~ dies, it deals 5 damage to each creature without flying.",
+        "description": "When Ryusei, the Falling Star dies, it deals 5 damage to each creature without flying.",
         "effects": [
           {
             "amount": {
@@ -4079,7 +4079,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
+        "description": "Whenever Klauth, Unrivaled Ancient attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
         "effects": [
           {
             "amount": {
@@ -4754,7 +4754,7 @@
     "toughness": 7,
     "triggers": [
       {
-        "description": "Whenever ~ enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+        "description": "Whenever Ureni of the Unwritten enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
         "effects": [
           {
             "count": 8,
@@ -4791,7 +4791,7 @@
         }
       },
       {
-        "description": "Whenever ~ enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+        "description": "Whenever Ureni of the Unwritten enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
         "effects": [
           {
             "count": 8,
@@ -6055,7 +6055,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "When ~ enters, you may return target Dragon permanent card from your graveyard to the battlefield.",
+        "description": "When Bladewing the Risen enters, you may return target Dragon permanent card from your graveyard to the battlefield.",
         "effects": [
           {
             "op": "graveyardToBattlefield",

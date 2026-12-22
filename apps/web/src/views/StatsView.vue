@@ -21,6 +21,7 @@ import {
   type StatsReport,
   type StatsScopeName,
 } from '../lib/statsModel';
+import { fetchJson, replyMessage } from '../lib/api';
 
 const SCOPES: Array<{ id: StatsScopeName; label: string }> = [
   { id: 'all', label: 'All games' },
@@ -236,14 +237,9 @@ async function load(): Promise<void> {
     if (scope.value === 'batch' && linkedBatchId.value !== null)
       query.set('batchId', linkedBatchId.value);
     const suffix = query.size === 0 ? '' : `?${query.toString()}`;
-    const response = await fetch(`/api/stats${suffix}`);
-    if (!response.ok)
-      throw new Error(
-        ((await response.json()) as { message?: string }).message ?? 'Could not load stats.',
-      );
-    report.value = normalizeReport(
-      (await response.json()) as Parameters<typeof normalizeReport>[0],
-    );
+    const reply = await fetchJson(`/api/stats${suffix}`);
+    if (!reply.ok) throw new Error(replyMessage(reply, 'Could not load stats.'));
+    report.value = normalizeReport(reply.body as Parameters<typeof normalizeReport>[0]);
     if (selected.value === null)
       selectedId.value = (own.value[0] ?? generated.value[0])?.deckSnapshotId ?? null;
     // Let the first frame paint empty bars, then grow them.
