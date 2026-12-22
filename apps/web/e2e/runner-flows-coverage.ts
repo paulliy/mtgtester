@@ -3730,6 +3730,8 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'drafna-copies-artifact-spell': async (page) => {
       await castOnly(page, 'Scenario Relic');
+      // Passing before the spell is drawn on the stack would resolve it.
+      await expect(page.locator('.stack li', { hasText: /Scenario Relic/ })).toBeVisible();
       await activateAtStack(
         page,
         'Drafna, Founder of Lat-Nam',
