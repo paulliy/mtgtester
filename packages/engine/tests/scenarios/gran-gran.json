@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Gran-Gran",
+  "supportCards": [
+    {
+      "name": "Scenario Lesson",
+      "typeLine": "Sorcery — Lesson",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gran-gran-third-lesson-discounts",
+      "title": "Gran-Gran: the third Lesson makes noncreature spells cheaper",
+      "clauses": [2],
+      "instructions": [
+        "With two Lesson cards in P1's graveyard and two Islands, cast Scenario Lesson for {1}, then cast Scenario Pact."
+      ],
+      "expectedOutcome": "The third Lesson makes Scenario Pact free, so one Island is still untapped and P1 gained 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Gran-Gran", "Island"],
+          "hand": ["Scenario Lesson", "Scenario Pact"],
+          "graveyard": ["Scenario Lesson", "Scenario Lesson"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lesson/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "gran-gran-loots-when-tapped",
+      "title": "Gran-Gran: attacking taps it, so it loots",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Gran-Gran, then discard Scenario Bear."],
+      "expectedOutcome": "P1 drew a card and Scenario Bear is in P1's graveyard.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Gran-Gran"],
+          "hand": ["Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Discard Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

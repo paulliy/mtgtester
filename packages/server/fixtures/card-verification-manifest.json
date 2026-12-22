@@ -30722,6 +30722,314 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "c01aafb8-3da5-4eb1-8731-2a223e747d63": {
+      "name": "Champion's Helm",
+      "oracleSha256": "d07186ce4e4988497ca99e551069a59b5ee5d42270b6d6ef145a082a194754f1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +2/+2.",
+          "implementation": ["interpreter: static +2/+2 to the equipped creature"],
+          "engineTestIds": [
+            "cards/champions-helm.test.ts::champions-helm-legend-has-hexproof",
+            "cards/champions-helm.test.ts::champions-helm-no-hexproof-on-a-nonlegend"
+          ],
+          "viewerScenarioIds": [
+            "champions-helm-legend-has-hexproof",
+            "champions-helm-no-hexproof-on-a-nonlegend"
+          ]
+        },
+        {
+          "oracleText": "As long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)",
+          "implementation": [
+            "interpreter: hexproof to the attached creature while it is legendary, judged with the layers"
+          ],
+          "engineTestIds": [
+            "cards/champions-helm.test.ts::champions-helm-legend-has-hexproof",
+            "cards/champions-helm.test.ts::champions-helm-no-hexproof-on-a-nonlegend"
+          ],
+          "viewerScenarioIds": [
+            "champions-helm-legend-has-hexproof",
+            "champions-helm-no-hexproof-on-a-nonlegend"
+          ]
+        },
+        {
+          "oracleText": "Equip {1}",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [
+            "cards/champions-helm.test.ts::champions-helm-legend-has-hexproof",
+            "cards/champions-helm.test.ts::champions-helm-no-hexproof-on-a-nonlegend"
+          ],
+          "viewerScenarioIds": [
+            "champions-helm-legend-has-hexproof",
+            "champions-helm-no-hexproof-on-a-nonlegend"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0c016ccc-a341-4b76-87ba-69c639d2746d": {
+      "name": "Dragon's Rage Channeler",
+      "oracleSha256": "fdd7cdcf9d144748ea36b4c4ba370483f5e78b770f676ea578685cc733210783",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+          "implementation": ["interpreter: castsSpell trigger (noncreature), surveil 1"],
+          "engineTestIds": [
+            "cards/dragons-rage-channeler.test.ts::dragons-rage-channeler-surveil-reaches-delirium",
+            "cards/dragons-rage-channeler.test.ts::dragons-rage-channeler-three-types-is-not-enough"
+          ],
+          "viewerScenarioIds": [
+            "dragons-rage-channeler-surveil-reaches-delirium",
+            "dragons-rage-channeler-three-types-is-not-enough"
+          ]
+        },
+        {
+          "oracleText": "Delirium — As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.",
+          "implementation": [
+            "interpreter: +2/+2, flying and an attack requirement, each while four card types are in your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/dragons-rage-channeler.test.ts::dragons-rage-channeler-surveil-reaches-delirium",
+            "cards/dragons-rage-channeler.test.ts::dragons-rage-channeler-three-types-is-not-enough"
+          ],
+          "viewerScenarioIds": [
+            "dragons-rage-channeler-surveil-reaches-delirium",
+            "dragons-rage-channeler-three-types-is-not-enough"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bdc2a72a-f1c0-4e67-8e86-1121a4000537": {
+      "name": "Cultist of the Absolute",
+      "oracleSha256": "301da23f0fc71f551d69150135525ed776d3c104351b0f0c78ef461c39464e21",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own get +3/+3 and have flying, deathtouch, \"Ward—Pay 3 life,\" and \"At the beginning of your upkeep, sacrifice a creature.\"",
+          "implementation": [
+            "interpreter: +3/+3, flying, deathtouch, ward (3 life) and an upkeep trigger, each granted to commander creatures you own"
+          ],
+          "engineTestIds": [
+            "cards/cultist-of-the-absolute.test.ts::cultist-of-the-absolute-commander-is-bigger",
+            "cards/cultist-of-the-absolute.test.ts::cultist-of-the-absolute-ward-costs-life",
+            "cards/cultist-of-the-absolute.test.ts::cultist-of-the-absolute-upkeep-sacrifice"
+          ],
+          "viewerScenarioIds": [
+            "cultist-of-the-absolute-commander-is-bigger",
+            "cultist-of-the-absolute-ward-costs-life",
+            "cultist-of-the-absolute-upkeep-sacrifice"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05e6b243-48a6-4a42-bc5f-413441de9c33": {
+      "name": "Elspeth, Sun's Champion",
+      "oracleSha256": "f5b723de7d51cdfef71c94c2dced237a0e5bc85d829562ed7df541619dd1689d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "+1: Create three 1/1 white Soldier creature tokens.",
+          "implementation": ["interpreter: loyalty ability, create three tokens"],
+          "engineTestIds": [
+            "cards/elspeth-suns-champion.test.ts::elspeth-suns-champion-three-soldiers"
+          ],
+          "viewerScenarioIds": ["elspeth-suns-champion-three-soldiers"]
+        },
+        {
+          "oracleText": "−3: Destroy all creatures with power 4 or greater.",
+          "implementation": ["interpreter: loyalty ability, destroyEach (power 4 or greater)"],
+          "engineTestIds": [
+            "cards/elspeth-suns-champion.test.ts::elspeth-suns-champion-destroys-the-big-ones"
+          ],
+          "viewerScenarioIds": ["elspeth-suns-champion-destroys-the-big-ones"]
+        },
+        {
+          "oracleText": "−7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
+          "implementation": [
+            "interpreter: loyalty ability, createEmblem with static abilities (CR 114.4)"
+          ],
+          "engineTestIds": [
+            "cards/elspeth-suns-champion.test.ts::elspeth-suns-champion-emblem-outlives-her"
+          ],
+          "viewerScenarioIds": ["elspeth-suns-champion-emblem-outlives-her"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "94f01534-7bb3-4b1e-8f77-e84156408686": {
+      "name": "Elvish Reclaimer",
+      "oracleSha256": "79cb19f007b4bdeb2656b500bd976fadaaa2c0e09919c00975bf00dfe042326a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature gets +2/+2 as long as there are three or more land cards in your graveyard.",
+          "implementation": [
+            "interpreter: +2/+2 while three or more land cards are in your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/elvish-reclaimer.test.ts::elvish-reclaimer-third-land-makes-it-bigger",
+            "cards/elvish-reclaimer.test.ts::elvish-reclaimer-two-lands-is-not-enough"
+          ],
+          "viewerScenarioIds": [
+            "elvish-reclaimer-third-land-makes-it-bigger",
+            "elvish-reclaimer-two-lands-is-not-enough"
+          ]
+        },
+        {
+          "oracleText": "{2}, {T}, Sacrifice a land: Search your library for a land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: activated ability, search for a land and put it onto the battlefield tapped"
+          ],
+          "engineTestIds": [
+            "cards/elvish-reclaimer.test.ts::elvish-reclaimer-third-land-makes-it-bigger"
+          ],
+          "viewerScenarioIds": ["elvish-reclaimer-third-land-makes-it-bigger"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0259a9ed-0558-4183-b737-871ed5573c32": {
+      "name": "Gran-Gran",
+      "oracleSha256": "c1261f7960b203b8223bc15e5811707457b8938d97b71724de779af65ebfbd19",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Gran-Gran becomes tapped, draw a card, then discard a card.",
+          "implementation": ["interpreter: becomesTapped trigger, draw then discard"],
+          "engineTestIds": ["cards/gran-gran.test.ts::gran-gran-loots-when-tapped"],
+          "viewerScenarioIds": ["gran-gran-loots-when-tapped"]
+        },
+        {
+          "oracleText": "Noncreature spells you cast cost {1} less to cast as long as there are three or more Lesson cards in your graveyard.",
+          "implementation": [
+            "interpreter: cost reduction for noncreature spells while three Lesson cards are in your graveyard"
+          ],
+          "engineTestIds": ["cards/gran-gran.test.ts::gran-gran-third-lesson-discounts"],
+          "viewerScenarioIds": ["gran-gran-third-lesson-discounts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9df37d14-89fa-4a28-98ee-426062b5740d": {
+      "name": "Winter's Rest",
+      "oracleSha256": "da145238bbeea432e62e31c2c69797a989c5c42eb5b263189b0155e03ae70384",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Aura on a creature"],
+          "engineTestIds": [
+            "cards/winters-rest.test.ts::winters-rest-holds-with-another-snow-permanent"
+          ],
+          "viewerScenarioIds": ["winters-rest-holds-with-another-snow-permanent"]
+        },
+        {
+          "oracleText": "When this Aura enters, tap enchanted creature.",
+          "implementation": ["interpreter: enters trigger, tap the enchanted creature"],
+          "engineTestIds": [
+            "cards/winters-rest.test.ts::winters-rest-holds-with-another-snow-permanent",
+            "cards/winters-rest.test.ts::winters-rest-alone-lets-it-untap"
+          ],
+          "viewerScenarioIds": [
+            "winters-rest-holds-with-another-snow-permanent",
+            "winters-rest-alone-lets-it-untap"
+          ]
+        },
+        {
+          "oracleText": "As long as you control another snow permanent, enchanted creature doesn't untap during its controller's untap step.",
+          "implementation": [
+            "interpreter: doesntUntapMatching for the enchanted creature while you control another snow permanent"
+          ],
+          "engineTestIds": [
+            "cards/winters-rest.test.ts::winters-rest-holds-with-another-snow-permanent",
+            "cards/winters-rest.test.ts::winters-rest-alone-lets-it-untap"
+          ],
+          "viewerScenarioIds": [
+            "winters-rest-holds-with-another-snow-permanent",
+            "winters-rest-alone-lets-it-untap"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d9dbe40f-38e9-460a-b84f-4aa22650017e": {
+      "name": "Champion of the Flame",
+      "oracleSha256": "63f9f0a5e01bdb2bb3ace471da4876d8723dbb3f78521d2b4138a9a6fac11085",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample"],
+          "engineTestIds": [
+            "cards/champion-of-the-flame.test.ts::champion-of-the-flame-counts-both"
+          ],
+          "viewerScenarioIds": ["champion-of-the-flame-counts-both"]
+        },
+        {
+          "oracleText": "This creature gets +2/+2 for each Aura and Equipment attached to it.",
+          "implementation": ["interpreter: +2/+2 for each Aura and Equipment attached to it"],
+          "engineTestIds": [
+            "cards/champion-of-the-flame.test.ts::champion-of-the-flame-counts-both"
+          ],
+          "viewerScenarioIds": ["champion-of-the-flame-counts-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a231319d-5d72-4aa6-8868-5987694791cd": {
+      "name": "Bearded Axe",
+      "oracleSha256": "b2105f04a93987bc8ab4a9e513e969be20e72774b4d80d07845be60e346fb69f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+1 for each Dwarf, Equipment, and/or Vehicle you control.",
+          "implementation": [
+            "interpreter: +1/+1 for each permanent you control that is a Dwarf, an Equipment or a Vehicle"
+          ],
+          "engineTestIds": ["cards/bearded-axe.test.ts::bearded-axe-counts-each-kind"],
+          "viewerScenarioIds": ["bearded-axe-counts-each-kind"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": ["cards/bearded-axe.test.ts::bearded-axe-counts-each-kind"],
+          "viewerScenarioIds": ["bearded-axe-counts-each-kind"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "af32757c-9d3c-4f6c-a6fa-d5729a440382": {
+      "name": "Spreading Seas",
+      "oracleSha256": "31b442ab8e449a01e2f79a9f6beaee28139d30d8a9193e93f183fd65cb86d532",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant land",
+          "implementation": ["interpreter: Aura on a land"],
+          "engineTestIds": ["cards/spreading-seas.test.ts::spreading-seas-makes-an-island"],
+          "viewerScenarioIds": ["spreading-seas-makes-an-island"]
+        },
+        {
+          "oracleText": "When this Aura enters, draw a card.",
+          "implementation": ["interpreter: enters trigger, draw a card"],
+          "engineTestIds": ["cards/spreading-seas.test.ts::spreading-seas-makes-an-island"],
+          "viewerScenarioIds": ["spreading-seas-makes-an-island"]
+        },
+        {
+          "oracleText": "Enchanted land is an Island.",
+          "implementation": [
+            "interpreter: sets the land type to Island, which removes the abilities of its rules text (CR 305.7)"
+          ],
+          "engineTestIds": ["cards/spreading-seas.test.ts::spreading-seas-makes-an-island"],
+          "viewerScenarioIds": ["spreading-seas-makes-an-island"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "814e321d-16fd-4f7b-a8d8-2b089be76f2c": {
       "name": "Resculpt",
       "oracleSha256": "463abedb8d8689f72907fe62bbbdd9b845b3f1734edb12888918ba9302135a97",

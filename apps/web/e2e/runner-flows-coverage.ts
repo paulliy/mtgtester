@@ -220,6 +220,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
   }
 
+  /** The only decision-panel button for the option about the card named `card`. */
+  const panelPick = (page: Page, card: string): Locator =>
+    page
+      .locator('.decision-panel .panel-group')
+      .filter({ has: page.getByText(card, { exact: true }) })
+      .getByRole('button')
+      .first();
+  const keyword = (page: Page, seat: string, name: string, word: string): Locator =>
+    permanent(page, seat, name).locator(`.keywords[title*="${word}" i]`);
   const powerToughness = (page: Page, seat: string, name: string, pt: string): Locator =>
     permanent(page, seat, name).locator('.pt').filter({ hasText: pt });
 
@@ -5428,6 +5437,144 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await attack(page, []);
       await passUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
       await expect(powerToughness(page, 'P1', 'Scenario Ogre', '6/6')).toHaveCount(1);
+    },
+    'champions-helm-legend-has-hexproof': async (page) => {
+      await equipTo(page, "Champion's Helm", 'Scenario Chief');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Chief', '5/5'));
+      await expect(keyword(page, 'P1', 'Scenario Chief', 'hexproof')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'hexproof')).toHaveCount(0);
+    },
+    'champions-helm-no-hexproof-on-a-nonlegend': async (page) => {
+      await equipTo(page, "Champion's Helm", 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'hexproof')).toHaveCount(0);
+    },
+    'dragons-rage-channeler-surveil-reaches-delirium': async (page) => {
+      await castOnly(page, 'Scenario Pact');
+      const toGraveyard = cardChoice(page, 'Island', 'Put into graveyard');
+      await passStackUntil(page, toGraveyard);
+      await toGraveyard.click();
+      await passStackUntil(page, powerToughness(page, 'P1', "Dragon's Rage Channeler", '3/3'));
+      await expect(keyword(page, 'P1', "Dragon's Rage Channeler", 'flying')).toHaveCount(1);
+      await attack(page, [["Dragon's Rage Channeler", 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'dragons-rage-channeler-three-types-is-not-enough': async (page) => {
+      await castOnly(page, 'Scenario Pact');
+      const keep = cardChoice(page, 'Island', 'Keep on top');
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(powerToughness(page, 'P1', "Dragon's Rage Channeler", '1/1')).toHaveCount(1);
+      await expect(keyword(page, 'P1', "Dragon's Rage Channeler", 'flying')).toHaveCount(0);
+    },
+    'cultist-of-the-absolute-commander-is-bigger': async (page) => {
+      await castOnly(page, 'Cultist of the Absolute');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Chief', '6/6'));
+      await expect(keyword(page, 'P1', 'Scenario Chief', 'flying')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Scenario Chief', 'deathtouch')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '2/2')).toHaveCount(1);
+    },
+    'cultist-of-the-absolute-ward-costs-life': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      // Destroyed, it goes to the command zone, since it is P1's commander.
+      await passUntil(page, logLine(page, /Scenario Chief is destroyed by Scenario Bolt/));
+      await expect(powerToughness(page, 'P1', 'Scenario Chief', '6/6')).toHaveCount(0);
+    },
+    'cultist-of-the-absolute-upkeep-sacrifice': async (page) => {
+      const bear = panelPick(page, 'Scenario Bear');
+      await passUntil(page, bear);
+      await bear.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Chief')).toHaveCount(1);
+    },
+    'elspeth-suns-champion-three-soldiers': async (page) => {
+      await activateNamed(page, "Elspeth, Sun's Champion", /Soldier/);
+      const soldiers = permanent(page, 'P1', 'Soldier');
+      await passStackUntil(page, soldiers.first());
+      await expect(soldiers.locator('.stack-count-badge')).toContainText('3');
+      await expect(permanent(page, 'P1', "Elspeth, Sun's Champion")).toContainText('loyalty×5');
+    },
+    'elspeth-suns-champion-destroys-the-big-ones': async (page) => {
+      await activateNamed(page, "Elspeth, Sun's Champion", /Destroy/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Giant'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Giant')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'elspeth-suns-champion-emblem-outlives-her': async (page) => {
+      await activateNamed(page, "Elspeth, Sun's Champion", /emblem/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Giant', '6/6'));
+      await expect(permanent(page, 'P1', "Elspeth, Sun's Champion")).toHaveCount(0);
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'flying')).toHaveCount(1);
+      await expect(powerToughness(page, 'P2', 'Scenario Bear', '2/2')).toHaveCount(1);
+      await attack(page, [['Scenario Giant', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+    },
+    'elvish-reclaimer-third-land-makes-it-bigger': async (page) => {
+      await activateOnly(page, 'Elvish Reclaimer');
+      await chooseOnBoard(page, 'Forest');
+      const swamp = panelPick(page, 'Swamp');
+      await passStackUntil(page, swamp);
+      await swamp.click();
+      await passStackUntil(page, tapBadge(page, 'P1', 'Swamp'));
+      await expect(powerToughness(page, 'P1', 'Elvish Reclaimer', '3/4')).toHaveCount(1);
+    },
+    'elvish-reclaimer-two-lands-is-not-enough': async (page) => {
+      await expect(powerToughness(page, 'P1', 'Elvish Reclaimer', '1/2')).toHaveCount(1);
+    },
+    'gran-gran-third-lesson-discounts': async (page) => {
+      await castOnly(page, 'Scenario Lesson');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+    },
+    'gran-gran-loots-when-tapped': async (page) => {
+      await attack(page, [['Gran-Gran', 'P2']]);
+      const discard = cardChoice(page, 'Scenario Bear', 'Discard');
+      await passUntil(page, discard);
+      await discard.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(hand(page, 'Island')).toHaveCount(1);
+    },
+    'winters-rest-holds-with-another-snow-permanent': async (page) => {
+      await castAt(page, "Winter's Rest", ['P2', 'Scenario Bear'], /Winter's Rest[^]*resolves/);
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Bear'));
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'winters-rest-alone-lets-it-untap': async (page) => {
+      await castAt(page, "Winter's Rest", ['P2', 'Scenario Bear'], /Winter's Rest[^]*resolves/);
+      await passStackUntil(page, logLine(page, /tap enchanted creature[^]*resolves/));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'champion-of-the-flame-counts-both': async (page) => {
+      await castAt(
+        page,
+        'Scenario Mantle',
+        ['P1', 'Champion of the Flame'],
+        /Scenario Mantle[^]*resolves/,
+      );
+      await equipTo(page, 'Scenario Strap', 'Champion of the Flame');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Champion of the Flame', '5/5'));
+      await attack(page, [['Champion of the Flame', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'bearded-axe-counts-each-kind': async (page) => {
+      await equipTo(page, 'Bearded Axe', 'Scenario Mason');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Mason', '4/4'));
+      await expect(powerToughness(page, 'P2', 'Scenario Mason', '1/1')).toHaveCount(1);
+    },
+    'spreading-seas-makes-an-island': async (page) => {
+      await castAt(page, 'Spreading Seas', ['P1', 'Scenario Grove'], /Spreading Seas[^]*resolves/);
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(tapBadge(page, 'P1', 'Scenario Grove')).toHaveCount(1);
     },
   };
 }

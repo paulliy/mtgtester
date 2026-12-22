@@ -1676,6 +1676,8 @@ export type Effect =
       op: 'createEmblem';
       name: string;
       abilities: Ability[];
+      /** "Creatures you control get +2/+2 and have flying": "you" is the emblem's owner (CR 114.2). */
+      staticEffects?: StaticEffect[];
       /** "Target player gets an emblem" (Rowan Kenrith): that player owns it, not the controller. */
       forPlayer?: EffectRef;
     }

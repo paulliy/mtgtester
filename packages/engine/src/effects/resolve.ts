@@ -5254,6 +5254,9 @@ function* executeAbilityEffects(
           name: effect.name,
           controllerId: owner.id,
           abilities: effect.abilities,
+          ...(effect.staticEffects === undefined
+            ? {}
+            : { staticEffects: effect.staticEffects, timestamp: ctx.state.nextTimestamp++ }),
         });
         emit(ctx, 'createEmblem', { player: owner.id, name: effect.name }, owner.id);
         break;
