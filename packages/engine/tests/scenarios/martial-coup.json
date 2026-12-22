@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "card": "Martial Coup",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "martial-coup-x-five-destroys-others",
+      "title": "Martial Coup: with X = 5, every other creature is destroyed",
+      "clauses": [1],
+      "instructions": ["Cast Martial Coup with X = 5."],
+      "expectedOutcome": "P1 has five Soldier tokens. Scenario Bear and Scenario Ogre are destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["Martial Coup"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Martial Coup.*X ?= ?5/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier", "Soldier", "Soldier"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "martial-coup-x-four-destroys-nothing",
+      "title": "Martial Coup: with X = 4, no creature is destroyed",
+      "clauses": [1],
+      "instructions": ["Cast Martial Coup with X = 4."],
+      "expectedOutcome": "P1 has four Soldier tokens, and Scenario Bear and Scenario Ogre stay.",
+      "seats": {
+        "P1": {
+          "hand": ["Martial Coup"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Martial Coup.*X ?= ?4/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier", "Soldier", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1027,6 +1027,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cling-to-dust.json',
+    file: scenarioFile(
+      'cling-to-dust.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cling-to-dust.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cloudfin-raptor.json',
     file: scenarioFile(
       'cloudfin-raptor.json',
@@ -1404,6 +1414,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'descent-of-the-dragons.json',
+    file: scenarioFile(
+      'descent-of-the-dragons.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/descent-of-the-dragons.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'desolation-twin.json',
     file: scenarioFile(
       'desolation-twin.json',
@@ -1683,6 +1706,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'druidic-satchel.json',
+    file: scenarioFile(
+      'druidic-satchel.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/druidic-satchel.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'duke-ulder-ravengard.json',
     file: scenarioFile(
       'duke-ulder-ravengard.json',
@@ -1701,6 +1737,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'dwarven-grunt.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/dwarven-grunt.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'edric-spymaster-of-trest.json',
+    file: scenarioFile(
+      'edric-spymaster-of-trest.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/edric-spymaster-of-trest.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3205,6 +3254,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'martial-coup.json',
+    file: scenarioFile(
+      'martial-coup.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/martial-coup.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'mask-of-riddles.json',
     file: scenarioFile(
       'mask-of-riddles.json',
@@ -4298,6 +4357,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'resculpt.json',
+    file: scenarioFile(
+      'resculpt.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/resculpt.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'retrofitted-transmogrant.json',
     file: scenarioFile(
       'retrofitted-transmogrant.json',
@@ -4506,6 +4575,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/searslicer-goblin.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'second-harvest.json',
+    file: scenarioFile(
+      'second-harvest.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/second-harvest.json', import.meta.url),
         'utf8',
       ),
     ),

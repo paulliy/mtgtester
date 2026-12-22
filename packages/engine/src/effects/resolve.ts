@@ -16,6 +16,7 @@ import {
 } from '../cards/tokens';
 import {
   discover,
+  revealCard,
   revealFromTopUntil,
   revealUntilAura,
   exileEachUntilNonlandAndCast,
@@ -61,6 +62,7 @@ import {
   findObjectByCardId,
   gatherRuleStatics,
   lifeGainProhibited,
+  spellCandidate,
   spellDefinitionOf,
 } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
@@ -174,6 +176,7 @@ import {
   copiableDefinition,
   createTokens,
   paysEntersUnlessDiscard,
+  createTokenGroups,
   createTokensForPlayers,
   canAttach,
   moveObject,
@@ -2610,6 +2613,84 @@ function* executeAbilityEffects(
    * over at 0.
    */
   let lifeLostThisWay = 0;
+  /** Ask one player a yes-or-no question as this resolves (CR 608.2d). */
+  const playerAccepts = function* (
+    player: PlayerId,
+    prompt: string,
+    yes: string,
+    no: string,
+  ): GameGen<boolean> {
+    const answer = yield {
+      decisionType: 'general' as const,
+      player,
+      prompt: `${source.name}: ${prompt}`,
+      options: [
+        { type: 'accept', description: yes },
+        { type: 'decline', description: no },
+      ],
+    };
+    return answer.index === 0;
+  };
+  /** The token a "copy of `original`, except …" effect of this ability makes (CR 707.2, 707.9). */
+  const copySpecOf = (
+    original: EnginePermanent,
+    options: Partial<Extract<Effect, { op: 'createTokenCopyOf' }>>,
+  ) => {
+    const baseSpec = tokenSpecCopying(ctx, original, options.exceptNonLegendary === true);
+    return {
+      ...baseSpec,
+      ...(options.addTypes !== undefined
+        ? {
+            types: [...new Set([...baseSpec.types, ...options.addTypes])],
+            // "… an artifact in addition to its other types" shows on the type line too.
+            typeLine: withAddedCardTypes(
+              baseSpec.typeLine,
+              options.addTypes.filter((t) => !baseSpec.types.includes(t)),
+            ),
+          }
+        : {}),
+      ...(options.powerOverride !== undefined
+        ? {
+            power:
+              typeof options.powerOverride === 'number'
+                ? options.powerOverride
+                : evaluateValueIn(ctx, options.powerOverride, scope),
+          }
+        : {}),
+      ...(options.toughnessOverride !== undefined
+        ? {
+            toughness:
+              typeof options.toughnessOverride === 'number'
+                ? options.toughnessOverride
+                : evaluateValueIn(ctx, options.toughnessOverride, scope),
+          }
+        : {}),
+      ...(options.addKeywords !== undefined
+        ? { keywords: [...new Set([...(baseSpec.keywords ?? []), ...options.addKeywords])] }
+        : {}),
+    };
+  };
+  /** What the latest mass or multi-target removal of this ability destroyed or exiled. */
+  let removedThisWay:
+    | { how: 'destroyed' | 'exiled'; objects: { controllerId: PlayerId; creature: boolean }[] }
+    | undefined;
+  /** The legal targets the latest multi-target removal acted on, removed or not. */
+  let removalTargets: { controllerId: PlayerId; creature: boolean }[] | undefined;
+  const noteRemovalTargets = (permanents: readonly EnginePermanent[]): void => {
+    removalTargets = permanents.map((permanent) => ({
+      controllerId: permanent.controllerId,
+      creature: computeCharacteristics(ctx, permanent).types.includes('Creature'),
+    }));
+  };
+  const noteExiled = (permanents: readonly EnginePermanent[]): void => {
+    removedThisWay = {
+      how: 'exiled',
+      objects: permanents.map((permanent) => ({
+        controllerId: permanent.controllerId,
+        creature: computeCharacteristics(ctx, permanent).types.includes('Creature'),
+      })),
+    };
+  };
   // The extra turn the latest `takeExtraTurn` here queued, for "that turn" (Final Fortune).
   let lastExtraTurn: { id: string; playerId: PlayerId } | undefined;
   /** Stable card identities captured by one effect for later effects in this resolution. */
@@ -2645,10 +2726,24 @@ function* executeAbilityEffects(
     const object = findObjectById(ctx, id) as { controllerId?: PlayerId } | undefined;
     refControllerCache.set(slot, player?.id ?? stack?.controllerId ?? object?.controllerId);
     if (player !== undefined || stack !== undefined) refStableIdCache.set(slot, id);
-    if (stack?.kind === 'spell')
-      (scope.targetSpellManaValues ??= {})[slot] = spellManaValue(
-        spellDefinitionOf(ctx, stack),
-        stack.announcedX,
+    if (stack?.kind === 'spell') {
+      const definition = spellDefinitionOf(ctx, stack);
+      const manaValue = spellManaValue(definition, stack.announcedX);
+      (scope.targetSpellManaValues ??= {})[slot] = manaValue;
+      (scope.targetCandidates ??= {})[slot] = {
+        ...spellCandidate(ctx, stack.controllerId, definition, stack.sourceCardId),
+        manaValue,
+      };
+    }
+    const graveyardOwner = ctx.state.players.find((candidate) =>
+      candidate.graveyard.some((card) => card.id === id),
+    );
+    const graveyardCard = graveyardOwner?.graveyard.find((card) => card.id === id);
+    if (graveyardOwner !== undefined && graveyardCard !== undefined)
+      (scope.targetCandidates ??= {})[slot] = offBattlefieldCandidate(
+        ctx,
+        graveyardCard,
+        graveyardOwner.id,
       );
   }
   const stillLegal = (id: ObjectId, spec: TargetSpec, slot?: number): boolean =>
@@ -2739,6 +2834,10 @@ function* executeAbilityEffects(
   const ref = (r: EffectRef): ObjectId | null => {
     if (typeof r === 'object') {
       // The controller of a targeted permanent, as of resolution (a player id, like 'eventPlayer').
+      if (r.controllerOf === 'triggerObject') {
+        const facts = eventObjectFacts(ctx, scope);
+        return (facts?.candidate.controllerId ?? null) as ObjectId | null;
+      }
       const permanentId = ref(r.controllerOf);
       const permanent = permanentId === null ? undefined : findPermanent(ctx, permanentId);
       if (permanent !== undefined) return permanent.controllerId as unknown as ObjectId;
@@ -3624,15 +3723,25 @@ function* executeAbilityEffects(
           emit(ctx, 'exile', { target: perm.name, source: source.name });
           exiled.push(perm);
         }
+        noteExiled(exiled);
+        noteRemovalTargets(exiled);
         yield* movePermanentsTogether(ctx, exiled, { zone: 'exile' });
         break;
       }
       case 'destroyEachChosen': {
-        for (const chosen of legalChosenPermanents(effect.targetSlot)) {
-          const permanent = findPermanent(ctx, chosen.id);
-          if (permanent === undefined) continue;
-          yield* destroyPermanent(ctx, source, permanent, false);
-        }
+        // One instruction destroys them all at once (CR 608.2c, 701.8a).
+        const chosenTargets = legalChosenPermanents(effect.targetSlot);
+        noteRemovalTargets(chosenTargets);
+        const facts = yield* destroySimultaneously(ctx, source, chosenTargets, false);
+        removedThisWay = {
+          how: 'destroyed',
+          objects: facts
+            .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
+            .map(({ controllerId, creature }) => ({
+              controllerId: controllerId as PlayerId,
+              creature,
+            })),
+        };
         break;
       }
       case 'tapEachChosen': {
@@ -4133,7 +4242,17 @@ function* executeAbilityEffects(
       case 'destroyEach': {
         // CR 701.7: evaluate indestructibility before any static-granting permanent leaves.
         // Replacements and all death watchers likewise see one simultaneous departure event.
-        const affected = affectedBy(ctx, source, effect.selector, extraScope?.eventPlayerId);
+        const spared = new Set(
+          effect.exceptCreatedThisWay === true
+            ? [
+                ...(scope.createdThisWay ?? []),
+                ...createdThisResolutionEvent.map((token) => token.id),
+              ]
+            : [],
+        );
+        const affected = affectedBy(ctx, source, effect.selector, extraScope?.eventPlayerId).filter(
+          (permanent) => !spared.has(permanent.id),
+        );
         const facts = yield* destroySimultaneously(
           ctx,
           source,
@@ -4146,6 +4265,7 @@ function* executeAbilityEffects(
         scope.destroyedThisWay = facts
           .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
           .map(({ controllerId, token, creature }) => ({ controllerId, token, creature }));
+        removedThisWay = { how: 'destroyed', objects: scope.destroyedThisWay };
         break;
       }
       case 'exileTargetPlayerGraveyard': {
@@ -4886,9 +5006,9 @@ function* executeAbilityEffects(
       }
       case 'exileEach': {
         // Same fixed-set rule as `returnToHandEach`/`destroyEach` above it.
-        yield* movePermanentsTogether(ctx, affectedBy(ctx, source, effect.selector), {
-          zone: 'exile',
-        });
+        const affected = affectedBy(ctx, source, effect.selector);
+        noteExiled(affected);
+        yield* movePermanentsTogether(ctx, affected, { zone: 'exile' });
         break;
       }
       case 'graveyardToBattlefieldEach':
@@ -5801,6 +5921,11 @@ function* executeAbilityEffects(
         const target =
           targetId === null ? undefined : ctx.state.players.find((p) => p.id === targetId);
         if (target === undefined) break;
+        if (
+          effect.optional === true &&
+          !(yield* playerAccepts(target.id, 'draw?', 'Draw', "Don't"))
+        )
+          break;
         yield* drawCards(ctx, target, amountOf(effect.count));
         break;
       }
@@ -8461,7 +8586,167 @@ function* executeAbilityEffects(
         const targetId = ref(effect.target);
         if (effect.opponentsOnly === true && targetId === controller.id) break;
         if (targetId !== null && ctx.state.players.some((player) => player.id === targetId)) {
-          createTokens(ctx, effect.spec, amountOf(effect.count), targetId as PlayerId);
+          if (
+            effect.optional === true &&
+            !(yield* playerAccepts(
+              targetId as PlayerId,
+              `create a ${effect.spec.name} token?`,
+              'Create it',
+              "Don't create it",
+            ))
+          )
+            break;
+          yield* createTokenGroups(ctx, [
+            {
+              id: targetId as PlayerId,
+              tokens: [{ spec: effect.spec, count: amountOf(effect.count) }],
+            },
+          ]);
+        }
+        break;
+      }
+      case 'createTokensForRemoved': {
+        const removed =
+          effect.how === 'targets'
+            ? removalTargets
+            : removedThisWay?.how === effect.how
+              ? removedThisWay.objects
+              : undefined;
+        if (removed === undefined)
+          throw new EngineInvariantError(
+            'resolve.createTokensForRemoved',
+            `no earlier effect of this ability removed anything (${effect.how})`,
+          );
+        const counted = removed.filter((object) => effect.creature !== true || object.creature);
+        const creators =
+          effect.creator === 'you'
+            ? [controller.id]
+            : playersInApnapOrder(ctx).map((player) => player.id);
+        createdThisResolutionEvent.push(
+          ...(yield* createTokenGroups(
+            ctx,
+            creators.map((id) => ({
+              id,
+              tokens: [
+                {
+                  spec: effect.spec,
+                  count: counted.filter(
+                    (object) => effect.creator === 'you' || object.controllerId === id,
+                  ).length,
+                },
+              ],
+            })),
+          )),
+        );
+        break;
+      }
+      case 'createTokenCopiesOfEach': {
+        const originals = affectedBy(ctx, source, effect.selector);
+        const creators =
+          effect.creator === 'you'
+            ? [controller.id]
+            : playersInApnapOrder(ctx).map((player) => player.id);
+        const plans = [];
+        for (const id of creators) {
+          const tokens: { spec: TokenSpec; count: number; multiplied?: true }[] = [];
+          for (const original of originals) {
+            if (effect.creator === 'controller' && original.controllerId !== id) continue;
+            const spec = copySpecOf(original, {
+              ...(effect.exceptNonLegendary === true ? { exceptNonLegendary: true } : {}),
+              ...(effect.addTypes === undefined ? {} : { addTypes: effect.addTypes }),
+              ...(effect.addKeywords === undefined ? {} : { addKeywords: effect.addKeywords }),
+            });
+            // A copy of Mox Diamond enters only if its controller discards a land for it, and
+            // each token a doubler would add asks on its own (CR 707.5, 614.12).
+            const cost = copiableDefinition(ctx, original).entersUnlessDiscard;
+            if (cost === undefined) {
+              tokens.push({ spec, count: 1 });
+              continue;
+            }
+            let entering = 0;
+            const wouldCreate = tokenCreationMultiplierFor(ctx, id);
+            for (let n = 0; n < wouldCreate; n++)
+              if (yield* paysEntersUnlessDiscard(ctx, original, id, cost)) entering++;
+            tokens.push({ spec, count: entering, multiplied: true });
+          }
+          plans.push({ id, tokens });
+        }
+        createdThisResolutionEvent.push(...(yield* createTokenGroups(ctx, plans)));
+        break;
+      }
+      case 'revealTopThen': {
+        const player =
+          effect.who === 'you'
+            ? controller
+            : ctx.state.players.find((candidate) => candidate.id === scope.eventPlayerId);
+        const top = player?.library[0];
+        if (player === undefined || top === undefined) break;
+        if (
+          effect.optional === true &&
+          !(yield* playerAccepts(
+            player.id,
+            'reveal the top card of your library?',
+            'Reveal it',
+            "Don't reveal it",
+          ))
+        )
+          break;
+        if (effect.look !== true) revealCard(ctx, player.id, top);
+        const candidate = offBattlefieldCandidate(ctx, top, player.id);
+        const selectorSource = { cardId: source.cardId, controllerId: controller.id };
+        const matching = effect.branches.filter((entry) =>
+          selectMatches(candidate, entry.filter, selectorSource),
+        );
+        const pending: (typeof effect.elseBranch)[] =
+          matching.length > 0 ? [...matching] : [effect.elseBranch];
+        for (let branch = pending.shift(); branch !== undefined; branch = pending.shift()) {
+          const put = branch.put;
+          if (put !== undefined && player.library.includes(top)) {
+            const place =
+              put.to === 'battlefield'
+                ? 'onto the battlefield'
+                : put.to === 'hand'
+                  ? 'into your hand'
+                  : put.to === 'graveyard'
+                    ? 'into your graveyard'
+                    : 'on the bottom of your library';
+            if (
+              put.may !== true ||
+              (yield* playerAccepts(
+                player.id,
+                `put ${top.name} ${place}?`,
+                `Put it ${place}`,
+                put.declined === 'else' &&
+                  effect.elseBranch.put?.to === 'hand' &&
+                  effect.elseBranch.put.may !== true
+                  ? 'Put it into your hand'
+                  : put.to === 'libraryBottom'
+                    ? 'Leave it on top'
+                    : `Don't put it ${place}`,
+              ))
+            ) {
+              if (put.to === 'libraryBottom')
+                yield* moveObject(ctx, top, { zone: 'library', libraryPosition: 'bottom' });
+              else if (put.to === 'battlefield')
+                yield* moveObject(ctx, top, {
+                  zone: 'battlefield',
+                  controllerId: player.id,
+                  ...(put.tapped === true ? { entersTapped: true } : {}),
+                });
+              else yield* moveObject(ctx, top, { zone: put.to });
+            } else if (put.declined === 'else') pending.push(effect.elseBranch);
+          }
+          if (branch.effects.length > 0)
+            yield* executeAbility(
+              ctx,
+              source,
+              { ...ability, effects: branch.effects },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+              countTargets,
+              divisionAmounts,
+            );
         }
         break;
       }
@@ -8476,7 +8761,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'eachOpponentCreatesTokens': {
-        createTokensForPlayers(
+        yield* createTokensForPlayers(
           ctx,
           effect.spec,
           amountOf(effect.count),
@@ -8491,7 +8776,7 @@ function* executeAbilityEffects(
           controller.id,
           'to create tokens with you',
         );
-        createTokensForPlayers(ctx, effect.spec, amountOf(effect.count), [
+        yield* createTokensForPlayers(ctx, effect.spec, amountOf(effect.count), [
           controller.id,
           ...(chosen === null ? [] : [chosen]),
         ]);
@@ -8630,39 +8915,7 @@ function* executeAbilityEffects(
               : undefined);
         }
         if (original === undefined) break;
-        const baseSpec = tokenSpecCopying(ctx, original, copyOptions.exceptNonLegendary === true);
-        const spec = {
-          ...baseSpec,
-          ...(copyOptions.addTypes !== undefined
-            ? {
-                types: [...new Set([...baseSpec.types, ...copyOptions.addTypes])],
-                // "… an artifact in addition to its other types" shows on the type line too.
-                typeLine: withAddedCardTypes(
-                  baseSpec.typeLine,
-                  copyOptions.addTypes.filter((t) => !baseSpec.types.includes(t)),
-                ),
-              }
-            : {}),
-          ...(copyOptions.powerOverride !== undefined
-            ? {
-                power:
-                  typeof copyOptions.powerOverride === 'number'
-                    ? copyOptions.powerOverride
-                    : evaluateValueIn(ctx, copyOptions.powerOverride, scope),
-              }
-            : {}),
-          ...(copyOptions.toughnessOverride !== undefined
-            ? {
-                toughness:
-                  typeof copyOptions.toughnessOverride === 'number'
-                    ? copyOptions.toughnessOverride
-                    : evaluateValueIn(ctx, copyOptions.toughnessOverride, scope),
-              }
-            : {}),
-          ...(copyOptions.addKeywords !== undefined
-            ? { keywords: [...new Set([...(baseSpec.keywords ?? []), ...copyOptions.addKeywords])] }
-            : {}),
-        };
+        const spec = copySpecOf(original, copyOptions);
         // The copied characteristics bring their own entry replacement (CR 707.5, 614.12): each
         // token copy of Mox Diamond the event would create, a doubler's extras included, enters
         // only if its controller discards a land card for it, and otherwise is never created.
@@ -10543,7 +10796,15 @@ function* executeAbilityEffects(
             targets,
             effectiveTriggerObjectCardId,
             effect.checkTarget === undefined
-              ? extraScope
+              ? createdThisResolutionEvent.length === 0
+                ? extraScope
+                : {
+                    ...extraScope,
+                    createdThisWay: [
+                      ...(scope.createdThisWay ?? []),
+                      ...createdThisResolutionEvent.map((token) => token.id),
+                    ],
+                  }
               : {
                   ...extraScope,
                   eventObjectId: checkTargetId ?? '',

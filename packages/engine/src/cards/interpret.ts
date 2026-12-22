@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { createsTokens } from './grammar/follow-ups';
 import {
   mergeLinkedSentences,
   printedWording,
@@ -1589,11 +1590,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
         // "{X}: Until end of turn, creatures you control have base power and toughness X/X"
         // (Mirror Entity): X is announced as the ability is activated (CR 107.3a, 602.2b).
         ...(costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0) ? { xBound: true } : {}),
-        ...(effects.filter(
-          (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
-        ).length === 1
-          ? { afterCreateToken: true }
-          : {}),
+        ...(effects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
         ...(lastTarget === undefined
           ? {}
           : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
@@ -2247,7 +2244,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         // "for each <noun>" counts like the general arm above; a non-X amount multiplies it.
         // "for each Equipment attached to it" (Golem-Skin Gauntlets): "it" is the creature this
         // source is attached to, so the count is that creature's attachments, any controller.
-        const attachedTo = countClause.match(/^(aura|equipment|aura and equipment) attached to it$/);
+        const attachedTo = countClause.match(
+          /^(aura|equipment|aura and equipment) attached to it$/,
+        );
         const countVal: Value | null =
           m[4] !== 'for each'
             ? null
@@ -6633,11 +6632,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
           allocCount: lineAllocCount,
-          ...(lineEffects.filter(
-            (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
-          ).length === 1
-            ? { afterCreateToken: true }
-            : {}),
+          ...(lineEffects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
           ...(lastTarget === undefined
             ? {}
             : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),

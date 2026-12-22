@@ -292,6 +292,7 @@ const conditionShapes = {
   triggerObjectHadToAttackThisCombat: {},
   triggerObjectMatches: { selector: selector },
   sourceMatches: { selector: selector },
+  targetWas: { target: reference, selector: selector },
   compareValues: {
     left: (value, path, issues) => numericExpression(value, path, issues),
     cmp: oneOf('>=', '<=', '=='),
@@ -693,6 +694,9 @@ const effectExpressions = {
   createAttachedToken: {},
   createTokenForEachOpponent: {},
   createTokenForPlayer: { count: numberValue },
+  createTokensForRemoved: {},
+  createTokenCopiesOfEach: { selector: selector },
+  revealTopThen: {},
   createTokenForEachPlayerExceptTarget: { count: numberValue },
   eachOpponentCreatesTokens: { count: numberValue },
   shareTokensWithChosenOpponent: { count: numberValue },

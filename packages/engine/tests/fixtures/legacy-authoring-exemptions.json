@@ -643,11 +643,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/silverquill-influence-remaining.ts",
-      "sha256": "7458a421b5c995fe338da800a3a4dc09a8760fe7d2622e3a24998c8154bc183c",
-      "description": "Parasitic Impetus"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/silverquill-influence-remaining.ts",
       "sha256": "cc271b58a9446e48cf313ba3a96efddab373e68cd819c0111839d84e84687799",
       "description": "Sram, Senior Edificer"
     },
@@ -668,7 +663,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/silverquill-influence.ts",
-      "sha256": "dcecde2ad08b8d9f1f6feae1012210068ba4aa19e6b71119f1c7f84f45a9706d",
+      "sha256": "616ce8d582a682498390d76ee1ccca78e37dcd93e7061c0e073e9b393a8787fd",
       "description": "registerSILVERQUILL_INFLUENCEOverrides"
     },
     {

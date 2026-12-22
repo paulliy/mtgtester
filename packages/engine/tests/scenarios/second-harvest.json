@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Second Harvest",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "second-harvest-copies-each-token",
+      "title": "Second Harvest: each token you control is copied",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rally for a Soldier token, then cast Second Harvest."],
+      "expectedOutcome": "P1 has two Soldier tokens. Scenario Bear, which isn't a token, isn't copied.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally", "Second Harvest"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Plains", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Second Harvest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Second Harvest"]
+          }
+        }
+      ]
+    }
+  ]
+}

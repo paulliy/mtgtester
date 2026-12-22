@@ -1798,81 +1798,13 @@ export function* moveObject(
     }
 
     // It may have gone to a graveyard instead of entering (a copy of Mox Diamond).
-    const entered = ctx.state.battlefield.includes(perm);
-    const chars = computeCharacteristics(ctx, perm);
-    if (entered && chars.types.includes('Creature') && chars.keywords.includes('riot')) {
-      const outcome = yield {
-        decisionType: 'general',
-        player: controllerId,
-        prompt: `Riot choice for ${perm.name}: choose a +1/+1 counter or haste`,
-        options: [
-          {
-            type: 'riotCounter',
-            description: `Put a +1/+1 counter on ${perm.name}`,
-            payload: perm.id,
-          },
-          {
-            type: 'riotHaste',
-            description: `Give ${perm.name} haste until end of turn`,
-            payload: perm.id,
-          },
-        ],
-      };
-      if (outcome.index === 1) {
-        ctx.state.effects.push({
-          id: `eff-${ctx.state.nextObjectNum++}`,
-          sourceId: perm.cardId,
-          description: `${perm.name} gains haste until end of turn (Riot)`,
-          targetCardIds: [perm.cardId],
-          kind: 'grantKeyword',
-          keyword: 'haste',
-          timestamp: ctx.state.nextTimestamp++,
-        });
-        emit(ctx, 'grantKeyword', { source: 'Riot', target: perm.name, keyword: 'haste' });
-      } else {
-        const count = yield* chooseCounterReplacementOrder(
-          ctx,
-          perm.controllerId,
-          perm.name,
-          '+1/+1',
-          1,
-          counterReplacementsFor(ctx, perm, '+1/+1'),
-        );
-        perm.counters['+1/+1'] = (perm.counters['+1/+1'] ?? 0) + count;
-        emit(ctx, 'putCounter', { target: perm.name, counter: '+1/+1', count });
-      }
-    }
-
-    // As-enters modal choice (CR 614.1c), e.g. Caged Sun's color or Frontier Siege's mode.
-    // Resolved here, before anything else can observe the permanent, so nothing built on
-    // `chosenOption` can ever run before it exists.
-    if (entered && !target.faceDown && entryDef.entersChoosingOption !== undefined) {
-      const { prompt, domain } = entryDef.entersChoosingOption;
-      const options =
-        domain === 'creatureType'
-          ? creatureTypeChoicesFor(ctx, controllerId)
-          : (entryDef.entersChoosingOption.options ?? []);
-      if (options.length === 0) {
-        // Nothing to choose from — a Cavern of Souls in a deck with no creatures at all. The
-        // permanent still enters; it simply never records a choice, and every "of the chosen
-        // type" clause reading `chosenOption` correctly matches nothing.
-        debug(ctx, 'decision', `${perm.name}: no options for as-enters choice, skipping`);
-      } else {
-        const outcome = yield {
-          decisionType: 'general',
-          player: controllerId,
-          prompt: `${perm.name}: ${prompt}`,
-          // No `payload` — resolved by `outcome.index` below, and `o.key` (e.g. "Khans", "red")
-          // is not an on-screen object id. Setting it as payload would make `interactionFor`
-          // treat this as "click the board object with this id," which nothing on the board has,
-          // stranding the choice unreachable for a human player (the same bug class as
-          // `searchLibrary`'s raw card-id payloads).
-          options: options.map((o) => ({ type: 'chooseOption', description: o.label })),
-        };
-        const chosen = options[outcome.index]?.key;
-        if (chosen !== undefined) perm.chosenOption = chosen;
-      }
-    }
+    if (ctx.state.battlefield.includes(perm))
+      yield* chooseAsItEnters(
+        ctx,
+        perm,
+        controllerId,
+        target.faceDown === true ? undefined : entryDef,
+      );
   } else {
     next = reincarnate(ctx, obj, target.zone);
     const owner = playerById(ctx, obj.ownerId);
@@ -2450,6 +2382,8 @@ export interface TokenGroup {
   named: boolean;
   /** An additional token a "those tokens plus" replacement added. */
   added?: true;
+  /** `count` already includes the doublers (its creator paid for each token, Mox Diamond copies). */
+  multiplied?: true;
 }
 
 export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): TokenReplacement[] {
@@ -2503,7 +2437,11 @@ function applyTokenReplacement(
   replacement: TokenReplacement,
 ): TokenGroup[] {
   return replacement.kind === 'multiply'
-    ? groups.map((group) => ({ ...group, count: group.count * replacement.multiplier }))
+    ? groups.map((group) =>
+        group.multiplied === true
+          ? group
+          : { ...group, count: group.count * replacement.multiplier },
+      )
     : [...groups, { spec: replacement.extra, count: 1, named: false, added: true }];
 }
 
@@ -2521,15 +2459,14 @@ function defaultTokenReplacement(applicable: readonly TokenReplacement[]): Token
  * for an artifact token lets Queen Allenal add a Soldier. `pick` chooses among those that apply.
  */
 function replaceTokenEvent(
-  spec: TokenSpec,
-  count: number,
+  initial: readonly TokenGroup[],
   replacements: readonly TokenReplacement[],
   pick: (
     applicable: readonly TokenReplacement[],
     groups: readonly TokenGroup[],
   ) => TokenReplacement,
 ): TokenGroup[] {
-  let groups: TokenGroup[] = [{ spec, count, named: true }];
+  let groups: TokenGroup[] = [...initial];
   let pending = [...replacements];
   for (;;) {
     const applicable = pending.filter((replacement) =>
@@ -2567,19 +2504,19 @@ export function planTokenCreation(
 ): TokenGroup[] {
   if (count <= 0) return [];
   // Reads only: one layer digest serves the replacement scan and the Manufactor scan.
-  return withReadScope(ctx, () => planTokenCreationIn(ctx, spec, count, controllerId, order));
+  return withReadScope(ctx, () =>
+    planTokenCreationIn(ctx, [{ spec, count, named: true }], controllerId, order),
+  );
 }
 
 function planTokenCreationIn(
   ctx: GameContext,
-  spec: TokenSpec,
-  count: number,
+  initial: readonly TokenGroup[],
   controllerId: PlayerId,
   order?: readonly string[],
 ): TokenGroup[] {
   const groups = replaceTokenEvent(
-    spec,
-    count,
+    initial,
     tokenReplacementsFor(ctx, controllerId),
     (applicable) => {
       for (const id of order ?? []) {
@@ -2610,8 +2547,23 @@ export function* chooseTokenReplacementOrder(
   count: number,
   controllerId: PlayerId,
 ): GameGen<string[]> {
+  return yield* chooseTokenEventOrder(ctx, [{ spec, count, named: true }], controllerId);
+}
+
+/** The same CR 616.1 choice for one creation event that may hold several kinds of token. */
+function* chooseTokenEventOrder(
+  ctx: GameContext,
+  tokens: readonly TokenGroup[],
+  controllerId: PlayerId,
+): GameGen<string[]> {
   const chosen: string[] = [];
-  if (count <= 0) return chosen;
+  const initial = tokens.filter(({ count }) => count > 0);
+  const first = initial[0];
+  if (first === undefined) return chosen;
+  const total = initial.reduce((sum, { count }) => sum + count, 0);
+  const label = initial.every(({ spec }) => spec.name === first.spec.name)
+    ? `${total} ${first.spec.name} token${total === 1 ? '' : 's'}`
+    : `${total} tokens`;
   const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId));
   if (!all.some((r) => r.kind === 'add') || !all.some((r) => r.kind === 'multiply')) return chosen;
   const outcomeAfter = (groups: readonly TokenGroup[], first: TokenReplacement): string => {
@@ -2636,7 +2588,7 @@ export function* chooseTokenReplacementOrder(
     const outcome = yield {
       decisionType: 'general',
       player: controllerId,
-      prompt: `Choose which effect applies first to creating ${count} ${spec.name} token${count === 1 ? '' : 's'}`,
+      prompt: `Choose which effect applies first to creating ${label}`,
       options: applicable.map((replacement) => {
         const source = ctx.state.battlefield.find(
           (perm) => perm.cardId === replacement.sourceCardId,
@@ -2653,7 +2605,7 @@ export function* chooseTokenReplacementOrder(
     asked.push(pick);
     return pick;
   };
-  let groups: TokenGroup[] = [{ spec, count, named: true }];
+  let groups: TokenGroup[] = [...initial];
   let pending = [...all];
   for (;;) {
     const applicable = pending.filter((r) => tokenReplacementApplies(groups, r));
@@ -2681,13 +2633,21 @@ function createPlannedTokens(
   const created: EnginePermanent[] = [];
   const named: EnginePermanent[] = [];
   const effects: EnginePermanent[] = [];
-  for (const group of groups)
-    for (let i = 0; i < group.count; i++) {
-      const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
-      created.push(token);
-      if (group.named) named.push(token);
-      if (group.added !== true) effects.push(token);
-    }
+  // The tokens enter together, so none of them replaces how another enters (CR 614.12).
+  const outer = ctx.enteringTogether;
+  try {
+    for (const group of groups)
+      for (let i = 0; i < group.count; i++) {
+        const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
+        ctx.enteringTogether = new Set([...(ctx.enteringTogether ?? []), token.cardId]);
+        created.push(token);
+        if (group.named) named.push(token);
+        if (group.added !== true) effects.push(token);
+      }
+  } finally {
+    if (outer === undefined) delete ctx.enteringTogether;
+    else ctx.enteringTogether = outer;
+  }
   return { created, named, effects };
 }
 
@@ -2856,21 +2816,161 @@ export function createTokens(
   return effects;
 }
 
+/**
+ * The choices a permanent's controller makes as it enters: riot (CR 702.136a) and an as-enters
+ * option such as a color or creature type (CR 614.1c), which a token copy makes too (CR 707.5).
+ * `def` is absent for a face-down permanent.
+ */
+function* chooseAsItEnters(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  controllerId: PlayerId,
+  def: CardDefinition | undefined,
+): GameGen<void> {
+  const chars = computeCharacteristics(ctx, perm);
+  if (chars.types.includes('Creature') && chars.keywords.includes('riot')) {
+    const outcome = yield {
+      decisionType: 'general',
+      player: controllerId,
+      prompt: `Riot choice for ${perm.name}: choose a +1/+1 counter or haste`,
+      options: [
+        {
+          type: 'riotCounter',
+          description: `Put a +1/+1 counter on ${perm.name}`,
+          payload: perm.id,
+        },
+        {
+          type: 'riotHaste',
+          description: `Give ${perm.name} haste until end of turn`,
+          payload: perm.id,
+        },
+      ],
+    };
+    if (outcome.index === 1) {
+      ctx.state.effects.push({
+        id: `eff-${ctx.state.nextObjectNum++}`,
+        sourceId: perm.cardId,
+        description: `${perm.name} gains haste until end of turn (Riot)`,
+        targetCardIds: [perm.cardId],
+        kind: 'grantKeyword',
+        keyword: 'haste',
+        timestamp: ctx.state.nextTimestamp++,
+      });
+      emit(ctx, 'grantKeyword', { source: 'Riot', target: perm.name, keyword: 'haste' });
+    } else {
+      const count = yield* chooseCounterReplacementOrder(
+        ctx,
+        perm.controllerId,
+        perm.name,
+        '+1/+1',
+        1,
+        counterReplacementsFor(ctx, perm, '+1/+1'),
+      );
+      perm.counters['+1/+1'] = (perm.counters['+1/+1'] ?? 0) + count;
+      emit(ctx, 'putCounter', { target: perm.name, counter: '+1/+1', count });
+    }
+  }
+
+  // As-enters modal choice (CR 614.1c), e.g. Caged Sun's color or Frontier Siege's mode.
+  // Resolved here, before anything else can observe the permanent, so nothing built on
+  // `chosenOption` can ever run before it exists.
+  if (def?.entersChoosingOption !== undefined) {
+    const { prompt, domain } = def.entersChoosingOption;
+    const options =
+      domain === 'creatureType'
+        ? creatureTypeChoicesFor(ctx, controllerId)
+        : (def.entersChoosingOption.options ?? []);
+    if (options.length === 0) {
+      // Nothing to choose from — a Cavern of Souls in a deck with no creatures at all. The
+      // permanent still enters; it simply never records a choice, and every "of the chosen
+      // type" clause reading `chosenOption` correctly matches nothing.
+      debug(ctx, 'decision', `${perm.name}: no options for as-enters choice, skipping`);
+    } else {
+      const outcome = yield {
+        decisionType: 'general',
+        player: controllerId,
+        prompt: `${perm.name}: ${prompt}`,
+        // No `payload` — resolved by `outcome.index` below, and `o.key` (e.g. "Khans", "red")
+        // is not an on-screen object id. Setting it as payload would make `interactionFor`
+        // treat this as "click the board object with this id," which nothing on the board has,
+        // stranding the choice unreachable for a human player (the same bug class as
+        // `searchLibrary`'s raw card-id payloads).
+        options: options.map((o) => ({ type: 'chooseOption', description: o.label })),
+      };
+      const chosen = options[outcome.index]?.key;
+      if (chosen !== undefined) perm.chosenOption = chosen;
+    }
+  }
+}
+
 /** Multiple players create tokens simultaneously (CR 101.4), with ownership per creator. */
-export function createTokensForPlayers(
+export function* createTokensForPlayers(
   ctx: GameContext,
   spec: TokenSpec,
   count: number,
   creators: readonly PlayerId[],
-): EnginePermanent[] {
+): GameGen<EnginePermanent[]> {
+  return yield* createTokenGroups(
+    ctx,
+    [...new Set(creators)].map((id) => ({ id, tokens: [{ spec, count }] })),
+  );
+}
+
+/**
+ * One creation event in which each creator makes their own tokens, which may differ ("For each
+ * creature destroyed this way, its controller creates …", "for each token you control, create a
+ * token that's a copy of it"). Every token enters simultaneously, and a "one or more tokens would
+ * be created" replacement sees each creator's tokens as one event (CR 111.1, 614.1a). Each creator,
+ * in the order given, first orders the replacements to their own event (CR 616.1).
+ */
+export function* createTokenGroups(
+  ctx: GameContext,
+  creators: readonly {
+    id: PlayerId;
+    tokens: readonly { spec: TokenSpec; count: number; multiplied?: true }[];
+  }[],
+): GameGen<EnginePermanent[]> {
+  const orders = new Map<PlayerId, string[]>();
+  const living = creators.filter(({ id }) =>
+    ctx.state.players.some((player) => player.id === id && !player.hasLost),
+  );
+  const groupsOf = (tokens: (typeof creators)[number]['tokens']): TokenGroup[] =>
+    tokens.filter(({ count }) => count > 0).map((token) => ({ ...token, named: true }));
+  for (const { id, tokens } of living)
+    orders.set(id, yield* chooseTokenEventOrder(ctx, groupsOf(tokens), id));
   // Read every creator's multiplier before any token enters. All entries precede any ETB or
   // token-created observation, including additional tokens from the existing replacements.
-  const plans = [...new Set(creators)]
-    .filter((id) => ctx.state.players.some((player) => player.id === id && !player.hasLost))
-    .map((id) => ({ id, groups: planTokenCreation(ctx, spec, count, id) }));
+  const plans = living.map(({ id, tokens }) => ({
+    id,
+    groups: withReadScope(ctx, () =>
+      planTokenCreationIn(ctx, groupsOf(tokens), id, orders.get(id)),
+    ),
+  }));
   const created: EnginePermanent[] = [];
-  for (const plan of plans)
-    created.push(...createPlannedTokens(ctx, plan.groups, plan.id, false).created);
+  // Every creator's tokens enter together (CR 614.12), as within `createPlannedTokens`.
+  const outer = ctx.enteringTogether;
+  try {
+    for (const plan of plans) {
+      const made = createPlannedTokens(ctx, plan.groups, plan.id, false).created;
+      created.push(...made);
+      ctx.enteringTogether = new Set([
+        ...(ctx.enteringTogether ?? []),
+        ...made.map((permanent) => permanent.cardId),
+      ]);
+    }
+  } finally {
+    if (outer === undefined) delete ctx.enteringTogether;
+    else ctx.enteringTogether = outer;
+  }
+  if (created.length === 0) return created;
+  // Before anything can observe the entry (CR 707.5): a copy of Adaptive Automaton names a type.
+  for (const permanent of created)
+    yield* chooseAsItEnters(
+      ctx,
+      permanent,
+      permanent.controllerId,
+      copiableDefinition(ctx, permanent),
+    );
   queueTokenCreatedEvent(ctx, created);
   queueTriggersForEvent(
     ctx,
@@ -3728,6 +3828,8 @@ function queueObjectEventTriggers(
         // "deals damage to an opponent" (Curiosity): an opponent of the watching ability's
         // controller, whoever controls the creature that dealt it.
         if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
+        if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
+          return false;
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         // "attacks alone" (CR 506.5): the declared set is this one creature.
         if ('alone' in spec && spec.alone === true && subjects.length !== 1) return false;

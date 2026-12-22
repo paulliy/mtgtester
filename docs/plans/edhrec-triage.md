@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2061 | 11.19% |
-| effect | 1551 | 6.84% |
-| subject | 1539 | 6.96% |
-| trigger event | 188 | 0.84% |
+| line | 2092 | 11.32% |
+| subject | 1535 | 6.98% |
+| effect | 1519 | 6.66% |
+| trigger event | 187 | 0.84% |
 | cost | 176 | 0.74% |
-| target | 137 | 0.61% |
+| target | 142 | 0.65% |
 | condition | 124 | 0.53% |
-| amount | 104 | 0.40% |
+| amount | 105 | 0.40% |
 | card filter | 26 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2061)
+## line (2092)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,25 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## effect (1551)
-
-- 34 × `look at the top n cards of your library` (Loot, Exuberant Explorer, Experimental Augury, Lim-Dûl's Vault)
-- 12 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
-- 10 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
-- 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
-- 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
-- 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
-- 7 × `discover n` (Hidden Nursery, Hidden Volcano, Hidden Cataract)
-- 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
-- 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
-- 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
-- 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
-- 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
-- 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
-- 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
-- 5 × `choose target creature you control` (Nibelheim Aflame, Mandate of Abaddon, Gatta and Luzzu)
-
-## subject (1539)
+## subject (1535)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 28 × `target creature` (Fists of Flame, Basilisk Gate, Renegade Tactics)
@@ -73,7 +55,25 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `this creature` (Roil Elemental, Mind Flayer, Willbreaker)
 - 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
 
-## trigger event (188)
+## effect (1519)
+
+- 34 × `look at the top n cards of your library` (Loot, Exuberant Explorer, Experimental Augury, Lim-Dûl's Vault)
+- 12 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
+- 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
+- 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
+- 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
+- 7 × `discover n` (Hidden Nursery, Hidden Volcano, Hidden Cataract)
+- 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
+- 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
+- 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
+- 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
+- 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
+- 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
+- 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
+- 5 × `choose target creature you control` (Nibelheim Aflame, Mandate of Abaddon, Gatta and Luzzu)
+- 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
+
+## trigger event (187)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -109,15 +109,15 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (137)
+## target (142)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
+- 4 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor, Pest Infestation)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
 - 3 × `creature defending player controls` (Conformer Shuriken, Warkite Marauder, Sensational Spider-Man)
 - 3 × `creature or vehicle` (Agonasaur Rex, Kari Zev's Expertise, Bounce Off)
-- 3 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `creature card in your graveyard` (Feldon of the Third Path, Cursecloth Wrappings)
 - 2 × `creature card in your graveyard with mana value n` (Likeness Looter, Lazav, the Multifarious)
@@ -145,9 +145,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 
-## amount (104)
+## amount (105)
 
-- 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
+- 22 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 6 × `that spell's mana value` (Kaervek the Merciless, Chrome Host Seedshark, Dancing from Dark to Dawn)
 - 6 × `that many` (Tolarian Winds, Elder Brain, Hex Magic)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
