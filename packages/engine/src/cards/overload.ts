@@ -24,6 +24,7 @@ const targetFields = {
   controller: 'lower',
   filter: 'unsupported',
   count: 'unsupported',
+  xTargets: 'unsupported',
   totalManaValueAtMost: 'unsupported',
   graveyardOwnerSlot: 'unsupported',
   graveyardOwnerScope: 'unsupported',

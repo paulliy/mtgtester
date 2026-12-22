@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2092 | 11.32% |
-| subject | 1535 | 6.98% |
-| effect | 1519 | 6.66% |
+| line | 2116 | 11.43% |
+| subject | 1533 | 6.97% |
+| effect | 1498 | 6.57% |
 | trigger event | 187 | 0.84% |
 | cost | 176 | 0.74% |
-| target | 142 | 0.65% |
+| target | 143 | 0.63% |
 | condition | 124 | 0.53% |
 | amount | 105 | 0.40% |
-| card filter | 26 | 0.09% |
+| card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2092)
+## line (2116)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1535)
+## subject (1533)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 28 × `target creature` (Fists of Flame, Basilisk Gate, Renegade Tactics)
@@ -48,14 +48,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 10 × `opponent` (Fanatic of Mogis, Goblin Chainwhirler, Voldaren Epicure)
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
+- 8 × `this creature` (Temur Sabertooth, Roil Elemental, Mind Flayer)
 - 8 × `this spacecraft` (Extinguisher Battleship, Larval Scoutlander, Sledge-Class Seedship)
 - 8 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
 - 7 × `players` (Everybody Lives!, Winter Moon, Winter Orb)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
-- 7 × `this creature` (Roil Elemental, Mind Flayer, Willbreaker)
 - 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
 
-## effect (1519)
+## effect (1498)
 
 - 34 × `look at the top n cards of your library` (Loot, Exuberant Explorer, Experimental Augury, Lim-Dûl's Vault)
 - 12 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -64,13 +64,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `discover n` (Hidden Nursery, Hidden Volcano, Hidden Cataract)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
-- 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 - 5 × `choose target creature you control` (Nibelheim Aflame, Mandate of Abaddon, Gatta and Luzzu)
+- 5 × `exile it` (Patron of the Vein, Nightmare Shepherd, Moldgraf Monstrosity)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
 
 ## trigger event (187)
@@ -109,23 +109,23 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (142)
+## target (143)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
-- 4 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
+- 5 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
-- 3 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor, Pest Infestation)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
 - 3 × `creature defending player controls` (Conformer Shuriken, Warkite Marauder, Sensational Spider-Man)
 - 3 × `creature or vehicle` (Agonasaur Rex, Kari Zev's Expertise, Bounce Off)
+- 2 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `creature card in your graveyard` (Feldon of the Third Path, Cursecloth Wrappings)
 - 2 × `creature card in your graveyard with mana value n` (Likeness Looter, Lazav, the Multifarious)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
+- 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
-- 2 × `artifacts` (Red Sun's Twilight, Rampaging War Mammoth)
 
 ## condition (124)
 
@@ -163,12 +163,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 
-## card filter (26)
+## card filter (24)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
-- 2 × `instant and/or sorcery` (Scholar of the Ages, Divergent Equation)
 - 1 × `nonlegendary creature` (Persist)
 - 1 × `bat, lizard, rat,` (Mudflat Village)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
@@ -180,6 +179,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `card that shares a creature type with that creature` (Conjurer's Mantle)
 - 1 × `artifact creature` (Scarecrone)
 - 1 × `instant, sorcery,` (Scholar of the Lost Trove)
+- 1 × `historic permanent card` (Thran Temporal Gateway)
 
 ## spell filter (11)
 

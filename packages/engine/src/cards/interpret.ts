@@ -75,6 +75,7 @@ import {
   manaSymbols,
   parseCreateTokenSentence,
   parseEffectSentence,
+  parseDoThenBlock,
   parseExileReturnAtNextEndStepBlock,
   parseExileWithTimeCountersBlock,
   parseKeywordLine,
@@ -1579,7 +1580,13 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     countSlotSeen = true;
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget('controller', { count, ...(filter === undefined ? {} : { filter }) })
+        ? {
+            ...graveyardCardTarget('controller', {
+              count,
+              ...(filter === undefined ? {} : { filter }),
+            }),
+            ...extra,
+          }
         : {
             kind,
             count,
@@ -1599,6 +1606,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     // ("them", "the rest"), so it must be matched whole rather than sentence by sentence.
     // Sensei's Divining Top prints it as an activated ability, not as a spell.
     parseLookAtTopBlock(split.effectText, card) ??
+    parseDoThenBlock(split.effectText.toLowerCase(), alloc, card, { allocCount }) ??
     [];
   if (effects.length === 0) {
     let lastTarget: number | undefined;
@@ -1607,6 +1615,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
         allocCount,
+        ...(costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0)
+          ? { announcesX: true as const }
+          : {}),
         quotedActivated: (text) => parseActivatedLine(text, card),
         // "{X}: Until end of turn, creatures you control have base power and toughness X/X"
         // (Mirror Entity): X is announced as the ability is activated (CR 107.3a, 602.2b).
@@ -6676,10 +6687,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         countSlotSeen = true;
         lineTargets.push(
           kind === 'cardInGraveyard'
-            ? graveyardCardTarget('controller', {
-                count,
-                ...(filter === undefined ? {} : { filter }),
-              })
+            ? {
+                ...graveyardCardTarget('controller', {
+                  count,
+                  ...(filter === undefined ? {} : { filter }),
+                }),
+                ...extra,
+              }
             : {
                 kind,
                 count,
@@ -6698,6 +6712,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
           allocCount: lineAllocCount,
+          ...(card.manaCost?.includes('{X}') === true ? { announcesX: true as const } : {}),
           ...(lineEffects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
           ...(lastTarget === undefined
             ? {}

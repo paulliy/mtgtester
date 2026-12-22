@@ -2,15 +2,7 @@ import { CAT_BEAST_2_2_WHITE, SOLDIER_1_1_LIFELINK } from '../tokens';
 import { defineCard } from './index';
 import { TAP, mana, manaCost, spell } from '../templates';
 import { constant } from '../value';
-import {
-  HAS_ANY_COUNTER,
-  YOURS,
-  ofSupertype,
-  ofType,
-  allOf,
-  anyOf,
-  toughnessAtLeast,
-} from '../selector';
+import { HAS_ANY_COUNTER, YOURS, ofSupertype, ofType, allOf, toughnessAtLeast } from '../selector';
 
 export function registerTOKEN_TRIUMPHOverrides(): void {
   // Coverage PR01: X is the number of TAPPED creatures you control, fixed as the spell resolves.
@@ -38,24 +30,7 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
   );
   // Idol of Oblivion: restored in coverage PR02. The interpreter reads the draw's "Activate only
   // if you created a token this turn" condition and the 10/10 colorless Eldrazi creature token.
-  // Coverage PR01: "up to two" is a 0..2 count slot, so the spell may be cast with no target.
-  defineCard(
-    'aeec8e85-6571-4da6-8a48-f5d3985ca10b',
-    'Sylvan Reclamation',
-    ['Exile up to two target artifacts and/or enchantments.'],
-    {
-      spellAbility: spell({
-        targets: [
-          {
-            kind: 'permanent',
-            filter: anyOf(ofType('Artifact'), ofType('Enchantment')),
-            count: { min: 0, max: 2 },
-          },
-        ],
-        effects: [{ op: 'exileEachChosen', targetSlot: 0 }],
-      }),
-    },
-  );
+  // Sylvan Reclamation: the interpreter reads the 0..2 count slot (batch 51).
   // Karametra's Favor: restored in coverage PR05. The interpreter reads the enters draw and the
   // granted mana ability, so no override remains.
   // Curse of Bounty: restored in coverage PR05. The interpreter reads Enchant player with the

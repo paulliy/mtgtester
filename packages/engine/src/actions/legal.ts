@@ -1,3 +1,4 @@
+import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { targetingSourceFields } from '../targets/context';
 import type { TargetingSource } from '../targets/context';
 import { playerLifeLocked } from '../state/phasing';
@@ -2254,8 +2255,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           for (const [slot, spec] of activated.ability.targets.entries()) {
             if (!slotIsActive(activeSlots, slot)) continue;
             const targetOptions = targetOptionsFor(spec);
-            if (spec.count !== undefined) {
-              if (targetOptions.length < spec.count.min) missingTarget = true;
+            if (isCountSlot(spec)) {
+              if (targetOptions.length < countBounds(spec, x).min) missingTarget = true;
               continue;
             }
             // CR 602.2b: an ability with no legal target for a slot cannot be activated at all.
@@ -2324,6 +2325,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               controllerId: player.id,
               sourceCardId: perm.cardId,
               ...targetingSourceFields(abilityOfPermanent(ctx, perm)),
+              x,
             },
             activeSlots,
           ))

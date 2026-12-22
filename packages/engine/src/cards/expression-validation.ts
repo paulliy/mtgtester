@@ -589,6 +589,11 @@ const effectExpressions = {
   sacrificeOneThen: { selector: selector },
   discardOneThen: { count: optional(positiveInteger) },
   chooseCreatureTypeThen: {},
+  doThen: {
+    selector: optional(selector),
+  },
+  mayPayXThen: { max: optional(numberValue) },
+  reflexiveTrigger: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: { selector: selector },
   exileDepartedSourceThen: {},
@@ -752,6 +757,8 @@ const effectExpressions = {
   destroyEachChosen: {},
   tapAndGoadEachChosen: {},
   tapEachChosen: {},
+  untapEachChosen: {},
+  gainControlEachChosen: {},
   blinkEachChosen: {},
   regainControlOfOwnCreatures: {},
   exileTargetGraveyardAndBuffIfCreature: {},
@@ -854,7 +861,6 @@ const effectExpressions = {
   eachPlayerDiscardHandThenDraw: { count: optional(numberValue) },
   putAnyFromHandOnBottomThenDraw: { extra: nonnegativeInteger },
   shuffleChosenGraveyardCardsIntoLibrary: {},
-  mayPayXThenDealDamage: {},
   destroyEachNonlandMVFromDamagedControllers: { mv: numberValue },
   returnSelfFromGraveyardToHand: {},
   createTokenCopyOfSourceCard: {
