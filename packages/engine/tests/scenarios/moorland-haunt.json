@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "card": "Moorland Haunt",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moorland-haunt-exiles-creature-card",
+      "title": "Moorland Haunt: exile a creature card to make a Spirit",
+      "clauses": [2],
+      "instructions": [
+        "Play Moorland Haunt and activate it, exiling Scenario Bear from your graveyard."
+      ],
+      "expectedOutcome": "Scenario Bear is exiled, Scenario Relic stays in the graveyard, and P1 has a 1/1 flying Spirit.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Island"],
+          "hand": ["Moorland Haunt"],
+          "graveyard": ["Scenario Relic", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Moorland Haunt/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Moorland Haunt: .*Exile a creature card/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Relic"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Spirit",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Spirit",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "moorland-haunt-chooses-which-card",
+      "title": "Moorland Haunt: you choose which creature card to exile",
+      "clauses": [2],
+      "instructions": [
+        "With two creature cards in your graveyard, activate Moorland Haunt and exile Scenario Ogre."
+      ],
+      "expectedOutcome": "Only Scenario Ogre is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Moorland Haunt", "Plains", "Island"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Moorland Haunt: .*Exile a creature card/"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spirit"]
+          }
+        }
+      ]
+    }
+  ]
+}

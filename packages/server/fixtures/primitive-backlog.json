@@ -75,59 +75,6 @@
     },
     {
       "rank": 2,
-      "feature": "Ability cost forms",
-      "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
-      "cards": 5,
-      "weightedCards": 4.5,
-      "weightedDecks": 396778,
-      "slotShare": 0.00047194,
-      "xmageKnown": 4,
-      "members": [
-        {
-          "name": "Arena of Glory",
-          "rank": 368,
-          "decks": 327363,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The cost 'Exert this land' has no AbilityCost form, so the mana ability's activation cannot be stated exactly."
-        },
-        {
-          "name": "Meloku the Clouded Mirror",
-          "rank": 5859,
-          "decks": 26341,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No activation cost can return a land you control to its owner's hand."
-        },
-        {
-          "name": "Great Arashin City",
-          "rank": 6767,
-          "decks": 22039,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The cost 'Exile a creature card from your graveyard' has no AbilityCost form: exileOtherCardsFromGraveyard counts cards of any type and is the escape cost, so the creature-card restriction cannot be stated exactly."
-        },
-        {
-          "name": "Graf Harvest",
-          "rank": 8916,
-          "decks": 14688,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The exile cost needs a creature card from your graveyard, but the only graveyard exile cost (exileOtherCardsFromGraveyard) takes any cards, and exileCardFromHand is limited to the hand."
-        },
-        {
-          "name": "Titans' Nest",
-          "rank": 9777,
-          "decks": 12693,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Its graveyard-exile cost is not expressible as the mana ability's cost, and the spend restriction (a colored spell without {X} in its mana cost) has no selector."
-        }
-      ]
-    },
-    {
-      "rank": 3,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 9,
@@ -207,6 +154,35 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no effect that makes a target creature gain a color until end of turn; the only color setter is a permanent-level layer 5 static, so 'becomes white until end of turn' cannot be stated exactly."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "feature": "Ability cost forms",
+      "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
+      "cards": 2,
+      "weightedCards": 1.5,
+      "weightedDecks": 333710,
+      "slotShare": 0.00039693,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Arena of Glory",
+          "rank": 368,
+          "decks": 327363,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The cost 'Exert this land' has no AbilityCost form, so the mana ability's activation cannot be stated exactly."
+        },
+        {
+          "name": "Titans' Nest",
+          "rank": 9777,
+          "decks": 12693,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Its graveyard-exile cost is not expressible as the mana ability's cost, and the spend restriction (a colored spell without {X} in its mana cost) has no selector."
         }
       ]
     },
@@ -1216,34 +1192,6 @@
     },
     {
       "rank": 30,
-      "feature": "Sacrificed cost object's power/mana value",
-      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 48019,
-      "slotShare": 0.00005712,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Broadside Bombardiers",
-          "rank": 5045,
-          "decks": 31356,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The damage is 2 plus the mana value of the permanent sacrificed as a cost, and no value reads the mana value of a sacrificed cost object."
-        },
-        {
-          "name": "Morbid Curiosity",
-          "rank": 8195,
-          "decks": 16663,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
-        }
-      ]
-    },
-    {
-      "rank": 31,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -1279,7 +1227,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1315,7 +1263,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1343,7 +1291,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -1380,7 +1328,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 3,
@@ -1417,7 +1365,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 2,
@@ -1445,7 +1393,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 3,
@@ -1482,7 +1430,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Incubate",
       "description": "Add an incubate effect creating an Incubator token with X +1/+1 counters and its {2} transform into a 0/0 artifact creature.",
       "cards": 3,
@@ -1518,7 +1466,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1546,7 +1494,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 2,
@@ -1574,7 +1522,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1602,7 +1550,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1638,7 +1586,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 2,
@@ -1666,7 +1614,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 43,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1682,6 +1630,26 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no static permission to cast spells as though they had flash during each opponent's end step."
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "feature": "Sacrificed cost object's power/mana value",
+      "description": "Add a Value reading the power or mana value of the permanent sacrificed as a cost or additional cost.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 16663,
+      "slotShare": 0.00001982,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Morbid Curiosity",
+          "rank": 8195,
+          "decks": 16663,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "No value reads the mana value of the permanent sacrificed as the additional cost, so 'Draw cards equal to the mana value of the sacrificed permanent' cannot be stated exactly."
         }
       ]
     },
@@ -2011,6 +1979,10 @@
       "by": "modeled"
     },
     {
+      "name": "Broadside Bombardiers",
+      "by": "modeled"
+    },
+    {
       "name": "Cataclysmic Gearhulk",
       "by": "modeled"
     },
@@ -2071,11 +2043,19 @@
       "by": "modeled"
     },
     {
+      "name": "Graf Harvest",
+      "by": "modeled"
+    },
+    {
       "name": "Grand Arbiter Augustin IV",
       "by": "modeled"
     },
     {
       "name": "Gravebreaker Lamia",
+      "by": "modeled"
+    },
+    {
+      "name": "Great Arashin City",
       "by": "modeled"
     },
     {
@@ -2108,6 +2088,10 @@
     },
     {
       "name": "Maelstrom Pulse",
+      "by": "modeled"
+    },
+    {
+      "name": "Meloku the Clouded Mirror",
       "by": "modeled"
     },
     {

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "card": "Meloku the Clouded Mirror",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "meloku-returns-land-for-illusion",
+      "title": "Meloku the Clouded Mirror: return a land to make an Illusion",
+      "clauses": [2],
+      "instructions": ["Cast Meloku, then activate it with the sixth land, returning the Island."],
+      "expectedOutcome": "The Island is back in hand and P1 has a 1/1 flying Illusion.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Meloku the Clouded Mirror"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Meloku/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Meloku the Clouded Mirror: .*Return a land/"
+        },
+        {
+          "player": "P1",
+          "choose": "Return Island"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Illusion",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Illusion",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "meloku-returns-only-a-land",
+      "title": "Meloku the Clouded Mirror: only a land pays the cost",
+      "clauses": [2],
+      "instructions": ["With one land and Scenario Bear on the battlefield, activate Meloku."],
+      "expectedOutcome": "The only land goes back to hand; the creatures stay on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Meloku the Clouded Mirror", "Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Meloku the Clouded Mirror: .*Return a land/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Illusion", "Scenario Bear", "Meloku the Clouded Mirror"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { AbilityCost } from '../cards/definition';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import {
   allowanceFor,
+  costSource,
   manaSourcesFor,
   sacrificeCandidateAllowed,
   selfMayTap,
@@ -78,8 +79,11 @@ function planActivation(
   const taps = costs.filter((c) =>
     ['tapOther', 'tapOthers', 'tapXOthers', 'tapCreaturesTotalPower'].includes(c.kind),
   );
+  // A permanent returned to hand as a cost is kept away from the mana payment exactly as a
+  // sacrificed one is: both are chosen after the mana is made, and each leaves the battlefield.
   const sacrifices = costs.filter(
-    (c): c is Extract<AbilityCost, { kind: 'sacrificeOther' }> => c.kind === 'sacrificeOther',
+    (c): c is Extract<AbilityCost, { kind: 'sacrificeOther' | 'returnPermanentToHand' }> =>
+      c.kind === 'sacrificeOther' || c.kind === 'returnPermanentToHand',
   );
   const tapCandidates = ctx.state.battlefield.filter(
     (p) => p.controllerId === player.id && !p.tapped,
@@ -88,7 +92,7 @@ function planActivation(
     kind: 'activateAbility',
     sourceOracleId: source.oracleId,
   });
-  const scope = { cardId: source.cardId, controllerId: player.id };
+  const scope = costSource(source);
   const reserved = new Set<string>();
 
   function leaf(): ActivationPlan | null {
@@ -119,7 +123,8 @@ function planActivation(
       (p) =>
         p.controllerId === player.id &&
         !reserved.has(p.id) &&
-        sacrificeCandidateAllowed(ctx, cost, source, p) &&
+        (cost.kind === 'returnPermanentToHand' ||
+          sacrificeCandidateAllowed(ctx, cost, source, p)) &&
         matchesSelector(ctx, p, cost.selector, scope),
     );
     function choose(start: number, remaining: number): ActivationPlan | null {
@@ -133,7 +138,7 @@ function planActivation(
       }
       return null;
     }
-    return choose(0, cost.count ?? 1);
+    return choose(0, cost.kind === 'sacrificeOther' ? (cost.count ?? 1) : 1);
   }
 
   function visitTap(index: number): ActivationPlan | null {

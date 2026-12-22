@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "card": "O'aka, Traveling Merchant",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Banner",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}{R}",
+      "oracleText": "Creatures you control have haste."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oaka-removes-any-kind-of-counter",
+      "title": "O'aka, Traveling Merchant: remove any kind of counter to draw",
+      "clauses": [1],
+      "instructions": [
+        "Cast O'aka (Scenario Banner gives it haste), then activate it, removing the charge counter from Scenario Relic."
+      ],
+      "expectedOutcome": "Scenario Relic has no charge counter, Scenario Bear keeps its +1/+1 counter, and P1 drew a card.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Scenario Banner",
+            {
+              "card": "Scenario Relic",
+              "counters": {
+                "charge": 1
+              }
+            },
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ],
+          "hand": ["O'aka, Traveling Merchant"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast O'aka/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^O'aka, Traveling Merchant: .*Remove a counter/"
+        },
+        {
+          "player": "P1",
+          "choose": "Remove a charge counter from Scenario Relic"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Relic",
+            "counter": "charge",
+            "equals": 0
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oaka-removes-only-one-counter",
+      "title": "O'aka, Traveling Merchant: only one counter is removed",
+      "clauses": [1],
+      "instructions": [
+        "Activate O'aka with two +1/+1 counters on Scenario Bear as the only counters."
+      ],
+      "expectedOutcome": "Scenario Bear keeps one +1/+1 counter and is 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "O'aka, Traveling Merchant",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^O'aka, Traveling Merchant: .*Remove a counter/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "tapped": {
+            "card": "O'aka, Traveling Merchant",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

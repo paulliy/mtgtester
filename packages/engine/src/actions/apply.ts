@@ -116,7 +116,11 @@ function* payActivationCosts(
   const mana = manaPortionOf(costs);
   const paysManaBeforeSacrifice = costs.some(
     (cost) =>
-      cost.kind === 'sacrificeOther' || cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf',
+      cost.kind === 'sacrificeOther' ||
+      cost.kind === 'sacrificeSelf' ||
+      cost.kind === 'exileSelf' ||
+      // A land may be tapped for mana and then returned to hand for the same activation.
+      cost.kind === 'returnPermanentToHand',
   );
   const payMana = function* (): GameGen<void> {
     if (totalPips(mana) > 0) {

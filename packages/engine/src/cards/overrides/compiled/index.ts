@@ -2976,61 +2976,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '12db6263-75c2-442f-a1a5-7af7915f8f9f',
-    name: 'Umbral Collar Zealot',
-    handledLines: ['Sacrifice another creature or artifact: Surveil 1.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Artifact',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'surveil',
-                count: 1,
-              },
-            ],
-            description: 'Sacrifice another creature or artifact: Surveil 1.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: 'c49bcadeb9c4c4471f9e3c4adbbee200c5ed6e66a542db59540003c88878e43e',
-    behaviorSha256: '1d85f78c77a6bb3b23a88ffc493ebc112304664e03acaf5b9ec6ac4f7eca76b5',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '8b061702-1bc3-45aa-a758-446b25034801',
     name: 'Undying Malice',
     handledLines: [
@@ -3539,66 +3484,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: 'bad899eccc0ed6b9b757fd69cb2cfed7655798649d508bbe399d770dd8496160',
     behaviorSha256: '3ba534adcd116a71818e88682067c865cd2696467bc56170dcd9d2914e8212ea',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f47e4c56-0a0b-422d-bf3d-7a20ee289f15',
-    name: 'Bartolomé del Presidio',
-    handledLines: ['Sacrifice another creature or artifact: Put a +1/+1 counter on ~.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Artifact',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'putCountersEach',
-                selector: {
-                  kind: 'self',
-                },
-                counter: '+1/+1',
-                count: 1,
-              },
-            ],
-            description:
-              'Sacrifice another creature or artifact: Put a +1/+1 counter on Bartolomé del Presidio.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '0f458c564ad6cfda954acc9944a47afcb30607743ccba5a19614eb36b0886268',
-    behaviorSha256: 'a2f3a674825c6124522e0c01023c05dad989973414d531cb42bf341e7941e56e',
     acceptedBy: 'main-thread',
   },
   {
