@@ -2580,6 +2580,23 @@ export function counterAmountAfterReplacements(
 }
 
 /**
+ * The replacements that apply to counters a permanent enters with once an as-enters copy has set
+ * its characteristics. Neither it nor a fellow entrant was on the battlefield before (CR 614.12).
+ */
+export function counterReplacementsForEntering(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  counter: string,
+): CounterReplacement[] {
+  return counterReplacementsApplying(
+    ctx,
+    counter,
+    (filter, source) => matchesSelector(ctx, perm, filter, source),
+    new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
+  );
+}
+
+/**
  * The replacements that apply to a permanent while it is still entering. A fellow entrant of
  * the same simultaneous event was not on the battlefield before it (CR 614.12).
  */
