@@ -42,6 +42,7 @@ const support = [
   card('Scenario Bear', 'Creature — Bear', '{G}', '', ['2', '2']),
   card('Scenario Cub', 'Creature — Bear', '{G}', '', ['1', '1']),
   card('Scenario Wall', 'Creature — Plant', '{G}', '', ['1', '4']),
+  card('Scenario Drake', 'Creature — Drake', '{1}{U}', 'Flying', ['2', '2']),
   card('Scenario Ogre', 'Creature — Ogre', '{2}{R}', '', ['5', '2']),
   card('Scenario Brute', 'Creature — Ogre', '{2}{R}', 'Menace', ['3', '3']),
   card('Scenario Sliver', 'Creature — Sliver', '{2}', '', ['2', '2']),
@@ -564,6 +565,54 @@ describe('discounts and granted spell keywords', () => {
           ['Scenario Wall', 'Scenario Bear'],
           [p1('Declare attackers', ['P2']), p1('/^All 3 damage to Scenario Wall/')],
           [life('P2', 40)],
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('lure-counts-requirements — Lure: two on one attacker outweigh one on another', () => {
+    const lure = (card: string) => ({ card: 'Lure', attachedTo: { player: 'P1', card } });
+    const board = ['Scenario Bear', 'Scenario Ogre'];
+    const block = (lures: ReturnType<typeof lure>[], blocks: string[]) =>
+      play(
+        'Lure',
+        combat(
+          [...board, ...lures],
+          ['Scenario Wall'],
+          [
+            p1('Declare attackers', ['P2', 'P2']),
+            ...(blocks.length > 0 ? [p2('Declare blockers', blocks)] : []),
+          ],
+          [life('P2', 35)],
+        ),
+      );
+    // One requirement each: either block obeys as many as possible, so P2 is asked.
+    expect(block([lure('Scenario Bear'), lure('Scenario Ogre')], ['Scenario Bear'])).toEqual([]);
+    // Two against one: only the twice-enchanted Bear may be blocked, so there is no choice.
+    expect(
+      block([lure('Scenario Bear'), lure('Scenario Bear'), lure('Scenario Ogre')], []),
+    ).toEqual([]);
+  });
+
+  it('lure-lesser-fallback — Lure: a blocker the stronger lure cannot use still obeys the lesser one', () => {
+    const lure = (card: string) => ({ card: 'Lure', attachedTo: { player: 'P1', card } });
+    // The menace Brute (two Lures) needs both blockers, but the Drake owes its block to the
+    // attacking Drake (three Lures), so the Wall falls back to the once-enchanted Bear.
+    expect(
+      play(
+        'Lure',
+        combat(
+          [
+            'Scenario Brute',
+            'Scenario Bear',
+            'Scenario Drake',
+            ...['Brute', 'Brute', 'Bear', 'Drake', 'Drake', 'Drake'].map((name) =>
+              lure(`Scenario ${name}`),
+            ),
+          ],
+          ['Scenario Wall', 'Scenario Drake'],
+          [p1('Declare attackers', ['P2', 'P2', 'P2'])],
+          [life('P2', 37)],
         ),
       ),
     ).toEqual([]);

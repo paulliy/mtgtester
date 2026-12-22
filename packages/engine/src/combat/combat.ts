@@ -1572,6 +1572,8 @@ interface BlockCandidate {
   blockable: EnginePermanent[];
   /** It must block something: "blocks this turn if able", or it can block a lure (CR 509.1c). */
   mustBlock: boolean;
+  /** Lures it could block with fewer such requirements, for when no `blockable` one can work out. */
+  lesserLures?: EnginePermanent[];
 }
 
 /** The blockers one defending player could declare right now (evasion/protection, CR 509.1b),
@@ -1586,33 +1588,46 @@ function blockCandidatesFor(
     const able = creaturesOf(ctx, defenderId)
       .map((blocker) => ({ blocker, blockable: incoming.filter((a) => canBlock(ctx, blocker, a)) }))
       .filter(({ blocker, blockable }) => !blocker.tapped && blockable.length > 0);
-    const lures = incoming.filter((attacker) => {
-      if (!mustBeBlockedByAll(ctx, attacker)) return false;
+    /** How many "all creatures able to block it do so" requirements each lure imposes. */
+    const lures = new Map<EnginePermanent, number>();
+    for (const attacker of incoming) {
+      const requirements = lureRequirements(ctx, attacker);
+      if (requirements === 0) continue;
       // Too few creatures to block it together (menace): none of them is able to.
       const needed = Math.max(
         hasKeyword(ctx, attacker, 'menace') ? 2 : 1,
         minBlockersOf(ctx, attacker),
       );
-      return able.filter(({ blockable }) => blockable.includes(attacker)).length >= needed;
-    });
+      if (able.filter(({ blockable }) => blockable.includes(attacker)).length >= needed)
+        lures.set(attacker, requirements);
+    }
     return able.map(({ blocker, blockable }) => {
-      // A creature blocks one attacker, so blocking any one lure obeys as many of these
-      // requirements as it can (CR 509.1c), and blocking anything else obeys none.
-      const lured = blockable.filter((attacker) => lures.includes(attacker));
-      return lured.length > 0
-        ? { blocker, blockable: lured, mustBlock: true }
-        : { blocker, blockable, mustBlock: blocker.mustBlockThisTurn === true };
+      // A creature blocks one attacker, so it obeys the most of these requirements by blocking a
+      // lure with the most of them (CR 509.1c): two Lures on one attacker outweigh one on another.
+      const lured = blockable.filter((attacker) => lures.has(attacker));
+      if (lured.length === 0)
+        return { blocker, blockable, mustBlock: blocker.mustBlockThisTurn === true };
+      const most = Math.max(...lured.map((attacker) => lures.get(attacker) ?? 0));
+      return {
+        blocker,
+        blockable: lured.filter((attacker) => lures.get(attacker) === most),
+        mustBlock: true,
+        lesserLures: lured.filter((attacker) => lures.get(attacker) !== most),
+      };
     });
   });
 }
 
-/** "All creatures able to block enchanted creature do so" (Lure, Taunting Elf). */
-function mustBeBlockedByAll(ctx: GameContext, attacker: EnginePermanent): boolean {
-  return gatherRuleStatics(ctx).some(
+/**
+ * How many "all creatures able to block enchanted creature do so" effects (Lure, Taunting Elf)
+ * apply to an attacker: each is a requirement of its own (CR 509.1c).
+ */
+function lureRequirements(ctx: GameContext, attacker: EnginePermanent): number {
+  return gatherRuleStatics(ctx).filter(
     (entry) =>
       entry.static.kind === 'mustBeBlockedByAll' &&
       matchesSelector(ctx, attacker, entry.static.filter, ruleStaticView(ctx, entry)),
-  );
+  ).length;
 }
 
 /** Build the per-creature legal-attacker set for every blocking candidate — the blocker-side
@@ -1937,7 +1952,9 @@ function repairBlockDeclaration(
     }
     const alternative =
       pick.mustBlock && !alone
-        ? pick.blockable.find((a) => a.id !== currentAttackerId && joinable(a))
+        ? [...pick.blockable, ...(pick.lesserLures ?? [])].find(
+            (a) => a.id !== currentAttackerId && joinable(a),
+          )
         : undefined;
     repaired.set(pick.blocker.id, alternative?.id ?? null);
     violations = validateBlockDeclaration(ctx, candidates, repaired);
