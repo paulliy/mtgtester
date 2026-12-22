@@ -372,6 +372,31 @@ describe('batch 53', () => {
     ).toEqual([]);
   });
 
+  it("loki-the-deceiver-replacement-token-attacks — Queen Allenal's Soldier joins Loki, the Deceiver's attack", () => {
+    // The added Soldier is part of the same creation event (CR 614.1c), so it attacks too.
+    const attack = (extra: { card: string; tapped: boolean }[], attacks: number, life40: number) =>
+      play('Loki, the Deceiver', {
+        seats: {
+          P1: {
+            battlefield: [
+              { card: 'Loki, the Deceiver' },
+              { card: 'Scenario Rogue', tapped: true },
+              ...extra,
+            ],
+            libraryTop: ['Island'],
+          },
+        },
+        script: [
+          P1('Declare attackers', ['P2']),
+          ...Array.from({ length: attacks }, () => P1('Attack P2')),
+        ],
+        expect: [life('P2', life40)],
+        ...COMBAT,
+      });
+    expect(attack([], 1, 33)).toEqual([]);
+    expect(attack([{ card: 'Queen Allenal of Ruadach', tapped: true }], 2, 32)).toEqual([]);
+  });
+
   it('urza-prince-of-kroog-soldier — Urza, Prince of Kroog copies an artifact as a 1/1 Soldier creature', () => {
     expect(
       play('Urza, Prince of Kroog', {

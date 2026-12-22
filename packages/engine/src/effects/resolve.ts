@@ -9272,25 +9272,27 @@ function* executeAbilityEffects(
           copyOptions.tapped === true,
           true,
         );
+        // "Those tokens" include a replacement's additions (Queen Allenal's Soldier, CR 614.1c).
+        const eventTokens = [
+          ...madeCopies,
+          ...tokensCreatedSince(ctx, battlefieldBeforeCopies).filter(
+            (token) => !madeCopies.includes(token),
+          ),
+        ];
         // They attack only during combat, under the attacking player's control (CR 506.3b).
         if (copyOptions.attacking === true && controller.id === ctx.state.currentTurnPlayer)
           yield* enterExtrasAttacking(
             ctx,
             controller,
             source.name,
-            madeCopies,
+            eventTokens,
             opponentsOf(ctx, controller.id)
               .filter((player) => !player.hasLost)
               .map((player) => player.id),
             true,
           );
         // "Exile that token at the beginning of the next end step" (Stormsplitter) follows it.
-        createdThisResolutionEvent.push(
-          ...madeCopies,
-          ...tokensCreatedSince(ctx, battlefieldBeforeCopies).filter(
-            (token) => !madeCopies.includes(token),
-          ),
-        );
+        createdThisResolutionEvent.push(...eventTokens);
         for (const token of madeCopies) {
           if (copyOptions.goadedForRestOfGame === true)
             addGoadRequirement(ctx, token, controller.id, true);
