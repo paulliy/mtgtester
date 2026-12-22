@@ -885,7 +885,7 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
   // Compound heads: "When this creature enters or dies" (two triggers, CR 603.2), "attacks or
   // blocks", "enters or is put into a graveyard from the battlefield".
   const compound = firstLine.match(
-    /^when(?:ever)? (.+?) (enters or dies|attacks or blocks|enters or is put into a graveyard from the battlefield), (.*)$/,
+    /^when(?:ever)? (.+?) (enters or dies|attacks or blocks|enters or is put into a graveyard from the battlefield|enters or deals combat damage to a player|deals combat damage to one of your opponents), (.*)$/,
   );
   if (compound !== null) {
     const subjectPhrase = compound[1] as string;
@@ -907,10 +907,17 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
               { when: 'attacks', subject },
               { when: 'blocks', subject },
             ]
-          : [
-              { when: 'enters', subject },
-              { when: 'leavesBattlefield', subject, leavesTo: ['graveyard'] },
-            ];
+          : compound[2] === 'enters or deals combat damage to a player'
+            ? [
+                { when: 'enters', subject },
+                { when: 'dealsCombatDamageToPlayer', subject },
+              ]
+            : compound[2] === 'deals combat damage to one of your opponents'
+              ? [{ when: 'dealsCombatDamageToPlayer', subject, toOpponent: true }]
+              : [
+                  { when: 'enters', subject },
+                  { when: 'leavesBattlefield', subject, leavesTo: ['graveyard'] },
+                ];
     return { heads, body: compound[3] as string, ...none };
   }
   return null;

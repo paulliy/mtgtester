@@ -175,6 +175,11 @@ export type Condition =
    */
   | { kind: 'sourceMatches'; selector: Selector }
   /**
+   * "If it was a creature card" (Cling to Dust), "if it was a legendary spell" (Glorious Gale): a
+   * target as it was when this began to resolve, before the previous sentence moved it (CR 608.2h).
+   */
+  | { kind: 'targetWas'; target: number; selector: Selector }
+  /**
    * "if the amount of mana you spent is greater than this creature's power or toughness"
    * (Increment): two numeric values compared in the trigger's scope, so a cast trigger's mana
    * spent and the source's current power can be read together.
@@ -401,6 +406,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'triggerObjectHadToAttackThisCombat':
     case 'triggerObjectMatches':
     case 'sourceMatches':
+    case 'targetWas':
     case 'compareValues':
     case 'chosenOptionIs':
     case 'controlsYourCommander':
@@ -766,6 +772,10 @@ export function evaluateCondition(
     case 'sourceMatches': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
+    }
+    case 'targetWas': {
+      const candidate = (scope as ValueScope).targetCandidates?.[condition.target];
+      return candidate !== undefined && selectMatches(candidate, condition.selector, source);
     }
     case 'chosenOptionIs': {
       if (source?.cardId === undefined) return false;

@@ -92490,7 +92490,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "When the enchanted creature attacks, its controller loses 2 and you gain 2",
+        "description": "Whenever enchanted creature attacks, its controller loses 2 life and you gain 2 life.",
         "effects": [
           {
             "amount": {
@@ -92498,7 +92498,9 @@
               "n": 2
             },
             "op": "loseLifeTarget",
-            "target": "eventPlayer"
+            "target": {
+              "controllerOf": "triggerObject"
+            }
           },
           {
             "amount": {
@@ -92509,6 +92511,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {

@@ -92,7 +92,11 @@ function checkReference(
       checkReference(
         inner,
         `${path}.controllerOf`,
-        { domains: ['permanent', 'spell'], selection: 'ordinary' },
+        {
+          domains: ['permanent', 'spell'],
+          selection: 'ordinary',
+          nonTargetRefs: ['triggerObject'],
+        },
         scope,
         issues,
       );
