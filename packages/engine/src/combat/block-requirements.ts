@@ -8,14 +8,15 @@
 import type { ObjectId } from '@mtg/shared';
 
 export interface BlockRequirementProblem {
-  /** Each blocker, and how many requirements blocking each of these attackers obeys. */
+  /**
+   * Each blocker, and how many requirements blocking each attacker it can block obeys. A block
+   * that obeys none still counts: it can fill another creature's group or keep it company.
+   */
   blockers: readonly { id: ObjectId; weights: ReadonlyMap<ObjectId, number> }[];
   /** How many creatures may block each attacker: none, or from `min` to `max`. */
   groups: ReadonlyMap<ObjectId, { min: number; max: number | null }>;
-  /** Blockers that can't block alone (CR 506.5), unless `partners` offers another block. */
+  /** Blockers that can't block alone (CR 506.5). */
   cantBlockAlone: ReadonlySet<ObjectId>;
-  /** Blocks that obey no requirement but keep a lone blocker company: blocker to attacker. */
-  partners: ReadonlyMap<ObjectId, ObjectId>;
 }
 
 export interface BlockRequirementSolution {
@@ -143,35 +144,28 @@ function search(
   return best;
 }
 
-/** The declaration that obeys the most requirements, agreeing with `prefer` where it may. */
+/**
+ * The declaration that obeys the most requirements, agreeing with `prefer` where it may, among
+ * those with every `insist`ed blocker in them. Null when no legal declaration has them all.
+ */
 export function mostRequirements(
   problem: BlockRequirementProblem,
   prefer: ReadonlyMap<ObjectId, ObjectId | null> = new Map(),
-): BlockRequirementSolution {
-  const nothing: BlockRequirementSolution = { obeyed: 0, blocks: new Map() };
-  /** The one blocker of a declaration that isn't legal for that reason (CR 506.5). */
-  const stranded = ({ blocks }: BlockRequirementSolution): ObjectId | undefined => {
-    const [lone] = blocks.size === 1 ? [...blocks.keys()] : [];
-    return lone !== undefined && problem.cantBlockAlone.has(lone) ? lone : undefined;
-  };
-  const best = search(problem, prefer, []) ?? nothing;
-  const lone = stranded(best);
-  if (lone === undefined) return best;
-  const partner = [...problem.partners].find(([blocker]) => blocker !== lone);
-  if (partner !== undefined)
-    return { obeyed: best.obeyed, blocks: new Map([...best.blocks, partner]) };
-  // No free creature keeps it company: every other declaration has a blocker that may block alone,
-  // or two blockers.
-  const ids = problem.blockers.map(({ id }) => id);
-  const groups = [
-    ...ids.filter((id) => !problem.cantBlockAlone.has(id)).map((id) => [id]),
-    ...ids.flatMap((a, at) => ids.slice(at + 1).map((b) => [a, b])),
-  ];
-  return groups.reduce<Scored>(
-    (most, insist) => {
-      const found = search(problem, prefer, insist);
-      return found !== null && found.score > most.score ? found : most;
-    },
-    { ...nothing, score: 0 },
-  );
+  insist: readonly ObjectId[] = [],
+): BlockRequirementSolution | null {
+  const best = search(problem, prefer, insist);
+  const [lone] = best?.blocks.size === 1 ? [...best.blocks.keys()] : [];
+  if (best === null || lone === undefined || !problem.cantBlockAlone.has(lone)) return best;
+  // CR 506.5: the one blocker can't block alone. A legal declaration has no blockers, or one that
+  // may block alone, or two. None scores above `best`, so one that equals it ends the search.
+  const others = problem.blockers.map(({ id }) => id).filter((id) => id !== lone);
+  const pairs = [lone, ...others].flatMap((a, at) => others.slice(at).map((b) => [a, b]));
+  const single = others.filter((id) => !problem.cantBlockAlone.has(id)).map((id) => [id]);
+  let most: Scored | null = insist.length === 0 ? { obeyed: 0, blocks: new Map(), score: 0 } : null;
+  for (const group of [...pairs, ...single]) {
+    const found = search(problem, prefer, [...new Set([...insist, ...group])]);
+    if (found !== null && found.score > (most?.score ?? -1)) most = found;
+    if (most?.score === best.score) break;
+  }
+  return most;
 }

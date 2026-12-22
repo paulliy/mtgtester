@@ -1611,10 +1611,10 @@ function blockCandidatesFor(
     const weights = able.map(({ blocker, blockable }) => ({
       id: blocker.id,
       weights: new Map(
-        blockable.flatMap((attacker) => {
-          const weight = (lures.get(attacker.id) ?? 0) + (mustBlock(blocker) ? 1 : 0);
-          return weight === 0 ? [] : [[attacker.id, weight] as const];
-        }),
+        blockable.map((attacker) => [
+          attacker.id,
+          (lures.get(attacker.id) ?? 0) + (mustBlock(blocker) ? 1 : 0),
+        ]),
       ),
     }));
     const problem: BlockRequirementProblem = {
@@ -1625,37 +1625,27 @@ function blockCandidatesFor(
           .filter(({ blocker }) => cantActAlone(ctx, blocker, 'cantBlockAlone'))
           .map(({ blocker }) => blocker.id),
       ),
-      partners: new Map(
-        able.flatMap(({ blocker, blockable }) => {
-          const attacker = blockable.find(({ id }) => (groups.get(id)?.min ?? 1) < 2);
-          return attacker === undefined ? [] : [[blocker.id, attacker.id] as const];
-        }),
-      ),
     };
-    const { obeyed: most } = mostRequirements(problem);
-    /** Whether some best declaration has `blocker` obey its requirements at `attacker` (or none). */
+    const most = mostRequirements(problem)?.obeyed ?? 0;
+    /** Whether some best declaration has `blocker` block `attacker` (or nothing). */
     const possible = (blocker: ObjectId, attacker: ObjectId | null): boolean => {
-      const solution = mostRequirements({
-        ...problem,
-        blockers: weights.map((entry) =>
-          entry.id !== blocker
-            ? entry
-            : {
-                id: blocker,
-                weights: new Map([...entry.weights].filter(([id]) => id === attacker)),
-              },
-        ),
-      });
-      return (
-        solution.obeyed === most && (attacker === null || solution.blocks.get(blocker) === attacker)
+      const only = weights.map((entry) =>
+        entry.id !== blocker
+          ? entry
+          : {
+              id: blocker,
+              weights: new Map([...entry.weights].filter(([id]) => id === attacker)),
+            },
       );
+      const insist = attacker === null ? [] : [blocker];
+      return mostRequirements({ ...problem, blockers: only }, undefined, insist)?.obeyed === most;
     };
     return {
       candidates: able.map(({ blocker, blockable }, index) => {
         const own = weights[index]!.weights;
         const free = possible(blocker.id, null);
         const offered = blockable.filter(({ id }) =>
-          own.has(id) ? possible(blocker.id, id) : free,
+          free && own.get(id) === 0 ? true : possible(blocker.id, id),
         );
         return {
           blocker,
@@ -1840,7 +1830,7 @@ function validateBlockDeclaration(
       0,
     );
     if (obeyed < most) {
-      const { blocks } = mostRequirements(problem, assignment);
+      const blocks = mostRequirements(problem, assignment)?.blocks ?? new Map<ObjectId, ObjectId>();
       for (const { blocker } of candidates)
         if (obeyedBy(blocker.id, blocks) > obeyedBy(blocker.id, assignment))
           violations.push({
@@ -1943,7 +1933,7 @@ function repairBlockDeclaration(
   assignment: ReadonlyMap<ObjectId, ObjectId | null>,
 ): Map<ObjectId, ObjectId | null> {
   if (block.requirements !== undefined)
-    return repairToRequirements(ctx, block, block.requirements.problem, assignment);
+    return repairToRequirements(block, block.requirements.problem, assignment);
   const { candidates } = block;
   const repaired = new Map(assignment);
   let violations = validateBlockDeclaration(ctx, block, repaired);
@@ -2055,37 +2045,14 @@ function repairBlockDeclaration(
   return repaired;
 }
 
-/**
- * The best declaration under lures that agrees with the proposal where it may: the required blocks,
- * then the proposed ones of creatures left free, standing down those that make it illegal.
- */
+/** The best declaration under lures, agreeing with the proposal where it may. */
 function repairToRequirements(
-  ctx: GameContext,
-  block: BlockCandidates,
+  { candidates }: BlockCandidates,
   problem: BlockRequirementProblem,
   assignment: ReadonlyMap<ObjectId, ObjectId | null>,
 ): Map<ObjectId, ObjectId | null> {
-  const { blocks } = mostRequirements(problem, assignment);
-  const weighed = new Map(problem.blockers.map(({ id, weights }) => [id, weights]));
-  const repaired = new Map<ObjectId, ObjectId | null>();
-  const optional = new Set<ObjectId>();
-  for (const { blocker } of block.candidates) {
-    const required = blocks.get(blocker.id);
-    const proposed = assignment.get(blocker.id) ?? null;
-    const keeps =
-      required === undefined &&
-      proposed !== null &&
-      weighed.get(blocker.id)?.has(proposed) !== true;
-    repaired.set(blocker.id, required ?? (keeps ? proposed : null));
-    if (keeps) optional.add(blocker.id);
-  }
-  for (;;) {
-    const flagged = validateBlockDeclaration(ctx, block, repaired).filter(({ subjectId }) =>
-      optional.delete(subjectId),
-    );
-    if (flagged.length === 0) return repaired;
-    for (const { subjectId } of flagged) repaired.set(subjectId, null);
-  }
+  const blocks = mostRequirements(problem, assignment)?.blocks;
+  return new Map(candidates.map(({ blocker }) => [blocker.id, blocks?.get(blocker.id) ?? null]));
 }
 
 /**
