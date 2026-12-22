@@ -284,7 +284,7 @@ describe('"any target" (CR 115.4)', () => {
     walker.counters['loyalty'] = 5;
     const def = registerDef(ctx, redBolt());
     const options = computeTargetOptions(ctx, def.spellAbility!.targets[0]!, 'P1', {
-      traits: { colors: def.colors, types: def.types },
+      traits: { colors: def.colors, types: def.types, subtypes: def.subtypes },
       kind: 'spell',
     });
     expect(options).toContain(walker.id);

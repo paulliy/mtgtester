@@ -1297,6 +1297,27 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
   if (MANA_LEGENDARY_PERMANENT_COLOR_RE.test(effectText)) {
     return { units: [], dynamic: 'legendaryPermanentColors' };
   }
+  // "Add an amount of {G} equal to ~'s power" (Marwyn): the same with an amount phrase.
+  {
+    const m = effectText.match(/^add an amount of (\{[wubrgc]\}) equal to (.+)$/);
+    if (m !== null) {
+      const amount = parseDynamicCountValue(m[2] as string, card);
+      if (amount !== null && manaAmountEvaluable(amount))
+        return { units: [manaSymbols(m[1] as string)], amount };
+    }
+  }
+  // "Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead" (Urza's
+  // Power Plant): the whole production is replaced while the condition holds.
+  {
+    const m = effectText.match(
+      /^(add (?:\{[wubrgc]\})+)\. if (.+), (add (?:\{[wubrgc]\})+) instead$/,
+    );
+    const base = m === null ? null : parseManaProduction(m[1] as string, card);
+    const instead = m === null ? null : parseManaProduction(m[3] as string, card);
+    const condition = m === null ? null : parseActivationCondition(m[2] as string, card);
+    if (base !== null && instead !== null && condition !== null)
+      return { ...base, conditionalUnits: { condition, units: instead.units } };
+  }
   // "Add {G} for each creature you control" - one fixed unit, repeated a computed number of times.
   {
     const m = effectText.match(MANA_PER_PERMANENT_RE);
@@ -1912,11 +1933,12 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         },
       ];
   }
-  if (lower === 'nonbasic lands are mountains') {
+  const nonbasics = lower.match(/^nonbasic lands are (plains|island|swamp|mountain|forest)s?$/);
+  if (nonbasics !== null) {
     return [
       {
         affects: NONBASIC_LANDS,
-        op: { layer: 4, setLandSubtype: 'Mountain', loseAbilities: true },
+        op: { layer: 4, setLandSubtype: titleCase(nonbasics[1] as string), loseAbilities: true },
       },
     ];
   }
@@ -2418,7 +2440,7 @@ const DYNAMIC_COST_REDUCTION_RE =
   /^during your turn, spells you cast cost \{(\d+)\} less to cast for each (.+)$/;
 
 /** "Creature spells you control can't be countered" (Rhythm of the Wild). */
-const CANT_BE_COUNTERED_RE = /^(.+ spells?) you control can't be countered$/;
+const CANT_BE_COUNTERED_RE = /^(.+ spells?) you control( with .+)? can't be countered$/;
 
 /** "Your opponents can't cast spells during your turn" (Dragonlord Dromoka). */
 const CANT_CAST_SPELLS_RE = /^your opponents can't cast spells during your turn$/;
@@ -2466,7 +2488,7 @@ const DAMAGE_DOUBLED_RE =
   /^if a creature you control that entered this turn would deal damage, it deals twice that much damage instead$/;
 
 const TOKEN_COUNT_DOUBLED_RE =
-  /^if an effect would create one or more tokens under your control, it creates twice that many(?: of those tokens)? instead$/;
+  /^(?:if an effect would create one or more tokens under your control, it creates twice that many(?: of those tokens)? instead|if one or more tokens would be created under your control, twice that many of those tokens are created instead)$/;
 
 const COUNTER_COUNT_DOUBLED_RE =
   /^if an effect would put one or more counters on a permanent you control, it puts twice that many(?: of (?:each of )?those counters)? on that permanent instead$/;
@@ -3277,6 +3299,21 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         ];
     }
   }
+  {
+    // Bloodletter of Aclazotz; Bruvac the Grandiloquent.
+    const m = lower.match(
+      /^if an opponent would (?:(lose life)( during your turn)?, they lose twice that much life|mill one or more cards, they mill twice that many cards) instead$/,
+    );
+    if (m !== null)
+      return [
+        {
+          kind: 'opponentLossMultiplier',
+          event: m[1] === undefined ? 'mill' : 'loseLife',
+          factor: 2,
+          ...(m[2] === undefined ? {} : { yourTurnOnly: true as const }),
+        },
+      ];
+  }
   if (TOKEN_COUNT_DOUBLED_RE.test(lower)) {
     return [{ kind: 'tokenCountMultiplier', multiplier: 2 }];
   }
@@ -3469,6 +3506,29 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       return [costReductionFor(filter, Number(m[3]))];
     }
   }
+  // "Spells you cast with mana value 5 or greater cost {1} less to cast [and can't be countered]"
+  // (Thryx), "Spells with flash you cast cost {1} less to cast and can't be countered" (Cunning
+  // Nightbonder).
+  {
+    const m =
+      lower.match(
+        /^(.*?spells) you cast (with .+?) cost \{(\d+)\} less to cast( and can't be countered)?$/,
+      ) ??
+      lower.match(
+        /^(.*?spells) (with .+?) you cast cost \{(\d+)\} less to cast( and can't be countered)?$/,
+      );
+    if (m !== null) {
+      const filter = parseSpellFilter(
+        `${(m[1] as string).replace(/spells$/, 'spell')} ${m[2] as string}`,
+        card,
+      );
+      if (filter === null || filter === ANY_SPELL) return null;
+      return [
+        costReductionFor(filter, Number(m[3])),
+        ...(m[4] === undefined ? [] : [{ kind: 'cantBeCountered' as const, filter }]),
+      ];
+    }
+  }
   // "Untap all permanents you control during each other player's untap step." (Seedborn Muse):
   // part of every other player's untap step (CR 502.3), so a rule static, never a trigger.
   {
@@ -3529,7 +3589,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   {
     const m = lower.match(CANT_BE_COUNTERED_RE);
     if (m) {
-      const filter = parseSpellFilter(m[1] as string, card);
+      const filter = parseSpellFilter(`${m[1] as string}${m[2] ?? ''}`, card);
       if (filter === null) return null;
       return [{ kind: 'cantBeCountered', ...(filter !== ANY_SPELL ? { filter } : {}) }];
     }
@@ -3538,7 +3598,13 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   if (lower === 'you have hexproof') return [{ kind: 'controllerHexproof' }];
   if (lower === "combat damage can't be prevented")
     return [{ kind: 'combatDamageCantBePrevented' }];
-  if (lower === "players can't gain life") return [{ kind: 'cantGainLife', who: 'all' }];
+  // "If a player would gain life, that player gains no life instead" (Sulfuric Vortex): no other
+  // gain replacement can turn no life into some, so it is the same as "can't".
+  if (
+    lower === "players can't gain life" ||
+    lower === 'if a player would gain life, that player gains no life instead'
+  )
+    return [{ kind: 'cantGainLife', who: 'all' }];
   if (lower === "your opponents can't gain life")
     return [{ kind: 'cantGainLife', who: 'opponents' }];
   // "You can't cast creature spells" (Steel Golem, Grid Monitor).

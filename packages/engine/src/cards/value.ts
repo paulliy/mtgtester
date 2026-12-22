@@ -550,6 +550,8 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'devotionTo':
     case 'commanderCastCount':
     case 'commanderIdentityColorCount':
+    // "Add an amount of {G} equal to this creature's power" (Marwyn).
+    case 'powerOfSource':
       return true;
     default:
       return false;
@@ -712,6 +714,8 @@ export function devotionTo(
  */
 export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents'> & {
   sourceCounters?: Readonly<Record<string, number>>;
+  /** A mana ability's own source's power; the layer engine never offers it (CR 613.8). */
+  sourcePower?: () => number;
   /** For `timesAttackedThisTurn`: the count of the one object the effect is being applied to. */
   affectedTimesAttacked?: number;
   countAurasYouControlAttachedToCreatures?: () => number;
@@ -757,6 +761,10 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
         throw new Error('engine bug: source counters need a layer evaluation scope');
       }
       return counterCount(scope.sourceCounters, value.counter);
+    case 'powerOfSource':
+      if (scope?.sourcePower === undefined)
+        throw new Error('engine bug: value powerOfSource needs a mana ability or resolution scope');
+      return scope.sourcePower();
     case 'countPermanents':
       if (!scope?.countPermanents) {
         throw new Error('engine bug: value countPermanents needs a layer evaluation scope');
@@ -848,7 +856,6 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaValueOfTarget':
     case 'countOpponentsWithFewerCreatures':
     case 'creaturesDiedThisTurn':
-    case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
     case 'toughnessOfTarget':

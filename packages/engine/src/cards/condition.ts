@@ -340,7 +340,12 @@ export type Condition =
   | {
       kind: 'playerStat';
       who: 'you' | 'anOpponent';
-      stat: 'cardsInGraveyard' | 'poisonCounters' | 'cardsDrawnThisTurn' | 'spellsCastThisTurn';
+      stat:
+        | 'cardsInGraveyard'
+        | 'poisonCounters'
+        | 'cardsDrawnThisTurn'
+        | 'spellsCastThisTurn'
+        | 'landsPlayedThisTurn';
       cmp: Comparison;
       n: number;
     }
@@ -663,6 +668,8 @@ export function evaluateCondition(
             return player.cardsDrawnThisTurn;
           case 'spellsCastThisTurn':
             return player.spellsCastThisTurn;
+          case 'landsPlayedThisTurn':
+            return player.landsPlayedThisTurn;
           default:
             return assertNever(which, 'playerStat stat');
         }

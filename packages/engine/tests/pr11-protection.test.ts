@@ -423,7 +423,7 @@ describe("Shanna, Sisay's Legacy", () => {
     expect(targets).not.toContain(shanna.id);
     expect(
       computeTargetOptions(ctx, { kind: 'creature' }, 'P2', {
-        traits: { colors: [], types: ['Creature'] },
+        traits: { colors: [], types: ['Creature'], subtypes: [] },
         kind: 'ability',
       }),
     ).not.toContain(shanna.id);

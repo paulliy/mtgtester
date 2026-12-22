@@ -505,6 +505,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   returnRememberedGraveyardCard: {},
   returnDepartedSourceToBattlefield: {},
   attach: {},
+  attachTarget: { first: permanent, second: permanent },
   reflexiveOnCreatedToken: {},
   returnChosenCardsAttachedTo: { targetSlot: many(graveyard) },
   reanimateEachChosenTapped: { targetSlot: many(graveyard) },

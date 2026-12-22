@@ -62,7 +62,9 @@ import { parseCountPhrase, parseDamageAmount, parseDynamicCountValue } from './a
 import { INTERVENING_IF_RE, parseConditionClause } from './condition';
 import { parseTriggerHead } from './trigger-event';
 import type { Condition } from '../condition';
-import type { ProtectionQuality, StaticEffect } from '../continuous-types';
+import type { ProtectedCardType, ProtectionQuality, StaticEffect } from '../continuous-types';
+import { protectedCardType } from '../continuous-types';
+import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import type { Selector } from '../selector';
 import {
   IS_TOKEN,
@@ -288,6 +290,15 @@ export interface ParsedKeywordLine {
   protectionFrom?: ProtectionQuality[];
 }
 
+/** One thing a "protection from" names: a color, a plural card type or a plural creature type. */
+function protectionQuality(word: string): ProtectionQuality | null {
+  const color = COLOR_WORDS[word];
+  if (color !== undefined) return color;
+  if (protectedCardType(word) !== undefined) return word as ProtectedCardType;
+  const singular = CREATURE_TYPE_BY_LOWER.get(word.replace(/ves$/, 'f').replace(/s$/, ''));
+  return singular === undefined ? null : `subtype:${singular}`;
+}
+
 export function parseKeywordLine(text: string): ParsedKeywordLine | null {
   const out: ParsedKeywordLine = { keywords: [] };
   // Split on commas only at the top level: " and " is ambiguous, because it also joins the
@@ -321,13 +332,13 @@ export function parseKeywordLine(text: string): ParsedKeywordLine | null {
         out.protectionFrom = [...(out.protectionFrom ?? []), argument];
         continue;
       }
-      const colors: Color[] = [];
+      const qualities: ProtectionQuality[] = [];
       for (const word of argument.split(/ and (?:from )?/)) {
-        const color = COLOR_WORDS[word.trim()];
-        if (color === undefined) return null;
-        colors.push(color);
+        const quality = protectionQuality(word.trim());
+        if (quality === null) return null;
+        qualities.push(quality);
       }
-      out.protectionFrom = [...(out.protectionFrom ?? []), ...colors];
+      out.protectionFrom = [...(out.protectionFrom ?? []), ...qualities];
       continue;
     }
 
@@ -734,6 +745,22 @@ export function parseCreateTokenSentence(
     }
   }
 
+  // "Create a 0/1 red Kobold creature token named Kobolds of Kher Keep" (Kher Keep): the same token
+  // under its own name, read back from the printed text for its casing.
+  {
+    const named = s.match(/^(create .+? tokens?) named ([^."]+)$/i);
+    if (named !== null) {
+      const made = parseCreateTokenSentence(named[1] as string, card, opts);
+      const only = made?.length === 1 ? made[0] : undefined;
+      if (only?.op !== 'createToken') return null;
+      const lowered = (named[2] as string).toLowerCase().replaceAll('~', card.name.toLowerCase());
+      const at = card.oracleText.toLowerCase().indexOf(`named ${lowered}`);
+      if (at < 0) return null;
+      const start = at + 'named '.length;
+      const name = card.oracleText.slice(start, start + lowered.length);
+      return [{ ...only, spec: { ...only.spec, name } }];
+    }
+  }
   {
     const byValue = s.match(/^create a number of (.+) tokens equal to (.+)$/);
     if (byValue !== null) {
@@ -749,7 +776,7 @@ export function parseCreateTokenSentence(
     }
   }
   const m = s.match(
-    /^create (a|an|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
+    /^create (an|a|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
   );
   if (m === null) return null;
 
@@ -3260,7 +3287,7 @@ function parseEffectSentenceUntraced(
     // the clause parser already composes those (and any "you control" / "an opponent controls"
     // suffix) into a kind plus a filter.
     const m = s.match(
-      /^return (?:up to (\w+) )?(other )?target (.+?)s? to (?:its owner's hand|their owners' hands)$/,
+      /^return (?:up to (\w+) )?(other )?target (.+?)s?(?: from the battlefield)? to (?:its owner's hand|their owners' hands)$/,
     );
     if (m) {
       const clause = parseTargetClause(m[3] as string);
@@ -3287,6 +3314,14 @@ function parseEffectSentenceUntraced(
         return [{ op: 'returnToHand', target: alloc(kind, filter, clause.controller) }];
       }
     }
+  }
+  // "Return target commander you own from the battlefield to your hand" (Sanctum of Eternity): a
+  // permanent you own can only go to your hand (CR 400.3).
+  {
+    const m = s.match(/^return target (.+ you own)(?: from the battlefield)? to your hand$/);
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent'))
+      return [{ op: 'returnToHand', target: alloc(clause.kind, clause.filter, clause.controller) }];
   }
   // "Each player discards their hand, then draws seven cards" (Dragon Mage) and Windfall's
   // "...draws cards equal to the greatest number of cards a player discarded this way."
@@ -3585,6 +3620,18 @@ function parseEffectSentenceUntraced(
   if (s === "target creature can't be blocked this turn") {
     return [{ op: 'cantBeBlockedUntilEot', target: alloc('creature') }];
   }
+  // "target creature with power 2 or less can't be blocked this turn" (Escape Tunnel).
+  {
+    const m = s.match(/^(another )?target (.+) can't be blocked this turn$/);
+    const clause = m === null ? null : parseTargetClause(`${m[1] ?? ''}${m[2] as string}`);
+    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent'))
+      return [
+        {
+          op: 'cantBeBlockedUntilEot',
+          target: alloc(clause.kind, clause.filter, clause.controller),
+        },
+      ];
+  }
   // A pump may use the announced X and grant one or more keywords to the same target.
   {
     const m = s.match(
@@ -3657,7 +3704,7 @@ function parseEffectSentenceUntraced(
   // narrowed by the subtype.
   {
     const m = s.match(
-      /^target ([a-z]+(?: or [a-z]+)?(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
+      /^target ((?:\d+\/\d+ creature|[a-z]+(?: or [a-z]+)?)(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
     );
     const clause = m === null ? null : parseTargetClause(m[1] as string);
     const filter = clause?.filter;
@@ -3665,7 +3712,12 @@ function parseEffectSentenceUntraced(
       selector !== undefined &&
       (selector.kind === 'subtype' ||
         (selector.kind === 'anyOf' && selector.of.every((part) => part.kind === 'subtype')));
-    if (m !== null && clause !== null && clause.kind === 'permanent' && isTribe(filter)) {
+    const sized = clause?.kind === 'creature' && filter !== undefined;
+    if (
+      m !== null &&
+      clause !== null &&
+      (sized || (clause.kind === 'permanent' && isTribe(filter)))
+    ) {
       const target = alloc('creature', filter, clause.controller);
       const effects: Effect[] = [
         { op: 'pumpUntilEot', target, power: Number(m[2]), toughness: Number(m[3]) },
@@ -3750,15 +3802,40 @@ function parseEffectSentenceUntraced(
       }
     }
   }
+  // "Regenerate target creature" (Yavimaya Hollow), "Regenerate enchanted creature" (CR 701.15).
+  {
+    const m = s.match(/^regenerate (enchanted creature|target (.+))$/);
+    if (m !== null && m[2] === undefined) return [{ op: 'regenerate', target: 'attachedToSource' }];
+    const clause = m === null ? null : parseTargetClause(m[2] as string);
+    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent'))
+      return [{ op: 'regenerate', target: alloc(clause.kind, clause.filter, clause.controller) }];
+  }
+  // "Attach target Equipment you control to target creature you control" (Brass Squire).
+  {
+    const m = s.match(/^attach target (.+?) to target (.+)$/);
+    const what = m === null ? null : parseTargetClause(m[1] as string);
+    const host = m === null ? null : parseTargetClause(m[2] as string);
+    if (
+      what !== null &&
+      host !== null &&
+      what.kind === 'permanent' &&
+      (host.kind === 'creature' || host.kind === 'permanent')
+    ) {
+      const first = alloc(what.kind, what.filter, what.controller);
+      const second = alloc(host.kind, host.filter, host.controller);
+      return [{ op: 'attachTarget', first, second }];
+    }
+  }
   // "Target creature you control gains protection from the color of your choice until end of
   // turn" (Gods Willing, Shelter): the color is chosen on resolution, the same op Mother of Runes
   // uses.
   {
     const m = s.match(
-      /^target creature( you control)? gains protection from the color of your choice until end of turn$/,
+      /^(another )?target (.+?) gains protection from the color of your choice until end of turn$/,
     );
-    if (m !== null) {
-      const target = alloc('creature', undefined, m[1] === undefined ? undefined : 'you');
+    const clause = m === null ? null : parseTargetClause(`${m[1] ?? ''}${m[2] as string}`);
+    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent')) {
+      const target = alloc(clause.kind, clause.filter, clause.controller);
       return [{ op: 'grantChosenColorProtectionUntilEot', target }];
     }
   }
@@ -6319,7 +6396,7 @@ function thatManyOrAmount(word: string, thatMany: Value | undefined): Value | nu
 /** Whether a target filter names a subtype at its top level or inside an `allOf`. */
 function namesSubtype(selector: Selector | undefined): boolean {
   if (selector === undefined) return false;
-  if (selector.kind === 'subtype') return true;
+  if (selector.kind === 'subtype' || selector.kind === 'isCommander') return true;
   return selector.kind === 'allOf' && selector.of.some((part) => namesSubtype(part));
 }
 

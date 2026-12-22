@@ -228,6 +228,21 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     }
   }
 
+  // "each Elf on the battlefield" (Wellwisher): every player's, which is what no controller says.
+  if (noun.endsWith(' on the battlefield')) noun = noun.slice(0, -' on the battlefield'.length);
+  if (noun.startsWith('colorless ')) {
+    parts.push({ kind: 'isColorless' });
+    noun = noun.slice('colorless '.length);
+  }
+  if (noun.startsWith('nonlegendary ')) {
+    parts.push(not(ofSupertype('Legendary')));
+    noun = noun.slice('nonlegendary '.length);
+  }
+  if (noun.startsWith('nonbasic ')) {
+    parts.push(not(ofSupertype('Basic')));
+    noun = noun.slice('nonbasic '.length);
+  }
+
   const colorMatch = noun.match(/^(white|blue|black|red|green) (.+)$/);
   if (colorMatch !== null) {
     parts.push(ofColor(COLOR_WORDS[colorMatch[1] as string] as Color));
@@ -707,6 +722,13 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
 function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Selector | null {
   // "a Dragon creature card or Ugin planeswalker card" / "a Dragon spell or an Omen spell" —
   // alternatives, any of which qualifies. Split before anything else so each side is read whole.
+  // "Bat, Lizard, Rat, or Squirrel card" (Mudflat Village): any of the creature types.
+  {
+    const words = phrase.replace(/ cards?$/, '').split(/, or |, /);
+    const types = words.map((word) => CREATURE_TYPE_BY_LOWER.get(word));
+    if (words.length > 2 && types.every((type) => type !== undefined))
+      return anyOf(...types.map((type) => ofSubtype(type as string)));
+  }
   if (/ or /.test(phrase)) {
     const parts: Selector[] = [];
     for (const alternative of phrase.split(/ or /)) {
@@ -1132,6 +1154,15 @@ function parseTargetClauseUntraced(
     cleaned = damagedClause[1] as string;
   }
 
+  // "target creature you control with a counter on it" (Hidden Hideout): any kind of counter.
+  const counterClause = cleaned.match(/^(.+?)(?: (you control))? with a counter on it$/);
+  if (counterClause !== null && (counterClause[2] === undefined || controller === undefined)) {
+    const counted: Selector = { kind: 'hasAnyCounter' };
+    filter = filter === undefined ? counted : allOf(filter, counted);
+    cleaned = counterClause[1] as string;
+    if (counterClause[2] !== undefined) controller = 'you';
+  }
+
   // "target opponent": a player slot restricted to the ability controller's opponents, not any
   // player (CR 115.2: an opponent is never yourself).
   if (cleaned === 'opponent' && controller === undefined) controller = 'opponent';
@@ -1228,6 +1259,26 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
       }
     }
   }
+  // "target Bird, Cat, Dog, Goat, Ox, or Snake" (Animal Sanctuary): any of three or more creature
+  // types.
+  {
+    const words = text.split(/, or |, /);
+    const types = words.map((word) => CREATURE_TYPE_BY_LOWER.get(word));
+    if (words.length > 2 && types.every((type) => type !== undefined))
+      return {
+        kind: 'permanent',
+        filter: anyOf(...types.map((type) => ofSubtype(type as string))),
+      };
+  }
+  // "target commander" (Witch's Clinic), "target commander you own" (Sanctum of Eternity).
+  if (text === 'commander' || text === 'commander you own')
+    return {
+      kind: 'permanent',
+      filter:
+        text === 'commander'
+          ? { kind: 'isCommander' }
+          : allOf({ kind: 'isCommander' }, { kind: 'owner', who: 'you' }),
+    };
   // "artifact, enchantment, or creature with flying" (Broken Wings): a trailing "with …" belongs
   // to the last alternative only, so an artifact without flying is still a legal target.
   {
@@ -1253,6 +1304,20 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
   }
   let rest = text;
   const filters: Selector[] = [];
+  // "target 1/1 creature" (Pendelhaven): its power and toughness, each exactly that.
+  const sized = rest.match(/^(\d+)\/(\d+) (creature)$/);
+  if (sized !== null) {
+    const [n, t] = [Number(sized[1]), Number(sized[2])];
+    return {
+      kind: 'creature',
+      filter: allOf(
+        powerAtLeast(n),
+        { kind: 'powerAtMost', n },
+        { kind: 'toughnessAtLeast', n: t },
+        { kind: 'toughnessAtMost', n: t },
+      ),
+    };
+  }
   // A trailing "with power N or greater/less" or "with <keyword>".
   const power = rest.match(/^(.+) with power (\d+) or (greater|less)$/);
   if (power !== null) {

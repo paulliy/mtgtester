@@ -550,11 +550,16 @@ export function searchPayment(
   const nothingLeaves = !ownAbilities.some((ability) =>
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
+  // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the
+  // same premise, unless a cost takes counters off a permanent.
+  const countersStay = !ownAbilities.some((ability) =>
+    ability.costs?.some((cost) => cost.kind.startsWith('removeCounter')),
+  );
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
     nothingLeaves &&
-    amount.kind === 'countPermanents' &&
-    stableSelector(amount.selector);
+    ((amount.kind === 'countPermanents' && stableSelector(amount.selector)) ||
+      (amount.kind === 'powerOfSource' && countersStay));
   // "Add {G}{G} instead if you control ..." the same way: its condition is fixed with the count.
   const fixedCondition = (condition: Condition): boolean =>
     premise && nothingLeaves && countFixedWhileNothingLeaves(condition);
