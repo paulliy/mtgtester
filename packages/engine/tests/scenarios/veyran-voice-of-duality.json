@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Veyran, Voice of Duality",
+  "supportCards": [
+    {
+      "name": "Scenario Spark",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Copy target instant or sorcery spell. You may choose new targets for the copy."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "veyran-counts-casts-and-copies",
+      "title": "Veyran, Voice of Duality: a cast and a copy each trigger twice",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Veyran, then Scenario Spark, and copy it with Scenario Echo while it is on the stack."
+      ],
+      "expectedOutcome": "Two casts and one copy trigger magecraft twice each, so Veyran is 8/8, and P1 gains 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Veyran, Voice of Duality", "Scenario Spark", "Scenario Echo"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Veyran/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Spark/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Veyran, Voice of Duality: Whenever/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echo/",
+          "targets": ["Scenario Spark"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Veyran, Voice of Duality: Whenever/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Veyran, Voice of Duality: Whenever/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Veyran, Voice of Duality",
+            "power": 8,
+            "toughness": 8
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "veyran-ignores-a-creature-spell",
+      "title": "Veyran, Voice of Duality: a creature spell does not trigger magecraft",
+      "clauses": [1, 2],
+      "instructions": ["With Veyran on the battlefield, cast Scenario Bear."],
+      "expectedOutcome": "Veyran stays 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Veyran, Voice of Duality", "Forest"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Veyran, Voice of Duality",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -146,6 +146,7 @@ import { chooseCard, type ChooseCardSpec } from './choose';
 import { applyDamageModifiers, chooseDamageSource } from './damage-modifiers';
 import {
   additionalTypedTriggerCopies,
+  queueSpellCopyTriggers,
   discardCard,
   queueVanishingSacrifice,
   applyCopy,
@@ -773,6 +774,7 @@ export function* dealDamageToPlayer(
     });
     // "Whenever a source ... deals damage to you" watches damage actually dealt, once per source's
     // damage event, infect included (CR 702.90b).
+    const damagingPermanent = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
     queuePlayerTriggersForEvent(
       ctx,
       'playerDealtDamage',
@@ -781,14 +783,21 @@ export function* dealDamageToPlayer(
       source.controllerId,
       undefined,
       opts.combat,
+      damagingPermanent,
     );
     // "Whenever this creature deals damage to an opponent" needs damage actually dealt (after every
     // modifier), so it is queued here, only for a source still on the battlefield.
     // Whose opponent the player is depends on the watching ability's controller (Curiosity on
     // an opponent's creature), so the dispatcher compares the player with each watcher.
-    const damagingPermanent = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
     if (damagingPermanent !== undefined) {
-      const hit = [{ permanent: damagingPermanent, amount, playerId: target.id }];
+      const hit = [
+        {
+          permanent: damagingPermanent,
+          amount,
+          playerId: target.id,
+          ...(opts.combat ? { combatDamageToPlayer: true as const } : {}),
+        },
+      ];
       queueTriggersForEvent(ctx, 'dealsDamageToOpponent', hit);
       queueTriggersForEvent(ctx, 'dealsDamageToPlayer', hit);
     }
@@ -12926,6 +12935,7 @@ function* copySpellOnStack(
     { name: original.description, targets: allStackTargets(copy) },
     controllerId,
   );
+  queueSpellCopyTriggers(ctx, copy);
   return copy;
 }
 
@@ -13148,6 +13158,7 @@ function* replicateCopies(
     ];
     queueWardTriggers(ctx, controllerId, copy.id, allTargets);
     queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell');
+    queueSpellCopyTriggers(ctx, copy);
   }
 }
 

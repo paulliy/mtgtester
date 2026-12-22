@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2050 | 11.06% |
-| effect | 2017 | 9.05% |
-| subject | 979 | 4.49% |
+| line | 2071 | 11.21% |
+| effect | 1995 | 8.90% |
+| subject | 983 | 4.57% |
 | trigger event | 276 | 1.13% |
 | cost | 184 | 0.76% |
 | target | 139 | 0.59% |
 | amount | 121 | 0.47% |
-| condition | 116 | 0.55% |
+| condition | 113 | 0.48% |
 | card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2050)
+## line (2071)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## effect (2017)
+## effect (1995)
 
 - 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 
-## subject (979)
+## subject (983)
 
 - 26 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 
-## condition (116)
+## condition (113)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
@@ -158,10 +158,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
 - 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
 - 2 × `this card is in your graveyard` (Riftstone Portal, Glory)
-- 1 × `this card is in your graveyard and you control a mountain` (Anger)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
-- 1 × `this card is in your graveyard and you control an island` (Wonder)
+- 1 × `it's the first combat phase of the turn` (Genji Glove)
+- 1 × `you control a legendary creature` (The Shire)
 
 ## card filter (24)
 

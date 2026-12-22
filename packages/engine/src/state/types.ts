@@ -486,6 +486,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   >;
   /** Mana from Treasure permanents spent to cast this card, retained until it enters. */
   treasureManaSpentToCast?: number;
+  /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
+  graveyardTimestamp?: number;
   /** Counters last held while this card was a permanent, for death-triggered effects. */
   rememberedCounters?: Record<string, number>;
   /**

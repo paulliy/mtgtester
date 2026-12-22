@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "5887d2a056d3ca007efb7a6b7596c3104418352b816e4bf5f077534ba3ed8b22",
+      "card": {
+        "oracleId": "3bcf090c-e890-4a9f-a8aa-6079e4ec9947",
+        "scryfallId": "89c97b40-ce0b-4b1d-87d2-2619e8950685",
+        "name": "Ancient Greenwarden",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "Reach (This creature can block creatures with flying.)\nYou may play lands from your graveyard.\nIf a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": "5",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "01c3356a969c6cf440ad87d43eb521162c61dbac2b6589a675f2fa08876a3c57",
+      "card": {
+        "oracleId": "eaabd151-2160-4bff-82c0-3fa88659be98",
+        "scryfallId": "e886a604-e3ce-4c6a-b63e-2c7f910a177a",
+        "name": "Anger",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Incarnation"
+        ],
+        "oracleText": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "04ff7a52cc7aae26dc0b4af66504b7e32b18c0413872ef244176196628f36453",
+      "card": {
+        "oracleId": "81728b98-8cf9-4734-a318-69184bb4d15c",
+        "scryfallId": "9fc0be19-e041-4347-a51c-7e93a3d9e712",
+        "name": "Arrest",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5048dc5d6baad29d341ea887ff2cb5f742b6185067deeb6292fb358c7dc86984",
+      "card": {
+        "oracleId": "05c2dec2-d2f7-4036-b91f-4fccba10a8bb",
+        "scryfallId": "0600d6c2-0f72-4e79-a55d-1f06dffa48c2",
+        "name": "Back to Basics",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Nonbasic lands don't untap during their controllers' untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c9eb6ea9fc4332beb7815e50e976d870393143c835cb589651bebf3c4c7d3cff",
+      "card": {
+        "oracleId": "c28d4caf-9b7c-40b1-9cbe-275ca9dae06a",
+        "scryfallId": "2788ec1a-930e-4a19-ad69-ea456c1390fd",
+        "name": "Bedlam",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures can't block.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "94b3a27e83bf9711493e933361169653e216501967d144017a0d10637bef077a",
+      "card": {
+        "oracleId": "82a70e4c-01ed-4280-80e4-86cb2bf6e63d",
+        "scryfallId": "f5e43875-ab5e-4233-892d-fc2c5687fae8",
+        "name": "Blazing Archon",
+        "manaCost": "{6}{W}{W}{W}",
+        "cmc": 9,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Archon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Archon"
+        ],
+        "oracleText": "Flying\nCreatures can't attack you.",
+        "power": "5",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "02370875c7f50e6aa3ea5880a83ee60bffb1567f3752dde39f4e6472131753ac",
+      "card": {
+        "oracleId": "f91ef713-5289-4901-9291-0a5afe6f997b",
+        "scryfallId": "b9f0048f-aaa0-4597-b898-ee754d0bbe4b",
+        "name": "Bower Passage",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures with flying can't block creatures you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "10583819430a86ebc429e4854768eeaae6f25a98d788fd3289b10431d8519a71",
+      "card": {
+        "oracleId": "00876e98-d062-4a12-85e6-86a2b20cf867",
+        "scryfallId": "8c05568e-fa50-46e9-aec4-1ba5e814029e",
+        "name": "Brawn",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Incarnation"
+        ],
+        "oracleText": "Trample\nAs long as this card is in your graveyard and you control a Forest, creatures you control have trample.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9b9990fa959571bc54eb5e465a53414963efcac85520c172d611f0025968fa44",
+      "card": {
+        "oracleId": "fa5a9083-e6f7-4f61-9327-a6b96db220c7",
+        "scryfallId": "a7009fd8-1d80-41bb-a1b0-fea9c909c63d",
+        "name": "Crackdown",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Nonwhite creatures with power 3 or greater don't untap during their controllers' untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed9753eaed35c993fbdcb6c1a4b684a01827da3b1783d8707f707d922a27dacd",
+      "card": {
+        "oracleId": "dade5835-ccaf-45e3-b9a3-46017e0384b3",
+        "scryfallId": "cf825a56-4870-463a-a2ef-eec86be891db",
+        "name": "Ensnaring Bridge",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures with power greater than the number of cards in your hand can't attack.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c67cafd6f4f6d036ae3726cfb736dd1ef769500638eb5d7933868623226c115a",
+      "card": {
+        "oracleId": "2b2d76f5-4c9b-49dc-b202-68095e2d9b29",
+        "scryfallId": "08b62f4c-cc20-40b6-a504-407d53bdf2aa",
+        "name": "Faith's Fetters",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "74c8c3bfe1b7760936fc07a7f349a0d43168dbb75da9b3d5a8c8da6f6f0e34b0",
+      "card": {
+        "oracleId": "95175d35-c815-47bd-8e69-427972b567b6",
+        "scryfallId": "6800e935-d327-464c-ab88-7c0193827da3",
+        "name": "Felix Five-Boots",
+        "manaCost": "{2}{B}{G}{U}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Ooze Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ooze",
+          "Rogue"
+        ],
+        "oracleText": "Menace, ward {2}\nIf a creature you control dealing combat damage to a player causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ebb6a69b8c4741cdeec4203657470640fcec3a0922571bc4731db3830484f8cc",
+      "card": {
+        "oracleId": "1e943e04-e213-4781-b1a7-935aad8790e1",
+        "scryfallId": "8d62468e-ed9d-4932-bbbd-103b33b98b25",
+        "name": "Intruder Alarm",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures don't untap during their controllers' untap steps.\nWhenever a creature enters, untap all creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f1d3740c636f98a7430face3e71672f8b32c436d4a763dfaa49aed4787d66eeb",
+      "card": {
+        "oracleId": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+        "scryfallId": "a062a004-984e-4b62-960c-af7288f7a3e9",
+        "name": "Isshin, Two Heavens as One",
+        "manaCost": "{R}{W}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Samurai",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Samurai"
+        ],
+        "oracleText": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c567546f7c7c25fb5c34b1754c1d672dd1e038a459b5b63f90127b5336ed60b6",
+      "card": {
+        "oracleId": "0972d46e-423b-454e-87c7-a2d40fb6fb6d",
+        "scryfallId": "b0a18f8b-7364-4375-b2e1-e2f15978517f",
+        "name": "Katara, the Fearless",
+        "manaCost": "{G}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior",
+          "Ally"
+        ],
+        "oracleText": "If a triggered ability of an Ally you control triggers, that ability triggers an additional time.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e786dac1c52bcf8f45d68e7c8ecb2c5a6a0f2bd99147624af1fcf115ff450030",
+      "card": {
+        "oracleId": "466d5226-f4c7-4d69-9f56-4f893010127f",
+        "scryfallId": "08a0ca58-e29e-477e-9377-f8b00e4b28a0",
+        "name": "Krang, the All-Powerful",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Artifact Creature — Utrom Robot",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Utrom",
+          "Robot"
+        ],
+        "oracleText": "If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nWhenever a player draws their second card each turn, put a +1/+1 counter on Krang.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fe1b89613557f18fce9d46ea5303500f5732f835a1de7268d7654929195c7c7e",
+      "card": {
+        "oracleId": "88dadc31-dfac-41b3-bf2a-65fa89e3c16d",
+        "scryfallId": "dded98c3-17cb-4a43-a209-289ceb11df39",
+        "name": "Linvala, Keeper of Silence",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nActivated abilities of creatures your opponents control can't be activated.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e718cc9a34eef844a4a34b5118d5112e9ded01fded464c901e12ee1ff665364d",
+      "card": {
+        "oracleId": "a035f865-b4db-4b9f-bccc-8572acd2033c",
+        "scryfallId": "20dcdda9-66a2-401f-9e1b-5603f771f56f",
+        "name": "Magus of the Moat",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Creatures without flying can't attack.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "88b0c74e03983d408db02f17ec6e31e8399b3f9d3638c5f6cd644110bcba8856",
+      "card": {
+        "oracleId": "5ba73182-30a7-4bad-9cb6-c0feecc2db33",
+        "scryfallId": "0a691664-9275-4b89-a8e3-b99c88717ffb",
+        "name": "Meekstone",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures with power 3 or greater don't untap during their controllers' untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e53cf4751a8091330e5757809e79afc9aa3c72132c4837af6504b071058d7e3c",
+      "card": {
+        "oracleId": "195ab0c7-0848-4803-a299-9155e1f56a85",
+        "scryfallId": "dac28e27-78aa-48b1-96fa-edca1fbcfb77",
+        "name": "Mesmerizing Dose",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhen this Aura enters, tap enchanted creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nEnchanted creature doesn't untap during its controller's untap step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "23e1fe44c85c2b66a9fb37ffa67b4e46530aeb3a4473d4987d849fa5c1a05374",
+      "card": {
+        "oracleId": "cffb9b7f-d52c-43e0-a4a6-b06dea83eb53",
+        "scryfallId": "88f41175-880f-491e-96c3-bf52f3c0db5d",
+        "name": "Naban, Dean of Iteration",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "If a Wizard you control entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "062019ca34f3b797218dcd9e7b165f768239fb202f86bab4e8e223a36d166827",
+      "card": {
+        "oracleId": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+        "scryfallId": "433eed50-81af-4a59-b624-57b6f5f1bb0f",
+        "name": "Pacifism",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature can't attack or block.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e77da141d4d655e1e2ab7f762be2d83f6d9690d9f5b12e68ebba38c8c54bd2dd",
+      "card": {
+        "oracleId": "76678885-3674-443d-b9a2-2a460cf6aac0",
+        "scryfallId": "998d0cc8-ca2a-41c3-ab65-d05c26ab8278",
+        "name": "Panharmonicon",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f88c9ea857af02bfbd39d96c1aac34a3f62316563d1ed3b53503354a0b333ae8",
+      "card": {
+        "oracleId": "8d7e05ba-5406-4d5e-bb8f-a4a6f3b0eaa7",
+        "scryfallId": "92ece630-e484-4221-911f-e32048894f23",
+        "name": "Riftstone Portal",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\nAs long as this card is in your graveyard, lands you control have \"{T}: Add {G} or {W}.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96f1120e307bd3db91f1c78cde0067335e0b6a184c2d5a84aaf42e3c9f914020",
+      "card": {
+        "oracleId": "429eff2b-635b-43f6-b20f-82e25992c0b9",
+        "scryfallId": "3ad9cb61-4072-449b-9b32-83e2192cb292",
+        "name": "Sandwurm Convergence",
+        "manaCost": "{6}{G}{G}",
+        "cmc": 8,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures with flying can't attack you or planeswalkers you control.\nAt the beginning of your end step, create a 5/5 green Wurm creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e21c412666f4da86b947a0a20d5ecc7f41eb69a65290d2ed97a51617a15b7be8",
+      "card": {
+        "oracleId": "644eeefd-e684-4ca8-8aef-a892ca130c07",
+        "scryfallId": "cd14f1ce-7fcd-485c-b7ca-01c5b45fdc01",
+        "name": "Teysa Karlov",
+        "manaCost": "{2}{W}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nCreature tokens you control have vigilance and lifelink.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "762306927cc52b36e8b5bcc61e3de02727accf3361979bd361f76ea6f7384a50",
+      "card": {
+        "oracleId": "341cf69a-246c-4eb5-910c-18c13a4c3dce",
+        "scryfallId": "5fc9f409-3aef-4403-bf17-6e9a72ecfada",
+        "name": "Twinflame Travelers",
+        "manaCost": "{2}{U}{R}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Creature — Elemental Sorcerer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Sorcerer"
+        ],
+        "oracleText": "Flying\nIf a triggered ability of another Elemental you control triggers, it triggers an additional time.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "90caa79863d1fa6391b4c52f37a323ddfe6f72461017829b8d8878223d3c42d9",
+      "card": {
+        "oracleId": "d57a6b19-bd06-4b07-8ee1-0b45612ba9e4",
+        "scryfallId": "1cb06c70-7ff2-4c88-9931-1bfe8a3226d9",
+        "name": "Veyran, Voice of Duality",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Efreet Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Efreet",
+          "Wizard"
+        ],
+        "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran gets +1/+1 until end of turn.\nIf you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Magecraft"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "01dcd8ef1210501b4b78f5fb01df741b399119bd7dcb5355f2f00b961f7be0c4",
+      "card": {
+        "oracleId": "f0bbcabf-29e7-4c7e-893f-86b64d3620a9",
+        "scryfallId": "df606cf5-67dc-46f4-8c79-1d2f1d054391",
+        "name": "Virtue of Knowledge // Vantress Visions",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Vantress Visions",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Copy target activated or triggered ability you control. You may choose new targets for the copy.",
+          "manaCost": "{1}{U}",
+          "colors": [
+            "U"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "e82628a0736487b8da9eb9cc1523a4150e46b1c3e7506bd2639da4672ca29871",
+      "card": {
+        "oracleId": "232284f7-c623-4895-9ab9-8b1a39926830",
+        "scryfallId": "567abd78-d4a3-4a33-9b5b-b5ca361059cc",
+        "name": "Wonder",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Incarnation"
+        ],
+        "oracleText": "Flying\nAs long as this card is in your graveyard and you control an Island, creatures you control have flying.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f123d4a77d3289543c8eb862d2c802b2e72e2cfb5d472ed30414b1e525b1d10e",
+      "card": {
+        "oracleId": "95b53836-18aa-451a-992d-2a111deeeab2",
+        "scryfallId": "c08a2da8-3ce7-4e0d-bdb0-81b6cdf3126a",
+        "name": "Yarok, the Desecrated",
+        "manaCost": "{2}{B}{G}{U}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elemental Horror",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Horror"
+        ],
+        "oracleText": "Deathtouch, lifelink\nIf a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

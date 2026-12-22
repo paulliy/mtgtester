@@ -39,12 +39,14 @@
     "Anathemancer": "a604568f3e0a07b568182481d569107549e6b1071631584e8f661e4eb616081f",
     "Ancient Copper Dragon": "297faaf1dcbd3b06c4bb26e869b910d1550320e6735e71794814c9feb0b00c81",
     "Ancient Gold Dragon": "af322d96a2c8b7f7d4b6e43517c46ae1e703934946cee204aa9eed644b0b4f8f",
+    "Ancient Greenwarden": "5887d2a056d3ca007efb7a6b7596c3104418352b816e4bf5f077534ba3ed8b22",
     "Ancient Silver Dragon": "13f825319a4d0e286d4865c6f4dad89867dab14c4b49dea01b935f4e4c56e987",
     "Ancient Stone Idol": "fd947f301fafab8790c3b7ba73f3869f1ea25031eeb408593121b8cc1914f2e5",
     "Angel of Finality": "788c7e800f24c49d52a2d79b839fbac8cbe89c12af07554a995d71e4edd502f9",
     "Angel of Sanctions": "79dba78f990f57bf72066aab47b7d501977f5f234602d716c2d6692844985416",
     "Angel's Grace": "41ae997aee2cf777ae28b7228f8e7b666384f67a98e6f7f2675c98231f07fab3",
     "Angelic Destiny": "3673b01c86f2953d46be78a773f7905753470278bcea100a46bec827bba77496",
+    "Anger": "01c3356a969c6cf440ad87d43eb521162c61dbac2b6589a675f2fa08876a3c57",
     "Animate Dead": "236b4dd096186ecbd0e421e9ae7ac0bc91fa81347974d77bcc3dad4d4a6bbfcd",
     "Animating Faerie // Bring to Life": "0e082f2ccac593bc7e6d19f66b24c116a69406f52a6f3fff7dd3139837c2f1a6",
     "Annie Joins Up": "00f134c33bd4b141e8fa9b4bbbca4985f91d4b1e41f52cf47192d2db63075d26",
@@ -66,6 +68,7 @@
     "Archon of Emeria": "621a6663ea180829baaabb0673010fe7177bbd7976d0d5f7099cb9beb4ad9a7f",
     "Ardenvale Tactician // Dizzying Swoop": "7237cbc8573c2438b73cf9f66ffec61e5e293680e778104f3cffa7e969563c8f",
     "Armored Skyhunter": "1efd23c5a6a2393adcc2ab4c4ae0514eb36fc0719a0ec6b04533dbf42dc4ef16",
+    "Arrest": "04ff7a52cc7aae26dc0b4af66504b7e32b18c0413872ef244176196628f36453",
     "Arwen Undómiel": "9a48a4e2892c7bebfffe6756556c9a0b3756b6226bbc7fc2bc3ab1b08b98f53f",
     "Arwen's Gift": "4365a712ba5d1ffa79d29df687a7829fac3977873d5eb0a5b2e22a9d01e556da",
     "Assert Authority": "46d2f482749a44fc224e92e61e8a6022342e0b4a6cf1d8ba508f6c5da21bbe39",
@@ -76,6 +79,7 @@
     "Authority of the Consuls": "bd953a06e68d037b63a96351f987c6d1f253d650cff640bb04d7dec46506dd89",
     "Aven Interrupter": "861efb2a0c89250b158e9f1b6ba71dbd3744cd4d72591457b2739ae8251c4000",
     "Aven Wind Guide": "4ae76a0aa33071f4573ca5c23ad7cfab6a3590c9a4a6cd19babf5e4acfcc0545",
+    "Back to Basics": "5048dc5d6baad29d341ea887ff2cb5f742b6185067deeb6292fb358c7dc86984",
     "Backlash": "116b1ea7f57a9a829f03d7c0a6ffeafd34ece8beb23320dcd9b13668659a9ae5",
     "Baloth Prime": "914bae96cd26232cdd315267f999875caa9c8f884884fde0773eed8169a8fa2b",
     "Bandit's Talent": "f806d0ae13bbfb7b4d6b8168dc45fad6a8ad31691ebe1701b48b8d5955dd69e3",
@@ -96,8 +100,8 @@
     "Bespoke Battlewagon": "17244fc3e0a51b50c27c6b7583124bd9d6773c9a102cea36f4055792ea885d21",
     "Bess, Soul Nourisher": "00655037d7422a06b8926f8538613d5998a3c10bd7cdf633b10aa75e91e592d9",
     "Bilbo Baggins, Burglar // Take a Glance": "2cf37143ed93f90312075d4043c5beabad860b0dd61f50e0514ba38b4065c46c",
-    "Bilbo, Luckwearer // Burglar's Plot": "d251e9cbbeef3703077bb0422ba6f617b5697e4148b560cc472b9b12689a5470",
     "Bilbo's Gambit": "21f251166fa3895f74a7ffd11f2914f0c02a73564ca5ab87a76680b43633bf48",
+    "Bilbo, Luckwearer // Burglar's Plot": "d251e9cbbeef3703077bb0422ba6f617b5697e4148b560cc472b9b12689a5470",
     "Biotransference": "75cf757c56952b0b058583a69b3c9be8d425de68030a2fe0d1fc3c3fa82ef0e7",
     "Biowaste Blob": "f30fe59397e14379d07d4e06f5c5af9afe41508fe7bdc5bc4af9fc82f4200c8e",
     "Birthing Pod": "040e4d941b88424b08aef880bceb56b1e2d8c3cc9023b09a7ea08e21608cca3c",
@@ -105,6 +109,7 @@
     "Black Bolt, Inhuman King": "db53d857faae9d00e9f233eae5e77aaefaf2798661c14cc011220e1f7e5a5c23",
     "Blasphemous Edict": "6994bb591cb20faee9759d2070892083e2cea7b20e36ece110b5cc740790b4d3",
     "Blaze": "d2ffd25175a082515bc6cb373663c4566c8982099637b5090063646b3097c0bb",
+    "Blazing Archon": "94b3a27e83bf9711493e933361169653e216501967d144017a0d10637bef077a",
     "Blightsteel Colossus": "6a043a363bbd8cea3edc186fe51228adba47bc18785899af04a2f2f5d344104b",
     "Blood Seeker": "bb2f08e47165fc508f73d49f6e8afeb48a5014d7e66123765f8f431443e63bd9",
     "Bloodsoaked Champion": "9b720f574ba6b7753945f01e9fe8e62c874f663fe930c5433edc34b0747039b7",
@@ -124,10 +129,12 @@
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
     "Bottle-Cap Blast": "f143ddd78834820cc47e2a32ccfd1a687b50c45956dfd972714598cd01b82c76",
     "Bottomless Pit": "3e70a3db7bc2437db19f3e7479ebb4eb3a3de4e96aed439d799fc53b2a858d93",
+    "Bower Passage": "02370875c7f50e6aa3ea5880a83ee60bffb1567f3752dde39f4e6472131753ac",
     "Braids, Arisen Nightmare": "dabca9c4b2522112d857cb7103573005d1735aabf628bcbaadc0858f2e7ef2b5",
     "Braids, Cabal Minion": "62eeeb55adc168ceae6658f7fa3be28455e575ffec19af32a5365de6bca7911d",
     "Bramble Familiar // Fetch Quest": "8217032a57a5b897949603680b0ebc4da62c1c018f5155b2028cd9e893f6525c",
     "Brash Taunter": "811ca00fb845c5c1d6c5a9e1e67d6114c45a9af8f482ad5de6d04549f9dd130c",
+    "Brawn": "10583819430a86ebc429e4854768eeaae6f25a98d788fd3289b10431d8519a71",
     "Breena, the Demagogue": "1a3ea33cc0a417228dcd76cf55f55186215b4f741905684aaeeae17e74d16996",
     "Brokers Ascendancy": "72e8b7b608f059f8a980ec897f1ff93007a34258697c9a3b0a5a711ebd87e4f9",
     "Brokers Hideout": "9bb13d41853e16160f5e38c4c1470a7b91403284e0e1306f001227d86a7435d5",
@@ -282,8 +289,8 @@
     "Eidolon of Countless Battles": "9521b9cb47cf5c1b8466cdae9cf1cc77d457c42d819d64e88186423acd12a756",
     "Eidolon of Rhetoric": "04b3df73736dcb9a4a762fe66a170612fa78a1de5e93707948c29f82679ac2b6",
     "Eiganjo Dynastorian // Replenish": "6c4b262016dc94d02325fc2f0ae096b8169a558d8ce1bce59c14ba11d5447b2a",
-    "Eladamri, Lord of Leaves": "8c7e05e1d2fb58de86954621641efae6526f42b7e7c3144ea22148fc03d50afe",
     "Eladamri's Vineyard": "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea",
+    "Eladamri, Lord of Leaves": "8c7e05e1d2fb58de86954621641efae6526f42b7e7c3144ea22148fc03d50afe",
     "Eldrazi Conscription": "89260b61c79de7bbe5a6665d51c5798add420bea6cf7b8eb3510220bb8baeebe",
     "Electrickery": "ea68376ab3f57c56cfc902f12a38c8a3c0cf553648d70a22cf98d679391c41df",
     "Elite Scaleguard": "f6c49e6ad315acd29a654a4090c9a9344d977650d14a6b943eebf671015e5b96",
@@ -314,9 +321,11 @@
     "Faeburrow Elder": "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54",
     "Faerie Guidemother // Gift of the Fae": "188852577f595a0fb00608e655d0f57d4d1054ebe6daed2513fae011a534d2b6",
     "Faerie Mastermind": "c0630be4eec3d7b471c761910e452d409e166fe42d5e49ee682c312df2ccd1dd",
+    "Faith's Fetters": "c67cafd6f4f6d036ae3726cfb736dd1ef769500638eb5d7933868623226c115a",
     "Fallen Ideal": "3ba13764d452400831541e37c2b7a16dca91265614e3b979c6d5f27f229e0950",
     "Fanatic of Rhonas": "a11c77a61f7af87b3ca96a6e3eb496f73212242dd43d8e05490ad5687d262213",
     "Fang Dragon // Forktail Sweep": "c659b8da42cc11db41431201cc87d9ba1b080fc31749f032b8d7008e5572e58e",
+    "Felix Five-Boots": "74c8c3bfe1b7760936fc07a7f349a0d43168dbb75da9b3d5a8c8da6f6f0e34b0",
     "Ferocious Werefox // Guard Change": "8ae13a55d7a76704207c7cb4f9b4e671599232e33e7124604003d2d6e32a5a96",
     "Fervent Charge": "2b795360d43fd14f1955f9c4e046f78b2279c708f399f2c920f8071189cc9ff1",
     "Field of Ruin": "f7e981305c1236a441ce209b3efee54065b5f5ed453a10a12cfe898d18f788c9",
@@ -483,6 +492,7 @@
     "Ionize": "d09a6080998e900587d22250daa928f6aa1cfcb3785d0867b8aa60029d398cff",
     "Iron Apprentice": "46fcccb41b003c4e811243f737759ceade7e071cb7fc8852b48df71a94e0d680",
     "Ishgard, the Holy See // Faith & Grief": "ef44e30f600f256db46e08f62fb1105de5fff5f2affbfe630e424aee16b7f5fb",
+    "Isshin, Two Heavens as One": "f1d3740c636f98a7430face3e71672f8b32c436d4a763dfaa49aed4787d66eeb",
     "Jet Medallion": "866376c3fcc7989d21904612c55ec4a25368530757e448e7f197553cf76d4cdd",
     "Jidoor, Aristocratic Capital // Overture": "ad36b5b3520fdbcece214bf09ffe5c416003629aae1b647bc023a8ffb639eff2",
     "Jirina, Dauntless General": "ba3d63061bb61b74964fd9889ed90a487da60ad880d48f0e972305a1d8b1fdb0",
@@ -535,6 +545,7 @@
     "Liliana the Repentant": "d2e405d6cee0ae9af651975952a5a81bc4ceb2a845ddcede3670509c080889a7",
     "Liliana, Waker of the Dead": "1843d5cf2f76658288cf48bd790bfda04a38ccfbfcaac07def9b12ca0fdd5f16",
     "Lindblum, Industrial Regency // Mage Siege": "80ab53e52dcf211b07b9bb0a5678f1d8afaac6ac0a9c2b9bab7c76a406426ec1",
+    "Linvala, Keeper of Silence": "fe1b89613557f18fce9d46ea5303500f5732f835a1de7268d7654929195c7c7e",
     "Living Death": "9fdd5ecd5f37f4bd7362e93fbe6039b728aff07668f041473a208860ece1a1e5",
     "Lockjaw, Slobbering Teleporter": "c6552c5158eb975d6f921d85bb1c65dc4428f800b2d7d96d1cf753bb8060052a",
     "Lonesome Unicorn // Rider in Need": "294c6a6c10bd00986e54805eac0ca985651580e023bd6de062521979da53002f",
@@ -550,6 +561,7 @@
     "Madame Null, Power Broker": "3fd679e8d950b507d99a4a070fcc8d785e9eaae1ffc54f74694a0460a67e32ed",
     "Maelstrom Pulse": "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790",
     "Magister of Worth": "451bf4625ff0897b90c9916de15185ef9e81de89f0bc1be1fcfb170f7d77c653",
+    "Magus of the Moat": "e718cc9a34eef844a4a34b5118d5112e9ded01fded464c901e12ee1ff665364d",
     "Mahadi, Emporium Master": "a30b4eb0457c37784311162d42413ea17546cc3f1b4ac7864fecb5e721713fd2",
     "Majestic Heliopterus": "24b77c9e5c1c73f047b36f846f01a44002daaad44eaec117320118e11deb3eb4",
     "Malakir Rebirth // Malakir Mire": "e0707453e36b4abf8fa1bdc6bb1870907515b78f1a6deab2881d497ca1431b7f",
@@ -568,11 +580,12 @@
     "Mask of Memory": "cb2782319793f55a873e6e3173ae3b04e5bf04806f7b0eb4b96a490a338f0310",
     "Mask of Riddles": "a7a5c650e7c46aadd19ee9f1a5d7b423bdb9f6702233f4c7fc8a987317e59a7f",
     "Massacre Wurm": "3ae67792481ff3f9011f6e3671306011baa5ee2845d1a8b33ceab424c28f5025",
-    "Master of Ceremonies": "e600c54e98c1050cd0d2a24e8c15263b2bb8c206c2d2d007a496c9fb12e74445",
-    "Master of the Pearl Trident": "bb9de66a2c82d0538cab56c7ab4042f44bbf9fd9e4c720d9da9a594d9c1e2b19",
     "Master Transmuter": "f900a8cc1e6895c5e634006a23d40bc7be5ea1499195499f77a26bd69ebc1061",
     "Master Warcraft": "bc2e3cc5eaa6fe0dc6973c574f93a6693183f420215430d9f5a63b29ac59776a",
+    "Master of Ceremonies": "e600c54e98c1050cd0d2a24e8c15263b2bb8c206c2d2d007a496c9fb12e74445",
+    "Master of the Pearl Trident": "bb9de66a2c82d0538cab56c7ab4042f44bbf9fd9e4c720d9da9a594d9c1e2b19",
     "Matoya, Archon Elder": "af76d180ddde48691313c693598f0fd860237039d7ff8678b1b0c34c45025f48",
+    "Meekstone": "88b0c74e03983d408db02f17ec6e31e8399b3f9d3638c5f6cd644110bcba8856",
     "Megrim": "83d9ee580125628f230c3ee7f31f48b970801e38ac17de620b9defa5fbaedaa0",
     "Meloku the Clouded Mirror": "3af48b7f06f061a85412081360a5ba99953e9c79f4c350a4f7f4ce561ac9f88b",
     "Memory Erosion": "736e956c3db68c6cfe3bd94406f8d0ebb684da699081ed8637c6506ec0b93daa",
@@ -662,6 +675,7 @@
     "Ox Drover": "5a22bced12da68a508b9bb21f1d41c40f79f2d1e76919f62b301cb7deda4bf2d",
     "Pact of Negation": "ccabe1ad9f1dc3e285f3f3bb5afbf8570b0ba8edce5c3d955d2231813374bf48",
     "Painful Quandary": "907cddfb6e25833cdd784e159a07b112cd910c9f95d9887bc51ce79c917b1424",
+    "Panharmonicon": "e77da141d4d655e1e2ab7f762be2d83f6d9690d9f5b12e68ebba38c8c54bd2dd",
     "Past in Flames": "3b0e29065d2f2d1586dc55a52f711e32a5d98d48393a4bc1ae0ae51690fed3d3",
     "Path of Discovery": "b4bdbf47741256041b7c2497894e602a61761f70904858d66db231cec6f238f3",
     "Path to Exile": "d921af5ed86c1f56a28c317d632e2b1131b926715a387eda965ec3cecda40fda",
@@ -706,8 +720,8 @@
     "Quickling": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
     "Rabble Rousing": "1f38ae0c31db3230f52fa616257d866895a1e898fa8d214fdbaa722b674b3872",
     "Rabid Bite": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
-    "Raffine, Scheming Seer": "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32",
     "Raffine's Guidance": "44bdca5ef478f6340f60ac4c911274747431dab346b34c92e2d3c2c092759823",
+    "Raffine, Scheming Seer": "5e8a16b23bcb996b7df2a8615af50b09ab616dd9a7a3d303a05b6c2974b43e32",
     "Ragavan, Nimble Pilferer": "81603cf20aba624f8e0b93e53359993a31f047d317768f92676a51c5dd6f60dd",
     "Raid Bombardment": "16a1c2d93f2203c37a74d31ca3dadf05e1ed61af0d176c15bd24378ee135df5d",
     "Rakdos Charm": "9a0e59d80b1bbc7de43858d5ed720217e11ecd7c85afc8c65ac96fae7e1f24e2",
@@ -843,8 +857,8 @@
     "Soldier On": "5c067367598458f5a1d6415e141acaa9627c834f0ed4c746675709b909a8b221",
     "Songbirds' Blessing": "7d9f1b0535da2a928bbec915f98ab6f0a26234f87f4645072076ea205b2374c0",
     "Soul Snare": "994bae03a713184fd5257172464dc1836785328517d213136f2f45d5c4e89855",
-    "Soul-Guide Lantern": "93d00eeabc06f7b9cfb8d6d1ca01b8a6cce4ba7b83905a680d591c3aa5fb93ec",
     "Soul's Attendant": "3f6d9899065a463a00de879573aa2249d1898fc0ed130d9098137cd7ca689995",
+    "Soul-Guide Lantern": "93d00eeabc06f7b9cfb8d6d1ca01b8a6cce4ba7b83905a680d591c3aa5fb93ec",
     "Spawning Bed": "a5af7cd94eb22ec8d8b12ea4e4003e812e90e3d7929b7150b4c53a8c67145266",
     "Spectral Denial": "31092345f6d7c0057f9d1d188e781cd77ffc5cf045dd8e52dc092ab5cbe56d7d",
     "Spectral Steel": "5bd0a1b711db897f82171ce44cfbb7a8dd9379ef4b3906c4bebec0070c190cc0",
@@ -906,6 +920,7 @@
     "Test of Endurance": "2cd9e1c44bfa8d2dd1ef81b6fea5e40fac5cbb1f9394b37b8494021751f732d9",
     "Tethermage's Advantage": "36b77da298d6fcb670df886fd7daa9afcdde766eb1054ead7e28d8606bf8aa8e",
     "Teyo, Geometric Tactician": "c6459f9ac45f2d5ad423b289921a8f98cc6ca5336aaf4fdd57ed8d564de23ade",
+    "Teysa Karlov": "e21c412666f4da86b947a0a20d5ecc7f41eb69a65290d2ed97a51617a15b7be8",
     "Thalia, Heretic Cathar": "aabd854909cb6050bae7ef08b311b71829d7c541c343d86cac1f8fc6e0ff947a",
     "The Arkenstone // Seek the Heart": "e0502f8d5121134d8f7045ff4780abfe7fe98efaba83cf9db6b984784d16d68f",
     "The Fantasticar": "182d86221fe07659b0bee9b3ec6363bd9666aeaefa4ddb31c86ac781cc32e606",
@@ -999,6 +1014,7 @@
     "Venser, the Sojourner": "2160ba7e8a5046951166879c01d937fbd7fdcc60d7b4a001a89876806249536b",
     "Verdant Sun's Avatar": "5495d133a8000373f907721f64c5255db877175bde0726668881d4caea9c3b68",
     "Verrak, Warped Sengir": "df84f96797f0c251da35c103e53e92ec7f0d95c61ab6e3d27ee61a8867db5f71",
+    "Veyran, Voice of Duality": "90caa79863d1fa6391b4c52f37a323ddfe6f72461017829b8d8878223d3c42d9",
     "Vicious Rumors": "b09bf3c311377c7f92e925e5eabbdd4aefb978e905e525d70acc5a8429dec5a2",
     "Victimize": "55746d7550543058962aca55449ec7cfc847179fc2192ac2be63ee3ffe053321",
     "Vigean Graftmage": "dd42fa4af6fe68996fc19d54535d43d6ef28cc4915fe353b5d36a6451a592e9b",
@@ -1036,11 +1052,13 @@
     "Witch's Web": "d172c753f92c81cf243538129405b14792d3855b02124a7cb1779ca958ed8b79",
     "Wizard's Lightning": "b79db6c984d0f95c15ac24a169e1ecd5a99e111e55d268361d76ce30e76bc3d7",
     "Wizard's Retort": "260eecc0cb297f7cf1401e2e2249b801a24cf8f93647d6201271ad0739e2afe7",
+    "Wonder": "e82628a0736487b8da9eb9cc1523a4150e46b1c3e7506bd2639da4672ca29871",
     "Woodland Acolyte // Mend the Wilds": "f5f96c0e61f618a8aea7980123840a07d9f904deb5d24d378f6cf1af1bce8d9d",
     "Workshop Assistant": "e33cf0e7cfea2bd2dfcf5aa0d97cd9b9c56bbcbcc9eb93303ad63bf83d4794b5",
     "Worldslayer": "3b8dfa12b34c390226e6a82ecede0a5b806cd313c6f5db2fec98adbc059c104d",
     "Worm Harvest": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d",
     "Xenagos, God of Revels": "dfe7ee79fe6d8e7918e0add5c742cc721d77cd73ae45bb751f259920e02ed91a",
+    "Yarok, the Desecrated": "f123d4a77d3289543c8eb862d2c802b2e72e2cfb5d472ed30414b1e525b1d10e",
     "Yisan, the Wanderer Bard": "082c5ca581d9ac35aab87ab847399c5945e1f58caa891181d0547d27b8ed679e",
     "You Are Already Dead": "e731f91b59be23581756cc45ff9a88682a5f4991ceb96091524d970b3c6b3720",
     "Young Blue Dragon // Sand Augury": "bd4ccc1fedd99e43490c17e6b0b2c4b4792495d6bcb74460c678af5c64acb025",
@@ -1341,6 +1359,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "01c3356a969c6cf440ad87d43eb521162c61dbac2b6589a675f2fa08876a3c57": {
+      "oracleId": "eaabd151-2160-4bff-82c0-3fa88659be98",
+      "scryfallId": "e886a604-e3ce-4c6a-b63e-2c7f910a177a",
+      "name": "Anger",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Incarnation",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Incarnation"
+      ],
+      "oracleText": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "02360583993a6941a09046d20aefacec8e53d3acaa1cc092eee1f67eff3f2e57": {
       "oracleId": "277aafa6-4270-4d24-a888-cf9e8e635d4b",
       "scryfallId": "15f01a3c-0a66-48da-a7d2-46260e3b721f",
@@ -1370,6 +1420,34 @@
       "keywords": [
         "Hideaway"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "02370875c7f50e6aa3ea5880a83ee60bffb1567f3752dde39f4e6472131753ac": {
+      "oracleId": "f91ef713-5289-4901-9291-0a5afe6f997b",
+      "scryfallId": "b9f0048f-aaa0-4597-b898-ee754d0bbe4b",
+      "name": "Bower Passage",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Creatures with flying can't block creatures you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -1955,6 +2033,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "04ff7a52cc7aae26dc0b4af66504b7e32b18c0413872ef244176196628f36453": {
+      "oracleId": "81728b98-8cf9-4734-a318-69184bb4d15c",
+      "scryfallId": "9fc0be19-e041-4347-a51c-7e93a3d9e712",
+      "name": "Arrest",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -3340,6 +3450,38 @@
       "defense": null,
       "keywords": [
         "Madness"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "10583819430a86ebc429e4854768eeaae6f25a98d788fd3289b10431d8519a71": {
+      "oracleId": "00876e98-d062-4a12-85e6-86a2b20cf867",
+      "scryfallId": "8c05568e-fa50-46e9-aec4-1ba5e814029e",
+      "name": "Brawn",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Incarnation",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Incarnation"
+      ],
+      "oracleText": "Trample\nAs long as this card is in your graveyard and you control a Forest, creatures you control have trample.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Trample"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -11566,6 +11708,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5048dc5d6baad29d341ea887ff2cb5f742b6185067deeb6292fb358c7dc86984": {
+      "oracleId": "05c2dec2-d2f7-4036-b91f-4fccba10a8bb",
+      "scryfallId": "0600d6c2-0f72-4e79-a55d-1f06dffa48c2",
+      "name": "Back to Basics",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Nonbasic lands don't untap during their controllers' untap steps.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "50b6f2fe62f9c9aa09d73975c9121171f1ab274b6700eede6181a025b4b3aaaf": {
       "oracleId": "ec3d4466-547c-4e02-b1b5-a156ec4637e9",
       "scryfallId": "f340cbf7-5bbe-45b9-a4bf-d1caa500ff93",
@@ -12512,6 +12682,38 @@
       "keywords": [
         "Haste",
         "Trample"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5887d2a056d3ca007efb7a6b7596c3104418352b816e4bf5f077534ba3ed8b22": {
+      "oracleId": "3bcf090c-e890-4a9f-a8aa-6079e4ec9947",
+      "scryfallId": "89c97b40-ce0b-4b1d-87d2-2619e8950685",
+      "name": "Ancient Greenwarden",
+      "manaCost": "{4}{G}{G}",
+      "cmc": 6,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Elemental",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental"
+      ],
+      "oracleText": "Reach (This creature can block creatures with flying.)\nYou may play lands from your graveyard.\nIf a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": "5",
+      "toughness": "7",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Reach"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -15862,6 +16064,46 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "74c8c3bfe1b7760936fc07a7f349a0d43168dbb75da9b3d5a8c8da6f6f0e34b0": {
+      "oracleId": "95175d35-c815-47bd-8e69-427972b567b6",
+      "scryfallId": "6800e935-d327-464c-ab88-7c0193827da3",
+      "name": "Felix Five-Boots",
+      "manaCost": "{2}{B}{G}{U}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "G",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Ooze Rogue",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Ooze",
+        "Rogue"
+      ],
+      "oracleText": "Menace, ward {2}\nIf a creature you control dealing combat damage to a player causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": "5",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Menace",
+        "Ward"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "74cea1693716745bbaa890ca0531f1d42ec4f773b19b218bb337df94b65554d0": {
       "oracleId": "1080c5b5-6651-4c6a-93e6-099fbe389e26",
       "scryfallId": "80fffad3-2486-4350-8dff-54a215ebfc28",
@@ -18538,6 +18780,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "88b0c74e03983d408db02f17ec6e31e8399b3f9d3638c5f6cd644110bcba8856": {
+      "oracleId": "5ba73182-30a7-4bad-9cb6-c0feecc2db33",
+      "scryfallId": "0a691664-9275-4b89-a8e3-b99c88717ffb",
+      "name": "Meekstone",
+      "manaCost": "{1}",
+      "cmc": 1,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Creatures with power 3 or greater don't untap during their controllers' untap steps.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "890ed1505dda34bd2b3dd0f6dbbcdd0a7462cbb6365a93b49ab4530e7d24409e": {
       "oracleId": "6dd5782d-2d1a-4d6b-8381-e15d0d5be24f",
       "scryfallId": "e9f8146e-ca33-4fa2-8f39-5a44b0db4bd6",
@@ -19426,6 +19692,43 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "90caa79863d1fa6391b4c52f37a323ddfe6f72461017829b8d8878223d3c42d9": {
+      "oracleId": "d57a6b19-bd06-4b07-8ee1-0b45612ba9e4",
+      "scryfallId": "1cb06c70-7ff2-4c88-9931-1bfe8a3226d9",
+      "name": "Veyran, Voice of Duality",
+      "manaCost": "{1}{U}{R}",
+      "cmc": 3,
+      "colors": [
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "R",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Efreet Wizard",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Efreet",
+        "Wizard"
+      ],
+      "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran gets +1/+1 until end of turn.\nIf you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Magecraft"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "914bae96cd26232cdd315267f999875caa9c8f884884fde0773eed8169a8fa2b": {
       "oracleId": "dba3dcc1-2177-4a8c-8cf3-7d4fb83c7a16",
       "scryfallId": "2c723fc9-d5c9-4126-a9a6-f80c247a4b6b",
@@ -19972,6 +20275,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "94b3a27e83bf9711493e933361169653e216501967d144017a0d10637bef077a": {
+      "oracleId": "82a70e4c-01ed-4280-80e4-86cb2bf6e63d",
+      "scryfallId": "f5e43875-ab5e-4233-892d-fc2c5687fae8",
+      "name": "Blazing Archon",
+      "manaCost": "{6}{W}{W}{W}",
+      "cmc": 9,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Archon",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Archon"
+      ],
+      "oracleText": "Flying\nCreatures can't attack you.",
+      "power": "5",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -26806,6 +27141,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "c67cafd6f4f6d036ae3726cfb736dd1ef769500638eb5d7933868623226c115a": {
+      "oracleId": "2b2d76f5-4c9b-49dc-b202-68095e2d9b29",
+      "scryfallId": "08b62f4c-cc20-40b6-a504-407d53bdf2aa",
+      "name": "Faith's Fetters",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "c68bf6eb8b507928d7d2ec977a5535cd4bb279792b1acf7e8347464297c87c23": {
       "oracleId": "bb4507c1-1e5d-48b5-8fc0-1d26bd1c9e72",
       "scryfallId": "202cbfa4-3b3d-47fd-84a6-892692c906d6",
@@ -30810,6 +31177,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "e21c412666f4da86b947a0a20d5ecc7f41eb69a65290d2ed97a51617a15b7be8": {
+      "oracleId": "644eeefd-e684-4ca8-8aef-a892ca130c07",
+      "scryfallId": "cd14f1ce-7fcd-485c-b7ca-01c5b45fdc01",
+      "name": "Teysa Karlov",
+      "manaCost": "{2}{W}{B}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Advisor",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Advisor"
+      ],
+      "oracleText": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nCreature tokens you control have vigilance and lifelink.",
+      "power": "2",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "e2de0bea44b3ebe4fcbc504727825bd38da4c3ee45e6262a40957a50cf32a070": {
       "oracleId": "96aab05a-49bc-418a-9980-f3322955de1e",
       "scryfallId": "4fe31ab9-d217-464e-96b1-d8a1ca6ad005",
@@ -31473,6 +31875,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "e718cc9a34eef844a4a34b5118d5112e9ded01fded464c901e12ee1ff665364d": {
+      "oracleId": "a035f865-b4db-4b9f-bccc-8572acd2033c",
+      "scryfallId": "20dcdda9-66a2-401f-9e1b-5603f771f56f",
+      "name": "Magus of the Moat",
+      "manaCost": "{2}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Creatures without flying can't attack.",
+      "power": "0",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "e731f91b59be23581756cc45ff9a88682a5f4991ceb96091524d970b3c6b3720": {
       "oracleId": "c1157d79-38ea-4a88-b346-7b12614ff78a",
       "scryfallId": "768727ce-4f84-4527-8d69-3c9b7877b748",
@@ -31492,6 +31925,30 @@
       ],
       "subtypes": [],
       "oracleText": "Destroy target creature that was dealt damage this turn.\nDraw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e77da141d4d655e1e2ab7f762be2d83f6d9690d9f5b12e68ebba38c8c54bd2dd": {
+      "oracleId": "76678885-3674-443d-b9a2-2a460cf6aac0",
+      "scryfallId": "998d0cc8-ca2a-41c3-ab65-d05c26ab8278",
+      "name": "Panharmonicon",
+      "manaCost": "{4}",
+      "cmc": 4,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -31590,6 +32047,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e82628a0736487b8da9eb9cc1523a4150e46b1c3e7506bd2639da4672ca29871": {
+      "oracleId": "232284f7-c623-4895-9ab9-8b1a39926830",
+      "scryfallId": "567abd78-d4a3-4a33-9b5b-b5ca361059cc",
+      "name": "Wonder",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Incarnation",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Incarnation"
+      ],
+      "oracleText": "Flying\nAs long as this card is in your graveyard and you control an Island, creatures you control have flying.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -32473,6 +32962,46 @@
         "defense": null
       }
     },
+    "f123d4a77d3289543c8eb862d2c802b2e72e2cfb5d472ed30414b1e525b1d10e": {
+      "oracleId": "95b53836-18aa-451a-992d-2a111deeeab2",
+      "scryfallId": "c08a2da8-3ce7-4e0d-bdb0-81b6cdf3126a",
+      "name": "Yarok, the Desecrated",
+      "manaCost": "{2}{B}{G}{U}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "G",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Elemental Horror",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental",
+        "Horror"
+      ],
+      "oracleText": "Deathtouch, lifelink\nIf a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": "3",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Lifelink",
+        "Deathtouch"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "f143ddd78834820cc47e2a32ccfd1a687b50c45956dfd972714598cd01b82c76": {
       "oracleId": "e9c78601-4bec-4d16-8fd9-88c6053bd9c4",
       "scryfallId": "8bdceec0-0950-4d52-86fc-d0f04e8487ce",
@@ -32607,6 +33136,43 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "f1d3740c636f98a7430face3e71672f8b32c436d4a763dfaa49aed4787d66eeb": {
+      "oracleId": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+      "scryfallId": "a062a004-984e-4b62-960c-af7288f7a3e9",
+      "name": "Isshin, Two Heavens as One",
+      "manaCost": "{R}{W}{B}",
+      "cmc": 3,
+      "colors": [
+        "B",
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "R",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Samurai",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "oracleText": "If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": "3",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "f1e4440c61a9f4d5942c2589cda75f6a7ce50a02bf2cc4bb1e93c99481355a1b": {
       "oracleId": "0961b68d-bb0c-4bfb-ad78-01f90b3b97c8",
@@ -34438,6 +35004,40 @@
         "Cura",
         "Tiered",
         "Cure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "fe1b89613557f18fce9d46ea5303500f5732f835a1de7268d7654929195c7c7e": {
+      "oracleId": "88dadc31-dfac-41b3-bf2a-65fa89e3c16d",
+      "scryfallId": "dded98c3-17cb-4a43-a209-289ceb11df39",
+      "name": "Linvala, Keeper of Silence",
+      "manaCost": "{2}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Angel",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Angel"
+      ],
+      "oracleText": "Flying\nActivated abilities of creatures your opponents control can't be activated.",
+      "power": "3",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
       ],
       "layout": "normal",
       "commanderLegality": "legal",

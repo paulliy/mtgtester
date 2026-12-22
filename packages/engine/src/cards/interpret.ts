@@ -86,7 +86,7 @@ import { parseForEachCount } from './grammar/amount-forms';
 import { collectSlotDiagnostics, type SlotFailure } from './grammar/diagnostics';
 import type { Condition } from './condition';
 import { countPermanents } from './condition';
-import { CREATURE_TYPES, LAND_TYPES } from './creature-types';
+import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import type { ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
@@ -2729,16 +2729,161 @@ function parseTappedTargetNoun(noun: string, card: OracleCard): Selector | null 
   return selector === null ? null : allOf(selector, { kind: 'tapped' });
 }
 
+/**
+ * "If [subject] [event] causes a triggered ability of a permanent you control to trigger, that
+ * ability triggers an additional time" (Yarok, Teysa Karlov, Isshin, Veyran), and "If a triggered
+ * ability of [another] <tribe> you control triggers, it triggers an additional time" (Twinflame
+ * Travelers, Katara). Other wordings of either stay unread.
+ */
+function parseAdditionalTriggerStatic(lower: string, card: OracleCard): RuleStatic[] | null {
+  const tribe = lower.match(
+    /^if a triggered ability of (an?|another) ([a-z]+) you control triggers, (?:it|that ability) triggers an additional time$/,
+  );
+  if (tribe !== null) {
+    const subtype = CREATURE_TYPE_BY_LOWER.get(tribe[2] as string);
+    if (subtype === undefined) return null;
+    return [
+      {
+        kind: 'triggerAdditionalTime',
+        filter: { kind: 'subtype', value: subtype },
+        ...(tribe[1] === 'another' ? { excludesSelf: true as const } : {}),
+      },
+    ];
+  }
+  const cause = lower.match(
+    /^if (.+) causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time$/,
+  )?.[1];
+  if (cause === undefined) return null;
+  if (cause === 'a player drawing a card')
+    return [{ kind: 'triggerAdditionalOnEvent', event: 'drawsCard' }];
+  if (cause === 'you casting or copying an instant or sorcery spell')
+    return [
+      {
+        kind: 'triggerAdditionalOnEvent',
+        event: 'castsOrCopiesSpell',
+        filter: anyOf(ofType('Instant'), ofType('Sorcery')),
+      },
+    ];
+  const object = cause.match(
+    /^(an? .+) (entering|dying|attacking|dealing combat damage to a player)$/,
+  );
+  if (object === null) return null;
+  // "A permanent" is every permanent: no subject to match.
+  const subject =
+    object[1] === 'a permanent' ? undefined : parseTriggerSubject(object[1] as string, card);
+  if (subject === null) return null;
+  const event = {
+    entering: 'enters',
+    dying: 'dies',
+    attacking: 'attacks',
+    'dealing combat damage to a player': 'dealsCombatDamageToPlayer',
+  } as const;
+  return [
+    {
+      kind: 'triggerAdditionalOnEvent',
+      event: event[object[2] as keyof typeof event],
+      ...(subject === undefined ? {} : { filter: subject }),
+    },
+  ];
+}
+
+/**
+ * Restrictions on what matching permanents may do: "Enchanted creature can't attack or block, and
+ * its activated abilities can't be activated" (Arrest), "Creatures without flying can't attack"
+ * (Magus of the Moat), "Creatures can't attack you" (Blazing Archon), "Creatures with flying can't
+ * block creatures you control" (Bower Passage), "Nonbasic lands don't untap during their
+ * controllers' untap steps" (Back to Basics).
+ */
+function parseMatchingRestriction(lower: string, card: OracleCard): RuleStatic[] | null {
+  const attached = /^enchanted (?:creature|permanent|artifact|land) (.+)$/.exec(lower)?.[1];
+  if (attached !== undefined && card.subtypes.includes('Aura')) {
+    const filter: Selector = { kind: 'attachedToSource' };
+    if (attached === "doesn't untap during its controller's untap step")
+      return [{ kind: 'doesntUntapMatching', filter }];
+    const m = attached.match(
+      /^can't (attack or block|attack|block)(, and its activated abilities can't be activated( unless they're mana abilities)?)?$/,
+    );
+    if (m === null) return null;
+    return [
+      ...combatBans(m[1] as string, filter),
+      ...(m[2] === undefined
+        ? []
+        : [
+            {
+              kind: 'cantActivateAbilities' as const,
+              who: 'all' as const,
+              yourTurnOnly: false,
+              filter,
+              ...(m[3] === undefined ? {} : { exceptManaAbilities: true as const }),
+            },
+          ]),
+    ];
+  }
+  const untap = lower.match(/^(.+) don't untap during their controllers' untap steps$/);
+  if (untap !== null) {
+    const filter = parseMassSubject(untap[1] as string, card);
+    return filter === null ? null : [{ kind: 'doesntUntapMatching', filter }];
+  }
+  // The subject is a plural group of creatures; "this creature" and "~" are other rules.
+  const m = lower.match(
+    /^((?:[a-z]+ )*creatures(?: you control| your opponents control)?(?: with(?:out)? .+?)?) can't (attack you(?: or planeswalkers you control)?|block creatures you control|attack or block|attack|block)$/,
+  );
+  if (m === null) return null;
+  const filter = parseMassSubject(m[1] as string, card);
+  if (filter === null) return null;
+  const ban = m[2] as string;
+  if (ban.startsWith('attack you'))
+    return [
+      { kind: 'attackRestriction', filter, includePlaneswalkers: ban.endsWith('you control') },
+    ];
+  if (ban === 'block creatures you control')
+    return [
+      { kind: 'blockRestriction', attackers: allOf(ofType('Creature'), YOURS), notBy: filter },
+    ];
+  return combatBans(ban, filter);
+}
+
+/** "Can't attack or block", "can't attack" or "can't block" for permanents matching `filter`. */
+function combatBans(ban: string, filter: Selector): RuleStatic[] {
+  return [
+    ...(ban === 'block' ? [] : [{ kind: 'cantAttackMatching' as const, filter }]),
+    ...(ban === 'attack' ? [] : [{ kind: 'cantBlockMatching' as const, filter }]),
+  ];
+}
+
+/**
+ * "As long as this card is in your graveyard [and <condition>], <static>" (Anger, Wonder, Brawn):
+ * a static ability that works only from the graveyard (CR 113.6b).
+ */
+function parseGraveyardStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
+  const m = lower.match(/^as long as this card is in your graveyard(?: and (.+?))?, (.+)$/);
+  if (m === null) return null;
+  const condition = m[1] === undefined ? undefined : parseConditionClause(m[1], card);
+  if (condition === null) return null;
+  const effects = parseStaticLine(m[2] as string, card);
+  if (effects === null || effects.length === 0) return null;
+  // Only a keyword grant: a graveyard source has no last-known board facts for anything richer.
+  if (effects.some((effect) => effect.condition !== undefined || !('addKeyword' in effect.op)))
+    return null;
+  return effects.map((effect) => ({
+    ...effect,
+    ...(condition === undefined ? {} : { condition }),
+  }));
+}
+
 function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | null {
   // "You control enchanted creature." (Control Magic) / "enchanted permanent" (Confiscate).
   if (lower === 'you control enchanted creature' || lower === 'you control enchanted permanent')
     return [{ kind: 'controlsAttached' }];
+  if (lower.startsWith('if ') && lower.endsWith(' triggers an additional time'))
+    return parseAdditionalTriggerStatic(lower, card);
   {
     const parsed =
       parseCastAsThoughFlash(lower, card) ??
       parseSpellCostIncrease(lower, card) ??
       parseDamageReplacement(lower, card) ??
-      parseLifeGainReplacement(lower);
+      parseLifeGainReplacement(lower) ??
+      parseMatchingRestriction(lower, card);
     if (parsed !== null) return parsed;
   }
   if (
@@ -3204,10 +3349,23 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   // "Activated abilities of artifacts can't be activated." (Null Rod, Stony Silence): every
   // player, every artifact on the battlefield, mana abilities included (CR 605.1a).
   {
-    const m = lower.match(/^activated abilities of (.+?) can't be activated$/);
-    const types = m === null ? null : parsePermanentTypeList(m[1] as string);
-    if (types !== null) {
-      return [{ kind: 'cantActivateAbilities', who: 'all', yourTurnOnly: false, filter: types }];
+    const m = lower.match(
+      /^activated abilities of (.+?) can't be activated( unless they're mana abilities)?$/,
+    );
+    const filter =
+      m === null
+        ? null
+        : (parsePermanentTypeList(m[1] as string) ?? parseMassSubject(m[1] as string, card));
+    if (m !== null && filter !== null) {
+      return [
+        {
+          kind: 'cantActivateAbilities',
+          who: 'all',
+          yourTurnOnly: false,
+          filter,
+          ...(m[2] === undefined ? {} : { exceptManaAbilities: true }),
+        },
+      ];
     }
   }
   // "Creatures entering don't cause abilities to trigger." (Torpor Orb, Hushwing Gryff).
@@ -3843,6 +4001,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
   let cantBlock = false;
+  const graveyardStatics: StaticEffect[] = [];
   let entersTapped = false;
   let entersTappedUnless: Condition | undefined;
   let tokenCreationReplacement: TokenSpec | undefined;
@@ -5343,6 +5502,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    {
+      const stat = parseGraveyardStaticLine(lower, card);
+      if (stat !== null) {
+        graveyardStatics.push(...stat);
+        continue;
+      }
+    }
     // "As long as <condition>, <static>" (CR 611.3a, 604.2): the static applies only while the
     // condition holds, re-checked every time continuous effects are gathered.
     {
@@ -6385,6 +6551,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ruleStatics,
       ...(alternativeCasts ? { alternativeCasts } : {}),
       ...(cantBlock ? { cantBlock: true } : {}),
+      ...(graveyardStatics.length === 0 ? {} : { graveyardStatics }),
       ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),
       ...(castFromGraveyardCondition === undefined ? {} : { castFromGraveyardCondition }),
       ...(announcesX ? { announcesX: true } : {}),
