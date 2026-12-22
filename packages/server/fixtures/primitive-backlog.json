@@ -15,90 +15,6 @@
   "features": [
     {
       "rank": 1,
-      "feature": "Temporary or permanent characteristic-setting effects",
-      "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
-      "cards": 9,
-      "weightedCards": 9,
-      "weightedDecks": 380844,
-      "slotShare": 0.00045299,
-      "xmageKnown": 5,
-      "members": [
-        {
-          "name": "Mirror Entity",
-          "rank": 998,
-          "decks": 155921,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No until-end-of-turn effect sets creatures' base power and toughness to X/X and grants all creature types; the pump effects only add to power and toughness."
-        },
-        {
-          "name": "Starfield of Nyx",
-          "rank": 2334,
-          "decks": 71079,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The layer 7b base power and toughness must equal the affected permanent's own mana value, and the schema has no Value that reads the affected object's mana value in a static effect."
-        },
-        {
-          "name": "Ride the Shoopuf",
-          "rank": 3398,
-          "decks": 48395,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema's only become-a-creature effect (becomeCreatureUntilEot) lasts until end of turn, and no permanent type-changing and P/T-setting effect is available for this activated ability."
-        },
-        {
-          "name": "Sylvan Awakening",
-          "rank": 5201,
-          "decks": 30284,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "There is no \"until your next turn\" duration for animating lands into creatures; becomeCreatureUntilEot lasts only until end of turn."
-        },
-        {
-          "name": "Vraska, the Silencer",
-          "rank": 6142,
-          "decks": 24860,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot return a card to the battlefield under your control while making it a Treasure artifact that loses all other card types."
-        },
-        {
-          "name": "Scale Up",
-          "rank": 6947,
-          "decks": 21131,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot make the target's creature types become exactly Wurm while keeping its other card types: becomeCreatureUntilEot only adds subtypes, and its replaceTypes option would drop the creature's other card types (such as Artifact or Enchantment)."
-        },
-        {
-          "name": "Lizard, Connors's Curse",
-          "rank": 10274,
-          "decks": 11664,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect makes a targeted creature permanently lose all abilities and become a green Lizard with base power and toughness 4/4 from a trigger; becomeCreatureUntilEot lasts only until end of turn."
-        },
-        {
-          "name": "Fleeting Reflection",
-          "rank": 11479,
-          "decks": 9608,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
-        },
-        {
-          "name": "Niveous Wisps",
-          "rank": 12665,
-          "decks": 7902,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no effect that makes a target creature gain a color until end of turn; the only color setter is a permanent-level layer 5 static, so 'becomes white until end of turn' cannot be stated exactly."
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 2,
@@ -127,7 +43,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 5,
@@ -179,7 +95,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 3,
       "feature": "Another player's optional choice on resolution",
       "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
       "cards": 4,
@@ -223,7 +139,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 4,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 7,
@@ -291,7 +207,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 5,
@@ -343,7 +259,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -388,7 +304,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 6,
@@ -449,7 +365,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 6,
@@ -509,7 +425,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 2,
@@ -533,6 +449,58 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The third-resolution 'you may add eight {R}' is an optional mana addition, and addMana has no optional form, so the choice cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "feature": "Temporary or permanent characteristic-setting effects",
+      "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
+      "cards": 5,
+      "weightedCards": 5,
+      "weightedDecks": 125113,
+      "slotShare": 0.00014881,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Starfield of Nyx",
+          "rank": 2334,
+          "decks": 71079,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The layer 7b base power and toughness must equal the affected permanent's own mana value, and the schema has no Value that reads the affected object's mana value in a static effect."
+        },
+        {
+          "name": "Vraska, the Silencer",
+          "rank": 6142,
+          "decks": 24860,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot return a card to the battlefield under your control while making it a Treasure artifact that loses all other card types."
+        },
+        {
+          "name": "Lizard, Connors's Curse",
+          "rank": 10274,
+          "decks": 11664,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect makes a targeted creature permanently lose all abilities and become a green Lizard with base power and toughness 4/4 from a trigger; becomeCreatureUntilEot lasts only until end of turn."
+        },
+        {
+          "name": "Fleeting Reflection",
+          "rank": 11479,
+          "decks": 9608,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
+        },
+        {
+          "name": "Niveous Wisps",
+          "rank": 12665,
+          "decks": 7902,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no effect that makes a target creature gain a color until end of turn; the only color setter is a permanent-level layer 5 static, so 'becomes white until end of turn' cannot be stated exactly."
         }
       ]
     },
@@ -2083,6 +2051,10 @@
       "by": "modeled"
     },
     {
+      "name": "Mirror Entity",
+      "by": "modeled"
+    },
+    {
       "name": "Mist Dancer",
       "by": "modeled"
     },
@@ -2115,6 +2087,14 @@
       "by": "modeled"
     },
     {
+      "name": "Ride the Shoopuf",
+      "by": "modeled"
+    },
+    {
+      "name": "Scale Up",
+      "by": "modeled"
+    },
+    {
       "name": "Scurry Oak",
       "by": "modeled"
     },
@@ -2128,6 +2108,10 @@
     },
     {
       "name": "Sword Coast Sailor",
+      "by": "modeled"
+    },
+    {
+      "name": "Sylvan Awakening",
       "by": "modeled"
     },
     {

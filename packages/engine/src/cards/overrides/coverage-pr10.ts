@@ -323,38 +323,8 @@ export function registerPr10TriggerDoublingOverrides(): void {
   );
 }
 
-/** PR10.02, 10.17, 10.20, 10.07: animation and becoming a copy until end of turn. */
+/** PR10.17, 10.20, 10.07: animation and becoming a copy until end of turn. */
 export function registerPr10AnimationOverrides(): void {
-  // PR10.02: it stays an artifact; its colors become exactly red and green (CR 105.3).
-  replaceCard(
-    'eb287c04-97f5-4e47-beb1-66cc7d15e748',
-    'Atarka Monument',
-    [
-      '{4}{R}{G}: ~ becomes a 4/4 red and green Dragon artifact creature with flying until end of turn.',
-    ],
-    {
-      activatedAbilities: [
-        activated({
-          costs: [mana('{4}{R}{G}')],
-          effects: [
-            {
-              op: 'becomeCreatureUntilEot',
-              target: 'source',
-              subtypes: ['Dragon'],
-              power: 4,
-              toughness: 4,
-              keywords: ['flying'],
-              colors: ['R', 'G'],
-            },
-          ],
-          description:
-            'This artifact becomes a 4/4 red and green Dragon artifact creature with flying until end of turn',
-        }),
-      ],
-    },
-    'PR10 makes the animated Monument red and green.',
-  );
-
   // PR10.17: no "in addition to its other types", so he stops being a planeswalker (CR 205.1a).
   const sarkhanBolt = targetSlots({ creature: { kind: 'creature' } });
   replaceCard(

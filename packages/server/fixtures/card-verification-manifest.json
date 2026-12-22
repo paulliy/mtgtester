@@ -9715,19 +9715,18 @@
     "db6fbdc9-1c45-416f-a08e-2082f65adb65": {
       "name": "Animating Faerie // Bring to Life",
       "oracleSha256": "0e082f2ccac593bc7e6d19f66b24c116a69406f52a6f3fff7dd3139837c2f1a6",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.",
           "implementation": [
-            "explicit unsupported spell clause: Bring to Life: unrecognized rules text: \"Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.\""
+            "adventure face: changeCharacteristics (0/0 artifact creature, no duration) on a noncreature artifact you control, then putCounters four +1/+1"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["characteristic-changes.test.ts::bring-to-life-animates-an-artifact"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Bring to Life: unrecognized rules text: \"Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.\""
+      "gameplayAiScenarioIds": []
     },
     "dba1d231-6b03-44ad-ab8c-be0c8fe1b6db": {
       "name": "Lake-town Mariners // Gone Fishing",
@@ -30218,6 +30217,156 @@
           ],
           "engineTestIds": [],
           "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b": {
+      "name": "Mutavault",
+      "oracleSha256": "46cdd250d218f4e699ba48b8abf637dc3161bcac5c57956b9e2ee34129f3820f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": ["cards/mutavault.test.ts::mutavault-taps-for-mana"],
+          "viewerScenarioIds": ["mutavault-taps-for-mana"]
+        },
+        {
+          "oracleText": "{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+          "implementation": [
+            "interpreter: changeCharacteristics (2/2, every creature type, still a land) until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/mutavault.test.ts::mutavault-becomes-every-creature-type",
+            "cards/mutavault.test.ts::mutavault-played-this-turn-cannot-attack"
+          ],
+          "viewerScenarioIds": [
+            "mutavault-becomes-every-creature-type",
+            "mutavault-played-this-turn-cannot-attack"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a34a70b8-02e5-4e8c-a9e7-b21c5a11dddf": {
+      "name": "Svogthos, the Restless Tomb",
+      "oracleSha256": "8915786e522f97aef646e4ec45f3b4a62ba1016ea10d9ef7e326edcc34820762",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [
+            "cards/svogthos-the-restless-tomb.test.ts::svogthos-counts-only-your-graveyard"
+          ],
+          "viewerScenarioIds": ["svogthos-counts-only-your-graveyard"]
+        },
+        {
+          "oracleText": "{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+          "implementation": [
+            "interpreter: changeCharacteristics with a live power and toughness (a granted ability)"
+          ],
+          "engineTestIds": [
+            "cards/svogthos-the-restless-tomb.test.ts::svogthos-grows-with-the-graveyard",
+            "cards/svogthos-the-restless-tomb.test.ts::svogthos-counts-only-your-graveyard"
+          ],
+          "viewerScenarioIds": [
+            "svogthos-grows-with-the-graveyard",
+            "svogthos-counts-only-your-graveyard"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a492a323-df8a-40fd-bff0-50091baa7700": {
+      "name": "Kenrith's Transformation",
+      "oracleSha256": "fa2e21872b337d264f91bb321a7265703a1f3f21ecf2be1184bdf878b445c658",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Enchant creature"],
+          "engineTestIds": ["cards/kenriths-transformation.test.ts::kenriths-transformation-elk"],
+          "viewerScenarioIds": ["kenriths-transformation-elk"]
+        },
+        {
+          "oracleText": "When this Aura enters, draw a card.",
+          "implementation": ["interpreter: enters trigger (draw)"],
+          "engineTestIds": ["cards/kenriths-transformation.test.ts::kenriths-transformation-elk"],
+          "viewerScenarioIds": ["kenriths-transformation-elk"]
+        },
+        {
+          "oracleText": "Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)",
+          "implementation": [
+            "interpreter: loses all abilities, green Elk creature, base 3/3 (layers 4, 5, 6 and 7b)"
+          ],
+          "engineTestIds": [
+            "cards/kenriths-transformation.test.ts::kenriths-transformation-elk",
+            "cards/kenriths-transformation.test.ts::kenriths-transformation-ends-with-the-aura"
+          ],
+          "viewerScenarioIds": [
+            "kenriths-transformation-elk",
+            "kenriths-transformation-ends-with-the-aura"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17e905ca-c0bd-473d-95a7-e180ba5fea43": {
+      "name": "Mirror Entity",
+      "oracleSha256": "addd8d49f16a139a2a67b2315597436fa0c0c6ec77b73db3234f867759bebcf0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling (layer 4, every creature type)"],
+          "engineTestIds": ["cards/mirror-entity.test.ts::mirror-entity-changes-your-creatures"],
+          "viewerScenarioIds": ["mirror-entity-changes-your-creatures"]
+        },
+        {
+          "oracleText": "{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.",
+          "implementation": [
+            "interpreter: changeCharacteristics over creatures you control, X announced on activation"
+          ],
+          "engineTestIds": [
+            "cards/mirror-entity.test.ts::mirror-entity-changes-your-creatures",
+            "cards/mirror-entity.test.ts::mirror-entity-misses-later-creatures"
+          ],
+          "viewerScenarioIds": [
+            "mirror-entity-changes-your-creatures",
+            "mirror-entity-misses-later-creatures"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3a3fd911-b71c-49eb-aadb-cfa80b9e3a3a": {
+      "name": "Mass Diminish",
+      "oracleSha256": "c0660823885f307fca783d05839b8cb4efe97955403ea72d71863bb3c15d0c7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Until your next turn, creatures target player controls have base power and toughness 1/1.",
+          "implementation": [
+            "interpreter: changeCharacteristics over the target player's creatures, until your next turn"
+          ],
+          "engineTestIds": [
+            "cards/mass-diminish.test.ts::mass-diminish-lasts-through-their-turn",
+            "cards/mass-diminish.test.ts::mass-diminish-only-that-player-until-your-turn"
+          ],
+          "viewerScenarioIds": [
+            "mass-diminish-lasts-through-their-turn",
+            "mass-diminish-only-that-player-until-your-turn"
+          ]
+        },
+        {
+          "oracleText": "Flashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback"],
+          "engineTestIds": [
+            "cards/mass-diminish.test.ts::mass-diminish-only-that-player-until-your-turn"
+          ],
+          "viewerScenarioIds": ["mass-diminish-only-that-player-until-your-turn"]
         }
       ],
       "gameplayAiScenarioIds": []

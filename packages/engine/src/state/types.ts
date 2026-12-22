@@ -28,7 +28,12 @@ import type {
   StackObject,
   Zone,
 } from '@mtg/shared';
-import type { ManaAbilitySpec, ManaEntry, TriggerWhen } from '../cards/ability';
+import type {
+  CharacteristicChange,
+  ManaAbilitySpec,
+  ManaEntry,
+  TriggerWhen,
+} from '../cards/ability';
 import type {
   Ability,
   ActivatedAbility,
@@ -788,7 +793,11 @@ export interface EnginePlayerState extends PlayerState {
 /** An until-end-of-turn continuous effect (the Phase 2 subset of CR 613). */
 export interface UntilEotEffect extends ContinuousEffect {
   /** Omitted means cleanup removes it; permanent supports one-shot type-changing effects. */
-  duration?: 'permanent';
+  duration?: 'permanent' | 'untilNextTurn';
+  /** When a `duration: 'untilNextTurn'` effect ends (Sylvan Awakening). */
+  expires?: EffectExpiry;
+  /** `changeCharacteristics`: its layer operations, amounts already fixed unless `live`. */
+  changes?: CharacteristicChange[];
   /**
    * The permanents this effect applies to, fixed when the spell or ability that created it
    * resolved (CR 611.2c) and never recomputed. A single-target pump is the one-element case;
@@ -812,6 +821,7 @@ export interface UntilEotEffect extends ContinuousEffect {
     | 'grantAbility'
     | 'cantBeBlocked'
     | 'becomeCreature'
+    | 'changeCharacteristics'
     | 'addTypes'
     | 'grantActivatedAbility'
     | 'grantManaAbility';

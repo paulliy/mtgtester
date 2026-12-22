@@ -594,11 +594,9 @@ describe('discounts and granted spell keywords', () => {
     ).toEqual([]);
   });
 
-  it('lure-lesser-fallback — Lure: a blocker the stronger lure cannot use still obeys the lesser one', () => {
+  it('lure-whole-declaration — Lure: the most requirements over the whole declaration decide', () => {
     const lure = (card: string) => ({ card: 'Lure', attachedTo: { player: 'P1', card } });
-    // The menace Brute (two Lures) needs both blockers, but the Drake owes its block to the
-    // attacking Drake (three Lures), so the Wall falls back to the once-enchanted Bear.
-    expect(
+    const block = (lures: string[], blocks: string[][], total: number) =>
       play(
         'Lure',
         combat(
@@ -606,15 +604,27 @@ describe('discounts and granted spell keywords', () => {
             'Scenario Brute',
             'Scenario Bear',
             'Scenario Drake',
-            ...['Brute', 'Brute', 'Bear', 'Drake', 'Drake', 'Drake'].map((name) =>
-              lure(`Scenario ${name}`),
-            ),
+            ...lures.map((name) => lure(`Scenario ${name}`)),
           ],
           ['Scenario Wall', 'Scenario Drake'],
-          [p1('Declare attackers', ['P2', 'P2', 'P2'])],
-          [life('P2', 37)],
+          [
+            p1('Declare attackers', ['P2', 'P2', 'P2']),
+            ...blocks.map((targets) => p2('Declare blockers', targets)),
+            ...(total === 36 ? [p1('All 3 damage to Scenario Wall')] : []),
+          ],
+          [life('P2', total)],
         ),
-      ),
-    ).toEqual([]);
+      );
+    // The Brute has menace. Both creatures blocking it obey four requirements; the Drake blocking
+    // the attacking Drake would obey three and leave the Wall unable to block. So both must.
+    const four = ['Brute', 'Brute', 'Drake', 'Drake', 'Drake'];
+    expect(block(four, [], 36)).toEqual([]);
+    // With a Lure on the Bear, splitting up obeys four as well, so P2 chooses which.
+    const tied = [...four, 'Bear'];
+    expect(block(tied, [['Scenario Bear', 'P1:Scenario Drake']], 37)).toEqual([]);
+    expect(block(tied, [['Scenario Brute', 'Scenario Brute']], 36)).toEqual([]);
+    // Half of each obeys only three: it is refused, asked again, then repaired.
+    const half = ['Scenario Bear', 'Scenario Brute'];
+    expect(block(tied, [half, half], 37)).toEqual([]);
   });
 });

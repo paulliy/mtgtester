@@ -31,6 +31,7 @@ import {
   SELF_OBJECT_RE,
   titleCase,
   NUMBER_WORDS,
+  STILL_A_LAND_RE,
 } from './grammar/words';
 import {
   ANY_SPELL,
@@ -88,6 +89,7 @@ import { collectSlotDiagnostics, type SlotFailure } from './grammar/diagnostics'
 import type { Condition } from './condition';
 import { countPermanents } from './condition';
 import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
+import { parseCharacteristicPredicates } from './grammar/characteristics';
 import type { ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
@@ -1577,6 +1579,10 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
         allocCount,
+        quotedActivated: (text) => parseActivatedLine(text, card),
+        // "{X}: Until end of turn, creatures you control have base power and toughness X/X"
+        // (Mirror Entity): X is announced as the ability is activated (CR 107.3a, 602.2b).
+        ...(costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0) ? { xBound: true } : {}),
         ...(effects.filter(
           (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
         ).length === 1
@@ -1656,10 +1662,43 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
  * engine does not do, so it stays unrecognized.
  */
 function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
-  const effects = parseStaticLineShapes(lower, card);
+  const effects = parseStaticLineShapes(lower, card) ?? parseCharacteristicStatic(lower, card);
   if (effects?.some((effect) => selectorIsEventOnlyInLayer(effect.affects, effect.op.layer)))
     return null;
   return effects;
+}
+
+/**
+ * "Enchanted creature loses all abilities and is a green Elk creature with base power and
+ * toughness 3/3" (Kenrith's Transformation), "enchanted creature is a Treefolk with base power and
+ * toughness 0/4 and loses all abilities" (Lignify), "commander creatures you own have base power
+ * and toughness 10/10 and are Giants in addition to their other types" (Raised by Giants).
+ */
+function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffect[] | null {
+  const m = lower
+    .replace(/\. it (has|loses|is) /g, ' and $1 ')
+    .match(/^([^"]+?) ((?:is an? |are |loses? all abilities|(?:has|have) base power)[^]*)$/);
+  if (m === null) return null;
+  const subject = m[1] as string;
+  const affects: Selector | null = /^(?:enchanted|equipped) (?:creature|permanent)$/.test(subject)
+    ? { kind: 'attachedToSource' }
+    : subject === 'commander creatures you own'
+      ? allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' })
+      : parseSubject(subject, card);
+  if (affects === null) return null;
+  const changes = parseCharacteristicPredicates(m[2] as string);
+  if (changes === null || changes.some((change) => change.live === true)) return null;
+  // A type change that decides who a later part of the same effect applies to would need the
+  // affected set carried from layer to layer (CR 613.6).
+  if (
+    affects.kind !== 'attachedToSource' &&
+    changes.some(
+      ({ op }) =>
+        op.layer === 4 && (op.setTypes ?? op.setSubtypes ?? op.setCreatureTypes) !== undefined,
+    )
+  )
+    return null;
+  return changes.map(({ op }) => ({ affects, op }));
 }
 
 /**
@@ -4279,6 +4318,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     });
     reasons.length = 0;
   } else if (card.name === 'Sarkhan, Dragon Ascendant') {
+    // The Dragon trigger parses generically (the per-line loop below).
     triggers.push(
       // "You may behold a Dragon. If you do, create a Treasure" (CR 701.4a): behold means choosing
       // a Dragon you control or revealing a Dragon card from your hand, so with neither there is
@@ -4301,16 +4341,6 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           },
         ],
         description: 'ETB behold a Dragon: Treasure',
-      }),
-      triggered(whenEnters(allOf(ofSubtype('Dragon'), YOURS)), {
-        // "Put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in
-        // addition to its other types and gains flying."
-        effects: [
-          { op: 'putCountersEach', selector: SELF, counter: '+1/+1', count: 1 },
-          { op: 'addSubtypesUntilEot', target: 'source', subtypes: ['Dragon'] },
-          { op: 'grantKeywordUntilEot', target: 'source', keyword: 'flying' },
-        ],
-        description: 'Dragon ETB: counter, becomes a flying Dragon until end of turn',
       }),
     );
     reasons.length = 0;
@@ -4418,7 +4448,10 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     .replace(
       /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
-    );
+    )
+    // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the
+    // second sentence only says the first one's object keeps its land type (CR 205.1b).
+    .replace(STILL_A_LAND_RE, " that's still a land$1");
 
   // Whole-card block patterns that only mean something read together: a modal spell's mode
   // choice (CR 601.2b) and Stubborn Denial's Ferocious clause, which shares line 1's target

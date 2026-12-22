@@ -13,7 +13,7 @@ import type { ManaUnit, ParsedManaCost } from '../mana/cost';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
-import type { StaticEffect } from './continuous-types';
+import type { ContinuousOp, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
@@ -671,6 +671,17 @@ export type EffectRef =
  * selector is evaluated once, when the spell resolves, and the resulting set is then fixed
  * (CR 611.2c).
  */
+export interface CharacteristicChange {
+  op: ContinuousOp;
+  /**
+   * A static ability the object gains ("This creature's power and toughness are each equal to the
+   * number of lands you control."): its amounts and `condition` are read continuously, with the
+   * object's controller as "you", rather than fixed on resolution.
+   */
+  live?: true;
+  condition?: Condition;
+}
+
 export type Effect =
   /**
    * "For each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1
@@ -2537,6 +2548,24 @@ export type Effect =
        * they are added.
        */
       supertypes?: string[];
+    }
+  /**
+   * "This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until
+   * end of turn", "creatures you control have base power and toughness X/X until end of turn",
+   * "target creature loses all abilities and becomes a blue Frog …": one continuous effect whose
+   * parts apply in their own layers (CR 613.6). The affected objects are fixed as it resolves
+   * (CR 611.2c), and so is every amount it reads (CR 608.2h) except in a `live` change.
+   */
+  | {
+      op: 'changeCharacteristics';
+      /** Exactly one of `target` and `selector`. */
+      target?: EffectRef;
+      selector?: Selector;
+      /** "Creatures target player controls" (Sudden Spoiling): limits `selector` to that player. */
+      controlledBy?: EffectRef;
+      changes: CharacteristicChange[];
+      /** Omitted: until end of turn. */
+      duration?: 'untilYourNextTurn' | 'permanent';
     }
   /** "Discard your hand" (Sarkhan's emblem) — the controller only, no draw follows. */
   | { op: 'discardHand' }

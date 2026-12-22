@@ -45,6 +45,11 @@ export type ContinuousOp =
       setTypes?: string[];
       setSubtypes?: string[];
       /**
+       * "Becomes a Frog", "becomes a 4/2 Golem artifact creature": these replace the creature
+       * types and leave every other subtype and card type alone (CR 205.1a-b).
+       */
+      setCreatureTypes?: string[];
+      /**
        * "Isn't a creature" (Theros Gods): removes the creature card type and, unless it is also
        * Kindred, the creature types that went with it (CR 205.1a).
        */

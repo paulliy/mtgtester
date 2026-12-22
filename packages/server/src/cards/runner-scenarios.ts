@@ -2681,6 +2681,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'kenriths-transformation.json',
+    file: scenarioFile(
+      'kenriths-transformation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kenriths-transformation.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'khalni-heart-expedition.json',
     file: scenarioFile(
       'khalni-heart-expedition.json',
@@ -3070,6 +3083,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mass-diminish.json',
+    file: scenarioFile(
+      'mass-diminish.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mass-diminish.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'massacre-wurm.json',
     file: scenarioFile(
       'massacre-wurm.json',
@@ -3174,6 +3197,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'minions-return.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/minions-return.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mirror-entity.json',
+    file: scenarioFile(
+      'mirror-entity.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mirror-entity.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3315,6 +3348,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'muscle-sliver.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/muscle-sliver.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mutavault.json',
+    file: scenarioFile(
+      'mutavault.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mutavault.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4915,6 +4958,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'suspend.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/suspend.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'svogthos-the-restless-tomb.json',
+    file: scenarioFile(
+      'svogthos-the-restless-tomb.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/svogthos-the-restless-tomb.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

@@ -2168,116 +2168,6 @@
       }
     },
     {
-      "id": "kenrith-s-transformation",
-      "name": "Kenrith's Transformation",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 4,
-              "setTypes": ["Creature"],
-              "setSubtypes": ["Elk"]
-            }
-          },
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 5,
-              "setColors": ["G"]
-            }
-          },
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 6,
-              "loseAllAbilities": true
-            }
-          },
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "b",
-              "power": {
-                "kind": "const",
-                "n": 3
-              },
-              "toughness": {
-                "kind": "const",
-                "n": 3
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "kenrith-s-transformation~const-n-n",
-      "name": "Kenrith's Transformation",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[3].op.power: const 3 - 1",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 4,
-              "setTypes": ["Creature"],
-              "setSubtypes": ["Elk"]
-            }
-          },
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 5,
-              "setColors": ["G"]
-            }
-          },
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 6,
-              "loseAllAbilities": true
-            }
-          },
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "b",
-              "power": {
-                "kind": "const",
-                "n": 2
-              },
-              "toughness": {
-                "kind": "const",
-                "n": 3
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "combat-research",
       "name": "Combat Research",
       "expected": "same",
@@ -2380,7 +2270,7 @@
       "id": "elvish-reclaimer~const-n-n",
       "name": "Elvish Reclaimer",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].condition.right: const 3 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].condition.right: const 3 - 1",
       "def": {
         "staticEffects": [
           {
@@ -2407,7 +2297,7 @@
               "cmp": ">=",
               "right": {
                 "kind": "const",
-                "n": 4
+                "n": 2
               }
             }
           }
@@ -2566,7 +2456,7 @@
       "id": "ominous-seas~const-n-n",
       "name": "Ominous Seas",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 + 1",
       "def": {
         "activatedAbilities": [
           {
@@ -2595,7 +2485,7 @@
                   },
                   "count": {
                     "kind": "const",
-                    "n": 0
+                    "n": 2
                   }
                 }
               ],

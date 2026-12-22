@@ -5565,7 +5565,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "uniqueOracleIds": 23,
+      "uniqueOracleIds": 22,
       "reviewedOracleIds": 32,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "eb287c04-97f5-4e47-beb1-66cc7d15e748",
+      "name": "Atarka Monument",
+      "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
+      "restoredIn": "coverage-lane2-batch4",
+      "note": "Registrations deleted (this unsupported containment and the coverage-pr10.ts animation override): the interpreter reads 'becomes a 4/4 red and green Dragon artifact creature with flying until end of turn' as changeCharacteristics (types layer 4, colors layer 5, flying layer 6, base 4/4 layer 7b)."
+    },
     {
       "oracleId": "76678885-3674-443d-b9a2-2a460cf6aac0",
       "name": "Panharmonicon",
