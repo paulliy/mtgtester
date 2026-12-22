@@ -97,7 +97,7 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
   let additive = false;
   // Retained types (CR 205.1b): "in addition to its other types", "that's still a land".
   const tail = rest.match(
-    /^(.*?),?(?: in addition to (?:its|their) other (creature )?types| that(?:'s| are) still (?:a land|lands))$/,
+    /^(.*?),?(?: in addition to (?:its|his|her|their) other (creature )?types| that(?:'s| are) still (?:a land|lands))$/,
   );
   if (tail !== null) {
     additive = true;

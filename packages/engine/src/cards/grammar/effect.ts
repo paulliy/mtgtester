@@ -135,7 +135,9 @@ const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
 export function targetStaysOnBattlefield(effects: readonly Effect[], target: number): boolean {
   return effects.every(
     (effect) =>
-      !('target' in effect) || effect.target !== target || TARGET_STAYS_OPS.has(effect.op),
+      // An "up to N" slot's objects are read through `targetSlot`, never as one target.
+      !('targetSlot' in effect && effect.targetSlot === target) &&
+      (!('target' in effect) || effect.target !== target || TARGET_STAYS_OPS.has(effect.op)),
   );
 }
 

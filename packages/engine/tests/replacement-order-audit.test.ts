@@ -311,7 +311,9 @@ describe('Sarkhan, Dragon Ascendant beholds a Dragon (CR 701.4a)', () => {
   it('a Dragon entering gives Sarkhan a counter, and makes it a flying Dragon until end of turn', () => {
     const ctx = pod('sarkhan-dragon-enters');
     const source = spawn(ctx, 'P1', sarkhan());
-    const dragonEnters = interpretCard(sarkhan()).triggers[1]!;
+    const [, dragonEnters, ...others] = interpretCard(sarkhan()).triggers;
+    if (dragonEnters === undefined) throw new Error('Sarkhan has no Dragon trigger');
+    expect(others).toEqual([]);
     pump(executeAbility(ctx, permanentSource(source), dragonEnters, []), undefined, {
       strict: true,
     });

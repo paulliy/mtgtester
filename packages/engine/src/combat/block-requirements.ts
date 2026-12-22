@@ -30,17 +30,16 @@ const REQUIREMENT = 1_000;
 const FILL_GROUP = 1_000_000_000;
 /** A blocker this search insists on outranks its requirements, not the groups' minimums. */
 const INSIST = 1_000_000;
-/** Menace-like groups tried open and closed; past this many the least demanding stay unblocked. */
-const MAX_OPEN_CHOICES = 8;
-
 /**
- * The best assignment when `open` names every group that must be filled and the rest of the
- * minimum-bound groups stay unblocked: a maximum-weight flow found by repeated best augmenting
- * paths, whose gains never increase, so it stops at the first path that gains nothing.
+ * The best assignment with every group in `open` filled to its minimum and every group in `closed`
+ * left unblocked; a group in neither may end up too small. A maximum-weight flow found by repeated
+ * best augmenting paths, whose gains never increase, so it stops at the first path that gains
+ * nothing.
  */
 function assign(
   problem: BlockRequirementProblem,
   open: ReadonlySet<ObjectId>,
+  closed: ReadonlySet<ObjectId>,
   prefer: ReadonlyMap<ObjectId, ObjectId | null>,
   insist: readonly ObjectId[],
 ): Map<ObjectId, ObjectId> | null {
@@ -48,7 +47,6 @@ function assign(
   const size = (attacker: ObjectId): number =>
     [...blocks.values()].filter((id) => id === attacker).length;
   const bounds = (attacker: ObjectId) => problem.groups.get(attacker) ?? { min: 1, max: null };
-  const usable = (attacker: ObjectId): boolean => bounds(attacker).min < 2 || open.has(attacker);
   const gain = (blocker: ObjectId, attacker: ObjectId, weight: number): number =>
     weight * REQUIREMENT +
     (prefer.get(blocker) === attacker ? 1 : 0) +
@@ -56,7 +54,7 @@ function assign(
   const edges = problem.blockers.map(({ id, weights }) => ({
     id,
     options: [...weights].flatMap(([attacker, weight]) =>
-      usable(attacker) ? [{ attacker, gain: gain(id, attacker, weight) }] : [],
+      !closed.has(attacker) ? [{ attacker, gain: gain(id, attacker, weight) }] : [],
     ),
   }));
 
@@ -106,34 +104,42 @@ function assign(
   return legal ? blocks : null;
 }
 
-/** The best declaration with every `insist`ed blocker in it, or null when there is none. */
+type Scored = BlockRequirementSolution & { score: number };
+
+/**
+ * The best legal declaration with every `insist`ed blocker in it, or null when there is none:
+ * branch and bound over the groups that come out too small. Ignoring a minimum can only raise the
+ * score, so a branch that scores no better than the best found so far holds nothing better.
+ */
 function search(
   problem: BlockRequirementProblem,
   prefer: ReadonlyMap<ObjectId, ObjectId | null>,
   insist: readonly ObjectId[],
-): (BlockRequirementSolution & { score: number }) | null {
-  const demand = (attacker: ObjectId): number =>
-    problem.blockers.reduce((sum, { weights }) => sum + (weights.get(attacker) ?? 0), 0);
-  const choices = [...problem.groups]
-    .filter(([attacker, { min }]) => min >= 2 && demand(attacker) > 0)
-    .map(([attacker]) => attacker)
-    .sort((a, b) => demand(b) - demand(a))
-    .slice(0, MAX_OPEN_CHOICES);
+): Scored | null {
   const weightOf = new Map(problem.blockers.map(({ id, weights }) => [id, weights]));
-  let best: (BlockRequirementSolution & { score: number }) | null = null;
-  for (let mask = 0; mask < 1 << choices.length; mask++) {
-    const open = new Set(choices.filter((_, i) => (mask & (1 << i)) !== 0));
-    const blocks = assign(problem, open, prefer, insist);
-    if (blocks === null) continue;
+  let best: Scored | null = null;
+  const visit = (open: ReadonlySet<ObjectId>, closed: ReadonlySet<ObjectId>): void => {
+    const blocks = assign(problem, open, closed, prefer, insist);
+    if (blocks === null) return;
     let obeyed = 0;
     let agreed = 0;
+    const sizes = new Map<ObjectId, number>();
     for (const [blocker, attacker] of blocks) {
       obeyed += weightOf.get(blocker)?.get(attacker) ?? 0;
       if (prefer.get(blocker) === attacker) agreed++;
+      sizes.set(attacker, (sizes.get(attacker) ?? 0) + 1);
     }
     const score = obeyed * REQUIREMENT + agreed;
-    if (best === null || score > best.score) best = { obeyed, blocks, score };
-  }
+    if (best !== null && score <= best.score) return;
+    const short = [...sizes].find(([id, size]) => size < (problem.groups.get(id)?.min ?? 1))?.[0];
+    if (short === undefined) {
+      best = { obeyed, blocks, score };
+      return;
+    }
+    visit(new Set(open).add(short), closed);
+    visit(open, new Set(closed).add(short));
+  };
+  visit(new Set(), new Set());
   return best;
 }
 
@@ -161,7 +167,7 @@ export function mostRequirements(
     ...ids.filter((id) => !problem.cantBlockAlone.has(id)).map((id) => [id]),
     ...ids.flatMap((a, at) => ids.slice(at + 1).map((b) => [a, b])),
   ];
-  return groups.reduce<BlockRequirementSolution & { score: number }>(
+  return groups.reduce<Scored>(
     (most, insist) => {
       const found = search(problem, prefer, insist);
       return found !== null && found.score > most.score ? found : most;

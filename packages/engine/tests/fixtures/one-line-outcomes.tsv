@@ -4414,7 +4414,7 @@ rank	outcome	definition
 9850	blocked	f121bc57debd1900
 9853	blocked	0464e72e6dc473f7
 9854	blocked	db7086243569709f
-9855	["Invalid ability IR at definition.triggers[0].effects[1].target: effect target 0 does not reference an ordinary target slot"]	b1b65b0a9095dbb0
+9855	blocked	91bcfb879849ef6a
 9857	blocked	6b421399998e5f84
 9858	blocked	a0654db6ec38587b
 9861	blocked	bea0af7acb10219b

@@ -6677,7 +6677,6 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       'Dragon Tempest',
       'Orb of Dragonkind',
       'Rivaz of the Claw',
-      'Sarkhan, Dragon Ascendant',
       'Sarkhan, Soul Aflame',
       'Skycloud Expanse',
       'Vaevictis Asmadi, the Dire',
@@ -6685,6 +6684,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     ].includes(card.name)
   ) {
     reasons.length = 0;
+  }
+  // Only Sarkhan's behold line is assembled above; its Dragon trigger must still parse.
+  if (card.name === 'Sarkhan, Dragon Ascendant') {
+    const others = reasons.filter((reason) => !reason.includes('behold a Dragon'));
+    reasons.splice(0, reasons.length, ...others);
   }
   // A recognized Pathway-shaped land overrides whatever the per-line loop derived from the
   // FRONT face alone (a plain fixed-color mana ability â€” correct as far as it goes, but missing

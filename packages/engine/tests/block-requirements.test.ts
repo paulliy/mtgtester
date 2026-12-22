@@ -72,6 +72,20 @@ describe('block requirements', () => {
     }
   });
 
+  it('is exact past many groups that nothing can fill, and quick on a wide board', () => {
+    const ids = Array.from({ length: 12 }, (_, i) => `a${i}`);
+    const menace = new Map(ids.map((id) => [id, { min: 2, max: null }]));
+    const lone = ids.slice(1).map((id, i) => ({ id: `b${i}`, weights: new Map([[id, 3]]) }));
+    const pair = ['c0', 'c1'].map((id) => ({ id, weights: new Map([['a0', 1]]) }));
+    const problem = { groups: menace, cantBlockAlone: new Set<string>(), partners: new Map() };
+    expect(mostRequirements({ ...problem, blockers: [...lone, ...pair] }).obeyed).toBe(2);
+    const wide = Array.from({ length: 23 }, (_, i) => ({
+      id: `b${i}`,
+      weights: new Map(ids.map((id) => [id, 1])),
+    }));
+    expect(mostRequirements({ ...problem, blockers: wide }).obeyed).toBe(23);
+  });
+
   it('keeps the proposed blocks among equally good declarations', () => {
     const lured = new Map([
       ['a0', 1],

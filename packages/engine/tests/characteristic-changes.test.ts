@@ -49,6 +49,7 @@ const support = [
   card('Scenario Wagon', 'Artifact — Vehicle', '{2}', 'Crew 3', ['4', '5']),
   card('Scenario Growth', 'Instant', '{G}', 'Target creature gets +2/+2 until end of turn.'),
   card('Scenario Wings', 'Instant', '{U}', 'Target creature gains flying until end of turn.'),
+  card('Scenario Hush', 'Instant', '{U}', 'Target creature loses all abilities until end of turn.'),
   card('Scenario Bolt', 'Instant', '{R}', '~ deals 3 damage to any target.'),
 ];
 
@@ -496,6 +497,35 @@ describe('an Adventure that animates an artifact for good', () => {
           p1('Declare attackers', ['__no_attack__', '__no_attack__']),
         ],
         expect: [stats('Scenario Relic', 4, 4), stats('Scenario Golem', 3, 3)],
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe('a static ability an animation grants', () => {
+  it('svogthos-loses-granted-size — Svogthos, the Restless Tomb: losing all abilities ends its size', () => {
+    const seats = {
+      P1: {
+        battlefield: ['Svogthos, the Restless Tomb', ...n('Swamp', 3), ...n('Forest', 3), 'Island'],
+        hand: ['Scenario Hush'],
+        graveyard: ['Scenario Bear', 'Scenario Ogre'],
+      },
+    };
+    const animate = p1('/^Svogthos, the Restless Tomb: /');
+    expect(
+      play('Svogthos, the Restless Tomb', {
+        seats,
+        script: [animate],
+        expect: [stats('Svogthos, the Restless Tomb', 2, 2)],
+      }),
+    ).toEqual([]);
+    expect(
+      play('Svogthos, the Restless Tomb', {
+        seats,
+        script: [animate, p1('/^Cast Scenario Hush/', ['Svogthos, the Restless Tomb'])],
+        expect: [
+          { zone: { player: 'P1', zone: 'graveyard', has: ['Svogthos, the Restless Tomb'] } },
+        ],
       }),
     ).toEqual([]);
   });
