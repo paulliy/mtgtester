@@ -713,6 +713,15 @@ export function resolveConditionalUnits(
  * pool and the full source list, which is the caller's job (`canPay`). Folding it in here would
  * make mana-source enumeration recursive.
  */
+/** The selector source of a cost `perm`'s own ability pays, with its as-enters choice. */
+export function costSource(perm: EnginePermanent): SelectorSource {
+  return {
+    cardId: perm.cardId,
+    controllerId: perm.controllerId,
+    ...(perm.chosenOption === undefined ? {} : { chosenOption: perm.chosenOption }),
+  };
+}
+
 /** May `candidate` pay `cost` (a sacrifice) for an ability of `source`? */
 export function sacrificeCandidateAllowed(
   ctx: GameContext,
@@ -808,10 +817,7 @@ function expandSacrificedManaValue<T extends ManaAbilitySpec>(
       (candidate) =>
         candidate.controllerId === perm.controllerId &&
         sacrificeCandidateAllowed(ctx, sacrifice, perm, candidate) &&
-        matchesSelector(ctx, candidate, sacrifice.selector, {
-          cardId: perm.cardId,
-          controllerId: perm.controllerId,
-        }),
+        matchesSelector(ctx, candidate, sacrifice.selector, costSource(perm)),
     )
     .flatMap((candidate) => {
       const manaValue =
@@ -836,6 +842,42 @@ function expandSacrificedManaValue<T extends ManaAbilitySpec>(
  */
 export function selfMayTap(cost: AbilityCost, costs: readonly AbilityCost[]): boolean {
   return 'allowSelf' in cost && cost.allowSelf === true && !costs.some((c) => c.kind === 'tap');
+}
+
+/** Each kind of counter on each permanent a "remove a counter from …" cost may take one from. */
+export function removableCounters(
+  ctx: GameContext,
+  source: EnginePermanent,
+  selector: Selector,
+): { permanent: EnginePermanent; counter: string }[] {
+  return ctx.state.battlefield
+    .filter(
+      (candidate) =>
+        candidate.controllerId === source.controllerId &&
+        matchesSelector(ctx, candidate, selector, costSource(source)),
+    )
+    .flatMap((permanent) =>
+      Object.keys(permanent.counters)
+        .filter((counter) => counterCount(permanent.counters, counter) > 0)
+        .map((counter) => ({ permanent, counter })),
+    );
+}
+
+/** The cards an "exile … from your graveyard" activation cost of `source` may take. */
+export function graveyardCostCards(
+  ctx: GameContext,
+  source: EnginePermanent,
+  selector: Selector | undefined,
+): EngineCardObject[] {
+  const controller = ctx.state.players.find((p) => p.id === source.controllerId);
+  if (controller === undefined) return [];
+  if (selector === undefined) return [...controller.graveyard];
+  return controller.graveyard.filter((card) =>
+    selectMatches(cardZoneCandidate(ctx, card, controller.id), selector, {
+      cardId: source.cardId,
+      controllerId: controller.id,
+    }),
+  );
 }
 
 export function canPayNonManaCosts(
@@ -871,10 +913,7 @@ export function canPayNonManaCosts(
           (candidate) =>
             sacrificeCandidateAllowed(ctx, cost, perm, candidate) &&
             candidate.controllerId === perm.controllerId &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: perm.controllerId,
-            }),
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
         );
         if (payable.length < count) return false;
         break;
@@ -885,10 +924,7 @@ export function canPayNonManaCosts(
             (selfMayTap(cost, costs) || candidate.id !== perm.id) &&
             candidate.controllerId === perm.controllerId &&
             !candidate.tapped &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: perm.controllerId,
-            }),
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
         );
         if (!payable) return false;
         break;
@@ -899,10 +935,7 @@ export function canPayNonManaCosts(
             (selfMayTap(cost, costs) || candidate.id !== perm.id) &&
             candidate.controllerId === perm.controllerId &&
             !candidate.tapped &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: perm.controllerId,
-            }),
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
         );
         if (payable.length < cost.count) return false;
         break;
@@ -915,10 +948,7 @@ export function canPayNonManaCosts(
             candidate.id !== perm.id &&
             candidate.controllerId === perm.controllerId &&
             !candidate.tapped &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: perm.controllerId,
-            }),
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
         );
         if (payable.length < announcedX) return false;
         break;
@@ -933,14 +963,28 @@ export function canPayNonManaCosts(
           (candidate) =>
             candidate.controllerId === perm.controllerId &&
             (candidate.counters[cost.counter] ?? 0) >= cost.count &&
-            matchesSelector(ctx, candidate, cost.selector, {
-              cardId: perm.cardId,
-              controllerId: perm.controllerId,
-            }),
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
         );
         if (!payable) return false;
         break;
       }
+      case 'removeAnyCounterFromAmong':
+        if (removableCounters(ctx, perm, cost.selector).length === 0) return false;
+        break;
+      case 'putCounterOnSelf':
+        break;
+      case 'returnPermanentToHand': {
+        const payable = ctx.state.battlefield.some(
+          (candidate) =>
+            candidate.controllerId === perm.controllerId &&
+            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
+        );
+        if (!payable) return false;
+        break;
+      }
+      case 'exileCardsFromGraveyard':
+        if (graveyardCostCards(ctx, perm, cost.selector).length < cost.count) return false;
+        break;
       case 'payLife': {
         // CR 119.4 / 119.4b: positive life payments need enough life; zero is always payable.
         const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
@@ -1427,10 +1471,7 @@ function manaSources(
             (p) =>
               p.controllerId === playerId &&
               sacrificeCandidateAllowed(ctx, cost, perm, p) &&
-              matchesSelector(ctx, p, cost.selector, {
-                cardId: perm.cardId,
-                controllerId: playerId,
-              }),
+              matchesSelector(ctx, p, cost.selector, costSource(perm)),
           )
           .map((p) => p.cardId);
         const count = cost.count ?? 1;

@@ -194,6 +194,24 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirm)) await confirm.click();
   }
 
+  /** Activate the ability of the P1 permanent `name` whose button matches `label`. */
+  async function activateNamed(page: Page, name: string, label: RegExp): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const button = page.locator('.source-actions').getByRole('button', { name: label }).first();
+    if (await visibleSoon(button)) await button.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
+  /** Pay a cost or answer a choice with the P1 permanent `name`, on the board. */
+  async function chooseOnBoard(page: Page, name: string): Promise<void> {
+    const chosen = permanent(page, 'P1', name).first();
+    await expect(chosen).toHaveClass(/actionable|targetable/);
+    await chosen.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Cast a hand card with no targets and wait for the spell to resolve. */
   async function cast(page: Page, name: string, resolves: RegExp): Promise<void> {
     await startCast(page, name);
@@ -4308,6 +4326,132 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       const ainok = permanent(page, 'P1', 'Ainok Wayfarer');
       await passStackUntil(page, ainok.locator('.pt').filter({ hasText: '2/2' }));
       await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(1);
+    },
+    'meloku-returns-land-for-illusion': async (page) => {
+      await castOnly(page, 'Meloku the Clouded Mirror');
+      await passStackUntil(page, permanent(page, 'P1', 'Meloku the Clouded Mirror'));
+      await activateOnly(page, 'Meloku the Clouded Mirror');
+      await expect(
+        page.getByText(/to return to its owner's hand as an activation cost/).first(),
+      ).toBeVisible();
+      await cardChoice(page, 'Island', 'Return').click();
+      await expect(hand(page, 'Island')).toHaveCount(1);
+      await passStackUntil(page, permanent(page, 'P1', 'Illusion'));
+      await expect(permanent(page, 'P1', 'Illusion').locator('.pt')).toHaveText(/1\/1/);
+    },
+    'meloku-returns-only-a-land': async (page) => {
+      await activateOnly(page, 'Meloku the Clouded Mirror');
+      await passStackUntil(page, permanent(page, 'P1', 'Illusion'));
+      await expect(hand(page, 'Forest')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Forest')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'moorland-haunt-exiles-creature-card': async (page) => {
+      await playLand(page, 'Moorland Haunt');
+      await activateNamed(page, 'Moorland Haunt', /Exile a creature card/);
+      await passStackUntil(page, permanent(page, 'P1', 'Spirit'));
+      await expect(permanent(page, 'P1', 'Spirit').locator('.pt')).toHaveText(/1\/1/);
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Relic')).toHaveCount(1);
+    },
+    'moorland-haunt-chooses-which-card': async (page) => {
+      await activateNamed(page, 'Moorland Haunt', /Exile a creature card/);
+      const ogre = cardChoice(page, 'Scenario Ogre', 'Exile');
+      await expect(ogre).toBeVisible();
+      await ogre.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Spirit'));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Ogre')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'oaka-removes-any-kind-of-counter': async (page) => {
+      await castOnly(page, "O'aka, Traveling Merchant");
+      await passStackUntil(page, permanent(page, 'P1', "O'aka, Traveling Merchant"));
+      await activateOnly(page, "O'aka, Traveling Merchant");
+      await expect(page.getByText(/choose a counter to remove/).first()).toBeVisible();
+      await chooseOnBoard(page, 'Scenario Relic');
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(permanent(page, 'P1', 'Scenario Relic').locator('.counters')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText(/3\/3/);
+    },
+    'oaka-removes-only-one-counter': async (page) => {
+      await activateOnly(page, "O'aka, Traveling Merchant");
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.pt')).toHaveText(/3\/3/);
+      await expect(tapBadge(page, 'P1', "O'aka, Traveling Merchant")).toHaveCount(1);
+    },
+    'devoted-druid-untaps': async (page) => {
+      await expect(tapBadge(page, 'P1', 'Devoted Druid')).toHaveCount(1);
+      await activateOnly(page, 'Devoted Druid');
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Devoted Druid').filter({ hasNot: page.locator('.tap-badge') }),
+      );
+      await expect(tapBadge(page, 'P1', 'Devoted Druid')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Devoted Druid').locator('.pt')).toHaveText(/-1\/1/);
+    },
+    'devoted-druid-dies-to-second-counter': async (page) => {
+      await castOnly(page, 'Devoted Druid');
+      await passStackUntil(page, permanent(page, 'P1', 'Devoted Druid'));
+      await activateOnly(page, 'Devoted Druid');
+      await expect(permanent(page, 'P1', 'Devoted Druid').locator('.pt')).toHaveText(/-1\/1/);
+      await activateOnly(page, 'Devoted Druid');
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Devoted Druid'));
+      await expect(permanent(page, 'P1', 'Devoted Druid')).toHaveCount(0);
+    },
+    'stormclaw-rager-sacrifices-artifact': async (page) => {
+      await castOnly(page, 'Stormclaw Rager');
+      await passStackUntil(page, permanent(page, 'P1', 'Stormclaw Rager'));
+      await activateOnly(page, 'Stormclaw Rager');
+      await expect(page.getByText(/to sacrifice as an activation cost/).first()).toBeVisible();
+      await expect(permanent(page, 'P1', 'Stormclaw Rager')).not.toHaveClass(/targetable/);
+      await chooseOnBoard(page, 'Scenario Relic');
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(permanent(page, 'P1', 'Stormclaw Rager').locator('.pt')).toHaveText(/3\/3/);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Relic')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'stormclaw-rager-does-not-sacrifice-itself': async (page) => {
+      await activateOnly(page, 'Stormclaw Rager');
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Stormclaw Rager').locator('.pt')).toHaveText(/3\/3/);
+    },
+    'khalni-heart-expedition-third-counter': async (page) => {
+      await playLand(page, 'Forest');
+      const yes = page.getByRole('button', { name: /^Yes$/i }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Khalni Heart Expedition').and(actionable(page)),
+      );
+      await activateOnly(page, 'Khalni Heart Expedition');
+      for (const land of ['Island', 'Mountain']) {
+        const pick = page
+          .locator('.decision-panel .panel-group')
+          .filter({ has: page.getByText(land, { exact: true }) })
+          .getByRole('button')
+          .first();
+        await passStackUntil(page, pick);
+        await pick.click();
+        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      }
+      await passStackUntil(page, permanent(page, 'P1', 'Mountain'));
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Mountain')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Khalni Heart Expedition')).toHaveCount(1);
+    },
+    'khalni-heart-expedition-first-counter': async (page) => {
+      await castOnly(page, 'Khalni Heart Expedition');
+      await passStackUntil(page, permanent(page, 'P1', 'Khalni Heart Expedition'));
+      await playLand(page, 'Plains');
+      const yes = page.getByRole('button', { name: /^Yes$/i }).first();
+      await passStackUntil(page, yes);
+      await yes.click();
+      const counters = permanent(page, 'P1', 'Khalni Heart Expedition').locator('.counters');
+      await expect(counters).toContainText('quest');
+      await expect(permanent(page, 'P1', 'Khalni Heart Expedition')).not.toHaveClass(/actionable/);
     },
   };
 }

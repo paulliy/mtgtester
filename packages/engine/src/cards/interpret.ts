@@ -48,6 +48,7 @@ import {
   parseEntersUnlessClause,
 } from './grammar/condition';
 import {
+  hasPermanentOnlyCost,
   parseActivationCosts,
   parseGraveyardAlternativeCosts,
   parseNonManaAlternativeCost,
@@ -1344,6 +1345,8 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
   if (costs === null) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
   if (costs.some((c) => c.kind === 'exileSelfFromGraveyard')) return null;
+  // The mana planner doesn't track these costs, so a mana ability with one stays unread.
+  if (hasPermanentOnlyCost(costs)) return null;
   // Omit the default so every land and mana rock's spec stays byte-identical to before.
   const tapOnly = costs.length === 1 && costs[0]?.kind === 'tap';
   const withCosts = (spec: ManaAbilitySpec): ManaAbilitySpec =>
@@ -1564,6 +1567,14 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     }
   }
   if (effects.length === 0) return null;
+  // An untargeted ability that adds mana is a mana ability (CR 605.1a), and the mana planner can't
+  // pay these costs (Wall of Roots): it must not come back here as a stack ability.
+  if (
+    targets.length === 0 &&
+    hasPermanentOnlyCost(costs) &&
+    effects.some((e) => e.op === 'addMana')
+  )
+    return null;
   // An untargeted activated ability that adds mana is a mana ability (CR 605.1a). One whose count
   // the mana-ability parser refused as unevaluable there (Crypt of Agadeem's cards in a
   // graveyard) must not come back here as a stack ability: it stays unrecognized. A loyalty

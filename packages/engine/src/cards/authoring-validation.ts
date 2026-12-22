@@ -395,6 +395,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
       break;
     case 'tapOthers':
     case 'exileOtherCardsFromGraveyard':
+    case 'exileCardsFromGraveyard':
     case 'removeCountersFromAmong':
       amount = cost.count;
       break;
@@ -419,6 +420,9 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'exileSelfFromGraveyard':
     case 'unattachSelf':
     case 'returnUnblockedAttacker':
+    case 'removeAnyCounterFromAmong':
+    case 'putCounterOnSelf':
+    case 'returnPermanentToHand':
       break;
     case 'mana':
       validateManaCost(cost.cost, `${path}.cost`, issues);
@@ -433,6 +437,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
         'payEnergy',
         'tapOthers',
         'exileOtherCardsFromGraveyard',
+        'exileCardsFromGraveyard',
         'tapCreaturesTotalPower',
       ].includes(cost.kind)) &&
     !integer(amount)

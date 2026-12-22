@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Devoted Druid",
+  "scenarios": [
+    {
+      "id": "devoted-druid-untaps",
+      "title": "Devoted Druid: a -1/-1 counter untaps it",
+      "clauses": [2],
+      "instructions": ["Activate the tapped Devoted Druid."],
+      "expectedOutcome": "Devoted Druid is untapped and is -1/1 with one -1/-1 counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Devoted Druid",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Devoted Druid: .*Untap/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Devoted Druid",
+            "equals": false
+          }
+        },
+        {
+          "stats": {
+            "card": "Devoted Druid",
+            "power": -1,
+            "toughness": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Devoted Druid",
+            "counter": "-1/-1",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "devoted-druid-dies-to-second-counter",
+      "title": "Devoted Druid: the second counter kills it",
+      "clauses": [2],
+      "instructions": ["Cast Devoted Druid and activate it twice."],
+      "expectedOutcome": "Devoted Druid has toughness 0 and is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Devoted Druid"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Devoted Druid/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Devoted Druid: .*Untap/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Devoted Druid: .*Untap/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Devoted Druid"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Devoted Druid"]
+          }
+        }
+      ]
+    }
+  ]
+}

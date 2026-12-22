@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "card": "Khalni Heart Expedition",
+  "scenarios": [
+    {
+      "id": "khalni-heart-expedition-third-counter",
+      "title": "Khalni Heart Expedition: remove three counters and sacrifice it",
+      "clauses": [1, 2],
+      "instructions": [
+        "Play a land to add the third quest counter, then activate Khalni Heart Expedition for two basic lands."
+      ],
+      "expectedOutcome": "Two basic lands enter tapped and Khalni Heart Expedition is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Khalni Heart Expedition",
+              "counters": {
+                "quest": 2
+              }
+            }
+          ],
+          "hand": ["Forest"],
+          "libraryTop": ["Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Put|Use|Do)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Khalni Heart Expedition: .*Remove three/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Island", "Mountain"],
+            "lacks": ["Khalni Heart Expedition"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Khalni Heart Expedition"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "khalni-heart-expedition-first-counter",
+      "title": "Khalni Heart Expedition: one counter is not enough",
+      "clauses": [1, 2],
+      "instructions": ["Cast Khalni Heart Expedition, then play a land and add a quest counter."],
+      "expectedOutcome": "Khalni Heart Expedition stays on the battlefield with one quest counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Khalni Heart Expedition", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Khalni/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Put|Use|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Khalni Heart Expedition",
+            "counter": "quest",
+            "equals": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Khalni Heart Expedition"]
+          }
+        }
+      ]
+    }
+  ]
+}
