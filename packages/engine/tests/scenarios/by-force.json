@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "By Force",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Artifact",
+      "manaCost": "{2}"
+    },
+    {
+      "name": "Scenario Idol",
+      "typeLine": "Artifact",
+      "manaCost": "{3}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "by-force-x-two-destroys-two",
+      "title": "By Force: X = 2 destroys exactly two artifacts",
+      "clauses": [1],
+      "instructions": ["Cast By Force with X = 2, targeting Scenario Trinket and Scenario Charm."],
+      "expectedOutcome": "Scenario Trinket and Scenario Charm are destroyed. Scenario Idol stays.",
+      "seats": {
+        "P1": {
+          "hand": ["By Force"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket", "Scenario Charm", "Scenario Idol"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast By Force.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Trinket"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Charm"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket", "Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Idol"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "by-force-x-one-stops-at-one",
+      "title": "By Force: X = 1 destroys only one artifact",
+      "clauses": [1],
+      "instructions": ["Cast By Force with X = 1, targeting Scenario Idol."],
+      "expectedOutcome": "Only Scenario Idol is destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["By Force"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket", "Scenario Charm", "Scenario Idol"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast By Force.*X ?= ?1/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Idol"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Idol"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket", "Scenario Charm"]
+          }
+        }
+      ]
+    }
+  ]
+}

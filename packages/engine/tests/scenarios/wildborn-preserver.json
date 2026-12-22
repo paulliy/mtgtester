@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Wildborn Preserver",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wildborn-preserver-pays-x",
+      "title": "Wildborn Preserver: pay X = 3 for three +1/+1 counters",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Elf. When Wildborn Preserver triggers, pay X = 3."],
+      "expectedOutcome": "Wildborn Preserver has three +1/+1 counters and is 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Elf"],
+          "battlefield": ["Wildborn Preserver", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay X=3/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Wildborn Preserver",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wildborn-preserver-declines",
+      "title": "Wildborn Preserver: not paying adds no counters",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Elf. When Wildborn Preserver triggers, don't pay."],
+      "expectedOutcome": "Wildborn Preserver stays 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Elf"],
+          "battlefield": ["Wildborn Preserver", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "choose": "Don't pay"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Wildborn Preserver",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

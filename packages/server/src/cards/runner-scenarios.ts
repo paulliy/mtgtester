@@ -810,6 +810,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'by-force.json',
+    file: scenarioFile(
+      'by-force.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/by-force.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'call-the-spirit-dragons.json',
     file: scenarioFile(
       'call-the-spirit-dragons.json',
@@ -3047,6 +3057,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'magus-of-the-candelabra.json',
+    file: scenarioFile(
+      'magus-of-the-candelabra.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/magus-of-the-candelabra.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'majestic-heliopterus.json',
     file: scenarioFile(
       'majestic-heliopterus.json',
@@ -3132,6 +3155,29 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/mask-of-riddles.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'masked-vandal.json',
+    file: scenarioFile(
+      'masked-vandal.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/masked-vandal.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mass-manipulation.json',
+    file: scenarioFile(
+      'mass-manipulation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mass-manipulation.json',
           import.meta.url,
         ),
         'utf8',
@@ -3756,6 +3802,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/persistent-specimen.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'pest-infestation.json',
+    file: scenarioFile(
+      'pest-infestation.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/pest-infestation.json',
           import.meta.url,
         ),
         'utf8',
@@ -5042,6 +5101,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sutina-speaker-of-the-tajuru.json',
+    file: scenarioFile(
+      'sutina-speaker-of-the-tajuru.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sutina-speaker-of-the-tajuru.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sword-of-light-and-shadow.json',
     file: scenarioFile(
       'sword-of-light-and-shadow.json',
@@ -5770,6 +5842,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/weaponcraft-enthusiast.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'wildborn-preserver.json',
+    file: scenarioFile(
+      'wildborn-preserver.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/wildborn-preserver.json',
           import.meta.url,
         ),
         'utf8',

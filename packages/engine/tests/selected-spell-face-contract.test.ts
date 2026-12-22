@@ -784,6 +784,8 @@ describe('independent selected spell face contracts', () => {
     // Batch 45 reads "Tap up to N target creatures."; tests/batch45.test.ts.
     'Dirgur Island Dragon // Skimming Strike',
     'Ardenvale Tactician // Dizzying Swoop',
+    // Batch 51 reads "up to two target artifact and/or enchantment cards"; tests/batch51.test.ts.
+    'Ishgard, the Holy See // Faith & Grief',
   ];
 
   it.each(

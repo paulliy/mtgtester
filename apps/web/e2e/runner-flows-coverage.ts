@@ -38,7 +38,8 @@ type Helpers = {
  * abilities that trigger an additional time, magecraft copies, permanents that don't untap, Auras
  * and creatures that stop attacks and blocks, statics that work from the graveyard, discounted
  * activations, granted cascade and convoke, smaller hand sizes, toughness as combat damage, and
- * attackers every able creature must block.
+ * attackers every able creature must block, spells and abilities with X targets, "twice X" tokens,
+ * paying {X} as a trigger resolves, and "if you do" / "when you do" riders on an optional action.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -371,6 +372,21 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await expect(chosen).toHaveClass(/targetable|actionable/);
     await chosen.click();
     if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
+  /** Cast `name` with `x`, then click each of `targets` in its "Target …" prompt. */
+  async function castWithXChoosing(
+    page: Page,
+    name: string,
+    x: number,
+    targets: string[],
+    stopEarly = false,
+  ): Promise<void> {
+    await startCast(page, name);
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    await chooseUpTo(page, targets, stopEarly);
   }
 
   /** Cast Slice from the Shadows with `x` on P2's `target`. */
@@ -4925,6 +4941,103 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'lure-only-creatures-able-to-block': async (page) => {
       await attack(page, [['Scenario Flyer', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'by-force-x-two-destroys-two': async (page) => {
+      await castWithXChoosing(page, 'By Force', 2, ['Scenario Trinket', 'Scenario Charm']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Trinket'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Charm')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Idol')).toHaveCount(1);
+    },
+    'by-force-x-one-stops-at-one': async (page) => {
+      await castWithXChoosing(page, 'By Force', 1, ['Scenario Idol']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Idol'));
+      await expect(permanent(page, 'P2', 'Scenario Trinket')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Charm')).toHaveCount(1);
+    },
+    'magus-of-the-candelabra-untaps-x-lands': async (page) => {
+      const magus = permanent(page, 'P1', 'Magus of the Candelabra').first();
+      await passUntil(page, magus.and(actionable(page)));
+      await magus.click();
+      const row = page.locator('.source-actions .x-group');
+      await row.getByRole('spinbutton').fill('2');
+      await row.getByRole('button').click();
+      await chooseUpTo(page, ['Forest', 'Swamp'], false);
+      await passStackUntil(page, logLine(page, /Magus of the Candelabra[^]*resolves/));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Swamp')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Mountain')).toHaveCount(1);
+    },
+    'mass-manipulation-takes-x': async (page) => {
+      await castWithXChoosing(page, 'Mass Manipulation', 1, ['Scenario Ogre']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'pest-infestation-twice-x': async (page) => {
+      await castWithXChoosing(page, 'Pest Infestation', 2, ['Scenario Trinket'], true);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Trinket'));
+      await expect(permanent(page, 'P2', 'Scenario Charm')).toHaveCount(1);
+      await expect(
+        permanent(page, 'P1', 'Pest').first().locator('.stack-count-badge'),
+      ).toContainText('4');
+    },
+    'wildborn-preserver-pays-x': async (page) => {
+      await castOnly(page, 'Scenario Elf');
+      const pay = page.getByRole('button', { name: /^Pay X=3/ });
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Wildborn Preserver').filter({ hasText: /5\s*\/\s*5/ }),
+      );
+    },
+    'wildborn-preserver-declines': async (page) => {
+      await castOnly(page, 'Scenario Elf');
+      const decline = page.getByRole('button', { name: "Don't pay", exact: true });
+      await passStackUntil(page, decline);
+      await decline.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Elf'));
+      await expect(
+        permanent(page, 'P1', 'Wildborn Preserver').filter({ hasText: /2\s*\/\s*2/ }),
+      ).toHaveCount(1);
+    },
+    'masked-vandal-exiles': async (page) => {
+      await castOnly(page, 'Masked Vandal');
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Trinket'));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Bear')).toHaveCount(1);
+    },
+    'masked-vandal-no-creature-card': async (page) => {
+      await castOnly(page, 'Masked Vandal');
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await settled(page);
+      await expect(permanent(page, 'P2', 'Scenario Trinket')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(1);
+    },
+    'sutina-returns-a-land': async (page) => {
+      await attack(page, [['Sutina, Speaker of the Tajuru', 'P2']]);
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passUntil(page, yes);
+      await yes.click();
+      const elf = permanent(page, 'P1', 'Scenario Elf').first();
+      await passUntil(page, elf.and(page.locator('.targetable')));
+      await elf.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, elf.filter({ hasText: /2\s*\/\s*2/ }));
+      await expect(hand(page, 'Forest')).toHaveCount(1);
+    },
+    'sutina-declines': async (page) => {
+      await attack(page, [['Sutina, Speaker of the Tajuru', 'P2']]);
+      const no = page.getByRole('button', { name: 'No', exact: true });
+      await passUntil(page, no);
+      await no.click();
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Forest')).toHaveCount(1);
+      await expect(hand(page, 'Forest')).toHaveCount(0);
     },
   };
 }

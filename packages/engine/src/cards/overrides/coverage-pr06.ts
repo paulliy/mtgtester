@@ -20,34 +20,8 @@ import { allOf, ofType, OPPONENTS, OTHER, withKeyword, YOURS } from '../selector
 import { defineCard, extendCard, unsupportedCard } from './index';
 
 export function registerCoveragePr06Overrides(): void {
-  // Flameblast Dragon: "if you do" is not a reflexive trigger (only "when you do" is, CR 603.12).
-  // The ability targets, so the target is chosen when the trigger goes on the stack (CR 603.3d);
-  // X is chosen and the cost paid on resolution (CR 107.3b), and the Dragon deals the damage
-  // (last known information if it has left the battlefield, CR 608.2h).
-  const blast = targetSlots({ victim: { kind: 'anyTarget' } });
-  defineCard(
-    '3180ee4f-66d7-4b73-bc10-9ee0c790ec18',
-    'Flameblast Dragon',
-    [
-      'Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.',
-    ],
-    {
-      triggers: [
-        triggered(onAttacks(), {
-          targets: blast.targets,
-          effects: [
-            {
-              op: 'mayPayXThenDealDamage',
-              target: blast.slot.victim,
-              templatedCost: manaCost('{X}{R}'),
-            },
-          ],
-          description:
-            'Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target',
-        }),
-      ],
-    },
-  );
+  // Flameblast Dragon: the interpreter reads it (`mayPayXThen`, batch 51). "If you do" is not a
+  // reflexive trigger, so its target is chosen as the trigger goes on the stack (CR 603.3d).
 
   // Firemane Commando: both abilities trigger once as the attack is declared, when that player
   // declares two or more attackers, whoever or whatever they attack (planeswalkers included). The

@@ -683,11 +683,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "506e11841231843f8c5b0509fa9c228d86f2d0f68223e23eee1a2a0bf6f20bba",
-      "description": "Sylvan Reclamation"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "a5c8997781e1f9910a202a86b1028d37f57da5e1e5a46f1c6beef600a1c6a470",
       "description": "Voice of Many"
     },

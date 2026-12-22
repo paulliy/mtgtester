@@ -4,6 +4,7 @@ import { supportsAdditionalXAnnouncement } from '../cards/cost-contracts';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
+import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { countTargetsCanComplete, type CountedTargetChoices } from '../targets/announcement';
 import { chooseSpellPayment, planSpellPayment } from '../mana/spell-payment';
 /**
@@ -308,8 +309,8 @@ export function* chooseCountTargets(
     );
   }
   for (const [slot, spec] of ability.targets.entries()) {
-    if (spec.count === undefined || (activeSlots !== undefined && !activeSlots.includes(slot)))
-      continue;
+    if (!isCountSlot(spec) || (activeSlots !== undefined && !activeSlots.includes(slot))) continue;
+    const bounds = countBounds(spec, x);
     const divided = ability.effects.find(
       (effect): effect is Extract<import('../cards/ability').Effect, { op: 'dealDamageDivided' }> =>
         effect.op === 'dealDamageDivided' && effect.targetSlot === slot,
@@ -318,7 +319,7 @@ export function* chooseCountTargets(
       divided === undefined
         ? undefined
         : evaluateValueIn(ctx, divided.total, { controllerId: playerId, sourceCardId, x });
-    const maximum = Math.min(spec.count.max, total ?? Infinity);
+    const maximum = Math.min(bounds.max, total ?? Infinity);
     const picked: ObjectId[] = [];
     for (let index = 0; index < maximum; index++) {
       const candidates = withinTotalManaValue(
@@ -349,7 +350,7 @@ export function* chooseCountTargets(
       );
       if (candidates.length === 0) break;
       const canStop =
-        picked.length >= spec.count.min &&
+        picked.length >= bounds.min &&
         countTargetsCanComplete(
           ctx,
           ability,
@@ -382,7 +383,7 @@ export function* chooseCountTargets(
       const id = candidates[outcome.index] as ObjectId;
       picked.push(id);
     }
-    if (picked.length < spec.count.min) {
+    if (picked.length < bounds.min) {
       throw new Error(`missing required counted targets for slot ${slot}`);
     }
     countTargets[slot] = picked;

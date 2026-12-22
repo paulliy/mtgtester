@@ -17719,12 +17719,10 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target",
+        "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.",
         "effects": [
           {
-            "op": "mayPayXThenDealDamage",
-            "target": 0,
-            "templatedCost": {
+            "cost": {
               "colored": {
                 "B": 0,
                 "G": 0,
@@ -17735,10 +17733,21 @@
               "colorless": 0,
               "generic": 0,
               "x": 1
-            }
+            },
+            "op": "mayPayXThen",
+            "then": [
+              {
+                "amount": {
+                  "kind": "xValue"
+                },
+                "op": "dealDamage",
+                "target": 0
+              }
+            ]
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [
           {
             "kind": "anyTarget"
@@ -62611,20 +62620,7 @@
             "max": 2,
             "min": 0
           },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Artifact"
-              },
-              {
-                "kind": "type",
-                "value": "Enchantment"
-              }
-            ]
-          },
-          "kind": "permanent"
+          "kind": "artifactOrEnchantment"
         }
       ]
     },

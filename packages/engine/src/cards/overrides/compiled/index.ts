@@ -406,49 +406,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '14878a5f-7983-4133-a1a7-9d539531e092',
-    name: 'Angel of the Ruins',
-    handledLines: [
-      'When this creature enters, exile up to two target artifacts and/or enchantments.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'artifactOrEnchantment',
-              count: {
-                min: 0,
-                max: 2,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'exileEachChosen',
-              targetSlot: 0,
-            },
-          ],
-          description:
-            'When this creature enters, exile up to two target artifacts and/or enchantments.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '26255742e60e8c92072dba0184520d9759ffd10cddef3c39dcef2b7ec1c92916',
-    behaviorSha256: 'd454d89a6fcc0276d3fff7ba54bcaf57c5ed26ff1ee7ed91da1f97d2b7251800',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '9396546c-d067-4ce3-9c3d-b62cca970b4f',
     name: 'Asceticism',
     handledLines: ['{1}{G}: Regenerate target creature.'],
@@ -1468,37 +1425,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: 'a443e0be59524ad297a728d3dfb59b50c86332a7f64be802a245a1bda3c75206',
     behaviorSha256: '261ea48d5f689c346e6bbaa710139ef17f5f654863aa5b89e45a64b7d4f54433',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5f627e45-deee-4a4f-8128-57b0d8ebc553',
-    name: 'Force of Vigor',
-    handledLines: ['Destroy up to two target artifacts and/or enchantments.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'artifactOrEnchantment',
-            count: {
-              min: 0,
-              max: 2,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'destroyEachChosen',
-            targetSlot: 0,
-          },
-        ],
-        description: 'Destroy up to two target artifacts and/or enchantments.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '703d7273e08370b5ff50c6a6821d18fbde0dc8d0503052fa69f26ada4757159e',
-    behaviorSha256: '94f2e12e5f4fd61171f43bffa6695c7fe1d457188c151bc30b3dc58374e9afeb',
     acceptedBy: 'main-thread',
   },
   {
@@ -4488,40 +4414,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '55b5fc62ad06a36ae19e43cacb8f50998953cc014b534e47994e633e3eca36af',
     behaviorSha256: 'ffac896f2d82f8eb98e5db15b36a26cf0e79fad7abea5a65cbf571e4a830ce7f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f5f0deb0-070a-45b6-9b81-0bc8143f3040',
-    name: "Jaya's Immolating Inferno",
-    handledLines: ['~ deals X damage to each of up to three targets.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'anyTarget',
-            count: {
-              min: 0,
-              max: 3,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamageEachChosen',
-            targetSlot: 0,
-            amount: {
-              kind: 'xValue',
-            },
-          },
-        ],
-        description: "Jaya's Immolating Inferno deals X damage to each of up to three targets.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '44517a2334a8d8a543eb327a59011bfd0a930ff30be525d9745af9df36df8d4d',
-    behaviorSha256: '2d8e0ddaff62af0dad689db9b77c6622e5a090ae923ebd8f18f08a8a8f736680',
     acceptedBy: 'main-thread',
   },
   {
@@ -9356,55 +9248,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: '2901314bcb95e282504caf367025a5d4b586d54a432900e5f5261ffbb680b928',
     behaviorSha256: 'b83ea952f8bf5b45e3460df615305a4c304c37c373f2bd37d44ebd1050e55a63',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a1cdcb8c-1e12-4d39-aa4a-db678a80df9c',
-    name: "Baral's Expertise",
-    handledLines: ["Return up to three target artifacts and/or creatures to their owners' hands."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'permanent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            count: {
-              min: 0,
-              max: 3,
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'returnToHandEachChosen',
-            targetSlot: 0,
-          },
-          {
-            op: 'castOneFromHandFreeUpTo',
-            maxManaValue: 4,
-          },
-        ],
-        description:
-          "Return up to three target artifacts and/or creatures to their owners' hands. You may cast a spell with mana value 4 or less from your hand without paying its mana cost.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: 'a4b6b435959cc5afe9859fea20d8de571498a311514110123999910f4fbb53a0',
-    behaviorSha256: '26d1fd9a649ffbac1817fc68bcf9d1755c414c789f5e2d871236f8c8387f114e',
     acceptedBy: 'main-thread',
   },
   {
