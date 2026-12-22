@@ -6009,7 +6009,7 @@ function parseXTargetsSentence(
   if (found.length === 0) return undefined;
   // "… where X is the number of …" is no announced X, and a trigger announces none.
   const allocCount = opts?.allocCount;
-  if (found.length > 1 || opts?.announcesX !== true || opts.xBound === true) return null;
+  if (found.length > 1 || opts?.announcesX !== true) return null;
   if (allocCount === undefined || /\bwhere x is\b/i.test(sentence)) return null;
   const xTargets = found[0]![1] === undefined ? ('exactly' as const) : ('upTo' as const);
   let marked = false;
@@ -6569,7 +6569,9 @@ function parseAmountForm(
       lastTargetValue(body, valuePhrase, opts ?? {}) ??
       parseDynamicCountValue(valuePhrase, card, opts);
     if (value === null) return null;
-    const parsed = parseEffectSentence(body, alloc, withX, { ...opts, xBound: true });
+    // This X is the phrase's, not one the spell or ability announces.
+    const { announcesX: _announced, ...rest } = opts ?? {};
+    const parsed = parseEffectSentence(body, alloc, withX, { ...rest, xBound: true });
     if (parsed === null) return null;
     const { effects, replaced } = bindX(parsed, value);
     return replaced > 0 ? effects : null;

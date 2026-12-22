@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2200 | 11.71% |
+| line | 2198 | 11.70% |
 | effect | 1785 | 7.86% |
 | subject | 1097 | 5.24% |
 | trigger event | 254 | 1.04% |
 | cost | 184 | 0.76% |
-| target | 145 | 0.62% |
+| target | 147 | 0.63% |
 | amount | 113 | 0.42% |
 | condition | 104 | 0.45% |
 | card filter | 24 | 0.09% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2200)
+## line (2198)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 - 1 × `{m}, sacrifice n treasures` (Grim Hireling)
 
-## target (145)
+## target (147)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 5 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
@@ -122,10 +122,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature card in your graveyard` (Feldon of the Third Path, Cursecloth Wrappings)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `creature for as long as you control this creature` (Roil Elemental, Mind Flayer)
+- 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
-- 2 × `opponent or planeswalker` (Burning Sun's Avatar, Mogg Maniac)
 
 ## amount (113)
 
