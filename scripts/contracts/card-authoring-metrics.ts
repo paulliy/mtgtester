@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import { memberLiteral } from './ratchets';
 
 /**
  * Pure parts of `scripts/card-authoring-metrics.ts` (ADR 0033, plan phase 0). Everything here is a
@@ -304,11 +305,12 @@ export function unionDiscriminants(
     found = true;
     const members = ts.isUnionTypeNode(statement.type) ? statement.type.types : [statement.type];
     for (const member of members) {
-      if (!ts.isTypeLiteralNode(member))
+      const shape = memberLiteral(member);
+      if (shape === undefined)
         throw new Error(
           `${path}: \`${alias}\` member \`${member.getText(file).slice(0, 60)}\` is not an object type literal`,
         );
-      const property = member.members.find(
+      const property = shape.members.find(
         (entry): entry is ts.PropertySignature =>
           ts.isPropertySignature(entry) && entry.name.getText(file) === discriminant,
       );

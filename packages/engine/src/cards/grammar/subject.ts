@@ -406,6 +406,9 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
       return rest === null ? null : allOf(rest, CHOSEN_SUBTYPE);
     }
   }
+  // "This creature or another creature with the same name" (Pirated Copy).
+  if (/^(?:~|this creature) or another creature with the same name$/.test(phrase))
+    return allOf(ofType('Creature'), { kind: 'sameNameAsSource' });
   const selfOrOther = phrase.match(
     /^(?:~|this (?:creature|artifact|enchantment|land|permanent)) or another (.+)$/,
   );
@@ -1059,6 +1062,24 @@ function parseTargetClauseUntraced(
   text: string,
 ): { kind: TargetKind; filter?: Selector; controller?: TargetSpec['controller'] } | null {
   let cleaned = text.trim();
+  // Relative to the ability's source: "creature with the same name as this creature" (Evil Twin),
+  // "creature you control of the chosen type" (Mirror of the Forebears).
+  const relative = cleaned.match(
+    /^(.+?) (?:(with the same name as (?:this creature|~))|of the chosen type)$/,
+  );
+  if (relative !== null) {
+    const rest = parseTargetClauseUntraced(relative[1] as string);
+    if (
+      rest === null ||
+      rest.kind === 'player' ||
+      rest.kind === 'spell' ||
+      rest.kind === 'cardInGraveyard'
+    )
+      return null;
+    const same: Selector =
+      relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
+    return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
+  }
   let controller: TargetSpec['controller'] | undefined = undefined;
   if (cleaned.endsWith("you don't control") || cleaned.endsWith('an opponent controls')) {
     controller = 'opponent';

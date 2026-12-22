@@ -268,24 +268,22 @@ export interface CardDefinition {
    * `Selector`, not a `TargetKind`: this is a replacement-effect choice resolved as the
    * permanent enters, not an announced stack target.
    */
-  entersAsCopy?: {
+  entersAsCopy?: import('./ability').CopyExceptions & {
     /** Eligible copy candidates, e.g. `ofType('Creature')` or `allOf(YOURS, anyOf(ofType('Creature'), ofType('Planeswalker')))`. */
     selector: import('./selector').Selector;
-    /** "…except it's also an artifact" (Phyrexian Metamorph)-style additions. */
-    addTypes?: string[];
-    /** "…except it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic). */
-    addSubtypes?: string[];
-    /** Keywords granted beyond what the copy itself has (Dack's Duplicate's "and has haste"). */
-    addKeywords?: import('./ability').KeywordAbility[];
-    /** Triggered abilities granted beyond what the copy itself has, for mechanics with no
-     * generic keyword representation (Dack's Duplicate's "and has dethrone"). */
-    addTriggers?: import('./ability').Ability[];
-    /** Supertypes stripped from the copy ("except it isn't legendary" — Spark Double). */
-    removeSupertypes?: string[];
-    /** Static abilities the copy has beyond the copied object's (Mocking Doppelganger's "Other
-     * creatures with the same name as this creature are goaded"). Part of the copiable values
-     * (CR 707.9b), so a copy of the copy has them too. */
-    addStaticEffects?: StaticEffect[];
+    /**
+     * Where the copied object is: the battlefield unless this says so. "Any creature card in a
+     * graveyard" (Body Double) is a card in any graveyard, matched by its printed values.
+     */
+    from?: 'graveyards';
+    /** "enter tapped as a copy" (Vesuva): tapped only when it does copy something. */
+    tapped?: true;
+    /** "become a copy … until end of turn" as it enters (Cursed Mirror). */
+    untilEot?: true;
+    /** "with mana value less than or equal to the amount of mana spent to cast" it (Mockingbird). */
+    maxManaValueSpent?: true;
+    /** "except it enters with X additional +1/+1 counters on it" (Altered Ego). */
+    entersWithCounters?: Record<string, number | import('./value').Value>;
     /** A counter added on entry, chosen by the copy's own resulting type (Spark Double). */
     addCounterByType?: { creatureCounter: string; planeswalkerCounter: string; count: number };
   };

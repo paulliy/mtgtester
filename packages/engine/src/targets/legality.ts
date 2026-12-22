@@ -5,7 +5,11 @@ import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
 import type { SelectorCandidate } from '../cards/selector';
-import { selectMatches, selectorReadsSourcePower } from '../cards/selector';
+import {
+  selectMatches,
+  selectorReadsSourceIdentity,
+  selectorReadsSourcePower,
+} from '../cards/selector';
 import { candidateOf, computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
 import { spellTargetOccurrences } from '../stack/target-occurrences';
@@ -85,6 +89,27 @@ function sourcePowerFor(ctx: GameContext, context: TargetContext): { sourcePower
 }
 
 /**
+ * The source's name ("target creature with the same name as this creature") and the type it chose
+ * as it entered ("of the chosen type"), for a filter relative to them: current ones while it is on
+ * the battlefield, else its last-known name (CR 608.2h).
+ */
+function sourceIdentityFor(
+  ctx: GameContext,
+  context: TargetContext,
+): { sourceName?: string; chosenOption?: string } {
+  const permanent = ctx.state.battlefield.find(
+    (candidate) => candidate.cardId === context.sourceCardId,
+  );
+  if (context.sourceFacts === undefined && permanent !== undefined)
+    return {
+      sourceName: permanent.name,
+      ...(permanent.chosenOption === undefined ? {} : { chosenOption: permanent.chosenOption }),
+    };
+  const name = context.sourceFacts?.name ?? context.sourceFacts?.candidate.name;
+  return name === undefined ? {} : { sourceName: name };
+}
+
+/**
  * A card in a graveyard or library as a selector candidate. A "*" power or toughness is its
  * characteristic-defining ability evaluated in that zone (CR 604.3); with none, it stays unknown
  * and a power or toughness comparison refuses it.
@@ -130,6 +155,9 @@ export function targetIsLegal(
     controllerId,
     ...(filter !== undefined && selectorReadsSourcePower(filter)
       ? sourcePowerFor(ctx, context)
+      : {}),
+    ...(filter !== undefined && selectorReadsSourceIdentity(filter)
+      ? sourceIdentityFor(ctx, context)
       : {}),
   };
   const matchesController = (id: PlayerId): boolean => {

@@ -30370,6 +30370,185 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "4001b868-ada1-43f4-92e2-27ab0e80c913": {
+      "name": "Vesuva",
+      "oracleSha256": "0ce5fb53ffb4af209eec9cb99d37f8611d5e4a96544b54513e63518292a64052",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this land enter tapped as a copy of any land on the battlefield.",
+          "implementation": [
+            "interpreter: entersAsCopy (any land on the battlefield), tapped when it copies"
+          ],
+          "engineTestIds": [
+            "cards/vesuva.test.ts::vesuva-enters-tapped-as-a-copy",
+            "cards/vesuva.test.ts::vesuva-copies-enters-with-counters",
+            "cards/vesuva.test.ts::vesuva-declined-enters-untapped"
+          ],
+          "viewerScenarioIds": [
+            "vesuva-enters-tapped-as-a-copy",
+            "vesuva-copies-enters-with-counters",
+            "vesuva-declined-enters-untapped"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "895527a6-e3b2-454d-a3be-c0036630ec73": {
+      "name": "Body Double",
+      "oracleSha256": "90cf3e5fc115e6b71682926e0a4b5a9f364dad27c7b0522a09fcdcf31d0a8f38",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature card in a graveyard.",
+          "implementation": ["interpreter: entersAsCopy (a creature card in any graveyard)"],
+          "engineTestIds": [
+            "cards/body-double.test.ts::body-double-copies-a-graveyard-creature",
+            "cards/body-double.test.ts::body-double-ignores-other-cards"
+          ],
+          "viewerScenarioIds": [
+            "body-double-copies-a-graveyard-creature",
+            "body-double-ignores-other-cards"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b01e698b-608a-4fc7-8073-b01d044743ec": {
+      "name": "Thespian's Stage",
+      "oracleSha256": "02740259af8bb90bc2e383f5af004f22c1e0f00dfd6311d5017e296ea11cccdb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": ["cards/thespians-stage.test.ts::thespians-stage-becomes-a-copy"],
+          "viewerScenarioIds": ["thespians-stage-becomes-a-copy"]
+        },
+        {
+          "oracleText": "{2}, {T}: This land becomes a copy of target land, except it has this ability.",
+          "implementation": ["interpreter: becomeCopyOf the target land, keeping this ability"],
+          "engineTestIds": [
+            "cards/thespians-stage.test.ts::thespians-stage-becomes-a-copy",
+            "cards/thespians-stage.test.ts::thespians-stage-keeps-this-ability"
+          ],
+          "viewerScenarioIds": [
+            "thespians-stage-becomes-a-copy",
+            "thespians-stage-keeps-this-ability"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9df2cdf-397c-458d-89cf-911568737ffa": {
+      "name": "Mockingbird",
+      "oracleSha256": "9cf07ada76f13cf7e38946267d315bc961039b2b4e74037e79b17ec1e99862cf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [
+            "cards/mockingbird.test.ts::mockingbird-cannot-copy-above-the-mana-spent"
+          ],
+          "viewerScenarioIds": ["mockingbird-cannot-copy-above-the-mana-spent"]
+        },
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying.",
+          "implementation": [
+            "interpreter: entersAsCopy bounded by the mana spent to cast it, a Bird with flying too"
+          ],
+          "engineTestIds": [
+            "cards/mockingbird.test.ts::mockingbird-copies-within-the-mana-spent",
+            "cards/mockingbird.test.ts::mockingbird-cannot-copy-above-the-mana-spent"
+          ],
+          "viewerScenarioIds": [
+            "mockingbird-copies-within-the-mana-spent",
+            "mockingbird-cannot-copy-above-the-mana-spent"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4d67e2a7-4aa7-44cc-853b-500d7aac046d": {
+      "name": "Cursed Mirror",
+      "oracleSha256": "62376b698ef26d74194eb4dd571f55c754ea2a223413ea5a12320de2c3c3c93b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [
+            "cards/cursed-mirror.test.ts::cursed-mirror-is-itself-again-next-turn",
+            "cards/cursed-mirror.test.ts::cursed-mirror-taps-for-red"
+          ],
+          "viewerScenarioIds": [
+            "cursed-mirror-is-itself-again-next-turn",
+            "cursed-mirror-taps-for-red"
+          ]
+        },
+        {
+          "oracleText": "As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.",
+          "implementation": ["interpreter: entersAsCopy until end of turn, with haste"],
+          "engineTestIds": [
+            "cards/cursed-mirror.test.ts::cursed-mirror-attacks-as-a-copy",
+            "cards/cursed-mirror.test.ts::cursed-mirror-is-itself-again-next-turn"
+          ],
+          "viewerScenarioIds": [
+            "cursed-mirror-attacks-as-a-copy",
+            "cursed-mirror-is-itself-again-next-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da17da9b-f300-4613-978b-ba3026d4e275": {
+      "name": "Evil Twin",
+      "oracleSha256": "b2127c24449ab18da8084e44eec0395bbeae7a90b624ea1d8bdcce63ec13c9c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has \"{U}{B}, {T}: Destroy target creature with the same name as this creature.\"",
+          "implementation": [
+            "interpreter: entersAsCopy with an activated ability, which targets a creature with the same name"
+          ],
+          "engineTestIds": [
+            "cards/evil-twin.test.ts::evil-twin-destroys-the-original",
+            "cards/evil-twin.test.ts::evil-twin-declined-dies"
+          ],
+          "viewerScenarioIds": ["evil-twin-destroys-the-original", "evil-twin-declined-dies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a4f8012e-9880-45b0-9eba-d74c207d3242": {
+      "name": "Naga Fleshcrafter",
+      "oracleSha256": "f87023fb4203b867458a26b5d741d494b4cf050879f811dedc6f43937905e02d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield.",
+          "implementation": ["interpreter: entersAsCopy (any creature)"],
+          "engineTestIds": ["cards/naga-fleshcrafter.test.ts::naga-fleshcrafter-enters-as-a-copy"],
+          "viewerScenarioIds": ["naga-fleshcrafter-enters-as-a-copy"]
+        },
+        {
+          "oracleText": "Renew — {2}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: renew (exile from the graveyard), a counter, then becomeCopyEach until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/naga-fleshcrafter.test.ts::naga-fleshcrafter-renew-copies-each",
+            "cards/naga-fleshcrafter.test.ts::naga-fleshcrafter-renew-ends"
+          ],
+          "viewerScenarioIds": [
+            "naga-fleshcrafter-renew-copies-each",
+            "naga-fleshcrafter-renew-ends"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

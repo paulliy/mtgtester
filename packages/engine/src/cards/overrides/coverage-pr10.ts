@@ -382,31 +382,6 @@ export function registerPr10AnimationOverrides(): void {
     'PR10 makes Sarkhan a legendary red Dragon creature only, and adds the emblem.',
   );
 
-  // PR10.20: it copies the target's copiable values until end of turn (CR 707.2).
-  const mirror = targetSlots({
-    original: {
-      kind: 'permanent',
-      filter: anyOf(ofType('Artifact'), ofType('Creature'), ofType('Enchantment'), ofType('Land')),
-    },
-  });
-  replaceCard(
-    '6a84eda1-7e72-4b5a-849f-b6e177565aeb',
-    'Mirage Mirror',
-    ['{2}: ~ becomes a copy of target artifact, creature, enchantment, or land until end of turn.'],
-    {
-      activatedAbilities: [
-        activated({
-          costs: [mana('{2}')],
-          targets: mirror.targets,
-          effects: [{ op: 'becomeCopyOf', ref: mirror.slot.original, untilEot: true }],
-          description:
-            'This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn',
-        }),
-      ],
-    },
-    'PR10 copies the target until end of turn.',
-  );
-
   // PR10.07: the card has no +1; "another target" cannot be the first target (CR 115.3).
   const saheeli = targetSlots({
     artifact: { kind: 'artifact', controller: 'you' },

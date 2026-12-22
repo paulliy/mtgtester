@@ -93,6 +93,16 @@ export const SLUG_FILE_NOTE =
 // Effect ops
 // ---------------------------------------------------------------------------
 
+/**
+ * The object literal of a union member: the member itself, or the one literal of an intersection
+ * with shared fields (`({ op: 'becomeCopyOf' } & CopyExceptions)`).
+ */
+export function memberLiteral(member: ts.TypeNode): ts.TypeLiteralNode | undefined {
+  if (ts.isParenthesizedTypeNode(member)) return memberLiteral(member.type);
+  if (ts.isIntersectionTypeNode(member)) return member.types.find(ts.isTypeLiteralNode);
+  return ts.isTypeLiteralNode(member) ? member : undefined;
+}
+
 /** The `op` discriminant of every member of the `Effect` union in `cards/ability.ts`. */
 export function effectOps(path: string, source: string): string[] {
   const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
@@ -103,11 +113,12 @@ export function effectOps(path: string, source: string): string[] {
     found = true;
     const members = ts.isUnionTypeNode(statement.type) ? statement.type.types : [statement.type];
     for (const member of members) {
-      if (!ts.isTypeLiteralNode(member))
+      const shape = memberLiteral(member);
+      if (shape === undefined)
         throw new Error(
           `${path}: \`Effect\` member \`${member.getText(file).slice(0, 60)}\` is not an object type literal, so its op cannot be read`,
         );
-      const op = member.members.find(
+      const op = shape.members.find(
         (entry): entry is ts.PropertySignature =>
           ts.isPropertySignature(entry) && entry.name.getText(file) === 'op',
       );
