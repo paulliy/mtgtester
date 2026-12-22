@@ -30572,8 +30572,7 @@
           ],
           "engineTestIds": [
             "cards/by-force.test.ts::by-force-x-two-destroys-two",
-            "cards/by-force.test.ts::by-force-x-one-stops-at-one",
-            "batch51.test.ts::distorting-wake-too-few-targets"
+            "cards/by-force.test.ts::by-force-x-one-stops-at-one"
           ],
           "viewerScenarioIds": ["by-force-x-two-destroys-two", "by-force-x-one-stops-at-one"]
         }
@@ -30591,8 +30590,7 @@
             "interpreter: {X}, {T} activated ability; untapEachChosen over exactly X target lands"
           ],
           "engineTestIds": [
-            "cards/magus-of-the-candelabra.test.ts::magus-of-the-candelabra-untaps-x-lands",
-            "batch51.test.ts::batch51-refusals"
+            "cards/magus-of-the-candelabra.test.ts::magus-of-the-candelabra-untaps-x-lands"
           ],
           "viewerScenarioIds": ["magus-of-the-candelabra-untaps-x-lands"]
         }
@@ -30625,10 +30623,7 @@
           "implementation": [
             "interpreter: destroyEachChosen on an up-to-X slot, then create twice the announced X Pest tokens"
           ],
-          "engineTestIds": [
-            "cards/pest-infestation.test.ts::pest-infestation-twice-x",
-            "batch51.test.ts::procrastinate-twice-x"
-          ],
+          "engineTestIds": ["cards/pest-infestation.test.ts::pest-infestation-twice-x"],
           "viewerScenarioIds": ["pest-infestation-twice-x"]
         }
       ],
@@ -30658,8 +30653,7 @@
           ],
           "engineTestIds": [
             "cards/wildborn-preserver.test.ts::wildborn-preserver-pays-x",
-            "cards/wildborn-preserver.test.ts::wildborn-preserver-declines",
-            "batch51.test.ts::well-of-lost-dreams-capped"
+            "cards/wildborn-preserver.test.ts::wildborn-preserver-declines"
           ],
           "viewerScenarioIds": ["wildborn-preserver-pays-x", "wildborn-preserver-declines"]
         }
@@ -30684,8 +30678,7 @@
           ],
           "engineTestIds": [
             "cards/masked-vandal.test.ts::masked-vandal-exiles",
-            "cards/masked-vandal.test.ts::masked-vandal-no-creature-card",
-            "batch51.test.ts::noosegraf-mob-out-of-counters"
+            "cards/masked-vandal.test.ts::masked-vandal-no-creature-card"
           ],
           "viewerScenarioIds": ["masked-vandal-exiles", "masked-vandal-no-creature-card"]
         }
@@ -30712,9 +30705,7 @@
           ],
           "engineTestIds": [
             "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-returns-a-land",
-            "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-declines",
-            "batch51.test.ts::undead-butler-when-you-do",
-            "batch51.test.ts::fire-nation-drill-tap"
+            "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-declines"
           ],
           "viewerScenarioIds": ["sutina-returns-a-land", "sutina-declines"]
         }
