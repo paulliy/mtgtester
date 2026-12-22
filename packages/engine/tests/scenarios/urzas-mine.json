@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Urza's Mine",
+  "supportCards": [
+    {
+      "name": "Scenario Engine",
+      "typeLine": "Artifact",
+      "manaCost": "{7}"
+    },
+    {
+      "name": "Scenario Cog",
+      "typeLine": "Artifact",
+      "manaCost": "{2}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "urzas-mine-complete-set-makes-seven",
+      "title": "Urza's Mine: the three lands together make seven mana",
+      "clauses": [1],
+      "instructions": [
+        "With Urza's Mine, Urza's Power Plant and Urza's Tower, cast Scenario Engine, which costs {7}."
+      ],
+      "expectedOutcome": "The lands add two, two and three mana, so Scenario Engine is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Urza's Mine", "Urza's Power Plant", "Urza's Tower"],
+          "hand": ["Scenario Engine"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Engine/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Engine"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "urzas-mine-alone-makes-one",
+      "title": "Urza's Mine: one mana without the whole set",
+      "clauses": [1],
+      "instructions": [
+        "With Urza's Mine and Urza's Tower but no Power Plant, cast Scenario Cog, which costs {2}."
+      ],
+      "expectedOutcome": "Each land adds only {C}, so both are tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Urza's Mine", "Urza's Tower"],
+          "hand": ["Scenario Cog"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cog/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Urza's Mine",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Urza's Tower",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

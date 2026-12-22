@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Bloodletter of Aclazotz",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bond",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "You draw a card and you lose 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bloodletter-doubles-combat-damage-loss",
+      "title": "Bloodletter of Aclazotz: an opponent loses twice as much on your turn",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Bond, which makes P1 lose 2 life.",
+        "Attack P2 with Bloodletter of Aclazotz, a 2/4 flier, past Scenario Bear."
+      ],
+      "expectedOutcome": "P1 loses only 2 life, to 38. The 2 damage makes P2 lose 4, to 36.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Bloodletter of Aclazotz", "Swamp"],
+          "hand": ["Scenario Bond"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bond/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "keywords": {
+            "card": "Bloodletter of Aclazotz",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bloodletter-only-on-its-controllers-turn",
+      "title": "Bloodletter of Aclazotz: nothing is doubled on another player's turn",
+      "clauses": [2],
+      "instructions": [
+        "On P1's turn, with P2 controlling Bloodletter of Aclazotz, cast Scenario Bond."
+      ],
+      "expectedOutcome": "It isn't P2's turn, so P1 loses 2 life, to 38.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp"],
+          "hand": ["Scenario Bond"]
+        },
+        "P2": {
+          "battlefield": ["Bloodletter of Aclazotz"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bond/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

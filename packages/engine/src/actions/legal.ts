@@ -108,7 +108,7 @@ import {
   activationCostReductionFor,
   unblockedAttackersOf,
 } from '../state/queries';
-import { faceDownSpellOracleId } from '../state/objects';
+import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
   EngineCardObject,
   EnginePermanent,
@@ -468,6 +468,8 @@ export function costReductionFor(
   spellDefinition?: CardDefinition,
   /** The zone the spell is cast from, for "spells you cast from your graveyard" (CR 601.2a). */
   fromZone?: string,
+  /** The announced X, part of the spell's mana value ("spells with mana value 5 or greater"). */
+  x = 0,
 ): CostReductionResult {
   const def = spellDefinition ?? getDefByOracleId(ctx, castOracleId, castOracleId);
   const candidate: SelectorCandidate = {
@@ -479,6 +481,7 @@ export function costReductionFor(
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,
+    manaValue: spellManaValue(def, x),
     isToken: false,
     enteredThisTurn: false,
   };
@@ -1257,14 +1260,24 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         paymentCtx = castCtx;
         paymentPlayer = castCtx.state.players.find((p) => p.id === player.id)!;
         paymentDefinition = castingDef;
-        const reduction = costReductionFor(
-          castCtx,
-          player.id,
-          obj.oracleId,
-          obj.cardId,
-          castingDef,
-          obj.zone,
-        );
+        // The announced X counts in the spell's mana value, which a reduction may read.
+        const reductions = new Map<number, CostReductionResult>();
+        const reductionAt = (x: number): CostReductionResult => {
+          let found = reductions.get(x);
+          if (found === undefined) {
+            found = costReductionFor(
+              castCtx,
+              player.id,
+              obj.oracleId,
+              obj.cardId,
+              castingDef,
+              obj.zone,
+              x,
+            );
+            reductions.set(x, found);
+          }
+          return found;
+        };
 
         const additionalManaCost = manaPortionOf(spellAdditionalCosts);
         const unreduced = addGeneric(
@@ -1278,7 +1291,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // CR 601.2f: reductions apply to the TOTAL cost — the mana cost with {X} given a value, plus
         // every additional cost (kicker, mode costs) — so a reduction can pay for X's share or a
         // kicker's, not just for whatever generic mana the printed cost happens to have.
-        const reduce = (c: ParsedManaCost): ParsedManaCost => {
+        const reduce = (c: ParsedManaCost, x: number): ParsedManaCost => {
+          const reduction = reductionAt(x);
           const colored =
             reduction.colored === undefined ? c : subtractColored(c, reduction.colored);
           return subtractGeneric(colored, reduction.generic);
@@ -1292,8 +1306,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             ? targetedCostReductionFor(castCtx, player.id, { def: castingDef, cardId: obj.cardId })
             : [];
         const bestTargeted = targeted.reduce((sum, entry) => sum + entry.generic, 0);
-        const reduceBest = (c: ParsedManaCost): ParsedManaCost =>
-          subtractGeneric(reduce(c), bestTargeted);
+        const reduceBest = (c: ParsedManaCost, x: number): ParsedManaCost =>
+          subtractGeneric(reduce(c, x), bestTargeted);
 
         // Most priority windows offer only "pass", and nearly all the work of building one went to
         // proving that each instant in hand cannot be paid for: gathering the preview's mana sources
@@ -1307,7 +1321,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         let ruledOutAt: number | null = null;
         const castSources = ((): ManaSource[] | null => {
           if (!spellHasConvoke(castCtx, player.id, castingDef) && castingDef.announcesX !== true) {
-            const floor = reduceBest(addManaCosts(costWithX(0), additionalManaCost));
+            const floor = reduceBest(addManaCosts(costWithX(0), additionalManaCost), 0);
             const capacity = fixedManaCapacity(castCtx, paymentPlayer);
             if (capacity !== null && totalPips(floor) - (floor.phyrexian?.length ?? 0) > capacity) {
               if (!VERIFY_MANA_CAPACITY) return null;
@@ -1353,7 +1367,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           for (let x = 0; ; x++) {
             if (
               !jointlyPayable(
-                reduce(addManaCosts(costWithX(x), additionalManaCost)),
+                reduce(addManaCosts(costWithX(x), additionalManaCost), x),
                 spellAdditionalCosts,
                 x,
                 0,
@@ -1373,7 +1387,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           for (let x = 0; ; x++) {
             if (
               !jointlyPayable(
-                reduceBest(addManaCosts(costWithX(x), additionalManaCost)),
+                reduceBest(addManaCosts(costWithX(x), additionalManaCost), x),
                 spellAdditionalCosts,
                 x,
                 0,
@@ -1397,7 +1411,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
 
         for (const x of xChoices) {
           const cost = costWithX(x);
-          if (!jointlyPayable(reduceBest(cost), [], x, 0, energyCost)) continue;
+          if (!jointlyPayable(reduceBest(cost, x), [], x, 0, energyCost)) continue;
 
           for (const selectedModes of selections) {
             const modeCosts = modeAdditionalCosts(castingDef, selectedModes);
@@ -1414,7 +1428,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   prospective = addManaCosts(prospective, optional.cost);
                 if (
                   !jointlyPayable(
-                    reduceBest(prospective),
+                    reduceBest(prospective, x),
                     [...spellAdditionalCosts, ...modeCosts],
                     x,
                     0,
@@ -1443,7 +1457,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 }
               }
               const additionalCosts = [...spellAdditionalCosts, ...modeCosts, ...optionalCosts];
-              const fullCost = reduce(addManaCosts(cost, manaPortionOf(additionalCosts)));
+              const fullCost = reduce(addManaCosts(cost, manaPortionOf(additionalCosts)), x);
               const taxesTargets = gatherRuleStatics(castCtx).some(
                 (entry) =>
                   entry.static.kind === 'targetLifeTax' && entry.controllerId !== player.id,

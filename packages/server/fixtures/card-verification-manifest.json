@@ -31347,6 +31347,283 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "469956a2-7cd4-4695-b8f4-c841526f160d": {
+      "name": "Bloodletter of Aclazotz",
+      "oracleSha256": "0f1d16c68f687791c8558c53503a2ff720f9437877b7eb20ec4bd170dd53daa8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": [
+            "cards/bloodletter-of-aclazotz.test.ts::bloodletter-doubles-combat-damage-loss"
+          ],
+          "viewerScenarioIds": ["bloodletter-doubles-combat-damage-loss"]
+        },
+        {
+          "oracleText": "If an opponent would lose life during your turn, they lose twice that much life instead. (Damage causes loss of life.)",
+          "implementation": [
+            "interpreter: rule static that doubles life opponents lose during your turn, damage included (CR 120.3a)"
+          ],
+          "engineTestIds": [
+            "cards/bloodletter-of-aclazotz.test.ts::bloodletter-doubles-combat-damage-loss",
+            "cards/bloodletter-of-aclazotz.test.ts::bloodletter-only-on-its-controllers-turn"
+          ],
+          "viewerScenarioIds": [
+            "bloodletter-doubles-combat-damage-loss",
+            "bloodletter-only-on-its-controllers-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "274b999f-f193-48fd-9a4a-0fdaf535e6c3": {
+      "name": "Bruvac the Grandiloquent",
+      "oracleSha256": "741956d6e82e0876d81cc328ac454e0804ece204f2c38695dd468b4dd58d142e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If an opponent would mill one or more cards, they mill twice that many cards instead. (To mill a card, a player puts the top card of their library into their graveyard.)",
+          "implementation": ["interpreter: rule static that doubles the cards an opponent mills"],
+          "engineTestIds": [
+            "cards/bruvac-the-grandiloquent.test.ts::bruvac-doubles-an-opponents-mill",
+            "cards/bruvac-the-grandiloquent.test.ts::bruvac-leaves-your-own-mill-alone"
+          ],
+          "viewerScenarioIds": [
+            "bruvac-doubles-an-opponents-mill",
+            "bruvac-leaves-your-own-mill-alone"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05f0feb6-6783-49fd-acf6-68b44aaff846": {
+      "name": "Feline Sovereign",
+      "oracleSha256": "04c7e14d0bee9da04790524274339eac61c5f1868bb069242c05d2314315eddd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other Cats you control get +1/+1 and have protection from Dogs.",
+          "implementation": [
+            "interpreter: +1/+1 and protection from the creature type Dog to other Cats you control (CR 702.16)"
+          ],
+          "engineTestIds": ["cards/feline-sovereign.test.ts::feline-sovereign-dogs-cannot-block"],
+          "viewerScenarioIds": ["feline-sovereign-dogs-cannot-block"]
+        },
+        {
+          "oracleText": "Whenever one or more Cats you control deal combat damage to a player, destroy up to one target artifact or enchantment that player controls.",
+          "implementation": [
+            "interpreter: one trigger for each player damaged, destroying up to one artifact or enchantment of theirs"
+          ],
+          "engineTestIds": ["cards/feline-sovereign.test.ts::feline-sovereign-dogs-cannot-block"],
+          "viewerScenarioIds": ["feline-sovereign-dogs-cannot-block"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5a10c3a5-6724-4e5a-ae4f-b27dde12735a": {
+      "name": "Brass Squire",
+      "oracleSha256": "668c7cbbc9e32ed6b60616a5785ddfaef0ea53775f59f7c02f9dc4908570f306",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Attach target Equipment you control to target creature you control.",
+          "implementation": [
+            "interpreter: attachTarget, moving the Equipment to the creature without an equip cost"
+          ],
+          "engineTestIds": ["cards/brass-squire.test.ts::brass-squire-attaches-equipment"],
+          "viewerScenarioIds": ["brass-squire-attaches-equipment"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "33e85a8a-86df-4cdc-a9cc-8cbabe92c3c0": {
+      "name": "Urza's Mine",
+      "oracleSha256": "53435e7464f190accaefe0e7509b496ea18e06cd026932734d874857a5e32a51",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead.",
+          "implementation": [
+            "interpreter: {C}, or {C}{C} instead while you control an Urza's Power-Plant and an Urza's Tower"
+          ],
+          "engineTestIds": [
+            "cards/urzas-mine.test.ts::urzas-mine-complete-set-makes-seven",
+            "cards/urzas-mine.test.ts::urzas-mine-alone-makes-one"
+          ],
+          "viewerScenarioIds": ["urzas-mine-complete-set-makes-seven", "urzas-mine-alone-makes-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8a83d284-75a0-4901-b7d9-c4b7586ee327": {
+      "name": "River of Tears",
+      "oracleSha256": "0b017d7ccb95f21663daf0139ebafe8d74a8f00eec0982225a42c65cd87e147d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {U}. If you played a land this turn, add {B} instead.",
+          "implementation": ["interpreter: {U}, or {B} instead if you played a land this turn"],
+          "engineTestIds": [
+            "cards/river-of-tears.test.ts::river-of-tears-black-after-a-land-drop",
+            "cards/river-of-tears.test.ts::river-of-tears-blue-before-a-land-drop"
+          ],
+          "viewerScenarioIds": [
+            "river-of-tears-black-after-a-land-drop",
+            "river-of-tears-blue-before-a-land-drop"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "79638767-fbc7-451a-b29f-d93f2ac6f102": {
+      "name": "Kher Keep",
+      "oracleSha256": "7bd0e41e4e893543a5217bec794dabb58fe3a85b65e396d84f2f16d9e0ae51bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/kher-keep.test.ts::kher-keep-makes-a-named-kobold"],
+          "viewerScenarioIds": ["kher-keep-makes-a-named-kobold"]
+        },
+        {
+          "oracleText": "{1}{R}, {T}: Create a 0/1 red Kobold creature token named Kobolds of Kher Keep.",
+          "implementation": ["interpreter: creates a 0/1 red Kobold token with the printed name"],
+          "engineTestIds": ["cards/kher-keep.test.ts::kher-keep-makes-a-named-kobold"],
+          "viewerScenarioIds": ["kher-keep-makes-a-named-kobold"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a0c47ab6-dfb4-46ee-a3f7-9e1521b4bb4b": {
+      "name": "Shalai, Voice of Plenty",
+      "oracleSha256": "da7f4d7035078e9e98ea435b71affdb09912823f8db1084722f192940795379a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": [
+            "cards/shalai-voice-of-plenty.test.ts::shalai-protects-others-and-grows-all"
+          ],
+          "viewerScenarioIds": ["shalai-protects-others-and-grows-all"]
+        },
+        {
+          "oracleText": "You, planeswalkers you control, and other creatures you control have hexproof.",
+          "implementation": [
+            "interpreter: hexproof for you, your planeswalkers and your other creatures"
+          ],
+          "engineTestIds": [
+            "cards/shalai-voice-of-plenty.test.ts::shalai-protects-others-and-grows-all"
+          ],
+          "viewerScenarioIds": ["shalai-protects-others-and-grows-all"]
+        },
+        {
+          "oracleText": "{4}{G}{G}: Put a +1/+1 counter on each creature you control.",
+          "implementation": ["interpreter: a +1/+1 counter on each creature you control"],
+          "engineTestIds": [
+            "cards/shalai-voice-of-plenty.test.ts::shalai-protects-others-and-grows-all"
+          ],
+          "viewerScenarioIds": ["shalai-protects-others-and-grows-all"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84910453-e5dc-4bff-8554-86a5f4ab2746": {
+      "name": "Harbinger of the Seas",
+      "oracleSha256": "c3314a216f946afd232c58c51efd553098eeaf062fab8d368a68cf60e4a3b258",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nonbasic lands are Islands.",
+          "implementation": [
+            "interpreter: sets the land type of every nonbasic land to Island (CR 305.7)"
+          ],
+          "engineTestIds": [
+            "cards/harbinger-of-the-seas.test.ts::harbinger-of-the-seas-turns-a-land-into-an-island"
+          ],
+          "viewerScenarioIds": ["harbinger-of-the-seas-turns-a-land-into-an-island"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "53d6113d-acdb-4754-9641-f7991a96c7b9": {
+      "name": "Yavimaya Hollow",
+      "oracleSha256": "09750ebbceae23ccaa7d2252aa59b27bd09cf56f3b443ee93be8406c6092ed96",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": [
+            "cards/yavimaya-hollow.test.ts::yavimaya-hollow-regenerates-a-creature"
+          ],
+          "viewerScenarioIds": ["yavimaya-hollow-regenerates-a-creature"]
+        },
+        {
+          "oracleText": "{G}, {T}: Regenerate target creature.",
+          "implementation": ["interpreter: a regeneration shield for target creature (CR 701.19)"],
+          "engineTestIds": [
+            "cards/yavimaya-hollow.test.ts::yavimaya-hollow-regenerates-a-creature"
+          ],
+          "viewerScenarioIds": ["yavimaya-hollow-regenerates-a-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f70e72e1-9abe-485b-9fea-e8b35352f5b3": {
+      "name": "Pendelhaven",
+      "oracleSha256": "b4c67c29721d3199f7a29602a72e31e7f5466b41be08d2221ad06edaf27792f1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {G}.",
+          "implementation": ["interpreter: {T}: Add {G}"],
+          "engineTestIds": ["cards/pendelhaven.test.ts::pendelhaven-pumps-a-one-one"],
+          "viewerScenarioIds": ["pendelhaven-pumps-a-one-one"]
+        },
+        {
+          "oracleText": "{T}: Target 1/1 creature gets +1/+2 until end of turn.",
+          "implementation": [
+            "interpreter: target with power 1 and toughness 1 gets +1/+2 until end of turn"
+          ],
+          "engineTestIds": ["cards/pendelhaven.test.ts::pendelhaven-pumps-a-one-one"],
+          "viewerScenarioIds": ["pendelhaven-pumps-a-one-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f4bdc551-c2eb-4a34-a3e3-b4a017c925af": {
+      "name": "Liquimetal Coating",
+      "oracleSha256": "7a8c3a4537ab5447c4f8559a82769e71bcdc0ee602b41c0883ce29b1fb786892",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Target permanent becomes an artifact in addition to its other types until end of turn.",
+          "implementation": ["interpreter: adds the artifact type until end of turn"],
+          "engineTestIds": [
+            "cards/liquimetal-coating.test.ts::liquimetal-coating-makes-an-artifact"
+          ],
+          "viewerScenarioIds": ["liquimetal-coating-makes-an-artifact"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84244aa6-11be-4940-b102-e029f955fc9a": {
+      "name": "Viridian Joiner",
+      "oracleSha256": "267081139cecd08ae3d95ecbe523ed296d7f5faadabf82707d80f4ac3854bf1d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add an amount of {G} equal to this creature's power.",
+          "implementation": ["interpreter: mana ability whose amount is the power of its source"],
+          "engineTestIds": ["cards/viridian-joiner.test.ts::viridian-joiner-taps-for-its-power"],
+          "viewerScenarioIds": ["viridian-joiner-taps-for-its-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

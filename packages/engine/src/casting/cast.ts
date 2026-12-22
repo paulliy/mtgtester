@@ -875,6 +875,7 @@ function* proposeCast(
     obj.cardId,
     printedSpellDef,
     obj.zone,
+    payload.x,
   );
   const applyRed = (c: ParsedManaCost): ParsedManaCost => {
     let base = c;

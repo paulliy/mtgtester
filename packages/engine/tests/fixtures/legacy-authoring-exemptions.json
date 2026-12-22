@@ -83,11 +83,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "fb73f68a80d0d9622cc2fa446090781b3b842ed99ce10095001bedab84c2d69f",
-      "description": "Chain Reaction"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "271c4fa185db23236adf05bc11a28cbf52ab6d5cc13b2e053c3ae194633d562f",
       "description": "Foe-Razer Regent"
     },

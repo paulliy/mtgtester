@@ -1788,6 +1788,7 @@ function protectedFromCounter(ctx: GameContext, entry: EngineStackObject): boole
     entry.controllerId,
     entry.sourceOracleId,
     spellDefinitionOf(ctx, entry),
+    entry.announcedX,
   );
 }
 

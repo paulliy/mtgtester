@@ -2190,6 +2190,8 @@ export function spellProtectedFromCounter(
   casterId: PlayerId,
   spellOracleId: OracleId,
   spellDefinition?: CardDefinition,
+  /** The X announced for it, part of its mana value (CR 202.3e). */
+  x?: number,
 ): boolean {
   const def = spellDefinition ?? getDefByOracleId(ctx, spellOracleId, spellOracleId);
   const candidate: SelectorCandidate = {
@@ -2201,6 +2203,7 @@ export function spellProtectedFromCounter(
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,
+    manaValue: spellManaValue(def, x),
     isToken: false,
     enteredThisTurn: false,
   };
