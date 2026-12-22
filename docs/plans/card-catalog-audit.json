@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 16,
+      "uniqueOracleIds": 15,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,20 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "aeec8e85-6571-4da6-8a48-f5d3985ca10b",
+      "name": "Sylvan Reclamation",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-batch51",
+      "note": "Registration deleted: the interpreter reads 'Exile up to two target artifacts and/or enchantments.' as a 0-to-2 count slot; its tests in packages/engine/tests/pr01-card-coverage.test.ts still pass."
+    },
+    {
+      "oracleId": "3180ee4f-66d7-4b73-bc10-9ee0c790ec18",
+      "name": "Flameblast Dragon",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr06.ts",
+      "restoredIn": "coverage-batch51",
+      "note": "Registration deleted: the interpreter reads 'you may pay {X}{R}. If you do, it deals X damage to any target.' as mayPayXThen; its tests in packages/engine/tests/pr06-card-coverage.test.ts still pass."
+    },
     {
       "oracleId": "eb287c04-97f5-4e47-beb1-66cc7d15e748",
       "name": "Atarka Monument",

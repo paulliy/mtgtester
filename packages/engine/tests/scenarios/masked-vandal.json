@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Masked Vandal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "masked-vandal-exiles",
+      "title": "Masked Vandal: exile a creature card to exile an artifact",
+      "clauses": [2],
+      "instructions": ["Cast Masked Vandal. Accept, and exile Scenario Bear from your graveyard."],
+      "expectedOutcome": "Scenario Bear and P2's Scenario Trinket are exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Masked Vandal"],
+          "battlefield": ["Forest", "Forest"],
+          "graveyard": ["Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Masked Vandal/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "masked-vandal-no-creature-card",
+      "title": "Masked Vandal: with no creature card in the graveyard, nothing is exiled",
+      "clauses": [2],
+      "instructions": ["Cast Masked Vandal with no creature card in your graveyard, and accept."],
+      "expectedOutcome": "P2 keeps Scenario Trinket.",
+      "seats": {
+        "P1": {
+          "hand": ["Masked Vandal"],
+          "battlefield": ["Forest", "Forest"],
+          "graveyard": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Masked Vandal/"
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -107,6 +107,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: fabricate still offers counters it cannot place, yielding no Servos."
     },
     {
+      "name": "Angel of the Ruins",
+      "oracleId": "14878a5f-7983-4133-a1a7-9d539531e092",
+      "patchSha256": "26255742e60e8c92072dba0184520d9759ffd10cddef3c39dcef2b7ec1c92916",
+      "batch": "chunk-001",
+      "reason": "The grammar reads 'up to two target artifacts and/or enchantments'."
+    },
+    {
       "name": "Angrath, Captain of Chaos",
       "oracleId": "de08f5d4-8868-4d0f-8c0e-d0d3a2105581",
       "patchSha256": "1d8c3a3a85971129d69a2667f977399c3636b1ca6202c2fcd93da30d18c94b5d",
@@ -203,6 +210,13 @@
       "patchSha256": "7ce2d98f1b4df4c29ce1ce79f9fd281d387eab245b5db5f72f35f91b1db289d0",
       "batch": "chunk-011",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Baral's Expertise",
+      "oracleId": "a1cdcb8c-1e12-4d39-aa4a-db678a80df9c",
+      "patchSha256": "a4b6b435959cc5afe9859fea20d8de571498a311514110123999910f4fbb53a0",
+      "batch": "chunk-004",
+      "reason": "The grammar reads 'return up to three target artifacts and/or creatures'."
     },
     {
       "name": "Barrier Breach",
@@ -954,6 +968,13 @@
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
     },
     {
+      "name": "Force of Vigor",
+      "oracleId": "5f627e45-deee-4a4f-8128-57b0d8ebc553",
+      "patchSha256": "703d7273e08370b5ff50c6a6821d18fbde0dc8d0503052fa69f26ada4757159e",
+      "batch": "chunk-001",
+      "reason": "The grammar reads 'up to two target artifacts and/or enchantments'."
+    },
+    {
       "name": "Forth Eorlingas!",
       "oracleId": "35807c14-4647-482f-9ba1-6d640fd5e8d8",
       "patchSha256": "74955335ecac13503a9621d48772df609cecbd394daa6ebefae8850b7f62bb03",
@@ -1379,6 +1400,13 @@
       "patchSha256": "89d8c8ff75a03d16b2fb1d4b3b7018d33011aae5898f59f4def2f53699529fb9",
       "batch": "chunk-003",
       "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
+    },
+    {
+      "name": "Jaya's Immolating Inferno",
+      "oracleId": "f5f0deb0-070a-45b6-9b81-0bc8143f3040",
+      "patchSha256": "44517a2334a8d8a543eb327a59011bfd0a930ff30be525d9745af9df36df8d4d",
+      "batch": "chunk-002",
+      "reason": "The grammar reads 'X damage to each of up to three targets'."
     },
     {
       "name": "Jirina, Dauntless General",
@@ -2578,18 +2606,18 @@
       "reason": "Owner review on PR #72, 2026-11-17: cast-target matching ignores countTargets, so a six-target Hex gives no trigger."
     },
     {
-      "name": "Stitch in Time",
-      "oracleId": "59b2a90e-542f-4fb0-b290-ac79dc2892a4",
-      "patchSha256": "11c07c3dca9d54ca9ddf87c97b48b27ab5b31999f96ec1ca65fc997fb9665a1a",
-      "batch": "chunk-006",
-      "reason": "The rules-text grammar reads this line now (batch 49)."
-    },
-    {
       "name": "Stirring Wildwood",
       "oracleId": "e900f211-dc8b-40f7-a217-1b1462b15c26",
       "patchSha256": "1ae102fa396d4d0810e02cb0993d8db3b6db6cdc952b0224790272758f3e1829",
       "batch": "chunk-009",
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
+    },
+    {
+      "name": "Stitch in Time",
+      "oracleId": "59b2a90e-542f-4fb0-b290-ac79dc2892a4",
+      "patchSha256": "11c07c3dca9d54ca9ddf87c97b48b27ab5b31999f96ec1ca65fc997fb9665a1a",
+      "batch": "chunk-006",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
     },
     {
       "name": "Strength Bobblehead",

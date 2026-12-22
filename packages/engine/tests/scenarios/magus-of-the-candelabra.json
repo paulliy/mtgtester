@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Magus of the Candelabra",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "magus-of-the-candelabra-untaps-x-lands",
+      "title": "Magus of the Candelabra: X = 2 untaps two lands",
+      "clauses": [1],
+      "instructions": [
+        "Activate Magus of the Candelabra with X = 2, targeting the tapped Forest and the tapped Swamp."
+      ],
+      "expectedOutcome": "Forest and Swamp are untapped. Mountain stays tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Magus of the Candelabra",
+            "Island",
+            "Island",
+            {
+              "card": "Forest",
+              "tapped": true
+            },
+            {
+              "card": "Swamp",
+              "tapped": true
+            },
+            {
+              "card": "Mountain",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Magus of the Candelabra: .*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Forest"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Forest",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Magus of the Candelabra",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

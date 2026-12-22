@@ -287,6 +287,37 @@ const SUPPORT_OF: Record<string, (toughness: number) => SupportCardSpec> = {
   [PLOT]: () => ({ name: PLOT, typeLine: 'Land' }),
 };
 
+/** A card a graveyard target with this filter accepts, or null for a filter it cannot read. */
+function graveyardCard(filter: unknown): SupportCardSpec | null {
+  const types = (selector: Record<string, unknown> | undefined): string[] | null => {
+    if (selector === undefined) return ['Creature'];
+    if (selector['kind'] === 'type') return [selector['value'] as string];
+    if (selector['kind'] === 'manaValueAtMost') return (selector['n'] as number) >= 1 ? [] : null;
+    if (selector['kind'] !== 'anyOf' && selector['kind'] !== 'allOf') return null;
+    const parts = (selector['of'] as Record<string, unknown>[]).map(types);
+    if (parts.some((part) => part === null)) return null;
+    const named = parts.flat() as string[];
+    // Two types at once ("artifact creature card") is a card this does not make.
+    return selector['kind'] === 'allOf' && parts.filter((part) => part!.length > 0).length > 1
+      ? null
+      : named;
+  };
+  const accepted = types(filter as Record<string, unknown> | undefined);
+  if (accepted === null) return null;
+  if (accepted.length === 0 || accepted.includes('Creature'))
+    return creatureSpec('Scaffold Keepsake', 1);
+  const type = accepted.find((name) =>
+    ['Artifact', 'Enchantment', 'Instant', 'Sorcery', 'Land'].includes(name),
+  );
+  if (type === undefined) return null;
+  return {
+    name: 'Scaffold Keepsake',
+    typeLine: type,
+    ...(type === 'Land' ? {} : { manaCost: '{1}' }),
+    ...(type === 'Instant' || type === 'Sorcery' ? { oracleText: 'You gain 1 life.' } : {}),
+  };
+}
+
 /** Places a support permanent for a slot (once) and returns its name. */
 function placeTarget(draft: Draft, slot: number, name: string, toughness = 2): string {
   const owner: Seat = name === ALLY ? 'P1' : 'P2';
@@ -687,6 +718,27 @@ function addEffect(
         draft.expect.push({ keywords: { card: name, has: [keyword], player: owner } });
         draft.outcome.push(`the target ${name} gains ${keywordText(keyword)}`);
       }
+      return null;
+    }
+    case 'graveyardToHand':
+    case 'graveyardToBattlefield': {
+      // One card of the kind the target asks for waits in P1's graveyard; the effect returns it.
+      const target = targetSlot(e['target']);
+      if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
+      if (Object.keys(e).some((key) => key !== 'op' && key !== 'target'))
+        return `a ${effect.op} effect with a rider`;
+      const spec = graveyardCard(target.spec.filter);
+      if (spec === null) return 'a graveyard card the generator does not make';
+      if (draft.support.has(spec.name)) return 'two returned graveyard cards';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P1.graveyard ??= []).push(spec.name);
+      draft.slotChoice.set(target.slot, spec.name);
+      const zone = effect.op === 'graveyardToHand' ? 'hand' : 'battlefield';
+      draft.expect.push(
+        { zone: { player: 'P1', zone, has: [spec.name] } },
+        { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
       return null;
     }
     case 'changeCharacteristics': {

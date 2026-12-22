@@ -1845,7 +1845,7 @@ describe('Flameblast Dragon', () => {
   const dragonHits = (ctx: GameContext) =>
     damageEvents(ctx).filter((event) => String(event.payload['source']).includes('Flameblast'));
 
-  it('flameblast-dragon-pinned-oracle-supported — the override reads flying and an attack trigger that targets any target and then offers the {X}{R} payment', () => {
+  it('flameblast-dragon-pinned-oracle-supported — the interpreter reads flying and an attack trigger that targets any target and then offers the {X}{R} payment', () => {
     expectModeled(card);
     expect(getOverride(card.oracleId)?.unsupportedReason).toBeUndefined();
     expect(getOverride(fixtureOracleId(card.name))?.unsupportedReason).toBeUndefined();
@@ -1858,7 +1858,10 @@ describe('Flameblast Dragon', () => {
     // The ability targets, so the target is chosen when the trigger goes on the stack (CR 603.3d).
     expect(trigger!.targets).toEqual([{ kind: 'anyTarget' }]);
     expect(trigger!.effects).toHaveLength(1);
-    expect(trigger!.effects[0]).toMatchObject({ op: 'mayPayXThenDealDamage', target: 0 });
+    expect(trigger!.effects[0]).toMatchObject({
+      op: 'mayPayXThen',
+      then: [{ op: 'dealDamage', target: 0, amount: { kind: 'xValue' } }],
+    });
   });
 
   it('flameblast-dragon-target-before-payment — the target is chosen when the trigger goes on the stack, before any payment prompt, and nothing is spent until it resolves', () => {

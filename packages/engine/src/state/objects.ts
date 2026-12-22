@@ -635,6 +635,15 @@ export interface EnteringCounterChoice {
   collect?: { counter: string; amount: number; replacements: CounterReplacement[] }[];
 }
 
+/** Whether two or more printed counter replacements are on the battlefield. */
+function counterOrderMayMatter(ctx: GameContext): boolean {
+  let printed = 0;
+  for (const perm of ctx.state.battlefield)
+    for (const rule of ctx.defs.get(perm.oracleId)?.ruleStatics ?? [])
+      if (rule.kind === 'counterPlacementReplacement') printed++;
+  return printed >= 2;
+}
+
 /**
  * The entering-counter totals `controllerId` chooses for `obj` as it would enter (CR 614.12,
  * 616.1): a probe build lists each counter kind whose replacements' order changes the total,
@@ -649,11 +658,7 @@ export function* chooseEnteringCounterTotals(
 ): GameGen<Record<string, number> | undefined> {
   // Only two or more counter replacements can disagree on order: skip the probe build unless the
   // battlefield prints that many (a cheap scan of definitions, no layer pass).
-  let printed = 0;
-  for (const perm of ctx.state.battlefield)
-    for (const rule of ctx.defs.get(perm.oracleId)?.ruleStatics ?? [])
-      if (rule.kind === 'counterPlacementReplacement') printed++;
-  if (printed < 2) return undefined;
+  if (!counterOrderMayMatter(ctx)) return undefined;
   const collect: NonNullable<EnteringCounterChoice['collect']> = [];
   const { nextObjectNum, nextTimestamp } = ctx.state;
   makePermanent(ctx, obj, controllerId, undefined, faceDown, entryCounters, { collect });
@@ -2273,53 +2278,12 @@ function clueFoodTreasurePlan(
   return kinds.map((kind) => ({ spec: kind, count: each, named: kind === named }));
 }
 
-/**
- * Put a token onto the battlefield (CR 111.1). Returns the new permanent.
- *
- * It goes through `makePermanent` and `queueTriggersForObject` exactly as a resolving permanent
- * spell does, so a token with an ETB trigger fires it and a token entering under an anthem is
- * pumped. It does NOT go through `moveObject`, because a token has no previous zone to leave.
- */
-function queueTokenCreatedEvent(ctx: GameContext, tokens: EnginePermanent[]): void {
-  if (tokens.length === 0) return;
-  queueTriggersForEvent(
-    ctx,
-    'tokenCreated',
-    tokens.map((permanent) => ({ permanent })),
-  );
-}
-
-export function createToken(
+/** The object a token enters as, and the definition id its permanent keeps. */
+function tokenObject(
   ctx: GameContext,
   spec: TokenSpec,
   controllerId: PlayerId,
-  applyTokenReplacements = true,
-  queueEvent = true,
-  queueEntersEvent = true,
-  entersTapped = false,
-  /** The CR 616.1 order its controller chose (`chooseTokenReplacementOrder`); else the default. */
-  order?: readonly string[],
-): EnginePermanent {
-  if (applyTokenReplacements) {
-    // The caller asked for `spec`: hand back one of those, not a token a replacement added.
-    const { created, named } = createPlannedTokens(
-      ctx,
-      planTokenCreation(ctx, spec, 1, controllerId, order),
-      controllerId,
-      entersTapped,
-    );
-    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
-    // enter simultaneously with the rest and every observer sees one event.
-    queueTokenCreatedEvent(ctx, created);
-    queueTriggersForEvent(
-      ctx,
-      'enters',
-      created.map((permanent) => ({ permanent })),
-    );
-    const first = named[0];
-    if (first === undefined) throw new Error('engine bug: token multiplier created no token');
-    return first;
-  }
+): { oracleId: string; stub: EngineObject } {
   const oracleId = registerTokenDef(ctx, spec);
   const copySpec = spec as CopyTokenSpec;
   const def = getDefByOracleId(ctx, oracleId, spec.name);
@@ -2354,8 +2318,70 @@ export function createToken(
     isCommander: false,
     zone: 'battlefield',
   };
+  return { oracleId, stub };
+}
+
+/**
+ * Put a token onto the battlefield (CR 111.1). Returns the new permanent.
+ *
+ * It goes through `makePermanent` and `queueTriggersForObject` exactly as a resolving permanent
+ * spell does, so a token with an ETB trigger fires it and a token entering under an anthem is
+ * pumped. It does NOT go through `moveObject`, because a token has no previous zone to leave.
+ */
+function queueTokenCreatedEvent(ctx: GameContext, tokens: EnginePermanent[]): void {
+  if (tokens.length === 0) return;
+  queueTriggersForEvent(
+    ctx,
+    'tokenCreated',
+    tokens.map((permanent) => ({ permanent })),
+  );
+}
+
+export function createToken(
+  ctx: GameContext,
+  spec: TokenSpec,
+  controllerId: PlayerId,
+  applyTokenReplacements = true,
+  queueEvent = true,
+  queueEntersEvent = true,
+  entersTapped = false,
+  /** The CR 616.1 order its controller chose (`chooseTokenReplacementOrder`); else the default. */
+  order?: readonly string[],
+  /** Entering-counter totals its controller chose (`chooseEnteringCounterTotals`). */
+  counterTotals?: Record<string, number>,
+): EnginePermanent {
+  if (applyTokenReplacements) {
+    // The caller asked for `spec`: hand back one of those, not a token a replacement added.
+    const { created, named } = createPlannedTokens(
+      ctx,
+      planTokenCreation(ctx, spec, 1, controllerId, order),
+      controllerId,
+      entersTapped,
+    );
+    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
+    // enter simultaneously with the rest and every observer sees one event.
+    queueTokenCreatedEvent(ctx, created);
+    queueTriggersForEvent(
+      ctx,
+      'enters',
+      created.map((permanent) => ({ permanent })),
+    );
+    const first = named[0];
+    if (first === undefined) throw new Error('engine bug: token multiplier created no token');
+    return first;
+  }
+  const copySpec = spec as CopyTokenSpec;
+  const { oracleId, stub } = tokenObject(ctx, spec, controllerId);
   noteTokenDepth(ctx, stub.cardId);
-  const perm = makePermanent(ctx, stub, controllerId, entersTapped ? true : undefined);
+  const perm = makePermanent(
+    ctx,
+    stub,
+    controllerId,
+    entersTapped ? true : undefined,
+    undefined,
+    undefined,
+    counterTotals === undefined ? undefined : { totals: counterTotals },
+  );
   perm.oracleId = oracleId;
   perm.transformed = copySpec.startsTransformed === true;
   if (copySpec.imageFace !== undefined) perm.copyImageFace = copySpec.imageFace;
@@ -2647,6 +2673,8 @@ function createPlannedTokens(
   groups: readonly TokenGroup[],
   controllerId: PlayerId,
   entersTapped: boolean,
+  /** Each token's chosen entering-counter totals, in creation order. */
+  counterTotals: readonly (Record<string, number> | undefined)[] = [],
 ): { created: EnginePermanent[]; named: EnginePermanent[]; effects: EnginePermanent[] } {
   const created: EnginePermanent[] = [];
   const named: EnginePermanent[] = [];
@@ -2656,7 +2684,17 @@ function createPlannedTokens(
   try {
     for (const group of groups)
       for (let i = 0; i < group.count; i++) {
-        const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
+        const token = createToken(
+          ctx,
+          group.spec,
+          controllerId,
+          false,
+          false,
+          false,
+          entersTapped,
+          undefined,
+          counterTotals[created.length],
+        );
         ctx.enteringTogether = new Set([...(ctx.enteringTogether ?? []), token.cardId]);
         created.push(token);
         if (group.named) named.push(token);
@@ -2934,6 +2972,25 @@ export function* createTokensForPlayers(
   );
 }
 
+/** `chooseEnteringCounterTotals` for every token of a planned creation event, in order. */
+function* choosePlannedCounterTotals(
+  ctx: GameContext,
+  groups: readonly TokenGroup[],
+  controllerId: PlayerId,
+): GameGen<(Record<string, number> | undefined)[]> {
+  const totals: (Record<string, number> | undefined)[] = [];
+  if (!counterOrderMayMatter(ctx)) return totals;
+  for (const { spec, count } of groups)
+    for (let i = 0; i < count; i++) {
+      // A probe object only: the real token takes its ids when it is created.
+      const { nextObjectNum } = ctx.state;
+      const { stub } = tokenObject(ctx, spec, controllerId);
+      ctx.state.nextObjectNum = nextObjectNum;
+      totals.push(yield* chooseEnteringCounterTotals(ctx, stub, controllerId));
+    }
+  return totals;
+}
+
 /**
  * One creation event in which each creator makes their own tokens, which may differ ("For each
  * creature destroyed this way, its controller creates …", "for each token you control, create a
@@ -2964,12 +3021,16 @@ export function* createTokenGroups(
       planTokenCreationIn(ctx, groupsOf(tokens), id, orders.get(id)),
     ),
   }));
+  // Each token's controller orders its entering-counter replacements before any token enters.
+  const totals: (Record<string, number> | undefined)[][] = [];
+  for (const { id, groups } of plans)
+    totals.push(yield* choosePlannedCounterTotals(ctx, groups, id));
   const created: EnginePermanent[] = [];
   // Every creator's tokens enter together (CR 614.12), as within `createPlannedTokens`.
   const outer = ctx.enteringTogether;
   try {
-    for (const plan of plans) {
-      const made = createPlannedTokens(ctx, plan.groups, plan.id, false).created;
+    for (const [index, plan] of plans.entries()) {
+      const made = createPlannedTokens(ctx, plan.groups, plan.id, false, totals[index]).created;
       created.push(...made);
       ctx.enteringTogether = new Set([
         ...(ctx.enteringTogether ?? []),

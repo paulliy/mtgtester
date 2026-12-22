@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Pest Infestation",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Artifact",
+      "manaCost": "{2}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pest-infestation-twice-x",
+      "title": "Pest Infestation: X = 2 may destroy one artifact and still makes four Pests",
+      "clauses": [1],
+      "instructions": ["Cast Pest Infestation with X = 2, targeting only Scenario Trinket."],
+      "expectedOutcome": "Scenario Trinket is destroyed, Scenario Charm stays, and P1 has four Pest tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Pest Infestation"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket", "Scenario Charm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pest Infestation.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Trinket"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Pest", "Pest", "Pest", "Pest"]
+          }
+        }
+      ]
+    }
+  ]
+}

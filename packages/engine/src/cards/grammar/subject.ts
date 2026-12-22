@@ -76,7 +76,7 @@ export type CountSlotAllocator = (
   controller?: TargetSpec['controller'],
   filter?: Selector,
   /** "For each opponent, … up to one target … that player controls": a `perPlayer` slot. */
-  extra?: Pick<TargetSpec, 'perPlayer'>,
+  extra?: Pick<TargetSpec, 'perPlayer' | 'xTargets'>,
 ) => number;
 
 /**
@@ -1255,10 +1255,14 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
   const filters: Selector[] = [];
   // A trailing "with power N or greater/less" or "with <keyword>".
   const power = rest.match(/^(.+) with power (\d+) or (greater|less)$/);
+  const toughness = rest.match(/^(.+) with toughness (\d+) or less$/);
   if (power !== null) {
     const n = Number(power[2]);
     filters.push(power[3] === 'greater' ? powerAtLeast(n) : { kind: 'powerAtMost', n });
     rest = power[1] as string;
+  } else if (toughness !== null) {
+    filters.push({ kind: 'toughnessAtMost', n: Number(toughness[2]) });
+    rest = toughness[1] as string;
   } else {
     const keyword = rest.match(/^(.+) with ([a-z ]+)$/);
     if (keyword !== null && KEYWORD_SET.has(keyword[2] as string)) {
