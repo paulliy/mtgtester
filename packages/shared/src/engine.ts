@@ -229,6 +229,7 @@ export interface CombatViolation {
     | 'blockAlone'
     | 'minBlockers'
     | 'maxBlockers'
+    | 'blockRequirement'
     | 'attackWithAll';
   message: string;
 }

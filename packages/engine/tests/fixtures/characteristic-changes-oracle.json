@@ -1,0 +1,1658 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "f4c302714569870bb3be9292b722576dac98c528e398cb9f727d822785ad5bd7",
+      "card": {
+        "oracleId": "98295bdc-db58-4e1f-ad4c-63092aea207e",
+        "scryfallId": "7afa0ee5-a0b8-472e-9991-09402ddb5de3",
+        "name": "Allosaurus Shepherd",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Shaman"
+        ],
+        "oracleText": "This spell can't be countered.\nGreen spells you control can't be countered.\n{4}{G}{G}: Until end of turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in addition to its other creature types.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d5a028e748888a5e7a37a5814a384e31937ba9292b1b93c5744f139bf0d9ecf3",
+      "card": {
+        "oracleId": "a4280cea-386b-450d-a7e9-29c7aa58ce5a",
+        "scryfallId": "2d8aeca5-622a-45be-8168-07e7c00e3092",
+        "name": "Amphibian Downpour",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies. Copies become tokens.)\nEnchant creature\nEnchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Storm",
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c6a92be301d0ed95c5c68985a94d65fdcaa5ffe79a74ca68bf717930aeb24a7f",
+      "card": {
+        "oracleId": "7266b491-54e6-4393-a448-d5ae99d965c6",
+        "scryfallId": "a8755662-b329-4c5b-8bf7-c9e1702e5979",
+        "name": "Azorius Keyrune",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {W} or {U}.\n{W}{U}: This artifact becomes a 2/2 white and blue Bird artifact creature with flying until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05cc12d1def834be88bca513fc425f4d6a8ece675b2c008ceaf92e2bc7fbffb8",
+      "card": {
+        "oracleId": "d9ed7252-11d1-432b-9101-ac08cd28826d",
+        "scryfallId": "153ca57e-30f0-4ad7-ae9d-c55cbf0fd4c9",
+        "name": "Beorn's Hospitality",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control.\n{5}{G}{G}: This enchantment becomes a Bear creature in addition to its other types and gains \"This creature's power and toughness are each equal to the number of lands you control.\" (This effect doesn't end.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4efff4851414f1b62e87406d9606d302b585b72457973bf0b9451b17596ce364",
+      "card": {
+        "oracleId": "2dbe8aaa-2e34-4552-8da7-cf8ecbbaa7b6",
+        "scryfallId": "9894bed2-c5dc-4569-9ed9-1d40df906f58",
+        "name": "Biomass Mutation",
+        "manaCost": "{X}{G/U}{G/U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control have base power and toughness X/X until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e6489d58f3f92cc03cc6c091a2b869ff4ac10d0f3572758974d35a2c004ceb6",
+      "card": {
+        "oracleId": "acd382ee-94fb-4a29-b14e-c2a3c6dde7e0",
+        "scryfallId": "0f87aadf-7638-4691-b5a5-86f928e98462",
+        "name": "Captivating Vampire",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "Other Vampire creatures you control get +1/+1.\nTap five untapped Vampires you control: Gain control of target creature. It becomes a Vampire in addition to its other types.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb2bdb09c9ec928208685cfbcee3a7cb87ad37ad13e5182bb88aa8628896d06e",
+      "card": {
+        "oracleId": "c8de2e1b-f2fa-4b6a-a3c5-9811c7f5f051",
+        "scryfallId": "582b6e5d-0bab-471d-af4d-19438c5fd524",
+        "name": "Curious Colossus",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Giant Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Giant",
+          "Warrior"
+        ],
+        "oracleText": "When this creature enters, each creature target opponent controls loses all abilities, becomes a Coward in addition to its other types, and has base power and toughness 1/1.",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d2edb095445544634d22bc1dcfd247aa2112d31f3ff22db6745d2aa530e7b1a3",
+      "card": {
+        "oracleId": "126a5d0b-e7d6-458e-87af-47d845678014",
+        "scryfallId": "19bf6b74-b236-42eb-8c88-d715cece6357",
+        "name": "Cyberdrive Awakener",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Construct",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Construct"
+        ],
+        "oracleText": "Flying\nOther artifact creatures you control have flying.\nWhen this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of turn.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c9148023c8d81e4cb4c5e2a2e88a6885a2b8ca9ff28439166028a0dc78438e6a",
+      "card": {
+        "oracleId": "7dd189f8-a23f-4b43-b0ef-fb174a9664ba",
+        "scryfallId": "2cc3804b-3304-4add-81b4-0482bfed8074",
+        "name": "Destiny Spinner",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment Creature — Human",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human"
+        ],
+        "oracleText": "Creature and enchantment spells you control can't be countered.\n{3}{G}: Target land you control becomes an X/X Elemental creature with trample and haste until end of turn, where X is the number of enchantments you control. It's still a land.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c5e62150698fd0234aaf3bfc013dfe58825797e1d8d0154491b30f1052f39038",
+      "card": {
+        "oracleId": "67391f99-739a-490a-ba16-7fa1d758ec34",
+        "scryfallId": "2c58ce5e-b038-4376-a5f4-9849baa255b9",
+        "name": "Drana, Kalastria Bloodchief",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Vampire Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Shaman"
+        ],
+        "oracleText": "Flying\n{X}{B}{B}: Target creature gets -0/-X until end of turn and Drana gets +X/+0 until end of turn.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "29e9ea57ba3ad8914f53d71a5e563f0f0644ead7e905a60a329914a5dac88cd5",
+      "card": {
+        "oracleId": "a9789ce4-69cf-435c-b99a-78a21609830c",
+        "scryfallId": "6e54bace-7484-484e-987e-8d3a9a430ab9",
+        "name": "Dread Statuary",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}: This land becomes a 4/2 Golem artifact creature until end of turn. It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "146a2a65dbecf4d403a1f55d0e601e708872a8261affb04460df12af97070755",
+      "card": {
+        "oracleId": "4e552be1-0702-4e18-822f-98611f8a8e70",
+        "scryfallId": "a8f3d2cb-d073-4df8-8769-49612628a377",
+        "name": "Enter the Avatar State",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant — Lesson",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Until end of turn, target creature you control becomes an Avatar in addition to its other types and gains flying, first strike, lifelink, and hexproof. (A creature with hexproof can't be the target of spells or abilities your opponents control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "04f3e72ba0333cf01c0d8ad4a0a502ffccdd123ecc28ef5948ca53fde9b7c071",
+      "card": {
+        "oracleId": "c288f184-0beb-4cc9-9b0a-5f3c4b9e70d7",
+        "scryfallId": "186862e7-91ba-47e9-bc38-e8e20772d40c",
+        "name": "Eye of Nidhogg",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Enchantment — Aura",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded. (It attacks each combat if able and attacks a player other than you if able.)\nWhen Eye of Nidhogg is put into a graveyard from the battlefield, return it to its owner's hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Goad",
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3b4788f7970a651756e410ed74445a3ea72f06d30eb5b04b863873a48278ccaa",
+      "card": {
+        "oracleId": "d9c4a3ca-b966-4fd0-b189-ffbcbfb412b1",
+        "scryfallId": "baea4cd3-cc62-4138-ac2e-5c96c70bbcce",
+        "name": "Flatline",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures your opponents control have base power and toughness 0/1 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4f8b2316f692430e9fce6c41fc13fa7570508e1b137c4cff86e9aff8b8855373",
+      "card": {
+        "oracleId": "829d2e11-192f-4093-99f8-e13767b321a2",
+        "scryfallId": "393ef742-6968-4266-ae07-a4564b7f6ede",
+        "name": "Guardian Idol",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "This artifact enters tapped.\n{T}: Add {C}.\n{2}: This artifact becomes a 2/2 Golem artifact creature until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05c11c6957494a179b220550bd43562043fb75cc4847353ba32773aef2bd1e99",
+      "card": {
+        "oracleId": "41459587-7509-404e-bd7d-fb8831dee789",
+        "scryfallId": "d71031c2-7379-4d83-b6d6-61f3104593c4",
+        "name": "Hostile Desert",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Desert",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Desert"
+        ],
+        "oracleText": "{T}: Add {C}.\n{2}, Exile a land card from your graveyard: This land becomes a 3/4 Elemental creature until end of turn. It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b46c5157523e5eb73224578ff75aa4447ebdf4ef734ef13d258697c9dfc5fbf2",
+      "card": {
+        "oracleId": "ed7bdb3e-5c51-4547-9266-76a791e0b2b0",
+        "scryfallId": "55ad6a45-a840-45ba-89ad-066e20e983f3",
+        "name": "Humility",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "All creatures lose all abilities and have base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f62bd1359d5dac544337a6cf88ede7134a9c854508ae47b9625c2282804822c5",
+      "card": {
+        "oracleId": "675281ff-b81f-4e5e-9f85-9f8cd202b50b",
+        "scryfallId": "ec50c1c3-885e-47d3-ada7-cc0edbf09df1",
+        "name": "Inkmoth Nexus",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e11c67614f30cac8068616d4d2de500cfbf81c4837582f96d4a6a40b0e00554f",
+      "card": {
+        "oracleId": "f8640899-2458-40f2-98a3-35c402ee9a7a",
+        "scryfallId": "188f9016-275f-4060-8b11-9cdeef3759bd",
+        "name": "Jolrael, Mwonvuli Recluse",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Druid"
+        ],
+        "oracleText": "Whenever you draw your second card each turn, create a 2/2 green Cat creature token.\n{4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is the number of cards in your hand.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e02c8b765a309bdb804ae1c0158004769730fe35f9c4abc9e87f8fdb5048f306",
+      "card": {
+        "oracleId": "a9be16d1-5e53-4b85-8921-c6fe9473f923",
+        "scryfallId": "b5287705-cf89-49cb-b1f2-bff7a9119c98",
+        "name": "Kasmina's Transmutation",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature loses all abilities and has base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fa2e21872b337d264f91bb321a7265703a1f3f21ecf2be1184bdf878b445c658",
+      "card": {
+        "oracleId": "a492a323-df8a-40fd-bff0-50091baa7700",
+        "scryfallId": "44d60a41-3f5e-4559-b18c-22c0fe15235e",
+        "name": "Kenrith's Transformation",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "da3a078093863c9570a016169a65e991151273caf86111c0c44669dde1102cb6",
+      "card": {
+        "oracleId": "340de307-982a-4b26-9dc0-99113dc766cd",
+        "scryfallId": "409fcd0c-8449-4623-8bf0-cd7ca0937a4a",
+        "name": "Lavaclaw Reaches",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {B} or {R}.\n{1}{B}{R}: Until end of turn, this land becomes a 2/2 black and red Elemental creature with \"{X}: This creature gets +X/+0 until end of turn.\" It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f73d5329aa813a960edc14e28c681a4b8328f44c8a82071132209a39a65cca83",
+      "card": {
+        "oracleId": "63625b26-3a19-4c3c-b18a-91247bb2a40c",
+        "scryfallId": "23464d53-fa76-40e2-84c3-b6d6cc729be4",
+        "name": "Lignify",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Kindred Enchantment — Treefolk Aura",
+        "supertypes": [],
+        "types": [
+          "Kindred",
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Treefolk",
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature is a Treefolk with base power and toughness 0/4 and loses all abilities.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f7d081b701dca319a22d5662c8f9d06883ddd13ac9bb65cc544d3b077941f55f",
+      "card": {
+        "oracleId": "5f8941d8-f8f7-4ec3-86c3-88af8829080b",
+        "scryfallId": "57e90938-9225-4c15-b4fb-aad2cced2e6a",
+        "name": "Loki's Scepter",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "When Loki's Scepter enters, gain control of target creature until end of turn. Untap that creature. Until end of turn, it becomes a Villain in addition to its other types and gains haste.\n{T}: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c0660823885f307fca783d05839b8cb4efe97955403ea72d71863bb3c15d0c7e",
+      "card": {
+        "oracleId": "3a3fd911-b71c-49eb-aadb-cfa80b9e3a3a",
+        "scryfallId": "762a0e40-af3c-4ef9-a9fc-0414a1758385",
+        "name": "Mass Diminish",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Until your next turn, creatures target player controls have base power and toughness 1/1.\nFlashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flashback"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c6a8717b94a5f03567dc67e730d37f78bf84707026c2da18f5ccf46e6eb98543",
+      "card": {
+        "oracleId": "f712aed5-d6e0-45d3-ae20-518b765ce9da",
+        "scryfallId": "359b2f2b-7b58-47b6-b00c-8616f981e3a3",
+        "name": "Merfolk Trickster",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "Flash\nWhen this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "addd8d49f16a139a2a67b2315597436fa0c0c6ec77b73db3234f867759bebcf0",
+      "card": {
+        "oracleId": "17e905ca-c0bd-473d-95a7-e180ba5fea43",
+        "scryfallId": "f2a3107d-bb96-45c6-97ac-b6c6b84cbad4",
+        "name": "Mirror Entity",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "Changeling (This card is every creature type.)\n{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Changeling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "46cdd250d218f4e699ba48b8abf637dc3161bcac5c57956b9e2ee34129f3820f",
+      "card": {
+        "oracleId": "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b",
+        "scryfallId": "064a2fe8-0867-420f-b35c-71c3231a73ed",
+        "name": "Mutavault",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d431afc90c792032f5696b6c2d1b13a9ea4ac4ee66536766bfbab7bd56ea7669",
+      "card": {
+        "oracleId": "09a1ab1b-d9f0-4a2a-a448-3190f85006e4",
+        "scryfallId": "4847f8e8-9979-427e-999a-26711e542f82",
+        "name": "Natural Affinity",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "All lands become 2/2 creatures until end of turn. They're still lands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f2b8251b4bb1dc503a070b86590e1a198c6b10e20aec613403714d1e06235103",
+      "card": {
+        "oracleId": "31d4d8ce-36ba-4297-8c7a-34a83ba25255",
+        "scryfallId": "bbaaa98a-ec40-4ff1-8762-a719cf1c475d",
+        "name": "Nissa, Vital Force",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Planeswalker — Nissa",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Nissa"
+        ],
+        "oracleText": "+1: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.\n−3: Return target permanent card from your graveyard to your hand.\n−6: You get an emblem with \"Whenever a land you control enters, you may draw a card.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": "5",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "553a1bc707f0bf56a13198ea7a25096572bb26c8f42bf67fb842fe851d82f66d",
+      "card": {
+        "oracleId": "b49efbe8-e15b-4dc7-82de-970cbce92b79",
+        "scryfallId": "076c0ac1-722e-49ef-b815-ace210069972",
+        "name": "Noggle the Mind",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nEnchant creature\nEnchanted creature loses all abilities and is a colorless Noggle with base power and toughness 1/1. (It loses all colors and all other creature types.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b0e7ecb0ba123cae069ed54289611d282c88a0fbc5e916895ad3ebeb8829ccfd",
+      "card": {
+        "oracleId": "3d04aa8c-7bff-42c6-bed3-0b18d2cb1529",
+        "scryfallId": "86e576f2-8f9f-4bbf-85c4-b99ecb665412",
+        "name": "Nogi, Draco-Zealot",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Kobold Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kobold",
+          "Shaman"
+        ],
+        "oracleText": "Dragon spells you cast cost {1} less to cast.\nWhenever Nogi attacks, if you control three or more Dragons, until end of turn, Nogi becomes a Dragon with base power and toughness 5/5 and gains flying.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96206cef6ac6d3ba0b1abe8f93dee236a98211427c3097fb3d6a355cff24cdae",
+      "card": {
+        "oracleId": "590a4c09-2d19-40db-8d0d-7765f3b63e38",
+        "scryfallId": "12a5a212-395c-427e-81b8-893745274068",
+        "name": "Omnibian",
+        "manaCost": "{1}{G}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Creature — Frog",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Frog"
+        ],
+        "oracleText": "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d8f62c2c896241bc5d5bd5f56f0372e0bdbacf78886513ef24ae1074ce36ad5b",
+      "card": {
+        "oracleId": "f89f7c7d-6eb3-4335-b9df-0ccaa9c50558",
+        "scryfallId": "e66a27a1-f15d-46d6-8247-f098603957f1",
+        "name": "Peacewalker Colossus",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "{1}{W}: Another target Vehicle you control becomes an artifact creature until end of turn.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "36e3775496e6457975bc6992efdd69632e95db93fcc49d93ccb8cb1eff70f5e8",
+      "card": {
+        "oracleId": "5bc66b2d-a93c-449d-a090-b61e1613aa15",
+        "scryfallId": "f5f935cb-4ec2-4131-878b-f8e557d848b9",
+        "name": "Polymorphist's Jest",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7e6144c971490e4e6070318c5904694172812789c817d21d3b616c94f28cc782",
+      "card": {
+        "oracleId": "8d38194e-b607-4ff4-9c19-0e8636d463bf",
+        "scryfallId": "3964c3a5-3ce7-4b73-89ec-ed1b9799aef8",
+        "name": "Raging Ravine",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {R} or {G}.\n{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "67b0d91fb699de9773e7b3232a0ec94457693a07c243917df2e1c70e495f624e",
+      "card": {
+        "oracleId": "1682cf24-17a3-49ad-8b6f-9b7f13ebf53c",
+        "scryfallId": "11c93414-935e-462b-ad89-27ca21d01bf9",
+        "name": "Raised by Giants",
+        "manaCost": "{5}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have base power and toughness 10/10 and are Giants in addition to their other types.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c265f18bdb5bf6948124131ec9a923fad132007ec036528e529f6474cd268a3",
+      "card": {
+        "oracleId": "0ca4e80e-c19c-4b74-b531-c5a4dc5a8ba9",
+        "scryfallId": "30ecfd44-8dd4-4ae3-9076-14799f8a9a14",
+        "name": "Restless Spire",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {U} or {R}.\n{U}{R}: Until end of turn, this land becomes a 2/1 blue and red Elemental creature with \"During your turn, this creature has first strike.\" It's still a land.\nWhenever this land attacks, scry 1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "43ab0c83dc43eb5b3444cc2c8af6762d9a1e5f01d7bf0d9261ad6d295d021d11",
+      "card": {
+        "oracleId": "81b67745-0b1f-4433-963d-9b9653fb4d95",
+        "scryfallId": "19ad36d6-8bf4-490c-9980-b98a470af892",
+        "name": "Ride the Shoopuf",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control.\n{5}{G}{G}: This enchantment becomes a 7/7 Beast creature in addition to its other types.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "62f78922b6d2395295108ce5f494e5d9b40789fe79d3b5e7870889cff1e9adef",
+      "card": {
+        "oracleId": "2fd025ef-14f5-4621-831d-dd12b7c604dd",
+        "scryfallId": "3f2d9bae-2753-486c-be79-2438208ac353",
+        "name": "Scale Up",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, target creature you control becomes a green Wurm with base power and toughness 6/4.\nOverload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Overload"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "78634de3b4911ef91a10fc2dd99750a4e0881ab3bf904a8e5021e2ac9d88d54c",
+      "card": {
+        "oracleId": "3c0f99b8-0222-4fac-932a-eb5d77826564",
+        "scryfallId": "642553a7-6d0f-483d-a873-3a703786db42",
+        "name": "Soulstone Sanctuary",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}: This land becomes a 3/3 creature with vigilance and all creature types. It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c41f4489fab0b3b6f2486546ffc71e76e9d20b9e87dc73c842e0769f81d4877b",
+      "card": {
+        "oracleId": "163f1fce-70c8-44e3-a679-f97d52cd1e9a",
+        "scryfallId": "72dbab11-96ed-43db-8b59-ceca47c8cd22",
+        "name": "Spider-Man No More",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature is a Citizen with base power and toughness 1/1. It has defender and loses all other abilities. (It also loses all other creature types.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e2f699bf8f9da937c16e325671f377fc411042310775c380e5abc0a4f7ab140b",
+      "card": {
+        "oracleId": "bbe3726b-e14d-48d1-8bbf-40d48f1ef8c7",
+        "scryfallId": "bbae1eb8-697d-43e1-b03e-f4246a9f225e",
+        "name": "Start Your Engines",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Vehicles you control become artifact creatures until end of turn. Creatures you control get +2/+0 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f9591aa286554c3bb7efa06c920339167130b90670a06f16ca977c149f4640b6",
+      "card": {
+        "oracleId": "dce202c7-fe8e-462a-858e-7a5a69bd5b6b",
+        "scryfallId": "73514b51-6c19-4b3c-9cf9-2cf5028d7708",
+        "name": "Sudden Spoiling",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nUntil end of turn, creatures target player controls lose all abilities and have base power and toughness 0/2.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Split second"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8915786e522f97aef646e4ec45f3b4a62ba1016ea10d9ef7e326edcc34820762",
+      "card": {
+        "oracleId": "a34a70b8-02e5-4e8c-a9e7-b21c5a11dddf",
+        "scryfallId": "ffe08b0f-bb53-40b9-8057-10b60070459b",
+        "name": "Svogthos, the Restless Tomb",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20fee2c81824db33dc90069d6f233c2434f194d1ddb0660795e30175fe59de51",
+      "card": {
+        "oracleId": "66b46257-b64c-4672-bf47-12bf0bcd6f8f",
+        "scryfallId": "93ac4d3d-064e-459d-b3a4-6c0872a2da8c",
+        "name": "Sylvan Awakening",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Until your next turn, all lands you control become 2/2 Elemental creatures with reach, indestructible, and haste. They're still lands.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Indestructible"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1d87925a42289fdca271c90d15dcddb40d96196b959427ce8f01d069c98d079f",
+      "card": {
+        "oracleId": "1d7d9404-cad6-4c1a-bd47-7a31ebb2791c",
+        "scryfallId": "7582d7c0-6cb6-47d1-8026-3d661b5a809f",
+        "name": "Tangletrove Kelp",
+        "manaCost": "{5}{U}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Clue Plant",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Clue",
+          "Plant"
+        ],
+        "oracleText": "Ward {2}\nAt the beginning of each combat, other Clues you control become 6/6 Plant creatures in addition to their other types until end of turn.\n{2}, Sacrifice this creature: Draw a card.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed0c456b8d185950f5f51e00f9ec10ad4f12e4c02878c9da3398c06f9e0ab76e",
+      "card": {
+        "oracleId": "5bca05c1-1c0a-45f4-aa20-69f68b99cd7e",
+        "scryfallId": "812af562-853a-48a3-b428-ad891c54be5c",
+        "name": "Trickster's Elk",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment Creature — Elk",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Elk"
+        ],
+        "oracleText": "Bestow {1}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nEnchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Bestow"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f719d126b4f5743bc7c5b381897195070be7d5990e6431ba0168c727056bcd3f",
+      "card": {
+        "oracleId": "74c4c1e2-c50d-4c8f-889a-0d5674dc6d67",
+        "scryfallId": "5c2410cc-4094-48c4-a219-b4fc385b3746",
+        "name": "Turn to Frog",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "445ba474dd91b686eb1df18f4fae26a9ca6668df6ce265c0e50c1ab6b04c56cd",
+      "card": {
+        "oracleId": "17c3a888-84d2-4c21-8fa3-d2d825dd7601",
+        "scryfallId": "51b14afb-5603-49af-b545-1277341775ae",
+        "name": "Vedalken Humiliator",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Vedalken Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vedalken",
+          "Wizard"
+        ],
+        "oracleText": "Metalcraft — Whenever this creature attacks, if you control three or more artifacts, creatures your opponents control lose all abilities and have base power and toughness 1/1 until end of turn.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Metalcraft"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

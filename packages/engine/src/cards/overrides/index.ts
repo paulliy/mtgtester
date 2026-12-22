@@ -48,6 +48,7 @@
  *    started canonicalizing; removed rather than kept as a no-op.)
  */
 
+import { STILL_A_LAND_RE } from '../grammar/words';
 import type { OracleId } from '@mtg/shared';
 import type { CardDefinition } from '../definition';
 import { registerURDRAGONOverrides } from './urdragon';
@@ -500,6 +501,7 @@ function normalizeLine(line: string): string {
         /\. You may choose new targets for the copy\b/g,
         ', choosing new targets for the copy',
       )
+      .replace(STILL_A_LAND_RE, " that's still a land$1")
   );
 }
 

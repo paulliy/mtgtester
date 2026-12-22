@@ -8710,7 +8710,7 @@ test('Dragon Tempest: the entering Dragon deals the damage', async ({ page }) =>
   await confirm(page);
 
   // Both Tempest triggers fire as the Dragon enters: put the haste trigger on the stack first.
-  const haste = page.getByRole('button', { name: /Flying ETB haste/ });
+  const haste = page.getByRole('button', { name: /it gains haste until end of turn/ });
   await passUntil(page, haste);
   await haste.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible({ timeout: 15_000 });

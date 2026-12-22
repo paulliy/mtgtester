@@ -118,7 +118,7 @@ const TRIAL_02_AUDITED = [
 
 /** Campaign chunks 001 and 002: patches the pilot chunks' full audits read and found correct. */
 const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
-  ...['champion-s-helm', 'kenrith-s-transformation'].map((slug) => ({
+  ...['champion-s-helm'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
   })),

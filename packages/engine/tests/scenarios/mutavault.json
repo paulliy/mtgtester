@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "card": "Mutavault",
+  "supportCards": [
+    {
+      "name": "Scenario Elder",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Other Elves you control get +1/+1."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mutavault-becomes-every-creature-type",
+      "title": "Mutavault: it attacks as a 2/2 of every creature type",
+      "clauses": [2],
+      "instructions": [
+        "Activate Mutavault with Scenario Elder (other Elves get +1/+1) on the battlefield.",
+        "Attack P2 with Mutavault."
+      ],
+      "expectedOutcome": "Mutavault is an Elf too, so it attacks as a 3/3 and P2 takes 3.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mutavault", "Island", "Scenario Elder"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Mutavault: /"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "Mutavault",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutavault-played-this-turn-cannot-attack",
+      "title": "Mutavault: a land played this turn has summoning sickness",
+      "clauses": [2],
+      "instructions": ["Play Mutavault, then activate it."],
+      "expectedOutcome": "It becomes a 2/2, but it came under P1's control this turn, so it cannot attack.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island"],
+          "hand": ["Mutavault"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Mutavault/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Mutavault: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "stats": {
+            "card": "Mutavault",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutavault-taps-for-mana",
+      "title": "Mutavault: it taps for one colorless mana",
+      "clauses": [1],
+      "instructions": ["Play Mutavault, then cast Scenario Relic with it."],
+      "expectedOutcome": "Mutavault pays for Scenario Relic.",
+      "seats": {
+        "P1": {
+          "hand": ["Mutavault", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Mutavault/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mutavault",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

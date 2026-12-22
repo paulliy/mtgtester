@@ -127,6 +127,23 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
       ],
     };
   }
+  // "Until end of turn, target creature you control becomes a green Wurm with base power and
+  // toughness 6/4" overloaded changes each of them (Scale Up).
+  if (
+    effect.op === 'changeCharacteristics' &&
+    effect.target === 0 &&
+    effect.selector === undefined &&
+    target.kind === 'creature' &&
+    target.controller === 'you' &&
+    target.filter === undefined
+  ) {
+    const { target: _target, ...rest } = effect;
+    return {
+      ...ability,
+      targets: [],
+      effects: [{ ...rest, selector: allOf(ofType('Creature'), YOURS) }],
+    };
+  }
   // "Tap target creature you don't control" overloaded taps each of them (Blustersquall).
   if (
     effect.op === 'tapTarget' &&

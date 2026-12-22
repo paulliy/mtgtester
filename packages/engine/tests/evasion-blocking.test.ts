@@ -458,6 +458,24 @@ describe('block restrictions in combat', () => {
     expect(run.applied.sort()).toEqual(['One Bear', 'Three Bear', 'Two Bear']);
   });
 
+  it('menace — with a lure nobody can block, a required blocker still brings a second creature', () => {
+    const ctx = pod('menace-beside-lure');
+    const lured = spawn(
+      ctx,
+      'P1',
+      body('Luring Drake', {
+        text: 'Flying\nAll creatures able to block this creature do so.',
+      }),
+    );
+    const brute = spawn(ctx, 'P1', body('Brute', { text: 'Menace' }));
+    const required = spawn(ctx, 'P2', body('Required Bear'));
+    required.mustBlockThisTurn = true;
+    spawn(ctx, 'P2', body('Other Bear'));
+    // The only legal declaration obeying the requirement has both bears on the Brute (CR 509.1c).
+    const run = combat(ctx, [lured, brute], {});
+    expect(run.applied.sort()).toEqual(['Other Bear', 'Required Bear']);
+  });
+
   it('more than one — one blocker is accepted', () => {
     const ctx = pod('sunder-one');
     const shaman = spawn(ctx, 'P1', pinned('Sunder Shaman'));

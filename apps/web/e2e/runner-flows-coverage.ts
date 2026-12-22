@@ -208,6 +208,20 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
   }
 
+  /** Activate the {X} ability of the P1 permanent `name` for `x`. */
+  async function activateWithX(page: Page, name: string, x: number): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
+  const powerToughness = (page: Page, seat: string, name: string, pt: string): Locator =>
+    permanent(page, seat, name).locator('.pt').filter({ hasText: pt });
+
   /** Pay a cost or answer a choice with the P1 permanent `name`, on the board. */
   async function chooseOnBoard(page: Page, name: string): Promise<void> {
     const chosen = permanent(page, 'P1', name).first();
@@ -4925,6 +4939,83 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'lure-only-creatures-able-to-block': async (page) => {
       await attack(page, [['Scenario Flyer', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'mutavault-becomes-every-creature-type': async (page) => {
+      await activateNamed(page, 'Mutavault', /becomes a 2\/2/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mutavault', '3/3'));
+      await attack(page, [['Mutavault', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'mutavault-played-this-turn-cannot-attack': async (page) => {
+      await playLand(page, 'Mutavault');
+      await activateNamed(page, 'Mutavault', /becomes a 2\/2/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mutavault', '2/2'));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'mutavault-taps-for-mana': async (page) => {
+      await playLand(page, 'Mutavault');
+      await castOnly(page, 'Scenario Relic');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Relic'));
+      await expect(tapBadge(page, 'P1', 'Mutavault')).toHaveCount(1);
+    },
+    'svogthos-grows-with-the-graveyard': async (page) => {
+      await activateNamed(page, 'Svogthos, the Restless Tomb', /becomes a/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Svogthos, the Restless Tomb', '1/1'));
+      await castOnly(page, 'Scenario Rite');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Svogthos, the Restless Tomb', '3/3'));
+    },
+    'svogthos-counts-only-your-graveyard': async (page) => {
+      await activateNamed(page, 'Svogthos, the Restless Tomb', /becomes a/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Svogthos, the Restless Tomb', '1/1'));
+      await castOnly(page, 'Scenario Relic');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Relic'));
+      await expect(tapBadge(page, 'P1', 'Svogthos, the Restless Tomb')).toHaveCount(1);
+    },
+    'kenriths-transformation-elk': async (page) => {
+      const dragon = permanent(page, 'P2', 'Scenario Dragon');
+      await expect(dragon.locator('.keywords[title*="flying" i]')).toHaveCount(1);
+      await castTargeting(page, "Kenrith's Transformation", ['P2', 'Scenario Dragon']);
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Dragon', '3/3'));
+      await expect(dragon.locator('.keywords[title*="flying" i]')).toHaveCount(0);
+      await passStackUntil(page, hand(page, 'Scenario Disenchant'));
+    },
+    'kenriths-transformation-ends-with-the-aura': async (page) => {
+      const dragon = permanent(page, 'P2', 'Scenario Dragon');
+      await expect(dragon.locator('.pt')).toHaveText(/3\/3/);
+      await castTargeting(page, 'Scenario Disenchant', ['P1', "Kenrith's Transformation"]);
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Dragon', '5/5'));
+      await expect(dragon.locator('.keywords[title*="flying" i]')).toHaveCount(1);
+    },
+    'mirror-entity-changes-your-creatures': async (page) => {
+      await castOnly(page, 'Mirror Entity');
+      await passStackUntil(page, permanent(page, 'P1', 'Mirror Entity'));
+      await activateWithX(page, 'Mirror Entity', 3);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mirror Entity', '4/4'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '4/4')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Elder', '3/3')).toHaveCount(1);
+    },
+    'mirror-entity-misses-later-creatures': async (page) => {
+      await activateWithX(page, 'Mirror Entity', 4);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mirror Entity', '4/4'));
+      await castOnly(page, 'Scenario Bird');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bird', '1/1'));
+      await expect(powerToughness(page, 'P2', 'Scenario Bear', '2/2')).toHaveCount(1);
+    },
+    'mass-diminish-lasts-through-their-turn': async (page) => {
+      await castAtSeat(page, 'Mass Diminish', 'P2');
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Ogre', '1/1'));
+      await passUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'mass-diminish-only-that-player-until-your-turn': async (page) => {
+      const thumb = graveyardThumb(page, 'Mass Diminish');
+      await passUntil(page, thumb.and(actionable(page)));
+      await thumb.click();
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Ogre', '1/1'));
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Exile', 'Mass Diminish')).toHaveCount(1);
     },
   };
 }

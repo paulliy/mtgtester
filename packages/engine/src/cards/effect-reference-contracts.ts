@@ -470,6 +470,10 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   playExiledCardFree: {},
   fightUpToOneChosen: { a: permanent, bSlot: many(permanent) },
   becomeCreatureUntilEot: { target: permanent },
+  changeCharacteristics: {
+    target: optionalRef(permanent),
+    controlledBy: optionalRef(player),
+  },
   discardHand: {},
   eachPlayerDiscardHandThenDraw: {},
   shuffleChosenGraveyardCardsIntoLibrary: {

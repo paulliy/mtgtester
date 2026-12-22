@@ -285,7 +285,7 @@ function pr10Card(name: string): OracleCard {
 }
 
 describe('Atarka Monument', () => {
-  it('is modeled by PR10, whose animation makes it red and green', () => {
+  it('is read by the interpreter, whose animation makes it red and green', () => {
     const def = interpretCard(pr10Card('Atarka Monument'));
     expect(def.modeled, def.unmodeledReasons.join('\n')).toBe(true);
   });

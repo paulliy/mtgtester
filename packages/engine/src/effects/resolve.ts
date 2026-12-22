@@ -83,6 +83,7 @@ import { ALL_COLORS } from '@mtg/shared';
 import { abilityModeSelections } from '../actions/ability-modes';
 import type {
   AttackRequirementSpec,
+  CharacteristicChange,
   ManaRider,
   StackAbilitySnapshot,
   TokenSpec,
@@ -10958,6 +10959,57 @@ function* executeAbilityEffects(
         emit(ctx, 'becomeCreature', { source: source.name, target: perm.name });
         break;
       }
+      case 'changeCharacteristics': {
+        const affected =
+          effect.selector !== undefined
+            ? affectedBy(ctx, source, effect.selector).filter(
+                (perm) =>
+                  effect.controlledBy === undefined ||
+                  perm.controllerId === ref(effect.controlledBy),
+              )
+            : [ref(effect.target ?? 'source')].flatMap((id) => {
+                const perm = id === null ? undefined : findPermanent(ctx, id);
+                return perm === undefined ? [] : [perm];
+              });
+        if (affected.length === 0) {
+          noop(ctx, 'changeCharacteristics', 'nothingQualifies');
+          break;
+        }
+        const fixed = (amount: number | Value): Value => ({
+          kind: 'const',
+          n: typeof amount === 'number' ? amount : amountOf(amount),
+        });
+        const changes = effect.changes.map((change): CharacteristicChange => {
+          const op = change.op;
+          return change.live === true || op.layer !== 7
+            ? change
+            : { op: { ...op, power: fixed(op.power), toughness: fixed(op.toughness) } };
+        });
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: describeMassEffect(affected, 'changed characteristics'),
+          targetCardIds: affected.map((perm) => perm.cardId),
+          targetObjectIds: affected.map((perm) => perm.id),
+          kind: 'changeCharacteristics',
+          changes,
+          ...(effect.duration === 'permanent' ? { duration: 'permanent' as const } : {}),
+          ...(effect.duration === 'untilYourNextTurn'
+            ? {
+                duration: 'untilNextTurn' as const,
+                expires: {
+                  kind: 'untilNextTurn' as const,
+                  playerId: controller.id,
+                  setTurn: ctx.state.turnNumber,
+                },
+              }
+            : {}),
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        for (const perm of affected)
+          emit(ctx, 'changeCharacteristics', { source: source.name, target: perm.name });
+        break;
+      }
       case 'crewVehicle':
       case 'becomeArtifactCreature': {
         const t = ref('source');
@@ -13870,10 +13922,10 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.spellsProhibitedPlayers;
-  const expiring = ctx.state.effects.filter((effect) => effect.duration !== 'permanent');
+  const expiring = ctx.state.effects.filter((effect) => effect.duration === undefined);
   if (expiring.length > 0) {
     debug(ctx, 'effect', `ending ${expiring.length} until-end-of-turn effect(s)`);
-    ctx.state.effects = ctx.state.effects.filter((effect) => effect.duration === 'permanent');
+    ctx.state.effects = ctx.state.effects.filter((effect) => effect.duration !== undefined);
   }
   // Until-end-of-turn control changes end here too — for every permanent, phased-out ones
   // included: they still expire on schedule (CR 514.2).

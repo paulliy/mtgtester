@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "card": "Svogthos, the Restless Tomb",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Mill two cards."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "svogthos-grows-with-the-graveyard",
+      "title": "Svogthos, the Restless Tomb: its size keeps counting",
+      "clauses": [2],
+      "instructions": [
+        "Activate Svogthos with one creature card in the graveyard.",
+        "Then mill two creature cards."
+      ],
+      "expectedOutcome": "Svogthos was 1/1 and is now 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Svogthos, the Restless Tomb",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Forest",
+            "Forest",
+            "Island"
+          ],
+          "hand": ["Scenario Rite"],
+          "graveyard": ["Scenario Bear"],
+          "libraryTop": ["Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Svogthos, the Restless Tomb: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rite/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Svogthos, the Restless Tomb",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "svogthos-counts-only-your-graveyard",
+      "title": "Svogthos, the Restless Tomb: only its controller's creature cards count",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Svogthos with the other lands; P2 has three creature cards in the graveyard and P1 has one.",
+        "Tap Svogthos to cast Scenario Relic."
+      ],
+      "expectedOutcome": "P2's graveyard doesn't count, so Svogthos is 1/1.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Svogthos, the Restless Tomb",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Forest",
+            "Forest"
+          ],
+          "hand": ["Scenario Relic"],
+          "graveyard": ["Scenario Bear", "Island"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Svogthos, the Restless Tomb: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Svogthos, the Restless Tomb",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "tapped": {
+            "card": "Svogthos, the Restless Tomb",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
