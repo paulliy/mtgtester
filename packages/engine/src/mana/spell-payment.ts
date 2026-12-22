@@ -265,7 +265,7 @@ export function planSpellPayment(
                 // carry `convoke`), read from the replayed board: a card a mana ability put into
                 // the graveyard during the payment may be delved (CR 601.2g-h).
                 ...(request.spellDefinition !== undefined &&
-                spellHasConvoke(request.spellDefinition)
+                spellHasConvoke(context, payer.id, request.spellDefinition)
                   ? convokeSourcesFor(
                       context,
                       payer.id,

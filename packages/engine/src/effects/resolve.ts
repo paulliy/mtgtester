@@ -13740,7 +13740,7 @@ export function* payManaCost(
       ? (purpose.spellDefinition ?? getDefByOracleId(ctx, purpose.oracleId, purpose.oracleId))
       : undefined;
   const convoke =
-    castDef !== undefined && spellHasConvoke(castDef)
+    castDef !== undefined && spellHasConvoke(ctx, player.id, castDef)
       ? convokeSourcesFor(ctx, player.id, castDef)
       : [];
   const sources = withoutReserved(

@@ -1575,6 +1575,10 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
 interface BlockCandidate {
   blocker: EnginePermanent;
   blockable: EnginePermanent[];
+  /** It must block something: "blocks this turn if able", or it can block a lure (CR 509.1c). */
+  mustBlock: boolean;
+  /** Lures it could block with fewer such requirements, for when no `blockable` one can work out. */
+  lesserLures?: EnginePermanent[];
 }
 
 /** The blockers one defending player could declare right now (evasion/protection, CR 509.1b),
@@ -1585,11 +1589,50 @@ function blockCandidatesFor(
   defenderId: PlayerId,
   incoming: readonly EnginePermanent[],
 ): BlockCandidate[] {
-  return withReadScope(ctx, () =>
-    creaturesOf(ctx, defenderId)
+  return withReadScope(ctx, () => {
+    const able = creaturesOf(ctx, defenderId)
       .map((blocker) => ({ blocker, blockable: incoming.filter((a) => canBlock(ctx, blocker, a)) }))
-      .filter(({ blocker, blockable }) => !blocker.tapped && blockable.length > 0),
-  );
+      .filter(({ blocker, blockable }) => !blocker.tapped && blockable.length > 0);
+    /** How many "all creatures able to block it do so" requirements each lure imposes. */
+    const lures = new Map<EnginePermanent, number>();
+    for (const attacker of incoming) {
+      const requirements = lureRequirements(ctx, attacker);
+      if (requirements === 0) continue;
+      // Too few creatures to block it together (menace): none of them is able to.
+      const needed = Math.max(
+        hasKeyword(ctx, attacker, 'menace') ? 2 : 1,
+        minBlockersOf(ctx, attacker),
+      );
+      if (able.filter(({ blockable }) => blockable.includes(attacker)).length >= needed)
+        lures.set(attacker, requirements);
+    }
+    return able.map(({ blocker, blockable }) => {
+      // A creature blocks one attacker, so it obeys the most of these requirements by blocking a
+      // lure with the most of them (CR 509.1c): two Lures on one attacker outweigh one on another.
+      const lured = blockable.filter((attacker) => lures.has(attacker));
+      if (lured.length === 0)
+        return { blocker, blockable, mustBlock: blocker.mustBlockThisTurn === true };
+      const most = Math.max(...lured.map((attacker) => lures.get(attacker) ?? 0));
+      return {
+        blocker,
+        blockable: lured.filter((attacker) => lures.get(attacker) === most),
+        mustBlock: true,
+        lesserLures: lured.filter((attacker) => lures.get(attacker) !== most),
+      };
+    });
+  });
+}
+
+/**
+ * How many "all creatures able to block enchanted creature do so" effects (Lure, Taunting Elf)
+ * apply to an attacker: each is a requirement of its own (CR 509.1c).
+ */
+function lureRequirements(ctx: GameContext, attacker: EnginePermanent): number {
+  return gatherRuleStatics(ctx).filter(
+    (entry) =>
+      entry.static.kind === 'mustBeBlockedByAll' &&
+      matchesSelector(ctx, attacker, entry.static.filter, ruleStaticView(ctx, entry)),
+  ).length;
 }
 
 /** Build the per-creature legal-attacker set for every blocking candidate — the blocker-side
@@ -1600,7 +1643,7 @@ function buildBlockSubjects(
   ctx: GameContext,
   candidates: readonly BlockCandidate[],
 ): BlockDeclarationSubject[] {
-  return candidates.map(({ blocker, blockable }) => {
+  return candidates.map(({ blocker, blockable, mustBlock }) => {
     const pt = effectivePT(ctx, blocker);
     return {
       subjectId: blocker.id,
@@ -1611,7 +1654,7 @@ function buildBlockSubjects(
         const apt = effectivePT(ctx, a);
         return { attackerId: a.id, name: a.name, power: apt.power, toughness: apt.toughness };
       }),
-      mustBlock: blocker.mustBlockThisTurn === true,
+      mustBlock,
     };
   });
 }
@@ -1784,8 +1827,8 @@ function fillRequiredBlockGroup(
       .filter((v) => v.kind === 'menace' || v.kind === 'minBlockers')
       .map((v) => v.subjectId),
   );
-  for (const { blocker } of candidates) {
-    if (!shortIds.has(blocker.id) || blocker.mustBlockThisTurn !== true) continue;
+  for (const { blocker, mustBlock } of candidates) {
+    if (!shortIds.has(blocker.id) || !mustBlock) continue;
     const attackerId = repaired.get(blocker.id);
     if (attackerId == null || filled.has(attackerId)) continue;
     const attacker = findPermanent(ctx, attackerId);
@@ -1812,8 +1855,8 @@ function fillRequiredBlockGroup(
 /**
  * Engine-owned repair (ADR 0023 item 17, blocker-side) — the `repairAttackDeclaration` pattern
  * applied to menace: repeatedly pick the lowest-power violating blocker (ties broken by id) and
- * fix just it. If it's `mustBlock`, first try redirecting it to a different legal attacker that
- * isn't itself under-blocked (never manufacturing a second menace violation); otherwise, or if no
+ * fix just it. If it's `mustBlock`, first try redirecting it to a different legal attacker whose
+ * group is big enough once it joins (never manufacturing a second menace violation); otherwise, or if no
  * such attacker exists, stand it down. A too-small group holding a `mustBlock` creature is first
  * grown to its minimum when enough idle creatures can join it. Bounded by the candidate count so
  * it always terminates.
@@ -1851,14 +1894,24 @@ function repairBlockDeclaration(
         candidates.filter((c) => repaired.get(c.blocker.id) === attacker.id).length < most
       );
     };
+    // One more blocker on `attacker` leaves a group big enough for menace and "can't be blocked
+    // except by N or more creatures": it may join a group that is already big enough, or finish one.
+    const joinable = (attacker: EnginePermanent): boolean => {
+      const size = candidates.filter((c) => repaired.get(c.blocker.id) === attacker.id).length + 1;
+      return (
+        size >= (hasKeyword(ctx, attacker, 'menace') ? 2 : 1) &&
+        size >= minBlockersOf(ctx, attacker) &&
+        hasRoom(attacker)
+      );
+    };
     // A lone blocker that can't block alone stands down; no other attacker fixes that.
     const alone = violations.some(
       (v) => v.subjectId === pick.blocker.id && v.kind === 'blockAlone',
     );
     // A required blocker that can't block alone keeps its block when another of its controller's
     // idle creatures can block too (CR 506.5 counts every blocker that player declares): beside
-    // it on the same attacker, or else on any attacker that one creature may block by itself.
-    if (alone && pick.blocker.mustBlockThisTurn === true && currentAttackerId != null) {
+    // it on the same attacker, or else on any attacker whose group it leaves legal.
+    if (alone && pick.mustBlock && currentAttackerId != null) {
       const idle = candidates.filter(
         (c) => c.blocker.id !== pick.blocker.id && (repaired.get(c.blocker.id) ?? null) === null,
       );
@@ -1872,9 +1925,7 @@ function repairBlockDeclaration(
           ? idle
               .map((c) => ({
                 c,
-                attacker: c.blockable.find(
-                  (a) => !hasKeyword(ctx, a, 'menace') && minBlockersOf(ctx, a) === 0 && hasRoom(a),
-                ),
+                attacker: c.blockable.find((a) => joinable(a)),
               }))
               .find((entry) => entry.attacker !== undefined)
           : undefined;
@@ -1891,11 +1942,11 @@ function repairBlockDeclaration(
     const overMax = violations.some(
       (v) => v.subjectId === pick.blocker.id && v.kind === 'maxBlockers',
     );
-    if (overMax && pick.blocker.mustBlockThisTurn === true && currentAttackerId != null) {
+    if (overMax && pick.mustBlock && currentAttackerId != null) {
       const optional = candidates.find(
         (c) =>
           c.blocker.id !== pick.blocker.id &&
-          c.blocker.mustBlockThisTurn !== true &&
+          !c.mustBlock &&
           repaired.get(c.blocker.id) === currentAttackerId,
       );
       if (optional !== undefined) {
@@ -1905,13 +1956,9 @@ function repairBlockDeclaration(
       }
     }
     const alternative =
-      pick.blocker.mustBlockThisTurn === true && !alone
-        ? pick.blockable.find(
-            (a) =>
-              a.id !== currentAttackerId &&
-              !hasKeyword(ctx, a, 'menace') &&
-              minBlockersOf(ctx, a) === 0 &&
-              hasRoom(a),
+      pick.mustBlock && !alone
+        ? [...pick.blockable, ...(pick.lesserLures ?? [])].find(
+            (a) => a.id !== currentAttackerId && joinable(a),
           )
         : undefined;
     repaired.set(pick.blocker.id, alternative?.id ?? null);
@@ -2093,6 +2140,21 @@ function resolveDamageDivision(
 }
 
 /**
+ * How much combat damage `perm` assigns: its power, or its toughness while something says so
+ * ("Each creature assigns combat damage equal to its toughness rather than its power", CR 510.1a).
+ */
+function combatDamageAmount(ctx: GameContext, perm: EnginePermanent): number {
+  const { power, toughness } = effectivePT(ctx, perm);
+  const byToughness = gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'assignsDamageByToughness' &&
+      (entry.static.toughnessGreater !== true || toughness > power) &&
+      matchesSelector(ctx, perm, entry.static.filter, ruleStaticView(ctx, entry)),
+  );
+  return byToughness ? toughness : power;
+}
+
+/**
  * Where the attacking player divides an attacker's combat damage among its 2+ live blockers (and,
  * with trample, the defending player) — CR 510.1c-d's actual freedom, an arbitrary split chosen
  * all at once, not the pre-2018 "damage assignment order" mechanic (obsolete — see the ADR's
@@ -2114,7 +2176,7 @@ function* assignDamageDivisions(
   const divisions = new Map<ObjectId, ReadonlyMap<ObjectId, number>>();
   for (const attacker of attackers(ctx)) {
     if (!dealsInStep(ctx, attacker, step)) continue;
-    const power = effectivePT(ctx, attacker).power;
+    const power = combatDamageAmount(ctx, attacker);
     if (power <= 0) continue;
     const liveBlockers = liveBlockersOf(ctx, attacker);
     const trample = hasKeyword(ctx, attacker, 'trample');
@@ -2255,7 +2317,7 @@ function* dealCombatDamage(
 
   for (const attacker of attackers(ctx)) {
     if (!dealsInStep(ctx, attacker, step)) continue;
-    const power = effectivePT(ctx, attacker).power;
+    const power = combatDamageAmount(ctx, attacker);
     if (power <= 0) continue;
     const deathtouch = hasKeyword(ctx, attacker, 'deathtouch');
     const trample = hasKeyword(ctx, attacker, 'trample');
@@ -2338,7 +2400,7 @@ function* dealCombatDamage(
 
   for (const blocker of blockersInCombat(ctx)) {
     if (!dealsInStep(ctx, blocker, step)) continue;
-    const power = effectivePT(ctx, blocker).power;
+    const power = combatDamageAmount(ctx, blocker);
     if (power <= 0) continue;
     const target = blocker.blocking === null ? undefined : findPermanent(ctx, blocker.blocking);
     if (target === undefined) continue; // its attacker already left combat/battlefield

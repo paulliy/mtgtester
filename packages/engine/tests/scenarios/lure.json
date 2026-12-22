@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "card": "Lure",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Flyer",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Plant",
+      "manaCost": "{G}",
+      "power": "0",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lure-every-able-creature-blocks",
+      "title": "Lure: every creature able to block does so",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Lure on Scenario Wall.",
+        "Attack P2 with Scenario Wall and Scenario Ogre."
+      ],
+      "expectedOutcome": "Both of P2's creatures must block Scenario Wall, so Scenario Ogre is unblocked and P2 takes 3.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Scenario Wall", "Scenario Ogre"],
+          "hand": ["Lure"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lure/",
+          "targets": ["P1:Scenario Wall"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "lure-only-creatures-able-to-block",
+      "title": "Lure: a creature unable to block is not forced",
+      "clauses": [2],
+      "instructions": ["Attack P2 with an enchanted Scenario Flyer; P2 has only Scenario Bear."],
+      "expectedOutcome": "Scenario Bear cannot block a creature with flying, so P2 takes 2.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Flyer",
+            {
+              "card": "Lure",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Flyer"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

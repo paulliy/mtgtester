@@ -35,6 +35,8 @@ export type RuleStatic =
    * untaps them at another time still does.
    */
   | { kind: 'doesntUntapMatching'; filter: Selector }
+  /** "All creatures able to block enchanted creature do so" (Lure, CR 509.1c). */
+  | { kind: 'mustBeBlockedByAll'; filter: Selector }
   | { kind: 'cantBeSacrificed' }
   /** "~ can't be the target of abilities your opponents control" (Shanna, CR 115.1). */
   | { kind: 'cantBeTargetedByOpponentAbilities' }
@@ -172,6 +174,11 @@ export type RuleStatic =
        * Dominion): an activation reduction for graveyard-zone abilities only.
        */
       graveyardAbilities?: true;
+      /**
+       * "Cycling abilities you activate cost {2} less" (Fluctuator): an activation reduction for
+       * cycling and typecycling abilities only (CR 702.29), which are activated from the hand.
+       */
+      cyclingOnly?: true;
       /** "This effect can't reduce the mana in that ability's activation cost to less than N". */
       minimumMana?: number;
       /** "As long as you control your commander" — the reduction applies only while true. */
@@ -445,6 +452,27 @@ export type RuleStatic =
   | { kind: 'targetLifeTax'; amount: number }
   | { kind: 'convoke' }
   | { kind: 'improvise' }
+  /**
+   * "Artifact spells you cast have convoke" (Chief Engineer), "nonartifact spells you cast have
+   * improvise" (Inspiring Statuary): the controller's matching spells may be paid for that way.
+   */
+  | { kind: 'spellsHavePaymentAid'; aid: 'convoke' | 'improvise'; filter?: Selector }
+  /**
+   * "Sliver spells you cast have cascade" (The First Sliver): each matching spell its controller
+   * casts triggers cascade as it becomes cast (CR 702.85a), once per such static (CR 702.85c).
+   */
+  | {
+      kind: 'spellsHaveCascade';
+      filter?: Selector;
+      /** Only spells cast from this zone ("from your hand", "from exile"). */
+      castFrom?: 'hand' | 'exile';
+      /** "Commander spells you cast" (Flamekin Herald): the card is a commander (CR 903.3). */
+      commanderOnly?: true;
+      /** "The first spell you cast [from exile] each turn" (Maelstrom Nexus). */
+      firstEachTurn?: true;
+      /** "Cascade, cascade" (Zhulodok): how many times the spell has it. */
+      times?: number;
+    }
   /** Delve (CR 702.66a): graveyard cards may be exiled to pay this spell's generic mana. */
   | { kind: 'delve' }
   /**
@@ -453,6 +481,13 @@ export type RuleStatic =
    */
   | { kind: 'kicker'; cost?: ParsedManaCost }
   | { kind: 'noMaximumHandSize' }
+  /** "Each opponent's maximum hand size is reduced by one" (Gnat Miser, CR 402.2). */
+  | { kind: 'maximumHandSizeReduced'; who: 'opponents'; by: number }
+  /**
+   * "Each creature assigns combat damage equal to its toughness rather than its power" (Doran,
+   * CR 510.1a). `toughnessGreater` is "with toughness greater than its power" (Ancient Lumberknot).
+   */
+  | { kind: 'assignsDamageByToughness'; filter: Selector; toughnessGreater?: true }
   /**
    * "You can't lose the game" / "your opponents can't win the game" (Platinum Angel) and their
    * mirror (Abyssal Persecutor), read by `playerCantLose` and `playerCantWin` (CR 104.3a).

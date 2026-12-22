@@ -931,6 +931,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'chief-engineer.json',
+    file: scenarioFile(
+      'chief-engineer.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/chief-engineer.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'choked-estuary.json',
     file: scenarioFile(
       'choked-estuary.json',
@@ -1474,6 +1484,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'doom-blade.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/doom-blade.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'doran-the-siege-tower.json',
+    file: scenarioFile(
+      'doran-the-siege-tower.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/doran-the-siege-tower.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2084,6 +2107,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/glimpse-the-unthinkable.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'gnat-miser.json',
+    file: scenarioFile(
+      'gnat-miser.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gnat-miser.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2919,11 +2952,34 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'lure.json',
+    file: scenarioFile(
+      'lure.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/lure.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'm-o-d-o-k.json',
     file: scenarioFile(
       'm-o-d-o-k.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/m-o-d-o-k.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'maelstrom-nexus.json',
+    file: scenarioFile(
+      'maelstrom-nexus.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/maelstrom-nexus.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -5287,6 +5343,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/trailblazers-boots.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'training-grounds.json',
+    file: scenarioFile(
+      'training-grounds.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/training-grounds.json',
           import.meta.url,
         ),
         'utf8',

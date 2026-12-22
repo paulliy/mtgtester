@@ -244,6 +244,7 @@ const RULES_IN_PAYMENT: ReadonlySet<string> = new Set([
   'cantActivateAbilities',
   'convoke',
   'improvise',
+  'spellsHavePaymentAid',
 ]);
 
 function staticsKeepCharacteristics(
@@ -330,6 +331,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantBlockMatching',
   'cantAttackMatching',
   'doesntUntapMatching',
+  'mustBeBlockedByAll',
   'cantCastSpells',
   'castAsThoughFlash',
   'castFromZone',
@@ -345,6 +347,11 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'manaActivationRider',
   'minBlockers',
   'noMaximumHandSize',
+  'maximumHandSizeReduced',
+  'assignsDamageByToughness',
+  'spellsHaveCascade',
+  // Convoke or improvise for a matching spell: ending one only takes payment away.
+  'spellsHavePaymentAid',
   'gameOutcomeRestriction',
   'opponentNonHandSpellCostIncrease',
   'opponentsAttackWithAll',
