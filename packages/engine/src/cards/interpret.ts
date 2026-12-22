@@ -9,6 +9,11 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import {
+  mergeLinkedSentences,
+  printedWording,
+  withPrintedDescriptions,
+} from './grammar/linked-sentences';
 import { counterSpellTarget, graveyardCardTarget } from './target-builders';
 import { graveyardAlternativeCost } from './effect-builders';
 import type { Color, OracleCard } from '@mtg/shared';
@@ -1694,7 +1699,7 @@ function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffec
     affects.kind !== 'attachedToSource' &&
     changes.some(
       ({ op }) =>
-        op.layer === 4 && (op.setTypes ?? op.setSubtypes ?? op.setCreatureTypes) !== undefined,
+        op.layer === 4 && (op.setTypes ?? op.setSubtypes ?? op.setCreatureSubtypes) !== undefined,
     )
   )
     return null;
@@ -4422,10 +4427,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   // …"), though the card keeps its full name.
   const selfName =
     card.layout === 'modal_dfc' ? (card.name.split(' // ')[0] ?? card.name) : frontName;
-  const text = substituteSelfName(
-    stripReminderText(card.oracleText),
-    selfName,
-    /\bLegendary\b/.test(card.typeLine),
+  // Merged fragments with their printed wording, so an unread line is reported as printed.
+  const printedFragments: [merged: string, printed: string][] = [];
+  const text = mergeLinkedSentences(
+    substituteSelfName(
+      stripReminderText(card.oracleText),
+      selfName,
+      /\bLegendary\b/.test(card.typeLine),
+    ),
+    printedFragments,
   )
     // "Create two 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token:
     // Add {C}."": the quoted ability belongs to the tokens just created, so read it as the
@@ -6250,7 +6260,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
               : `${discount[1] as string}. ${discount[4] as string}`;
         }
       }
-      const activated = parseActivatedLine(activatedText, card);
+      // "Power-up — …" may be activated only once, for less on the turn its permanent entered; the
+      // reduction is not modeled, so the label must not be dropped as if it said nothing.
+      const activated = /^power-up\s+[—–-]\s+/i.test(originalLine)
+        ? null
+        : parseActivatedLine(activatedText, card);
       if (activated !== null) {
         // "Boast — [Cost]: [Effect]" adds "Activate only if this creature attacked this turn and
         // only once each turn" (CR 702.142a). The label itself was stripped as a generic label.
@@ -6259,6 +6273,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           activated.oncePerTurn = true;
           activated.boast = true;
         }
+        // "Exhaust — [Cost]: [Effect]" adds "Activate only once" (CR 702.177a).
+        if (/^exhaust\s+[—–-]\s+/i.test(originalLine)) activated.exhaust = true;
         if (activationDiscount !== null) activated.costReduction = activationDiscount;
         activatedAbilities.push(activated);
         lineIndex = activatedEnd;
@@ -6625,7 +6641,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
-    reasons.push(`unrecognized rules text: "${reasonLine}"`);
+    reasons.push(`unrecognized rules text: "${printedWording(reasonLine, printedFragments)}"`);
   }
 
   // Changeling (CR 702.73) is a characteristic-defining ability, not a combat keyword: it puts
@@ -6730,7 +6746,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           : {}),
       ...(protectionFrom !== undefined ? { protectionFrom } : {}),
       manaAbilities,
-      activatedAbilities,
+      activatedAbilities: withPrintedDescriptions(activatedAbilities, printedFragments),
       entersTapped,
       ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
       ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
@@ -6761,7 +6777,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(commanderFreeCast ? { commanderFreeCast: true } : {}),
       ...(spellAdditionalCosts.length > 0 ? { spellAdditionalCosts } : {}),
       ...(spellAdditionalCostChoices !== undefined ? { spellAdditionalCostChoices } : {}),
-      triggers,
+      triggers: withPrintedDescriptions(triggers, printedFragments),
       staticEffects,
       ruleStatics,
       ...(alternativeCasts ? { alternativeCasts } : {}),

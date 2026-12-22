@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "card": "Biorhythm",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "biorhythm-life-becomes-creature-count",
+      "title": "Biorhythm: each player's life total becomes their creature count",
+      "clauses": [1],
+      "instructions": ["Cast Biorhythm. P1 controls three creatures, P2 two, P3 and P4 one each."],
+      "expectedOutcome": "P1 is at 3 life, P2 at 2, P3 and P4 at 1.",
+      "seats": {
+        "P1": {
+          "hand": ["Biorhythm"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P4": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Biorhythm/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 3
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 2
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "biorhythm-no-creatures-loses",
+      "title": "Biorhythm: a player with no creatures goes to 0 life and loses",
+      "clauses": [1],
+      "instructions": ["Cast Biorhythm. P4 controls no creatures."],
+      "expectedOutcome": "P4 is at 0 life and out of the game; the others are at 1.",
+      "seats": {
+        "P1": {
+          "hand": ["Biorhythm"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Biorhythm/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -128,6 +128,8 @@ export interface ValueScope {
   attackedWatcher?: boolean;
   /** Targets resolved for this ability, indexed by slot. */
   targets?: readonly string[];
+  /** Mana values of targeted spells as this resolution began, for one it has since countered. */
+  targetSpellManaValues?: Record<number, number>;
   /** Card id of the object that fired the trigger. */
   triggerObjectCardId?: string;
   /**
@@ -346,6 +348,8 @@ export type Value =
   | { kind: 'toughnessOfSource' }
   /** Current power of an announced permanent target at resolution. */
   | { kind: 'powerOfTarget'; target: EffectRef }
+  /** "You lose life equal to that creature's toughness" (Vendetta): last known once it has left. */
+  | { kind: 'toughnessOfTarget'; target: EffectRef }
   | { kind: 'opponentsLostLifeThisTurn' }
   /**
    * The most life any one of the named players lost this turn, each player's losses summed
@@ -453,6 +457,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
+    case 'toughnessOfTarget':
     case 'opponentsLostLifeThisTurn':
     case 'mostLifeLostThisTurn':
     case 'lifeGainedThisTurn':
@@ -595,6 +600,7 @@ export function needsScope(value: Value): boolean {
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
+    case 'toughnessOfTarget':
     case 'opponentsLostLifeThisTurn':
     case 'mostLifeLostThisTurn':
     case 'lifeGainedThisTurn':
@@ -828,6 +834,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
+    case 'toughnessOfTarget':
     case 'opponentsLostLifeThisTurn':
     case 'mostLifeLostThisTurn':
     case 'lifeGainedThisTurn':

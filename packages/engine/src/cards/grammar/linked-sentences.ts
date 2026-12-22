@@ -1,0 +1,268 @@
+/**
+ * Instructions printed as several sentences that only mean something read together: "Reveal cards
+ * from the top of your library until you reveal a creature card. Put that card into your hand and
+ * the rest on the bottom …", "Flip a coin. If you win the flip, …". `mergeLinkedSentences` turns
+ * each into one sentence before the text is split, and the parsers here read the merged form, so
+ * the same words work in a spell, a trigger and an activated ability.
+ */
+
+import type { OracleCard } from '@mtg/shared';
+import type { Effect, EffectRef } from '../ability';
+import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
+import { constant, type Value } from '../value';
+
+import {
+  parseMassSubject,
+  parseSearchFilter,
+  parseTargetClause,
+  type SlotAllocator,
+} from './subject';
+import { COLOR_WORDS, parseAmount } from './words';
+
+const REVEALED_REST =
+  '(?:the rest(?: of the revealed cards)?|all other cards revealed this way)(?: of the revealed cards)?';
+
+/** "reveal cards … until you reveal <filter>", up to the punctuation that ends the clause. */
+const REVEAL_HEAD =
+  /\b(reveals? cards from the top of (?:your|their) library until (?:you|they) reveal [^.,;"]+?)(, where X is [^.;"]+?)?((?:, |\. )[^"\n]+)$/i;
+
+const HIT_RE = new RegExp(
+  '^(?:, |\\. )(?:then )?(?:(?:you|they|that player|the player) )?puts? ' +
+    '(?:that card|it|those cards|those [a-z ]+? cards|all [a-z ]+? cards revealed this way) ' +
+    '(into (?:your|their) hand|onto the battlefield(?: tapped)?(?: and attacking)?(?: under your control)?)' +
+    `(?:(?: and|, then)(?: puts?)? ${REVEALED_REST} (on the bottom of (?:your|their) library in (?:a random|any) order|into (?:your|their) graveyard)` +
+    `|\\. (?:that player|they|you) puts? ${REVEALED_REST} (into (?:your|their) graveyard|on the bottom of (?:your|their) library in (?:a random|any) order)` +
+    `|, then (shuffles?) ${REVEALED_REST} into (?:your|their) library)(?=\\.|$)`,
+  'i',
+);
+
+const ALL_TO_GRAVEYARD_RE =
+  /^, then puts? (?:those cards|all cards revealed this way) into (?:your|their) graveyard(?=\.|$)/i;
+
+type Fragments = [merged: string, printed: string][];
+
+function mergeRevealUntil(line: string, fragments: Fragments): string {
+  const head = line.match(REVEAL_HEAD);
+  if (head === null || head.index === undefined) return line;
+  const tail = head[3] as string;
+  const all = tail.match(ALL_TO_GRAVEYARD_RE);
+  const hit = tail.match(HIT_RE);
+  const read = all ?? hit;
+  if (read === null) return line;
+  const place = hit === null ? 'rest' : (hit[1] as string).replace(/^into (?:your|their) /i, '');
+  const rest =
+    hit === null
+      ? 'graveyard'
+      : hit[4] !== undefined
+        ? 'shuffle'
+        : /graveyard/i.test((hit[2] ?? hit[3]) as string)
+          ? 'graveyard'
+          : /any order/i.test((hit[2] ?? hit[3]) as string)
+            ? 'bottom any order'
+            : 'bottom random';
+  const zone = place.replace(/^onto the /i, '').replace(' and attacking', ' attacking');
+  const merged = `${head[1] as string}; hit ${zone}; rest ${rest}${head[2] ?? ''}`;
+  const after = tail.slice(read[0].length);
+  fragments.push([merged, line.slice(head.index, line.length - after.length)]);
+  return line.slice(0, head.index) + merged + after;
+}
+
+/** "Flip a coin. If you win the flip, A. If you lose the flip, B." becomes one sentence. */
+function mergeCoinFlip(line: string, fragments: Fragments): string {
+  return line.replace(
+    /\b(flip a coin)\. If you (win|lose) the flip, ([^."]+)(?:\. If you (win|lose) the flip, ([^."]+))?(?=\.|$)/gi,
+    (whole, flip: string, first: string, one: string, second?: string, two?: string) => {
+      if (second !== undefined && second.toLowerCase() === first.toLowerCase()) return whole;
+      const merged =
+        `${flip}; on a ${first.toLowerCase()} ${one}` +
+        (second === undefined ? '' : `; on a ${second.toLowerCase()} ${two as string}`);
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
+/** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
+export function mergeLinkedSentences(text: string, fragments: Fragments): string {
+  return text
+    .split('\n')
+    .map((line) => mergeCoinFlip(mergeRevealUntil(line, fragments), fragments))
+    .join('\n');
+}
+
+/** The text as printed: every merged form in `text` put back into its own sentences. */
+export function printedWording(text: string, fragments: Fragments): string {
+  return fragments.reduce((line, [merged, printed]) => line.replace(merged, () => printed), text);
+}
+
+/** `value` with the printed wording in every description and resolution-count key inside it. */
+export function withPrintedDescriptions<T>(value: T, fragments: Fragments): T {
+  if (fragments.length === 0) return value;
+  return JSON.parse(JSON.stringify(value), (key, entry: unknown) =>
+    (key === 'description' || key === 'key') && typeof entry === 'string'
+      ? printedWording(entry, fragments)
+      : entry,
+  ) as T;
+}
+
+export interface LinkedOptions {
+  lastTarget?: number;
+  xBound?: boolean;
+}
+
+type RevealUntil = Extract<Effect, { op: 'revealUntil' }>;
+
+/** The merged reveal clause after its subject: "reveals cards …; hit hand; rest bottom random". */
+export function parseRevealUntilVerb(
+  rest: string,
+  card: OracleCard,
+  knownX: boolean,
+): Omit<RevealUntil, 'who' | 'target'> | null {
+  const m = rest.match(
+    /^reveals? cards from the top of (?:your|their) library until (?:you|they) reveal (.+?); hit (hand|rest|battlefield)( tapped)?( attacking)?( under your control)?; rest (bottom random|bottom any order|graveyard|shuffle)$/,
+  );
+  if (m === null) return null;
+  const noun = (m[1] as string).match(/^(an?|x|two|three|four|five) (.+)$/);
+  // The chosen type and "shares a creature type with it" are read off the source or the event,
+  // which this effect does not carry.
+  if (noun === null || /\bchosen\b|\bshares?\b/.test(noun[2] as string)) return null;
+  const word = noun[1] as string;
+  if (word === 'x' && !knownX) return null;
+  const n = /^an?$/.test(word) ? 1 : word === 'x' ? null : parseAmount(word);
+  const count: Value | null = word === 'x' ? { kind: 'xValue' } : n === null ? null : constant(n);
+  const filter = parseSearchFilter(noun[2] as string, card);
+  if (count === null || filter === null) return null;
+  return {
+    op: 'revealUntil',
+    filter,
+    count,
+    hit: m[2] as RevealUntil['hit'],
+    ...(m[3] === undefined ? {} : { tapped: true as const }),
+    ...(m[4] === undefined ? {} : { attacking: true as const }),
+    ...(m[5] === undefined ? {} : { underYourControl: true as const }),
+    rest: (
+      {
+        'bottom random': 'bottomRandom',
+        'bottom any order': 'bottomAnyOrder',
+        graveyard: 'graveyard',
+        shuffle: 'shuffle',
+      } as const
+    )[m[6] as 'bottom random' | 'bottom any order' | 'graveyard' | 'shuffle'],
+  };
+}
+
+/** The merged coin flip; `sentence` parses each branch in the surrounding ability. */
+export function parseCoinFlipSentence(
+  s: string,
+  sentence: (text: string) => Effect[] | null,
+): Effect[] | null {
+  const m = s.match(/^flip a coin; on a (win|lose) (.+?)(?:; on a (?:win|lose) (.+))?$/);
+  if (m === null) return null;
+  const first = sentence(m[2] as string);
+  const second = m[3] === undefined ? [] : sentence(m[3]);
+  if (first === null || second === null) return null;
+  return [
+    m[1] === 'win'
+      ? { op: 'flipCoin', onWin: first, onLose: second }
+      : { op: 'flipCoin', onWin: second, onLose: first },
+  ];
+}
+
+/** "Target player's life total becomes 10" (Magister Sphinx) and the forms of CR 119.5. */
+export function parseLifeTotalSentence(
+  s: string,
+  alloc: SlotAllocator,
+  count: (phrase: string) => Value | null,
+): Effect[] | null {
+  // "If your life total is less than your starting life total, it becomes equal to …" (Resolute
+  // Archangel): only a life total is ever compared with a starting life total.
+  if (s === 'it becomes equal to your starting life total')
+    return [{ op: 'setLifeTotal', who: 'you', amount: 'startingLife' }];
+  const m = s.match(
+    /^(target player's|target opponent's|each player's|your) life total becomes (.+)$/,
+  );
+  if (m === null) return null;
+  const phrase = m[2] as string;
+  const each = m[1] === "each player's";
+  let amount: Extract<Effect, { op: 'setLifeTotal' }>['amount'] | null;
+  if (/^\d+$/.test(phrase)) amount = constant(Number(phrase));
+  else if (/^equal to (?:your|their) starting life total$/.test(phrase)) amount = 'startingLife';
+  else if (each && phrase === 'the lowest life total among all players') amount = 'lowestLife';
+  else if (each && /^the number of [a-z ]+ they control$/.test(phrase))
+    amount = count(phrase.replace(/ they control$/, ' you control'));
+  else if (m[1] === 'your' && phrase.startsWith('the number of ')) amount = count(phrase);
+  else return null;
+  if (amount === null) return null;
+  if (each) return [{ op: 'setLifeTotal', who: 'each', amount }];
+  if (m[1] === 'your') return [{ op: 'setLifeTotal', who: 'you', amount }];
+  const target = m[1]!.includes('opponent')
+    ? alloc('player', undefined, 'opponent')
+    : alloc('player');
+  return [{ op: 'setLifeTotal', who: 'target', target, amount }];
+}
+
+/**
+ * "[Until end of turn, ]<permanents> lose all abilities[ and become a blue Frog][ with base power
+ * and toughness 1/1][ until end of turn]" (Turn to Frog, Merfolk Trickster, Warkite Marauder).
+ */
+export function parseLoseAbilitiesSentence(
+  s: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+  opts: LinkedOptions,
+): Effect[] | null {
+  const fronted = s.match(/^until end of turn, (.+)$/);
+  const trailing = s.match(/^(.+) until end of turn$/);
+  if ((fronted === null) === (trailing === null)) return null;
+  const body = (fronted ?? trailing)![1] as string;
+  const m = body.match(
+    /^(.+?) loses? all abilities(?: and becomes? an? ((?:[a-z]+ )+?)creatures? with base power and toughness (\d+)\/(\d+)| and becomes? an? ((?:[a-z]+ )*[a-z]+) with base power and toughness (\d+)\/(\d+)| and ha(?:s|ve) base power and toughness (\d+)\/(\d+))?$/,
+  );
+  if (m === null) return null;
+  const words = (m[2] ?? m[5])?.trim().split(' ');
+  const power = m[3] ?? m[6] ?? m[8];
+  const toughness = m[4] ?? m[7] ?? m[9];
+  const colors: ('W' | 'U' | 'B' | 'R' | 'G')[] = [];
+  const creatureTypes: string[] = [];
+  for (const word of words ?? []) {
+    if (word === 'and') continue;
+    const color = COLOR_WORDS[word];
+    const type = CREATURE_TYPE_BY_LOWER.get(word);
+    if (color !== undefined) colors.push(color as (typeof colors)[number]);
+    else if (type !== undefined) creatureTypes.push(type);
+    else return null;
+  }
+  const changes = {
+    loseAbilities: true as const,
+    ...(creatureTypes.length > 0 ? { creatureTypes } : {}),
+    ...(colors.length > 0 ? { colors } : {}),
+    ...(power === undefined ? {} : { power: Number(power), toughness: Number(toughness) }),
+  };
+  const subject = m[1] as string;
+  if (subject === 'it' || subject === 'that creature') {
+    if (opts.lastTarget === undefined) return null;
+    return [{ op: 'rewriteUntilEot', target: opts.lastTarget, ...changes }];
+  }
+  const targeted = subject.match(/^target (.+)$/);
+  if (targeted !== null) {
+    const clause = parseTargetClause(targeted[1] as string);
+    if (clause === null || clause.kind === 'player') return null;
+    const target: EffectRef = alloc(clause.kind, clause.filter, clause.controller);
+    return [{ op: 'rewriteUntilEot', target, ...changes }];
+  }
+  // "Creatures target player controls" (Sudden Spoiling), "each creature target player controls".
+  const theirs = subject.match(/^(?:each )?([a-z ]+?) target (player|opponent) controls$/);
+  const phrase = theirs === null ? subject : (theirs[1] as string);
+  if (/\btarget\b/.test(phrase)) return null;
+  const selector =
+    parseMassSubject(phrase.replace(/^each /, ''), card) ??
+    parseMassSubject(phrase.replace(/^each creature\b/, 'creatures'), card);
+  if (selector === null) return null;
+  if (theirs === null) return [{ op: 'rewriteUntilEot', selector, ...changes }];
+  const controlledBy = alloc(
+    'player',
+    undefined,
+    theirs[2] === 'opponent' ? 'opponent' : undefined,
+  );
+  return [{ op: 'rewriteUntilEot', selector, controlledBy, ...changes }];
+}

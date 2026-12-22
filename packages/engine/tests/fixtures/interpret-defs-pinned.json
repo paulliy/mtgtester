@@ -10241,10 +10241,17 @@
     "ruleStatics": [],
     "scryfallId": "7240e52a-e435-46f1-ad68-96d6e12e123c",
     "spellAbility": {
-      "description": "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.",
       "effects": [
         {
-          "op": "destroyAndCreateTokensEqualToManaValue",
+          "op": "destroy",
+          "target": 0
+        },
+        {
+          "count": {
+            "kind": "manaValueOfTarget",
+            "target": 0
+          },
+          "op": "createToken",
           "spec": {
             "colors": [
               "G"
@@ -10259,8 +10266,7 @@
             "types": [
               "Creature"
             ]
-          },
-          "target": 0
+          }
         }
       ],
       "kind": "spell",
@@ -26602,7 +26608,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Pay three energy — target creature must block this turn if able",
+          "description": "Pay three energy: target creature blocks this turn if able.",
           "effects": [
             {
               "op": "setMustBlockThisTurn",
@@ -26664,21 +26670,31 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Enters — gain energy equal to the greatest power among creatures you control",
+        "description": "When this creature enters, you get an amount of {E} equal to the greatest power among creatures you control.",
         "effects": [
           {
             "amount": {
               "kind": "greatestPowerAmong",
               "scope": "you",
               "selector": {
-                "kind": "type",
-                "value": "Creature"
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "type",
+                    "value": "Creature"
+                  }
+                ]
               }
             },
             "op": "gainEnergy"
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -63155,11 +63171,20 @@
     "ruleStatics": [],
     "scryfallId": "b4e9c870-23c0-413a-ae39-265f09da16d1",
     "spellAbility": {
-      "description": "Exile target creature; its controller gains life equal to its power",
       "effects": [
         {
-          "op": "exileAndGainLifeTargetController",
+          "op": "exile",
           "target": 0
+        },
+        {
+          "amount": {
+            "kind": "powerOfTarget",
+            "target": 0
+          },
+          "op": "gainLifeTarget",
+          "target": {
+            "controllerOf": 0
+          }
         }
       ],
       "kind": "spell",
@@ -74390,20 +74415,22 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Destroy target artifact; ~ gets +X/+0 until end of turn, X is that artifact's mana value",
+          "description": "{3}{R}: Destroy target artifact. ~ gets +X/+0 until end of turn, where X is that artifact's mana value.",
           "effects": [
             {
-              "op": "pumpUntilEot",
+              "op": "destroy",
+              "target": 0
+            },
+            {
+              "op": "pumpEachUntilEot",
               "power": {
                 "kind": "manaValueOfTarget",
                 "target": 0
               },
-              "target": "source",
+              "selector": {
+                "kind": "self"
+              },
               "toughness": 0
-            },
-            {
-              "op": "destroy",
-              "target": 0
             }
           ],
           "kind": "activated",
@@ -84705,7 +84732,7 @@
                       "Creature"
                     ],
                     "layer": 4,
-                    "setCreatureTypes": [
+                    "setCreatureSubtypes": [
                       "Dragon"
                     ]
                   }

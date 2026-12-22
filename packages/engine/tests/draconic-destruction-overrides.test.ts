@@ -90,6 +90,8 @@ describe('Hoard-Smelter Dragon', () => {
         manaCost: '{4}{R}',
         power: '4',
         toughness: '4',
+        oracleText:
+          "Flying\n{3}{R}: Destroy target artifact. This creature gets +X/+0 until end of turn, where X is that artifact's mana value.",
       }),
     );
     const artifact = spawn(

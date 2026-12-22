@@ -223,6 +223,14 @@ describe('scaffoldCard', () => {
     });
   });
 
+  it("reads a life gain equal to the target's toughness off the creature it placed", () => {
+    const { file, units } = scaffoldPool('Sheltering Word');
+    expect(units).toEqual([
+      expect.objectContaining({ part: 'spellAbility', status: 'scaffolded' }),
+    ]);
+    expect(file.scenarios[0]!.expect).toContainEqual({ life: { player: 'P1', equals: 42 } });
+  });
+
   it('expects the exact power and toughness a pump gives its target', () => {
     const { file } = scaffoldPool('Giant Growth');
     expect(file.scenarios[0]!.expect).toContainEqual({
