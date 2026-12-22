@@ -4777,64 +4777,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "132786bb-157c-4e2c-8f82-13df6a667448",
-    "name": "Dross Scorpion",
-    "handledLines": [
-      "Whenever this creature or another artifact creature dies, you may untap target artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
-          "effects": [
-            {
-              "op": "untapTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "artifact"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "133c99c0-3652-410f-8100-68015a47af9f",
     "name": "Dispatch",
     "handledLines": [
@@ -5838,44 +5780,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "164b064e-de50-468a-b874-b054897a5be9",
-    "name": "Faerie Bladecrafter",
-    "handledLines": [
-      "When this creature dies, each opponent loses X life and you gain X life, where X is its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, each opponent loses X life and you gain X life, where X is its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -10946,73 +10850,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2b62543f-a475-457a-a96b-b5d070383d3c",
-    "name": "Goldvein Hydra",
-    "handledLines": [
-      "When this creature dies, create a number of tapped Treasure tokens equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, create a number of tapped Treasure tokens equal to its power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfSource"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              },
-              "tapped": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2bcc9f11-5b12-433e-9680-0f4b18aa521c",
     "name": "Ambrosia Whiteheart",
     "handledLines": [
@@ -13200,43 +13037,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "3364bad6-6d0a-4141-b410-86e3d9e1916e",
-    "name": "Juri, Master of the Revue",
-    "handledLines": [
-      "When ~ dies, it deals damage equal to its power to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Juri dies, it deals damage equal to its power to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "33bb4aff-6476-4787-b3fe-028b1b1bd1bc",
@@ -20979,47 +20779,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "52714c3c-6821-44dd-88ba-813554df9914",
-    "name": "Path of Discovery",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever a creature you control enters, it explores.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "The entering creature explores",
-          "effects": [
-            {
-              "op": "explore",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "52bd4331-67b6-4eb8-9566-e00359889fc6",
     "name": "Soul Snare",
     "handledLines": [
@@ -23022,47 +22781,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5ba482e9-fbb0-4d9f-a3a9-414892bcdfed",
-    "name": "Dancing from Dark to Dawn",
-    "handledLines": [
-      "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.",
-          "effects": [
-            {
-              "count": {
-                "kind": "spellManaValue"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "when": "castsSpell"
-          }
         }
       ]
     },
@@ -27186,45 +26904,6 @@
           "trigger": {
             "attacker": "you",
             "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "6d3469dd-d39e-463b-9b41-2f6215a41feb",
-    "name": "The Frightful Four",
-    "handledLines": [
-      "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "filter": {
-              "kind": "not",
-              "of": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
           }
         }
       ]
@@ -38906,75 +38585,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9ebc0144-fc45-4de7-b3d8-ef8cf2e211ae",
-    "name": "Sharding Sphinx",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "U"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Thopter",
-                "power": 1,
-                "subtypes": [
-                  "Thopter"
-                ],
-                "toughness": 1,
-                "typeLine": "Artifact Creature — Thopter",
-                "types": [
-                  "Artifact",
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9ee50bae-47c4-4ae7-a82b-f2a0b366df35",
     "name": "Nymris, Oona's Trickster",
     "handledLines": [
@@ -39994,38 +39604,6 @@
             },
             "ordinal": 1,
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a2fe5937-212c-4e71-8d6e-f408b38100aa",
-    "name": "Conclave Mentor",
-    "handledLines": [
-      "When this creature dies, you gain life equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, you gain life equal to its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
           }
         }
       ]
@@ -45736,56 +45314,6 @@
     }
   },
   {
-    "oracleId": "ba5055ce-6809-47a4-bee6-fb97a5b60f8a",
-    "name": "Research Thief",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ba7f1b09-5727-484d-a502-3dcf4d618c56",
     "name": "Slash the Ranks",
     "handledLines": [
@@ -49756,41 +49284,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec",
-    "name": "Kaervek the Merciless",
-    "handledLines": [
-      "Whenever an opponent casts a spell, ~ deals damage equal to that spell's mana value to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae",
@@ -75599,38 +75092,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-conclave-mentor",
-    "name": "Conclave Mentor",
-    "handledLines": [
-      "When this creature dies, you gain life equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, you gain life equal to its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-confirm-suspicions",
     "name": "Confirm Suspicions",
     "handledLines": [
@@ -77511,47 +76972,6 @@
         }
       }
     }
-  },
-  {
-    "oracleId": "oracle-dancing-from-dark-to-dawn",
-    "name": "Dancing from Dark to Dawn",
-    "handledLines": [
-      "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.",
-          "effects": [
-            {
-              "count": {
-                "kind": "spellManaValue"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-dark-confidant",
@@ -81169,64 +80589,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-dross-scorpion",
-    "name": "Dross Scorpion",
-    "handledLines": [
-      "Whenever this creature or another artifact creature dies, you may untap target artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
-          "effects": [
-            {
-              "op": "untapTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "artifact"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-druid-of-purification",
     "name": "Druid of Purification",
     "handledLines": [
@@ -83767,44 +83129,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-faerie-bladecrafter",
-    "name": "Faerie Bladecrafter",
-    "handledLines": [
-      "When this creature dies, each opponent loses X life and you gain X life, where X is its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, each opponent loses X life and you gain X life, where X is its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -88855,73 +88179,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-goldvein-hydra",
-    "name": "Goldvein Hydra",
-    "handledLines": [
-      "When this creature dies, create a number of tapped Treasure tokens equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, create a number of tapped Treasure tokens equal to its power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfSource"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              },
-              "tapped": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-graduation-day",
@@ -94661,43 +93918,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-juri-master-of-the-revue",
-    "name": "Juri, Master of the Revue",
-    "handledLines": [
-      "When ~ dies, it deals damage equal to its power to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Juri dies, it deals damage equal to its power to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-justice-strike",
     "name": "Justice Strike",
     "handledLines": [
@@ -94724,41 +93944,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kaervek-the-merciless",
-    "name": "Kaervek the Merciless",
-    "handledLines": [
-      "Whenever an opponent casts a spell, ~ deals damage equal to that spell's mana value to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -105765,47 +104950,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-path-of-discovery",
-    "name": "Path of Discovery",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever a creature you control enters, it explores.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "The entering creature explores",
-          "effects": [
-            {
-              "op": "explore",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-pawn-of-ulamog",
     "name": "Pawn of Ulamog",
     "handledLines": [],
@@ -109472,56 +108616,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-research-thief",
-    "name": "Research Thief",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-rest-in-peace",
@@ -113607,75 +112701,6 @@
               }
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sharding-sphinx",
-    "name": "Sharding Sphinx",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "U"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Thopter",
-                "power": 1,
-                "subtypes": [
-                  "Thopter"
-                ],
-                "toughness": 1,
-                "typeLine": "Artifact Creature — Thopter",
-                "types": [
-                  "Artifact",
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
           }
         }
       ]
@@ -120470,45 +119495,6 @@
             },
             "minAttackers": 1,
             "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-the-frightful-four",
-    "name": "The Frightful Four",
-    "handledLines": [
-      "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "filter": {
-              "kind": "not",
-              "of": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
           }
         }
       ]

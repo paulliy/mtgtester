@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "card": "Lasting Tarfire",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lasting-tarfire-after-a-counter",
+      "title": "Lasting Tarfire: a counter this turn means 2 damage to each opponent",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Growth on Scenario Bear, then continue to the end step."],
+      "expectedOutcome": "Each opponent is dealt 2 damage.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Lasting Tarfire", "Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "lasting-tarfire-no-counter",
+      "title": "Lasting Tarfire: without a counter nothing happens",
+      "clauses": [1],
+      "instructions": ["Continue to the end step without putting a counter on a creature."],
+      "expectedOutcome": "No opponent is dealt damage.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Lasting Tarfire", "Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

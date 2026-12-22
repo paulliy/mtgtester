@@ -41,7 +41,13 @@ function parseCountPhraseUntraced(phrase: string, thatMany?: Value): Value | nul
 function parseDynamicCountValueUntraced(
   clause: string,
   card: OracleCard,
-  opts: { triggerObject?: boolean } = {},
+  /** `eventPlayerHand`: "their" is the player the trigger's event names ("that player"). */
+  opts: {
+    triggerObject?: boolean;
+    eventPlayerHand?: boolean;
+    departedSelf?: boolean;
+    castSpellTrigger?: boolean;
+  } = {},
 ): Value | null {
   // Scryfall prints the typographic apostrophe; every literal below is written with the
   // straight one, and "~’s power" would otherwise miss.
@@ -211,6 +217,15 @@ function parseDynamicCountValueUntraced(
   if (text === "~'s power" || text === "this creature's power") return { kind: 'powerOfSource' };
   if (text === "~'s toughness" || text === "this creature's toughness")
     return { kind: 'toughnessOfSource' };
+  // "When this creature dies, … X, where X is its power" (Bloated Processor): its own, as it last
+  // existed on the battlefield (CR 603.10a).
+  if (opts.departedSelf === true && text === 'its power') return { kind: 'powerOfSource' };
+  if (opts.departedSelf === true && text === 'its toughness') return { kind: 'toughnessOfSource' };
+  if (
+    opts.castSpellTrigger === true &&
+    /^(?:that spell's mana value|the mana value of that spell)$/.test(text)
+  )
+    return { kind: 'spellManaValue' };
   if (opts.triggerObject === true && (text === 'its power' || text === "that creature's power")) {
     return { kind: 'powerOfTriggerObject' };
   }
@@ -240,6 +255,20 @@ function parseDynamicCountValueUntraced(
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')
     return { kind: 'cardTypesInYourGraveyard' };
+  // "the number of cards in your hand minus 4" (Ivory Tower), at least zero (CR 107.1b).
+  const minus = text.match(/^(.+) minus (\d+|one|two|three|four)$/);
+  if (minus !== null) {
+    const of = parseDynamicCountValue(minus[1] as string, card, opts);
+    const n = parseAmount(minus[2] as string);
+    return of === null || n === null ? null : { kind: 'minus', of, n };
+  }
+  if (text === 'the number of cards in their hand' && opts.eventPlayerHand === true)
+    return {
+      kind: 'countCardsInZone',
+      zone: 'hand',
+      selector: { kind: 'allOf', of: [] },
+      owner: 'eventPlayer',
+    };
   // "the number of cards in your hand": every card there (an empty `allOf` matches anything).
   const cardsInZone = text.match(/^the number of cards in your (graveyard|hand|library)$/);
   if (cardsInZone !== null)

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "card": "King Macar, the Gold-Cursed",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Twiddle",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Untap target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "king-macar-untaps",
+      "title": "King Macar: untapping exiles a creature and makes a Gold token",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Twiddle on King Macar. Target Scenario Ogre and accept."],
+      "expectedOutcome": "Scenario Ogre is exiled and P1 has a Gold token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Twiddle"],
+          "battlefield": [
+            {
+              "card": "King Macar, the Gold-Cursed",
+              "tapped": true
+            },
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Twiddle/",
+          "targets": ["King Macar, the Gold-Cursed"]
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for King Macar, the Gold-Cursed",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gold"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "king-macar-declines",
+      "title": "King Macar: declining makes no Gold",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Twiddle on King Macar. Target Scenario Ogre, then decline."],
+      "expectedOutcome": "Scenario Ogre stays and there is no Gold token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Twiddle"],
+          "battlefield": [
+            {
+              "card": "King Macar, the Gold-Cursed",
+              "tapped": true
+            },
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Twiddle/",
+          "targets": ["King Macar, the Gold-Cursed"]
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for King Macar, the Gold-Cursed",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "No"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Gold"]
+          }
+        }
+      ]
+    }
+  ]
+}

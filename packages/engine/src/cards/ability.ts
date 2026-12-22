@@ -1159,7 +1159,14 @@ export type Effect =
   | { op: 'exileEachUntilNonlandCast' }
   | { op: 'revealCreatureOrBottom' }
   /** CR 701.44: the permanent's current (or last) controller performs the exploration. */
-  | { op: 'explore'; target: EffectRef }
+  /** `times`: "it explores X times" (Jadelight Spelunker), one after another. */
+  | { op: 'explore'; target: EffectRef; times?: Value }
+  /**
+   * "Incubate N" (CR 701.53a): create an Incubator token that enters with N +1/+1 counters on it. It
+   * is a transforming double-faced token (CR 111.10i): "{2}: Transform this token" turns it into a
+   * 0/0 colorless Phyrexian artifact creature.
+   */
+  | { op: 'incubate'; count: Value }
   /**
    * Exile the top card of a library. `player: 'each'` exiles the top card of each player's library;
    * with `castFree`, "then you may cast any number of spells from among those cards without paying
@@ -1481,7 +1488,11 @@ export type Effect =
   | { op: 'doubleCountersTarget'; target: EffectRef; counter?: string }
   | { op: 'doublePlayerCountersTarget'; target: EffectRef }
   | { op: 'doubleCountersEach'; selector: Selector; counter?: string }
-  | { op: 'giveTargetPoisonCounters'; target: EffectRef | 'eachOpponent'; count: Value | number }
+  | {
+      op: 'giveTargetPoisonCounters';
+      target: EffectRef | 'eachOpponent' | 'eachPlayer';
+      count: Value | number;
+    }
   | { op: 'removeCounters'; target: EffectRef; counter: string; count: Value | number }
   | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
   | { op: 'crewVehicle'; minPower: number }
@@ -2055,12 +2066,14 @@ export type Effect =
     } & CopyExceptions)
   /**
    * "Each other creature you control becomes a copy of that creature" (Naga Fleshcrafter,
-   * Nanogene Conversion): the permanents `selector` matches, other than the copied one, fixed as
-   * it resolves (CR 611.2c), all copying the values it had before any of them changed.
+   * Nanogene Conversion): the permanents `selector` matches, fixed as it resolves (CR 611.2c), all
+   * copying the values it had before any of them changed. `other` leaves out the copied one, which
+   * otherwise becomes a copy of itself (Mirrorform), and so keeps a temporary copy's values.
    */
   | ({
       op: 'becomeCopyEach';
       selector: Selector;
+      other?: boolean;
       ref: EffectRef;
       untilEot?: boolean;
     } & CopyExceptions)
@@ -2263,6 +2276,13 @@ export type Effect =
   | { op: 'selfToLibraryTop' }
   | { op: 'putCountersEachChosen'; targetSlot: number; counter: string; count: Value | number }
   | { op: 'grantKeywordEachChosenUntilEot'; targetSlot: number; keyword: KeywordAbility }
+  /** "Up to two target creatures each get +2/+2 until end of turn" (Quickbeam). */
+  | {
+      op: 'pumpEachChosenUntilEot';
+      targetSlot: number;
+      power: Value | number;
+      toughness: Value | number;
+    }
   /**
    * "One or two target creatures can't block this turn" (Untimely Malfunction): every creature
    * chosen in the count slot that is still a legal target can't block until the turn ends.
@@ -2773,7 +2793,11 @@ export type Effect =
       duration?: 'untilYourNextTurn' | 'permanent';
     }
   /** "Discard your hand" (Sarkhan's emblem) — the controller only, no draw follows. */
-  | { op: 'discardHand' }
+  /**
+   * Discard your hand. `thenDraw`: "then draw that many cards" (Tolarian Winds), `plus` one more or
+   * fewer (Heartwarming Redemption, Dark Deal), counting the cards actually discarded.
+   */
+  | { op: 'discardHand'; thenDraw?: { plus: number } }
   /** "Each player discards their hand, then draws seven cards" (Dragon Mage, Runehorn Hellkite). */
   | {
       op: 'eachPlayerDiscardHandThenDraw';
@@ -2785,6 +2809,8 @@ export type Effect =
        * executor runs in two phases rather than discarding and drawing player by player.
        */
       greatestDiscarded?: true;
+      /** Dark Deal: each player draws as many cards as they discarded, `plus` one more or fewer. */
+      ownDiscard?: { plus: number };
     }
   /**
    * "Target player shuffles any number of target cards from their graveyard into their
@@ -3054,6 +3080,8 @@ export interface TokenSpec {
   triggers?: Ability[];
   manaAbilities?: ManaAbilitySpec[];
   activatedAbilities?: ActivatedAbility[];
+  /** Total toxic value (CR 702.164b): "… Phyrexian Mite … with toxic 1". */
+  toxic?: number;
   /**
    * The token's own static abilities ("Creatures you control attack each combat if able."). A
    * selector in them is relative to the token's controller; they end when the token leaves.
@@ -3141,6 +3169,8 @@ export type ObjectTriggerWhen =
   /** "Whenever equipped creature deals combat damage" (Umezawa's Jitte): `dealsDamage`, combat only. */
   | 'dealsCombatDamage'
   | 'becomesTapped'
+  /** "Whenever this creature becomes untapped" (King Macar): a tapped permanent untapped (CR 701.21b). */
+  | 'becomesUntapped'
   /** "Whenever this Vehicle becomes crewed": a crew ability of it resolves (CR 702.122e). */
   | 'becomesCrewed'
   | 'fights'
@@ -3330,8 +3360,9 @@ export type TriggerHead =
       /**
        * `'enchanted'`: only the step of the player this Aura enchants ("at the beginning of enchanted
        * opponent's end step", Tenuous Truce); the event player is that player.
+       * `'enchantedController'`: "the upkeep of enchanted creature's controller" (Stab Wound).
        */
-      player: 'you' | 'each' | 'enchanted' | 'opponent';
+      player: 'you' | 'each' | 'enchanted' | 'enchantedController' | 'opponent';
     }
   /**
    * "At the beginning of each of your main phases" (Frontier Siege's Khans mode) — fires at
@@ -3353,6 +3384,8 @@ export type TriggerHead =
    * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
    */
   | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
+  /** "Whenever an opponent plays a land" (Burgeoning): the special action, not an entry (CR 305.4). */
+  | { when: 'playsLand'; player: 'you' | 'each' | 'opponent' }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**

@@ -244,10 +244,14 @@ export function splitMyriadGrant(
 
 /** Split a line into sentences, dropping the terminal period of each. */
 export function splitSentences(line: string): string[] {
-  return line
-    .split(/(?<=\.)\s+/)
-    .map((s) => s.trim().replace(/\.$/, ''))
-    .filter((s) => s.length > 0);
+  return (
+    line
+      // A sentence that ends inside its quotation: `… with "~ can't block." Creatures you control …`.
+      .replace(/("(?:~|this token) can't block)\."(?=\s|$)/gi, '$1".')
+      .split(/(?<=\.)\s+/)
+      .map((s) => s.trim().replace(/\.$/, ''))
+      .filter((s) => s.length > 0)
+  );
 }
 
 export function appendSentenceEffects(effects: Effect[], sentence: string, parsed: Effect[]): void {
@@ -749,7 +753,7 @@ export function parseCreateTokenSentence(
     }
   }
   const m = s.match(
-    /^create (a|an|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
+    /^create (a|an|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
   );
   if (m === null) return null;
 
@@ -792,7 +796,7 @@ export function parseCreateTokenSentence(
     ? { ...parsedSpec, name: customName.trim(), legendary: true }
     : parsedSpec;
 
-  const bareKeywords = m[6];
+  const bareKeywords = m[7];
   if (bareKeywords !== undefined) {
     const parsed = parseKeywordLine(bareKeywords);
     if (parsed === null || parsed.ward !== undefined || parsed.protectionFrom !== undefined) {
@@ -808,10 +812,14 @@ export function parseCreateTokenSentence(
     ];
   }
 
-  const granted = m[5];
+  const granted = m[6];
   // "… token with "Sacrifice this token: Add {C}."" (Eldrazi Spawn and Scion): the token's own
   // mana ability (CR 605.1a), not a trigger.
-  if (granted !== undefined && /^sacrifice this (?:token|creature): add \{c\}\.?$/i.test(granted)) {
+  if (
+    m[5] === undefined &&
+    granted !== undefined &&
+    /^sacrifice this (?:token|creature): add \{c\}\.?$/i.test(granted)
+  ) {
     return [
       {
         op: 'createToken',
@@ -824,6 +832,23 @@ export function parseCreateTokenSentence(
       },
     ];
   }
+  // "… Rat creature token with "This token can't block."" (Voracious Vermin).
+  if (granted !== undefined && /^(?:this (?:token|creature)|~) can't block\.?$/.test(granted)) {
+    return [
+      {
+        op: 'createToken',
+        spec: {
+          ...spec,
+          ...(m[5] === undefined ? {} : { toxic: Number(m[5]) }),
+          ruleStatics: [{ kind: 'cantBlockMatching', filter: SELF }],
+        },
+        count,
+        ...(tapped ? { tapped: true } : {}),
+      },
+    ];
+  }
+  // Toxic beside any other quoted ability (a mana ability above, a trigger here) isn't read.
+  if (granted !== undefined && m[5] !== undefined) return null;
   if (granted !== undefined) {
     const triggers = parseTriggerLine(granted.replace(/^this token /i, 'this creature '), card);
     if (triggers === null) return null;
@@ -3175,8 +3200,66 @@ function parseEffectSentenceUntraced(
       return effects;
     }
   }
-  if (s === 'each opponent gets a poison counter') {
-    return [{ op: 'giveTargetPoisonCounters', target: 'eachOpponent', count: 1 }];
+  {
+    const m = s.match(/^(each opponent|each player|that player) gets (a|\w+) poison counters?$/);
+    const count = m === null ? null : parseAmount(m[2] as string);
+    if (m !== null && m[1] === 'that player' && opts.eventPlayer !== true) return null;
+    if (m !== null && count !== null)
+      return [
+        {
+          op: 'giveTargetPoisonCounters',
+          target:
+            m[1] === 'each opponent'
+              ? 'eachOpponent'
+              : m[1] === 'each player'
+                ? 'eachPlayer'
+                : 'eventPlayer',
+          count,
+        },
+      ];
+  }
+  // "Discard all the cards in your hand, then draw that many cards [plus one]" (Tolarian Winds).
+  {
+    const m = s.match(
+      /^discard (?:all the cards in )?your hand, then draw that many cards(?: (plus|minus) one)?$/,
+    );
+    if (m !== null)
+      return [
+        {
+          op: 'discardHand',
+          thenDraw: { plus: m[1] === undefined ? 0 : m[1] === 'plus' ? 1 : -1 },
+        },
+      ];
+  }
+  // "Incubate 4" (CR 701.53): X is bound by a surrounding "where X is …".
+  {
+    const m = s.match(/^incubate (x|\d+)$/);
+    if (m !== null) {
+      if (m[1] === 'x' && opts.xBound !== true) return null;
+      return [
+        { op: 'incubate', count: m[1] === 'x' ? { kind: 'xValue' } : constant(Number(m[1])) },
+      ];
+    }
+  }
+  // "It explores" / "~ explores X times" / "target creature you control explores" (CR 701.44).
+  {
+    const m = s.match(/^(~|it|target .+?) explores(?: (x) times)?$/);
+    if (m !== null) {
+      // The X of a creature's own enters trigger is the X it was cast with (CR 107.3m).
+      if (m[2] !== undefined && opts.xBound !== true && !announcesX(card)) return null;
+      const times = m[2] === undefined ? {} : { times: { kind: 'xValue' as const } };
+      if (m[1] === '~') return [{ op: 'explore', target: 'source', ...times }];
+      if (m[1] === 'it')
+        return opts.selfSubject === true
+          ? [{ op: 'explore', target: 'source', ...times }]
+          : opts.triggerObject === true
+            ? [{ op: 'explore', target: 'triggerObject', ...times }]
+            : null;
+      const clause = parseTargetClause((m[1] as string).slice('target '.length));
+      if (clause === null || clause.kind !== 'creature') return null;
+      const target = alloc(clause.kind, clause.filter, clause.controller);
+      return [{ op: 'explore', target, ...times }];
+    }
   }
   if (s === 'untap two other target legendary creatures') {
     const filter = allOf(OTHER, ofSupertype('Legendary'));
@@ -3388,6 +3471,18 @@ function parseEffectSentenceUntraced(
       const n = parseAmount(m[1] as string);
       if (n === null) return null;
       return [{ op: 'eachPlayerDiscardHandThenDraw', count: constant(n) }];
+    }
+    // "Each player discards all the cards in their hand, then draws that many cards minus one"
+    // (Dark Deal): each player counts their own discard.
+    const own = s.match(
+      /^each player discards (?:their hand|all the cards in their hand), then draws that many cards(?: (plus|minus) (\w+))?$/,
+    );
+    if (own !== null) {
+      const n = own[2] === undefined ? 0 : parseAmount(own[2]);
+      if (n === null) return null;
+      return [
+        { op: 'eachPlayerDiscardHandThenDraw', ownDiscard: { plus: own[1] === 'minus' ? -n : n } },
+      ];
     }
   }
   if (s === 'put your commander into your hand from the command zone') {
@@ -3875,6 +3970,69 @@ function parseEffectSentenceUntraced(
         return null;
       const target = alloc('creature');
       return listed.keywords.map((keyword) => ({ op: 'grantKeywordUntilEot', target, keyword }));
+    }
+  }
+  // "Up to two target creatures each get +2/+2 and gain trample until end of turn" (Quickbeam),
+  // "up to one target creature gets -1/-1 until end of turn" (Rat Out), "one or two target
+  // creatures each gain haste …": a variable-count slot, the same change for each one chosen.
+  {
+    const m = s.match(
+      /^(up to (\w+)|one or two|any number of) target ([^.]*?)(?: each)? (?:gets? ([+-](?:\d+|x))\/([+-](?:\d+|x)))?(?:(?<=\d|x) and )?(?:gains? ([a-z ,]+))? until end of turn$/,
+    );
+    const max =
+      m === null
+        ? null
+        : m[2] !== undefined
+          ? parseAmount(m[2])
+          : m[1] === 'one or two'
+            ? 2
+            : Infinity;
+    if (m !== null && opts.allocCount !== undefined && max !== null && max > 0) {
+      const usesX = [m[4], m[5]].some((part) => part?.endsWith('x') === true);
+      const keywords = m[6] === undefined ? null : parseKeywordLine(m[6]);
+      const phrase = m[3] as string;
+      const parsed = parseTargetClause(phrase) ?? parseTargetClause(phrase.replace(/s\b/, ''));
+      const readable =
+        parsed !== null &&
+        parsed.kind === 'creature' &&
+        (m[4] !== undefined || m[6] !== undefined) &&
+        (!usesX || opts.xBound === true || (card.manaCost ?? '').includes('{X}')) &&
+        (m[6] === undefined ||
+          (keywords !== null &&
+            keywords.keywords.length > 0 &&
+            keywords.ward === undefined &&
+            keywords.protectionFrom === undefined));
+      if (readable) {
+        const targetSlot = opts.allocCount(
+          parsed.kind,
+          { min: m[1] === 'one or two' ? 1 : 0, max },
+          parsed.controller,
+          parsed.filter,
+        );
+        const signedAmount = (text: string): Value | number =>
+          !text.endsWith('x')
+            ? Number(text)
+            : text.startsWith('-')
+              ? { kind: 'negate', of: { kind: 'xValue' } }
+              : { kind: 'xValue' };
+        return [
+          ...(m[4] === undefined
+            ? []
+            : [
+                {
+                  op: 'pumpEachChosenUntilEot' as const,
+                  targetSlot,
+                  power: signedAmount(m[4]),
+                  toughness: signedAmount(m[5] as string),
+                },
+              ]),
+          ...(keywords?.keywords ?? []).map((keyword) => ({
+            op: 'grantKeywordEachChosenUntilEot' as const,
+            targetSlot,
+            keyword,
+          })),
+        ];
+      }
     }
   }
   // "Creatures you control get +3/+3 and gain trample until end of turn" (Overrun). Untargeted:
@@ -5753,6 +5911,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // optional draw is what "if you do" asks about, so the follow-up rides on the same yes.
     const drawThen = body.match(/^(draw (?:a card|\w+ cards))\. if you do, (.+)$/);
     if (drawThen !== null) body = `${drawThen[1]}. ${drawThen[2]}`;
+    // "You may exile target creature. If you do, create a Gold token." (King Macar): with one
+    // target, the ability resolves only while it is legal, so the same yes exiles it.
+    const exileThen = body.match(/^(exile target [^.]+)\. if you do, (create [^.]+)\.?$/);
+    if (exileThen !== null) body = `${exileThen[1]}. ${exileThen[2]}`;
   }
   const modalBlock = parseModalSpellBlock(body, card);
 
@@ -6613,7 +6775,12 @@ function parseAmountForm(
   const bound = (body: string, valuePhrase: string): Effect[] | null => {
     const value =
       lastTargetValue(body, valuePhrase, opts ?? {}) ??
-      parseDynamicCountValue(valuePhrase, card, opts);
+      parseDynamicCountValue(valuePhrase, card, {
+        ...opts,
+        // "Deals X damage to that player, where X is the number of cards in their hand" (Viseling).
+        eventPlayerHand:
+          opts?.eventPlayer === true && /\bthat player\b/.test(body) && !/\btarget\b/.test(body),
+      });
     if (value === null) return null;
     // This X is the phrase's, not one the spell or ability announces.
     const { announcesX: _announced, ...rest } = opts ?? {};
@@ -6798,11 +6965,11 @@ function parseBecomesCopySentence(
   if (each === null) return null;
   const selector = parseMassSubject(each[2] as string, card);
   if (selector === null) return null;
-  // "Each other creature": other than the one copied, which the op leaves alone.
+  // "Each other creature": other than the one copied.
   if (object === 'that creature') {
     if (each[1] === undefined && each[3] === undefined) return null;
     if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
-    return [{ op: 'becomeCopyEach', selector, ref: opts.lastTarget, ...rider }];
+    return [{ op: 'becomeCopyEach', selector, other: true, ref: opts.lastTarget, ...rider }];
   }
   if (each[1] !== undefined || each[3] !== undefined) return null;
   const ref = permanentSlot(object);

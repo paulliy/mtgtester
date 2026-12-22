@@ -3981,66 +3981,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2b62543f-a475-457a-a96b-b5d070383d3c',
-    name: 'Goldvein Hydra',
-    handledLines: [
-      'When this creature dies, create a number of tapped Treasure tokens equal to its power.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Treasure',
-                typeLine: 'Artifact — Treasure',
-                types: ['Artifact'],
-                subtypes: ['Treasure'],
-                colors: [],
-                power: null,
-                toughness: null,
-                manaAbilities: [
-                  {
-                    units: [['W', 'U', 'B', 'R', 'G']],
-                    costs: [
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                  },
-                ],
-              },
-              count: {
-                kind: 'powerOfSource',
-              },
-              tapped: true,
-            },
-          ],
-          description:
-            'When this creature dies, create a number of tapped Treasure tokens equal to its power.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '1baa6dee85d936c5f3c2235cd4257d43b86ab58270c7eea38a5ecbf424b4d0d8',
-    behaviorSha256: '9442594705de596271ab06e987e4428340e6087f3b86bbfa1b074f451e89dc56',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd22ff377-d282-4a28-9dce-96f25913dc96',
     name: 'Grazilaxx, Illithid Scholar',
     handledLines: [
@@ -4268,45 +4208,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '55b5fc62ad06a36ae19e43cacb8f50998953cc014b534e47994e633e3eca36af',
     behaviorSha256: 'ffac896f2d82f8eb98e5db15b36a26cf0e79fad7abea5a65cbf571e4a830ce7f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3364bad6-6d0a-4141-b410-86e3d9e1916e',
-    name: 'Juri, Master of the Revue',
-    handledLines: ['When ~ dies, it deals damage equal to its power to any target.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'anyTarget',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'powerOfSource',
-              },
-            },
-          ],
-          description: 'When Juri dies, it deals damage equal to its power to any target.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '2661d831550d2c85d378f894eae3cf94b0b935c9bdaa088eaf6e422d738dc4db',
-    behaviorSha256: 'd2cdcb3911749c8479185906da6f49c7c8debd366b2c885abcd44ec05b0cba1b',
     acceptedBy: 'main-thread',
   },
   {
@@ -6239,40 +6140,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a2fe5937-212c-4e71-8d6e-f408b38100aa',
-    name: 'Conclave Mentor',
-    handledLines: ['When this creature dies, you gain life equal to its power.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'powerOfSource',
-              },
-            },
-          ],
-          description: 'When this creature dies, you gain life equal to its power.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'ed9f7ab06289ce899f3fd51a517d7aeeccb99a28542fbcedd055ed7df9446757',
-    behaviorSha256: '33d2dfcf04a654cdf147d97967ad20340d8fd472966ec0b76df8a0fd963ac66b',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '250cb58b-2924-4dff-92fe-ac0ebbbeb218',
     name: 'Creeping Tar Pit',
     handledLines: [
@@ -7149,46 +7016,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '1d272ef3c54f93cea042853c1060ac93580ce458dfda75053d114e2d6fade1cf',
     behaviorSha256: 'e8f4d5b1816868db9108482cac7fcfbfa62185bfea4ccfd72a7e4dd9c2fece23',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec',
-    name: 'Kaervek the Merciless',
-    handledLines: [
-      "Whenever an opponent casts a spell, ~ deals damage equal to that spell's mana value to any target.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'opponent',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'anyTarget',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'spellManaValue',
-              },
-            },
-          ],
-          description:
-            "Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'ee71b5ffac7614030255a94980d3e2be2aec30ddb33f94a9b42025343aeb7d11',
-    behaviorSha256: '43933a3537131c46cf09925e7bcff07d65d96d8a69d6c8cd1a08743e0ceb2b3c',
     acceptedBy: 'main-thread',
   },
   {
@@ -10277,71 +10104,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '9ebc0144-fc45-4de7-b3d8-ef8cf2e211ae',
-    name: 'Sharding Sphinx',
-    handledLines: [
-      'Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Thopter',
-                typeLine: 'Artifact Creature — Thopter',
-                types: ['Artifact', 'Creature'],
-                subtypes: ['Thopter'],
-                colors: ['U'],
-                power: 1,
-                toughness: 1,
-                keywords: ['flying'],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: 'e479f466197bc757f6c44146a8600c63e6ce7802daa51d271ddb565d570746b8',
-    behaviorSha256: 'ff9a12a8554801d656711c0370c8fbfda4ae77dab963c0c1734ec811e3bc897d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '50fd4cf3-c347-4eb9-ab15-a9b0c5ea8b0f',
     name: "Soul's Majesty",
     handledLines: ['Draw cards equal to the power of target creature you control.'],
@@ -12351,61 +12113,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '81011698e47496848cc630087011b0a3f1d9b08bea2183062633a347c9ed8f02',
     behaviorSha256: '1bba7f2b7f0466b105534fec7d6fa487d1ce555d0ececa3a2817b9ac9bbc1d4b',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ba5055ce-6809-47a4-bee6-fb97a5b60f8a',
-    name: 'Research Thief',
-    handledLines: [
-      'Whenever an artifact creature you control deals combat damage to a player, draw a card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever an artifact creature you control deals combat damage to a player, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '3d3f45578bae34e2adb5f5e925b36e7b585835378b91dfd76ddba5cc5ae52613',
-    behaviorSha256: 'd3bc7256a9e4b6a82ffd534279f0cbdc06a990d6c9be4723cdd90e711a0e4669',
     acceptedBy: 'main-thread',
   },
   {
@@ -16876,52 +16583,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5ba482e9-fbb0-4d9f-a3a9-414892bcdfed',
-    name: 'Dancing from Dark to Dawn',
-    handledLines: [
-      "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            filter: {
-              kind: 'type',
-              value: 'Creature',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'you',
-            },
-          ],
-          effects: [
-            {
-              op: 'putCounters',
-              target: 0,
-              counter: '+1/+1',
-              count: {
-                kind: 'spellManaValue',
-              },
-            },
-          ],
-          description:
-            "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '35ba750f89a0d4c2a45916b6e6cd1b3d2c6a16c82885ca87700f0c03e90eccd8',
-    behaviorSha256: 'db08228245b342df95b746b41dd6450b4e3efb1a13c9ef22a5e47cd4c4b15c0a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0c6ce7c9-316b-4171-a8fa-ca26af1eecb7',
     name: 'Dark Tutelage',
     handledLines: [
@@ -17348,49 +17009,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '99d1c03ea97240a03d3ee6ef793de4390dbba290f46e5550df83083494cfadb9',
     behaviorSha256: 'fe3810110f1681b3e8058aafc4524937c7dd2516a24e21cd5fbdc710124fd29f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '164b064e-de50-468a-b874-b054897a5be9',
-    name: 'Faerie Bladecrafter',
-    handledLines: [
-      'When this creature dies, each opponent loses X life and you gain X life, where X is its power.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachOpponentLosesLife',
-              amount: {
-                kind: 'powerOfSource',
-              },
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'powerOfSource',
-              },
-            },
-          ],
-          description:
-            'When this creature dies, each opponent loses X life and you gain X life, where X is its power.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '03b332210c0ef75416d74fdcd27cc0d90b0a34328e9a4a315d9708359bbc3cb6',
-    behaviorSha256: 'aed0fe20af1963f09b5fb09cf5d099b37c8177937d9f1edf8994b15f17dc4c3f',
     acceptedBy: 'main-thread',
   },
   {
@@ -34524,69 +34142,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '132786bb-157c-4e2c-8f82-13df6a667448',
-    name: 'Dross Scorpion',
-    handledLines: [
-      'Whenever this creature or another artifact creature dies, you may untap target artifact.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Artifact',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [
-            {
-              kind: 'artifact',
-            },
-          ],
-          effects: [
-            {
-              op: 'untapTarget',
-              target: 0,
-            },
-          ],
-          description:
-            'Whenever this creature or another artifact creature dies, you may untap target artifact.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '2141ff788320e21b635d702c0671c9e232e833a756cf231f04d19539781ab3d1',
-    behaviorSha256: '871f136296056d3bce7d0331fb6f2afb8a782f59783cd492ad6af6e2d4d9c6c3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7e3fe8e4-e56a-4109-a314-96c44bbe7d22',
     name: 'Fall of the Hammer',
     handledLines: [
@@ -45063,50 +44618,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '88d6c9d24894b95daf1203510dece566949bbde94bc79ed1d033e15932eedea3',
     behaviorSha256: 'eacc238ab1af1faf62080d243cd01787b6b347bc78f67186f2e5b1fda8241c90',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '6d3469dd-d39e-463b-9b41-2f6215a41feb',
-    name: 'The Frightful Four',
-    handledLines: [
-      "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'opponent',
-            filter: {
-              kind: 'not',
-              of: {
-                kind: 'type',
-                value: 'Creature',
-              },
-            },
-            ordinal: 1,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLifeTarget',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'spellManaValue',
-              },
-            },
-          ],
-          description:
-            "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: 'd667037ac224fe2027074d34c7e03f0fa44d12cea7386b561fe05906260049d5',
-    behaviorSha256: 'ed955cd66fafb2e975aeaa5c332f466ca5e77a1eb3b5b37fb6d504d869076986',
     acceptedBy: 'main-thread',
   },
   {

@@ -314,6 +314,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await page.getByRole('button', { name: 'Confirm attacks' }).click();
   }
 
+  /** King Macar's untap trigger is on its way to the stack: aim it at Scenario Ogre. */
+  async function kingMacarTargetsOgre(page: Page): Promise<void> {
+    const ogre = permanent(page, 'P2', 'Scenario Ogre').first();
+    await passStackUntil(page, ogre.and(page.locator('.targetable')));
+    await ogre.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Cast a hand card at one [seat, name] permanent target and wait for it to resolve. */
   async function castAt(page: Page, name: string, target: [string, string], resolves: RegExp) {
     await startCast(page, name);
@@ -5102,6 +5110,128 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await settled(page);
       await expect(permanent(page, 'P1', 'Forest')).toHaveCount(1);
       await expect(hand(page, 'Forest')).toHaveCount(0);
+    },
+    'cenote-scout-reveals-land': async (page) => {
+      await castOnly(page, 'Cenote Scout');
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(
+        permanent(page, 'P1', 'Cenote Scout').filter({ hasText: /1\s*\/\s*1/ }),
+      ).toHaveCount(1);
+    },
+    'cenote-scout-reveals-nonland': async (page) => {
+      await castOnly(page, 'Cenote Scout');
+      const bin = page.getByRole('button', { name: 'Put into graveyard', exact: true });
+      await passStackUntil(page, bin);
+      await bin.click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(
+        permanent(page, 'P1', 'Cenote Scout').filter({ hasText: /2\s*\/\s*2/ }),
+      ).toHaveCount(1);
+    },
+    'phyrexian-awakening-incubates': async (page) => {
+      await castOnly(page, 'Phyrexian Awakening');
+      const incubator = permanent(page, 'P1', 'Incubator').first();
+      await passStackUntil(page, incubator.and(actionable(page)));
+      await activateOnly(page, 'Incubator');
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Phyrexian Token').filter({ hasText: /4\s*\/\s*4/ }),
+      );
+    },
+    'rat-out-shrinks-and-makes-a-rat': async (page) => {
+      await castChoosing(page, 'Rat Out', ['Scenario Elf'], false);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Elf'));
+      await expect(permanent(page, 'P1', 'Rat')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'rat-out-no-target': async (page) => {
+      await castChoosing(page, 'Rat Out', [], true);
+      await passStackUntil(page, permanent(page, 'P1', 'Rat'));
+      await expect(permanent(page, 'P2', 'Scenario Elf')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'fynn-deathtouch-poisons': async (page) => {
+      await attack(page, [
+        ['Scenario Adder', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await passUntil(page, logLine(page, /Fynn, the Fangbearer[^]*resolves/));
+    },
+    'viseling-counts-past-four': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'viseling-never-below-zero': async (page) => {
+      await passUntil(page, logLine(page, /Viseling[^]*resolves/));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'horn-of-greed-land-draws': async (page) => {
+      await playLand(page, 'Forest');
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(permanent(page, 'P1', 'Forest')).toHaveCount(1);
+    },
+    'stab-wound-upkeep-loss': async (page) => {
+      await castAt(page, 'Stab Wound', ['P2', 'Scenario Ogre'], /Stab Wound[^]*resolves/);
+      await passStackUntil(
+        page,
+        permanent(page, 'P2', 'Scenario Ogre').filter({ hasText: /1\s*\/\s*1/ }),
+      );
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(life(page, 'P1').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'lasting-tarfire-after-a-counter': async (page) => {
+      await castAt(page, 'Scenario Growth', ['P1', 'Scenario Bear'], /Scenario Growth[^]*resolves/);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').filter({ hasText: /3\s*\/\s*3/ }),
+      );
+      await attack(page, []);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(life(page, 'P4').filter({ hasText: '38' })).toHaveCount(1);
+      await expect(life(page, 'P1').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'lasting-tarfire-no-counter': async (page) => {
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'king-macar-untaps': async (page) => {
+      await castAt(
+        page,
+        'Scenario Twiddle',
+        ['P1', 'King Macar, the Gold-Cursed'],
+        /Scenario Twiddle[^]*resolves/,
+      );
+      await kingMacarTargetsOgre(page);
+      const yes = page.getByRole('button', { name: 'Yes', exact: true });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Ogre'));
+      await expect(permanent(page, 'P1', 'Gold')).toHaveCount(1);
+    },
+    'king-macar-declines': async (page) => {
+      await castAt(
+        page,
+        'Scenario Twiddle',
+        ['P1', 'King Macar, the Gold-Cursed'],
+        /Scenario Twiddle[^]*resolves/,
+      );
+      await kingMacarTargetsOgre(page);
+      const no = page.getByRole('button', { name: 'No', exact: true });
+      await passStackUntil(page, no);
+      await no.click();
+      await settled(page);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Gold')).toHaveCount(0);
+    },
+    'dark-deal-each-counts-own-hand': async (page) => {
+      await castOnly(page, 'Dark Deal');
+      const discard = page.getByRole('button', { name: 'Discard', exact: true }).first();
+      await passStackUntil(page, discard);
+      await discard.click();
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await expect(hand(page, 'Forest')).toHaveCount(0);
+      await expect(hand(page, 'Island')).toHaveCount(0);
     },
     'mutavault-becomes-every-creature-type': async (page) => {
       await activateNamed(page, 'Mutavault', /becomes a 2\/2/);

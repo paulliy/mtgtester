@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Fynn, the Fangbearer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Adder",
+      "typeLine": "Creature — Snake",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Deathtouch"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fynn-deathtouch-poisons",
+      "title": "Fynn, the Fangbearer: a deathtouch creature gives two poison counters",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Scenario Adder and Scenario Bear."],
+      "expectedOutcome": "P2 loses 4 life and has two poison counters, because only Scenario Adder has deathtouch.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Fynn, the Fangbearer", "Scenario Adder", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "poison": {
+            "player": "P2",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}
