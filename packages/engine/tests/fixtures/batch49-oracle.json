@@ -1,0 +1,1289 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "f9591aa286554c3bb7efa06c920339167130b90670a06f16ca977c149f4640b6",
+      "card": {
+        "oracleId": "dce202c7-fe8e-462a-858e-7a5a69bd5b6b",
+        "scryfallId": "73514b51-6c19-4b3c-9cf9-2cf5028d7708",
+        "name": "Sudden Spoiling",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nUntil end of turn, creatures target player controls lose all abilities and have base power and toughness 0/2.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Split second"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "390bf8ec09c1c35e2d06efa7629c32e2dd7592cc2d339b1048dd84b28bae86e0",
+      "card": {
+        "oracleId": "c1fc5923-c3cd-448a-98d1-c154661c2812",
+        "scryfallId": "248c76d3-b5cb-4582-be17-7cd1d0cb0f58",
+        "name": "Nissa, Resurgent Animist",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Elf Scout",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Scout"
+        ],
+        "oracleText": "Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aed724ff8cbc45e96dfe561b9e140d24f0b3d99eb3c73a78d1e4724bee59ea56",
+      "card": {
+        "oracleId": "16f6438d-2a29-41cb-bf0c-4d02bd66112b",
+        "scryfallId": "39c66895-9c2d-49db-8261-e300a69b6cd5",
+        "name": "Hermit Druid",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Druid"
+        ],
+        "oracleText": "{G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that card into your hand and all other cards revealed this way into your graveyard.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e42583eb3647b5c494fd4092687fe5856b72cc71624064aa6c61f8a8e01d05b2",
+      "card": {
+        "oracleId": "27a7610e-acbe-4a2b-9f61-81b383eb20a5",
+        "scryfallId": "dc420e79-c483-474f-97cd-e9c6a636c306",
+        "name": "The Regalia",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Haste\nWhenever The Regalia attacks, reveal cards from the top of your library until you reveal a land card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a random order.\nCrew 1",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cd7d9043f8d5282a25c915c4dfde5adcd48e8cfdbda82f6b5664a000d25c071",
+      "card": {
+        "oracleId": "e77e8768-3ea8-44f9-aba6-1e023e006946",
+        "scryfallId": "fed09083-a259-4ab5-bb85-aeab9d0b1f7c",
+        "name": "Artifact Mutation",
+        "manaCost": "{R}{G}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target artifact. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that artifact's mana value.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ddd1620b3b7966cac3c2be789150afccb36fafb397d44c01c5b914267793b119",
+      "card": {
+        "oracleId": "446db5a4-21b0-44c1-b12b-d365313dd67a",
+        "scryfallId": "662d3bcc-65f3-4c69-8ea1-446870a1193d",
+        "name": "Clifftop Lookout",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Frog Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Frog",
+          "Scout"
+        ],
+        "oracleText": "Reach\nWhen this creature enters, reveal cards from the top of your library until you reveal a land card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a random order.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b4f6e8e8015494bd390831cd145099e0304fedf68c38cb2d126d92bd082c1b63",
+      "card": {
+        "oracleId": "93e38650-ce22-4ab9-b79d-cc7b6477c075",
+        "scryfallId": "5363c881-443d-43df-afd8-f81e1a1741a2",
+        "name": "The Gold Saucer",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Town",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Town"
+        ],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}: Flip a coin. If you win the flip, create a Treasure token.\n{3}, {T}, Sacrifice two artifacts: Draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8d428994ae2676e48532f1e390484f17a503dcb205f2086302a1775b2de8e039",
+      "card": {
+        "oracleId": "81fa8e6a-5fb8-43de-802f-df5b985c6a7d",
+        "scryfallId": "01feef77-ff30-4f77-892f-6bdae3f0d35c",
+        "name": "Spell Swindle",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f5a3951d3ae1dba794aa85915f768a1eab4726b3b693064d9ae199ecc1f996af",
+      "card": {
+        "oracleId": "44cf5ef4-2b0f-4d9d-bf87-8835424721d0",
+        "scryfallId": "4d007d3c-3356-4394-9bcd-2b2c1031c20b",
+        "name": "Evolutionary Leap",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{G}, Sacrifice a creature: Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f65c9ae96aea865c8681dc2bcef4700700c0c291f44ecc31515f1afe03bebace",
+      "card": {
+        "oracleId": "353dd446-2ea6-41c9-a10f-5a03e4de19b4",
+        "scryfallId": "1642df77-6fe8-47cf-b750-ca4dd9b331ba",
+        "name": "Access Denied",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. Create X 1/1 colorless Thopter artifact creature tokens with flying, where X is that spell's mana value.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8c916f293dafee8c60b824747d342a36ee3f685222a03bc7fb7c42cbb874365",
+      "card": {
+        "oracleId": "6883e79e-0b4f-4fb8-aee3-a3905246a408",
+        "scryfallId": "f50a8dec-b079-4192-9098-6cdc1026c693",
+        "name": "Spinner of Souls",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Spider Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spider",
+          "Spirit"
+        ],
+        "oracleText": "Reach\nWhenever another nontoken creature you control dies, you may reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "36e3775496e6457975bc6992efdd69632e95db93fcc49d93ccb8cb1eff70f5e8",
+      "card": {
+        "oracleId": "5bc66b2d-a93c-449d-a090-b61e1613aa15",
+        "scryfallId": "f5f935cb-4ec2-4131-878b-f8e557d848b9",
+        "name": "Polymorphist's Jest",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9bf0b9723ba653efecdffcdf18492afdd9ca8d961046a1fd3ebc7bb1102342ac",
+      "card": {
+        "oracleId": "099ae8f2-5c84-43ab-aaa1-ea69f2bba784",
+        "scryfallId": "a62a5e55-fa1b-4c70-9293-740dd513d52e",
+        "name": "Elrond, Lord of Rivendell",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elf Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Noble"
+        ],
+        "oracleText": "Whenever Elrond or another creature you control enters, scry 1. If this is the second time this ability has resolved this turn, the Ring tempts you.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "245eebfa3a24496cecef626eba227de367c2f16a927ffad96d25eb0dbd0af1db",
+      "card": {
+        "oracleId": "bff9105f-d8d4-4412-88d9-c9697581ebe9",
+        "scryfallId": "8377fce8-edc8-4926-bf75-57162ff6df9f",
+        "name": "Electrosiphon",
+        "manaCost": "{U}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target spell. You get an amount of {E} (energy counters) equal to its mana value.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f0ecf6144c5c4d376bbdf40a779bb06ead528f3897a07f3af7ac2a45b2a5a212",
+      "card": {
+        "oracleId": "3d36f0ab-d333-4a08-ad1b-5b7e1ddb647c",
+        "scryfallId": "3c8a4c7d-527c-49ea-a115-a9e747c0fd03",
+        "name": "The Ring Goes South",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "The Ring tempts you. Then reveal cards from the top of your library until you reveal X land cards, where X is the number of legendary creatures you control. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b6b3b7953042c5a5e5bd0e1b09d6a94052c752bcb6eda36180a1c1927f49a7dd",
+      "card": {
+        "oracleId": "1d86ae29-4705-4bbc-8922-9b4e031df5b1",
+        "scryfallId": "be662808-e452-407d-b142-bf6f30990b5a",
+        "name": "Magister Sphinx",
+        "manaCost": "{4}{W}{U}{B}",
+        "cmc": 7,
+        "colors": [
+          "B",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "typeLine": "Artifact Creature — Sphinx",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Sphinx"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, target player's life total becomes 10.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "723b061316133d61c22bd6573cf7a25c575771ecca2495b58000bd3510452d4b",
+      "card": {
+        "oracleId": "5da8b86a-a7be-4fb5-9a45-a47d5cb4b372",
+        "scryfallId": "8dbd9fc0-c0df-4119-a0d3-2e1790998c21",
+        "name": "Skyserpent Seeker",
+        "manaCost": "{G}{U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Creature — Snake",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake"
+        ],
+        "oracleText": "Flying, deathtouch\nExhaust — {4}: Reveal cards from the top of your library until you reveal two land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Deathtouch",
+          "Flying",
+          "Exhaust"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eb8148c4493470bdb3437496e103be65ab77c34249ef1633a42d4f0c0ae1040c",
+      "card": {
+        "oracleId": "7e79cb6c-df9a-46d1-b3c6-240297e7d47d",
+        "scryfallId": "6b56ccbc-efc7-4c5c-84be-b63f8c4cd63c",
+        "name": "Curse of Unbinding",
+        "manaCost": "{6}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura Curse",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura",
+          "Curse"
+        ],
+        "oracleText": "Enchant player\nAt the beginning of enchanted player's upkeep, that player reveals cards from the top of their library until they reveal a creature card. Put that card onto the battlefield under your control. That player puts the rest of the revealed cards into their graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c7f94750bac61f4c6c78ee391bc9d2c52f240a2dd9bd528ffd2bdf66fd316c7f",
+      "card": {
+        "oracleId": "24b8177f-5697-4465-9305-cb84307972ae",
+        "scryfallId": "90d1db4c-1e79-410a-92ab-c9d58c5e58a6",
+        "name": "Repay in Kind",
+        "manaCost": "{5}{B}{B}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each player's life total becomes the lowest life total among all players.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "497e7de6eae87e77009cd6c0337495a4a2dacb6d4178d0622e0d1d1a63acfc90",
+      "card": {
+        "oracleId": "039115f2-6322-4674-bc64-f21883ed375a",
+        "scryfallId": "83d274f4-452b-4ff2-b026-83667e9ba98f",
+        "name": "Polymorph",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature. It can't be regenerated. Its controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cad68eb5996821d3b5878e6e39d8cffbc38f82375ecdc6a083ba6b4baeb53dd9",
+      "card": {
+        "oracleId": "3c037103-5af0-40a8-bbbe-7f3f5958b6e9",
+        "scryfallId": "967b7272-33a6-46e9-b0aa-4757aee54b3a",
+        "name": "Vraska, Relic Seeker",
+        "manaCost": "{4}{B}{G}",
+        "cmc": 6,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Planeswalker — Vraska",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Vraska"
+        ],
+        "oracleText": "+2: Create a 2/2 black Pirate creature token with menace.\n−3: Destroy target artifact, creature, or enchantment. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n−10: Target player's life total becomes 1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "6",
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "445ba474dd91b686eb1df18f4fae26a9ca6668df6ce265c0e50c1ab6b04c56cd",
+      "card": {
+        "oracleId": "17c3a888-84d2-4c21-8fa3-d2d825dd7601",
+        "scryfallId": "51b14afb-5603-49af-b545-1277341775ae",
+        "name": "Vedalken Humiliator",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Vedalken Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vedalken",
+          "Wizard"
+        ],
+        "oracleText": "Metalcraft — Whenever this creature attacks, if you control three or more artifacts, creatures your opponents control lose all abilities and have base power and toughness 1/1 until end of turn.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Metalcraft"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f719d126b4f5743bc7c5b381897195070be7d5990e6431ba0168c727056bcd3f",
+      "card": {
+        "oracleId": "74c4c1e2-c50d-4c8f-889a-0d5674dc6d67",
+        "scryfallId": "5c2410cc-4094-48c4-a219-b4fc385b3746",
+        "name": "Turn to Frog",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "daf1e1806d4b25475fb8c85e16809b578f5e6554e89f5500b3a84a460d3582b0",
+      "card": {
+        "oracleId": "447de961-106c-4189-83ce-ca63d487e1cd",
+        "scryfallId": "17d1a10f-ce21-4914-9984-c7c559161230",
+        "name": "Biorhythm",
+        "manaCost": "{6}{G}{G}",
+        "cmc": 8,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Each player's life total becomes the number of creatures they control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ff7ff26afbfd9eaad36d68a12d58c02103682ea2d389bc986c935d041555df6",
+      "card": {
+        "oracleId": "b56cebe0-3752-4ce5-afbd-911543784015",
+        "scryfallId": "2b8414f7-22c3-4e1c-934b-4a0e7acf951d",
+        "name": "Atla Palani, Nest Tender",
+        "manaCost": "{1}{R}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "{2}, {T}: Create a 0/1 green Egg creature token with defender.\nWhenever an Egg you control dies, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c6a8717b94a5f03567dc67e730d37f78bf84707026c2da18f5ccf46e6eb98543",
+      "card": {
+        "oracleId": "f712aed5-d6e0-45d3-ae20-518b765ce9da",
+        "scryfallId": "359b2f2b-7b58-47b6-b00c-8616f981e3a3",
+        "name": "Merfolk Trickster",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "Flash\nWhen this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b723d30caf3335f9b8b1d5fe8e0c27c9eb646bcefcb6ac8b4bedac1068636773",
+      "card": {
+        "oracleId": "4c1c3a0a-5782-4b7d-8b9c-61eea913166d",
+        "scryfallId": "f2fa5133-c238-47e8-befd-3729a3e4303a",
+        "name": "Transmogrify",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target creature. That creature's controller reveals cards from the top of their library until they reveal a creature card. That player puts that card onto the battlefield, then shuffles the rest into their library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "800be11626241eccf8b73ee40dbd41e00f2c1d24e0862143b01454ee80afb68c",
+      "card": {
+        "oracleId": "aeaae9cc-f30f-4d7e-86f3-3132ef47e987",
+        "scryfallId": "fd7ea3f3-900e-4dc5-ad83-1d5c5320d031",
+        "name": "Molten Birth",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Create two 1/1 red Elemental creature tokens, then flip a coin. If you win the flip, return Molten Birth to its owner's hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3dfd51cdc5500b61b8449a86201f7aea17a23ff12e3b82859aa9ac1091d032af",
+      "card": {
+        "oracleId": "77aaaad5-7960-453d-b024-6dacbca3d606",
+        "scryfallId": "93cd9be4-1ce4-4a7c-b2a6-98d3fde0a92b",
+        "name": "Sheltering Word",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature you control gains hexproof until end of turn. You gain life equal to that creature's toughness. (A creature with hexproof can't be the target of spells or abilities your opponents control.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45387521ab72153d444e6620e82fa565aaf8d9f62401095d0af8fddeaf4ac896",
+      "card": {
+        "oracleId": "6067b8d0-5b00-402c-967d-e35a1304fafc",
+        "scryfallId": "e969d1f3-9595-498b-81cb-6cf4df2cad5d",
+        "name": "Nissa, Leyline Tamer",
+        "manaCost": "{3}{W}{U}{B}{R}",
+        "cmc": 7,
+        "colors": [
+          "B",
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elf Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Wizard"
+        ],
+        "oracleText": "Deathtouch, vigilance\nLandfall — Whenever a land you control enters, draw a card. Then if this is the first time this ability has resolved this turn, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Deathtouch",
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "97ea738990b4572c5a343e9599a7792abfe1ef2297ac58b002c958c55d4344a8",
+      "card": {
+        "oracleId": "469da932-8186-4e54-a858-cfc72c4ded96",
+        "scryfallId": "d37cdd3e-4303-4391-aff4-4a543e65a836",
+        "name": "Mirko Vosk, Mind Drinker",
+        "manaCost": "{3}{U}{B}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Vampire",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire"
+        ],
+        "oracleText": "Flying\nWhenever Mirko Vosk deals combat damage to a player, that player reveals cards from the top of their library until they reveal four land cards, then puts those cards into their graveyard.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a4f6506110210f9854faa7cd1b51cade17704724f34427c946b7a7fecdd3bc92",
+      "card": {
+        "oracleId": "50a16634-ebf7-477f-ad6f-23332599f838",
+        "scryfallId": "039fc76d-3b7e-4329-a997-07c25509e421",
+        "name": "Vendetta",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target nonblack creature. It can't be regenerated. You lose life equal to that creature's toughness.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dcbb7ebfd67709bc200492274dd2722ee2218979274d18097c41af27494605a4",
+      "card": {
+        "oracleId": "d40adf5d-5edf-48a0-98f3-fcdbf1b5f25c",
+        "scryfallId": "5b3a4f2a-57ea-4fa0-a76f-3e215a36d1f4",
+        "name": "Nekrataal",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Assassin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Assassin"
+        ],
+        "oracleText": "First strike\nWhen this creature enters, destroy target nonartifact, nonblack creature. That creature can't be regenerated.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2eadec9e0d09aed703ac289c5c7b91c748f824975211f2c712db9c0916476b56",
+      "card": {
+        "oracleId": "8c83d21a-6138-409f-8e00-75dcd14388e2",
+        "scryfallId": "3ce3816e-0f81-40b6-a592-ba2c65243c6d",
+        "name": "Grisly Spectacle",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target nonartifact creature. Its controller mills cards equal to that creature's power.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c763e2afd19a7b61543629901fc4ab5ddd0b6cbb9a72304576de210e2447a6fe",
+      "card": {
+        "oracleId": "39b4a47a-df51-4bd9-9a20-43ac80a5d352",
+        "scryfallId": "24c852a5-4f38-464b-89b6-2100cf405ff5",
+        "name": "Balustrade Spy",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Rogue"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, target player reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d2e405d6cee0ae9af651975952a5a81bc4ceb2a845ddcede3670509c080889a7",
+      "card": {
+        "oracleId": "5eb4403f-f199-4f75-a7c6-e76783f9b07d",
+        "scryfallId": "1eb25a6c-d6b4-465d-990e-f1ab86b26b69",
+        "name": "Liliana the Repentant",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Human Warlock",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Whenever another creature or planeswalker you control enters, mill two cards.\nExhaust — {5}{B}: Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter on Liliana. Activate only as a sorcery. (Activate each exhaust ability only once.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Exhaust",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d5a7538ddbc88cac1a7176f86371a4aa62f9407049ed2f55ff6d8365ccc98f58",
+      "card": {
+        "oracleId": "35142b01-4b8d-4335-a943-a3172fa04573",
+        "scryfallId": "b6250b8b-1943-445f-ada9-30b41eb6d29b",
+        "name": "Mindspring Merfolk",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "Exhaust — {X}{U}{U}, {T}: Draw X cards. Put a +1/+1 counter on each Merfolk creature you control. (Activate each exhaust ability only once.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Exhaust"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

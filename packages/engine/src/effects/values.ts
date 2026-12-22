@@ -332,6 +332,9 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         const definition = spellDefinitionOf(ctx, spell);
         return spellManaValue(definition, spell.announcedX);
       }
+      // A spell this resolution already countered: its mana value on the stack (CR 608.2h).
+      const counteredValue = targetId ? scope.targetSpellManaValues?.[value.target] : undefined;
+      if (counteredValue !== undefined) return counteredValue;
       return targetObjectFacts(ctx, scope, value.target)?.manaValue ?? 0;
     }
     case 'commanderCastCount': {
@@ -380,11 +383,16 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return sourceObjectFacts(ctx, scope)?.power ?? 0;
     case 'toughnessOfSource':
       return sourceObjectFacts(ctx, scope)?.toughness ?? 0;
-    case 'powerOfTarget': {
+    case 'powerOfTarget':
+    case 'toughnessOfTarget': {
       assertNumericReference(value.target);
-      if (value.target === 'source') return sourceObjectFacts(ctx, scope)?.power ?? 0;
-      if (value.target === 'triggerObject') return eventObjectFacts(ctx, scope)?.power ?? 0;
-      return targetObjectFacts(ctx, scope, value.target)?.power ?? 0;
+      const facts =
+        value.target === 'source'
+          ? sourceObjectFacts(ctx, scope)
+          : value.target === 'triggerObject'
+            ? eventObjectFacts(ctx, scope)
+            : targetObjectFacts(ctx, scope, value.target);
+      return (value.kind === 'powerOfTarget' ? facts?.power : facts?.toughness) ?? 0;
     }
     case 'lifeGainedThisTurn':
       return ctx.state.lifeGainedThisTurn[scope.controllerId] ?? 0;

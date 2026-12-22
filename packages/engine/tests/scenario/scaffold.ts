@@ -348,6 +348,19 @@ function addEffect(
       if (value.creature === true && !destroyed.creature) return null;
       return destroyed.count;
     }
+    // "Equal to that creature's toughness": the printed size of the creature already placed for the
+    // slot. An effect that also changed its size makes the draft wrong, and its dry run rejects it.
+    if (
+      typeof value === 'object' &&
+      value !== null &&
+      (value.kind === 'toughnessOfTarget' || value.kind === 'powerOfTarget')
+    ) {
+      const placed = draft.support.get(
+        (typeof value.target === 'number' ? draft.slotChoice.get(value.target) : undefined) ?? '',
+      );
+      const size = Number(value.kind === 'powerOfTarget' ? placed?.power : placed?.toughness);
+      return Number.isInteger(size) && size > 0 ? size : null;
+    }
     const n = constant(value);
     return n === null || n < 0 ? null : n;
   };

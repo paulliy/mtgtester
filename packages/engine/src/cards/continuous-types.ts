@@ -45,6 +45,11 @@ export type ContinuousOp =
       setTypes?: string[];
       setSubtypes?: string[];
       /**
+       * Replace the creature types and keep every other subtype ("becomes a blue Frog", CR
+       * 205.1b): an artifact creature stays an artifact, and an Equipment stays an Equipment.
+       */
+      setCreatureSubtypes?: string[];
+      /**
        * "Isn't a creature" (Theros Gods): removes the creature card type and, unless it is also
        * Kindred, the creature types that went with it (CR 205.1a).
        */
@@ -147,6 +152,8 @@ export interface Characteristics {
   protectionFrom: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */
   cantBeBlocked: boolean;
+  /** `cantBeBlocked` came from a continuous effect, so losing its own abilities keeps it. */
+  imposedCantBeBlocked?: true;
   /** Static goad requirements, stored as the controlling player id. */
   staticGoadedBy?: string[];
   /** Static attack requirement checked by combat. */

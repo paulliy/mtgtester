@@ -224,6 +224,7 @@ const valueShapes = {
   timesAttackedThisTurn: {},
   toughnessOfSource: {},
   powerOfTarget: { target: reference },
+  toughnessOfTarget: { target: reference },
   opponentsLostLifeThisTurn: {},
   mostLifeLostThisTurn: { who: oneOf('you', 'opponents', 'players') },
   lifeGainedThisTurn: {},
@@ -435,6 +436,7 @@ const effectExpressions = {
   grantAbilityEachUntilEot: { selector: selector },
   denyKeywordsEachUntilEot: { selector: selector },
   loseKeywordsEachUntilEot: { selector: selector },
+  rewriteUntilEot: { selector: optional(selector) },
   grantKeywordToAttackGroupUntilEot: {},
   putCountersOnCreatureOfChoice: { count: finite },
   returnBlockedCreatureAtEndOfCombat: {},
@@ -487,6 +489,13 @@ const effectExpressions = {
   halfLifeDrainTargetOpponent: {},
   loseHalfLifeTarget: {},
   doubleLifeTotal: {},
+  setLifeTotal: {
+    amount: (value, path, issues) => {
+      if (typeof value === 'string') oneOf('startingLife', 'lowestLife')(value, path, issues);
+      else numberValue(value, path, issues);
+    },
+  },
+  revealUntil: { filter: selector, count: numberValue },
   tombBladeHit: {},
   emptyLibraryCreatureOrLose: {},
   exileResolvingSpell: {},
