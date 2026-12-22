@@ -353,7 +353,6 @@ function registerPr11LifecycleOverrides(): void {
     '8430ae03-2d4c-4031-aa29-4d53815ded78',
     'Negative Zone Portal',
     [
-      'unrecognized rules text: "{2}, {T}: Exile target card from an opponent\'s graveyard. If it\'s a creature card, draw a card."',
       'unrecognized rules text: "At the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner\'s hand."',
     ],
     {

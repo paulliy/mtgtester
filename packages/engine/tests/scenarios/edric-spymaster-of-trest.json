@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Edric, Spymaster of Trest",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "edric-its-controller-may-draw",
+      "title": "Edric, Spymaster of Trest: the creature's controller may draw",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear. When the trigger resolves, draw."],
+      "expectedOutcome": "P2 is at 38 life and P1 has drawn Island.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Edric, Spymaster of Trest", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Draw"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "edric-may-decline",
+      "title": "Edric, Spymaster of Trest: its controller may decline the card",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear. When the trigger resolves, don't draw."],
+      "expectedOutcome": "P2 is at 38 life and Island stays in P1's library.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Edric, Spymaster of Trest", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Don't"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

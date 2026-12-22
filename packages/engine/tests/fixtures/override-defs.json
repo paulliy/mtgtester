@@ -22630,35 +22630,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "581425e6-3128-4f83-9efc-17028fc65078",
-    "name": "Barrier Breach",
-    "handledLines": [
-      "Exile up to three target enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile up to three target enchantments.",
-        "effects": [
-          {
-            "op": "exileEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "kind": "enchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5818b31e-2e86-4230-937e-478e14534f91",
     "name": "Scion of Opulence",
     "handledLines": [
@@ -32993,8 +32964,7 @@
     "oracleId": "8430ae03-2d4c-4031-aa29-4d53815ded78",
     "name": "Negative Zone Portal",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner's hand.\"",
-      "unrecognized rules text: \"{2}, {T}: Exile target card from an opponent's graveyard. If it's a creature card, draw a card.\""
+      "unrecognized rules text: \"At the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner's hand.\""
     ],
     "def": {
       "activatedAbilities": [
@@ -36147,79 +36117,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "921345ce-2eaf-4b95-b65d-1c27204665ed",
-    "name": "Transmogrifying Wand",
-    "handledLines": [
-      "{1}, {T}, Remove a charge counter from this artifact: Destroy target creature. Its controller creates a 2/4 white Ox creature token. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}, Remove a charge counter from this artifact: Destroy target creature. Its controller creates a 2/4 white Ox creature token. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "destroyAndCreateTokenForController",
-                "spec": {
-                  "colors": [
-                    "W"
-                  ],
-                  "name": "Ox",
-                  "power": 2,
-                  "subtypes": [
-                    "Ox"
-                  ],
-                  "toughness": 4,
-                  "typeLine": "Token Creature — Ox",
-                  "types": [
-                    "Creature"
-                  ]
-                },
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 1,
-              "counter": "charge",
-              "kind": "removeCounters"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "92392467-a22f-4dd7-a0eb-393bef956dc0",
@@ -55483,107 +55380,6 @@
     }
   },
   {
-    "oracleId": "da363da1-aecf-4d49-8e77-8dc56981a741",
-    "name": "Emergency Eject",
-    "handledLines": [
-      "Destroy target nonland permanent. Its controller creates a Lander token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target nonland permanent. Its controller creates a Lander token.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "destroyAndCreateTokenForController",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-                    "effects": [
-                      {
-                        "destinations": [
-                          {
-                            "tapped": true,
-                            "zone": "battlefield"
-                          }
-                        ],
-                        "filter": {
-                          "kind": "allOf",
-                          "of": [
-                            {
-                              "kind": "supertype",
-                              "value": "Basic"
-                            },
-                            {
-                              "kind": "type",
-                              "value": "Land"
-                            }
-                          ]
-                        },
-                        "op": "searchLibrary"
-                      },
-                      {
-                        "op": "shuffle"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Lander",
-              "power": null,
-              "subtypes": [
-                "Lander"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Lander",
-              "types": [
-                "Artifact"
-              ]
-            },
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "nonlandPermanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "da93264e-4e04-401a-9809-e4e1056cf604",
     "name": "Inkshield",
     "handledLines": [
@@ -56657,88 +56453,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "ded78090-c6a1-4c9d-b7b9-b433b1d963b6",
-    "name": "Blot Out the Sky",
-    "handledLines": [
-      "Create X tapped 2/1 white and black Inkling creature tokens with flying. If X is 6 or more, destroy all noncreature, nonland permanents."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create X tapped 2/1 white and black Inkling creature tokens with flying. If X is 6 or more, destroy all noncreature, nonland permanents.",
-        "effects": [
-          {
-            "count": {
-              "kind": "xValue"
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W",
-                "B"
-              ],
-              "keywords": [
-                "flying"
-              ],
-              "name": "Inkling",
-              "power": 2,
-              "subtypes": [
-                "Inkling"
-              ],
-              "toughness": 1,
-              "typeLine": "Token Creature — Inkling",
-              "types": [
-                "Creature"
-              ]
-            },
-            "tapped": true
-          },
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "compareValues",
-              "left": {
-                "kind": "xValue"
-              },
-              "right": {
-                "kind": "const",
-                "n": 6
-              }
-            },
-            "else": [],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "op": "destroyEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "df08ac72-010f-42f8-beb3-6d645c638e1e",
@@ -58394,44 +58108,6 @@
               }
             },
             "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e2a35850-92c5-40ab-8697-2e995819d7ac",
-    "name": "Armaggon, Future Shark",
-    "handledLines": [
-      "When ~ enters, destroy up to three target creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Armaggon enters, destroy up to three target creatures.",
-          "effects": [
-            {
-              "op": "destroyEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 3,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -66849,70 +66525,6 @@
     }
   },
   {
-    "oracleId": "ff3de07d-86c3-49e1-9de0-97c85301ff93",
-    "name": "Parasitic Impetus",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever enchanted creature attacks, its controller loses 2 life and you gain 2 life.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addGoad": true,
-            "layer": 6
-          }
-        }
-      ],
-      "triggers": [
-        {
-          "description": "When the enchanted creature attacks, its controller loses 2 and you gain 2",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "ff6b52b7-ae3c-465b-b10e-901160e5230e",
     "name": "Nils, Discipline Enforcer",
     "handledLines": [
@@ -70490,44 +70102,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-armaggon-future-shark",
-    "name": "Armaggon, Future Shark",
-    "handledLines": [
-      "When ~ enters, destroy up to three target creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Armaggon enters, destroy up to three target creatures.",
-          "effects": [
-            {
-              "op": "destroyEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 3,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-armored-skyhunter",
     "name": "Armored Skyhunter",
     "handledLines": [
@@ -71922,35 +71496,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-barrier-breach",
-    "name": "Barrier Breach",
-    "handledLines": [
-      "Exile up to three target enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile up to three target enchantments.",
-        "effects": [
-          {
-            "op": "exileEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "kind": "enchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-basri-s-lieutenant",
     "name": "Basri's Lieutenant",
     "handledLines": [
@@ -73262,88 +72807,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-blot-out-the-sky",
-    "name": "Blot Out the Sky",
-    "handledLines": [
-      "Create X tapped 2/1 white and black Inkling creature tokens with flying. If X is 6 or more, destroy all noncreature, nonland permanents."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create X tapped 2/1 white and black Inkling creature tokens with flying. If X is 6 or more, destroy all noncreature, nonland permanents.",
-        "effects": [
-          {
-            "count": {
-              "kind": "xValue"
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W",
-                "B"
-              ],
-              "keywords": [
-                "flying"
-              ],
-              "name": "Inkling",
-              "power": 2,
-              "subtypes": [
-                "Inkling"
-              ],
-              "toughness": 1,
-              "typeLine": "Token Creature — Inkling",
-              "types": [
-                "Creature"
-              ]
-            },
-            "tapped": true
-          },
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "compareValues",
-              "left": {
-                "kind": "xValue"
-              },
-              "right": {
-                "kind": "const",
-                "n": 6
-              }
-            },
-            "else": [],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "op": "destroyEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-blunt-the-assault",
@@ -84932,107 +84395,6 @@
               ]
             },
             "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-emergency-eject",
-    "name": "Emergency Eject",
-    "handledLines": [
-      "Destroy target nonland permanent. Its controller creates a Lander token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target nonland permanent. Its controller creates a Lander token.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "destroyAndCreateTokenForController",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-                    "effects": [
-                      {
-                        "destinations": [
-                          {
-                            "tapped": true,
-                            "zone": "battlefield"
-                          }
-                        ],
-                        "filter": {
-                          "kind": "allOf",
-                          "of": [
-                            {
-                              "kind": "supertype",
-                              "value": "Basic"
-                            },
-                            {
-                              "kind": "type",
-                              "value": "Land"
-                            }
-                          ]
-                        },
-                        "op": "searchLibrary"
-                      },
-                      {
-                        "op": "shuffle"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Lander",
-              "power": null,
-              "subtypes": [
-                "Lander"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Lander",
-              "types": [
-                "Artifact"
-              ]
-            },
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "nonlandPermanent"
           }
         ]
       }
@@ -106549,8 +105911,7 @@
     "oracleId": "oracle-negative-zone-portal",
     "name": "Negative Zone Portal",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner's hand.\"",
-      "unrecognized rules text: \"{2}, {T}: Exile target card from an opponent's graveyard. If it's a creature card, draw a card.\""
+      "unrecognized rules text: \"At the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner's hand.\""
     ],
     "def": {
       "activatedAbilities": [
@@ -109248,70 +108609,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-parasitic-impetus",
-    "name": "Parasitic Impetus",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever enchanted creature attacks, its controller loses 2 life and you gain 2 life.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addGoad": true,
-            "layer": 6
-          }
-        }
-      ],
-      "triggers": [
-        {
-          "description": "When the enchanted creature attacks, its controller loses 2 and you gain 2",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-path-of-discovery",
@@ -127094,79 +126391,6 @@
                 "generic": 0
               },
               "kind": "mana"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-transmogrifying-wand",
-    "name": "Transmogrifying Wand",
-    "handledLines": [
-      "{1}, {T}, Remove a charge counter from this artifact: Destroy target creature. Its controller creates a 2/4 white Ox creature token. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}, Remove a charge counter from this artifact: Destroy target creature. Its controller creates a 2/4 white Ox creature token. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "destroyAndCreateTokenForController",
-                "spec": {
-                  "colors": [
-                    "W"
-                  ],
-                  "name": "Ox",
-                  "power": 2,
-                  "subtypes": [
-                    "Ox"
-                  ],
-                  "toughness": 4,
-                  "typeLine": "Token Creature — Ox",
-                  "types": [
-                    "Creature"
-                  ]
-                },
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 1,
-              "counter": "charge",
-              "kind": "removeCounters"
             }
           ],
           "timing": "sorcery"

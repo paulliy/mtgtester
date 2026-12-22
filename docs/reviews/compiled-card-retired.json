@@ -135,6 +135,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Armaggon, Future Shark",
+      "oracleId": "e2a35850-92c5-40ab-8697-2e995819d7ac",
+      "patchSha256": "0d240b6e84cf4a84d7f5a72fdcb83275367480ec20abf519d42a180dbba12e46",
+      "batch": "chunk-011",
+      "reason": "The interpreter reads this line since coverage batch 50."
+    },
+    {
       "name": "Artifact Mutation",
       "oracleId": "e77e8768-3ea8-44f9-aba6-1e023e006946",
       "patchSha256": "7ff9b5b06986797f14fea6153d9d513cf9cd9a31849c450990e95c9cd65a68a6",
@@ -196,6 +203,13 @@
       "patchSha256": "7ce2d98f1b4df4c29ce1ce79f9fd281d387eab245b5db5f72f35f91b1db289d0",
       "batch": "chunk-011",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Barrier Breach",
+      "oracleId": "581425e6-3128-4f83-9efc-17028fc65078",
+      "patchSha256": "bcca18c7b542f3b6deb9be038c606c2807b8f09c85d6ff1af802caea52dac552",
+      "batch": "chunk-014",
+      "reason": "The interpreter reads this line since coverage batch 50."
     },
     {
       "name": "Bartolomé del Presidio",
@@ -308,6 +322,13 @@
       "patchSha256": "038882f356963a5d9463c6da9e4b610b8517a8bec4fa7659c5a4eb3c3f086501",
       "batch": "chunk-010",
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
+    },
+    {
+      "name": "Blot Out the Sky",
+      "oracleId": "ded78090-c6a1-4c9d-b7b9-b433b1d963b6",
+      "patchSha256": "7045f09a2be8df4a31cf49ce1c15c54cbe505db641948c6e9a042219c713381b",
+      "batch": "chunk-010",
+      "reason": "The interpreter reads this line since coverage batch 50."
     },
     {
       "name": "Bonders' Enclave",
@@ -777,6 +798,13 @@
       "patchSha256": "dc0f8f263622cac1ef3ec4e3d132fe8507a476700e99becf767c190bcc1a5e2a",
       "batch": "chunk-010",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Emergency Eject",
+      "oracleId": "da363da1-aecf-4d49-8e77-8dc56981a741",
+      "patchSha256": "dfc88e2ab422ccb41d2faf496a2b20079315bfe43d1f68efea90f7b8230bc0d3",
+      "batch": "chunk-010",
+      "reason": "The interpreter reads this line since coverage batch 50."
     },
     {
       "name": "Empress Galina",
@@ -2716,6 +2744,13 @@
       "patchSha256": "46b834ce0653293da4b4028b04410720eaf6aa39b66ed4ca445953b82d8da144",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Transmogrifying Wand",
+      "oracleId": "921345ce-2eaf-4b95-b65d-1c27204665ed",
+      "patchSha256": "6c925b0c1ed4e77cd27509c2be99813a1963f5c85e737b44c8153a8fe2c2ec56",
+      "batch": "chunk-009",
+      "reason": "The interpreter reads this line since coverage batch 50."
     },
     {
       "name": "Treetop Village",

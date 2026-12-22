@@ -82,11 +82,64 @@ function mergeCoinFlip(line: string, fragments: Fragments): string {
   );
 }
 
+/** What may follow "reveal the top card of your library." and still be about that card. */
+const TOP_CARD_FOLLOW_UP =
+  "(?:If (?:it's an? |an? [^.\"]+? card is revealed this way, |you don't put (?:it|that card) onto the battlefield, )|You may put (?:it|that card) onto the battlefield if it's |Otherwise, )[^.\"]+";
+const TOP_CARD_RE = new RegExp(
+  `\\b((?:reveals?|look at) the top card of (?:your|their) library)((?:\\. ${TOP_CARD_FOLLOW_UP})+)(?=\\.$|\\. |$)`,
+  'i',
+);
+
+/**
+ * "Reveal the top card of your library. If it's a creature card, put it onto the battlefield.
+ * Otherwise, …" (Coiling Oracle, Lurking Predators): `parseEffectText` reads this wording whole, as
+ * a one-card `lookAtTopN`, except for "a permanent card", which its search filters don't know.
+ */
+export const TOP_CARD_IF_RE =
+  /^(look at|reveal) the top card of your library\. if it's (?:a|an) (.+?), (you may )?(reveal it and )?put (?:it|that card) (onto the battlefield( tapped)?|into your hand)(?:\. (?:if you don't put the card (onto the battlefield|into your hand), (you may )?put it|otherwise, (you may )?put (?:it|that card)) (into your hand|into your graveyard|on the bottom of your library))?$/;
+
+/** "Reveal the top card of your library. If it's a creature card, A. Otherwise, B." */
+function mergeTopCard(line: string, fragments: Fragments): string {
+  return line.replace(TOP_CARD_RE, (whole, head: string, rest: string) => {
+    // Every other "look at the top card" wording is read whole by its own parser (Herald's Horn,
+    // Risen Reef, Lantern of Revealing).
+    if (
+      /^look/i.test(head) &&
+      !/^\. If it's a permanent card, you may put (?:it|that card) onto the battlefield\./.test(
+        rest,
+      )
+    )
+      return whole;
+    const single = TOP_CARD_IF_RE.exec(whole.toLowerCase());
+    if (single !== null && single[2]?.startsWith('permanent card') !== true) return whole;
+    const merged = head + rest.replace(/\. (?=If |You may |Otherwise, )/g, '; ');
+    fragments.push([merged, whole]);
+    return merged;
+  });
+}
+
+/** "If it was a creature card, A. Otherwise, B." about the previous sentence's target. */
+function mergeOtherwise(line: string, fragments: Fragments): string {
+  return line.replace(
+    /\b(If it was an? [^."]+? card, [^."]+)((?:\. If it was an? [^."]+? card, [^."]+)*)\. (Otherwise, [^."]+)(?=\.|$)/,
+    (whole, first: string, more: string, otherwise: string) => {
+      const merged = `${first}${more.replace(/\. (?=If )/g, '; ')}; ${otherwise}`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   return text
     .split('\n')
-    .map((line) => mergeCoinFlip(mergeRevealUntil(line, fragments), fragments))
+    .map((line) =>
+      mergeOtherwise(
+        mergeTopCard(mergeCoinFlip(mergeRevealUntil(line, fragments), fragments), fragments),
+        fragments,
+      ),
+    )
     .join('\n');
 }
 
@@ -98,11 +151,17 @@ export function printedWording(text: string, fragments: Fragments): string {
 /** `value` with the printed wording in every description and resolution-count key inside it. */
 export function withPrintedDescriptions<T>(value: T, fragments: Fragments): T {
   if (fragments.length === 0) return value;
-  return JSON.parse(JSON.stringify(value), (key, entry: unknown) =>
-    (key === 'description' || key === 'key') && typeof entry === 'string'
-      ? printedWording(entry, fragments)
-      : entry,
-  ) as T;
+  // Copied by hand: a JSON round trip would turn an unlimited target count into null.
+  const copy = (entry: unknown, key: string): unknown => {
+    if (typeof entry === 'string')
+      return key === 'description' || key === 'key' ? printedWording(entry, fragments) : entry;
+    if (Array.isArray(entry)) return entry.map((item) => copy(item, ''));
+    if (entry === null || typeof entry !== 'object') return entry;
+    return Object.fromEntries(
+      Object.entries(entry).map(([name, item]) => [name, copy(item, name)]),
+    );
+  };
+  return copy(value, '') as T;
 }
 
 export interface LinkedOptions {

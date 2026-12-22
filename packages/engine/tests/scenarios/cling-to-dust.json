@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "card": "Cling to Dust",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cling-to-dust-creature-card-gains-life",
+      "title": "Cling to Dust: exiling a creature card gains 3 life",
+      "clauses": [1],
+      "instructions": ["Cast Cling to Dust on Scenario Bear in P2's graveyard."],
+      "expectedOutcome": "Scenario Bear is exiled and P1 gains 3 life (43). P1 draws nothing.",
+      "seats": {
+        "P1": {
+          "hand": ["Cling to Dust"],
+          "battlefield": ["Swamp"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cling to Dust/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cling-to-dust-other-card-draws",
+      "title": "Cling to Dust: exiling any other card draws a card",
+      "clauses": [1],
+      "instructions": ["Cast Cling to Dust on Scenario Study in P2's graveyard."],
+      "expectedOutcome": "Scenario Study is exiled and P1 draws Island. P1 stays at 40 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Cling to Dust"],
+          "battlefield": ["Swamp"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cling to Dust/",
+          "targets": ["Scenario Study"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Study"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

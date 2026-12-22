@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { createsTokens } from './grammar/follow-ups';
 import {
   mergeLinkedSentences,
   printedWording,
@@ -1588,11 +1589,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
         // "{X}: Until end of turn, creatures you control have base power and toughness X/X"
         // (Mirror Entity): X is announced as the ability is activated (CR 107.3a, 602.2b).
         ...(costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0) ? { xBound: true } : {}),
-        ...(effects.filter(
-          (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
-        ).length === 1
-          ? { afterCreateToken: true }
-          : {}),
+        ...(effects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
         ...(lastTarget === undefined
           ? {}
           : { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }),
@@ -6590,11 +6587,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const slotsBefore = lineTargets.length;
         const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
           allocCount: lineAllocCount,
-          ...(lineEffects.filter(
-            (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
-          ).length === 1
-            ? { afterCreateToken: true }
-            : {}),
+          ...(lineEffects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
           ...(lastTarget === undefined
             ? {}
             : { lastTarget, lastTargetHere: targetStaysOnBattlefield(lineEffects, lastTarget) }),

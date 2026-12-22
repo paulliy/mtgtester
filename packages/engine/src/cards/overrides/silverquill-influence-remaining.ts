@@ -239,28 +239,8 @@ export function registerSILVERQUILL_INFLUENCE_REMAININGOverrides(): void {
   // Martial Impetus: restored in coverage PR05. The interpreter reads the +1/+1 and goad on the
   // enchanted creature, and its attack trigger pumps each other creature attacking an opponent of
   // the Aura's controller, not every creature in combat.
-  defineCard(
-    'ff3de07d-86c3-49e1-9de0-97c85301ff93',
-    'Parasitic Impetus',
-    [
-      'unrecognized rules text: "Whenever enchanted creature attacks, its controller loses 2 life and you gain 2 life."',
-    ],
-    {
-      ...auraBuff(2, 2, [], true),
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: { when: 'attacks', subject: { kind: 'permanent', selector: ATTACHED } },
-          targets: [],
-          effects: [
-            { op: 'loseLifeTarget', target: 'eventPlayer', amount: constant(2) },
-            { op: 'gainLife', amount: constant(2) },
-          ],
-          description: 'When the enchanted creature attacks, its controller loses 2 and you gain 2',
-        },
-      ],
-    },
-  );
+  // Parasitic Impetus: restored in coverage batch 50. The interpreter reads "its controller" as the
+  // controller of the creature that attacked.
   // Affinity plus targeting a modified permanent is not fully modeled.
   unimplemented('9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd', 'Pearl-Ear, Imperial Advisor', []);
   // Promise of Loyalty: authored in white-black-control-promise.ts (recorded in coverage PR07).

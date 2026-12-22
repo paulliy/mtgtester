@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "card": "Descent of the Dragons",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Statue",
+      "typeLine": "Creature — Golem",
+      "manaCost": "{4}",
+      "power": "4",
+      "toughness": "4",
+      "oracleText": "Indestructible"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "descent-of-the-dragons-one-each",
+      "title": "Descent of the Dragons: each destroyed creature's controller creates a Dragon",
+      "clauses": [1],
+      "instructions": [
+        "Cast Descent of the Dragons on your Scenario Bear and on P2's Scenario Ogre."
+      ],
+      "expectedOutcome": "Both creatures are destroyed. P1 and P2 each have one 4/4 Dragon.",
+      "seats": {
+        "P1": {
+          "hand": ["Descent of the Dragons"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Descent of the Dragons/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Dragon",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Dragon",
+            "power": 4,
+            "toughness": 4,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "descent-of-the-dragons-indestructible-makes-none",
+      "title": "Descent of the Dragons: a creature that wasn't destroyed makes no Dragon",
+      "clauses": [1],
+      "instructions": [
+        "Cast Descent of the Dragons on your Scenario Bear and on P2's indestructible Scenario Statue."
+      ],
+      "expectedOutcome": "Scenario Statue stays, so only P1 has a Dragon.",
+      "seats": {
+        "P1": {
+          "hand": ["Descent of the Dragons"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Statue"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Descent of the Dragons/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Statue"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dragon",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Statue"],
+            "lacks": ["Dragon"]
+          }
+        }
+      ]
+    }
+  ]
+}
