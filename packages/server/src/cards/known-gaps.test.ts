@@ -78,10 +78,10 @@ describe('known engine gap detectors', () => {
   );
 
   it('make the compiler refuse a patch that uses an open gap, and pass a clean one', () => {
-    // Lotus Field was retired for its one-at-a-time "sacrifice two", an open gap; it is
+    // Planar Engineering was retired for its one-at-a-time "sacrifice two", an open gap; it is
     // unmodeled, so it is a compile target.
-    const field = compileTarget(pinned.get('Lotus Field')!)!;
-    const issues = knownGapIssues(field, patches.get('Lotus Field')!.def);
+    const target = compileTarget(pinned.get('Planar Engineering')!)!;
+    const issues = knownGapIssues(target, patches.get('Planar Engineering')!.def);
     expect(issues).toHaveLength(1);
     expect(issues[0]).toMatch(/^known engine gap sequential-group-move: /);
 
@@ -97,7 +97,7 @@ describe('known engine gap detectors', () => {
         },
       ],
     } as Partial<CardDefinition>;
-    expect(knownGapIssues(field, clean)).toEqual([]);
+    expect(knownGapIssues(target, clean)).toEqual([]);
   });
 
   it('stop refusing a shape once its gap is closed', () => {
