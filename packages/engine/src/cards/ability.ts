@@ -3068,6 +3068,8 @@ export type TriggerHead =
        * (Nalfeshnee); `yourGraveyard` / `yourLibrary` are the caster's own zone (Melek).
        */
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
+      /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
+      orCopies?: true;
     }
   /**
    * "At the beginning of your/each upkeep|end step" — `player` says whose step counts.

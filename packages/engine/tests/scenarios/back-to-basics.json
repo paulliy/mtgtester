@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Back to Basics",
+  "supportCards": [
+    {
+      "name": "Scenario Vale",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "back-to-basics-nonbasic-stays-tapped",
+      "title": "Back to Basics: a nonbasic land stays tapped",
+      "clauses": [1],
+      "instructions": ["Cast Back to Basics.", "Pass to P2's turn."],
+      "expectedOutcome": "After P2's untap step the tapped Scenario Vale is still tapped and P2's Forest untapped.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Back to Basics"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Vale",
+              "tapped": true
+            },
+            {
+              "card": "Forest",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Back to Basics/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Vale",
+            "equals": true,
+            "player": "P2"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": false,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "back-to-basics-only-lands",
+      "title": "Back to Basics: a nonland permanent untaps",
+      "clauses": [1],
+      "instructions": ["Pass to P2's turn with Back to Basics on the battlefield."],
+      "expectedOutcome": "P2's Scenario Bear untaps as usual; only the nonbasic land stays tapped.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Back to Basics"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Vale",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Vale",
+            "equals": true,
+            "player": "P2"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

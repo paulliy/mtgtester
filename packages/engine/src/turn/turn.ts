@@ -24,6 +24,7 @@ import {
 } from '../state/objects';
 import {
   gatherRuleStatics,
+  ruleStaticView,
   getDefByOracleId,
   hasNoMaximumHandSize,
   triggersOf,
@@ -178,6 +179,23 @@ function untapStep(ctx: GameContext): void {
   }
 
   let untapped = 0;
+  // Which permanents untap is determined before any of them does (CR 502.3).
+  const staysTapped = gatherRuleStatics(ctx).flatMap((entry) =>
+    entry.static.kind === 'doesntUntapMatching'
+      ? [{ filter: entry.static.filter, view: ruleStaticView(ctx, entry) }]
+      : [],
+  );
+  const heldTapped = new Set(
+    staysTapped.length === 0
+      ? []
+      : ctx.state.battlefield
+          .filter(
+            (perm) =>
+              perm.controllerId === ap.id &&
+              staysTapped.some(({ filter, view }) => matchesSelector(ctx, perm, filter, view)),
+          )
+          .map((perm) => perm.id),
+  );
   for (const perm of ctx.state.battlefield) {
     if (perm.controllerId !== ap.id) continue;
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
@@ -188,6 +206,7 @@ function untapStep(ctx: GameContext): void {
       delete perm.skipsNextUntap;
       continue;
     }
+    if (heldTapped.has(perm.id)) continue;
     // Mana Vault's restriction is a static ability: a permanent that has lost its abilities
     // (Song of the Dryads) untaps normally (CR 613.1f).
     if (

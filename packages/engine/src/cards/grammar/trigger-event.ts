@@ -53,11 +53,8 @@ export const AGGREGATE_TRIGGER_HEAD_RE =
 
 /**
  * "Whenever you cast a Dragon spell" (CR 603.2) / "Whenever you cast OR COPY an instant or
- * sorcery spell" (Archmage Emeritus, Storm-Kiln Artist) — the "or copy" half is read onto the
- * same `castsSpell` trigger head rather than added as a real copy-event (the engine has none),
- * an intentionally under-permissive reading (ADR 0010): the ability fires correctly whenever the
- * spell is actually CAST, only silently missing the strictly rarer copy case, rather than being
- * left unmodeled over one clause it cannot fully honor.
+ * sorcery spell" (Archmage Emeritus, Storm-Kiln Artist) — the "or copy" half is the
+ * `orCopies` flag on the same `castsSpell` head.
  */
 export const TOKEN_CREATED_TRIGGER_HEAD_RE =
   /^whenever (you|a player|an opponent) create(?:s)? ((?:one or more |a )?(?:creature )?tokens?), (.*)$/;
@@ -588,6 +585,9 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
         when: 'castsSpell',
         caster: cast[1] === 'you' ? 'you' : cast[1] === 'an opponent' ? 'opponent' : 'each',
         ...(filter === ANY_SPELL ? {} : { filter }),
+        ...(/^whenever (?:you|an opponent|a player) casts? or cop(?:y|ies) /.test(firstLine)
+          ? { orCopies: true as const }
+          : {}),
         ...(origin === null
           ? {}
           : {

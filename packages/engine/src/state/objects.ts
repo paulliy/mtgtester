@@ -35,6 +35,7 @@ import { captureObjectFacts, eventObjectScope } from '../cards/source-identity';
 import type { ObjectFacts } from '../cards/source-identity';
 import { evaluateCondition, resolveCondition } from '../cards/condition';
 import type { BackFace, CardDefinition, StaticEffect } from '../cards/definition';
+import type { DoubledTriggerEvent, RuleStatic } from '../cards/rule-statics';
 import { assertValidModeledDefinition } from '../cards/authoring-validation';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import { selectMatches } from '../cards/selector';
@@ -1764,6 +1765,8 @@ export function* moveObject(
         owner.hand.push(next);
         break;
       case 'graveyard':
+        if ((ctx.defs.get(next.oracleId)?.graveyardStatics?.length ?? 0) > 0)
+          (next as EngineCardObject).graveyardTimestamp = ctx.state.nextTimestamp++;
         owner.graveyard.push(next); // last element = top of graveyard
         break;
       case 'command':
@@ -3018,6 +3021,13 @@ export interface TriggerEventSubject {
   counterCounts?: Readonly<Record<string, { before: number; after: number }>>;
   /** `becomesTapped`: it was tapped to activate a mana ability. */
   forMana?: true;
+  /** A "deals damage" event: this object dealt combat damage to a player in it. */
+  combatDamageToPlayer?: true;
+  /**
+   * `enchantedPlayerAttacked`: the creatures whose attack caused the event, which is told from the
+   * Aura's side.
+   */
+  attackers?: readonly EnginePermanent[];
 }
 
 /** Discard is an action, including when a replacement changes the card's destination. */
@@ -3219,6 +3229,132 @@ function additionalTriggerTimes(ctx: GameContext, source: EnginePermanent): numb
   return copies;
 }
 
+/** What an extra-trigger static matches: the permanent or spell its event happened to. */
+type EventCause = { permanent: EnginePermanent } | { candidate: SelectorCandidate };
+
+/**
+ * How many additional times `source`'s ability triggers because of what caused the event (Yarok,
+ * Panharmonicon, Teysa Karlov, Isshin): one for each such static `source`'s controller controls
+ * that matches one of `causes`. `departed` are permanents leaving the battlefield in this same
+ * event, which still look back at it (CR 603.10a).
+ */
+function additionalEventTriggerCopies(
+  ctx: GameContext,
+  source: EnginePermanent,
+  event: DoubledTriggerEvent,
+  causes: readonly EventCause[],
+  departed: readonly EnginePermanent[] = [],
+): number {
+  const statics: { rule: RuleStatic; from: SelectorSource }[] = [];
+  for (const entry of gatherRuleStatics(ctx)) {
+    if (entry.controllerId !== source.controllerId) continue;
+    statics.push({
+      rule: entry.static,
+      from: { cardId: entry.sourceCardId, controllerId: entry.controllerId },
+    });
+  }
+  for (const perm of departed) {
+    if (perm.controllerId !== source.controllerId) continue;
+    for (const rule of functioningRuleStatics(ctx, perm))
+      statics.push({ rule, from: { cardId: perm.cardId, controllerId: perm.controllerId } });
+  }
+  return statics.filter(({ rule, from }) => {
+    if (rule.kind !== 'triggerAdditionalOnEvent' || rule.event !== event) return false;
+    const subject = rule.filter;
+    // Only "you casting or copying" names a player: the spell must be this static's controller's.
+    if (event === 'castsOrCopiesSpell')
+      return causes.some(
+        (cause) =>
+          'candidate' in cause &&
+          cause.candidate.controllerId === from.controllerId &&
+          (subject === undefined || selectMatches(cause.candidate, subject, from)),
+      );
+    if (event === 'drawsCard') return true;
+    return causes.some(
+      (cause) =>
+        subject === undefined ||
+        ('candidate' in cause
+          ? selectMatches(cause.candidate, subject, from)
+          : matchesSelector(ctx, cause.permanent, subject, from)),
+    );
+  }).length;
+}
+
+/** The rule statics `perm` has now or, once it has left, had as it last existed. */
+function functioningRuleStatics(ctx: GameContext, perm: EnginePermanent): readonly RuleStatic[] {
+  if (
+    perm.faceDown ||
+    (perm.lastKnownFacts?.loseAbilities ?? computeCharacteristics(ctx, perm).loseAbilities)
+  )
+    return [];
+  const def = selectedPermanentDefinition(
+    getDefByOracleId(ctx, perm.oracleId, perm.name),
+    perm.face,
+    perm.unlockedDoors,
+  );
+  return perm.transformed && def.backFace !== undefined
+    ? def.backFace.ruleStatics
+    : def.ruleStatics;
+}
+
+/** The extra firings an object event gives one of `source`'s abilities (`doubledEventOf`). */
+function additionalObjectEventCopies(
+  ctx: GameContext,
+  source: EnginePermanent,
+  when: ObjectTriggerWhen,
+  group: readonly TriggerEventSubject[],
+  departed: readonly EnginePermanent[],
+): number {
+  const doubled = doubledEventOf(when, group);
+  return doubled === null || doubled.causes.length === 0
+    ? 0
+    : additionalEventTriggerCopies(
+        ctx,
+        source,
+        doubled.event,
+        doubled.causes.map((permanent) => ({ permanent })),
+        doubled.event === 'dies' ? departed : [],
+      );
+}
+
+/**
+ * The event an extra-trigger static would name for this trigger event, and the objects that took
+ * part in it. A creature that leaves the battlefield by dying is dying (Teysa Karlov's ruling),
+ * and only damage a creature really dealt to a player counts as that (Felix Five-Boots).
+ */
+function doubledEventOf(
+  when: ObjectTriggerWhen,
+  group: readonly TriggerEventSubject[],
+): { event: DoubledTriggerEvent; causes: EnginePermanent[] } | null {
+  const permanents = (subjects: readonly TriggerEventSubject[]): EnginePermanent[] =>
+    subjects.map((subject) => subject.permanent);
+  switch (when) {
+    case 'enters':
+    case 'dies':
+    case 'attacks':
+    case 'dealsCombatDamageToPlayer':
+      return { event: when, causes: permanents(group) };
+    case 'enchantedPlayerAttacked':
+      return { event: 'attacks', causes: group.flatMap((subject) => subject.attackers ?? []) };
+    case 'leavesBattlefield':
+      return {
+        event: 'dies',
+        causes: permanents(group.filter((subject) => subject.toZone === 'graveyard')),
+      };
+    case 'dealsCombatDamageToPlayerOrPlaneswalker':
+    case 'dealsCombatDamage':
+    case 'dealsDamage':
+    case 'dealsDamageToPlayer':
+    case 'dealsDamageToOpponent':
+      return {
+        event: 'dealsCombatDamageToPlayer',
+        causes: permanents(group.filter((subject) => subject.combatDamageToPlayer === true)),
+      };
+    default:
+      return null;
+  }
+}
+
 function harmonicCopies(ctx: GameContext, source: EnginePermanent): number {
   const sourceSubtypes = computeCharacteristics(ctx, source).subtypes;
   const isShaman = sourceSubtypes.includes('Shaman');
@@ -3316,7 +3452,14 @@ function queueCardZoneTriggers(
           ) {
             continue;
           }
-          const copies = 1 + additionalTypedTriggerCopies(ctx, source);
+          // "Put into a graveyard from anywhere" seen on a permanent that died: a creature dying.
+          const died = fromBattlefield
+            ? firing.map((card) => ({ candidate: departureFacts.get(card.cardId)!.candidate }))
+            : [];
+          const copies =
+            1 +
+            additionalTypedTriggerCopies(ctx, source) +
+            (died.length === 0 ? 0 : additionalEventTriggerCopies(ctx, source, 'dies', died));
           for (let copy = 0; copy < copies; copy++) {
             ctx.state.pendingTriggers.push({
               controllerId: source.controllerId,
@@ -3382,25 +3525,11 @@ function queueObjectEventTriggers(
   const sources = [...ctx.state.battlefield, ...missing];
   const counterSubjects = subjects;
   if (when === 'enters' || when === 'dies') {
-    const suppressors = sources.flatMap((source) => {
-      if (
-        source.faceDown ||
-        (source.lastKnownFacts?.loseAbilities ?? computeCharacteristics(ctx, source).loseAbilities)
-      )
-        return [];
-      const def = selectedPermanentDefinition(
-        getDefByOracleId(ctx, source.oracleId, source.name),
-        source.face,
-        source.unlockedDoors,
-      );
-      const rules =
-        source.transformed && def.backFace !== undefined
-          ? def.backFace.ruleStatics
-          : def.ruleStatics;
-      return rules
+    const suppressors = sources.flatMap((source) =>
+      functioningRuleStatics(ctx, source)
         .filter((rule) => rule.kind === 'suppressObjectTriggers' && rule.events.includes(when))
-        .map((rule) => ({ rule, source }));
-    });
+        .map((rule) => ({ rule, source })),
+    );
     subjects = subjects.filter(
       (subject) =>
         !suppressors.some(
@@ -3552,32 +3681,13 @@ function queueObjectEventTriggers(
             )
           : grouped;
 
-      // Panharmonicon-style doubling is decided per firing: in a simultaneous batch, only a
-      // firing for an entering artifact or creature is doubled, not one for a land beside it.
-      const entryDoublers =
-        when === 'enters'
-          ? ctx.state.battlefield.filter((perm) => {
-              if (perm.controllerId !== source.controllerId) return false;
-              const def = ctx.defs.get(perm.oracleId);
-              return (
-                def?.ruleStatics.some(
-                  (rs) => rs.kind === 'triggerAdditionalOnArtifactOrCreatureEntry',
-                ) ?? false
-              );
-            }).length
-          : 0;
+      // Doubling by the event's cause is decided per firing: in a simultaneous batch, Panharmonicon
+      // doubles only a firing for an entering artifact or creature, not one for a land beside it.
       const typedCopies = additionalTypedTriggerCopies(ctx, source);
-      const additionalCopiesFor = (group: TriggerEventSubject[]): number =>
-        typedCopies +
-        (entryDoublers > 0 &&
-        group.some((s) => {
-          const chars = computeCharacteristics(ctx, s.permanent);
-          return chars.types.includes('Artifact') || chars.types.includes('Creature');
-        })
-          ? entryDoublers
-          : 0);
       for (const group of firings) {
-        for (let copy = 0; copy <= additionalCopiesFor(group); copy++) {
+        const additional =
+          typedCopies + additionalObjectEventCopies(ctx, source, when, group, missing);
+        for (let copy = 0; copy <= additional; copy++) {
           const first = group[0] as TriggerEventSubject;
           const eventPlayerId =
             'defendingPlayerIsEventPlayer' in spec &&
@@ -4019,31 +4129,15 @@ function castSpellPower(ctx: GameContext, spell: EngineStackObject): number {
   return power;
 }
 
-export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): void {
-  const def = spellDefinitionOf(ctx, spell);
-
-  const caster = playerById(ctx, spell.controllerId);
-  // Casting a prepare spell's copy unprepares its permanent as the spell becomes cast (CR
-  // 722.3c, 601.2i).
-  const preparedBy = spell.card?.preparedBy;
-  if (preparedBy !== undefined) {
-    const prepared = ctx.state.battlefield.find((perm) => perm.id === preparedBy);
-    if (prepared !== undefined) delete prepared.prepared;
-  }
-  caster.spellsCastThisTurn += 1;
-  // Addendum: "if you cast this spell during your main phase" is a fact of the cast itself.
-  if (
-    ctx.state.currentTurnPlayer === caster.id &&
-    (ctx.state.phase === 'precombatMain' || ctx.state.phase === 'postcombatMain')
-  )
-    spell.castDuringOwnMainPhase = true;
-  // A spell's type is read off its printed characteristics — it is on the stack, not the
-  // battlefield, so the layer engine has produced nothing for it (CR 608.2 has not run yet).
-  if (!def.types.includes('Creature')) caster.noncreatureSpellsCastThisTurn += 1;
-
+/** A spell on the stack as "whenever you cast a <filter> spell" sees it. */
+function stackSpellCandidate(
+  ctx: GameContext,
+  spell: EngineStackObject,
+  def: CardDefinition,
+): SelectorCandidate {
   // Match the spell itself, including its own characteristic-defining power. Battlefield
   // continuous effects do not apply to it while it is on the stack.
-  const candidate: SelectorCandidate = {
+  return {
     cardId: spell.sourceCardId,
     controllerId: spell.controllerId,
     types: offBattlefieldTypes(ctx, def.types, spell.controllerId),
@@ -4057,20 +4151,21 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     isToken: false,
     enteredThisTurn: false,
   };
-  const manaValue = spellManaValue(def, spell.announcedX);
-  const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
-  castThisTurn.push({ objectId: spell.sourceId, candidate, manaValue });
-  // "Your fourth NONCREATURE spell each turn" numbers the spells that match the filter, not
-  // every spell cast: a creature spell cast first does not use up "first noncreature".
-  const ordinalMatches = (
-    spec: Extract<TriggerSpec, { when: 'castsSpell' }>,
-    from: SelectorSource,
-  ): boolean =>
-    spec.ordinal === undefined ||
-    castThisTurn.filter(
-      (record) => spec.filter === undefined || selectMatches(record.candidate, spec.filter, from),
-    ).length === spec.ordinal;
+}
 
+/**
+ * Queue the battlefield's "whenever a player casts a … spell" triggers for `spell`. A null
+ * `ordinalMatches` means the spell was copied rather than cast, which only "cast or copy"
+ * (magecraft) sees.
+ */
+function queueSpellWatcherTriggers(
+  ctx: GameContext,
+  spell: EngineStackObject,
+  candidate: SelectorCandidate,
+  manaValue: number,
+  ordinalMatches:
+    ((spec: Extract<TriggerSpec, { when: 'castsSpell' }>, from: SelectorSource) => boolean) | null,
+): void {
   // The scan queues triggers and changes nothing a layer reads, so it digests the board once
   // rather than once per permanent (`withReadScope`).
   withReadScope(ctx, () => {
@@ -4105,7 +4200,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         // `selectMatches`, not `matchesSelector`: the spell is not a permanent, so there are no
         // layered characteristics to compute — the candidate above is already the whole answer.
         if (spec.filter !== undefined && !selectMatches(candidate, spec.filter, from)) continue;
-        if (!ordinalMatches(spec, from)) continue;
+        if (ordinalMatches === null ? spec.orCopies !== true : !ordinalMatches(spec, from))
+          continue;
         if (spec.targetFilter !== undefined) {
           // Every announced target, "up to N" slots included (CR 601.2c).
           const announced = [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()];
@@ -4122,7 +4218,10 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         }
         if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
 
-        const copies = 1 + additionalTypedTriggerCopies(ctx, source);
+        const copies =
+          1 +
+          additionalTypedTriggerCopies(ctx, source) +
+          additionalEventTriggerCopies(ctx, source, 'castsOrCopiesSpell', [{ candidate }]);
         for (let copy = 0; copy < copies; copy++) {
           ctx.state.pendingTriggers.push({
             controllerId: source.controllerId,
@@ -4145,6 +4244,61 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
       }
     }
   });
+}
+
+/**
+ * Queue "whenever you cast or copy a … spell" for a copy just put on the stack (CR 707.10), once
+ * per copy. A copy is never cast, so nothing else that watches casting sees it.
+ */
+export function queueSpellCopyTriggers(ctx: GameContext, copy: EngineStackObject): void {
+  const def = spellDefinitionOf(ctx, copy);
+  queueSpellWatcherTriggers(
+    ctx,
+    copy,
+    stackSpellCandidate(ctx, copy, def),
+    spellManaValue(def, copy.announcedX),
+    null,
+  );
+}
+
+export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): void {
+  const def = spellDefinitionOf(ctx, spell);
+
+  const caster = playerById(ctx, spell.controllerId);
+  // Casting a prepare spell's copy unprepares its permanent as the spell becomes cast (CR
+  // 722.3c, 601.2i).
+  const preparedBy = spell.card?.preparedBy;
+  if (preparedBy !== undefined) {
+    const prepared = ctx.state.battlefield.find((perm) => perm.id === preparedBy);
+    if (prepared !== undefined) delete prepared.prepared;
+  }
+  caster.spellsCastThisTurn += 1;
+  // Addendum: "if you cast this spell during your main phase" is a fact of the cast itself.
+  if (
+    ctx.state.currentTurnPlayer === caster.id &&
+    (ctx.state.phase === 'precombatMain' || ctx.state.phase === 'postcombatMain')
+  )
+    spell.castDuringOwnMainPhase = true;
+  // A spell's type is read off its printed characteristics — it is on the stack, not the
+  // battlefield, so the layer engine has produced nothing for it (CR 608.2 has not run yet).
+  if (!def.types.includes('Creature')) caster.noncreatureSpellsCastThisTurn += 1;
+
+  const candidate = stackSpellCandidate(ctx, spell, def);
+  const manaValue = spellManaValue(def, spell.announcedX);
+  const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
+  castThisTurn.push({ objectId: spell.sourceId, candidate, manaValue });
+  // "Your fourth NONCREATURE spell each turn" numbers the spells that match the filter, not
+  // every spell cast: a creature spell cast first does not use up "first noncreature".
+  const ordinalMatches = (
+    spec: Extract<TriggerSpec, { when: 'castsSpell' }>,
+    from: SelectorSource,
+  ): boolean =>
+    spec.ordinal === undefined ||
+    castThisTurn.filter(
+      (record) => spec.filter === undefined || selectMatches(record.candidate, spec.filter, from),
+    ).length === spec.ordinal;
+
+  queueSpellWatcherTriggers(ctx, spell, candidate, manaValue, ordinalMatches);
 
   // "When you cast this spell" (Desolation Twin): the spell's own ability triggers from the stack
   // (CR 603.2, 112.6) under its caster's control, before the spell resolves.
@@ -4828,7 +4982,15 @@ function queueAttackDeclarationTriggersIn(
           };
           if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from))
             continue;
-          const copies = 1 + additionalTypedTriggerCopies(ctx, source);
+          const copies =
+            1 +
+            additionalTypedTriggerCopies(ctx, source) +
+            additionalEventTriggerCopies(
+              ctx,
+              source,
+              'attacks',
+              group.members.map((permanent) => ({ permanent })),
+            );
           for (let copy = 0; copy < copies; copy++) {
             ctx.state.pendingTriggers.push({
               controllerId: watcherId,
@@ -5026,6 +5188,8 @@ export function queuePlayerTriggersForEvent(
   firstThisTurn?: boolean,
   /** `playerDealtDamage`: the damage was combat damage. */
   combatDamage?: boolean,
+  /** `playerDealtDamage`: the permanent that dealt it, when it is one. */
+  damagedBy?: EnginePermanent,
 ): void {
   assertTriggerEventFamily(when, 'player');
   // One read scope for the scan: it only queues triggers, so the board's characteristics are
@@ -5092,7 +5256,17 @@ export function queuePlayerTriggersForEvent(
         const copies =
           spec.when === 'commitsCrime' && spec.oncePerTurn === true
             ? 1
-            : 1 + additionalTypedTriggerCopies(ctx, perm);
+            : 1 +
+              additionalTypedTriggerCopies(ctx, perm) +
+              (spec.when === 'drawsCard'
+                ? additionalEventTriggerCopies(ctx, perm, 'drawsCard', [])
+                : spec.when === 'playerDealtDamage' &&
+                    combatDamage === true &&
+                    damagedBy !== undefined
+                  ? additionalEventTriggerCopies(ctx, perm, 'dealsCombatDamageToPlayer', [
+                      { permanent: damagedBy },
+                    ])
+                  : 0);
         for (let copy = 0; copy < copies; copy++) {
           ctx.state.pendingTriggers.push({
             controllerId: perm.controllerId,

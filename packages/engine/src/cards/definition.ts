@@ -345,6 +345,12 @@ export interface CardDefinition {
   /** Continuous effects this card contributes while a permanent (static abilities / CDAs). */
   staticEffects: StaticEffect[];
   /**
+   * Static abilities that work only while this card is in its owner's graveyard ("As long as this
+   * card is in your graveyard and you control a Mountain, creatures you control have haste", Anger;
+   * CR 113.6b). "You" is the card's owner, and each keeps its other conditions.
+   */
+  graveyardStatics?: StaticEffect[];
+  /**
    * Rule-modifying statics — cost reduction, "can't be countered", "can't cast spells", casting
    * from a non-hand zone. Distinct from `staticEffects`: those are CR 613 layer ops over
    * permanents, these modify the rules of casting/countering itself (see `rule-statics.ts`).

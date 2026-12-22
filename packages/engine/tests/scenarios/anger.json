@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Anger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Altar",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{T}, Sacrifice a creature: You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "anger-gives-haste-from-graveyard",
+      "title": "Anger: from the graveyard it gives your creatures haste",
+      "clauses": [2],
+      "instructions": [
+        "Cast Anger and sacrifice it to Scenario Altar.",
+        "Cast Scenario Bear and attack P2 with it."
+      ],
+      "expectedOutcome": "Scenario Bear has haste and P2 takes 2.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Forest",
+            "Scenario Altar"
+          ],
+          "hand": ["Anger", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Anger/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Altar: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["haste"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Anger"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "anger-needs-a-mountain",
+      "title": "Anger: without a Mountain it gives nothing",
+      "clauses": [2],
+      "instructions": ["With Anger in the graveyard and only a Forest, cast Scenario Bear."],
+      "expectedOutcome": "Scenario Bear has no haste.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest"],
+          "graveyard": ["Anger"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "lacks": ["haste"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Anger"]
+          }
+        }
+      ]
+    }
+  ]
+}

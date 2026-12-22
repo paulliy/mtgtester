@@ -371,6 +371,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'anger.json',
+    file: scenarioFile(
+      'anger.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/anger.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'anointer-priest.json',
     file: scenarioFile(
       'anointer-priest.json',
@@ -456,6 +466,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'arrest.json',
+    file: scenarioFile(
+      'arrest.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/arrest.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'arwen-undomiel.json',
     file: scenarioFile(
       'arwen-undomiel.json',
@@ -510,6 +530,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/aven-wind-guide.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'back-to-basics.json',
+    file: scenarioFile(
+      'back-to-basics.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/back-to-basics.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -608,6 +638,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'blaze.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/blaze.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'blazing-archon.json',
+    file: scenarioFile(
+      'blazing-archon.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/blazing-archon.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -5323,6 +5363,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'veyran-voice-of-duality.json',
+    file: scenarioFile(
+      'veyran-voice-of-duality.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/veyran-voice-of-duality.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'virtue-of-loyalty.json',
     file: scenarioFile(
       'virtue-of-loyalty.json',
@@ -5508,6 +5561,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'worm-harvest.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/worm-harvest.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'yarok-the-desecrated.json',
+    file: scenarioFile(
+      'yarok-the-desecrated.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/yarok-the-desecrated.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

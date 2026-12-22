@@ -21748,27 +21748,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c28d4caf-9b7c-40b1-9cbe-275ca9dae06a',
-    name: 'Bedlam',
-    handledLines: ["Creatures can't block."],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'cantBlockMatching',
-          filter: {
-            kind: 'type',
-            value: 'Creature',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'ad1e55461c4cf04c9043d42f00bade6e9dd635ead5784874c884a75cf6e71195',
-    behaviorSha256: '89f421829e338b101763f9802716371ea53b8a0da370b9ba6b67ac19a1fbb973',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '92392467-a22f-4dd7-a0eb-393bef956dc0',
     name: 'Cabal Pit',
     handledLines: [

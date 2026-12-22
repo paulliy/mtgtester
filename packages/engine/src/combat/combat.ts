@@ -70,6 +70,7 @@ import {
   opponentsOf,
   allowanceFor,
   gatherRuleStatics,
+  ruleStaticView,
   manaSourcesFor,
   nearestOpponentInDirection,
   triggersOf,
@@ -253,6 +254,14 @@ function canAttack(ctx: GameContext, perm: EnginePermanent): boolean {
   if (hasKeyword(ctx, perm, 'defender')) return false;
   if (perm.summoningSick && !hasKeyword(ctx, perm, 'haste')) return false;
   if (restrictedUnless(ctx, perm, 'attack')) return false;
+  if (
+    gatherRuleStatics(ctx).some(
+      (entry) =>
+        entry.static.kind === 'cantAttackMatching' &&
+        matchesSelector(ctx, perm, entry.static.filter, ruleStaticView(ctx, entry)),
+    )
+  )
+    return false;
   return true;
 }
 
@@ -315,21 +324,14 @@ function attackRestrictionApplies(
   entry: RuleStaticEntry,
   creature: EnginePermanent,
   defendingPlayerId: PlayerId,
+  atPlaneswalker: boolean,
 ): boolean {
   if (entry.static.kind !== 'attackRestriction' || entry.controllerId !== defendingPlayerId)
     return false;
+  if (atPlaneswalker && !entry.static.includePlaneswalkers) return false;
   // "Enchanted creature can't attack you or planeswalkers you control" (the Vows): the creature
   // this Aura is attached to, read off the source permanent.
-  const source = ctx.state.battlefield.find((candidate) => candidate.cardId === entry.sourceCardId);
-  const attachedToCardId =
-    source?.attachedTo == null
-      ? undefined
-      : ctx.state.battlefield.find((candidate) => candidate.id === source.attachedTo)?.cardId;
-  return matchesSelector(ctx, creature, entry.static.filter, {
-    cardId: entry.sourceCardId,
-    controllerId: entry.controllerId,
-    ...(attachedToCardId !== undefined ? { attachedToCardId } : {}),
-  });
+  return matchesSelector(ctx, creature, entry.static.filter, ruleStaticView(ctx, entry));
 }
 
 /**
@@ -346,7 +348,7 @@ function attackTax(
     if (entry.static.kind === 'attackRestriction') {
       if (
         entry.static.cost === undefined ||
-        !attackRestrictionApplies(ctx, entry, creature, defendingPlayerId)
+        !attackRestrictionApplies(ctx, entry, creature, defendingPlayerId, atPlaneswalker)
       )
         return total;
       return (
@@ -557,7 +559,7 @@ function attackRestrictionAllows(
     return (
       entry.static.kind === 'attackRestriction' &&
       entry.static.cost === undefined &&
-      attackRestrictionApplies(ctx, entry, creature, target.player.id)
+      attackRestrictionApplies(ctx, entry, creature, target.player.id, target.planeswalker !== null)
     );
   });
 }
@@ -701,10 +703,7 @@ export function canBlock(
   for (const entry of gatherRuleStatics(ctx)) {
     if (
       entry.static.kind === 'cantBlockMatching' &&
-      matchesSelector(ctx, blocker, entry.static.filter, {
-        cardId: entry.sourceCardId,
-        controllerId: entry.controllerId,
-      })
+      matchesSelector(ctx, blocker, entry.static.filter, ruleStaticView(ctx, entry))
     )
       return false;
     if (entry.static.kind !== 'cantBlockCreatures') continue;
@@ -780,23 +779,6 @@ function evasionAllows(
     }
   }
   return true;
-}
-
-/** The selector view of a rule static's source, with the creature it is attached to. */
-function ruleStaticView(
-  ctx: GameContext,
-  entry: RuleStaticEntry,
-): { cardId: string; controllerId: PlayerId; attachedToCardId?: string } {
-  const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
-  const attachedToCardId =
-    source === undefined || source.attachedTo === null
-      ? undefined
-      : ctx.state.battlefield.find((perm) => perm.id === source.attachedTo)?.cardId;
-  return {
-    cardId: entry.sourceCardId,
-    controllerId: entry.controllerId,
-    ...(attachedToCardId !== undefined ? { attachedToCardId } : {}),
-  };
 }
 
 /** `blockRestriction` rule statics (Prowler's Helm, Steel Leaf Champion, Ant-Man), per blocker. */
@@ -1557,7 +1539,13 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     if (!declared.some((a) => isAttackingPlayer(a, defId))) continue;
     const auras = ctx.state.battlefield.filter((p) => p.attachedTo === defId);
     for (const aura of auras) {
-      queueTriggersForEvent(ctx, 'enchantedPlayerAttacked', [{ permanent: aura, playerId: ap.id }]);
+      queueTriggersForEvent(ctx, 'enchantedPlayerAttacked', [
+        {
+          permanent: aura,
+          playerId: ap.id,
+          attackers: declared.filter((a) => isAttackingPlayer(a, defId)),
+        },
+      ]);
     }
   }
   ctx.state.combat = {
@@ -2455,6 +2443,8 @@ function* dealCombatDamage(
   // Damage a prevention owes (Deflecting Palm) is dealt once every combat damage in the step has.
   yield* flushDamageReflections(ctx);
 
+  const toPlayer = (permanent: EnginePermanent): { combatDamageToPlayer?: true } =>
+    damageToPlayers.has(permanent) ? { combatDamageToPlayer: true } : {};
   // The three events read one board, so they share one read scope (queueing changes only the
   // pending triggers, which no layer reads).
   withReadScope(ctx, () => {
@@ -2479,9 +2469,14 @@ function* dealCombatDamage(
         permanent,
         amount,
         playerId: permanent.attacking ?? undefined,
+        ...toPlayer(permanent),
       })),
     );
-    const dealt = [...dealtTotals].map(([permanent, amount]) => ({ permanent, amount }));
+    const dealt = [...dealtTotals].map(([permanent, amount]) => ({
+      permanent,
+      amount,
+      ...toPlayer(permanent),
+    }));
     queueTriggersForEvent(ctx, 'dealsDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamage', dealt);
   });

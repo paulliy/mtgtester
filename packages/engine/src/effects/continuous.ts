@@ -99,6 +99,8 @@ interface LayerEffect {
    * effect exists), so it cannot be read before the pass the way other static conditions are.
    */
   condition?: Extract<Condition, { kind: 'countPermanents' }>;
+  /** The source is a card in a graveyard (Anger), so it is not among the permanents. */
+  fromGraveyard?: true;
 }
 
 /** Mutable per-permanent state threaded through the layers. */
@@ -189,10 +191,54 @@ function attachedCardId(ctx: GameContext, perm: EnginePermanent): string | null 
 /** `KEYWORD_COUNTERS` as pairs, listed once rather than for every permanent in every pass. */
 const KEYWORD_COUNTER_ENTRIES = Object.entries(KEYWORD_COUNTERS);
 
+/** Whether any card in this game has a static ability that works from a graveyard (Anger). */
+function gameHasGraveyardStatics(ctx: GameContext): boolean {
+  const known = GRAVEYARD_STATICS.get(ctx.defs);
+  // Definitions are only ever added or replaced, so the count says when to look again.
+  if (known !== undefined && known.size === ctx.defs.size) return known.any;
+  const any = [...ctx.defs.values()].some((def) => (def.graveyardStatics?.length ?? 0) > 0);
+  GRAVEYARD_STATICS.set(ctx.defs, { size: ctx.defs.size, any });
+  return any;
+}
+
+const GRAVEYARD_STATICS = new WeakMap<object, { size: number; any: boolean }>();
+
+/**
+ * The continuous effects of cards whose static abilities work from the graveyard (Anger, CR
+ * 113.6b), for each card's owner. Their timestamp is when the card arrived there (CR 613.7d).
+ */
+function graveyardStaticEffects(ctx: GameContext): LayerEffect[] {
+  if (!gameHasGraveyardStatics(ctx)) return [];
+  return ctx.state.players.flatMap((player) =>
+    player.graveyard.flatMap((card) =>
+      (ctx.defs.get(card.oracleId)?.graveyardStatics ?? []).flatMap((effect): LayerEffect[] => {
+        const source = { cardId: card.cardId, controllerId: card.ownerId };
+        const onBoard = effect.condition?.kind === 'countPermanents' ? effect.condition : undefined;
+        if (
+          effect.condition !== undefined &&
+          onBoard === undefined &&
+          !evaluateCondition(ctx, effect.condition, source)
+        )
+          return [];
+        return [
+          {
+            applies: { kind: 'selector', selector: effect.affects, source },
+            op: effect.op,
+            timestamp: card.graveyardTimestamp ?? 0,
+            fromGraveyard: true,
+            ...(onBoard === undefined ? {} : { condition: onBoard }),
+          },
+        ];
+      }),
+    ),
+  );
+}
+
 /** Every continuous effect in play, from static abilities and until-end-of-turn effects. */
 function gatherEffects(ctx: GameContext): LayerEffect[] {
   const out: LayerEffect[] = [];
 
+  out.push(...graveyardStaticEffects(ctx));
   for (const source of ctx.state.battlefield) {
     for (const [counter, keyword] of KEYWORD_COUNTER_ENTRIES) {
       if (counterCount(source.counters, counter) <= 0) continue;
@@ -439,8 +485,10 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
 function effectExists(ctx: GameContext, work: WorkMap, effect: LayerEffect): boolean {
   // CR 611.2c: a resolved spell's effect is independent of its source, which may be long gone.
   if (effect.applies.kind === 'fixed') return true;
-  const source = work.get(effect.applies.source.cardId);
-  if (source === undefined || source.chars.loseAbilities) return false;
+  if (effect.fromGraveyard !== true) {
+    const source = work.get(effect.applies.source.cardId);
+    if (source === undefined || source.chars.loseAbilities) return false;
+  }
   if (effect.condition === undefined) return true;
   const count = scopeOf(ctx, work, effect)?.countPermanents?.(
     effect.condition.selector,
@@ -1345,6 +1393,7 @@ function runLayerPass(
   // entering or leaving the graveyard immediately changes the computed ability list.
   const usedGameState =
     readsGameState(effects) ||
+    gameHasGraveyardStatics(ctx) ||
     ctx.state.battlefield.some(
       (perm) => ctx.defs.get(perm.oracleId)?.artifactGraveyardAbilities === true,
     );

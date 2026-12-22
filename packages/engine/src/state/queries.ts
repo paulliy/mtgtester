@@ -1170,7 +1170,7 @@ function manaSources(
     // (CR 605.1a), so the restriction reaches Sol Ring and Birds of Paradise too. Checked here
     // rather than only in `computePriorityOptions`, because a source that cannot be activated
     // is not available to pay for anything either.
-    if (activatingAbilitiesBlockedFor(ctx, playerId, perm, statics)) continue;
+    if (activatingAbilitiesBlockedFor(ctx, playerId, perm, statics, true)) continue;
     // Mana abilities are computed, not printed: a layer-4 subtype change replaces them
     // (Blood Moon → a Mountain that taps for R), layer 6 can remove them outright, and layer 6
     // can also GRANT them (Chromatic Lantern).
@@ -2000,25 +2000,39 @@ export function castingSpellsBlockedFor(
  * (Last March of the Ents) — this is re-checked at the moment of countering (CR 611.2), since the
  * source (Rhythm of the Wild) could have left the battlefield since the spell was cast.
  */
+/** The selector view of a rule static's source, with the creature it is attached to. */
+export function ruleStaticView(ctx: GameContext, entry: RuleStaticEntry): SelectorSource {
+  const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+  const attachedToCardId =
+    source === undefined || source.attachedTo === null
+      ? undefined
+      : ctx.state.battlefield.find((perm) => perm.id === source.attachedTo)?.cardId;
+  return {
+    cardId: entry.sourceCardId,
+    controllerId: entry.controllerId,
+    ...(attachedToCardId !== undefined ? { attachedToCardId } : {}),
+  };
+}
+
 /**
  * Does a rule static currently forbid this player from activating this permanent's ability?
- * A caller asking about many permanents in one unchanged state passes `statics`, gathered once.
+ * A caller asking about many permanents in one unchanged state passes `statics`, gathered once;
+ * one asking about mana abilities says so (`manaAbility`).
  */
 export function activatingAbilitiesBlockedFor(
   ctx: GameContext,
   playerId: PlayerId,
   permanent: EnginePermanent,
   statics: readonly RuleStaticEntry[] = gatherRuleStatics(ctx),
+  manaAbility = false,
 ): boolean {
   return statics.some((entry) => {
     if (entry.static.kind !== 'cantActivateAbilities') return false;
+    if (manaAbility && entry.static.exceptManaAbilities === true) return false;
     if (entry.static.who !== 'all' && entry.controllerId === playerId) return false;
     if (entry.static.yourTurnOnly && ctx.state.currentTurnPlayer !== entry.controllerId)
       return false;
-    return matchesSelector(ctx, permanent, entry.static.filter, {
-      cardId: entry.sourceCardId,
-      controllerId: entry.controllerId,
-    });
+    return matchesSelector(ctx, permanent, entry.static.filter, ruleStaticView(ctx, entry));
   });
 }
 

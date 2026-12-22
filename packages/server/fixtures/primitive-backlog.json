@@ -15,66 +15,6 @@
   "features": [
     {
       "rank": 1,
-      "feature": "Trigger events and filters that do not exist yet",
-      "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
-      "cards": 6,
-      "weightedCards": 6,
-      "weightedDecks": 523550,
-      "slotShare": 0.00062273,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Ancient Greenwarden",
-          "rank": 696,
-          "decks": 202605,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "triggerAdditionalTime has no event filter and triggerAdditionalOnArtifactOrCreatureEntry covers only artifact or creature entries, so the land-entering restriction cannot be said."
-        },
-        {
-          "name": "City of Traitors",
-          "rank": 1124,
-          "decks": 140127,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No trigger fires when you play a land; the land triggers fire when a land enters the battlefield, which is not the same event."
-        },
-        {
-          "name": "Amulet of Vigor",
-          "rank": 1249,
-          "decks": 127984,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No event filter for a permanent entering tapped exists (entersUntapped covers only the untapped case), so the trigger cannot be limited to tapped entries."
-        },
-        {
-          "name": "Font of Agonies",
-          "rank": 5546,
-          "decks": 28154,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no trigger for a player paying life, so 'whenever you pay life' cannot be expressed, and the amount paid cannot be carried into the counter placement."
-        },
-        {
-          "name": "Three Tree Scribe",
-          "rank": 8552,
-          "decks": 15634,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema's leavesBattlefield trigger can only be narrowed to graveyard or exile destinations (leavesTo), so it cannot express 'leaves the battlefield without dying' (any destination other than the graveyard)."
-        },
-        {
-          "name": "Toxin Sliver",
-          "rank": 11817,
-          "decks": 9046,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No trigger fires when a Sliver deals combat damage to a creature; the only combat-damage trigger covers damage to a player."
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 9,
@@ -158,7 +98,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 2,
@@ -183,6 +123,58 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "Its graveyard-exile cost is not expressible as the mana ability's cost, and the spend restriction (a colored spell without {X} in its mana cost) has no selector."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "feature": "Trigger events and filters that do not exist yet",
+      "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
+      "cards": 5,
+      "weightedCards": 5,
+      "weightedDecks": 320945,
+      "slotShare": 0.00038175,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "City of Traitors",
+          "rank": 1124,
+          "decks": 140127,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No trigger fires when you play a land; the land triggers fire when a land enters the battlefield, which is not the same event."
+        },
+        {
+          "name": "Amulet of Vigor",
+          "rank": 1249,
+          "decks": 127984,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No event filter for a permanent entering tapped exists (entersUntapped covers only the untapped case), so the trigger cannot be limited to tapped entries."
+        },
+        {
+          "name": "Font of Agonies",
+          "rank": 5546,
+          "decks": 28154,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no trigger for a player paying life, so 'whenever you pay life' cannot be expressed, and the amount paid cannot be carried into the counter placement."
+        },
+        {
+          "name": "Three Tree Scribe",
+          "rank": 8552,
+          "decks": 15634,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema's leavesBattlefield trigger can only be narrowed to graveyard or exile destinations (leavesTo), so it cannot express 'leaves the battlefield without dying' (any destination other than the graveyard)."
+        },
+        {
+          "name": "Toxin Sliver",
+          "rank": 11817,
+          "decks": 9046,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No trigger fires when a Sliver deals combat damage to a creature; the only combat-damage trigger covers damage to a player."
         }
       ]
     },
@@ -1970,6 +1962,10 @@
   ],
   "ungrouped": [],
   "unblocked": [
+    {
+      "name": "Ancient Greenwarden",
+      "by": "modeled"
+    },
     {
       "name": "Behold the Multiverse",
       "by": "modeled"

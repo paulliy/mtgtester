@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Yarok, the Desecrated",
+  "supportCards": [
+    {
+      "name": "Scenario Medic",
+      "typeLine": "Creature — Cleric",
+      "manaCost": "{W}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 3 life."
+    },
+    {
+      "name": "Scenario Warden",
+      "typeLine": "Creature — Cleric",
+      "manaCost": "{W}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Whenever another creature enters, you gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yarok-doubles-your-enters-trigger",
+      "title": "Yarok, the Desecrated: your enters ability triggers twice",
+      "clauses": [2],
+      "instructions": ["Cast Yarok, then Scenario Medic."],
+      "expectedOutcome": "Scenario Medic's ability triggers twice, so P1 gains 6 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Forest", "Island", "Swamp", "Swamp", "Plains"],
+          "hand": ["Yarok, the Desecrated", "Scenario Medic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Yarok/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Medic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Medic: When this/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Yarok, the Desecrated", "Scenario Medic"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "yarok-not-an-opponents-permanent",
+      "title": "Yarok, the Desecrated: an opponent's ability is not doubled",
+      "clauses": [2],
+      "instructions": [
+        "With Yarok and Scenario Warden, and P2's own Scenario Warden, cast Scenario Bear."
+      ],
+      "expectedOutcome": "P1's Scenario Warden triggers twice and P2's triggers once.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Yarok, the Desecrated", "Scenario Warden", "Forest"],
+          "hand": ["Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Warden"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Warden: Whenever/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

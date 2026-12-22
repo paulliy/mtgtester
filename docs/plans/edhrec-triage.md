@@ -6,38 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| effect | 2033 | 9.08% |
-| line | 2019 | 10.96% |
-| subject | 979 | 4.48% |
+| line | 2040 | 11.10% |
+| effect | 2011 | 8.93% |
+| subject | 983 | 4.55% |
 | trigger event | 291 | 1.18% |
 | cost | 184 | 0.76% |
 | target | 138 | 0.59% |
-| condition | 119 | 0.59% |
 | amount | 119 | 0.46% |
+| condition | 116 | 0.52% |
 | card filter | 24 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## effect (2033)
-
-- 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
-- 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
-- 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
-- 10 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
-- 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Dragonhawk, Fate's Tempest)
-- 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
-- 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
-- 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
-- 8 × `return this card from your graveyard to your hand` (Squee, Goblin Nabob, Vivi's Persistence, Dogged Detective)
-- 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
-- 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
-- 6 × `earthbend n` (Haru, Hidden Talent, Earthbending Lesson, The Boulder, Ready to Rumble)
-- 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
-- 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
-- 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
-
-## line (2019)
+## line (2040)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +37,25 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (979)
+## effect (2011)
+
+- 44 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
+- 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
+- 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
+- 10 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
+- 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Dragonhawk, Fate's Tempest)
+- 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
+- 9 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
+- 8 × `flip a coin` (The Gold Saucer, Stitch in Time, Boompile)
+- 8 × `return this card from your graveyard to your hand` (Squee, Goblin Nabob, Vivi's Persistence, Dogged Detective)
+- 7 × `choose target creature you control` (Nibelheim Aflame, Nanogene Conversion, Mandate of Abaddon)
+- 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
+- 6 × `earthbend n` (Haru, Hidden Talent, Earthbending Lesson, The Boulder, Ready to Rumble)
+- 6 × `exile it` (Patron of the Vein, Undead Butler, Nightmare Shepherd)
+- 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
+- 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
+
+## subject (983)
 
 - 26 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 23 × `you may` (Mockingbird, Vesuva, Auton Soldier)
@@ -127,24 +127,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `artifacts` (Red Sun's Twilight, Rampaging War Mammoth)
 
-## condition (119)
-
-- 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
-- 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
-- 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
-- 3 × `this card is in your graveyard` (Master of Death, Riftstone Portal, Glory)
-- 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
-- 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
-- 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
-- 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
-- 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
-- 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
-- 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
-- 1 × `this card is in your graveyard and you control a mountain` (Anger)
-- 1 × `there are n or more card types among cards in your graveyard` (Shifting Woodland)
-- 1 × `it's your first, second, or third turn of the game` (Starting Town)
-- 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
-
 ## amount (119)
 
 - 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
@@ -162,6 +144,24 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
+
+## condition (116)
+
+- 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
+- 4 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring, Cabal Pit)
+- 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
+- 3 × `this card is in your graveyard` (Master of Death, Riftstone Portal, Glory)
+- 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
+- 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
+- 2 × `you put a counter on a creature this turn` (Lasting Tarfire, Lord Jyscal Guado)
+- 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
+- 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
+- 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
+- 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
+- 1 × `there are n or more card types among cards in your graveyard` (Shifting Woodland)
+- 1 × `it's your first, second, or third turn of the game` (Starting Town)
+- 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
+- 1 × `it's the first combat phase of the turn` (Genji Glove)
 
 ## card filter (24)
 
