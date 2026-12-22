@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "7579586efb9e5803a854632d9c1c3471e799cfe0c5558ab379e734724f1cbb3f",
+      "card": {
+        "oracleId": "f398d222-f8e7-4983-9a77-267adef7f551",
+        "scryfallId": "d6c48f07-63b7-4a60-8da6-ce77405abf1e",
+        "name": "Agatha of the Vile Cauldron",
+        "manaCost": "{R}{G}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Warlock",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Activated abilities of creatures you control cost {X} less to activate, where X is Agatha's power. This effect can't reduce the mana in that cost to less than one mana.\n{4}{R}{G}: Other creatures you control get +1/+1 and gain trample and haste until end of turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e9861accbef2bc6c8f5c95436d8fc96b3e8eae1ed6c6252b3f58e7a1b5b72c7",
+      "card": {
+        "oracleId": "d714f1f6-539e-4a2a-b738-226854d7ff09",
+        "scryfallId": "22264087-bac4-4746-b6ce-0d44cce163e6",
+        "name": "Ancient Lumberknot",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Creature — Treefolk",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk"
+        ],
+        "oracleText": "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4484f649f8592fa3b5f832d7ed8b5d68204d488e01182d1c671147c943ab6519",
+      "card": {
+        "oracleId": "0be1ace3-2b3d-4465-b63a-be523f73df36",
+        "scryfallId": "784e843e-7010-466d-adbd-1dd1595aead1",
+        "name": "Breaker of Armies",
+        "manaCost": "{8}",
+        "cmc": 8,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Eldrazi",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Eldrazi"
+        ],
+        "oracleText": "All creatures able to block this creature do so.",
+        "power": "10",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c00b1749b73cd24d37a426877f9025e09ef931345a0c42e55f726b1da76a1313",
+      "card": {
+        "oracleId": "02dbb6f8-ef84-4156-87dc-34033e64fdb7",
+        "scryfallId": "8c67872b-f375-42b9-b81c-3c8c52c0c24e",
+        "name": "Chief Engineer",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Vedalken Artificer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vedalken",
+          "Artificer"
+        ],
+        "oracleText": "Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ca832830add08ab3a817d5bee325ab6e208ff6b2cb9c7f594abb6b24b4961c1d",
+      "card": {
+        "oracleId": "a46d96d9-8e59-4777-8208-7730b9e33240",
+        "scryfallId": "e0ad8e7f-cda0-4529-94fc-dd3709158a94",
+        "name": "Doran, the Siege Tower",
+        "manaCost": "{W}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Treefolk Shaman",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk",
+          "Shaman"
+        ],
+        "oracleText": "Each creature assigns combat damage equal to its toughness rather than its power.",
+        "power": "0",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e4e9d8804b758b39bbd4c7104ae8f542ac50c572a6c0c454a2f93d6e17e46dc7",
+      "card": {
+        "oracleId": "70538676-2ffb-4cad-827e-b55e81088678",
+        "scryfallId": "bd0f0415-43af-4f5d-8999-853c5d42780d",
+        "name": "Dwarven Mauler",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dwarf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf",
+          "Warrior"
+        ],
+        "oracleText": "Equip abilities you activate that target this creature cost {2} less to activate.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "423e190782221bcd20f653d94f8f6184de3376357829bed7549b9a4694b939f4",
+      "card": {
+        "oracleId": "1b3d7411-7a25-4353-83c0-d09525a4fa08",
+        "scryfallId": "d2616030-01f2-43b1-98ba-f7e5a5a75379",
+        "name": "Flamekin Herald",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Wizard"
+        ],
+        "oracleText": "Commander spells you cast have cascade. (Whenever you cast a commander, exile cards from the top of your library until you exile a nonland card with lesser mana value. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a0391177490056c5792f263321ba6bd0096288ef9f9027d3878af00f8e64b84e",
+      "card": {
+        "oracleId": "5ed0c7cc-9969-4387-90f8-3084dd18026b",
+        "scryfallId": "c06a2fb3-d933-461f-bcf8-5c614bb75d0b",
+        "name": "Fluctuator",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Cycling abilities you activate cost {2} less to activate.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b7a936ebb16b2ee4f679089e1f53a14c3a13a9b6b665ce6c0a18876e8c4bdc1",
+      "card": {
+        "oracleId": "e5741c85-cd09-4ccb-ab39-3f3a62f98939",
+        "scryfallId": "da0d5436-b881-45ac-b8ec-248d88714021",
+        "name": "Gauntlets of Light",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.\nEnchanted creature has \"{2}{W}: Untap this creature.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9b2993104c9a38182eefcde5a87773a19ace2e8e75bac131ff1a115e29b1a9dd",
+      "card": {
+        "oracleId": "cfb5da72-9f00-4ae2-8d59-f997faab451b",
+        "scryfallId": "f1c51ee1-d6f6-42d7-9be6-fe3f982984ba",
+        "name": "Gnat Miser",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Rat Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Rat",
+          "Shaman"
+        ],
+        "oracleText": "Each opponent's maximum hand size is reduced by one.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e747e5a88e81aa08d325697f46aca2a392d137a9ab1463d75cc618ddf876a652",
+      "card": {
+        "oracleId": "8f8ebf49-37c5-4da0-9cee-84ad22ab5d37",
+        "scryfallId": "0ed17325-6d2f-404e-b13f-d2d419d522b7",
+        "name": "Heartstone",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8a706cbcc37ac3553f6c05b494e134e32f6ede5c0f4443a212e3790c8848435",
+      "card": {
+        "oracleId": "eca32dcd-6845-433e-a631-ed1f0ee78f25",
+        "scryfallId": "8afceb13-877a-4256-9ba6-851b6924ffd9",
+        "name": "Imoti, Celebrant of Bounty",
+        "manaCost": "{3}{G}{U}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Snake Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake",
+          "Druid"
+        ],
+        "oracleText": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nSpells you cast with mana value 6 or greater have cascade.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cascade"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "803dddca2cbea186e3a9d474a8c327867ce9c52c6ab0472f971a30ba41a477f6",
+      "card": {
+        "oracleId": "78b2b68d-6e27-49f3-8373-6e19faf6f679",
+        "scryfallId": "4f7e4c0a-683b-4b22-9ea5-ed6470b8b1d7",
+        "name": "Inspiring Statuary",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "963a2cc0cb0f82773294a01372596958e6eff56d94541d7c03aafc50109ecb35",
+      "card": {
+        "oracleId": "df3d5b86-7b75-4df9-8985-7159cde12261",
+        "scryfallId": "395e477a-861f-4661-b329-6c1ad5343ed5",
+        "name": "Ironheart, Clever Champion",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Artifact Creature — Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying\nNoncreature spells you cast have improvise.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Improvise"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3f2b6f2a9918c6244ccd0cff159031df9e542c87180910b98a1039710df51381",
+      "card": {
+        "oracleId": "eb23aed0-c450-4e57-96f2-2866dceca004",
+        "scryfallId": "14a360b6-c7b4-4b25-8288-b3bb8d527bda",
+        "name": "Jin-Gitaxias, Core Augur",
+        "manaCost": "{8}{U}{U}",
+        "cmc": 10,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Phyrexian Praetor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Praetor"
+        ],
+        "oracleText": "Flash\nAt the beginning of your end step, draw seven cards.\nEach opponent's maximum hand size is reduced by seven.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "114ee911b322a82260b1d31ad9fd82d726fc87f5b97e9ebac07f3042679b6cb0",
+      "card": {
+        "oracleId": "75a53a88-51a5-4c76-9f67-ee94c3065b98",
+        "scryfallId": "55bf4dda-0ce8-4e35-88d9-18a22400e6cb",
+        "name": "Locust Miser",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Rat Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Rat",
+          "Shaman"
+        ],
+        "oracleText": "Each opponent's maximum hand size is reduced by two.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bfb7083b10059b53d98e5a1b918c2fdb97732af651fae5a653b419d7c91bd383",
+      "card": {
+        "oracleId": "7a7425ba-4478-4bc4-855f-abf947ea4fa2",
+        "scryfallId": "72c8336d-54cf-45af-a9ef-a1428facf91b",
+        "name": "Lure",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nAll creatures able to block enchanted creature do so.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e99cb6012cff78502a283b4f77600d10542e37a6f9e08927b269c98005c6653c",
+      "card": {
+        "oracleId": "b1c346a4-fc9b-474a-9d51-cac168e363fa",
+        "scryfallId": "a3107767-6c36-4982-8e0d-e100d5fca204",
+        "name": "Maelstrom Nexus",
+        "manaCost": "{W}{U}{B}{R}{G}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "The first spell you cast each turn has cascade. (When you cast your first spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "339f8da4cea4667a21fbac842cd62e54cd0069a2281f1cb6973b95f1284745cc",
+      "card": {
+        "oracleId": "472d9a18-19a0-46c0-a4bf-328ebec7ce41",
+        "scryfallId": "9f9085f0-3702-462c-8c81-b4576236792d",
+        "name": "Mutagen Man, Living Ooze",
+        "manaCost": "{X}{G}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Ooze Mutant",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ooze",
+          "Mutant"
+        ],
+        "oracleText": "Trample\nActivated abilities of artifact tokens you control cost {1} less to activate.\nWhen Mutagen Man enters, create X Mutagen tokens. (They're artifacts with \"{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.\")",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96f72985f5f96fda622cff9712ee7c8f044c679285f804ade9b64a293d4fbbd9",
+      "card": {
+        "oracleId": "34062d79-457f-4af3-b9c6-cab2e4d17581",
+        "scryfallId": "d6fc3b76-bc51-49ce-8f3f-2314207be4a7",
+        "name": "Nemesis Mask",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "All creatures able to block equipped creature do so.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "876eed326a6162a5edcd026d182249bd8787a4d5dc0363e5c3155c2d0e4ab858",
+      "card": {
+        "oracleId": "9a8c8d52-1701-4ae0-9d2d-cce4e476673b",
+        "scryfallId": "c7b0c6c4-ec99-4af1-9527-41c428af7260",
+        "name": "Power Artifact",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant artifact\nEnchanted artifact's activated abilities cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "18b94a4299ec5e62e5a637d173234453a5a11ceec13a6d6146ba722c68fa269d",
+      "card": {
+        "oracleId": "2cbccc46-bdef-4dfb-90a4-0278c5c8488a",
+        "scryfallId": "015afe31-af3c-4c9b-9997-d7c33b915a33",
+        "name": "Quandrix, the Proof",
+        "manaCost": "{4}{G}{U}",
+        "cmc": 6,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elder Dragon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elder",
+          "Dragon"
+        ],
+        "oracleText": "Flying, trample\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nInstant and sorcery spells you cast from your hand have cascade.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cascade",
+          "Flying",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2a95b08440b7111035a227430cf1538994a3f0f97cfd4e6d4abb882407fedd9e",
+      "card": {
+        "oracleId": "ef1e2d3d-e977-4729-9430-eba6242e5dfe",
+        "scryfallId": "d633a188-f533-4d28-b3f0-a19f4d78cc40",
+        "name": "Rain of Riches",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, create two Treasure tokens.\nThe first spell you cast each turn that mana from a Treasure was spent to cast has cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b18cc5a2ada8f05f69c5ea941f50b6c5388ba13289d95ef175a790240d111c65",
+      "card": {
+        "oracleId": "aef07e62-ac7f-4a5b-9732-136052d88a06",
+        "scryfallId": "6b24af94-9632-47da-9bf3-e81bb743cd43",
+        "name": "Taunting Elf",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf"
+        ],
+        "oracleText": "All creatures able to block this creature do so.",
+        "power": "0",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5dea090d9a02edc265eb2a63178971ffb04a0f964e0f15ba32e01cae3a928b42",
+      "card": {
+        "oracleId": "55e4d4b2-1bd8-4c29-a21a-c014a974b715",
+        "scryfallId": "06d4fbe1-8a2f-4958-bb85-1a1e5f1e8d87",
+        "name": "The First Sliver",
+        "manaCost": "{W}{U}{B}{R}{G}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Sliver",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nSliver spells you cast have cascade.",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cascade"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a120995a81b5552619921a9c3e1b8050dd89d201997e841837380305ad9bdf3d",
+      "card": {
+        "oracleId": "8de3eabe-9a8f-4865-beef-a4888c081d39",
+        "scryfallId": "991c27ed-f53c-48c6-8c12-282f44b8d441",
+        "name": "Training Grounds",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5a2e8e7c85d78e4014344e58f52b4f4fadd420565dc8202ef712142788ead9fb",
+      "card": {
+        "oracleId": "8b119b69-4794-443e-aa13-747c125b5b1b",
+        "scryfallId": "5f73b249-be19-4a51-8759-648a2f122e6d",
+        "name": "Treeshaker Chimera",
+        "manaCost": "{5}{G}{G}",
+        "cmc": 7,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Chimera",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Chimera"
+        ],
+        "oracleText": "All creatures able to block this creature do so.\nWhen this creature dies, draw three cards.",
+        "power": "8",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a903321f5922905a359886993274278617170591a70062cf85f4e21e48745ba8",
+      "card": {
+        "oracleId": "a450ef56-8511-43e0-bdca-0c25f54ba338",
+        "scryfallId": "b5de7331-d0c6-46a5-b08d-0e032db63223",
+        "name": "Wild-Magic Sorcerer",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Orc Shaman Sorcerer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Orc",
+          "Shaman",
+          "Sorcerer"
+        ],
+        "oracleText": "The first spell you cast from exile each turn has cascade. (When you cast your first spell from exile, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b361dc0d6d87294e4a1efa252a1c3fdc700e2a6165c0b3a57454efdf66521abc",
+      "card": {
+        "oracleId": "9ceac4c6-e62e-4445-852c-b2c621e4a83b",
+        "scryfallId": "48494ef9-5eb3-4b55-ad1d-b32bbed89ca5",
+        "name": "Wildsear, Scouring Maw",
+        "manaCost": "{3}{R}{G}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Elemental Wolf",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Wolf"
+        ],
+        "oracleText": "Trample\nEnchantment spells you cast from your hand have cascade. (Whenever you cast an enchantment spell from your hand, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "95093a3a284add1b4272bba01a25a1ed9f97fbdb8163576df6deef9c10ab0498",
+      "card": {
+        "oracleId": "ec726c54-987b-48ed-8ffa-ec73a5e35333",
+        "scryfallId": "a015461d-4214-4feb-8b04-519c537759eb",
+        "name": "Zhulodok, Void Gorger",
+        "manaCost": "{5}{C}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Creature — Eldrazi",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Eldrazi"
+        ],
+        "oracleText": "Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)",
+        "power": "7",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -926,6 +926,8 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
     return base === null ? null : allOf(base, bound);
   }
   if (noun === 'noncreature') return not(ofType('Creature'));
+  // "Nonartifact spells you cast have improvise" (Inspiring Statuary).
+  if (noun === 'nonartifact') return not(ofType('Artifact'));
   // "a permanent spell" (CR 110.4b): a spell with a permanent card type.
   if (noun === 'permanent') return anyOf(...PERMANENT_CARD_TYPES.map((type) => ofType(type)));
   // "Whenever you cast an outlaw spell" (Double Down, CR 700.12).

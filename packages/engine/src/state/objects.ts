@@ -69,6 +69,7 @@ import {
   gatherRuleStatics,
   hasProtectionFrom,
   opponentsOf,
+  ruleStaticView,
   triggersOf,
 } from './queries';
 import type {
@@ -4149,6 +4150,7 @@ function stackSpellCandidate(
     subtypes: def.subtypes,
     colors: def.colors,
     power: castSpellPower(ctx, spell),
+    manaValue: spellManaValue(def, spell.announcedX),
     keywords: def.keywords,
     // A spell on the stack is a card, never a token (CR 111.1) — a token is only ever a
     // permanent, so nothing that gets here can be one.
@@ -4293,7 +4295,13 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
   const candidate = stackSpellCandidate(ctx, spell, def);
   const manaValue = spellManaValue(def, spell.announcedX);
   const castThisTurn = (caster.spellsCastThisTurnRecords ??= []);
-  castThisTurn.push({ objectId: spell.sourceId, candidate, manaValue });
+  const castFromZone = spell.card?.castFromZone;
+  castThisTurn.push({
+    objectId: spell.sourceId,
+    candidate,
+    manaValue,
+    ...(castFromZone === undefined ? {} : { castFromZone }),
+  });
   // "Your fourth NONCREATURE spell each turn" numbers the spells that match the filter, not
   // every spell cast: a creature spell cast first does not use up "first noncreature".
   const ordinalMatches = (
@@ -4555,6 +4563,35 @@ function bindCastSpell(ctx: GameContext, ability: Ability, spell: EngineStackObj
 }
 
 /**
+ * How many times statics give this just-cast spell cascade ("Sliver spells you cast have cascade",
+ * CR 702.85c: each instance triggers separately). Its own cast is already on the turn's record.
+ */
+function grantedCascades(ctx: GameContext, spell: EngineStackObject, def: CardDefinition): number {
+  const grants = gatherRuleStatics(ctx).flatMap((entry) =>
+    entry.static.kind === 'spellsHaveCascade' && entry.controllerId === spell.controllerId
+      ? [{ entry, rule: entry.static }]
+      : [],
+  );
+  if (grants.length === 0) return 0;
+  const candidate = stackSpellCandidate(ctx, spell, def);
+  const castThisTurn = playerById(ctx, spell.controllerId).spellsCastThisTurnRecords ?? [];
+  return grants.reduce((total, { entry, rule }) => {
+    const view = ruleStaticView(ctx, entry);
+    const matches = (spellCandidate: SelectorCandidate, zone: Zone | undefined): boolean =>
+      (rule.castFrom === undefined || zone === rule.castFrom) &&
+      (rule.filter === undefined || selectMatches(spellCandidate, rule.filter, view));
+    if (!matches(candidate, spell.card?.castFromZone)) return total;
+    if (rule.commanderOnly === true && spell.card?.isCommander !== true) return total;
+    if (
+      rule.firstEachTurn === true &&
+      castThisTurn.filter((record) => matches(record.candidate, record.castFromZone)).length !== 1
+    )
+      return total;
+    return total + (rule.times ?? 1);
+  }, 0);
+}
+
+/**
  * Keyword abilities that trigger when their spell is cast. Cascade is attached to the spell
  * rather than a battlefield permanent, so it is queued beside ordinary cast triggers after the
  * spell has entered the stack.
@@ -4611,7 +4648,9 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
         },
       });
   }
-  const cascadeCount = def.keywords.filter((keyword) => keyword === 'cascade').length;
+  const cascadeCount =
+    def.keywords.filter((keyword) => keyword === 'cascade').length +
+    grantedCascades(ctx, spell, def);
   if (cascadeCount === 0) return;
 
   const manaValue = spellManaValue(def, spell.announcedX);

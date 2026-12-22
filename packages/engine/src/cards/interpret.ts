@@ -30,6 +30,7 @@ import {
   resolveSubtype,
   SELF_OBJECT_RE,
   titleCase,
+  NUMBER_WORDS,
 } from './grammar/words';
 import {
   ANY_SPELL,
@@ -2852,6 +2853,161 @@ function combatBans(ban: string, filter: Selector): RuleStatic[] {
 }
 
 /**
+ * "Activated abilities of creatures you control cost {2} less to activate. This effect can't
+ * reduce the mana in that cost to less than one mana." (Training Grounds), the same for an Aura's
+ * "Enchanted artifact's activated abilities" (Power Artifact), and "Cycling abilities you activate
+ * cost {2} less to activate." (Fluctuator). Without "you control" every player's abilities are
+ * discounted (Heartstone).
+ */
+function parseActivationDiscount(lower: string, card: OracleCard): RuleStatic[] | null {
+  const cycling = lower.match(/^cycling abilities you activate cost \{(\d+)\} less to activate$/);
+  if (cycling !== null)
+    return [
+      {
+        kind: 'costReduction',
+        appliesTo: 'activate',
+        cyclingOnly: true,
+        amount: constant(Number(cycling[1])),
+      },
+    ];
+  const m = lower.match(
+    /^(?:activated abilities of (.+?)|enchanted (?:artifact|creature|permanent)'s activated abilities) cost \{(\d+|x)\} less to activate(?:, where x is (?:~|[a-z' ]+)'s power)?(\. this effect can't reduce the mana in that cost to less than one mana)?$/,
+  );
+  if (m === null) return null;
+  const isX = m[2] === 'x';
+  if (isX !== lower.includes(', where x is ')) return null;
+  if (isX && !lower.includes("where x is ~'s power")) return null;
+  const subject = m[1];
+  if (subject === undefined && !card.subtypes.includes('Aura')) return null;
+  // Cards outside the battlefield ("activated abilities of cards in your graveyard") are priced
+  // elsewhere, and a mass subject reads only permanents.
+  const filter: Selector | null =
+    subject === undefined ? { kind: 'attachedToSource' } : parseMassSubject(subject, card);
+  if (filter === null) return null;
+  return [
+    {
+      kind: 'costReduction',
+      appliesTo: 'activate',
+      amount: isX ? { kind: 'powerOfSource' } : constant(Number(m[2])),
+      filter,
+      // The filter itself says whose permanents count, whoever activates their abilities.
+      allPlayers: true,
+      ...(m[3] === undefined ? {} : { minimumMana: 1 }),
+    },
+  ];
+}
+
+/**
+ * "<Filter> spells you cast [from your hand] have cascade / convoke / improvise" (The First
+ * Sliver, Chief Engineer, Inspiring Statuary), "Commander spells you cast have cascade"
+ * (Flamekin Herald) and "The first spell you cast [from exile] each turn has cascade"
+ * (Maelstrom Nexus, Wild-Magic Sorcerer).
+ */
+function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[] | null {
+  const first = lower.match(
+    /^the first (.+? )?spell you cast( from exile)? each turn has cascade$/,
+  );
+  if (first !== null) {
+    const filter = first[1] === undefined ? ANY_SPELL : parseSpellFilter(`${first[1]}spell`, card);
+    if (filter === null) return null;
+    return [
+      {
+        kind: 'spellsHaveCascade',
+        firstEachTurn: true,
+        ...(first[2] === undefined ? {} : { castFrom: 'exile' }),
+        ...(filter === ANY_SPELL ? {} : { filter }),
+      },
+    ];
+  }
+  const m = lower.match(
+    /^(.*?spells) you cast( from your hand)?( with mana value \d+ or greater)? have (cascade|"cascade, cascade[.,]?"|convoke|improvise)$/,
+  );
+  if (m === null) return null;
+  const keyword = m[4] as string;
+  if (keyword === 'convoke' || keyword === 'improvise') {
+    if (m[2] !== undefined || m[3] !== undefined) return null;
+    const filter = parseSpellFilter(m[1] as string, card);
+    if (filter === null) return null;
+    return [
+      {
+        kind: 'spellsHavePaymentAid',
+        aid: keyword,
+        ...(filter === ANY_SPELL ? {} : { filter }),
+      },
+    ];
+  }
+  const commanderOnly = m[1] === 'commander spells';
+  const noun = commanderOnly ? 'spells' : (m[1] as string);
+  const filter = parseSpellFilter(
+    m[3] === undefined ? noun : `${noun.replace(/spells$/, 'spell')}${m[3]} spell`,
+    card,
+  );
+  if (filter === null) return null;
+  return [
+    {
+      kind: 'spellsHaveCascade',
+      ...(m[2] === undefined ? {} : { castFrom: 'hand' }),
+      ...(commanderOnly ? { commanderOnly: true } : {}),
+      ...(filter === ANY_SPELL ? {} : { filter }),
+      ...(keyword === 'cascade' ? {} : { times: 2 }),
+    },
+  ];
+}
+
+/** "All creatures able to block this creature / enchanted creature do so." (Taunting Elf, Lure). */
+function parseLure(lower: string, card: OracleCard): RuleStatic[] | null {
+  const m = lower.match(
+    /^all creatures able to block (this creature|~|enchanted creature|equipped creature) do so$/,
+  );
+  if (m === null) return null;
+  const subject = m[1] as string;
+  const host =
+    subject === 'enchanted creature'
+      ? 'Aura'
+      : subject === 'equipped creature'
+        ? 'Equipment'
+        : null;
+  if (host !== null && !card.subtypes.includes(host)) return null;
+  return [
+    { kind: 'mustBeBlockedByAll', filter: host === null ? SELF : { kind: 'attachedToSource' } },
+  ];
+}
+
+/** "Each opponent's maximum hand size is reduced by one." (Gnat Miser). */
+function parseHandSizeReduction(lower: string): RuleStatic[] | null {
+  const m = lower.match(/^each opponent's maximum hand size is reduced by ([a-z]+)$/);
+  const by = m === null ? undefined : NUMBER_WORDS[m[1] as string];
+  return by === undefined ? null : [{ kind: 'maximumHandSizeReduced', who: 'opponents', by }];
+}
+
+/**
+ * "Each creature [you control [with toughness greater than its power]] assigns combat damage equal
+ * to its toughness rather than its power." (Doran, Assault Formation, Ancient Lumberknot).
+ */
+function parseDamageByToughness(lower: string, card: OracleCard): RuleStatic[] | null {
+  const m = lower.match(
+    /^(each creature|each creature you control|enchanted creature|equipped creature)( with toughness greater than its power)? assigns combat damage equal to its toughness rather than its power$/,
+  );
+  if (m === null) return null;
+  const subject = m[1] as string;
+  const attached = subject.startsWith('e') && !subject.startsWith('each');
+  if (attached && !card.subtypes.some((type) => type === 'Aura' || type === 'Equipment'))
+    return null;
+  const filter: Selector = attached
+    ? { kind: 'attachedToSource' }
+    : subject === 'each creature'
+      ? ofType('Creature')
+      : allOf(ofType('Creature'), YOURS);
+  return [
+    {
+      kind: 'assignsDamageByToughness',
+      filter,
+      ...(m[2] === undefined ? {} : { toughnessGreater: true }),
+    },
+  ];
+}
+
+/**
  * "As long as this card is in your graveyard [and <condition>], <static>" (Anger, Wonder, Brawn):
  * a static ability that works only from the graveyard (CR 113.6b).
  */
@@ -2883,7 +3039,12 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       parseSpellCostIncrease(lower, card) ??
       parseDamageReplacement(lower, card) ??
       parseLifeGainReplacement(lower) ??
-      parseMatchingRestriction(lower, card);
+      parseMatchingRestriction(lower, card) ??
+      parseActivationDiscount(lower, card) ??
+      parseGrantedSpellKeyword(lower, card) ??
+      parseHandSizeReduction(lower) ??
+      parseDamageByToughness(lower, card) ??
+      parseLure(lower, card);
     if (parsed !== null) return parsed;
   }
   if (
@@ -5574,6 +5735,21 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           });
           continue;
         }
+      }
+    }
+    // "Enchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than
+    // its power" (Gauntlets of Light): a pump, then a rule about the same creature.
+    {
+      const both = lower.match(
+        /^((?:enchanted|equipped) creature) (gets [+-]\d+\/[+-]\d+) and (.+)$/,
+      );
+      const stat = both === null ? null : parseStaticLine(`${both[1]} ${both[2]}`, card);
+      const rule =
+        both === null || stat === null ? null : parseRuleStaticLine(`${both[1]} ${both[3]}`, card);
+      if (stat !== null && rule !== null) {
+        staticEffects.push(...stat);
+        ruleStatics.push(...rule);
+        continue;
       }
     }
     // 4b1. Rule-modifying statics (ADR 0010, Inc 13) â€” cost reduction, "can't be countered",

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Training Grounds",
+  "supportCards": [
+    {
+      "name": "Scenario Trainee",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{3}, {T}: You gain 2 life."
+    },
+    {
+      "name": "Scenario Font",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{3}, {T}: You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "training-grounds-discounts-creature-ability",
+      "title": "Training Grounds: a creature ability costs {2} less",
+      "clauses": [1],
+      "instructions": [
+        "Cast Training Grounds, then activate Scenario Trainee's {3} ability with the one land left."
+      ],
+      "expectedOutcome": "The ability costs {1}, so P1 gains 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Scenario Trainee"],
+          "hand": ["Training Grounds"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Training Grounds/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Trainee: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Trainee",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "training-grounds-only-creatures",
+      "title": "Training Grounds: an artifact ability keeps its price",
+      "clauses": [1],
+      "instructions": [
+        "With Training Grounds and three lands, activate Scenario Font's {3} ability."
+      ],
+      "expectedOutcome": "The ability costs all of {3}: every land is tapped and P1 gains 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Training Grounds", "Scenario Font", "Island", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Font: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

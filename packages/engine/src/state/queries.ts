@@ -15,6 +15,7 @@ import type { ManaRestriction, PaymentPurpose, WardCost } from '../cards/ability
 import type {
   Ability,
   AbilityCost,
+  ActivatedAbility,
   CardDefinition,
   KeywordAbility,
   ManaAbilitySpec,
@@ -34,9 +35,10 @@ import {
   matchesSelector,
   selectPermanents,
 } from '../effects/continuous';
+import { evaluateValueIn } from '../effects/values';
 import { UnmodeledCardError } from '../errors';
 import type { ManaAllowance, ManaSource, ManaUnit, ParsedManaCost } from '../mana/cost';
-import { manaCostComponent, manaCostTextOf } from '../mana/cost';
+import { manaCostComponent, manaCostTextOf, subtractGeneric, totalPips } from '../mana/cost';
 import { orderByKeepValue } from '../mana/tap-preference';
 import type {
   DamageKeyword,
@@ -1164,6 +1166,9 @@ function manaSources(
     permanents.map(({ perm, chars }) => [perm.cardId, priority(chars.types)]),
   );
   const statics = gatherRuleStatics(ctx);
+  const discountsActivations = statics.some(
+    ({ static: rule }) => rule.kind === 'costReduction' && rule.appliesTo === 'activate',
+  );
   for (const { perm, chars } of permanents) {
     // Grand Abolisher bars opponents from activating abilities of artifacts, creatures and
     // enchantments during its controller's turn — and a mana ability is an activated ability
@@ -1186,6 +1191,13 @@ function manaSources(
        * and `planPayment`'s second pass pays for its own sources. See `mana/cost.ts`.
        */
       .filter((a) => !(a.costs ?? []).some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0))
+      // "Activated abilities of creatures you control cost {2} less" (Training Grounds) prices a
+      // mana ability's own mana cost too.
+      .map((a) =>
+        discountsActivations && (a.costs ?? []).some((c) => c.kind === 'mana')
+          ? { ...a, costs: discountedManaCosts(ctx, playerId, perm, a.costs ?? [], statics) }
+          : a,
+      )
       // "Activate only if you control a Dragon" — an unavailable source is not a source.
       .filter(
         (a) =>
@@ -1876,6 +1888,18 @@ export function hasNoMaximumHandSize(ctx: GameContext, playerId: PlayerId): bool
     (entry) => entry.static.kind === 'noMaximumHandSize' && entry.controllerId === playerId,
   );
 }
+
+/** This player's maximum hand size, seven less any reductions (CR 402.2); `null` for none. */
+export function maximumHandSizeOf(ctx: GameContext, playerId: PlayerId): number | null {
+  if (hasNoMaximumHandSize(ctx, playerId)) return null;
+  const reduced = gatherRuleStatics(ctx).reduce(
+    (total, { static: rule, controllerId }) =>
+      rule.kind === 'maximumHandSizeReduced' && controllerId !== playerId ? total + rule.by : total,
+    0,
+  );
+  return Math.max(0, 7 - reduced);
+}
+
 /** Does an active `cantCastSpells` rule static currently forbid `playerId` from casting? */
 /**
  * "You can't lose the game" overrides every loss (CR 104.3a, 704.5): Angel's Grace this turn,
@@ -2015,6 +2039,91 @@ export function ruleStaticView(ctx: GameContext, entry: RuleStaticEntry): Select
 }
 
 /**
+ * Like `costReductionFor`, but for ACTIVATING an ability of `permanent` — "Boast abilities you
+ * activate cost {1} less to activate for each Dragon you control" (Dragonkin Berserker),
+ * "activated abilities of creatures you control cost {2} less to activate" (Training Grounds).
+ * Filters read the ability's SOURCE permanent as it is now, from the reduction's own point of
+ * view. The returned function prices one mana cost, with X already announced (CR 601.2f).
+ */
+export function activationCostReductionFor(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  permanent: EnginePermanent,
+  /** Its facts a reduction may name; a mana ability (CR 605.1a) has neither. */
+  ability: Partial<Pick<ActivatedAbility, 'boast' | 'costReduction'>>,
+  statics: readonly RuleStaticEntry[] = gatherRuleStatics(ctx),
+): (cost: ParsedManaCost) => ParsedManaCost {
+  let generic = 0;
+  /** "This effect can't reduce the mana in that cost to less than one mana": amount and floor. */
+  const floored: { amount: number; floor: number }[] = [];
+  for (const entry of statics) {
+    const rule = entry.static;
+    if (rule.kind !== 'costReduction' || rule.appliesTo !== 'activate') continue;
+    if (entry.controllerId !== controllerId && rule.allPlayers !== true) continue;
+    // Graveyard-zone and cycling reductions are priced by `graveyardActivationCost` and
+    // `handActivationCost`.
+    if (rule.graveyardAbilities === true || rule.cyclingOnly === true) continue;
+    if (rule.boastOnly === true && ability.boast !== true) continue;
+    if (rule.filter !== undefined) {
+      // An "of the chosen type" filter reads the REDUCTION SOURCE's own recorded choice.
+      const chosenOption = ctx.state.battlefield.find(
+        (perm) => perm.cardId === entry.sourceCardId,
+      )?.chosenOption;
+      const view: SelectorSource = {
+        ...ruleStaticView(ctx, entry),
+        ...(chosenOption === undefined ? {} : { chosenOption }),
+      };
+      if (!matchesSelector(ctx, permanent, rule.filter, view)) continue;
+    }
+    const amount = Math.max(
+      0,
+      evaluateValueIn(ctx, rule.amount, {
+        controllerId: entry.controllerId,
+        sourceCardId: entry.sourceCardId,
+      }),
+    );
+    if (rule.minimumMana === undefined) generic += amount;
+    else floored.push({ amount, floor: rule.minimumMana });
+  }
+  // "This ability costs {1} less to activate for each …" (Sanctum of Tranquil Light): the
+  // ability's own discount, counted from its source's point of view (CR 602.2b, 601.2f).
+  if (ability.costReduction !== undefined) {
+    generic += Math.max(
+      0,
+      evaluateValueIn(ctx, ability.costReduction, {
+        controllerId,
+        sourceCardId: permanent.cardId,
+      }),
+    );
+  }
+  // The reductions that stop at one mana go first: the player orders them (CR 601.2f), and that
+  // order is never worse.
+  return (cost) =>
+    subtractGeneric(
+      floored.reduce(
+        (reduced, { amount, floor }) =>
+          subtractGeneric(reduced, Math.min(amount, Math.max(0, totalPips(reduced) - floor))),
+        cost,
+      ),
+      generic,
+    );
+}
+
+/** A mana ability's costs, with activation discounts taken off its (single) mana cost. */
+function discountedManaCosts(
+  ctx: GameContext,
+  playerId: PlayerId,
+  permanent: EnginePermanent,
+  costs: readonly AbilityCost[],
+  statics: readonly RuleStaticEntry[],
+): AbilityCost[] {
+  const discount = activationCostReductionFor(ctx, playerId, permanent, {}, statics);
+  return costs.map((cost) =>
+    cost.kind === 'mana' ? { ...cost, cost: discount(cost.cost) } : cost,
+  );
+}
+
+/**
  * Does a rule static currently forbid this player from activating this permanent's ability?
  * A caller asking about many permanents in one unchanged state passes `statics`, gathered once;
  * one asking about mana abilities says so (`manaAbility`).
@@ -2147,10 +2256,45 @@ export function playFromZonePermission(
  * Does this spell let something other than mana help pay for it: convoke (CR 702.51), delve
  * (CR 702.66) or improvise (CR 702.126)?
  */
-export function spellHasConvoke(def: CardDefinition): boolean {
-  return def.ruleStatics.some(
-    (rule) => rule.kind === 'convoke' || rule.kind === 'delve' || rule.kind === 'improvise',
+export function spellHasConvoke(
+  ctx: GameContext,
+  playerId: PlayerId,
+  def: CardDefinition,
+): boolean {
+  return (
+    def.ruleStatics.some(
+      (rule) => rule.kind === 'convoke' || rule.kind === 'delve' || rule.kind === 'improvise',
+    ) ||
+    spellIsGranted(ctx, playerId, def, 'convoke') ||
+    spellIsGranted(ctx, playerId, def, 'improvise')
   );
+}
+
+/** Does "artifact spells you cast have convoke" (Chief Engineer) or its improvise twin apply? */
+function spellIsGranted(
+  ctx: GameContext,
+  playerId: PlayerId,
+  def: CardDefinition,
+  aid: 'convoke' | 'improvise',
+): boolean {
+  return gatherRuleStatics(ctx).some(({ static: rule, controllerId, sourceCardId }) => {
+    if (rule.kind !== 'spellsHavePaymentAid' || rule.aid !== aid) return false;
+    if (controllerId !== playerId) return false;
+    if (rule.filter === undefined) return true;
+    const candidate: SelectorCandidate = {
+      cardId: '',
+      controllerId: playerId,
+      types: offBattlefieldTypes(ctx, def.types, playerId),
+      supertypes: def.supertypes,
+      subtypes: def.subtypes,
+      colors: def.colors,
+      power: def.power ?? 0,
+      keywords: def.keywords,
+      isToken: false,
+      enteredThisTurn: false,
+    };
+    return selectMatches(candidate, rule.filter, { cardId: sourceCardId, controllerId });
+  });
 }
 
 /**
@@ -2180,13 +2324,17 @@ export function convokeSourcesFor(
           }))
       : [];
   const convoke =
-    def === undefined || def.ruleStatics.some((rule) => rule.kind === 'convoke')
+    def === undefined ||
+    def.ruleStatics.some((rule) => rule.kind === 'convoke') ||
+    spellIsGranted(ctx, playerId, def, 'convoke')
       ? convokeCreatureSources(ctx, playerId)
       : [];
   // Improvise (CR 702.126a): each untapped artifact they control, tapped, pays for {1}. An
   // artifact creature already convoking pays generic mana that way, so it is offered once.
   const improvise =
-    def !== undefined && def.ruleStatics.some((rule) => rule.kind === 'improvise')
+    def !== undefined &&
+    (def.ruleStatics.some((rule) => rule.kind === 'improvise') ||
+      spellIsGranted(ctx, playerId, def, 'improvise'))
       ? ctx.state.battlefield.flatMap((perm): ManaSource[] => {
           if (perm.controllerId !== playerId || perm.tapped) return [];
           if (convoke.some((source) => source.cardId === perm.cardId)) return [];

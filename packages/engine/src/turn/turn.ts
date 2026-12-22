@@ -27,7 +27,7 @@ import {
   gatherRuleStatics,
   ruleStaticView,
   getDefByOracleId,
-  hasNoMaximumHandSize,
+  maximumHandSizeOf,
   triggersOf,
 } from '../state/queries';
 import type { EffectExpiry, EngineCardObject, ExtraCombat, GameContext } from '../state/types';
@@ -468,11 +468,13 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
     setStep(ctx, 'cleanup');
 
     // Discard to maximum hand size (CR 514.1) — which card is an AI decision.
-    while (!ap.hasLost && !hasNoMaximumHandSize(ctx, ap.id) && ap.hand.length > 7) {
+    for (;;) {
+      const maximum = maximumHandSizeOf(ctx, ap.id);
+      if (ap.hasLost || maximum === null || ap.hand.length <= maximum) break;
       const outcome = yield {
         decisionType: 'general',
         player: ap.id,
-        prompt: `Discard down to seven cards (${ap.hand.length} in hand). Choose a card to discard.`,
+        prompt: `Discard down to ${maximum === 7 ? 'seven' : maximum} cards (${ap.hand.length} in hand). Choose a card to discard.`,
         options: ap.hand.map((card) => ({
           type: 'discard',
           description: `Discard ${card.name}`,
