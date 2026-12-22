@@ -272,6 +272,7 @@ function* applyPriorityActionBody(
         controllerId: player.id,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
+      queuePlayerTriggersForEvent(ctx, 'playsLand', player.id);
       return;
     }
 

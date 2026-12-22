@@ -213,6 +213,12 @@ export function scenarioFailures(run: ScenarioRun, scenario: CardScenario): stri
         failures.push(
           `${expectation.energy.player} energy is ${energy}, expected ${expectation.energy.equals}`,
         );
+    } else if ('poison' in expectation) {
+      const poison = player(expectation.poison.player).poisonCounters;
+      if (poison !== expectation.poison.equals)
+        failures.push(
+          `${expectation.poison.player} poison counters: ${poison}, expected ${expectation.poison.equals}`,
+        );
     } else if ('zone' in expectation) {
       const { player: id, zone, has = [], lacks = [] } = expectation.zone;
       const names =

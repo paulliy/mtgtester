@@ -42,6 +42,9 @@ const optional =
   (value, path, issues) => {
     if (value !== undefined) check(value, path, issues);
   };
+/** `{ plus: N }`: a count adjusted by a fixed whole number, which may be negative. */
+const plusField: Check = (value, path, issues) =>
+  finite((value as { plus?: unknown } | null)?.plus, `${path}.plus`, issues);
 const arrayOf =
   (check: Check): Check =>
   (value, path, issues) => {
@@ -163,6 +166,7 @@ const valueShapes = {
   cardTypesInOpponentsGraveyards: {},
   greatestNoncreatureManaValueYouControlOrInGraveyard: {},
   plus: { of: numberValue, n: finite },
+  minus: { of: numberValue, n: finite },
   negate: { of: numberValue },
   times: { of: numberValue, n: finite },
   countPermanents: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
@@ -176,7 +180,7 @@ const valueShapes = {
   countCardsInZone: {
     zone: oneOf('graveyard', 'hand', 'library'),
     selector: selector,
-    owner: oneOf('you', 'opponents', 'all'),
+    owner: oneOf('you', 'opponents', 'all', 'eventPlayer'),
   },
   colorsAmongPermanents: {},
   colorsAmongPermanentsAndSpellsCastThisTurn: {},
@@ -287,6 +291,7 @@ const conditionShapes = {
   hasCounters: { selector: selector, counter: text, cmp: oneOf('>=', '<='), n: finite },
   enteredThisTurn: {},
   createdTokenThisTurn: {},
+  putCounterOnCreatureThisTurn: {},
   exiledWithSourceAtLeast: { n: finite, cardType: text },
   hadToAttackThisCombat: {},
   triggerObjectHadToAttackThisCombat: {},
@@ -520,7 +525,8 @@ const effectExpressions = {
   revealUntilAura: {},
   exileEachUntilNonlandCast: {},
   revealCreatureOrBottom: {},
-  explore: {},
+  explore: { times: optional(numberValue) },
+  incubate: { count: numberValue },
   exileLibraryTop: {},
   partitionLibrary: {},
   recruit: {},
@@ -741,6 +747,7 @@ const effectExpressions = {
   sourceGainsAbility: {},
   selfToLibraryTop: {},
   putCountersEachChosen: { count: numericExpression },
+  pumpEachChosenUntilEot: { power: numericExpression, toughness: numericExpression },
   grantKeywordEachChosenUntilEot: {},
   cantBlockEachChosenThisTurn: {},
   doubleCountersEachChosen: {},
@@ -850,8 +857,10 @@ const effectExpressions = {
   fightUpToOneChosen: {},
   becomeCreatureUntilEot: {},
   changeCharacteristics: { selector: optional(selector) },
-  discardHand: {},
-  eachPlayerDiscardHandThenDraw: { count: optional(numberValue) },
+  discardHand: { thenDraw: optional(plusField) },
+  eachPlayerDiscardHandThenDraw: {
+    count: optional(numberValue),
+  },
   putAnyFromHandOnBottomThenDraw: { extra: nonnegativeInteger },
   shuffleChosenGraveyardCardsIntoLibrary: {},
   destroyEachNonlandMVFromDamagedControllers: { mv: numberValue },

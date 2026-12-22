@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Cenote Scout",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cenote-scout-reveals-land",
+      "title": "Cenote Scout: explore finds a land",
+      "clauses": [1],
+      "instructions": ["Cast Cenote Scout with Island on top of your library."],
+      "expectedOutcome": "Island goes to P1's hand. Cenote Scout stays 1/1.",
+      "seats": {
+        "P1": {
+          "hand": ["Cenote Scout"],
+          "battlefield": ["Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cenote Scout/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Cenote Scout",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cenote-scout-reveals-nonland",
+      "title": "Cenote Scout: explore finds a nonland card",
+      "clauses": [1],
+      "instructions": [
+        "Cast Cenote Scout with Scenario Bear on top of your library. Put the card into your graveyard."
+      ],
+      "expectedOutcome": "Cenote Scout gets a +1/+1 counter and Scenario Bear is in P1's graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Cenote Scout"],
+          "battlefield": ["Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cenote Scout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/graveyard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Cenote Scout",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

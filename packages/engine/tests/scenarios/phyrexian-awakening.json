@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyrexian Awakening",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "phyrexian-awakening-incubates",
+      "title": "Phyrexian Awakening: incubate 4, then transform the token",
+      "clauses": [1, 2],
+      "instructions": ["Cast Phyrexian Awakening. Then pay {2} to transform the Incubator token."],
+      "expectedOutcome": "P1 has a 4/4 Phyrexian artifact creature token with vigilance.",
+      "seats": {
+        "P1": {
+          "hand": ["Phyrexian Awakening"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Phyrexian Awakening/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Transform this/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Phyrexian Token",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
