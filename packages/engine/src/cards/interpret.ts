@@ -5452,7 +5452,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // 2b. "You may have this creature enter as a copy of …" (CR 707.2): an as-enters copy
     //     replacement, applied in `moveObject` before enters triggers are queued.
     if (entersAsCopy === undefined) {
-      const copy = parseEntersAsCopy(lower, card);
+      const copy = parseEntersAsCopy(lower, card, {
+        activated: (text) => parseActivatedLine(text, card),
+      });
       if (copy !== null) {
         entersAsCopy = copy;
         continue;

@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "643957a4a174ca926aa2f535c0c21d0db180f5f9a1676318accb5a7ea7fc47e7",
+      "card": {
+        "oracleId": "7c35f3fd-c64e-4944-a4d5-37ce916d23c3",
+        "scryfallId": "d51e076a-be33-4b2b-b52f-fe7b5bc56206",
+        "name": "Altered Ego",
+        "manaCost": "{X}{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "This spell can't be countered.\nYou may have this creature enter as a copy of any creature on the battlefield, except it enters with X additional +1/+1 counters on it.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d3ca391227f6e3a638c3ba7bfc2e25a84ee5e3225bc17cbd877da01bf3db4937",
+      "card": {
+        "oracleId": "94357494-4ccc-43d4-b2d4-351581cbf9b6",
+        "scryfallId": "4cc35b82-a233-4460-968e-d90980fb2074",
+        "name": "Auton Soldier",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Alien Soldier",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Alien",
+          "Soldier"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it isn't legendary, is an artifact in addition to its other types, and has myriad. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "90cf3e5fc115e6b71682926e0a4b5a9f364dad27c7b0522a09fcdcf31d0a8f38",
+      "card": {
+        "oracleId": "895527a6-e3b2-454d-a3be-c0036630ec73",
+        "scryfallId": "6d434b49-c3e8-4b4d-b573-c144ba78e98b",
+        "name": "Body Double",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature card in a graveyard.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d558fc78ccefa0d0d7a829ac3d36dde02fc401e6ba9a208985fe9a57f2918efe",
+      "card": {
+        "oracleId": "cfb41a2b-4d8b-47e3-a074-95a1bd502227",
+        "scryfallId": "a77d91f7-f7c9-47e4-b5c5-46c921335e42",
+        "name": "Cephalid Facetaker",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Octopus Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Octopus",
+          "Rogue"
+        ],
+        "oracleText": "This creature can't be blocked.\nAt the beginning of combat on your turn, you may have this creature become a copy of another target creature until end of turn, except it's 1/4 and has \"This creature can't be blocked.\"",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "975a5cdd9afcd96a4bd7c37b4e64cbf468f0f4b5dbc8e996499bfe7a6a6ec2df",
+      "card": {
+        "oracleId": "e7bef318-2720-45bc-b663-aafd724bc511",
+        "scryfallId": "15a31710-c1d6-45e4-9dbe-a75453a74da0",
+        "name": "Cryptoplasm",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "At the beginning of your upkeep, you may have this creature become a copy of another target creature, except it has this ability.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "62376b698ef26d74194eb4dd571f55c754ea2a223413ea5a12320de2c3c3c93b",
+      "card": {
+        "oracleId": "4d67e2a7-4aa7-44cc-853b-500d7aac046d",
+        "scryfallId": "1e82aa17-1eac-49e8-8a63-50357e564997",
+        "name": "Cursed Mirror",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {R}.\nAs this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eb1c1b03842ece76bcfabd26fd327924846bb4c93b6b1fa150f9321456baf1d4",
+      "card": {
+        "oracleId": "2ef88214-f46d-473e-a55b-795a647e2f03",
+        "scryfallId": "244c06b3-532d-426e-8bee-ee9461d092a6",
+        "name": "Echoing Deeps",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Cave",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Cave"
+        ],
+        "oracleText": "You may have this land enter tapped as a copy of any land card in a graveyard, except it's a Cave in addition to its other types.\n{T}: Add {C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2127c24449ab18da8084e44eec0395bbeae7a90b624ea1d8bdcce63ec13c9c2",
+      "card": {
+        "oracleId": "da17da9b-f300-4613-978b-ba3026d4e275",
+        "scryfallId": "7b1969ce-3bf1-4beb-bbf8-22edfda8e3f8",
+        "name": "Evil Twin",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has \"{U}{B}, {T}: Destroy target creature with the same name as this creature.\"",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab46f8e517477c22bcfc993b8ffdb80acbbb6d12f890e5663b46ec7a03a3954b",
+      "card": {
+        "oracleId": "52fdfe4b-10a7-421d-80ea-f6c39013062b",
+        "scryfallId": "27163b43-61e2-495c-b544-55c349eba99c",
+        "name": "Gigantoplasm",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has \"{X}: This creature has base power and toughness X/X.\"",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45026316d86b6ed94130808f55e091ebea0633d0d65ba3d704d965e266220e65",
+      "card": {
+        "oracleId": "20ec130f-05b4-4fbf-a54f-5874ae7ef90f",
+        "scryfallId": "3636ecb1-8bb9-49aa-a40b-c0d0b3b71158",
+        "name": "Loki, Lord of Misrule",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — God Sorcerer Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "God",
+          "Sorcerer",
+          "Villain"
+        ],
+        "oracleText": "{U}, {T}: Choose target creature you control. Each creature you control other than the chosen creature becomes a copy of that creature until end of turn, except it isn't legendary. Activate only as a sorcery.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "38f8997a536f1b3e222bd21bc23da0169f8432c4b0a1353e909638c0b9d99566",
+      "card": {
+        "oracleId": "6a84eda1-7e72-4b5a-849f-b6e177565aeb",
+        "scryfallId": "e516bc14-749c-4da6-b5d3-cb5c16316e0c",
+        "name": "Mirage Mirror",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}: This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "271e48933217bedda29e5da74c3c636b14c32bebcdb624627477c92efed999d6",
+      "card": {
+        "oracleId": "9eaeb54b-73a8-43cc-b4d8-ed8b5eb19646",
+        "scryfallId": "82e96f29-ce98-4e2d-8035-da3994ab66db",
+        "name": "Mirror of the Forebears",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "As this artifact enters, choose a creature type.\n{1}: Until end of turn, this artifact becomes a copy of target creature you control of the chosen type, except it's an artifact in addition to its other types.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4fe6ac1231a5e3ee25618bf9d59cef0cd2c649172a9c9bdea1948cc49aabeb50",
+      "card": {
+        "oracleId": "81cb888c-c4d3-45a2-a03e-bfd91a2af2be",
+        "scryfallId": "55d30256-f5d8-4f61-a3f5-878970ced6d1",
+        "name": "Mirrorform",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Each nonland permanent you control becomes a copy of target non-Aura permanent.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9cf07ada76f13cf7e38946267d315bc961039b2b4e74037e79b17ec1e99862cf",
+      "card": {
+        "oracleId": "b9df2cdf-397c-458d-89cf-911568737ffa",
+        "scryfallId": "ade32396-8841-4ba4-8852-d11146607f21",
+        "name": "Mockingbird",
+        "manaCost": "{X}{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Bird Bard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Bard"
+        ],
+        "oracleText": "Flying\nYou may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f87023fb4203b867458a26b5d741d494b4cf050879f811dedc6f43937905e02d",
+      "card": {
+        "oracleId": "a4f8012e-9880-45b0-9eba-d74c207d3242",
+        "scryfallId": "5df17423-9fdd-4432-8660-1d267c685595",
+        "name": "Naga Fleshcrafter",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Snake Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake",
+          "Shapeshifter"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield.\nRenew — {2}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Renew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b6ce7feb65ce9e02dff5bc59a24f7a51b2e1833954d6ad7bf9263322a385a8c",
+      "card": {
+        "oracleId": "c06d1127-a269-453f-9c06-e9c424998eb7",
+        "scryfallId": "81aa8dbd-ae18-4d62-a721-94afcb12bf27",
+        "name": "Nanogene Conversion",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose target creature you control. Each other creature becomes a copy of that creature until end of turn, except it isn't legendary.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "79d0d286bc5378ebf7b6d5d1954b4309dd36f159d173e40a07f1b57ce53b4c82",
+      "card": {
+        "oracleId": "09ea5508-78fd-4bbc-8395-38ec13202d9a",
+        "scryfallId": "e9c3a74f-6b39-42f6-a144-592f83846d9b",
+        "name": "Pirated Copy",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter Pirate",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter",
+          "Pirate"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it's a Pirate in addition to its other types and it has \"Whenever this creature or another creature with the same name deals combat damage to a player, you draw a card.\"",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ce47d2b33ba0db28d74550355d50ec85832bd7fedac6a9ce45be7b999cdd91d3",
+      "card": {
+        "oracleId": "148331cc-24de-481f-9131-c3089d1ff7ce",
+        "scryfallId": "749bfd81-c61b-4901-8efb-72611fd08244",
+        "name": "Protean Thaumaturge",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Constellation — Whenever an enchantment you control enters, you may have this creature become a copy of another target creature, except it has this ability.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Constellation"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5f4a06bc5a22390978633b9f14852dce53c5041caf652df8961358c19e777fe5",
+      "card": {
+        "oracleId": "7c2a4fe5-43e8-4e20-bef2-0278d18afc4b",
+        "scryfallId": "059164e1-894d-4586-9800-e60d6fbd6eb6",
+        "name": "Shifting Woodland",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped unless you control a Forest.\n{T}: Add {G}.\nDelirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delirium"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a245970d50597f05578458f2052bdeb9c281e5a39b84ab628f04319fb23564c0",
+      "card": {
+        "oracleId": "a8c047fc-20a9-4c62-b8a6-9ead56d60ad0",
+        "scryfallId": "65005522-555e-4479-939c-be16e0262f6f",
+        "name": "Shuri, Wakandan Inventor",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Artificer Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer",
+          "Hero"
+        ],
+        "oracleText": "Artifact spells you cast cost {1} less to cast.\n{1}, {T}: Target artifact you control becomes a copy of a second target artifact you control until end of turn, except it isn't legendary. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dbd5865e84d9541a22c8699cb247d9530c837c79e61117ad74f04cab733ceb7b",
+      "card": {
+        "oracleId": "2f618a4a-8b76-4c87-baa7-fb6a17f6f51c",
+        "scryfallId": "f1ac22a3-6edb-4f3e-b473-8166529eb769",
+        "name": "Sunfrill Imitator",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Whenever this creature attacks, you may have it become a copy of another target Dinosaur you control, except its name is Sunfrill Imitator and it has this ability.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "02740259af8bb90bc2e383f5af004f22c1e0f00dfd6311d5017e296ea11cccdb",
+      "card": {
+        "oracleId": "b01e698b-608a-4fc7-8073-b01d044743ec",
+        "scryfallId": "269a926d-7788-4668-8bd8-7572dbf5f5eb",
+        "name": "Thespian's Stage",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}: This land becomes a copy of target land, except it has this ability.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0ce5fb53ffb4af209eec9cb99d37f8611d5e4a96544b54513e63518292a64052",
+      "card": {
+        "oracleId": "4001b868-ada1-43f4-92e2-27ab0e80c913",
+        "scryfallId": "0726f70a-c1c4-4edb-86fb-9be280d9ea73",
+        "name": "Vesuva",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "You may have this land enter tapped as a copy of any land on the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

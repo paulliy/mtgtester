@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "card": "Evil Twin",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Banner",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}{R}",
+      "oracleText": "Creatures you control have haste."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "evil-twin-destroys-the-original",
+      "title": "Evil Twin: the copy destroys its original",
+      "clauses": [1],
+      "instructions": [
+        "Cast Evil Twin and copy P2's Scenario Ogre. Scenario Banner gives it haste.",
+        "Activate the ability it has on P2's Scenario Ogre."
+      ],
+      "expectedOutcome": "P2's Scenario Ogre is destroyed. P1 still has the copy.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Banner"
+          ],
+          "hand": ["Evil Twin"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Evil Twin/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Ogre: /",
+          "targets": ["P2:Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evil-twin-declined-dies",
+      "title": "Evil Twin: without a copy it is a 0/0",
+      "clauses": [1],
+      "instructions": ["Cast Evil Twin and choose not to copy."],
+      "expectedOutcome": "Evil Twin is a 0/0 and dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Swamp", "Swamp"],
+          "hand": ["Evil Twin"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Evil Twin/"
+        },
+        {
+          "player": "P1",
+          "choose": "Enter normally"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Evil Twin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

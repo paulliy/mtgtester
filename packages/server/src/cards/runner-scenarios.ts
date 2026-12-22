@@ -709,6 +709,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'body-double.json',
+    file: scenarioFile(
+      'body-double.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/body-double.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'boggart-trawler.json',
     file: scenarioFile(
       'boggart-trawler.json',
@@ -1232,6 +1242,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'curiosity.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/curiosity.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'cursed-mirror.json',
+    file: scenarioFile(
+      'cursed-mirror.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cursed-mirror.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1917,6 +1937,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/everflowing-chalice.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'evil-twin.json',
+    file: scenarioFile(
+      'evil-twin.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/evil-twin.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3524,6 +3554,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mockingbird.json',
+    file: scenarioFile(
+      'mockingbird.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mockingbird.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'molten-duplication.json',
     file: scenarioFile(
       'molten-duplication.json',
@@ -3678,6 +3718,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/mystical-teachings.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'naga-fleshcrafter.json',
+    file: scenarioFile(
+      'naga-fleshcrafter.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/naga-fleshcrafter.json',
           import.meta.url,
         ),
         'utf8',
@@ -5590,6 +5643,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'thespians-stage.json',
+    file: scenarioFile(
+      'thespians-stage.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thespians-stage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'thief-of-sanity.json',
     file: scenarioFile(
       'thief-of-sanity.json',
@@ -6012,6 +6078,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/verdant-suns-avatar.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'vesuva.json',
+    file: scenarioFile(
+      'vesuva.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/vesuva.json', import.meta.url),
         'utf8',
       ),
     ),
