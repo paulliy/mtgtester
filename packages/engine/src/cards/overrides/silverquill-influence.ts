@@ -84,10 +84,6 @@ export function registerSILVERQUILL_INFLUENCEOverrides(): void {
     "Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature.",
   ]);
 
-  unimplemented('ff3de07d-86c3-49e1-9de0-97c85301ff93', 'Parasitic Impetus', [
-    'Whenever enchanted creature attacks, its controller loses 2 life and you gain 2 life.',
-  ]);
-
   unimplemented('da93264e-4e04-401a-9809-e4e1056cf604', 'Inkshield', [
     'Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a 2/1 white and black Inkling creature token with flying.',
   ]);

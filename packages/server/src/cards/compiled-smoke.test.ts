@@ -65,7 +65,7 @@ describe('the baseline card', () => {
   });
 
   it('does not exist for a spell whose only line is the unparsed one', () => {
-    const target = targetOf('Reject Imperfection');
+    const target = targetOf('Torment of Hailfire');
     expect(target.card.oracleText!.split('\n')).toHaveLength(1);
     expect(baselineCard(target)).toBeNull();
   });
@@ -178,11 +178,11 @@ describe('what the judge is shown', () => {
   it('carries the reminder text that says what a token on the line under test does', async () => {
     // Chunk 006: two judges in a row passed a Voldaren Estate patch whose Blood token had no
     // ability, because the line under test was only "Create a Blood token". (Voldaren Estate
-    // Exsanguinator Cavalry and Ceremonial Knife now model without a patch; Brass's Bounty's
-    // Treasure line still goes to a judge.)
+    // Exsanguinator Cavalry, Ceremonial Knife and Brass's Bounty now model without a patch;
+    // Furnace Reins's Treasure line still goes to a judge.)
     const { reminderTextFor, judgeSuffix } =
       await import('../../../../scripts/card-compiler/prompts');
-    const target = targetOf("Brass's Bounty");
+    const target = targetOf('Furnace Reins');
     expect(reminderTextFor(target)).toEqual([
       'It\'s an artifact with "{T}, Sacrifice this token: Add one mana of any color."',
     ]);
