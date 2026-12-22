@@ -55,6 +55,51 @@ const support = [
     'You may have Scenario Mimic enter as a copy of any creature on the battlefield, except it enters with an additional +1/+1 counter on it.',
     ['0', '0'],
   ),
+  card(
+    'Scenario Sentry',
+    'Creature — Soldier',
+    '{1}{G}',
+    'Scenario Sentry enters tapped unless you control a Forest.',
+    ['2', '3'],
+  ),
+  card(
+    'Scenario Rise',
+    'Sorcery',
+    '{B}',
+    'Return target creature card from your graveyard to the battlefield tapped.',
+  ),
+  card(
+    'Scenario Return',
+    'Sorcery',
+    '{B}',
+    'Return target creature card from your graveyard to the battlefield.',
+  ),
+  card(
+    'Scenario Rebirth',
+    'Sorcery',
+    '{B}',
+    'Return target creature card from your graveyard to the battlefield with a +1/+1 counter on it.',
+  ),
+  card(
+    'Scenario Worker',
+    'Artifact Creature — Construct',
+    '{1}',
+    'Scenario Worker enters with a +1/+1 counter on it.',
+    ['0', '0'],
+  ),
+  card(
+    'Scenario Scales',
+    'Enchantment',
+    '{G}',
+    'If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.',
+  ),
+  card(
+    'Scenario Foreman',
+    'Creature — Human',
+    '{2}{G}',
+    'Each other Construct you control enters with an additional +1/+1 counter on it.',
+    ['2', '2'],
+  ),
   card('Scenario Shrine', 'Enchantment', '{1}'),
   card('Scenario Altar', 'Enchantment', '{1}'),
   card('Scenario Banner', 'Enchantment', '{1}{R}', 'Creatures you control have haste.'),
@@ -410,6 +455,53 @@ describe('copy effects: play', () => {
         [{ zone: { player: 'P1', zone: 'graveyard', has: ['Body Double', 'Scenario Mimic'] } }],
       ),
     ).toEqual([]);
+  });
+
+  it.each([
+    { others: [], size: 2 },
+    { others: ['Scenario Scales'], size: 3 },
+    { others: ['Scenario Foreman'], size: 3 },
+    { others: ['Scenario Foreman', 'Scenario Scales'], size: 4 },
+  ])(
+    'Body Double returned with a counter places it together with the copied ones ($others)',
+    ({ others, size }) => {
+      expect(
+        play('Body Double', {
+          seats: {
+            P1: {
+              battlefield: [...lands({ Swamp: 1 }), ...others],
+              hand: ['Scenario Rebirth'],
+              graveyard: ['Body Double', 'Scenario Worker'],
+            },
+          },
+          script: [p1('/^Cast Scenario Rebirth/', ['Body Double']), p1('/Copy Scenario Worker/')],
+          expect: [stats('Scenario Worker', size, size)],
+        }),
+      ).toEqual([]);
+    },
+  );
+
+  it('Body Double returned tapped stays tapped as a copy whose own condition is met', () => {
+    const returned = (tapped: boolean) =>
+      play('Body Double', {
+        seats: {
+          P1: {
+            battlefield: ['Swamp', 'Forest'],
+            hand: [tapped ? 'Scenario Rise' : 'Scenario Return'],
+            graveyard: ['Body Double', 'Scenario Sentry'],
+          },
+        },
+        script: [
+          p1(tapped ? '/^Cast Scenario Rise/' : '/^Cast Scenario Return/', ['Body Double']),
+          p1('/Copy Scenario Sentry/'),
+        ],
+        expect: [
+          stats('Scenario Sentry', 2, 3),
+          { tapped: { card: 'Scenario Sentry', equals: tapped } },
+        ],
+      });
+    expect(returned(true)).toEqual([]);
+    expect(returned(false)).toEqual([]);
   });
 
   it('a lasting copy is back once an until-end-of-turn one over it ends', () => {
