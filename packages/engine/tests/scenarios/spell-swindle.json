@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Spell Swindle",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spell-swindle-treasures-equal-mana-value",
+      "title": "Spell Swindle: counter a spell and create Treasures equal to its mana value",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Study (mana value 2), then cast Spell Swindle on it while it is on the stack."
+      ],
+      "expectedOutcome": "Scenario Study is countered (P1 stays at 40) and P1 has two Treasure tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study", "Spell Swindle"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Spell Swindle/",
+          "targets": ["Scenario Study"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Study", "Spell Swindle"]
+          }
+        }
+      ]
+    }
+  ]
+}

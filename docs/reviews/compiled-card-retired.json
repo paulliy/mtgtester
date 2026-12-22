@@ -303,6 +303,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Boompile",
+      "oracleId": "85b8902f-2515-4ded-b28a-a83334f089f1",
+      "patchSha256": "1c5907970d2808dc0390db099c2b876467022fce472f91f814af3e63fa30adac",
+      "batch": "chunk-006",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
+    },
+    {
       "name": "Boon of Boseiju",
       "oracleId": "44e1946d-01b5-45db-abdc-2f6d6480cf60",
       "patchSha256": "964915d558beca268013b8623c55ba6bd02645ee7ac4ae3507337ae9dc2e1773",
@@ -973,6 +980,13 @@
       "patchSha256": "ab3bf42d57b502619431835584842f996bc94eed71d511edd1f851c3baf01725",
       "batch": "chunk-007",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Goblin Archaeologist",
+      "oracleId": "7d61dd63-7c39-4d43-ba8e-a4e1b98c2192",
+      "patchSha256": "3c03f38add16968362a6ed401bfc3ba913088504225fdf59cad77ca7ec720696",
+      "batch": "chunk-012",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
     },
     {
       "name": "Goblin War Strike",
@@ -2235,6 +2249,13 @@
       "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
     },
     {
+      "name": "South Pole Voyager",
+      "oracleId": "c5173332-68ad-456e-ad85-dd7475464d94",
+      "patchSha256": "9bf2a1f5b44bf82c7a2b058947c076c1f2168bd3e9b08c127c1b1762abf8846b",
+      "batch": "chunk-006",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
+    },
+    {
       "name": "Southern Air Temple",
       "oracleId": "987c1144-69f6-4441-b0a4-d23f931df81f",
       "patchSha256": "270ea677e9119a1f20bfb036a9a56e620cf4f9f2bec2c006b6c3c2b041a73ee9",
@@ -2368,6 +2389,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: cast-target matching ignores countTargets, so a six-target Hex gives no trigger."
     },
     {
+      "name": "Stitch in Time",
+      "oracleId": "59b2a90e-542f-4fb0-b290-ac79dc2892a4",
+      "patchSha256": "11c07c3dca9d54ca9ddf87c97b48b27ab5b31999f96ec1ca65fc997fb9665a1a",
+      "batch": "chunk-006",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
+    },
+    {
       "name": "Strength Bobblehead",
       "oracleId": "bd0e22d1-4789-406d-9293-3ade30365b32",
       "patchSha256": "3bcb2e85dc943188c931df13700bfb0ef3621e7c32b8bb54f444565bc93233fe",
@@ -2422,6 +2450,20 @@
       "patchSha256": "f31614c131aeb2662693a97ce62ef4fd2bf112c020f1e37ab4da0baea1c8b9b5",
       "batch": "chunk-007",
       "reason": "Owner review on PR #72, 2026-11-17: 'first time each turn' counts successful firings, not events; a later tap can count as the first."
+    },
+    {
+      "name": "Tannuk, Memorial Ensign",
+      "oracleId": "76cb1912-3791-44b8-b594-b92dab21bafc",
+      "patchSha256": "176d705140c0c9b8b2fcc1e0807b2ed7ec9a505102e02daa1ff0cbc19e3af193",
+      "batch": "chunk-002",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
+    },
+    {
+      "name": "Tavern Swindler",
+      "oracleId": "81674138-08d0-4126-9e6d-27f6e7dd2403",
+      "patchSha256": "ca23418de0b835095c7fd000946b3c93d95988cbedcd7d45f4aa1663a84859b9",
+      "batch": "chunk-015",
+      "reason": "The rules-text grammar reads this line now (batch 49)."
     },
     {
       "name": "Tempered in Solitude",

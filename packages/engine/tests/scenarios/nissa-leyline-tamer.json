@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Nissa, Leyline Tamer",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Hike",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You may put a land card from your hand onto the battlefield."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nissa-leyline-tamer-first-land-reveals",
+      "title": "Nissa, Leyline Tamer: the first landfall draws, then reveals until a creature",
+      "clauses": [2],
+      "instructions": [
+        "With Nissa out, play Forest. P1's library starts Island, Mountain, Scenario Ogre."
+      ],
+      "expectedOutcome": "P1 draws Island, then reveals Mountain and Scenario Ogre: Scenario Ogre enters and Mountain goes to the bottom of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Nissa, Leyline Tamer"],
+          "libraryTop": ["Island", "Mountain", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Forest"],
+            "lacks": ["Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nissa-leyline-tamer-second-land-only-draws",
+      "title": "Nissa, Leyline Tamer: the second landfall of the turn only draws",
+      "clauses": [2],
+      "instructions": [
+        "Play Forest, then cast Scenario Hike to put Plains onto the battlefield. A second Scenario Ogre is waiting in the library."
+      ],
+      "expectedOutcome": "The first landfall puts one Scenario Ogre onto the battlefield. The second only draws the next card, Scenario Ogre, into P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest", "Plains", "Scenario Hike"],
+          "battlefield": ["Nissa, Leyline Tamer"],
+          "libraryTop": ["Island", "Scenario Ogre", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hike/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

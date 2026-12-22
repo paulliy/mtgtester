@@ -15,6 +15,7 @@ import type { OracleCard } from '@mtg/shared';
 import type { Effect, EffectRef } from '../ability';
 import type { Value } from '../value';
 import { parseCountPhrase } from './amount';
+import { parseRevealUntilVerb } from './linked-sentences';
 import type { SlotAllocator } from './subject';
 
 type PlayerScope =
@@ -126,6 +127,12 @@ function parseVerb(
     if (scope.kind === 'each' && scope.scope === 'opponents')
       return [{ op: 'prohibitSpellsThisTurn', who: 'opponents' }];
     return null;
+  }
+  const reveal = parseRevealUntilVerb(rest, card, knowsX(card, opts));
+  if (reveal !== null) {
+    if (scope.kind === 'you') return [{ ...reveal, who: 'you' }];
+    if (scope.kind === 'one') return [{ ...reveal, who: 'target', target: scope.ref }];
+    return [{ ...reveal, who: scope.scope === 'all' ? 'each' : 'opponents' }];
   }
   const m = rest.match(/^(gains?|loses?|draws?|discards?|mills?) (.+)$/);
   if (m === null) return null;
