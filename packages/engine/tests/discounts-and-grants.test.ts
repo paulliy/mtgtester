@@ -60,6 +60,7 @@ const support = [
     ['3', '3'],
   ),
   card('Scenario Relic', 'Artifact', '{2}'),
+  card('Scenario Lurker', 'Creature — Beast', '{4}{G}', 'Morph {2}{G}', ['4', '4']),
   card('Scenario Relic Golem', 'Artifact Creature — Golem', '{5}', '', ['3', '3']),
   card('Scenario Chief', 'Legendary Creature — Bear', '{2}{G}', '', ['3', '3']),
 ];
@@ -424,6 +425,46 @@ describe('discounts and granted spell keywords', () => {
         expect: [],
       }),
     ).toThrow(/unused step/);
+  });
+
+  it('statuary-face-down-spell — Inspiring Statuary: artifacts help cast a morph card face down', () => {
+    expect(
+      play('Inspiring Statuary', {
+        seats: {
+          P1: {
+            battlefield: ['Inspiring Statuary', 'Scenario Font', 'Scenario Relic'],
+            hand: ['Scenario Lurker'],
+          },
+        },
+        script: [p1('/face down/')],
+        expect: [
+          { tapped: { card: 'Inspiring Statuary', equals: true } },
+          { tapped: { card: 'Scenario Font', equals: true } },
+          { tapped: { card: 'Scenario Relic', equals: true } },
+          { zone: { player: 'P1', zone: 'hand', lacks: ['Scenario Lurker'] } },
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('nexus-face-down-spell — Maelstrom Nexus: a face-down first spell has cascade', () => {
+    // Its mana value is 0, so cascade exiles the library, finds nothing, and puts it all back.
+    expect(
+      play('Maelstrom Nexus', {
+        seats: {
+          P1: {
+            battlefield: ['Maelstrom Nexus', ...n('Mountain', 3)],
+            hand: ['Scenario Lurker'],
+            libraryTop: ['Scenario Relic'],
+          },
+        },
+        script: [p1('/face down/')],
+        expect: [
+          { event: { type: 'triggerOnStack', payload: '/Cascade/', count: 1 } },
+          { zone: { player: 'P1', zone: 'exile', lacks: ['Scenario Relic'] } },
+        ],
+      }),
+    ).toEqual([]);
   });
 
   it('jin-gitaxias-hand-size-zero — Jin-Gitaxias, Core Augur: an opponent discards the whole hand', () => {

@@ -1102,6 +1102,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           : subtractColored(unreduced, faceDownReduction.colored),
         faceDownReduction.generic,
       );
+      // Convoke or improvise granted to the vanilla face-down spell helps pay (Inspiring Statuary).
+      const faceDownDef = getDefByOracleId(ctx, faceDownId, 'face-down spell');
+      const faceDownSources = spellHasConvoke(ctx, player.id, faceDownDef)
+        ? [
+            ...manaSourcesFor(ctx, player.id),
+            ...convokeSourcesFor(ctx, player.id, faceDownDef, obj.cardId),
+          ]
+        : baseCastSources;
       const faceDownAllows = allowanceFor(ctx, player.id, {
         kind: 'castSpell',
         oracleId: faceDownId,
@@ -1111,7 +1119,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         canPay(
           cost,
           player.manaEntries,
-          baseCastSources,
+          faceDownSources,
           faceDownAllows,
           playerLifeLocked(ctx, player.id) ? 0 : player.life,
         )
@@ -1130,7 +1138,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             sourceName: obj.name,
             sourceZone: 'hand',
             manaCost: describeManaCost(cost),
-            ...paymentPreview(ctx, player, cost, baseCastSources, faceDownAllows),
+            ...paymentPreview(ctx, player, cost, faceDownSources, faceDownAllows),
             castVariant: 'faceDown',
             // What other players may learn of this action (CR 708.5): `formatPlayerLog`.
             publicDescription: `Cast a face-down creature spell for ${describeManaCost(cost)}`,
