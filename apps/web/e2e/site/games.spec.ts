@@ -42,7 +42,19 @@ test('a solo game deals, plays across turns, and ends when the player leaves', a
     .first();
   const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
   const passAnyway = page.getByRole('button', { name: 'Pass anyway', exact: true });
-  const discard = page.locator('.decision .prompt', { hasText: /^Discard down to / });
+  // The matchup is random, so an opponent's card can ask for anything: a discard, a trigger's
+  // target, a yes or no, a block. Answer with the first thing offered, confirming when possible.
+  const answers = [
+    page
+      .getByRole('button', { name: /^Confirm( attacks| blocks)?$/ })
+      .and(page.locator(':enabled')),
+    page.locator('.targetable'),
+    page
+      .locator('.decision button:enabled')
+      .filter({ hasNotText: /cancel|pass|yield|clear targets/i }),
+    page.locator('.hand-card.actionable'),
+    page.locator('.human-zone .object.actionable'),
+  ];
   const badge = page.locator('.turn-badge');
   await expect(badge).toBeVisible({ timeout: 60_000 });
   const firstTurn = await boardTurn(page);
@@ -56,18 +68,27 @@ test('a solo game deals, plays across turns, and ends when the player leaves', a
       () => false,
     );
   for (let step = 0; step < 300 && (await boardTurn(page)) < firstTurn + 8; step++) {
+    if ((await passAnyway.isVisible()) && (await tryClick(passAnyway))) continue;
     if ((await playLand.isVisible()) && (await tryClick(playLand))) continue;
     if ((await pass.isVisible()) && (await tryClick(pass))) {
-      if (await passAnyway.isVisible({ timeout: 500 }).catch(() => false)) {
-        await tryClick(passAnyway);
-      }
+      // The reminder about an unused land drop opens over the board, so it is answered here.
+      const reminded = await passAnyway.waitFor({ timeout: 150 }).then(
+        () => true,
+        () => false,
+      );
+      if (reminded) await tryClick(passAnyway);
       continue;
     }
-    if (await discard.isVisible()) {
-      await tryClick(page.locator('.hand-card.actionable').first());
-      const confirm = page.locator('.tray-actions').getByRole('button', { name: 'Confirm' });
-      if (await confirm.isVisible({ timeout: 1_000 }).catch(() => false)) await tryClick(confirm);
-      continue;
+    if (
+      (await page.locator('.decision[data-request-id]').count()) > 0 &&
+      !(await pass.isVisible())
+    ) {
+      let answered = false;
+      for (const answer of answers) {
+        const first = answer.first();
+        if (!answered && (await first.isVisible())) answered = await tryClick(first);
+      }
+      if (answered) continue;
     }
     await page.waitForTimeout(250);
   }
