@@ -15,11 +15,7 @@ import { join, resolve } from 'node:path';
 import type { GameEvent, OracleCard } from '@mtg/shared';
 import { describe, expect, it } from 'vitest';
 import { applyPriorityAction } from '../src/actions/apply';
-import {
-  activationCostReductionFor,
-  computePriorityOptions,
-  type PriorityActionPayload,
-} from '../src/actions/legal';
+import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
 import type { ActivatedAbility } from '../src/cards/ability';
 import { interpretCard } from '../src/cards/interpret';
 import { constant } from '../src/cards/value';
@@ -37,7 +33,12 @@ import { queueStepTriggers, runCombatAndExtraCombats } from '../src/turn/turn';
 import { createGame } from '../src/state/game';
 import { prepareScenario } from '../src/testing/prepared-scenario';
 import { moveObject, playerById } from '../src/state/objects';
-import { effectivePT, manaSourcesFor, selfMayTap } from '../src/state/queries';
+import {
+  activationCostReductionFor,
+  effectivePT,
+  manaSourcesFor,
+  selfMayTap,
+} from '../src/state/queries';
 import { formatPlayerLog } from '../src/view/spectator';
 import { buildPlayerView } from '../src/view/view';
 import type { EnginePermanent, GameContext } from '../src/state/types';
@@ -4639,15 +4640,11 @@ describe('Dragonkin Berserker', () => {
       requiresAttackedThisTurn: true,
       ability: { kind: 'activated', targets: [], effects: [] },
     };
+    const five = parseManaCost('{5}').cost!;
+    expect(activationCostReductionFor(ctx, 'P1', raider, notBoast)(five).generic).toBe(5);
     expect(
-      activationCostReductionFor(ctx, 'P1', raider.oracleId, raider.cardId, notBoast).generic,
-    ).toBe(0);
-    expect(
-      activationCostReductionFor(ctx, 'P1', raider.oracleId, raider.cardId, {
-        ...notBoast,
-        boast: true,
-      }).generic,
-    ).toBe(1);
+      activationCostReductionFor(ctx, 'P1', raider, { ...notBoast, boast: true })(five).generic,
+    ).toBe(4);
   });
 
   it('dragonkin-berserker-reduces-other-boasts-only — another creature’s Boast is reduced; non-Boast abilities are not', () => {

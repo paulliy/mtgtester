@@ -1096,7 +1096,7 @@ function* proposeCast(
   // Payment preview narrows targeting continuations before anything is paid.
   const beforeTargetReduction = applyRed(addManaCosts(cost, manaPortionOf(castingAdditionalCosts)));
   // Convoke (CR 702.51): untapped creatures may help pay for this spell.
-  const convokeSources = spellHasConvoke(printedSpellDef)
+  const convokeSources = spellHasConvoke(ctx, player.id, printedSpellDef)
     ? {
         sources: [
           ...manaSourcesFor(ctx, player.id),
@@ -1165,7 +1165,7 @@ function* proposeCast(
   );
   const targetLifeTax = targetLifeTaxFor(ctx, player.id, allTargets);
   const payment = yield* chooseSpellPayment(ctx, player, {
-    ...(spellHasConvoke(printedSpellDef)
+    ...(spellHasConvoke(ctx, player.id, printedSpellDef)
       ? {
           sources: [
             ...manaSourcesFor(ctx, player.id),
