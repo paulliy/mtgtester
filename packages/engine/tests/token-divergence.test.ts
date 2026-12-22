@@ -11,6 +11,7 @@ import { createGame } from '../src/state/game';
 import { executeAbility } from '../src/effects/resolve';
 import type { EffectSource } from '../src/effects/resolve';
 import type { GameContext } from '../src/state/types';
+import { interpretCard } from '../src/cards/interpret';
 import { getOverride } from '../src/cards/overrides';
 import { copies, forest, gameConfig, oracle, pump, spawn } from './fixtures';
 import { TREASURE } from '../src/cards/tokens';
@@ -88,11 +89,18 @@ describe('Treasure tokens', () => {
 
   it('uses the same Treasure catalog entry from supported trigger and granted ability paths', () => {
     const mahadi = getOverride('1b3e841e-0f8f-467d-9983-f9b8d081a67f');
-    const stash = getOverride('d1deba03-b26a-4a0d-b242-24bb3a3f9ea6');
+    // Bootleggers' Stash: the grammar reads the granted ability.
+    const stash = interpretCard(
+      oracle({
+        name: "Bootleggers' Stash",
+        typeLine: 'Artifact',
+        oracleText: 'Lands you control have "{T}: Create a Treasure token."',
+      }),
+    );
     const triggerToken = mahadi?.def.triggers?.[0]?.effects.find(
       (effect) => effect.op === 'createToken',
     );
-    const granted = stash?.def.staticEffects?.find((effect) => 'addActivatedAbility' in effect.op);
+    const granted = stash.staticEffects.find((effect) => 'addActivatedAbility' in effect.op);
     const abilityToken =
       granted && 'addActivatedAbility' in granted.op
         ? granted.op.addActivatedAbility.ability.effects.find(

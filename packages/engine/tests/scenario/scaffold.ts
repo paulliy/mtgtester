@@ -1911,7 +1911,9 @@ function draftPart(
     const costs = activated.costs.filter((cost) => cost.kind !== 'mana');
     const zone = activated.zone ?? 'battlefield';
     const allowed = zone === 'hand' ? new Set(['discardSelf']) : ALLOWED_COSTS;
-    const extra = costs.find((cost) => !allowed.has(cost.kind));
+    // A loyalty cost (CR 606.4): the planeswalker sits there with enough counters to pay it.
+    const loyalty = costs.find((cost) => cost.kind === 'loyalty');
+    const extra = costs.find((cost) => cost !== loyalty && !allowed.has(cost.kind));
     if (extra !== undefined) return { gap: `the ${extra.kind} cost` };
     if (zone !== 'battlefield' && zone !== 'hand')
       return { gap: `an ability activated from the ${zone}` };
@@ -1926,6 +1928,16 @@ function draftPart(
     if (zone === 'hand') {
       p1.hand = [card.name, ...(p1.hand ?? [])];
       p1.battlefield = [...lands, ...(p1.battlefield ?? [])];
+    } else if (loyalty !== undefined) {
+      const before = Math.max(definition.loyalty ?? 1, 1 - loyalty.delta);
+      p1.battlefield = [
+        { card: card.name, counters: { loyalty: before } },
+        ...lands,
+        ...(p1.battlefield ?? []),
+      ];
+      const after = before + loyalty.delta;
+      draft.expect.unshift({ counters: { card: card.name, counter: 'loyalty', equals: after } });
+      draft.outcome.unshift(`${card.name} has ${after} loyalty`);
     } else p1.battlefield = [card.name, ...lands, ...(p1.battlefield ?? [])];
     const index = definition.activatedAbilities.indexOf(activated);
     const description = part.ability.description;
