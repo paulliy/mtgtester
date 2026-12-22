@@ -60,6 +60,7 @@ const SUPPORT = [
   },
   creature('Scenario Shifter', 'Shapeshifter', '3', 'Changeling'),
   spell('Scenario Trinket', 'Artifact', ''),
+  spell('Scenario Relic', 'Artifact', ''),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
   spell(
     'Scenario Raise',
@@ -173,11 +174,34 @@ describe('batch 53', () => {
           P1: {
             hand: ['Reality Heist'],
             battlefield: lands('Island', 7),
-            libraryTop: ['Scenario Trinket', 'Scenario Golem', 'Scenario Trinket', 'Scenario Bear'],
+            libraryTop: ['Scenario Relic', 'Scenario Golem', 'Scenario Trinket', 'Scenario Bear'],
           },
         },
         script: [P1('/^Cast Reality Heist/'), P1('/Scenario Golem/'), P1('/Scenario Trinket/')],
-        expect: [zone('P1', 'hand', ['Scenario Golem', 'Scenario Trinket'], ['Scenario Bear'])],
+        expect: [
+          zone(
+            'P1',
+            'hand',
+            ['Scenario Golem', 'Scenario Trinket'],
+            ['Scenario Relic', 'Scenario Bear'],
+          ),
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('reality-heist-declines — Reality Heist may take no card at all', () => {
+    expect(
+      play('Reality Heist', {
+        seats: {
+          P1: {
+            hand: ['Reality Heist'],
+            battlefield: lands('Island', 7),
+            libraryTop: ['Scenario Relic', 'Scenario Golem', 'Scenario Trinket'],
+          },
+        },
+        script: [P1('/^Cast Reality Heist/'), P1('/^Choose no more cards/')],
+        expect: [zone('P1', 'hand', [], ['Scenario Relic', 'Scenario Golem', 'Scenario Trinket'])],
       }),
     ).toEqual([]);
   });

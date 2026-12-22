@@ -13157,7 +13157,13 @@ function* lookAtTopN(
 
   // "Put two of them into your hand" (Stock Up): the further picks, each from what is left.
   const alsoTaken: EngineCardObject[] = [];
-  if (mayPut !== undefined && (mayPut.count ?? 1) > 1 && mayPut.destination.zone === 'hand') {
+  // A group pick ("up to two") made all of its choices above, so it takes nothing more here.
+  if (
+    mayPut !== undefined &&
+    mayPut.pick === undefined &&
+    (mayPut.count ?? 1) > 1 &&
+    mayPut.destination.zone === 'hand'
+  ) {
     const selectorSource = { cardId: source.cardId, controllerId: player.id };
     for (let pick = 1; pick < (mayPut.count ?? 1); pick++) {
       const remaining = looked.filter(
