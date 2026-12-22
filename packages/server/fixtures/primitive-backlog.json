@@ -598,59 +598,6 @@
     },
     {
       "rank": 14,
-      "feature": "Reveal/exile/mill-until loops with leftovers handling",
-      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
-      "cards": 5,
-      "weightedCards": 4.5,
-      "weightedDecks": 104985,
-      "slotShare": 0.00012487,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Spinner of Souls",
-          "rank": 3694,
-          "decks": 44498,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The only reveal-until primitive is revealUntilAura (Aura-only), so revealing until a creature card with the rest put on the bottom cannot be stated."
-        },
-        {
-          "name": "Dazzling Sphinx",
-          "rank": 5390,
-          "decks": 29105,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema's exile primitives take a fixed count, so they cannot exile cards until an instant or sorcery is exiled and then bottom the rest in random order."
-        },
-        {
-          "name": "The Infamous Cruelclaw",
-          "rank": 7095,
-          "decks": 20597,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
-        },
-        {
-          "name": "Mind Funeral",
-          "rank": 9693,
-          "decks": 12880,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
-        },
-        {
-          "name": "Helm of Obedience",
-          "rank": 12421,
-          "decks": 8203,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
-        }
-      ]
-    },
-    {
-      "rank": 15,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 4,
@@ -694,7 +641,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -722,7 +669,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -750,7 +697,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 4,
@@ -794,7 +741,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 3,
@@ -830,7 +777,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -858,7 +805,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -886,7 +833,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -914,7 +861,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -950,7 +897,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -986,7 +933,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -1026,6 +973,51 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "feature": "Reveal/exile/mill-until loops with leftovers handling",
+      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
+      "cards": 4,
+      "weightedCards": 3.5,
+      "weightedDecks": 60487,
+      "slotShare": 0.00007195,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Dazzling Sphinx",
+          "rank": 5390,
+          "decks": 29105,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema's exile primitives take a fixed count, so they cannot exile cards until an instant or sorcery is exiled and then bottom the rest in random order."
+        },
+        {
+          "name": "The Infamous Cruelclaw",
+          "rank": 7095,
+          "decks": 20597,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
+        },
+        {
+          "name": "Mind Funeral",
+          "rank": 9693,
+          "decks": 12880,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
+        },
+        {
+          "name": "Helm of Obedience",
+          "rank": 12421,
+          "decks": 8203,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
         }
       ]
     },
@@ -1848,14 +1840,6 @@
       "reason": "The schema has no restriction that stops this creature from attacking or blocking unless its own power is 6 or greater."
     },
     {
-      "name": "Molten Birth",
-      "rank": 10435,
-      "decks": 11414,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No op returns the resolving spell itself to its owner's hand; returnSpellToOwnerHand acts on a targeted spell, and the resolving spell has no target slot."
-    },
-    {
       "name": "Island Sanctuary",
       "rank": 10469,
       "decks": 11348,
@@ -2059,6 +2043,10 @@
       "by": "modeled"
     },
     {
+      "name": "Molten Birth",
+      "by": "modeled"
+    },
+    {
       "name": "Mulldrifter",
       "by": "modeled"
     },
@@ -2100,6 +2088,10 @@
     },
     {
       "name": "Spawnbed Protector",
+      "by": "modeled"
+    },
+    {
+      "name": "Spinner of Souls",
       "by": "modeled"
     },
     {

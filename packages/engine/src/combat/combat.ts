@@ -682,7 +682,12 @@ export function canBlock(
   blocker: EnginePermanent,
   attacker: EnginePermanent,
 ): boolean {
-  if (blocker.tapped || blocker.cantBlock === true || attacker.cantBeBlocked === true) return false;
+  // The printed restrictions are abilities, so a permanent that lost its abilities lost them too
+  // (Turn to Frog; CR 613.1f). Restrictions other effects impose are read separately below.
+  const keepsAbilities = (permanent: EnginePermanent): boolean =>
+    computeCharacteristics(ctx, permanent).loseAbilities !== true;
+  if (blocker.tapped || (blocker.cantBlock === true && keepsAbilities(blocker))) return false;
+  if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;
   if (restrictedUnless(ctx, blocker, 'block')) return false;
   if (computeCharacteristics(ctx, attacker).cantBeBlocked) return false;
   if (ctx.state.creaturesCantBeBlockedThisTurn) return false;

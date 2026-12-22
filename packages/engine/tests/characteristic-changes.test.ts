@@ -122,16 +122,15 @@ describe('characteristic changes: grammar', () => {
     },
   );
 
-  it('Dread Statuary keeps its land type; Turn to Frog replaces only creature types', () => {
+  it('Dread Statuary keeps its land type; Azorius Keyrune replaces only creature types', () => {
     expect(changesOf(pinned('Dread Statuary'))[0]).toEqual({
       layer: 4,
       addTypes: ['Artifact', 'Creature'],
       addSubtypes: ['Golem'],
     });
-    expect(changesOf(pinned('Turn to Frog')).slice(0, 3)).toEqual([
-      { layer: 4, setCreatureTypes: ['Frog'] },
-      { layer: 5, setColors: ['U'] },
-      { layer: 6, loseAllAbilities: true },
+    expect(changesOf(pinned('Azorius Keyrune')).slice(0, 2)).toEqual([
+      { layer: 4, addTypes: ['Artifact', 'Creature'], setCreatureSubtypes: ['Bird'] },
+      { layer: 5, setColors: ['W', 'U'] },
     ]);
   });
 

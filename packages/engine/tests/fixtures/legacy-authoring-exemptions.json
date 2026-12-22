@@ -33,11 +33,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "0f11270006105e4729bf2a88c39558fd8b70e9345d4a23e90924fa1ce85a4fad",
-      "description": "HOARD_SMELTER_DRAGON_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "a6fb1284b0f96f67c740c39415ce48e3d8ce7ee8f4eb1d1318ad8f7811059c17",
       "description": "LOAMING_SHAMAN_DEF"
     },
@@ -123,7 +118,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "5d1d0860081db604955e3673328ee96a556fcca1e3be08221a1f2e852c93b0bd",
+      "sha256": "c834b3bedbbfe9741f07df1d8341a6c36d1805ef8edc1013d48a8340ae507d93",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -135,11 +130,6 @@
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "ff07edf450fcb85fadb77b64e739c284dc32bdd1c853641ce10ff68aeab6ee33",
       "description": "Demanding Dragon"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "3b983fa40c423d8fc6e44677b72442a6f93737e57b8919ab50feb4eee9456e16",
-      "description": "Hoard-Smelter Dragon"
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
@@ -253,11 +243,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "0fd111a5c56e592dd66322e120774a7b610bffdfd1e3f290a21cb15579f8830a",
-      "description": "PEEMA_AETHER_SEER_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "40752ee4ae2ffa1a0a4a6d39e27e9302e0c68d0666b762cf6bdb8e5afd616cff",
       "description": "COMBUSTIBLE_GEARHULK_DEF"
     },
@@ -308,7 +293,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "3c3d95780b6f05e083816117aacbf262ce852bbb776b298ff89f462950158382",
+      "sha256": "541e8c724d29b3fa03a2429e4a8d9a3d13fa27265493ae6597e4950252188b21",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -370,11 +355,6 @@
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "d23a26b298edaf101197e019861ff154293d8c4572c8160da786870ffffe4d52",
       "description": "Elder Gargaroth"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "71ef3e5ebd499252caa66602dd28b864fb4ec4956e1f56ebb1a1f6e04a12668a",
-      "description": "Peema Aether-Seer"
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
@@ -628,11 +608,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
-      "sha256": "474c65ab94d80acf043da2afb0f84492c36034333156a1d168cf3822ce6bf25b",
-      "description": "SWORDS_TO_PLOWSHARES"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
       "sha256": "63d00dad68cc07c08615617aed19f55df41f5d9dbf1f5f3e022aa74aad143593",
       "description": "FABLED_PASSAGE_CANDIDATE"
     },
@@ -655,11 +630,6 @@
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
       "sha256": "32ba6df4c48d608017e0e321d0ca203256190ad0a5ee9f506777401a12eb9e1f",
       "description": "Stroke of Midnight"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
-      "sha256": "9c82179035d8f2a307dd130ad72c5c95396de4fe734577fa093ef6a38e33a5b0",
-      "description": "Swords to Plowshares"
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
@@ -755,11 +725,6 @@
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "df33f4bbc6d41d425e6049c7e8017c69c365f4d35e691342addde4115d3263db",
       "description": "Great Oak Guardian"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "3648b08f770de46b1a8e1d2fd712e595cfd03b9533242d3eca87d3c655d5a1da",
-      "description": "Aura Mutation"
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
@@ -913,7 +878,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
-      "sha256": "88ddba333e2eba9639de5a16001cdb6f90c7199a1060aab882b43dd4d0920fca",
+      "sha256": "eaea2bdcb743307fcee628bfe27eb138db228f071342aa4a303ff43c09e32a5b",
       "description": "registerQUEEN_MARCHESA_QUEENS_GAMBITOverrides"
     },
     {

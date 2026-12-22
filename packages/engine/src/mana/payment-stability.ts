@@ -300,7 +300,7 @@ const TYPE_STRIPPING_KEYS = [
   'setLandSubtype',
   'setTypes',
   'setSubtypes',
-  'setCreatureTypes',
+  'setCreatureSubtypes',
   'removeCreatureType',
   'setSupertypes',
   'loseAbilities',

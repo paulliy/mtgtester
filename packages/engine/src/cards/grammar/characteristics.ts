@@ -168,7 +168,7 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
     describe({
       layer: 4,
       addTypes: cardTypes,
-      ...(subtypes.length > 0 ? { setCreatureTypes: subtypes } : {}),
+      ...(subtypes.length > 0 ? { setCreatureSubtypes: subtypes } : {}),
       ...supertypes,
     });
   } else if (cardTypes.length > 0) {
@@ -177,7 +177,7 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
     describe({ layer: 4, setTypes: cardTypes, setSubtypes: subtypes });
   } else {
     // "Becomes a Frog": only the creature types are replaced (CR 205.1a).
-    describe({ layer: 4, setCreatureTypes: subtypes, ...supertypes });
+    describe({ layer: 4, setCreatureSubtypes: subtypes, ...supertypes });
   }
   return true;
 }

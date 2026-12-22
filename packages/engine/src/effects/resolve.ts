@@ -16,6 +16,7 @@ import {
 } from '../cards/tokens';
 import {
   discover,
+  revealFromTopUntil,
   revealUntilAura,
   exileEachUntilNonlandAndCast,
   revealCreatureOrBottom,
@@ -97,7 +98,12 @@ import type {
   TargetSpec,
 } from '../cards/definition';
 import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
-import { evaluateCondition, isChoiceCondition, resolveCondition } from '../cards/condition';
+import {
+  evaluateCondition,
+  isChoiceCondition,
+  resolveCondition,
+  STARTING_LIFE,
+} from '../cards/condition';
 import {
   allOf,
   manaValueAtLeast,
@@ -2635,6 +2641,11 @@ function* executeAbilityEffects(
     const object = findObjectById(ctx, id) as { controllerId?: PlayerId } | undefined;
     refControllerCache.set(slot, player?.id ?? stack?.controllerId ?? object?.controllerId);
     if (player !== undefined || stack !== undefined) refStableIdCache.set(slot, id);
+    if (stack?.kind === 'spell')
+      (scope.targetSpellManaValues ??= {})[slot] = spellManaValue(
+        spellDefinitionOf(ctx, stack),
+        stack.announcedX,
+      );
   }
   const stillLegal = (id: ObjectId, spec: TargetSpec, slot?: number): boolean =>
     (slot === undefined
@@ -3185,6 +3196,50 @@ function* executeAbilityEffects(
           source: source.name,
           targets: affected.map((p) => p.name),
           keywords: [...effect.keywords],
+        });
+        break;
+      }
+      case 'rewriteUntilEot': {
+        const { target, selector, controlledBy, op: _op, ...rewrite } = effect;
+        let affected: EnginePermanent[];
+        if (target !== undefined) {
+          const id = ref(target);
+          const permanent = id === null ? undefined : findPermanent(ctx, id);
+          affected = permanent === undefined ? [] : [permanent];
+        } else {
+          affected = selector === undefined ? [] : affectedBy(ctx, source, selector);
+          if (controlledBy !== undefined) {
+            const playerId = ref(controlledBy);
+            affected = affected.filter((permanent) => permanent.controllerId === playerId);
+          }
+        }
+        if (affected.length === 0) {
+          noop(ctx, 'rewriteUntilEot', target === undefined ? 'nothingQualifies' : 'objectGone');
+          break;
+        }
+        const changes = [
+          ...(rewrite.loseAbilities === true ? ['lose all abilities'] : []),
+          ...(rewrite.creatureTypes === undefined
+            ? []
+            : [`become ${rewrite.creatureTypes.join(' ')}`]),
+          ...(rewrite.power === undefined
+            ? []
+            : [`have base power and toughness ${rewrite.power}/${rewrite.toughness}`]),
+        ].join(', ');
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: describeMassEffect(affected, changes),
+          targetCardIds: affected.map((p) => p.cardId),
+          targetObjectIds: affected.map((p) => p.id),
+          kind: 'rewrite',
+          rewrite,
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        emit(ctx, 'rewriteCharacteristics', {
+          source: source.name,
+          targets: affected.map((p) => p.name),
+          changes,
         });
         break;
       }
@@ -5504,6 +5559,109 @@ function* executeAbilityEffects(
         // negative total double further below zero).
         if (target.life > 0) yield* gainLife(ctx, target, target.life);
         else if (target.life < 0) loseLife(ctx, target, -target.life);
+        break;
+      }
+      case 'setLifeTotal': {
+        const targetId = effect.target === undefined ? null : ref(effect.target);
+        const players = (
+          effect.who === 'each'
+            ? playersInApnapOrder(ctx)
+            : effect.who === 'you'
+              ? [controller]
+              : ctx.state.players.filter((p) => p.id === targetId)
+        ).filter((player) => !player.hasLost);
+        const lowest = Math.min(
+          ...ctx.state.players.filter((p) => !p.hasLost).map((player) => player.life),
+        );
+        const { amount } = effect;
+        const totals = players.map((player) => ({
+          player,
+          difference:
+            (amount === 'startingLife'
+              ? STARTING_LIFE
+              : amount === 'lowestLife'
+                ? lowest
+                : evaluateValueIn(ctx, amount, { ...scope, controllerId: player.id })) -
+            player.life,
+        }));
+        // CR 119.5: setting a life total is gaining or losing the difference.
+        for (const { player, difference } of totals)
+          if (difference < 0) loseLife(ctx, player, -difference);
+        yield* gainLifeForPlayers(
+          ctx,
+          totals.flatMap(({ player, difference }) =>
+            difference > 0 ? [{ player, amount: difference }] : [],
+          ),
+        );
+        break;
+      }
+      case 'revealUntil': {
+        const targetId = effect.target === undefined ? null : ref(effect.target);
+        const players = (
+          effect.who === 'you'
+            ? [controller]
+            : effect.who === 'target'
+              ? ctx.state.players.filter((p) => p.id === targetId)
+              : playersInApnapOrder(ctx).filter(
+                  (p) => effect.who === 'each' || p.id !== controller.id,
+                )
+        ).filter((player) => !player.hasLost);
+        const wanted = amountOf(effect.count);
+        for (const player of players) {
+          const selectorSource = { cardId: source.cardId, controllerId: controller.id };
+          const { hits, rest } = revealFromTopUntil(ctx, player.id, wanted, (card) =>
+            selectMatches(
+              offBattlefieldCandidate(ctx, card, player.id),
+              effect.filter,
+              selectorSource,
+            ),
+          );
+          const others = effect.hit === 'rest' ? [...rest, ...hits] : rest;
+          if (effect.hit === 'hand')
+            for (const card of hits) yield* moveObject(ctx, card, { zone: 'hand' });
+          else if (effect.hit === 'battlefield') {
+            const owner = effect.underYourControl === true ? controller : player;
+            const entered = yield* moveObjects(ctx, hits, {
+              zone: 'battlefield',
+              controllerId: owner.id,
+              ...(effect.tapped === true ? { entersTapped: true } : {}),
+            });
+            if (effect.attacking === true && owner.id === ctx.state.currentTurnPlayer)
+              yield* enterExtrasAttacking(
+                ctx,
+                owner,
+                source.name,
+                entered.flatMap((card) => {
+                  const permanent =
+                    card?.zone === 'battlefield' ? findPermanent(ctx, card.id) : undefined;
+                  return permanent === undefined ? [] : [permanent];
+                }),
+                opponentsOf(ctx, owner.id)
+                  .filter((opponent) => !opponent.hasLost)
+                  .map((opponent) => opponent.id),
+                effect.tapped === true,
+              );
+          }
+          switch (effect.rest) {
+            case 'bottomRandom':
+              yield* bottomCards(ctx, others);
+              break;
+            case 'bottomAnyOrder': {
+              const left = others.filter((card) => player.library.includes(card));
+              const ordered = yield* orderForLibrary(ctx, source, player, left, 'bottom');
+              // zone-mutation: reorders the library in place: the revealed cards go back to its bottom, and nothing changes zone
+              player.library = player.library.filter((card) => !left.includes(card));
+              player.library.push(...ordered);
+              break;
+            }
+            case 'graveyard':
+              yield* moveObjects(ctx, others, { zone: 'graveyard' });
+              break;
+            case 'shuffle':
+              shuffleLibrary(ctx, player);
+              break;
+          }
+        }
         break;
       }
       case 'gainLifeEqualToLifeLostThisWay':

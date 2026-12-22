@@ -5600,7 +5600,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
-      "uniqueOracleIds": 10,
+      "uniqueOracleIds": 9,
       "reviewedOracleIds": 12,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 17,
+      "uniqueOracleIds": 16,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7180,6 +7180,27 @@
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
       "restoredIn": "coverage-batch48",
       "note": "Registration deleted: the interpreter reads \"whenever you attack with three or more creatures\" as one attack-declaration event with a minimum attacker count; its tests in packages/engine/tests/token-triumph-engine-batch1.test.ts still pass."
+    },
+    {
+      "oracleId": "b1544f21-7e98-461b-aed5-e748b0168c52",
+      "name": "Swords to Plowshares",
+      "sourceFile": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
+      "restoredIn": "coverage-batch49",
+      "note": "Registration deleted: the interpreter reads a later sentence's amount taken from the earlier target (its power or mana value, last known once it has left)."
+    },
+    {
+      "oracleId": "19bb51dd-2b93-45f0-927d-bbafddadd0a3",
+      "name": "Aura Mutation",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-batch49",
+      "note": "Registration deleted: the interpreter reads a later sentence's amount taken from the earlier target (its power or mana value, last known once it has left)."
+    },
+    {
+      "oracleId": "cf9db2be-3c95-45a2-ab85-694e3bd3bf1d",
+      "name": "Hoard-Smelter Dragon",
+      "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
+      "restoredIn": "coverage-batch49",
+      "note": "Registration deleted: the interpreter reads a later sentence's amount taken from the earlier target (its power or mana value, last known once it has left)."
     }
   ]
 }

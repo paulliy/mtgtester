@@ -30370,6 +30370,179 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "039115f2-6322-4674-bc64-f21883ed375a": {
+      "name": "Polymorph",
+      "oracleSha256": "497e7de6eae87e77009cd6c0337495a4a2dacb6d4178d0622e0d1d1a63acfc90",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target creature. It can't be regenerated. Its controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library.",
+          "implementation": [
+            "interpreter: destroy without regeneration, then revealUntil for the target's controller (creature card, hit battlefield, rest shuffled)"
+          ],
+          "engineTestIds": [
+            "cards/polymorph.test.ts::polymorph-reveals-until-creature",
+            "cards/polymorph.test.ts::polymorph-no-creature-in-library",
+            "batch49.test.ts::polymorph-takes-the-controller",
+            "batch49.test.ts::reveal-until-refusals"
+          ],
+          "viewerScenarioIds": [
+            "polymorph-reveals-until-creature",
+            "polymorph-no-creature-in-library"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "74c4c1e2-c50d-4c8f-889a-0d5674dc6d67": {
+      "name": "Turn to Frog",
+      "oracleSha256": "f719d126b4f5743bc7c5b381897195070be7d5990e6431ba0168c727056bcd3f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+          "implementation": [
+            "interpreter: rewriteUntilEot (layer 4 creature type Frog, layer 5 blue, layer 6 loses all abilities, layer 7b base 1/1)"
+          ],
+          "engineTestIds": [
+            "cards/turn-to-frog.test.ts::turn-to-frog-loses-abilities",
+            "cards/turn-to-frog.test.ts::turn-to-frog-ends-with-turn",
+            "batch49.test.ts::sudden-spoiling-locks-its-set",
+            "batch49.test.ts::polymorphists-jest-frogs"
+          ],
+          "viewerScenarioIds": ["turn-to-frog-loses-abilities", "turn-to-frog-ends-with-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "447de961-106c-4189-83ce-ca63d487e1cd": {
+      "name": "Biorhythm",
+      "oracleSha256": "daf1e1806d4b25475fb8c85e16809b578f5e6554e89f5500b3a84a460d3582b0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player's life total becomes the number of creatures they control.",
+          "implementation": [
+            "interpreter: setLifeTotal for each player, counting the creatures that player controls (CR 119.5)"
+          ],
+          "engineTestIds": [
+            "cards/biorhythm.test.ts::biorhythm-life-becomes-creature-count",
+            "cards/biorhythm.test.ts::biorhythm-no-creatures-loses",
+            "batch49.test.ts::magister-sphinx-sets-life",
+            "batch49.test.ts::repay-in-kind-lowest"
+          ],
+          "viewerScenarioIds": [
+            "biorhythm-life-becomes-creature-count",
+            "biorhythm-no-creatures-loses"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "50a16634-ebf7-477f-ad6f-23332599f838": {
+      "name": "Vendetta",
+      "oracleSha256": "a4f6506110210f9854faa7cd1b51cade17704724f34427c946b7a7fecdd3bc92",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target nonblack creature. It can't be regenerated. You lose life equal to that creature's toughness.",
+          "implementation": [
+            "interpreter: destroy target nonblack creature without regeneration; loseLife reads toughnessOfTarget, last known once it has left (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/vendetta.test.ts::vendetta-lose-life-equal-to-toughness",
+            "cards/vendetta.test.ts::vendetta-black-creature-not-a-target",
+            "batch49.test.ts::vendetta-refuses-black",
+            "batch49.test.ts::grisly-spectacle-mills-last-known-power"
+          ],
+          "viewerScenarioIds": [
+            "vendetta-lose-life-equal-to-toughness",
+            "vendetta-black-creature-not-a-target"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "81fa8e6a-5fb8-43de-802f-df5b985c6a7d": {
+      "name": "Spell Swindle",
+      "oracleSha256": "8d428994ae2676e48532f1e390484f17a503dcb205f2086302a1775b2de8e039",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+          "implementation": [
+            "interpreter: counter target spell; create Treasures equal to manaValueOfTarget, kept from when the spell was on the stack (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/spell-swindle.test.ts::spell-swindle-treasures-equal-mana-value",
+            "batch49.test.ts::electrosiphon-energy"
+          ],
+          "viewerScenarioIds": ["spell-swindle-treasures-equal-mana-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6067b8d0-5b00-402c-967d-e35a1304fafc": {
+      "name": "Nissa, Leyline Tamer",
+      "oracleSha256": "45387521ab72153d444e6620e82fa565aaf8d9f62401095d0af8fddeaf4ac896",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch, vigilance",
+          "implementation": ["interpreter: Deathtouch and vigilance keywords"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Landfall — Whenever a land you control enters, draw a card. Then if this is the first time this ability has resolved this turn, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: landfall trigger; byResolutionCountThisTurn adds revealUntil (creature card, hit battlefield, rest on the bottom in a random order) to the draw on the first resolution of the turn"
+          ],
+          "engineTestIds": [
+            "cards/nissa-leyline-tamer.test.ts::nissa-leyline-tamer-first-land-reveals",
+            "cards/nissa-leyline-tamer.test.ts::nissa-leyline-tamer-second-land-only-draws"
+          ],
+          "viewerScenarioIds": [
+            "nissa-leyline-tamer-first-land-reveals",
+            "nissa-leyline-tamer-second-land-only-draws"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "93e38650-ce22-4ab9-b79d-cc7b6477c075": {
+      "name": "The Gold Saucer",
+      "oracleSha256": "b4f6e8e8015494bd390831cd145099e0304fedf68c38cb2d126d92bd082c1b63",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless mana (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {T}: Flip a coin. If you win the flip, create a Treasure token.",
+          "implementation": [
+            "interpreter: activated flipCoin; a win creates a Treasure token (CR 705.2)"
+          ],
+          "engineTestIds": [
+            "cards/the-gold-saucer.test.ts::the-gold-saucer-win-the-flip",
+            "cards/the-gold-saucer.test.ts::the-gold-saucer-lose-the-flip"
+          ],
+          "viewerScenarioIds": ["the-gold-saucer-win-the-flip", "the-gold-saucer-lose-the-flip"]
+        },
+        {
+          "oracleText": "{3}, {T}, Sacrifice two artifacts: Draw a card.",
+          "implementation": [
+            "interpreter: sacrifice two artifacts as a cost, draw a card (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

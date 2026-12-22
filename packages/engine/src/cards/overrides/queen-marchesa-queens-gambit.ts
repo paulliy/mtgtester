@@ -117,15 +117,6 @@ const STROKE_OF_MIDNIGHT: Partial<CardDefinition> = {
   },
 };
 
-const SWORDS_TO_PLOWSHARES: Partial<CardDefinition> = {
-  spellAbility: {
-    kind: 'spell',
-    targets: [{ kind: 'creature' }],
-    effects: [{ op: 'exileAndGainLifeTargetController', target: 0 }],
-    description: 'Exile target creature; its controller gains life equal to its power',
-  },
-};
-
 export const FABLED_PASSAGE_HANDLED_LINES: string[] = [
   'unrecognized rules text: "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control four or more lands, untap that land."',
 ];
@@ -205,14 +196,6 @@ export function registerQUEEN_MARCHESA_QUEENS_GAMBITOverrides(): void {
   // solely to keep this card on the catalog token rather than the parser's own near-miss.
   defineCard('fae37e28-e137-4177-b973-fa8b4dd8f409', 'Generous Gift', [], GENEROUS_GIFT);
   defineCard('9a107e48-3d50-4941-95b1-10f2b29a4245', 'Stroke of Midnight', [], STROKE_OF_MIDNIGHT);
-  defineCard(
-    'b1544f21-7e98-461b-aed5-e748b0168c52',
-    'Swords to Plowshares',
-    [
-      'unrecognized rules text: "Exile target creature. Its controller gains life equal to its power."',
-    ],
-    SWORDS_TO_PLOWSHARES,
-  );
   defineCard(
     '0c85b8f7-0bd0-4680-9ec5-d4b110460a54',
     'Fabled Passage',

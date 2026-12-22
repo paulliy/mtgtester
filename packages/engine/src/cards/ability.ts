@@ -813,6 +813,24 @@ export type Effect =
    */
   | { op: 'loseKeywordsEachUntilEot'; selector: Selector; keywords: KeywordAbility[] }
   /**
+   * "Until end of turn, target creature loses all abilities and becomes a blue Frog with base
+   * power and toughness 1/1" (Turn to Frog): one permanent (`target`), or every permanent the
+   * selector names as this resolves (CR 611.2c), limited to `controlledBy`'s with that field.
+   * `creatureTypes` replaces the creature types only and keeps the other card types and their
+   * subtypes (CR 205.1b); `colors` replaces the colors; the P/T is set in layer 7b.
+   */
+  | {
+      op: 'rewriteUntilEot';
+      target?: EffectRef;
+      selector?: Selector;
+      controlledBy?: EffectRef;
+      loseAbilities?: true;
+      creatureTypes?: string[];
+      colors?: Color[];
+      power?: number;
+      toughness?: number;
+    }
+  /**
    * "Those creatures gain `keyword` until end of turn" for an `attackDeclared` trigger (Frontier
    * Warmonger): exactly the creatures of the firing's attack group, bound when it fired and still
    * on the battlefield as the same objects (CR 400.7); the set is fixed at resolution (CR 611.2c).
@@ -974,6 +992,39 @@ export type Effect =
    * life that makes the new total twice the current one (CR 701.10d).
    */
   | { op: 'doubleLifeTotal'; target: EffectRef }
+  /**
+   * "Target player's life total becomes 10" (Magister Sphinx), "each player's life total becomes
+   * the number of creatures they control" (Biorhythm): each player gains or loses the difference
+   * (CR 119.5). The amount is read for each player with that player as "you"; every amount is
+   * read before any total changes.
+   */
+  | {
+      op: 'setLifeTotal';
+      who: 'you' | 'target' | 'each';
+      target?: EffectRef;
+      amount: Value | 'startingLife' | 'lowestLife';
+    }
+  /**
+   * "Reveal cards from the top of your library until you reveal a creature card. Put that card
+   * into your hand and the rest on the bottom of your library in a random order" (Spinner of
+   * Souls): each player named reveals from their own library until `count` matching cards are
+   * found or it runs out. With `hit: 'rest'` the matching cards go where the rest go ("then puts
+   * those cards into their graveyard", Balustrade Spy).
+   */
+  | {
+      op: 'revealUntil';
+      who: 'you' | 'target' | 'each' | 'opponents';
+      target?: EffectRef;
+      filter: Selector;
+      count: Value;
+      hit: 'hand' | 'battlefield' | 'rest';
+      tapped?: true;
+      /** "tapped and attacking" (Raph & Mikey): each picks a player its controller attacks. */
+      attacking?: true;
+      /** "onto the battlefield under your control" (Curse of Unbinding). */
+      underYourControl?: true;
+      rest: 'bottomRandom' | 'bottomAnyOrder' | 'graveyard' | 'shuffle';
+    }
   | { op: 'tombBladeHit'; target: EffectRef }
   | { op: 'emptyLibraryCreatureOrLose' }
   | { op: 'exileResolvingSpell' }
