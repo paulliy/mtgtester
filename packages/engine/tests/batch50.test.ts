@@ -67,6 +67,19 @@ const SUPPORT = [
   spell('Scenario Zap', 'Instant', 'Scenario Zap deals 2 damage to any target.'),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
   spell('Scenario Peek', 'Instant', 'Draw a card.'),
+  spell('Scenario Quake', 'Sorcery', 'Scenario Quake deals 3 damage to each creature.'),
+  creature(
+    'Scenario Mentor',
+    'Human',
+    '1',
+    'Each other creature you control enters with an additional +1/+1 counter on it.',
+  ),
+  creature(
+    'Scenario Herald',
+    'Human',
+    '1',
+    'As this creature enters, choose a creature type.\nOther creatures you control of the chosen type get +1/+1.',
+  ),
 ];
 
 const P1 = (choose: string, targets?: string[]) => ({
@@ -790,5 +803,46 @@ describe('batch 50', () => {
       });
     expect(resculpt('/^Doubling Season: twice/', 1)).toEqual([]);
     expect(resculpt('/^Queen Allenal of Ruadach: /', 2)).toEqual([]);
+  });
+
+  it('multiversal-incursion-fellow-entrants — Multiversal Incursion: a copy does not change how its fellow copies enter', () => {
+    // Only the original Mentor was there first, so the Bear copy is 3/3 and 3 damage kills it. With
+    // the Mentor copy's counter too it would be 4/4 (CR 614.12).
+    expect(
+      play('Multiversal Incursion', {
+        seats: {
+          P1: {
+            hand: ['Multiversal Incursion', 'Scenario Quake'],
+            battlefield: [...lands('Island', 9), 'Scenario Mentor', 'Scenario Bear'],
+          },
+        },
+        script: [P1('/^Cast Multiversal Incursion/'), P1('/^Cast Scenario Quake/')],
+        expect: [
+          { event: { type: 'tokenCreated', payload: 'Scenario Bear', count: 1 } },
+          {
+            zone: {
+              player: 'P1',
+              zone: 'battlefield',
+              lacks: ['Scenario Bear', 'Scenario Mentor'],
+            },
+          },
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('multiversal-incursion-chooses-type — Multiversal Incursion: a copy makes its own as-enters choice', () => {
+    expect(
+      play('Multiversal Incursion', {
+        seats: {
+          P1: {
+            hand: ['Multiversal Incursion', 'Scenario Bear'],
+            battlefield: [...lands('Island', 10), 'Scenario Herald'],
+          },
+        },
+        script: [P1('/^Cast Multiversal Incursion/'), P1('Bear'), P1('/^Cast Scenario Bear/')],
+        expect: [{ stats: { card: 'Scenario Bear', power: 3, toughness: 3, player: 'P1' } }],
+      }),
+    ).toEqual([]);
   });
 });

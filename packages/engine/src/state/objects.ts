@@ -1605,80 +1605,7 @@ export function* moveObject(
       });
     }
 
-    const chars = computeCharacteristics(ctx, perm);
-    if (chars.types.includes('Creature') && chars.keywords.includes('riot')) {
-      const outcome = yield {
-        decisionType: 'general',
-        player: controllerId,
-        prompt: `Riot choice for ${perm.name}: choose a +1/+1 counter or haste`,
-        options: [
-          {
-            type: 'riotCounter',
-            description: `Put a +1/+1 counter on ${perm.name}`,
-            payload: perm.id,
-          },
-          {
-            type: 'riotHaste',
-            description: `Give ${perm.name} haste until end of turn`,
-            payload: perm.id,
-          },
-        ],
-      };
-      if (outcome.index === 1) {
-        ctx.state.effects.push({
-          id: `eff-${ctx.state.nextObjectNum++}`,
-          sourceId: perm.cardId,
-          description: `${perm.name} gains haste until end of turn (Riot)`,
-          targetCardIds: [perm.cardId],
-          kind: 'grantKeyword',
-          keyword: 'haste',
-          timestamp: ctx.state.nextTimestamp++,
-        });
-        emit(ctx, 'grantKeyword', { source: 'Riot', target: perm.name, keyword: 'haste' });
-      } else {
-        const count = yield* chooseCounterReplacementOrder(
-          ctx,
-          perm.controllerId,
-          perm.name,
-          '+1/+1',
-          1,
-          counterReplacementsFor(ctx, perm, '+1/+1'),
-        );
-        perm.counters['+1/+1'] = (perm.counters['+1/+1'] ?? 0) + count;
-        emit(ctx, 'putCounter', { target: perm.name, counter: '+1/+1', count });
-      }
-    }
-
-    // As-enters modal choice (CR 614.1c), e.g. Caged Sun's color or Frontier Siege's mode.
-    // Resolved here, before anything else can observe the permanent, so nothing built on
-    // `chosenOption` can ever run before it exists.
-    if (!target.faceDown && def.entersChoosingOption !== undefined) {
-      const { prompt, domain } = def.entersChoosingOption;
-      const options =
-        domain === 'creatureType'
-          ? creatureTypeChoicesFor(ctx, controllerId)
-          : (def.entersChoosingOption.options ?? []);
-      if (options.length === 0) {
-        // Nothing to choose from — a Cavern of Souls in a deck with no creatures at all. The
-        // permanent still enters; it simply never records a choice, and every "of the chosen
-        // type" clause reading `chosenOption` correctly matches nothing.
-        debug(ctx, 'decision', `${perm.name}: no options for as-enters choice, skipping`);
-      } else {
-        const outcome = yield {
-          decisionType: 'general',
-          player: controllerId,
-          prompt: `${perm.name}: ${prompt}`,
-          // No `payload` — resolved by `outcome.index` below, and `o.key` (e.g. "Khans", "red")
-          // is not an on-screen object id. Setting it as payload would make `interactionFor`
-          // treat this as "click the board object with this id," which nothing on the board has,
-          // stranding the choice unreachable for a human player (the same bug class as
-          // `searchLibrary`'s raw card-id payloads).
-          options: options.map((o) => ({ type: 'chooseOption', description: o.label })),
-        };
-        const chosen = options[outcome.index]?.key;
-        if (chosen !== undefined) perm.chosenOption = chosen;
-      }
-    }
+    yield* chooseAsItEnters(ctx, perm, controllerId, target.faceDown === true ? undefined : def);
 
     // "You may have this enter the battlefield as a copy of …" (CR 707.2, as-enters
     // replacement — Dack's Duplicate, Spark Double, Sculpting Steel). Resolved after the
@@ -2586,13 +2513,21 @@ function createPlannedTokens(
   const created: EnginePermanent[] = [];
   const named: EnginePermanent[] = [];
   const effects: EnginePermanent[] = [];
-  for (const group of groups)
-    for (let i = 0; i < group.count; i++) {
-      const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
-      created.push(token);
-      if (group.named) named.push(token);
-      if (group.added !== true) effects.push(token);
-    }
+  // The tokens enter together, so none of them replaces how another enters (CR 614.12).
+  const outer = ctx.enteringTogether;
+  try {
+    for (const group of groups)
+      for (let i = 0; i < group.count; i++) {
+        const token = createToken(ctx, group.spec, controllerId, false, false, false, entersTapped);
+        ctx.enteringTogether = new Set([...(ctx.enteringTogether ?? []), token.cardId]);
+        created.push(token);
+        if (group.named) named.push(token);
+        if (group.added !== true) effects.push(token);
+      }
+  } finally {
+    if (outer === undefined) delete ctx.enteringTogether;
+    else ctx.enteringTogether = outer;
+  }
   return { created, named, effects };
 }
 
@@ -2761,6 +2696,93 @@ export function createTokens(
   return effects;
 }
 
+/**
+ * The choices a permanent's controller makes as it enters: riot (CR 702.136a) and an as-enters
+ * option such as a color or creature type (CR 614.1c), which a token copy makes too (CR 707.5).
+ * `def` is absent for a face-down permanent.
+ */
+function* chooseAsItEnters(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  controllerId: PlayerId,
+  def: CardDefinition | undefined,
+): GameGen<void> {
+  const chars = computeCharacteristics(ctx, perm);
+  if (chars.types.includes('Creature') && chars.keywords.includes('riot')) {
+    const outcome = yield {
+      decisionType: 'general',
+      player: controllerId,
+      prompt: `Riot choice for ${perm.name}: choose a +1/+1 counter or haste`,
+      options: [
+        {
+          type: 'riotCounter',
+          description: `Put a +1/+1 counter on ${perm.name}`,
+          payload: perm.id,
+        },
+        {
+          type: 'riotHaste',
+          description: `Give ${perm.name} haste until end of turn`,
+          payload: perm.id,
+        },
+      ],
+    };
+    if (outcome.index === 1) {
+      ctx.state.effects.push({
+        id: `eff-${ctx.state.nextObjectNum++}`,
+        sourceId: perm.cardId,
+        description: `${perm.name} gains haste until end of turn (Riot)`,
+        targetCardIds: [perm.cardId],
+        kind: 'grantKeyword',
+        keyword: 'haste',
+        timestamp: ctx.state.nextTimestamp++,
+      });
+      emit(ctx, 'grantKeyword', { source: 'Riot', target: perm.name, keyword: 'haste' });
+    } else {
+      const count = yield* chooseCounterReplacementOrder(
+        ctx,
+        perm.controllerId,
+        perm.name,
+        '+1/+1',
+        1,
+        counterReplacementsFor(ctx, perm, '+1/+1'),
+      );
+      perm.counters['+1/+1'] = (perm.counters['+1/+1'] ?? 0) + count;
+      emit(ctx, 'putCounter', { target: perm.name, counter: '+1/+1', count });
+    }
+  }
+
+  // As-enters modal choice (CR 614.1c), e.g. Caged Sun's color or Frontier Siege's mode.
+  // Resolved here, before anything else can observe the permanent, so nothing built on
+  // `chosenOption` can ever run before it exists.
+  if (def?.entersChoosingOption !== undefined) {
+    const { prompt, domain } = def.entersChoosingOption;
+    const options =
+      domain === 'creatureType'
+        ? creatureTypeChoicesFor(ctx, controllerId)
+        : (def.entersChoosingOption.options ?? []);
+    if (options.length === 0) {
+      // Nothing to choose from — a Cavern of Souls in a deck with no creatures at all. The
+      // permanent still enters; it simply never records a choice, and every "of the chosen
+      // type" clause reading `chosenOption` correctly matches nothing.
+      debug(ctx, 'decision', `${perm.name}: no options for as-enters choice, skipping`);
+    } else {
+      const outcome = yield {
+        decisionType: 'general',
+        player: controllerId,
+        prompt: `${perm.name}: ${prompt}`,
+        // No `payload` — resolved by `outcome.index` below, and `o.key` (e.g. "Khans", "red")
+        // is not an on-screen object id. Setting it as payload would make `interactionFor`
+        // treat this as "click the board object with this id," which nothing on the board has,
+        // stranding the choice unreachable for a human player (the same bug class as
+        // `searchLibrary`'s raw card-id payloads).
+        options: options.map((o) => ({ type: 'chooseOption', description: o.label })),
+      };
+      const chosen = options[outcome.index]?.key;
+      if (chosen !== undefined) perm.chosenOption = chosen;
+    }
+  }
+}
+
 /** Multiple players create tokens simultaneously (CR 101.4), with ownership per creator. */
 export function* createTokensForPlayers(
   ctx: GameContext,
@@ -2805,9 +2827,30 @@ export function* createTokenGroups(
     ),
   }));
   const created: EnginePermanent[] = [];
-  for (const plan of plans)
-    created.push(...createPlannedTokens(ctx, plan.groups, plan.id, false).created);
+  // Every creator's tokens enter together (CR 614.12), as within `createPlannedTokens`.
+  const outer = ctx.enteringTogether;
+  try {
+    for (const plan of plans) {
+      const made = createPlannedTokens(ctx, plan.groups, plan.id, false).created;
+      created.push(...made);
+      ctx.enteringTogether = new Set([
+        ...(ctx.enteringTogether ?? []),
+        ...made.map((permanent) => permanent.cardId),
+      ]);
+    }
+  } finally {
+    if (outer === undefined) delete ctx.enteringTogether;
+    else ctx.enteringTogether = outer;
+  }
   if (created.length === 0) return created;
+  // Before anything can observe the entry (CR 707.5): a copy of Adaptive Automaton names a type.
+  for (const permanent of created)
+    yield* chooseAsItEnters(
+      ctx,
+      permanent,
+      permanent.controllerId,
+      copiableDefinition(ctx, permanent),
+    );
   queueTokenCreatedEvent(ctx, created);
   queueTriggersForEvent(
     ctx,
