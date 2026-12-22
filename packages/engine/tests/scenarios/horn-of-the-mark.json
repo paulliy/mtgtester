@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Horn of the Mark",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "horn-of-the-mark-two-at-one-player",
+      "title": "Horn of the Mark: two creatures attack one player",
+      "clauses": [1],
+      "instructions": ["Attack P2 with both creatures. Take Scenario Goblin."],
+      "expectedOutcome": "P1 puts Scenario Goblin into their hand.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Horn of the Mark", "Scenario Ogre", "Scenario Bear"],
+          "libraryTop": ["Island", "Scenario Goblin", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Goblin/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Goblin"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "horn-of-the-mark-split-attack",
+      "title": "Horn of the Mark: one creature at each of two players",
+      "clauses": [1],
+      "instructions": ["Attack P2 with one creature and P3 with the other."],
+      "expectedOutcome": "Nothing triggers, so P1's hand stays empty.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Horn of the Mark", "Scenario Ogre", "Scenario Bear"],
+          "libraryTop": ["Island", "Scenario Goblin", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P3"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Goblin"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

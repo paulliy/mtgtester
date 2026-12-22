@@ -62,6 +62,8 @@ export function parseCopyExceptions(text: string, card: OracleCard): Partial<Ent
     return `"#${quoted.length - 1}"`;
   });
   const clauses = masked
+    // "it has haste and \"At the beginning of the end step, sacrifice this token.\"" shares its verb.
+    .replace(/ and (?="#)/g, ' and has ')
     .split(/,? and (?=(?:it|is|has|isn't)\b)|, (?=(?:it|is|has|isn't)\b)/)
     .map((clause) =>
       clause
@@ -83,7 +85,13 @@ export function parseCopyExceptions(text: string, card: OracleCard): Partial<Ent
       const at = card.oracleText.toLowerCase().indexOf(inner);
       const printed = at < 0 ? inner : card.oracleText.slice(at, at + inner.length);
       if (!/^(?:when|whenever|at) /i.test(printed)) return null;
-      const abilities = parseTriggerLine(printed, card);
+      // "At the beginning of the end step, sacrifice this token." (Electroduplicate): the ability
+      // is the creature's own, whatever kind of card printed it.
+      const holder = { ...card, types: ['Creature'] };
+      const abilities =
+        parseTriggerLine(printed.replace(/\bthis token\b/g, 'this creature'), holder)?.map(
+          (parsed) => ({ ...parsed, description: printed }),
+        ) ?? null;
       if (abilities === null || abilities.length !== 1) return null;
       const [ability] = abilities;
       if (ability === undefined || ability.kind !== 'triggered') return null;

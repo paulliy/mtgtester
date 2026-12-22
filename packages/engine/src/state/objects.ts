@@ -3065,7 +3065,7 @@ export function tokenSpecCopying(
   ctx: GameContext,
   perm: EnginePermanent,
   exceptNonLegendary: boolean,
-): TokenSpec {
+): CopyTokenSpec {
   const def = copiableDefinition(ctx, perm);
   const printed = getDefByOracleId(ctx, perm.copyOriginal?.oracleId ?? perm.oracleId, perm.name);
   let copyDefinition = def;
@@ -3169,7 +3169,7 @@ export function tokenSpecCopying(
 }
 
 /** Runtime copy metadata, produced only by the engine, never authored card IR. */
-interface CopyTokenSpec extends TokenSpec {
+export interface CopyTokenSpec extends TokenSpec {
   copyDefinition?: CardDefinition;
   oracleText?: string;
   startsTransformed?: boolean;

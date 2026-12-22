@@ -743,10 +743,7 @@ function registerPr11bRoom(): void {
   replaceCard(
     oracleId,
     "Dollmaker's Shop // Porcelain Gallery",
-    [
-      'unsupported layout "split"',
-      'unrecognized rules text: "Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token."',
-    ],
+    ['unsupported layout "split"'],
     {
       manaCost: manaCost('{5}{W}{W}{W}'),
       colors: ['W'],

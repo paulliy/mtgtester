@@ -5260,5 +5260,111 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
       await expect(inZone(page, 'P1', 'Exile', 'Mass Diminish')).toHaveCount(1);
     },
+    'genesis-wave-x-three': async (page) => {
+      await castWithX(page, 'Genesis Wave', 3);
+      const bear = cardChoice(page, 'Scenario Bear', 'Put onto the battlefield');
+      await passStackUntil(page, bear);
+      await expect(cardChoice(page, 'Scenario Titan', 'Put onto the battlefield')).toHaveCount(0);
+      await bear.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Titan')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+    },
+    'goblin-ringleader-takes-every-goblin': async (page) => {
+      await castOnly(page, 'Goblin Ringleader');
+      const keep = page.getByRole('button', { name: 'Keep current order', exact: true });
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passStackUntil(page, hand(page, 'Scenario Goblin').first());
+      await expect(hand(page, 'Scenario Goblin')).toHaveCount(2);
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(0);
+    },
+    'esikas-chariot-copies-a-token': async (page) => {
+      await castOnly(page, 'Scenario Rally');
+      await passStackUntil(page, permanent(page, 'P1', 'Soldier'));
+      await activateNamed(page, "Esika's Chariot", /Crew 4/);
+      await chooseOnBoard(page, 'Scenario Titan');
+      const stop = page.getByRole('button', { name: /Stop tapping/ });
+      if (await visibleSoon(stop)) await stop.click();
+      await passStackUntil(page, powerToughness(page, 'P1', "Esika's Chariot", '4/4'));
+      await attack(page, [["Esika's Chariot", 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(permanent(page, 'P1', 'Soldier').locator('.stack-count-badge')).toHaveText(/2/);
+    },
+    'croaking-counterpart-makes-a-frog': async (page) => {
+      await castTargeting(page, 'Croaking Counterpart', ['P2', 'Scenario Ogre']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Ogre', '1/1'));
+      await expect(powerToughness(page, 'P2', 'Scenario Ogre', '3/3')).toHaveCount(1);
+    },
+    'electroduplicate-hasty-copy-attacks': async (page) => {
+      await castTargeting(page, 'Electroduplicate', ['P1', 'Scenario Ogre']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre').nth(1));
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'preston-copies-a-reanimated-creature': async (page) => {
+      await startCast(page, 'Scenario Raise');
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Ogre').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Ogre', '0/1'));
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '3/3')).toHaveCount(1);
+    },
+    'preston-ignores-a-cast-creature': async (page) => {
+      await castOnly(page, 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'vaultborn-tyrant-dies-once': async (page) => {
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Vaultborn Tyrant']);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(permanent(page, 'P1', 'Vaultborn Tyrant')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Vaultborn Tyrant')).toHaveCount(1);
+    },
+    'horn-of-the-mark-two-at-one-player': async (page) => {
+      await attack(page, [
+        ['Scenario Ogre', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      const goblin = cardChoice(page, 'Scenario Goblin', 'Put into your hand');
+      await passUntil(page, goblin);
+      await goblin.click();
+      await passUntil(page, hand(page, 'Scenario Goblin'));
+    },
+    'horn-of-the-mark-split-attack': async (page) => {
+      await attack(page, [
+        ['Scenario Ogre', 'P2'],
+        ['Scenario Bear', 'P3'],
+      ]);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P2').filter({ hasText: '37' })).toHaveCount(1);
+      await expect(hand(page, 'Scenario Goblin')).toHaveCount(0);
+    },
+    'gleeful-demolition-own-artifact': async (page) => {
+      await castTargeting(page, 'Gleeful Demolition', ['P1', 'Scenario Trinket']);
+      await passStackUntil(page, permanent(page, 'P1', 'Phyrexian Goblin'));
+      await expect(
+        permanent(page, 'P1', 'Phyrexian Goblin').locator('.stack-count-badge'),
+      ).toHaveText(/3/);
+      await expect(permanent(page, 'P1', 'Scenario Trinket')).toHaveCount(0);
+    },
+    'gleeful-demolition-their-artifact': async (page) => {
+      await castTargeting(page, 'Gleeful Demolition', ['P2', 'Scenario Trinket']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Trinket'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Phyrexian Goblin')).toHaveCount(0);
+    },
+    'ankh-of-mishra-damages-the-lands-controller': async (page) => {
+      await playLand(page, 'Forest');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await expect(life(page, 'P2').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'match-the-odds-counts-opposing-creatures': async (page) => {
+      await castOnly(page, 'Match the Odds');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Ally', '4/4'));
+    },
   };
 }

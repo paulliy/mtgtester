@@ -866,45 +866,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0248bf01-14e0-4a39-ba3a-5177fe272fe9",
-    "name": "Commune with Evil",
-    "handledLines": [
-      "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life.",
-        "effects": [
-          {
-            "count": 4,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "025939a0-424a-41bf-8fc9-2ef9ea5485f7",
     "name": "Fire Covenant",
     "handledLines": [
@@ -20229,48 +20190,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4f2adfd0-c8ab-4bcc-ae55-cb0e798aec7f",
-    "name": "Time of Need",
-    "handledLines": [
-      "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4f63d306-cc14-405c-8424-d8990c670c74",
     "name": "Territorial Aetherkite",
     "handledLines": [
@@ -28466,41 +28385,6 @@
     }
   },
   {
-    "oracleId": "7165fade-ea96-4026-bc80-620729b8f70c",
-    "name": "Destructive Revelry",
-    "handledLines": [
-      "Destroy target artifact or enchantment. ~ deals 2 damage to that permanent's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "716b3ea2-45b7-4a8f-af72-de7f4e510eff",
     "name": "Goldspan Dragon",
     "handledLines": [
@@ -30528,39 +30412,6 @@
           ]
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "77acdc13-e1b5-4a6c-9be1-b987e8256f10",
-    "name": "Drawn from Dreams",
-    "handledLines": [
-      "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order.",
-        "effects": [
-          {
-            "count": 7,
-            "mayPut": {
-              "count": 2,
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "bottomRandom"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -37352,54 +37203,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "96ebcd8b-ae3c-47b0-b895-bfc9848713e5",
-    "name": "Gimli, Counter of Kills",
-    "handledLines": [
-      "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "subjectControllerIsEventPlayer": true,
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "970dc070-3668-4584-9904-2897b27bb806",
     "name": "Twin Bolt",
     "handledLines": [
@@ -41542,65 +41345,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "a74494ef-aa35-4830-9b4c-47bff5270efc",
-    "name": "Memorial to Unity",
-    "handledLines": [
-      "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
-            "effects": [
-              {
-                "count": 5,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  "reveal": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomRandom"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a7894a81-8c0a-4015-8bc1-2698cf5306d1",
@@ -56177,41 +55921,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e0583f29-c344-4b56-b0dc-bef1089a95c7",
-    "name": "Smash to Smithereens",
-    "handledLines": [
-      "Destroy target artifact. ~ deals 3 damage to that artifact's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifact"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e070028e-468a-41e9-9ddd-a8cd01551266",
     "name": "Myr Galvanizer",
     "handledLines": [
@@ -57766,46 +57475,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e3b70a85-4296-411f-a673-7992b0c8a9aa",
-    "name": "Attuma, Atlantean Warlord",
-    "handledLines": [
-      "Whenever one or more Merfolk you control attack a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Merfolk you control attack a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Merfolk"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e4021e30-16bf-4178-9a3b-565bfdce4384",
     "name": "Sakiko, Mother of Summer",
     "handledLines": [
@@ -58394,7 +58063,6 @@
     "oracleId": "e633412b-e36b-4ec5-b0d0-7cb24c7503f4",
     "name": "Dollmaker's Shop // Porcelain Gallery",
     "handledLines": [
-      "unrecognized rules text: \"Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.\"",
       "unsupported layout \"split\""
     ],
     "def": {
@@ -63145,58 +62813,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f5e2fb92-4678-410c-8c83-42aead9d29d3",
-    "name": "Arterial Flow",
-    "handledLines": [
-      "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "discardEachPlayer",
-            "scope": "opponents"
-          },
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Vampire"
-              }
-            },
-            "else": [],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "amount": 2,
-                "op": "eachOpponentLosesLife"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "gainLife"
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f60b879e-82b4-442d-a544-2349429fe4c9",
     "name": "Orzhov Enforcer",
     "handledLines": [
@@ -63242,60 +62858,6 @@
               "kind": "self"
             },
             "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f6747295-d21d-40d7-bc70-baa4a37ae668",
-    "name": "Gimli of the Glittering Caves",
-    "handledLines": [
-      "Whenever another legendary creature you control enters, put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -65680,100 +65242,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "fec6a4a7-4ded-4062-b99b-c1826dea7113",
-    "name": "Meriadoc Brandybuck",
-    "handledLines": [
-      "Whenever one or more Halflings you control attack a player, create a Food token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Halflings you control attack a player, create a Food token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                      "effects": [
-                        {
-                          "amount": {
-                            "kind": "const",
-                            "n": 3
-                          },
-                          "op": "gainLife"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 2
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "any"
-                  }
-                ],
-                "colors": [],
-                "name": "Food",
-                "power": null,
-                "subtypes": [
-                  "Food"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Food",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Halfling"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "ff052137-2ffd-4399-8fdd-906f8e2041f8",
@@ -69504,58 +68972,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-arterial-flow",
-    "name": "Arterial Flow",
-    "handledLines": [
-      "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "discardEachPlayer",
-            "scope": "opponents"
-          },
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Vampire"
-              }
-            },
-            "else": [],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "amount": 2,
-                "op": "eachOpponentLosesLife"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "gainLife"
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-asceticism",
     "name": "Asceticism",
     "handledLines": [
@@ -69911,46 +69327,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-attuma-atlantean-warlord",
-    "name": "Attuma, Atlantean Warlord",
-    "handledLines": [
-      "Whenever one or more Merfolk you control attack a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Merfolk you control attack a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Merfolk"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
           }
         }
       ]
@@ -76719,45 +76095,6 @@
     }
   },
   {
-    "oracleId": "oracle-commune-with-evil",
-    "name": "Commune with Evil",
-    "handledLines": [
-      "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life.",
-        "effects": [
-          {
-            "count": 4,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-confirm-suspicions",
     "name": "Confirm Suspicions",
     "handledLines": [
@@ -80407,41 +79744,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-destructive-revelry",
-    "name": "Destructive Revelry",
-    "handledLines": [
-      "Destroy target artifact or enchantment. ~ deals 2 damage to that permanent's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-desynchronization",
     "name": "Desynchronization",
     "handledLines": [
@@ -81152,7 +80454,6 @@
     "oracleId": "oracle-dollmaker-s-shop-porcelain-gallery",
     "name": "Dollmaker's Shop // Porcelain Gallery",
     "handledLines": [
-      "unrecognized rules text: \"Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.\"",
       "unsupported layout \"split\""
     ],
     "def": {
@@ -82175,39 +81476,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-drawn-from-dreams",
-    "name": "Drawn from Dreams",
-    "handledLines": [
-      "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order.",
-        "effects": [
-          {
-            "count": 7,
-            "mayPut": {
-              "count": 2,
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "bottomRandom"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -89122,108 +88390,6 @@
               ]
             },
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-gimli-counter-of-kills",
-    "name": "Gimli, Counter of Kills",
-    "handledLines": [
-      "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "subjectControllerIsEventPlayer": true,
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-gimli-of-the-glittering-caves",
-    "name": "Gimli of the Glittering Caves",
-    "handledLines": [
-      "Whenever another legendary creature you control enters, put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -101338,65 +100504,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-memorial-to-unity",
-    "name": "Memorial to Unity",
-    "handledLines": [
-      "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
-            "effects": [
-              {
-                "count": 5,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  "reveal": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomRandom"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-meneldor-swift-savior",
     "name": "Meneldor, Swift Savior",
     "handledLines": [
@@ -101520,100 +100627,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-meriadoc-brandybuck",
-    "name": "Meriadoc Brandybuck",
-    "handledLines": [
-      "Whenever one or more Halflings you control attack a player, create a Food token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Halflings you control attack a player, create a Food token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                      "effects": [
-                        {
-                          "amount": {
-                            "kind": "const",
-                            "n": 3
-                          },
-                          "op": "gainLife"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 2
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "any"
-                  }
-                ],
-                "colors": [],
-                "name": "Food",
-                "power": null,
-                "subtypes": [
-                  "Food"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Food",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Halfling"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
-          }
         }
       ]
     },
@@ -117230,41 +116243,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-smash-to-smithereens",
-    "name": "Smash to Smithereens",
-    "handledLines": [
-      "Destroy target artifact. ~ deals 3 damage to that artifact's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifact"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-smellerbee-rebel-fighter",
     "name": "Smellerbee, Rebel Fighter",
     "handledLines": [
@@ -124042,48 +123020,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-time-of-need",
-    "name": "Time of Need",
-    "handledLines": [
-      "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

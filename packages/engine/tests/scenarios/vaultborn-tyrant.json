@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Vaultborn Tyrant",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vaultborn-tyrant-dies-once",
+      "title": "Vaultborn Tyrant: dying makes an artifact copy, which gains 3 life and draws",
+      "clauses": [2, 3],
+      "instructions": ["Cast Scenario Doom on Vaultborn Tyrant."],
+      "expectedOutcome": "P1 has a 6/6 token copy, gains 3 life and draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Vaultborn Tyrant", "Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Vaultborn Tyrant"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Vaultborn Tyrant",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Vaultborn Tyrant"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

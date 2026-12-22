@@ -8598,19 +8598,18 @@
     "09f09d0a-6054-4545-b81e-0295773cc5f0": {
       "name": "The Arkenstone // Seek the Heart",
       "oracleSha256": "e0502f8d5121134d8f7045ff4780abfe7fe98efaba83cf9db6b984784d16d68f",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. (Then exile this card. You may cast the artifact later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Seek the Heart: unrecognized rules text: \"Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\""
+            "interpreter: Adventure face; search for a legendary creature card, reveal it, put it into hand, then shuffle"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch53.test.ts::seek-the-heart-finds-a-legendary-creature"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Seek the Heart: unrecognized rules text: \"Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\""
+      "gameplayAiScenarioIds": []
     },
     "0f222f3d-f02b-42b9-aedf-fb7ed92d4889": {
       "name": "Two-Headed Hunter // Twice the Rage",
@@ -9114,19 +9113,18 @@
     "5f2b3ea8-99ee-47a4-8a1c-4b27478d524c": {
       "name": "Zanarkand, Ancient Metropolis // Lasting Fayth",
       "oracleSha256": "7df6a6321a1f34d6c704cba92922a1920876521d88dd4961582a566511308503",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control. (Then exile this card. You may play the land later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Lasting Fayth: unrecognized rules text: \"Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control.\""
+            "interpreter: Adventure face; createToken, then putCountersOnCreatedTokens with a counted amount"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch53.test.ts::lasting-fayth-counts-your-lands"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Lasting Fayth: unrecognized rules text: \"Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control.\""
+      "gameplayAiScenarioIds": []
     },
     "639a8804-8513-4ba4-8683-ea1e2e5a9530": {
       "name": "Rosethorn Acolyte // Seasonal Ritual",
@@ -31060,6 +31058,264 @@
           ],
           "engineTestIds": ["cards/dark-deal.test.ts::dark-deal-each-counts-own-hand"],
           "viewerScenarioIds": ["dark-deal-each-counts-own-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e2487868-f386-438e-a73f-b494f6d35fac": {
+      "name": "Genesis Wave",
+      "oracleSha256": "b3e86bcf0d26672596b880c53fc9f94caf956d5f33bb20c4f74735fd97ecd360",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+          "implementation": [
+            "interpreter: lookAtTopN with the announced X as its depth and mana value bound, any number of permanent cards onto the battlefield together, the rest into the graveyard"
+          ],
+          "engineTestIds": ["cards/genesis-wave.test.ts::genesis-wave-x-three"],
+          "viewerScenarioIds": ["genesis-wave-x-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4100e486-0d27-436c-8429-76bc2c1a26ab": {
+      "name": "Goblin Ringleader",
+      "oracleSha256": "577872775137ad5fbe8490d6fdd88c484566124ce460d7c9649e70b382db6030",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+          "implementation": ["interpreter: haste keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+          "implementation": [
+            "interpreter: enters trigger; lookAtTopN takes every matching revealed card, the rest on the bottom in any order"
+          ],
+          "engineTestIds": [
+            "cards/goblin-ringleader.test.ts::goblin-ringleader-takes-every-goblin"
+          ],
+          "viewerScenarioIds": ["goblin-ringleader-takes-every-goblin"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8e7b079d-9ede-421c-bd2b-f9a5126a8e6f": {
+      "name": "Esika's Chariot",
+      "oracleSha256": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens.",
+          "implementation": ["interpreter: enters trigger creating two Cat tokens"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Esika's Chariot attacks, create a token that's a copy of target token you control.",
+          "implementation": [
+            "interpreter: attacks trigger; createTokenCopyOf on a target token you control"
+          ],
+          "engineTestIds": ["cards/esikas-chariot.test.ts::esikas-chariot-copies-a-token"],
+          "viewerScenarioIds": ["esikas-chariot-copies-a-token"]
+        },
+        {
+          "oracleText": "Crew 4",
+          "implementation": ["interpreter: crew 4"],
+          "engineTestIds": ["cards/esikas-chariot.test.ts::esikas-chariot-copies-a-token"],
+          "viewerScenarioIds": ["esikas-chariot-copies-a-token"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "142b2f24-49f6-4ef8-9731-9ae2e513f796": {
+      "name": "Croaking Counterpart",
+      "oracleSha256": "0cc76714bc2dc80205a250dfbc155df6a67bd93560370da13d31c0bc9b6d6bcc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.",
+          "implementation": [
+            "interpreter: createTokenCopyOf with its own size, color and creature type as copiable values (CR 707.9b, 707.9d)"
+          ],
+          "engineTestIds": [
+            "cards/croaking-counterpart.test.ts::croaking-counterpart-makes-a-frog",
+            "batch53.test.ts::croaking-counterpart-drops-a-defined-size",
+            "batch53.test.ts::croaking-counterpart-both-faces"
+          ],
+          "viewerScenarioIds": ["croaking-counterpart-makes-a-frog"]
+        },
+        {
+          "oracleText": "Flashback {3}{G}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback alternative cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "112f2b3f-32e7-40b1-b80e-0b99184a840c": {
+      "name": "Electroduplicate",
+      "oracleSha256": "5b32e4add9490ab56c32ba0eb1c771b815ce068680700467e05105afc480d5a8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"",
+          "implementation": [
+            "interpreter: createTokenCopyOf with haste and a quoted end-step sacrifice trigger as copiable values (CR 707.9a)"
+          ],
+          "engineTestIds": ["cards/electroduplicate.test.ts::electroduplicate-hasty-copy-attacks"],
+          "viewerScenarioIds": ["electroduplicate-hasty-copy-attacks"]
+        },
+        {
+          "oracleText": "Flashback {2}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback alternative cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e00ccc9-6d5f-4de3-bbec-48b49d363244": {
+      "name": "Preston, the Vanisher",
+      "oracleSha256": "0ab5519016d526565eab23ab8a8c9f7a2ff014428b1b309343154bd3f3f6bf9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another nontoken creature you control enters, if it wasn't cast, create a token that's a copy of that creature, except it's a 0/1 white Illusion.",
+          "implementation": [
+            "interpreter: enters trigger with the intervening if triggerObjectWasNotCast (CR 603.4); a 0/1 white Illusion copy"
+          ],
+          "engineTestIds": [
+            "cards/preston-the-vanisher.test.ts::preston-copies-a-reanimated-creature",
+            "cards/preston-the-vanisher.test.ts::preston-ignores-a-cast-creature",
+            "batch53.test.ts::preston-the-vanisher-only-an-illusion"
+          ],
+          "viewerScenarioIds": [
+            "preston-copies-a-reanimated-creature",
+            "preston-ignores-a-cast-creature"
+          ]
+        },
+        {
+          "oracleText": "{1}{W}, Sacrifice five Illusions: Exile target nonland permanent.",
+          "implementation": [
+            "interpreter: sacrifice five Illusions as a cost; exile target nonland permanent"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e8d0accc-b320-4c07-8a71-a09db860351e": {
+      "name": "Vaultborn Tyrant",
+      "oracleSha256": "457ad00920a376b792eba29b002a43e219073030f9b32f34e160565dd346ef88",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.",
+          "implementation": [
+            "interpreter: this creature or another creature you control with power 4 or greater enters"
+          ],
+          "engineTestIds": ["cards/vaultborn-tyrant.test.ts::vaultborn-tyrant-dies-once"],
+          "viewerScenarioIds": ["vaultborn-tyrant-dies-once"]
+        },
+        {
+          "oracleText": "When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.",
+          "implementation": [
+            "interpreter: dies trigger if the source is not a token; an artifact copy from its last known copiable values (CR 608.2h, 707.2)"
+          ],
+          "engineTestIds": [
+            "cards/vaultborn-tyrant.test.ts::vaultborn-tyrant-dies-once",
+            "batch53.test.ts::vaultborn-tyrant-token-stays-dead"
+          ],
+          "viewerScenarioIds": ["vaultborn-tyrant-dies-once"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b836c32-84f0-41ae-b7d9-67b92c743c60": {
+      "name": "Horn of the Mark",
+      "oracleSha256": "cdd465d1caf4c616c674dc094302bc79da0a76b9ca6e44d1e4da904fe2eb3620",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever two or more creatures you control attack a player, look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: attackDeclared counted per attacked player with a minimum of two attackers (CR 508.1, 603.2c)"
+          ],
+          "engineTestIds": [
+            "cards/horn-of-the-mark.test.ts::horn-of-the-mark-two-at-one-player",
+            "cards/horn-of-the-mark.test.ts::horn-of-the-mark-split-attack"
+          ],
+          "viewerScenarioIds": [
+            "horn-of-the-mark-two-at-one-player",
+            "horn-of-the-mark-split-attack"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "66465bc1-4a34-4951-be53-57f90002976a": {
+      "name": "Gleeful Demolition",
+      "oracleSha256": "e726d3537febc1cfc8440bd4e7f26cc28f993055c8cf6228d0d338aeaf335b87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target artifact. If you controlled that artifact, create three 1/1 red Phyrexian Goblin creature tokens.",
+          "implementation": [
+            "interpreter: destroy, then a conditional effect on who controlled the target as this began to resolve (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/gleeful-demolition.test.ts::gleeful-demolition-own-artifact",
+            "cards/gleeful-demolition.test.ts::gleeful-demolition-their-artifact"
+          ],
+          "viewerScenarioIds": [
+            "gleeful-demolition-own-artifact",
+            "gleeful-demolition-their-artifact"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63c1eda1-3e6f-4e9c-adf3-a43164df98bb": {
+      "name": "Ankh of Mishra",
+      "oracleSha256": "0040a63d5389cc55b4c52f7dc7797420c011f82b899841fe151f373a0a123f95",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a land enters, this artifact deals 2 damage to that land's controller.",
+          "implementation": ["interpreter: a land enters; 2 damage to that land's controller"],
+          "engineTestIds": [
+            "cards/ankh-of-mishra.test.ts::ankh-of-mishra-damages-the-lands-controller"
+          ],
+          "viewerScenarioIds": ["ankh-of-mishra-damages-the-lands-controller"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "797d8776-9dcf-45b1-8c5e-1d025f916773": {
+      "name": "Match the Odds",
+      "oracleSha256": "a089db7f5d83d80b6a84a79697c37953ab8866c7e90a4b1a7909df66a4532f87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a 1/1 white Ally creature token. Put a +1/+1 counter on it for each creature your opponents control.",
+          "implementation": [
+            "interpreter: createToken, then putCountersOnCreatedTokens with a counted amount"
+          ],
+          "engineTestIds": [
+            "cards/match-the-odds.test.ts::match-the-odds-counts-opposing-creatures"
+          ],
+          "viewerScenarioIds": ["match-the-odds-counts-opposing-creatures"]
         }
       ],
       "gameplayAiScenarioIds": []
