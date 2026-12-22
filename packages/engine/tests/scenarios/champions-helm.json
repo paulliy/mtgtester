@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Champion's Helm",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}{G}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "champions-helm-legend-has-hexproof",
+      "title": "Champion's Helm: a legendary creature gets hexproof too",
+      "clauses": [1, 2, 3],
+      "instructions": ["Equip Champion's Helm to Scenario Chief, a legendary 3/3."],
+      "expectedOutcome": "Scenario Chief is 5/5 with hexproof.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Champion's Helm", "Mountain", "Scenario Chief", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Champion's Helm: /",
+          "targets": ["Scenario Chief"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Chief",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Chief",
+            "player": "P1",
+            "has": ["hexproof"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "lacks": ["hexproof"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "champions-helm-no-hexproof-on-a-nonlegend",
+      "title": "Champion's Helm: a nonlegendary creature gets only +2/+2",
+      "clauses": [1, 2, 3],
+      "instructions": ["Equip Champion's Helm to Scenario Bear, which isn't legendary."],
+      "expectedOutcome": "Scenario Bear is 4/4 without hexproof.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Champion's Helm", "Mountain", "Scenario Chief", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Champion's Helm: /",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "lacks": ["hexproof"]
+          }
+        }
+      ]
+    }
+  ]
+}

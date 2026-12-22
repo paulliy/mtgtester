@@ -18,6 +18,7 @@ import {
   cardTypesInAllGraveyards,
   cardTypesInOpponentsGraveyards,
   devotionTo,
+  isCountedAttachment,
 } from '../cards/value';
 import type { Selector } from '../cards/selector';
 import { selectMatches, tappedState } from '../cards/selector';
@@ -133,11 +134,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const source = ctx.state.battlefield.find((perm) => perm.cardId === scope.sourceCardId);
       const hostId = value.host === 'attachedTo' ? source?.attachedTo : source?.id;
       if (hostId === undefined || hostId === null) return 0;
-      const subtype = value.subtype ?? 'Aura';
       return ctx.state.battlefield.filter(
         (perm) =>
           perm.attachedTo === hostId &&
-          computeCharacteristics(ctx, perm).subtypes.includes(subtype),
+          isCountedAttachment(value, computeCharacteristics(ctx, perm).subtypes),
       ).length;
     }
     case 'countCardsInZone': {

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Champion of the Flame",
+  "supportCards": [
+    {
+      "name": "Scenario Mantle",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}{R}",
+      "oracleText": "Enchant creature\nEnchanted creature has first strike."
+    },
+    {
+      "name": "Scenario Strap",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature has vigilance.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "champion-of-the-flame-counts-both",
+      "title": "Champion of the Flame: Auras and Equipment both count",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Mantle, an Aura, on Champion of the Flame and equip Scenario Strap to it.",
+        "Attack P2."
+      ],
+      "expectedOutcome": "Champion of the Flame is 5/5 with trample, so P2 takes 5.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Champion of the Flame",
+            "Scenario Strap"
+          ],
+          "hand": ["Scenario Mantle"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mantle/",
+          "targets": ["Champion of the Flame"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Strap: /",
+          "targets": ["Champion of the Flame"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Champion of the Flame",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Champion of the Flame",
+            "player": "P1",
+            "has": ["trample", "first strike"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

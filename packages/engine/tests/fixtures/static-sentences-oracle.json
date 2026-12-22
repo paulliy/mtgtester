@@ -1,0 +1,1229 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "73665c56f6cba0591383122f7549ca94ab3d28a4055c4fd80a7001cbfa52318e",
+      "card": {
+        "oracleId": "0a90d1fb-7a76-4b62-b001-4a539a8e5df1",
+        "scryfallId": "5d6178ed-6353-4733-81e1-7b3dc592c3bd",
+        "name": "Aether Tunnel",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +1/+0 and can't be blocked.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf97c18b7f14d542dc90de3a7361b52f0dffd38d53eaf9613867f6b4d4ca699c",
+      "card": {
+        "oracleId": "a4d751e0-41c1-4e90-853d-512f385acd81",
+        "scryfallId": "5fc0b82a-f943-4330-b9e7-bb4527354bfd",
+        "name": "All That Glitters",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e49573266fa9f583ae84d81709f53954cf212f421686e6f78d96479fcb140602",
+      "card": {
+        "oracleId": "0d3a4db2-df79-4946-8f87-b174cf9c293c",
+        "scryfallId": "61e220d0-38c9-4584-940b-8a9e983ecfe7",
+        "name": "Armored Scrapgorger",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Phyrexian Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Beast"
+        ],
+        "oracleText": "This creature gets +3/+0 as long as it has three or more oil counters on it.\n{T}: Add one mana of any color.\nWhenever this creature becomes tapped, exile target card from a graveyard and put an oil counter on this creature.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2105f04a93987bc8ab4a9e513e969be20e72774b4d80d07845be60e346fb69f",
+      "card": {
+        "oracleId": "a231319d-5d72-4aa6-8868-5987694791cd",
+        "scryfallId": "2381dbab-e968-4bbc-b3a7-a1e55b066039",
+        "name": "Bearded Axe",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+1 for each Dwarf, Equipment, and/or Vehicle you control.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "595dbb7666e3ae49d3aa64e3a700433051a916750babc6ba85c8577461e60641",
+      "card": {
+        "oracleId": "34320ebf-da97-44a4-bbeb-a9da06548289",
+        "scryfallId": "32779721-b021-4bd4-95d1-4a19b78d9faa",
+        "name": "Blackbloom Rogue // Blackbloom Bog",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rogue"
+        ],
+        "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nThis creature gets +3/+0 as long as an opponent has eight or more cards in their graveyard.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Blackbloom Bog",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {B}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "63f9f0a5e01bdb2bb3ace471da4876d8723dbb3f78521d2b4138a9a6fac11085",
+      "card": {
+        "oracleId": "d9dbe40f-38e9-460a-b84f-4aa22650017e",
+        "scryfallId": "203dba7d-5e89-4a5a-998a-c26bf17c92f9",
+        "name": "Champion of the Flame",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Trample\nThis creature gets +2/+2 for each Aura and Equipment attached to it.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d07186ce4e4988497ca99e551069a59b5ee5d42270b6d6ef145a082a194754f1",
+      "card": {
+        "oracleId": "c01aafb8-3da5-4eb1-8731-2a223e747d63",
+        "scryfallId": "c6548a30-577a-47e7-aa6e-8f6db1f7b78e",
+        "name": "Champion's Helm",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +2/+2.\nAs long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)\nEquip {1}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "449093e28a67d3cda71010a8ec6e9c3c5588fab87f4d48d2dd1e6b768acbd572",
+      "card": {
+        "oracleId": "fbfd7f38-be9a-49bf-8769-79e1e7e8dfdc",
+        "scryfallId": "6c44738c-706f-40b2-a09d-b21cd0889049",
+        "name": "Combat Research",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"Whenever this creature deals combat damage to a player, draw a card.\"\nAs long as enchanted creature is legendary, it gets +1/+1 and has ward {1}. (Whenever enchanted creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "301da23f0fc71f551d69150135525ed776d3c104351b0f0c78ef461c39464e21",
+      "card": {
+        "oracleId": "bdc2a72a-f1c0-4e67-8e86-1121a4000537",
+        "scryfallId": "b0c7b4af-d521-4f4f-8910-7e05f2f60eb6",
+        "name": "Cultist of the Absolute",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own get +3/+3 and have flying, deathtouch, \"Ward—Pay 3 life,\" and \"At the beginning of your upkeep, sacrifice a creature.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fdd7cdcf9d144748ea36b4c4ba370483f5e78b770f676ea578685cc733210783",
+      "card": {
+        "oracleId": "0c016ccc-a341-4b76-87ba-69c639d2746d",
+        "scryfallId": "4ced112a-e775-4f97-97b3-74877e9dce12",
+        "name": "Dragon's Rage Channeler",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium — As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Delirium",
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "13bbe53ebb0247b6f2612a426259b4e89ad3ef0e3b40effa79a1f922e09e097d",
+      "card": {
+        "oracleId": "eab0d8b9-c66f-402f-b259-f46f15cefd78",
+        "scryfallId": "746d56ef-7ac5-403b-bca3-1cd267de97df",
+        "name": "Elspeth, Knight-Errant",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Planeswalker — Elspeth",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Elspeth"
+        ],
+        "oracleText": "+1: Create a 1/1 white Soldier creature token.\n+1: Target creature gets +3/+3 and gains flying until end of turn.\n−8: You get an emblem with \"Artifacts, creatures, enchantments, and lands you control have indestructible.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": "4",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f5b723de7d51cdfef71c94c2dced237a0e5bc85d829562ed7df541619dd1689d",
+      "card": {
+        "oracleId": "05e6b243-48a6-4a42-bc5f-413441de9c33",
+        "scryfallId": "a91d9163-c1f2-4eae-acab-5dabbc71d7d4",
+        "name": "Elspeth, Sun's Champion",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Planeswalker — Elspeth",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Elspeth"
+        ],
+        "oracleText": "+1: Create three 1/1 white Soldier creature tokens.\n−3: Destroy all creatures with power 4 or greater.\n−7: You get an emblem with \"Creatures you control get +2/+2 and have flying.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": "4",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "79cb19f007b4bdeb2656b500bd976fadaaa2c0e09919c00975bf00dfe042326a",
+      "card": {
+        "oracleId": "94f01534-7bb3-4b1e-8f77-e84156408686",
+        "scryfallId": "39c431d7-d94b-46c4-bb89-f3db56214ab4",
+        "name": "Elvish Reclaimer",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Warrior"
+        ],
+        "oracleText": "This creature gets +2/+2 as long as there are three or more land cards in your graveyard.\n{2}, {T}, Sacrifice a land: Search your library for a land card, put it onto the battlefield tapped, then shuffle.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "135b00aa4943e65dffa3bb4ed8eabb9ae0570b7ddc23efe5cbe2b762c5bd3936",
+      "card": {
+        "oracleId": "7cd7102d-6413-4f46-9434-9130aefa2f88",
+        "scryfallId": "30fe653b-956a-4e0e-981b-37e1a6b08c2c",
+        "name": "Etched Champion",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Soldier",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Soldier"
+        ],
+        "oracleText": "Metalcraft — This creature has protection from each color as long as you control three or more artifacts.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Metalcraft"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c1261f7960b203b8223bc15e5811707457b8938d97b71724de779af65ebfbd19",
+      "card": {
+        "oracleId": "0259a9ed-0558-4183-b737-871ed5573c32",
+        "scryfallId": "fa434b41-e5f7-4989-865a-95db67b05cb1",
+        "name": "Gran-Gran",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Peasant Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Peasant",
+          "Ally"
+        ],
+        "oracleText": "Whenever Gran-Gran becomes tapped, draw a card, then discard a card.\nNoncreature spells you cast cost {1} less to cast as long as there are three or more Lesson cards in your graveyard.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf595e118b07a7e8487d3f9e09882e5bda0e05444059b758ac1f3afe955d5c7a",
+      "card": {
+        "oracleId": "f4b1bbd1-f1b2-4c7d-bafd-9d2857f92a89",
+        "scryfallId": "6a55cfed-e76c-4ade-ac78-a546e05fe8da",
+        "name": "Ice-Fang Coatl",
+        "manaCost": "{G}{U}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Snow Creature — Snake",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake"
+        ],
+        "oracleText": "Flash\nFlying\nWhen this creature enters, draw a card.\nThis creature has deathtouch as long as you control at least three other snow permanents.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5ff24e0743aad955e90138b76e4dc9df571180c00585abbd12842a9903364876",
+      "card": {
+        "oracleId": "0f9269eb-6a6c-4b32-8b3d-73724c12ca6b",
+        "scryfallId": "23f4b149-fad5-4ba2-a484-dd29d97d120d",
+        "name": "Indomitable Archangel",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nMetalcraft — Artifacts you control have shroud as long as you control three or more artifacts. (An artifact with shroud can't be the target of spells or abilities.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Metalcraft"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ac65ae6ed42b7094bd459b36b18f07ca5924282a46f350e19b62cbdb69fed3d8",
+      "card": {
+        "oracleId": "ab56df8f-0ba3-4d66-bde2-4c9b4acf07e5",
+        "scryfallId": "640a1803-552e-4eb4-b48c-04b359acb14a",
+        "name": "Jace's Phantasm",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Illusion",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Illusion"
+        ],
+        "oracleText": "Flying\nThis creature gets +4/+4 as long as an opponent has ten or more cards in their graveyard.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "743a9f8cfa2722eec5f49b99344aef386c49259ece8d6a5796e895594ef64dd5",
+      "card": {
+        "oracleId": "7c4dbaa8-e24f-4126-81fe-3f218f520d8c",
+        "scryfallId": "576d86b5-2541-4ebc-8992-73248af7c805",
+        "name": "Jor Kadeen, the Prevailer",
+        "manaCost": "{3}{R}{W}",
+        "cmc": 5,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "First strike\nMetalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Metalcraft",
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "314f6dda784465404089408e2cd7fa9e992c5a8f566f49fea802a5e9f6c5583c",
+      "card": {
+        "oracleId": "10c48d19-d91f-4674-b186-477acaf08e5a",
+        "scryfallId": "ec5e2680-8b42-4571-ab45-4936aec51901",
+        "name": "Kellan, the Fae-Blooded // Birthright Boon",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Faerie",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Faerie"
+        ],
+        "oracleText": "Double strike\nOther creatures you control get +1/+0 for each Aura and Equipment attached to Kellan.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double strike"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Birthright Boon",
+          "typeLine": "Sorcery — Adventure",
+          "oracleText": "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
+          "manaCost": "{1}{W}",
+          "colors": [
+            "W"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "c4d7c05d656fec9a0e6bd0a4cee41ca6eb6ca0f2f63951bb39e4b83ec93bd2d1",
+      "card": {
+        "oracleId": "d0fa43f6-d8f6-4674-b538-6d546b7dcf40",
+        "scryfallId": "60621c37-62e1-4261-ae76-3946b4a0cfa3",
+        "name": "Moon-Vigil Adherents",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "Trample\nThis creature gets +1/+1 for each creature you control and each creature card in your graveyard.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7cc1deb07738cc0640d3a0b819a7c3c38110ffacd4bd4dd10faa0c1a3e715716",
+      "card": {
+        "oracleId": "a871b03e-0218-4c15-8ad8-c8284b5be45f",
+        "scryfallId": "75af1cc6-cb40-48c8-818b-91e64bdbe691",
+        "name": "Opaline Sliver",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "All Slivers have \"Whenever this permanent becomes the target of a spell an opponent controls, you may draw a card.\"",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab4cb801d158e51da19e5ca79982b2b5c78aed0b31edbc92bde2778272a62f64",
+      "card": {
+        "oracleId": "406247ee-2b86-4068-b5fa-65cdc83a82f4",
+        "scryfallId": "aed0cafa-d701-4e1f-9773-abcf817c244c",
+        "name": "Shardmage's Rescue",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nEnchant creature you control\nAs long as this Aura entered this turn, enchanted creature has hexproof.\nEnchanted creature gets +1/+1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "efbd7e70b03406fd43723660db8d1376a75e209fa968f132298fc5f4aba6f7dd",
+      "card": {
+        "oracleId": "7e497f6b-69e1-4fab-bb04-f687c99a8310",
+        "scryfallId": "fcfe4e62-c153-47b8-8e09-cedaf91f53d8",
+        "name": "Skyknight Squire",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Scout"
+        ],
+        "oracleText": "Whenever another creature you control enters, put a +1/+1 counter on this creature.\nAs long as this creature has three or more +1/+1 counters on it, it has flying and is a Knight in addition to its other types.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "28dad52481cafb028f5c0bf69909cbdccaf305dd02c3e62d8cd11d0a9fec7f7a",
+      "card": {
+        "oracleId": "071e15b5-6d21-4695-9ad0-69f40eb8f4ef",
+        "scryfallId": "57a96041-1b20-464e-9119-93c19675ac46",
+        "name": "Sporoloth Ancient",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Fungus",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Fungus"
+        ],
+        "oracleText": "At the beginning of your upkeep, put a spore counter on this creature.\nCreatures you control have \"Remove two spore counters from this creature: Create a 1/1 green Saproling creature token.\"",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "31b442ab8e449a01e2f79a9f6beaee28139d30d8a9193e93f183fd65cb86d532",
+      "card": {
+        "oracleId": "af32757c-9d3c-4f6c-a6fa-d5729a440382",
+        "scryfallId": "37454c1c-4098-4ac2-884e-3f65f1384bdb",
+        "name": "Spreading Seas",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land is an Island.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8948cb4afc2ea853584aec306193e3cb7290964399752221d32c9c774ad97cd",
+      "card": {
+        "oracleId": "1a8c996d-ca93-4c17-ace5-66ecd6b99317",
+        "scryfallId": "a7143aa7-b16d-4e63-910c-6ceec55483f3",
+        "name": "Strength of the Harvest // Haven of the Harvest",
+        "manaCost": "{2}{G/W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 for each creature and/or enchantment you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Haven of the Harvest",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {G} or {W}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "7b0d3b5d0bb78dc91ccc053001c6ef488c4e1b8088459a7a1fbdf56c8a244805",
+      "card": {
+        "oracleId": "d60e14b4-f750-40cc-85b5-17c87ae8a584",
+        "scryfallId": "0bbfb7ae-9a32-428d-903c-99d0d8669b8d",
+        "name": "Sword Coast Serpent // Capsizing Wave",
+        "manaCost": "{5}{U}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Serpent Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Serpent",
+          "Dragon"
+        ],
+        "oracleText": "This creature can't be blocked as long as you've cast a noncreature spell this turn.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Capsizing Wave",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Return target creature to its owner's hand. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{1}{U}",
+          "colors": [
+            "U"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "6e1f789bd1dd41454c5d3cacc8b50960fd0dbfec25238630b5e886f038ac2498",
+      "card": {
+        "oracleId": "536c36d9-5ef4-441c-a6c8-5806644d805c",
+        "scryfallId": "69026075-adfa-48b0-b30e-04b0a76904c3",
+        "name": "Tempered Sliver",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "Sliver creatures you control have \"Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\"",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c6526dbf602a199a7b52f94ae906eb8183875977761cd162937ad8ed9c6ab9a",
+      "card": {
+        "oracleId": "fff728a1-56f5-4e97-91e2-19aba5772909",
+        "scryfallId": "8491585c-81d0-48be-8ed0-832e42fad9c6",
+        "name": "The Lion-Turtle",
+        "manaCost": "{1}{G}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elder Cat Turtle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elder",
+          "Cat",
+          "Turtle"
+        ],
+        "oracleText": "Reach, vigilance\nWhen The Lion-Turtle enters, you gain 3 life.\nThe Lion-Turtle can't attack or block unless there are three or more Lesson cards in your graveyard.\n{T}: Add one mana of any color.",
+        "power": "3",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "16bae101d2edef810a41250d670f3c5b3c2ba2e2a024becac704cfd6ee4da98a",
+      "card": {
+        "oracleId": "3952c288-5633-4e40-abe6-18940d079644",
+        "scryfallId": "17bfb8c5-9105-41e4-a58f-9c9eee32b18a",
+        "name": "Thran Power Suit",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "af7b571e6ef53485ce91938d955389c4682665a324c9f626ed3a0695bb487fd8",
+      "card": {
+        "oracleId": "fb3a0910-a582-41ef-b5b9-3cda1f1cd5ce",
+        "scryfallId": "e55f1c63-58f6-4e2b-aaeb-f2d5faca47a2",
+        "name": "Walltop Sentries",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Soldier Ally",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier",
+          "Ally"
+        ],
+        "oracleText": "Reach, deathtouch\nWhen this creature dies, if there's a Lesson card in your graveyard, you gain 2 life.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "da145238bbeea432e62e31c2c69797a989c5c42eb5b263189b0155e03ae70384",
+      "card": {
+        "oracleId": "9df37d14-89fa-4a28-98ee-426062b5740d",
+        "scryfallId": "1fdaf6b6-aca7-49e5-a4da-bf8c08b4a055",
+        "name": "Winter's Rest",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Snow Enchantment — Aura",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nAs long as you control another snow permanent, enchanted creature doesn't untap during its controller's untap step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

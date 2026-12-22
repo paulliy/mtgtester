@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Elvish Reclaimer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elvish-reclaimer-third-land-makes-it-bigger",
+      "title": "Elvish Reclaimer: the third land card in the graveyard",
+      "clauses": [1, 2],
+      "instructions": [
+        "With two land cards in P1's graveyard, activate Elvish Reclaimer by sacrificing the Forest.",
+        "Search for the Swamp."
+      ],
+      "expectedOutcome": "The Forest is the third land card, so Elvish Reclaimer is 3/4. The Swamp enters tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Elvish Reclaimer", "Island", "Island", "Forest"],
+          "graveyard": ["Plains", "Mountain"],
+          "libraryTop": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Elvish Reclaimer: .*/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Forest"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Elvish Reclaimer",
+            "power": 3,
+            "toughness": 4
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "elvish-reclaimer-two-lands-is-not-enough",
+      "title": "Elvish Reclaimer: two land cards do nothing",
+      "clauses": [1],
+      "instructions": [
+        "Look at Elvish Reclaimer with two land cards and a creature card in P1's graveyard."
+      ],
+      "expectedOutcome": "Elvish Reclaimer is 1/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Elvish Reclaimer"],
+          "graveyard": ["Plains", "Mountain", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Elvish Reclaimer",
+            "power": 1,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

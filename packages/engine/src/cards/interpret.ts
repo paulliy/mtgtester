@@ -1903,6 +1903,18 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       ];
     }
   }
+  // "Enchanted land is an Island" (Spreading Seas): it loses its other land types and the
+  // abilities its rules text gives it, and has the new type's mana ability (CR 305.7).
+  {
+    const m = lower.match(/^enchanted land is an? (plains|island|swamp|mountain|forest)$/);
+    if (m !== null)
+      return [
+        {
+          affects: { kind: 'attachedToSource' },
+          op: { layer: 4, setLandSubtype: titleCase(m[1] as string), loseAbilities: true },
+        },
+      ];
+  }
   if (lower === 'nonbasic lands are mountains') {
     return [
       {
@@ -1979,7 +1991,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const count: Value | null =
         (m[1] as string) === '~' && (m[4] as string) === 'aura attached to it'
           ? { kind: 'aurasAttachedToSource' }
-          : parseDynamicCountValue('the number of ' + (m[4] as string), card);
+          : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
+            ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
+            : parseDynamicCountValue('the number of ' + (m[4] as string), card);
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>
@@ -2233,7 +2247,7 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         // "for each <noun>" counts like the general arm above; a non-X amount multiplies it.
         // "for each Equipment attached to it" (Golem-Skin Gauntlets): "it" is the creature this
         // source is attached to, so the count is that creature's attachments, any controller.
-        const attachedTo = countClause.match(/^(aura|equipment) attached to it$/);
+        const attachedTo = countClause.match(/^(aura|equipment|aura and equipment) attached to it$/);
         const countVal: Value | null =
           m[4] !== 'for each'
             ? null
@@ -2241,6 +2255,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
               ? {
                   kind: 'aurasAttachedToSource',
                   ...(attachedTo[1] === 'equipment' ? { subtype: 'Equipment' as const } : {}),
+                  ...(attachedTo[1] === 'aura and equipment'
+                    ? { subtype: 'AuraOrEquipment' as const }
+                    : {}),
                   host: 'attachedTo' as const,
                 }
               : parseDynamicCountValue('the number of ' + countClause, card);

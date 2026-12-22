@@ -48,7 +48,7 @@ import {
   tapReadCount,
 } from '../cards/selector';
 import { CREATURE_TYPES } from '../cards/creature-types';
-import { evaluateValue, isDynamicValue } from '../cards/value';
+import { evaluateValue, isCountedAttachment, isDynamicValue } from '../cards/value';
 import type { LayerValueScope } from '../cards/value';
 import type { ManaUnit } from '../mana/cost';
 import { manaValueOf, parseManaCost, type ParsedManaCost } from '../mana/cost';
@@ -933,10 +933,9 @@ function scopeOf(
           const self = work.get(source.cardId)?.perm;
           const hostId = value.host === 'attachedTo' ? self?.attachedTo : self?.id;
           if (hostId === undefined || hostId === null) return 0;
-          const subtype = value.subtype ?? 'Aura';
           let count = 0;
           for (const entry of work.values()) {
-            if (entry.perm.attachedTo === hostId && entry.chars.subtypes.includes(subtype))
+            if (entry.perm.attachedTo === hostId && isCountedAttachment(value, entry.chars.subtypes))
               count += 1;
           }
           return count;

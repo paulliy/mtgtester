@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragon's Rage Channeler",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dragons-rage-channeler-surveil-reaches-delirium",
+      "title": "Dragon's Rage Channeler: surveil turns delirium on",
+      "clauses": [1, 2],
+      "instructions": [
+        "With an artifact and a creature card in P1's graveyard, cast Scenario Pact, a sorcery.",
+        "Put the Island on top of the library into the graveyard with surveil.",
+        "Attack P2, which delirium now requires."
+      ],
+      "expectedOutcome": "An artifact, a creature, a land and a sorcery are in P1's graveyard, so Dragon's Rage Channeler is a 3/3 with flying and P2 takes 3.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dragon's Rage Channeler", "Mountain"],
+          "hand": ["Scenario Pact"],
+          "graveyard": ["Scenario Relic", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put Island into your graveyard"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dragon's Rage Channeler",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Dragon's Rage Channeler",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "dragons-rage-channeler-three-types-is-not-enough",
+      "title": "Dragon's Rage Channeler: three card types do nothing",
+      "clauses": [1, 2],
+      "instructions": [
+        "With an artifact and a creature card in P1's graveyard, cast Scenario Pact and keep the Island on top.",
+        "Don't attack."
+      ],
+      "expectedOutcome": "Only three card types are in P1's graveyard, so it is a 1/1 without flying and may stay home.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dragon's Rage Channeler", "Mountain"],
+          "hand": ["Scenario Pact"],
+          "graveyard": ["Scenario Relic", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep Island on top"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dragon's Rage Channeler",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Dragon's Rage Channeler",
+            "player": "P1",
+            "lacks": ["flying"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 
 import type { OracleCard } from '@mtg/shared';
 import type { Condition } from '../condition';
+import { countPermanents } from '../condition';
 import type { ContinuousOp, StaticEffect } from '../continuous-types';
 import type { RuleStatic } from '../rule-statics';
 import type { Selector } from '../selector';
@@ -124,6 +125,14 @@ function parsePredicate(
     .replace(/^have /, 'has ')
     .replace(/^are /, 'is ')
     .replace(/^attack /, 'attacks ');
+  // "+1/+1 for each creature you control and each creature card in your graveyard" (Moon-Vigil
+  // Adherents): each count is a bonus of its own.
+  const counts = text.match(/^(gets \S+ for each )(.+) and (?:for )?each (.+)$/);
+  if (counts !== null) {
+    const first = parsePredicate(`${counts[1]}${counts[2]}`, attached, readers);
+    const second = parsePredicate(`${counts[1]}${counts[3]}`, attached, readers);
+    return first === null || second === null ? null : [...first, ...second];
+  }
   // A quoted ability is read below, where it keeps its printed casing.
   const effects = text.includes('"') ? null : readers.statics(`enchanted creature ${text}`);
   if (effects !== null) {
@@ -178,7 +187,15 @@ const both = (a: Condition, b: Condition | undefined): Condition =>
 
 /** "At least three other snow permanents": relative to the source here, unlike in a trigger. */
 function parseStaticCondition(text: string, card: OracleCard): Condition | null {
-  return parseConditionClause(text.replace(/\bat least (\w+) other\b/, '$1 or more other'), card);
+  const known = parseConditionClause(
+    text.replace(/\bat least (\w+) other\b/, '$1 or more other'),
+    card,
+  );
+  if (known !== null) return known;
+  // "You control another snow permanent" (Winter's Rest).
+  const another = text.match(/^you control another (.+)$/);
+  const selector = another === null ? null : parseSubject(`other ${another[1] as string}s`, card);
+  return selector === null ? null : countPermanents(selector, 'you', '>=', 1);
 }
 
 export function parseStaticSentence(

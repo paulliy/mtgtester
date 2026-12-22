@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Spreading Seas",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land — Forest",
+      "oracleText": "{T}: Add {G}{G}."
+    },
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spreading-seas-makes-an-island",
+      "title": "Spreading Seas: the land is only an Island",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Spreading Seas on P1's Scenario Grove, which taps for {G}{G}.",
+        "Cast Scenario Pact with it."
+      ],
+      "expectedOutcome": "Scenario Grove taps for one {U}, which pays for Scenario Pact. P1 drew a card.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Grove", "Island", "Island"],
+          "hand": ["Spreading Seas", "Scenario Pact"],
+          "libraryTop": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spreading Seas/",
+          "targets": ["Scenario Grove"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Mountain"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Grove",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
