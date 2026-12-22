@@ -623,8 +623,9 @@ describe('discounts and granted spell keywords', () => {
     const tied = [...four, 'Bear'];
     expect(block(tied, [['Scenario Bear', 'P1:Scenario Drake']], 37)).toEqual([]);
     expect(block(tied, [['Scenario Brute', 'Scenario Brute']], 36)).toEqual([]);
-    // Half of each obeys only three: it is refused, asked again, then repaired.
+    // Half of each obeys only three: it is refused, asked again, then repaired. Both best
+    // declarations keep one of its blocks, and the repair takes the one with both on the Brute.
     const half = ['Scenario Bear', 'Scenario Brute'];
-    expect(block(tied, [half, half], 37)).toEqual([]);
+    expect(block(tied, [half, half], 36)).toEqual([]);
   });
 });
