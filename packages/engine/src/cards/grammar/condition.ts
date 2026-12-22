@@ -385,6 +385,8 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
         stat: stat === 'mana value' ? 'manaValue' : (stat as 'power' | 'toughness'),
       };
   }
+  if (clause === 'you put a counter on a creature this turn')
+    return { kind: 'putCounterOnCreatureThisTurn' };
   if (clause === 'a creature died this turn') return atLeast({ kind: 'creaturesDiedThisTurn' }, 1);
   // "At the beginning of each end step, if you created a token this turn, draw a card."
   if (clause === 'you created a token this turn' || clause === "you've created a token this turn")

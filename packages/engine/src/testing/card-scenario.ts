@@ -76,6 +76,7 @@ export interface ScenarioStep {
 export type ScenarioExpectation =
   | { life: { player: Seat; equals: number } }
   | { energy: { player: Seat; equals: number } }
+  | { poison: { player: Seat; equals: number } }
   | {
       zone: {
         player: Seat;
@@ -239,6 +240,7 @@ const expectation = (value: unknown, path: string): void => {
     {
       life: shaped({ player: seat, equals: int }, ['player', 'equals']),
       energy: shaped({ player: seat, equals: int }, ['player', 'equals']),
+      poison: shaped({ player: seat, equals: int }, ['player', 'equals']),
       zone: shaped(
         {
           player: seat,

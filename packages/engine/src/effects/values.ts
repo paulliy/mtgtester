@@ -97,6 +97,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return value.n;
     case 'plus':
       return evaluateValueIn(ctx, value.of, scope) + value.n;
+    case 'minus':
+      return Math.max(0, evaluateValueIn(ctx, value.of, scope) - value.n);
     case 'negate':
       return -evaluateValueIn(ctx, value.of, scope);
     case 'times':
@@ -147,6 +149,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         if (player.hasLost) continue;
         if (value.owner === 'you' && player.id !== scope.controllerId) continue;
         if (value.owner === 'opponents' && player.id === scope.controllerId) continue;
+        if (value.owner === 'eventPlayer' && player.id !== scope.eventPlayerId) continue;
         for (const card of player[value.zone]) {
           if (selectMatches(cardZoneCandidate(ctx, card, player.id), value.selector, source)) {
             count++;

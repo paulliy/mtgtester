@@ -216,6 +216,8 @@ interface Draft {
   attackingTokens?: boolean;
   /** Token copies of the watched permanent ("a copy of that creature"); the watch start places them. */
   copiesOfWatched?: number;
+  /** Whom "that player" names: P1, who plays or casts the support card that fires the trigger. */
+  eventPlayer?: Seat;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -399,7 +401,11 @@ function addEffect(
   switch (effect.op) {
     case 'draw':
     case 'mill': {
-      if (effect.op === 'draw' && (e['player'] ?? 'controller') !== 'controller')
+      if (
+        effect.op === 'draw' &&
+        (e['player'] ?? 'controller') !== 'controller' &&
+        !(e['player'] === 'eventPlayer' && draft.eventPlayer === 'P1')
+      )
         return 'draw for another player';
       const n = amountOf(e['count'] as Value);
       if (n === null || n === 0) return `${effect.op} a non-constant count`;
@@ -524,6 +530,16 @@ function addEffect(
     }
     case 'drawTarget':
     case 'loseLifeTarget': {
+      // "That player" of the trigger's event: the draft has P1 cause it.
+      if (e['target'] === 'eventPlayer' && draft.eventPlayer === 'P1')
+        return addEffect(
+          draft,
+          (effect.op === 'drawTarget'
+            ? { op: 'draw', count: e['count'] }
+            : { op: 'loseLife', amount: e['amount'] }) as Effect,
+          ability,
+          sourceName,
+        );
       const target = targetSlot(e['target']);
       if (target === null || target.spec.kind !== 'player')
         return `${effect.op} without a player slot`;
@@ -553,8 +569,46 @@ function addEffect(
       );
       return null;
     }
+    case 'incubate': {
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'incubating a non-constant count';
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'battlefield', has: ['Incubator'] } },
+        { counters: { card: 'Incubator', counter: '+1/+1', equals: n, player: 'P1' } },
+      );
+      draft.outcome.push(`P1 creates an Incubator token with ${n} +1/+1 counter(s)`);
+      return null;
+    }
+    case 'explore': {
+      // The source explores and reveals a nonland page (CR 701.44a): a +1/+1 counter on it, and
+      // the page goes to the graveyard by choice.
+      if (e['target'] !== 'source' || e['times'] !== undefined) return 'exploring another way';
+      if (draft.libraryUsed || draft.pagesTaken > 0) return 'two library effects in one ability';
+      const pages = takePages(draft, 1);
+      draft.lastLibrary = 'graveyard';
+      draft.choices.push(
+        'Put into your graveyard',
+        'Put into graveyard',
+        `Put ${pages[0]!} into your graveyard`,
+      );
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'graveyard', has: pages } },
+        { counters: { card: sourceName, counter: '+1/+1', equals: 1, player: 'P1' } },
+      );
+      draft.outcome.push(
+        `${sourceName} explores, gets a +1/+1 counter, and ${pages[0]!} goes to the graveyard`,
+      );
+      return null;
+    }
     case 'dealDamage': {
       if (e['source'] !== undefined) return 'damage from another source';
+      if (e['target'] === 'eventPlayer' && draft.eventPlayer !== undefined) {
+        const dealt = amountOf(e['amount'] as Value);
+        if (dealt === null || dealt === 0) return 'damage of a non-constant amount';
+        draft.lifeDelta[draft.eventPlayer] -= dealt;
+        draft.outcome.push(`${sourceName} deals ${dealt} damage to ${draft.eventPlayer}`);
+        return null;
+      }
       const target = targetSlot(e['target']);
       if (target === null) return 'damage to a non-target';
       const n = amountOf(e['amount'] as Value);
@@ -1696,6 +1750,14 @@ function draftPart(
     const power = part.phase.bearer === true ? Number(BEARER.power) : Number(card.power);
     if (Number.isInteger(power) && power > 0) draft.damageDealt = power;
   }
+  const head = part.ability.trigger as Record<string, unknown> | undefined;
+  if (
+    part.start === 'watch' &&
+    (head?.['when'] === 'castsSpell' ||
+      head?.['when'] === 'playsLand' ||
+      head?.['subjectControllerIsEventPlayer'] === true)
+  )
+    draft.eventPlayer = 'P1';
   for (const effect of part.ability.effects) {
     const reason = addEffect(draft, effect, part.ability, card.name);
     if (reason !== null) return { gap: reason };
@@ -2700,14 +2762,18 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       return;
     }
     const caster = (trigger as { caster?: string } | undefined)?.caster;
+    const lander = (trigger as { player?: string } | undefined)?.player;
     const watches =
       (trigger?.when === 'enters' && trigger.subject?.kind === 'permanent') ||
-      (trigger?.when === 'castsSpell' && (caster === 'you' || caster === 'each'));
+      (trigger?.when === 'castsSpell' && (caster === 'you' || caster === 'each')) ||
+      (trigger?.when === 'playsLand' && (lander === 'you' || lander === 'each'));
     if (watches) {
       const candidates = triggerLines.filter((line) =>
         trigger.when === 'enters'
           ? /\benters\b/i.test(lines[line - 1]!)
-          : /\bcasts?\b/i.test(lines[line - 1]!),
+          : trigger.when === 'playsLand'
+            ? /\bplays?\b/i.test(lines[line - 1]!)
+            : /\bcasts?\b/i.test(lines[line - 1]!),
       );
       parts.push({
         part,

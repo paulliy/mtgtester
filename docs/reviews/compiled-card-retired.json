@@ -625,6 +625,13 @@
       "reason": "interpreter reads the reveal-top-five dig with rest into graveyard"
     },
     {
+      "name": "Conclave Mentor",
+      "oracleId": "a2fe5937-212c-4e71-8d6e-f408b38100aa",
+      "patchSha256": "ed9f7ab06289ce899f3fd51a517d7aeeccb99a28542fbcedd055ed7df9446757",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
+    },
+    {
       "name": "Constricting Sliver",
       "oracleId": "fd26f893-6f45-44df-aa4e-c919fc118aff",
       "patchSha256": "117d55fb4f624057bcaa78698c10ce3d19ad3fa2e38ba8f3d6c1e800409d5cd9",
@@ -735,6 +742,13 @@
       "patchSha256": "856f71ca642dca4e9929fc073dc35849b214c597ba9ba48d8757808944d94fd0",
       "batch": "chunk-015",
       "reason": "Sweep 2026-11-19 (#95): its two damage amounts are dealt in two events, not simultaneously (same as Self-Destruct)."
+    },
+    {
+      "name": "Dancing from Dark to Dawn",
+      "oracleId": "5ba482e9-fbb0-4d9f-a3a9-414892bcdfed",
+      "patchSha256": "35ba750f89a0d4c2a45916b6e6cd1b3d2c6a16c82885ca87700f0c03e90eccd8",
+      "batch": "chunk-007",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
     },
     {
       "name": "Daring Saboteur",
@@ -898,6 +912,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Dross Scorpion",
+      "oracleId": "132786bb-157c-4e2c-8f82-13df6a667448",
+      "patchSha256": "2141ff788320e21b635d702c0671c9e232e833a756cf231f04d19539781ab3d1",
+      "batch": "chunk-013",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
+    },
+    {
       "name": "Drover of the Mighty",
       "oracleId": "6deba6e8-077b-4602-86af-64db766fbbd9",
       "patchSha256": "815a93d9e9ee31bcdad8935aea717df741f3ee135591d28a6986f5e6337f85c7",
@@ -1029,6 +1050,13 @@
       "patchSha256": "c9efdaa73e678abf154dddd73372e35e94d25eeba2a978170f901a376d53e48e",
       "batch": "chunk-002",
       "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
+      "name": "Faerie Bladecrafter",
+      "oracleId": "164b064e-de50-468a-b874-b054897a5be9",
+      "patchSha256": "03b332210c0ef75416d74fdcd27cc0d90b0a34328e9a4a315d9708359bbc3cb6",
+      "batch": "chunk-007",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
     },
     {
       "name": "Faerie Conclave",
@@ -1337,6 +1365,13 @@
       "patchSha256": "cf213541505601c085e931caf4c18d1dead89296fcc40f0a09a386c9aa460a57",
       "batch": "chunk-003",
       "reason": "The interpreter now reads singular color/supertype permanent subjects (batch 33)."
+    },
+    {
+      "name": "Goldvein Hydra",
+      "oracleId": "2b62543f-a475-457a-a96b-b5d070383d3c",
+      "patchSha256": "1baa6dee85d936c5f3c2235cd4257d43b86ab58270c7eea38a5ecbf424b4d0d8",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
     },
     {
       "name": "Good-Fortune Unicorn",
@@ -1701,6 +1736,20 @@
       "patchSha256": "a0e10c0f48c9f5921a894155cf11a1cf8d22bde44bf428effba48db9557ffacc",
       "batch": "chunk-002",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Juri, Master of the Revue",
+      "oracleId": "3364bad6-6d0a-4141-b410-86e3d9e1916e",
+      "patchSha256": "2661d831550d2c85d378f894eae3cf94b0b935c9bdaa088eaf6e422d738dc4db",
+      "batch": "chunk-002",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
+    },
+    {
+      "name": "Kaervek the Merciless",
+      "oracleId": "c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec",
+      "patchSha256": "ee71b5ffac7614030255a94980d3e2be2aec30ddb33f94a9b42025343aeb7d11",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
     },
     {
       "name": "Kamahl, Fist of Krosa",
@@ -2508,6 +2557,13 @@
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
     },
     {
+      "name": "Research Thief",
+      "oracleId": "ba5055ce-6809-47a4-bee6-fb97a5b60f8a",
+      "patchSha256": "3d3f45578bae34e2adb5f5e925b36e7b585835378b91dfd76ddba5cc5ae52613",
+      "batch": "chunk-005",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
+    },
+    {
       "name": "Restless Bivouac",
       "oracleId": "b3c7b46f-c9ab-40ca-b50b-a4e0d0bd9be8",
       "patchSha256": "b248172b3e88a0f7fd2d1f12acbb27439d59eb47332d81af2f8101884f383864",
@@ -2723,6 +2779,13 @@
       "patchSha256": "490bb678f01d6eb65ee4e679b318b02b015c39f2ace7eaa8ed31179e8bb63c4c",
       "batch": "chunk-007",
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
+    },
+    {
+      "name": "Sharding Sphinx",
+      "oracleId": "9ebc0144-fc45-4de7-b3d8-ef8cf2e211ae",
+      "patchSha256": "e479f466197bc757f6c44146a8600c63e6ce7802daa51d271ddb565d570746b8",
+      "batch": "chunk-004",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
     },
     {
       "name": "Shelter",
@@ -3122,6 +3185,13 @@
       "patchSha256": "f2634cfe08e06ede7b3129b97e28f61342f144de8d3e97bad5e7a5bb4fb7b525",
       "batch": "chunk-001",
       "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
+      "name": "The Frightful Four",
+      "oracleId": "6d3469dd-d39e-463b-9b41-2f6215a41feb",
+      "patchSha256": "d667037ac224fe2027074d34c7e03f0fa44d12cea7386b561fe05906260049d5",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads this line itself (coverage batch 52)."
     },
     {
       "name": "The Odd Acorn Gang",

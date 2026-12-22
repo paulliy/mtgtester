@@ -32,6 +32,7 @@ export function triggerEventFamily(
     case 'dealsDamage':
     case 'dealsCombatDamage':
     case 'becomesTapped':
+    case 'becomesUntapped':
     case 'becomesCrewed':
     case 'turnedFaceUp':
     case 'fights':
@@ -69,6 +70,7 @@ export function triggerEventFamily(
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
     case 'commitsCrime':
+    case 'playsLand':
     case 'fullyUnlocksRoom':
       return 'player';
     case 'attackDeclared':
@@ -118,6 +120,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
     case 'commitsCrime':
+    case 'playsLand':
     case 'fullyUnlocksRoom':
     case 'attackDeclared':
     case 'upkeep':
@@ -135,6 +138,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'blocks':
     case 'becomesBlocked':
     case 'becomesTapped':
+    case 'becomesUntapped':
     case 'becomesCrewed':
     case 'turnedFaceUp':
     case 'fights':
@@ -492,7 +496,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       head['when'] === 'drawsCard' ||
       head['when'] === 'gainsLife' ||
       head['when'] === 'losesLife' ||
-      head['when'] === 'playerDealtDamage'
+      head['when'] === 'playerDealtDamage' ||
+      head['when'] === 'playsLand'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
             head['when'] === 'scries' ||
@@ -507,6 +512,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                 'each',
                 'enchanted',
                 // "At the beginning of each opponent's upkeep / end step / combat".
+                ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
                 ...(head['when'] === 'upkeep' ||
                 head['when'] === 'endStep' ||
                 head['when'] === 'beginningOfCombat'

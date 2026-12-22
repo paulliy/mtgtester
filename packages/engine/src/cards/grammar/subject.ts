@@ -572,6 +572,10 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     const pairSecond = typePair === null ? undefined : CARD_TYPE_SINGULARS[typePair[2] as string];
     if (bareType !== undefined) {
       parts.push(ofType(bareType));
+    } else if (noun === 'artifact creature' || noun === 'enchantment creature') {
+      // Both card types at once: "one or more nontoken artifact creatures" (Virulent Silencer).
+      parts.push(ofType(noun === 'artifact creature' ? 'Artifact' : 'Enchantment'));
+      parts.push(ofType('Creature'));
     } else if (pairFirst !== undefined && pairSecond !== undefined) {
       parts.push(anyOf(ofType(pairFirst), ofType(pairSecond)));
     } else if (noun !== 'permanent') {

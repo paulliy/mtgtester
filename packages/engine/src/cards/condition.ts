@@ -157,6 +157,8 @@ export type Condition =
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
   | { kind: 'createdTokenThisTurn' }
+  /** "If you put a counter on a creature this turn" (Lasting Tarfire): any counter, any creature. */
+  | { kind: 'putCounterOnCreatureThisTurn' }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   | { kind: 'hadToAttackThisCombat' }
@@ -405,6 +407,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'castDuringYourMainPhase':
     case 'hasCounters':
     case 'enteredThisTurn':
+    case 'putCounterOnCreatureThisTurn':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
     case 'hadToAttackThisCombat':
@@ -850,6 +853,8 @@ export function evaluateCondition(
       const controller = ctx.state.players.find((p) => p.id === source.controllerId);
       return defender !== undefined && controller !== undefined && defender.life > controller.life;
     }
+    case 'putCounterOnCreatureThisTurn':
+      return ctx.state.putCounterOnCreatureThisTurn?.includes(source.controllerId) === true;
     case 'createdTokenThisTurn':
       return ctx.state.createdTokenThisTurn?.[source.controllerId] === true;
     case 'exiledWithSourceAtLeast': {

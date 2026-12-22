@@ -211,6 +211,8 @@ export type Value =
   | { kind: 'cardTypesInOpponentsGraveyards' }
   /** `of` plus a constant, e.g. Tarmogoyf's toughness = types + 1. */
   | { kind: 'plus'; of: Value; n: number }
+  /** "… minus N" (Ivory Tower), never below zero (CR 107.1b). */
+  | { kind: 'minus'; of: Value; n: number }
   | { kind: 'negate'; of: Value }
   /** `of` multiplied — Thrakkus's "double the power of each Dragon". */
   | { kind: 'times'; of: Value; n: number }
@@ -249,7 +251,8 @@ export type Value =
       kind: 'countCardsInZone';
       zone: 'graveyard' | 'hand' | 'library';
       selector: Selector;
-      owner: 'you' | 'opponents' | 'all';
+      /** `eventPlayer`: "that player … the number of cards in their hand" (Viseling). */
+      owner: 'you' | 'opponents' | 'all' | 'eventPlayer';
     }
   /** Number of distinct colors among permanents controlled by the resolving player. */
   | { kind: 'colorsAmongPermanents' }
@@ -409,6 +412,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'const':
       return false;
     case 'plus':
+    case 'minus':
     case 'negate':
     case 'times':
       return isDynamicValue(value.of);
@@ -492,6 +496,7 @@ export function isDynamicValue(value: Value): boolean {
 export function layerEvaluable(value: Value): boolean {
   switch (value.kind) {
     case 'plus':
+    case 'minus':
     case 'negate':
     case 'times':
       return layerEvaluable(value.of);
@@ -531,11 +536,13 @@ export function isCountedAttachment(
  * True when a mana ability can use this value as its amount ("Add {G} for each creature you
  * control"). A mana ability has no resolving ability's scope: `resolveDynamicAmount` answers the
  * amount from the board, the source's controller and the source's counters, and nothing else.
+ * `powerOfSource` is the source permanent's own power (Marwyn, the Nurturer).
  * Any other value would throw when the engine lists the player's mana sources.
  */
 export function manaAmountEvaluable(value: Value): boolean {
   switch (value.kind) {
     case 'plus':
+    case 'minus':
     case 'negate':
     case 'times':
       return manaAmountEvaluable(value.of);
@@ -550,7 +557,6 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'devotionTo':
     case 'commanderCastCount':
     case 'commanderIdentityColorCount':
-    // "Add an amount of {G} equal to this creature's power" (Marwyn).
     case 'powerOfSource':
       return true;
     default:
@@ -565,6 +571,7 @@ export function needsScope(value: Value): boolean {
     case 'cardTypesInAllGraveyards':
       return false;
     case 'plus':
+    case 'minus':
     case 'negate':
     case 'times':
       return needsScope(value.of);
@@ -722,7 +729,7 @@ export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents
   countCardsInZone?: (
     zone: 'graveyard' | 'hand' | 'library',
     selector: Selector,
-    owner: 'you' | 'opponents' | 'all',
+    owner: 'you' | 'opponents' | 'all' | 'eventPlayer',
   ) => number;
   countAurasAttachedToSource?: (value: Extract<Value, { kind: 'aurasAttachedToSource' }>) => number;
   /** Dragon Man: noncreature permanents read as the layers have them so far (CR 613.8a). */
@@ -736,6 +743,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       return value.n;
     case 'plus':
       return evaluateValue(ctx, value.of, scope) + value.n;
+    case 'minus':
+      return Math.max(0, evaluateValue(ctx, value.of, scope) - value.n);
     case 'negate':
       return -evaluateValue(ctx, value.of, scope);
     case 'times':

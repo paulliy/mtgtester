@@ -569,6 +569,31 @@ describe('copy effects: play', () => {
     ).toEqual([]);
   });
 
+  it('Mirrorform makes a temporary copy a lasting copy of itself', () => {
+    expect(
+      play('Mirrorform', {
+        seats: {
+          P1: {
+            battlefield: [...lands({ Island: 9 }), 'Mirage Mirror'],
+            hand: ['Mirrorform', 'Scenario Shrine'],
+          },
+          P2: { battlefield: ['Scenario Golem'] },
+        },
+        continue: { throughPrecombatMains: 1 },
+        script: [
+          p1('/^Mirage Mirror: /', ['Scenario Golem']),
+          // A sorcery-speed cast, so the copy has resolved by the time Mirrorform responds.
+          p1('/^Cast Scenario Shrine/'),
+          p1('/^Cast Mirrorform/', ['P1:Scenario Golem']),
+        ],
+        expect: [
+          stats('Scenario Golem', 3, 3, 'P1'),
+          { zone: { player: 'P1', zone: 'battlefield', lacks: ['Mirage Mirror'] } },
+        ],
+      }),
+    ).toEqual([]);
+  });
+
   it('Loki, Lord of Misrule copies the chosen creature without its legendary supertype', () => {
     expect(
       play('Loki, Lord of Misrule', {
