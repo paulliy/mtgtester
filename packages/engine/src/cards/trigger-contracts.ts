@@ -189,6 +189,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'alone',
           'firstAttackThisTurn',
           'attacksPlayer',
+          'toOpponent',
           'counter',
           'chapter',
           'byYou',
@@ -272,6 +273,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.attacksPlayer`,
         message: 'an attacks-a-player restriction requires an attacks event',
+      });
+    if (
+      head['toOpponent'] !== undefined &&
+      (head['toOpponent'] !== true || head['when'] !== 'dealsCombatDamageToPlayer')
+    )
+      issues.push({
+        path: `${path}.toOpponent`,
+        message: 'a damaged-opponent restriction requires a combat-damage-to-a-player event',
       });
     if (
       head['firstAttackThisTurn'] !== undefined &&

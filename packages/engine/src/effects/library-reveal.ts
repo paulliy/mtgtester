@@ -55,7 +55,7 @@ export function* bottomCards(ctx: GameContext, cards: readonly EngineCardObject[
   }
 }
 
-function revealCard(ctx: GameContext, playerId: PlayerId, card: EngineCardObject): void {
+export function revealCard(ctx: GameContext, playerId: PlayerId, card: EngineCardObject): void {
   emit(
     ctx,
     'revealCard',

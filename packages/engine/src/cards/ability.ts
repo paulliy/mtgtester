@@ -657,9 +657,11 @@ export type EffectRef =
   /**
    * "its controller" / "that creature's controller" (Backlash) — the player who controls the
    * permanent in the named target slot as the ability resolves, referenced directly rather than
-   * through a player target slot.
+   * through a player target slot. With `'triggerObject'`, the controller of the event's object
+   * ("Whenever a creature deals combat damage to one of your opponents, its controller may draw a
+   * card."), as last known if it has left (CR 608.2h).
    */
-  | { controllerOf: number };
+  | { controllerOf: number | 'triggerObject' };
 
 /**
  * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
@@ -671,6 +673,16 @@ export type EffectRef =
  * selector is evaluated once, when the spell resolves, and the resulting set is then fixed
  * (CR 611.2c).
  */
+/** Where an effect puts the card it just revealed from the top of a library. */
+export interface RevealedCardMove {
+  to: 'battlefield' | 'hand' | 'graveyard' | 'libraryBottom';
+  tapped?: true;
+  /** "You may put it onto the battlefield": its player chooses. */
+  may?: true;
+  /** Where a declined card goes ("Otherwise, put that card into your hand", Matter Reshaper). */
+  declined?: 'hand';
+}
+
 export type Effect =
   /**
    * "For each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1
@@ -1588,7 +1600,13 @@ export type Effect =
   | { op: 'loseLifeTarget'; target: EffectRef; amount: Value }
   /** "Target player draws two cards." (Sign in Blood) — the target draws, not the controller
    * (contrast `drawTargetAndController`, where both do). */
-  | { op: 'drawTarget'; target: EffectRef; count: Value }
+  | {
+      op: 'drawTarget';
+      target: EffectRef;
+      count: Value;
+      /** "Its controller may draw a card" (Edric): that player chooses as this resolves. */
+      optional?: true;
+    }
   /**
    * "Target player gains 3 life" / "Its controller gains 4 life" (Nature's Claim): a player other
    * than the ability's controller gains life (CR 119.10).
@@ -1832,6 +1850,53 @@ export type Effect =
       spec: TokenSpec;
       count: Value;
       opponentsOnly?: true;
+      /** "Its controller may create …" (Brood Sliver): that player chooses as this resolves. */
+      optional?: true;
+    }
+  /**
+   * "For each creature destroyed this way, its controller creates a 4/4 … token" (Descent of the
+   * Dragons, Curse of the Swine): one token for each permanent an earlier effect of this ability
+   * destroyed or exiled, made by whoever controlled it then (CR 608.2h), all at once.
+   */
+  | {
+      op: 'createTokensForRemoved';
+      /**
+       * `targets`: "Destroy up to one target nonland permanent. Its controller creates …" (Cavalier
+       * of Dawn): one for each chosen target, whether or not it was destroyed.
+       */
+      how: 'destroyed' | 'exiled' | 'targets';
+      /** "For each creature …": only those that were creatures as they left. */
+      creature?: true;
+      spec: TokenSpec;
+      creator: 'you' | 'controller';
+    }
+  /**
+   * "For each token you control, create a token that's a copy of that permanent" (Second Harvest),
+   * "for each creature token on the battlefield, its controller creates …" (Parallel Evolution).
+   * The matching permanents are fixed as this resolves, and every copy enters at once.
+   */
+  | {
+      op: 'createTokenCopiesOfEach';
+      selector: Selector;
+      creator: 'you' | 'controller';
+      exceptNonLegendary?: true;
+      addTypes?: string[];
+      addKeywords?: KeywordAbility[];
+    }
+  /**
+   * "Reveal the top card of your library. If it's a creature card, …. Otherwise, …." (Druidic
+   * Satchel). Every branch the card matches applies in order; `elseBranch` applies when none does.
+   * `put` moves the revealed card itself, and `may` asks first.
+   */
+  | {
+      op: 'revealTopThen';
+      /** "You may reveal the top card of your library." */
+      optional?: true;
+      /** "Look at the top card": no other player sees it (N'Yami-Class Mother Ship). */
+      look?: true;
+      who: 'you' | 'eventPlayer';
+      branches: { filter: Selector; put?: RevealedCardMove; effects: Effect[] }[];
+      elseBranch: { put?: RevealedCardMove; effects: Effect[] };
     }
   | { op: 'createTokenForEachPlayerExceptTarget'; target: EffectRef; spec: TokenSpec; count: Value }
   /** Each living opponent creates these tokens under their own control. */
@@ -2071,7 +2136,13 @@ export type Effect =
       mayShuffle?: true;
     }
   /** "Destroy all Dragon creatures" (Crux of Fate) — the untargeted mass form of `destroy`. */
-  | { op: 'destroyEach'; selector: Selector; cantRegenerate?: boolean }
+  | {
+      op: 'destroyEach';
+      selector: Selector;
+      cantRegenerate?: boolean;
+      /** "Create X … tokens. … destroy all other creatures" (Martial Coup): spares those tokens. */
+      exceptCreatedThisWay?: true;
+    }
   /**
    * "3 damage to each of up to two other targets" (Drakuseth, Maw of Flames) — a FIXED amount
    * dealt independently to every object chosen in a variable-count slot (`TargetSpec.count`).
@@ -3102,6 +3173,11 @@ export type TriggerHead =
       firstAttackThisTurn?: true;
       /** "Whenever ~ attacks a player" (Guild Artisan): not a planeswalker or battle. */
       attacksPlayer?: true;
+      /**
+       * "Whenever a creature deals combat damage to one of your opponents" (Edric, Spymaster of
+       * Trest): for `dealsCombatDamageToPlayer`, only damage to an opponent of the controller.
+       */
+      toOpponent?: true;
       /** `countersPut`: only a placement that includes this counter kind. */
       counter?: string;
       /**

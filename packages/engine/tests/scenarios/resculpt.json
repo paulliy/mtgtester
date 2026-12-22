@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Resculpt",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "resculpt-its-controller-gets-the-elemental",
+      "title": "Resculpt: the exiled creature's controller creates the 4/4 Elemental",
+      "clauses": [1],
+      "instructions": ["Cast Resculpt on P2's Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre is exiled and P2, not P1, has a 4/4 Elemental.",
+      "seats": {
+        "P1": {
+          "hand": ["Resculpt"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Resculpt/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Elemental",
+            "power": 4,
+            "toughness": 4,
+            "player": "P2"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Elemental"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "resculpt-your-own-artifact",
+      "title": "Resculpt: exiling your own artifact gives you the Elemental",
+      "clauses": [1],
+      "instructions": ["Cast Resculpt on your own Scenario Trinket."],
+      "expectedOutcome": "Scenario Trinket is exiled and P1 has a 4/4 Elemental.",
+      "seats": {
+        "P1": {
+          "hand": ["Resculpt"],
+          "battlefield": ["Island", "Island", "Scenario Trinket"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Resculpt/",
+          "targets": ["Scenario Trinket"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Elemental",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Elemental"]
+          }
+        }
+      ]
+    }
+  ]
+}

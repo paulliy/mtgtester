@@ -2335,6 +2335,8 @@ export interface TokenGroup {
   named: boolean;
   /** An additional token a "those tokens plus" replacement added. */
   added?: true;
+  /** `count` already includes the doublers (its creator paid for each token, Mox Diamond copies). */
+  multiplied?: true;
 }
 
 export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): TokenReplacement[] {
@@ -2388,7 +2390,11 @@ function applyTokenReplacement(
   replacement: TokenReplacement,
 ): TokenGroup[] {
   return replacement.kind === 'multiply'
-    ? groups.map((group) => ({ ...group, count: group.count * replacement.multiplier }))
+    ? groups.map((group) =>
+        group.multiplied === true
+          ? group
+          : { ...group, count: group.count * replacement.multiplier },
+      )
     : [...groups, { spec: replacement.extra, count: 1, named: false, added: true }];
 }
 
@@ -2406,15 +2412,14 @@ function defaultTokenReplacement(applicable: readonly TokenReplacement[]): Token
  * for an artifact token lets Queen Allenal add a Soldier. `pick` chooses among those that apply.
  */
 function replaceTokenEvent(
-  spec: TokenSpec,
-  count: number,
+  initial: readonly TokenGroup[],
   replacements: readonly TokenReplacement[],
   pick: (
     applicable: readonly TokenReplacement[],
     groups: readonly TokenGroup[],
   ) => TokenReplacement,
 ): TokenGroup[] {
-  let groups: TokenGroup[] = [{ spec, count, named: true }];
+  let groups: TokenGroup[] = [...initial];
   let pending = [...replacements];
   for (;;) {
     const applicable = pending.filter((replacement) =>
@@ -2452,19 +2457,19 @@ export function planTokenCreation(
 ): TokenGroup[] {
   if (count <= 0) return [];
   // Reads only: one layer digest serves the replacement scan and the Manufactor scan.
-  return withReadScope(ctx, () => planTokenCreationIn(ctx, spec, count, controllerId, order));
+  return withReadScope(ctx, () =>
+    planTokenCreationIn(ctx, [{ spec, count, named: true }], controllerId, order),
+  );
 }
 
 function planTokenCreationIn(
   ctx: GameContext,
-  spec: TokenSpec,
-  count: number,
+  initial: readonly TokenGroup[],
   controllerId: PlayerId,
   order?: readonly string[],
 ): TokenGroup[] {
   const groups = replaceTokenEvent(
-    spec,
-    count,
+    initial,
     tokenReplacementsFor(ctx, controllerId),
     (applicable) => {
       for (const id of order ?? []) {
@@ -2748,14 +2753,43 @@ export function createTokensForPlayers(
   count: number,
   creators: readonly PlayerId[],
 ): EnginePermanent[] {
+  return createTokenGroups(
+    ctx,
+    [...new Set(creators)].map((id) => ({ id, tokens: [{ spec, count }] })),
+  );
+}
+
+/**
+ * One creation event in which each creator makes their own tokens, which may differ ("For each
+ * creature destroyed this way, its controller creates …", "for each token you control, create a
+ * token that's a copy of it"). Every token enters simultaneously, and a "one or more tokens would
+ * be created" replacement sees each creator's tokens as one event (CR 111.1, 614.1a).
+ */
+export function createTokenGroups(
+  ctx: GameContext,
+  creators: readonly {
+    id: PlayerId;
+    tokens: readonly { spec: TokenSpec; count: number; multiplied?: true }[];
+  }[],
+): EnginePermanent[] {
   // Read every creator's multiplier before any token enters. All entries precede any ETB or
   // token-created observation, including additional tokens from the existing replacements.
-  const plans = [...new Set(creators)]
-    .filter((id) => ctx.state.players.some((player) => player.id === id && !player.hasLost))
-    .map((id) => ({ id, groups: planTokenCreation(ctx, spec, count, id) }));
+  const plans = creators
+    .filter(({ id }) => ctx.state.players.some((player) => player.id === id && !player.hasLost))
+    .map(({ id, tokens }) => ({
+      id,
+      groups: withReadScope(ctx, () =>
+        planTokenCreationIn(
+          ctx,
+          tokens.filter(({ count }) => count > 0).map((token) => ({ ...token, named: true })),
+          id,
+        ),
+      ),
+    }));
   const created: EnginePermanent[] = [];
   for (const plan of plans)
     created.push(...createPlannedTokens(ctx, plan.groups, plan.id, false).created);
+  if (created.length === 0) return created;
   queueTokenCreatedEvent(ctx, created);
   queueTriggersForEvent(
     ctx,
@@ -3611,6 +3645,8 @@ function queueObjectEventTriggers(
         // "deals damage to an opponent" (Curiosity): an opponent of the watching ability's
         // controller, whoever controls the creature that dealt it.
         if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
+        if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
+          return false;
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         // "attacks alone" (CR 506.5): the declared set is this one creature.
         if ('alone' in spec && spec.alone === true && subjects.length !== 1) return false;

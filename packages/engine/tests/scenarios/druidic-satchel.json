@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "card": "Druidic Satchel",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "druidic-satchel-creature-makes-a-saproling",
+      "title": "Druidic Satchel: a creature card makes a Saproling and stays on top",
+      "clauses": [1],
+      "instructions": ["Activate Druidic Satchel with Scenario Bear on top of the library."],
+      "expectedOutcome": "P1 has a 1/1 Saproling. Scenario Bear stays in the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Druidic Satchel", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Druidic Satchel: /"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Saproling",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "druidic-satchel-land-enters",
+      "title": "Druidic Satchel: a land card is put onto the battlefield",
+      "clauses": [1],
+      "instructions": ["Activate Druidic Satchel with Swamp on top of the library."],
+      "expectedOutcome": "Swamp is on the battlefield. P1 has no Saproling and stays at 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Druidic Satchel", "Forest", "Forest"],
+          "libraryTop": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Druidic Satchel: /"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Swamp"],
+            "lacks": ["Saproling"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "druidic-satchel-other-card-gains-life",
+      "title": "Druidic Satchel: a noncreature, nonland card gains 2 life",
+      "clauses": [1],
+      "instructions": ["Activate Druidic Satchel with Scenario Study on top of the library."],
+      "expectedOutcome": "P1 gains 2 life (42) and has no Saproling.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Druidic Satchel", "Forest", "Forest"],
+          "libraryTop": ["Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Druidic Satchel: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Saproling"]
+          }
+        }
+      ]
+    }
+  ]
+}
