@@ -192,7 +192,12 @@ function untapStep(ctx: GameContext): void {
   let untapped = 0;
   // Which permanents untap is determined before any of them does (CR 502.3).
   const staysTapped = gatherRuleStatics(ctx).flatMap((entry) =>
-    entry.static.kind === 'doesntUntapMatching'
+    entry.static.kind === 'doesntUntapMatching' &&
+    (entry.static.condition === undefined ||
+      evaluateCondition(ctx, entry.static.condition, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      }))
       ? [{ filter: entry.static.filter, view: ruleStaticView(ctx, entry) }]
       : [],
   );

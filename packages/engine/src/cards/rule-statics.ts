@@ -34,7 +34,12 @@ export type RuleStatic =
    * permanents stay tapped through their own controller's untap step (CR 502.3). An effect that
    * untaps them at another time still does.
    */
-  | { kind: 'doesntUntapMatching'; filter: Selector }
+  | {
+      kind: 'doesntUntapMatching';
+      filter: Selector;
+      /** "As long as you control another snow permanent, …" (Winter's Rest), read as it untaps. */
+      condition?: Condition;
+    }
   /** "All creatures able to block enchanted creature do so" (Lure, CR 509.1c). */
   | { kind: 'mustBeBlockedByAll'; filter: Selector }
   | { kind: 'cantBeSacrificed' }

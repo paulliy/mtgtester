@@ -95,7 +95,8 @@ import type { Condition } from './condition';
 import { countPermanents } from './condition';
 import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import { parseCharacteristicPredicates } from './grammar/characteristics';
-import type { ProtectionQuality, StaticEffect } from './continuous-types';
+import { parseStaticSentence } from './grammar/static-sentence';
+import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
 import {
@@ -1764,6 +1765,31 @@ function parseSelfStaticBody(body: string, card: OracleCard): StaticEffect[] | n
   if (effects === null || effects.some((effect) => effect.affects.kind !== 'attachedToSource'))
     return null;
   return effects.map((effect) => ({ ...effect, affects: SELF }));
+}
+
+/**
+ * A quoted ability a static grants ("Equipped creature has "Whenever this creature attacks, …""),
+ * in its printed casing so it reads as printed on the board. The self name inside the quotes is
+ * the granting card, not the creature that has the ability (CR 201.5a), so such text is refused.
+ */
+function parseQuotedGrant(
+  quoted: string,
+  card: OracleCard,
+  selfName: string,
+): ContinuousOp[] | null {
+  const shortName = selfName.split(',')[0] as string;
+  const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
+  if (names && quoted.includes('~')) return null;
+  const at = card.oracleText.toLowerCase().indexOf(quoted);
+  const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
+  const mana = parseManaAbilityLines(printed, card);
+  if (mana !== null && mana.length === 1)
+    return [{ layer: 6, addManaAbility: mana[0] as ManaAbilitySpec }];
+  const activated = parseActivatedLine(printed, card);
+  if (activated !== null) return [{ layer: 6, addActivatedAbility: activated }];
+  const triggers = parseTriggerLine(printed, card);
+  if (triggers === null || triggers.length === 0) return null;
+  return triggers.map((ability) => ({ layer: 6, addTrigger: ability }));
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
@@ -6638,6 +6664,20 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (choosesCreatureType)
           spellEffects.push({ op: 'chooseCreatureTypeThen', then: [...lineEffects] });
         else spellEffects.push(...lineEffects);
+        continue;
+      }
+    }
+    // Several predicates about one subject, a trailing "as long as", or a condition that names the
+    // object it goes on to describe. Last, so every line another reader knows keeps its reading.
+    {
+      const sentence = parseStaticSentence(lower, card, {
+        statics: (text) => parseStaticLine(text, card),
+        rules: (text) => parseRuleStaticLine(text, card),
+        quoted: (text) => parseQuotedGrant(text, card, selfName),
+      });
+      if (sentence !== null) {
+        staticEffects.push(...sentence.statics);
+        ruleStatics.push(...sentence.rules);
         continue;
       }
     }

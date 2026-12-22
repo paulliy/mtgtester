@@ -5,7 +5,13 @@
  */
 
 import type { OracleCard } from '@mtg/shared';
-import { LAND_SUBTYPES, parseAmount } from './words';
+import {
+  CARD_TYPE_SINGULARS,
+  LAND_SUBTYPES,
+  parseAmount,
+  resolveSubtype,
+  titleCase,
+} from './words';
 import { parseMassSubject, parseSubject, parseTriggerSubject } from './subject';
 import type { Condition } from '../condition';
 import { anyOfConditions, countPermanents } from '../condition';
@@ -139,7 +145,7 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   // ability's own source, not a selector match.
   {
     const counters = clause.match(
-      /^(?:it|~|this (?:artifact|creature|enchantment|land|permanent)) has (no|\w+ or more|\w+ or fewer) ([a-z]+) counters? on it$/,
+      /^(?:it|~|this (?:artifact|creature|enchantment|land|permanent)) has (no|\w+ or more|\w+ or fewer) ([a-z]+|\+1\/\+1|-1\/-1) counters? on it$/,
     );
     if (counters !== null) {
       const quantifier = counters[1] as string;
@@ -418,6 +424,25 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return { kind: 'cardsInYourGraveyard', cmp: '>=', n };
   }
+  // "there are three or more Lesson cards in your graveyard" / "there's a Lesson card in your
+  // graveyard" (Fire Nation Cadets): cards of one type or subtype.
+  {
+    const m = clause.match(
+      /^there(?: are (\w+) or more|'s an?| is an?) ([a-z]+) cards? in your graveyard$/,
+    );
+    const n = m === null ? null : m[1] === undefined ? 1 : parseAmount(m[1]);
+    if (m !== null && n !== null) {
+      const word = m[2] as string;
+      const type = CARD_TYPE_SINGULARS[word];
+      const subtype = type === undefined ? resolveSubtype(titleCase(word), card) : null;
+      const selector =
+        type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      if (selector !== null)
+        return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);
+    }
+  }
+  if (/^(?:~|this (?:artifact|aura|creature|enchantment|land|permanent)) entered this turn$/.test(clause))
+    return { kind: 'enteredThisTurn' };
   {
     const m = clause.match(/^there are (\w+) or more card types among cards in your graveyard$/);
     const n = m === null ? null : parseAmount(m[1] as string);

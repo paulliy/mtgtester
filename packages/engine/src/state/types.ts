@@ -40,6 +40,7 @@ import type {
   CardDefinition,
   KeywordAbility,
 } from '../cards/definition';
+import type { StaticEffect } from '../cards/continuous-types';
 import type { ObjectFacts } from '../cards/source-identity';
 import type { Selector, SelectorCandidate } from '../cards/selector';
 import type { TriggerScope } from '../cards/value';
@@ -723,6 +724,10 @@ export interface EngineEmblem {
   name: string;
   controllerId: PlayerId;
   abilities: Ability[];
+  /** Static abilities that affect the battlefield from the command zone (CR 114.4). */
+  staticEffects?: StaticEffect[];
+  /** When the emblem was created (CR 613.7), set with `staticEffects`. */
+  timestamp?: number;
 }
 export interface EnginePlayerState extends PlayerState {
   /**
