@@ -9263,8 +9263,11 @@ function* executeAbilityEffects(
           ...effect,
           ...(effect.hasThisAbility === true ? thisCopyAbility(ctx, source, ability, effect) : {}),
         };
-        for (const copier of copiers) {
-          if (copier.cardId === copied.cardId) continue;
+        // The copied permanent changes last, so that the others copy the values it had before.
+        const others = copiers.filter((copier) => copier.cardId !== copied.cardId);
+        const itself = copiers.filter((copier) => copier.cardId === copied.cardId);
+        const leavesOutItself = effect.op === 'becomeCopyEach' && effect.other === true;
+        for (const copier of leavesOutItself ? others : [...others, ...itself]) {
           const name = copier.name;
           if (permanent !== undefined)
             applyCopy(ctx, copier, permanent as EnginePermanent, options);

@@ -2053,12 +2053,14 @@ export type Effect =
     } & CopyExceptions)
   /**
    * "Each other creature you control becomes a copy of that creature" (Naga Fleshcrafter,
-   * Nanogene Conversion): the permanents `selector` matches, other than the copied one, fixed as
-   * it resolves (CR 611.2c), all copying the values it had before any of them changed.
+   * Nanogene Conversion): the permanents `selector` matches, fixed as it resolves (CR 611.2c), all
+   * copying the values it had before any of them changed. `other` leaves out the copied one, which
+   * otherwise becomes a copy of itself (Mirrorform), and so keeps a temporary copy's values.
    */
   | ({
       op: 'becomeCopyEach';
       selector: Selector;
+      other?: boolean;
       ref: EffectRef;
       untilEot?: boolean;
     } & CopyExceptions)

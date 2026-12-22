@@ -297,6 +297,7 @@ const shapes = {
     then: { union: [{ array: { node: 'Effect' } }, { node: 'Ability' }] },
     cases: { array: { object: { n: leaf, effects: { array: { node: 'Effect' } } } } },
     anyType: leaf,
+    other: leaf,
     otherwise: { array: { node: 'Effect' } },
     ifPaid: { array: { node: 'Effect' } },
     creature: leaf,

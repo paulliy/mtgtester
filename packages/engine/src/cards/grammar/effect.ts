@@ -6749,11 +6749,11 @@ function parseBecomesCopySentence(
   if (each === null) return null;
   const selector = parseMassSubject(each[2] as string, card);
   if (selector === null) return null;
-  // "Each other creature": other than the one copied, which the op leaves alone.
+  // "Each other creature": other than the one copied.
   if (object === 'that creature') {
     if (each[1] === undefined && each[3] === undefined) return null;
     if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
-    return [{ op: 'becomeCopyEach', selector, ref: opts.lastTarget, ...rider }];
+    return [{ op: 'becomeCopyEach', selector, other: true, ref: opts.lastTarget, ...rider }];
   }
   if (each[1] !== undefined || each[3] !== undefined) return null;
   const ref = permanentSlot(object);
