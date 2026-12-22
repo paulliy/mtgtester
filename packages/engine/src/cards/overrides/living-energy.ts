@@ -546,10 +546,6 @@ const SAHEELI_SUBLIME_ARTIFICER_DEF: Partial<CardDefinition> = {
   ],
 };
 
-const PANHARMONICON_DEF: Partial<CardDefinition> = {
-  ruleStatics: [{ kind: 'triggerAdditionalOnArtifactOrCreatureEntry' }],
-};
-
 const ONE_WITH_THE_MACHINE_DEF: Partial<CardDefinition> = {
   spellAbility: {
     kind: 'spell',
@@ -1106,15 +1102,6 @@ export function registerLIVING_ENERGYOverrides(): void {
         },
       ],
     },
-  );
-
-  defineCard(
-    '76678885-3674-443d-b9a2-2a460cf6aac0',
-    'Panharmonicon',
-    [
-      'If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.',
-    ],
-    PANHARMONICON_DEF,
   );
 
   // Coverage PR02: the unparsed line is appended to the parsed "{1}, {T}, Sacrifice this

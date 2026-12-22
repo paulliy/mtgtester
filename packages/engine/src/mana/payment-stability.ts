@@ -214,6 +214,8 @@ function readsPaymentState(value: unknown, underCondition = false): boolean {
 type StaticHolder = {
   staticEffects: readonly unknown[];
   ruleStatics: readonly unknown[];
+  /** Statics that start working once the card is in a graveyard (Anger): leaving can add them. */
+  graveyardStatics?: readonly unknown[];
   backFace?: { staticEffects: readonly unknown[]; ruleStatics: readonly unknown[] };
 };
 
@@ -326,6 +328,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantBlockAlone',
   'cantBlockCreatures',
   'cantBlockMatching',
+  'cantAttackMatching',
+  'doesntUntapMatching',
   'cantCastSpells',
   'castAsThoughFlash',
   'castFromZone',
@@ -385,8 +389,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   // payment reads (Harmonic Prodigy, Panharmonicon, Torbran-style riders).
   'suppressObjectTriggers',
   'triggerAdditionalForShamanOrOtherWizard',
-  'triggerAdditionalOnArtifactOrCreatureEntry',
   'triggerAdditionalTime',
+  'triggerAdditionalOnEvent',
 ]);
 
 const present = (op: Record<string, unknown>, key: string): boolean =>
@@ -507,6 +511,7 @@ export function leavingPermanentsKeepProduction(
       answer = { general: front.general && back.general, power: front.power && back.power };
       leavingByDefinition.set(definition, answer);
     }
+    if ((definition.graveyardStatics?.length ?? 0) > 0) return false;
     return answer.general && (!powerGated || answer.power);
   });
 }
@@ -576,6 +581,7 @@ export function departuresCannotAddCapacity(
     let answer = cache.get(definition);
     if (answer === undefined) {
       answer =
+        (definition.graveyardStatics?.length ?? 0) === 0 &&
         membershipStatics(definition.staticEffects, definition.ruleStatics, gated) &&
         (definition.backFace === undefined ||
           membershipStatics(

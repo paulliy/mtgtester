@@ -16,8 +16,25 @@ import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
 
+/**
+ * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
+ * copying a spell; `drawsCard` is any player drawing a card, so it has no subject.
+ */
+export type DoubledTriggerEvent =
+  'enters' | 'dies' | 'attacks' | 'dealsCombatDamageToPlayer' | 'castsOrCopiesSpell' | 'drawsCard';
 export type RuleStatic =
   | { kind: 'cantBlockMatching'; filter: Selector }
+  /**
+   * "Creatures without flying can't attack" (Magus of the Moat), "Enchanted creature can't attack or
+   * block" (Pacifism, with `cantBlockMatching`): a restriction on attacking anyone (CR 508.1c).
+   */
+  | { kind: 'cantAttackMatching'; filter: Selector }
+  /**
+   * "Nonbasic lands don't untap during their controllers' untap steps" (Back to Basics): matching
+   * permanents stay tapped through their own controller's untap step (CR 502.3). An effect that
+   * untaps them at another time still does.
+   */
+  | { kind: 'doesntUntapMatching'; filter: Selector }
   | { kind: 'cantBeSacrificed' }
   /** "~ can't be the target of abilities your opponents control" (Shanna, CR 115.1). */
   | { kind: 'cantBeTargetedByOpponentAbilities' }
@@ -256,6 +273,8 @@ export type RuleStatic =
       who: 'opponents' | 'all';
       yourTurnOnly: boolean;
       filter: Selector;
+      /** "… unless they're mana abilities" (Faith's Fetters, CR 605.1a). */
+      exceptManaAbilities?: true;
     }
   /** "If a creature you control that entered this turn would deal damage, it deals twice that
    * much damage instead" (Neriv, Heart of the Storm) — a damage REPLACEMENT effect (CR 616). */
@@ -350,7 +369,8 @@ export type RuleStatic =
   | {
       kind: 'attackRestriction';
       filter: Selector;
-      includePlaneswalkers: true;
+      /** False for "can't attack you" alone (Blazing Archon): their planeswalkers stay open. */
+      includePlaneswalkers: boolean;
       cost?: { perCounterOnCreature: true };
     }
   /**
@@ -439,7 +459,6 @@ export type RuleStatic =
    * `who` is relative to the source's controller.
    */
   | { kind: 'gameOutcomeRestriction'; who: 'you' | 'opponents'; cant: 'win' | 'lose' }
-  | { kind: 'triggerAdditionalOnArtifactOrCreatureEntry' }
   /**
    * Harmonic Prodigy: triggered abilities of Shamans and other Wizards its controller controls
    * trigger one additional time. Multiple permanents with this static each add one copy.
@@ -451,6 +470,13 @@ export type RuleStatic =
    * `chosenSubtype` is the type chosen for it; each such permanent adds one more firing.
    */
   | { kind: 'triggerAdditionalTime'; filter: Selector; excludesSelf?: true }
+  /**
+   * "If [subject] [event] causes a triggered ability of a permanent you control to trigger, that
+   * ability triggers an additional time" (Panharmonicon, Teysa Karlov, Isshin). `filter` is matched from
+   * this permanent's view against the object the event happened to; the ability that triggers may
+   * be any permanent's its controller controls. Each such permanent adds one more firing.
+   */
+  | { kind: 'triggerAdditionalOnEvent'; event: DoubledTriggerEvent; filter?: Selector }
   /**
    * "The 'legend rule' doesn't apply to [filter] you control" (Council of Reeds): CR 704.5j
    * ignores its controller's permanents that match `filter` from this permanent's view.

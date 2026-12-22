@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Blazing Archon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blazing-archon-protects-you",
+      "title": "Blazing Archon: creatures cannot attack you",
+      "clauses": [2],
+      "instructions": [
+        "Cast Blazing Archon.",
+        "Pass to P2, whose Scenario Bear may attack only P3 or P4."
+      ],
+      "expectedOutcome": "P2 attacks P3 instead; P1 is still at 40.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Blazing Archon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Blazing Archon/"
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "blazing-archon-your-creatures-attack",
+      "title": "Blazing Archon: your own creatures still attack",
+      "clauses": [2],
+      "instructions": ["With Blazing Archon on the battlefield, attack P2 with it."],
+      "expectedOutcome": "P2 takes 5.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Blazing Archon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

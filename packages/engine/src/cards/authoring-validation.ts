@@ -1051,10 +1051,10 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       message: 'conditional greatest-power damage requires exiling creatures by power',
     });
   if (record['kind'] === 'attackRestriction') {
-    if (record['includePlaneswalkers'] !== true)
+    if (typeof record['includePlaneswalkers'] !== 'boolean')
       issues.push({
         path: `${path}.includePlaneswalkers`,
-        message: 'an attack restriction covers planeswalkers and must say so',
+        message: 'an attack restriction must say whether it covers planeswalkers',
       });
     const cost = record['cost'];
     if (

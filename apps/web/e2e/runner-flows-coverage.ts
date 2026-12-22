@@ -34,7 +34,9 @@ type Helpers = {
  * putting a land from your hand onto the battlefield tapped, life equal to the damage dealt this
  * way, X counters on each creature, an additional draw-step draw, a nontoken edict, a blocks
  * trigger for creatures with defender, a basic land card from your hand, "as long as" statics,
- * "can't attack or block unless", pump keyword lists, and "you may sacrifice …; when/if you do").
+ * "can't attack or block unless", pump keyword lists, and "you may sacrifice …; when/if you do"),
+ * abilities that trigger an additional time, magecraft copies, permanents that don't untap, Auras
+ * and creatures that stop attacks and blocks, and statics that work from the graveyard.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -252,6 +254,13 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await confirmButton(page).click();
     await passUntil(page, gameOver(page));
     await expect(inZone(page, 'P1', 'Graveyard', 'Syncopate')).toHaveCount(1);
+  }
+
+  /** Several triggers of `source` at once: put the first offered one on the stack. */
+  async function orderTriggers(page: Page, source: string): Promise<void> {
+    const trigger = page.getByRole('button', { name: new RegExp(`^${source}: `) }).first();
+    await passStackUntil(page, trigger);
+    await trigger.click();
   }
 
   /** Declare each [creature, defender] attack in the attack panel, the rest not attacking. */
@@ -4636,6 +4645,92 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, logLine(page, /The Gold Saucer[^]*resolves/));
       await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
       await expect(tapBadge(page, 'P1', 'The Gold Saucer')).toHaveCount(1);
+    },
+    'yarok-doubles-your-enters-trigger': async (page) => {
+      await castOnly(page, 'Yarok, the Desecrated');
+      await passStackUntil(page, permanent(page, 'P1', 'Yarok, the Desecrated'));
+      await castOnly(page, 'Scenario Medic');
+      await orderTriggers(page, 'Scenario Medic');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+    },
+    'yarok-not-an-opponents-permanent': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await orderTriggers(page, 'Scenario Warden');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '41' }));
+    },
+    'veyran-counts-casts-and-copies': async (page) => {
+      const veyran = permanent(page, 'P1', 'Veyran, Voice of Duality');
+      await castOnly(page, 'Veyran, Voice of Duality');
+      await passStackUntil(page, veyran);
+      await castOnly(page, 'Scenario Spark');
+      await orderTriggers(page, 'Veyran, Voice of Duality');
+      await startCast(page, 'Scenario Echo');
+      const spark = page.locator('.stack li', { hasText: 'Scenario Spark' }).last();
+      await expect(spark).toHaveClass(/targetable/);
+      await spark.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await orderTriggers(page, 'Veyran, Voice of Duality');
+      await orderTriggers(page, 'Veyran, Voice of Duality');
+      await passStackUntil(page, veyran.locator('.pt').filter({ hasText: /8\/8/ }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+    },
+    'veyran-ignores-a-creature-spell': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Veyran, Voice of Duality').locator('.pt')).toHaveText(
+        /2\/2/,
+      );
+    },
+    'back-to-basics-nonbasic-stays-tapped': async (page) => {
+      await castOnly(page, 'Back to Basics');
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Back to Basics')).toHaveCount(1);
+      await expect(tapBadge(page, 'P2', 'Scenario Vale')).toHaveCount(1);
+      await expect(tapBadge(page, 'P2', 'Forest')).toHaveCount(0);
+    },
+    'back-to-basics-only-lands': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Vale')).toHaveCount(1);
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'arrest-enchanted-creature-cannot-block': async (page) => {
+      await castAt(page, 'Arrest', ['P2', 'Scenario Ogre'], /Arrest[^]*resolves/);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'arrest-other-creatures-still-block': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'blazing-archon-protects-you': async (page) => {
+      await castOnly(page, 'Blazing Archon');
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'blazing-archon-your-creatures-attack': async (page) => {
+      await attack(page, [['Blazing Archon', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'anger-gives-haste-from-graveyard': async (page) => {
+      await castOnly(page, 'Anger');
+      await passStackUntil(page, permanent(page, 'P1', 'Anger'));
+      await activateOnly(page, 'Scenario Altar');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Anger')).toHaveCount(1);
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'anger-needs-a-mountain': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      const bear = permanent(page, 'P1', 'Scenario Bear');
+      await passStackUntil(page, bear);
+      await expect(bear.locator('.keywords[title*="haste" i]')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Anger')).toHaveCount(1);
     },
   };
 }

@@ -42549,7 +42549,21 @@
     "power": null,
     "ruleStatics": [
       {
-        "kind": "triggerAdditionalOnArtifactOrCreatureEntry"
+        "event": "enters",
+        "filter": {
+          "kind": "anyOf",
+          "of": [
+            {
+              "kind": "type",
+              "value": "Artifact"
+            },
+            {
+              "kind": "type",
+              "value": "Creature"
+            }
+          ]
+        },
+        "kind": "triggerAdditionalOnEvent"
       }
     ],
     "scryfallId": "998d0cc8-ca2a-41c3-ab65-d05c26ab8278",
@@ -46611,6 +46625,7 @@
               }
             ]
           },
+          "orCopies": true,
           "when": "castsSpell"
         }
       }
@@ -57101,6 +57116,7 @@
               }
             ]
           },
+          "orCopies": true,
           "when": "castsSpell"
         }
       }

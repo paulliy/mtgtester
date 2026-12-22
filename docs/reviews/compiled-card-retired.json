@@ -212,6 +212,13 @@
       "reason": "Sweep 2026-11-19 (#95): created attacking tokens share one defender choice, limited to players already attacked (same as Leonin Warleader)."
     },
     {
+      "name": "Bedlam",
+      "oracleId": "c28d4caf-9b7c-40b1-9cbe-275ca9dae06a",
+      "patchSha256": "ad1e55461c4cf04c9043d42f00bade6e9dd635ead5784874c884a75cf6e71195",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads \"Creatures can't block.\" as the same cantBlockMatching static."
+    },
+    {
       "name": "Benefactor's Draught",
       "oracleId": "85113e73-26f7-4938-b7a7-607e704af0ca",
       "patchSha256": "9d4b4798fde8fdd43707a7311b86c2e55e8b1e423e6e983e034212525017ee13",

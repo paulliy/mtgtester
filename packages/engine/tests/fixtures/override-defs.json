@@ -30969,20 +30969,6 @@
     }
   },
   {
-    "oracleId": "76678885-3674-443d-b9a2-2a460cf6aac0",
-    "name": "Panharmonicon",
-    "handledLines": [
-      "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "kind": "triggerAdditionalOnArtifactOrCreatureEntry"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "767c82a7-ed42-4ef3-9d79-dd95e48f4326",
     "name": "Transmogrant's Crown",
     "handledLines": [
@@ -50892,25 +50878,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c28d4caf-9b7c-40b1-9cbe-275ca9dae06a",
-    "name": "Bedlam",
-    "handledLines": [
-      "Creatures can't block."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "kind": "cantBlockMatching"
         }
       ]
     },
@@ -74087,25 +74054,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-bedlam",
-    "name": "Bedlam",
-    "handledLines": [
-      "Creatures can't block."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "kind": "cantBlockMatching"
         }
       ]
     },
@@ -111920,20 +111868,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-panharmonicon",
-    "name": "Panharmonicon",
-    "handledLines": [
-      "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "kind": "triggerAdditionalOnArtifactOrCreatureEntry"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-paradise-druid",

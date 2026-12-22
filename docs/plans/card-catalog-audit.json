@@ -5572,7 +5572,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 48,
+      "uniqueOracleIds": 47,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "76678885-3674-443d-b9a2-2a460cf6aac0",
+      "name": "Panharmonicon",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "static-activated-batch2",
+      "note": "Registration deleted: the interpreter reads the line as triggerAdditionalOnEvent for an artifact or creature entering, which replaced the static the override authored."
+    },
     {
       "oracleId": "04046ae4-5c51-434b-930c-f3b1d348bf4b",
       "name": "Rootborn Defenses",

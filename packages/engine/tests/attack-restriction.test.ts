@@ -341,6 +341,10 @@ describe('attackRestriction authoring contract', () => {
 
   it('accepts the unconditional and the per-counter-cost shapes', () => {
     expect(validateCardDefinition(restrictorDef('v1', valid))).toEqual([]);
+    // "Creatures can't attack you" (Blazing Archon) leaves planeswalkers open to attack.
+    expect(
+      validateCardDefinition(restrictorDef('v1b', { ...valid, includePlaneswalkers: false })),
+    ).toEqual([]);
     expect(
       validateCardDefinition(
         restrictorDef('v2', { ...valid, cost: { perCounterOnCreature: true } }),
@@ -348,10 +352,10 @@ describe('attackRestriction authoring contract', () => {
     ).toEqual([]);
   });
 
-  it('rejects a restriction that does not cover planeswalkers, a bad cost, and a malformed filter', () => {
+  it('rejects a restriction that does not say whether it covers planeswalkers, a bad cost, and a malformed filter', () => {
     const bad = (rule: unknown) =>
       validateCardDefinition(restrictorDef('v3', rule as RuleStatic)).map((issue) => issue.path);
-    expect(bad({ ...valid, includePlaneswalkers: false })).toContain(
+    expect(bad({ ...valid, includePlaneswalkers: 'yes' })).toContain(
       'definition.ruleStatics[0].includePlaneswalkers',
     );
     expect(bad({ ...valid, cost: { perCounterOnCreature: false } })).toContain(

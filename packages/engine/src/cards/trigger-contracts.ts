@@ -196,7 +196,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'oncePerTurn',
         ]
       : family === 'cast'
-        ? ['caster', 'filter', 'targetFilter', 'ordinal', 'castFrom']
+        ? ['caster', 'filter', 'targetFilter', 'ordinal', 'castFrom', 'orCopies']
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']
           : family === 'card'
@@ -421,6 +421,15 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       )
     )
       issues.push({ path: `${path}.castFrom`, message: 'unknown spell origin restriction' });
+    // A copy is never cast, so it has no origin and no number among the spells cast this turn.
+    if (
+      head['orCopies'] !== undefined &&
+      (head['orCopies'] !== true || head['castFrom'] !== undefined || head['ordinal'] !== undefined)
+    )
+      issues.push({
+        path: `${path}.orCopies`,
+        message: 'cast or copy must be true, without a spell origin or ordinal',
+      });
   } else if (family === 'attackDeclaration') {
     if (
       !['you', 'opponent', 'otherPlayer', 'any', 'enchantedPlayer'].includes(
