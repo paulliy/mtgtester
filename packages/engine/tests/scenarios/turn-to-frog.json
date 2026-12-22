@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Turn to Frog",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "Other creatures you control get +1/+1."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "turn-to-frog-loses-abilities",
+      "title": "Turn to Frog: the target becomes a 1/1 with no abilities",
+      "clauses": [1],
+      "instructions": [
+        "Cast Turn to Frog on P2's Scenario Captain, which gives P2's other creatures +1/+1."
+      ],
+      "expectedOutcome": "Scenario Captain is a 1/1 with no abilities, so P2's Scenario Bear drops from 3/3 to 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Turn to Frog"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Captain", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Turn to Frog/",
+          "targets": ["Scenario Captain"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turn-to-frog-ends-with-turn",
+      "title": "Turn to Frog: the change ends with the turn",
+      "clauses": [1],
+      "instructions": ["Cast Turn to Frog on P2's Scenario Captain, then pass to P2's main phase."],
+      "expectedOutcome": "Scenario Captain is 3/3 again and Scenario Bear is 3/3 again.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Turn to Frog"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Captain", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Turn to Frog/",
+          "targets": ["Scenario Captain"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

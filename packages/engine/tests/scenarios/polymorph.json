@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "card": "Polymorph",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "polymorph-reveals-until-creature",
+      "title": "Polymorph: the controller reveals until a creature card and puts it onto the battlefield",
+      "clauses": [1],
+      "instructions": [
+        "Cast Polymorph on P2's Scenario Bear. P2's library starts with Scenario Trinket, then Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Bear is destroyed and Scenario Ogre enters under P2's control. Scenario Trinket is shuffled back into P2's library.",
+      "seats": {
+        "P1": {
+          "hand": ["Polymorph"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"],
+          "libraryTop": ["Scenario Trinket", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Polymorph/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear", "Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "polymorph-no-creature-in-library",
+      "title": "Polymorph: with no creature card in the library, nothing replaces the destroyed creature",
+      "clauses": [1],
+      "instructions": ["Cast Polymorph on P2's Scenario Bear. P2's library holds only lands."],
+      "expectedOutcome": "Scenario Bear is destroyed, and P2 has no creature. Their library keeps every card.",
+      "seats": {
+        "P1": {
+          "hand": ["Polymorph"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Polymorph/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

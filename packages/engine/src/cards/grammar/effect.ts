@@ -11,6 +11,11 @@
  * Every parser returns null for text it does not know, and null leaves the card unmodeled.
  */
 
+import {
+  parseCoinFlipSentence,
+  parseLifeTotalSentence,
+  parseLoseAbilitiesSentence,
+} from './linked-sentences';
 import { graveyardCardTarget } from '../target-builders';
 import { searchLibraryCards } from '../effect-builders';
 import type { Color, OracleCard } from '@mtg/shared';
@@ -137,6 +142,8 @@ export function targetStaysOnBattlefield(effects: readonly Effect[], target: num
 
 export function soleTargetSince(targets: TargetSpec[], before: number): number | undefined {
   if (targets.length !== before + 1) return undefined;
+  // "Up to one target creature" may have chosen nothing, and its slot is a list, not one object.
+  if (targets[before]?.count !== undefined) return undefined;
   const kind = targets[before]?.kind;
   const notPermanent: TargetKind[] = [
     'player',
@@ -234,6 +241,7 @@ export function appendSentenceEffects(effects: Effect[], sentence: string, parse
   if (
     normalized === "they can't be regenerated" ||
     normalized === "it can't be regenerated" ||
+    normalized === "that creature can't be regenerated" ||
     normalized === 'they cannot be regenerated' ||
     normalized === "a creature destroyed this way can't be regenerated"
   ) {
@@ -1521,7 +1529,21 @@ export function parseResolutionCountBlock(
           )
         : null;
     const usual = parse(first);
-    if (instead === null || usual === null) return null;
+    if (usual === null) return null;
+    // Nissa, Leyline Tamer: "Then if this is the first time …, …" adds to the usual effect.
+    const also =
+      rest.length === 1
+        ? (rest[0] as string).match(
+            /^(?:then )?if this is the (\w+) time this ability has resolved this turn, (.+)$/,
+          )
+        : null;
+    if (instead === null) {
+      const extra = also === null ? null : parse(also[2] as string);
+      const n = also === null ? undefined : ORDINAL_TIMES[also[1] as string];
+      if (extra === null || n === undefined) return null;
+      const cases = [{ n, effects: [...usual, ...extra] }];
+      return [{ op: 'byResolutionCountThisTurn', key, cases, otherwise: usual }];
+    }
     if (!addCase(instead[1] as string, instead[2] as string)) return null;
     otherwise = usual;
   }
@@ -2597,6 +2619,7 @@ function parseEffectSentenceUntraced(
   if (
     s === "they can't be regenerated" ||
     s === "it can't be regenerated" ||
+    s === "that creature can't be regenerated" ||
     s === 'they cannot be regenerated' ||
     // "Destroy target creature. A creature destroyed this way can't be regenerated." (Damn) —
     // the same no-op rider on the same effect, worded to read naturally after a fresh "destroy"
@@ -5772,6 +5795,22 @@ export function parseEffectSentence(
       args[2],
       args[3],
     );
+  // Reveal-until, coin flips, "life total becomes" and "loses all abilities" (linked-sentences.ts).
+  const revealUntil = lower.match(
+    /^(?:then )?(reveal cards from the top of your library until .+)$/,
+  );
+  if (revealUntil !== null)
+    return parseEffectSentence(`you ${revealUntil[1] as string}`, args[1], args[2], args[3]);
+  {
+    const bare = lower.replace(/\.$/, '');
+    const linked =
+      parseCoinFlipSentence(bare, (text) => parseEffectSentence(text, args[1], args[2], args[3])) ??
+      parseLifeTotalSentence(bare, args[1], (phrase) =>
+        parseDynamicCountValue(phrase, args[2], args[3]),
+      ) ??
+      parseLoseAbilitiesSentence(bare, args[1], args[2], args[3] ?? {});
+    if (linked !== null) return linked;
+  }
   // "Whenever you cast …, copy it[. You may choose new targets for the copy.]" (Double Vision,
   // Chancellor of Tales): a copy of the spell that was cast, bound to it as the trigger is put on
   // the stack (CR 707.10c). With no new-targets rider the copy keeps the original's targets.
@@ -6214,6 +6253,36 @@ function counterCount(
   return thatManyOrAmount(word, opts.thatMany);
 }
 
+/**
+ * "You lose life equal to that creature's toughness" (Vendetta), "where X is that spell's mana
+ * value" (Access Denied): a number of the previous sentence's one target, last known if that
+ * sentence moved it (CR 608.2h). A bare "its" in a sentence whose own subject is an object
+ * ("~ deals damage equal to its power") is that object's, so only the other sentences read it.
+ */
+function lastTargetValue(
+  body: string,
+  phrase: string,
+  opts: { lastTarget?: number; lastSpellTarget?: number },
+): Value | null {
+  const m = phrase.match(
+    /^(its|that (?:creature|artifact|enchantment|land|permanent|spell)'s) (power|toughness|mana value)$/,
+  );
+  if (m === null) return null;
+  if (m[1] === 'its' && !/^(?:you|create|draw|gain|its controller|each)\b/.test(body)) return null;
+  const spell = m[1] === "that spell's" || (m[1] === 'its' && opts.lastTarget === undefined);
+  const target = spell ? opts.lastSpellTarget : opts.lastTarget;
+  if (target === undefined || (spell && m[2] !== 'mana value')) return null;
+  return {
+    kind:
+      m[2] === 'power'
+        ? 'powerOfTarget'
+        : m[2] === 'toughness'
+          ? 'toughnessOfTarget'
+          : 'manaValueOfTarget',
+    target,
+  };
+}
+
 function parseAmountForm(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
@@ -6224,7 +6293,9 @@ function parseAmountForm(
     ? card
     : { ...card, manaCost: `{X}${card.manaCost ?? ''}` };
   const bound = (body: string, valuePhrase: string): Effect[] | null => {
-    const value = parseDynamicCountValue(valuePhrase, card, opts);
+    const value =
+      lastTargetValue(body, valuePhrase, opts ?? {}) ??
+      parseDynamicCountValue(valuePhrase, card, opts);
     if (value === null) return null;
     const parsed = parseEffectSentence(body, alloc, withX, { ...opts, xBound: true });
     if (parsed === null) return null;
@@ -6233,6 +6304,14 @@ function parseAmountForm(
   };
   const where = s.match(/^(.+), where x is (.+)$/);
   if (where !== null) return bound(where[1] as string, where[2] as string);
+  // "You get an amount of {E} equal to its mana value" (Electrosiphon).
+  const energy = s.match(/^you get an amount of \{e\} equal to (.+)$/);
+  if (energy !== null) {
+    const amount =
+      lastTargetValue('you', energy[1] as string, opts ?? {}) ??
+      parseDynamicCountValue(energy[1] as string, card, opts);
+    return amount === null ? null : [{ op: 'gainEnergy', amount }];
+  }
   const equal = rewriteEqualTo(s);
   if (equal !== null) return bound(equal.body, equal.value);
   const forEach = s.match(/^(.+?) for each (.+)$/);

@@ -7185,45 +7185,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "19bb51dd-2b93-45f0-927d-bbafddadd0a3",
-    "name": "Aura Mutation",
-    "handledLines": [
-      "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.",
-        "effects": [
-          {
-            "op": "destroyAndCreateTokensEqualToManaValue",
-            "spec": {
-              "colors": [
-                "G"
-              ],
-              "name": "Saproling",
-              "power": 1,
-              "subtypes": [
-                "Saproling"
-              ],
-              "toughness": 1,
-              "typeLine": "Creature — Saproling",
-              "types": [
-                "Creature"
-              ]
-            },
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "enchantment"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "19d8937e-23fb-4758-a306-0e7af9bb44c4",
     "name": "Aettir and Priwen",
     "handledLines": [
@@ -19663,14 +19624,13 @@
     "oracleId": "4a00f56e-e558-4239-bc75-fb0af7639042",
     "name": "Peema Aether-Seer",
     "handledLines": [
-      "Pay {E}{E}{E}: Target creature blocks this turn if able.",
-      "When this creature enters, you get an amount of {E} equal to the greatest power among creatures you control."
+      "Pay {E}{E}{E}: Target creature blocks this turn if able."
     ],
     "def": {
       "activatedAbilities": [
         {
           "ability": {
-            "description": "Pay three energy — target creature must block this turn if able",
+            "description": "Pay three energy: target creature blocks this turn if able.",
             "effects": [
               {
                 "op": "setMustBlockThisTurn",
@@ -19692,34 +19652,9 @@
           ],
           "timing": "any"
         }
-      ],
-      "triggers": [
-        {
-          "description": "Enters — gain energy equal to the greatest power among creatures you control",
-          "effects": [
-            {
-              "amount": {
-                "kind": "greatestPowerAmong",
-                "scope": "you",
-                "selector": {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              },
-              "op": "gainEnergy"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
       ]
-    }
+    },
+    "compose": "append"
   },
   {
     "oracleId": "4a37f4a0-2869-4f81-b51b-4c3e7e0e0671",
@@ -23534,32 +23469,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "59b2a90e-542f-4fb0-b290-ac79dc2892a4",
-    "name": "Stitch in Time",
-    "handledLines": [
-      "Flip a coin. If you win the flip, take an extra turn after this one."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Flip a coin. If you win the flip, take an extra turn after this one.",
-        "effects": [
-          {
-            "onLose": [],
-            "onWin": [
-              {
-                "op": "takeExtraTurn"
-              }
-            ],
-            "op": "flipCoin"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -31259,73 +31168,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "76cb1912-3791-44b8-b594-b92dab21bafc",
-    "name": "Tannuk, Memorial Ensign",
-    "handledLines": [
-      "Whenever a land you control enters, ~ deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.",
-          "effects": [
-            {
-              "cases": [
-                {
-                  "effects": [
-                    {
-                      "amount": 1,
-                      "op": "eachOpponentDamage"
-                    },
-                    {
-                      "count": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "draw"
-                    }
-                  ],
-                  "n": 2
-                }
-              ],
-              "key": "Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.",
-              "op": "byResolutionCountThisTurn",
-              "otherwise": [
-                {
-                  "amount": 1,
-                  "op": "eachOpponentDamage"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "771210f7-0f00-4438-a886-a1f716e3d80e",
     "name": "Funeral Rites",
     "handledLines": [
@@ -32434,70 +32276,6 @@
     }
   },
   {
-    "oracleId": "7d61dd63-7c39-4d43-ba8e-a4e1b98c2192",
-    "name": "Goblin Archaeologist",
-    "handledLines": [
-      "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature.",
-            "effects": [
-              {
-                "onLose": [
-                  {
-                    "op": "sacrifice",
-                    "target": "source"
-                  }
-                ],
-                "onWin": [
-                  {
-                    "op": "destroy",
-                    "target": 0
-                  },
-                  {
-                    "op": "untapTarget",
-                    "target": "source"
-                  }
-                ],
-                "op": "flipCoin"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "artifact"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
     "name": "Sram, Senior Edificer",
     "handledLines": [],
@@ -33234,50 +33012,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "81674138-08d0-4126-9e6d-27f6e7dd2403",
-    "name": "Tavern Swindler",
-    "handledLines": [
-      "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.",
-            "effects": [
-              {
-                "onLose": [],
-                "onWin": [
-                  {
-                    "amount": {
-                      "kind": "const",
-                      "n": 6
-                    },
-                    "op": "gainLife"
-                  }
-                ],
-                "op": "flipCoin"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "amount": 3,
-              "kind": "payLife"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "81b50d34-d778-4606-80de-0e0780610d1f",
@@ -34364,49 +34098,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "85b8902f-2515-4ded-b28a-a83334f089f1",
-    "name": "Boompile",
-    "handledLines": [
-      "{T}: Flip a coin. If you win the flip, destroy all nonland permanents."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Flip a coin. If you win the flip, destroy all nonland permanents.",
-            "effects": [
-              {
-                "onLose": [],
-                "onWin": [
-                  {
-                    "op": "destroyEach",
-                    "selector": {
-                      "kind": "not",
-                      "of": {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    }
-                  }
-                ],
-                "op": "flipCoin"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "85e1791f-f9a0-4e82-baf6-33cff2dcf60b",
@@ -46016,30 +45707,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b1544f21-7e98-461b-aed5-e748b0168c52",
-    "name": "Swords to Plowshares",
-    "handledLines": [
-      "unrecognized rules text: \"Exile target creature. Its controller gains life equal to its power.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile target creature; its controller gains life equal to its power",
-        "effects": [
-          {
-            "op": "exileAndGainLifeTargetController",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "b168e4e6-f572-4d9f-b98f-95b2611354cb",
     "name": "Zopandrel, Hunger Dominus",
     "handledLines": [
@@ -52082,90 +51749,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c5173332-68ad-456e-ad85-dd7475464d94",
-    "name": "South Pole Voyager",
-    "handledLines": [
-      "Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.",
-          "effects": [
-            {
-              "cases": [
-                {
-                  "effects": [
-                    {
-                      "amount": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "gainLife"
-                    },
-                    {
-                      "count": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "draw"
-                    }
-                  ],
-                  "n": 2
-                }
-              ],
-              "key": "Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.",
-              "op": "byResolutionCountThisTurn",
-              "otherwise": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "gainLife"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Ally"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c51ed6e3-813b-49c4-b1de-7f92a77f8f6e",
     "name": "Galvanic Iteration",
     "handledLines": [
@@ -54409,60 +53992,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "oracleId": "cf9db2be-3c95-45a2-ab85-694e3bd3bf1d",
-    "name": "Hoard-Smelter Dragon",
-    "handledLines": [
-      "{3}{R}: Destroy target artifact. ~ gets +X/+0 until end of turn, where X is that artifact's mana value."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Destroy target artifact; ~ gets +X/+0 until end of turn, X is that artifact's mana value",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "manaValueOfTarget",
-                  "target": 0
-                },
-                "target": "source",
-                "toughness": 0
-              },
-              {
-                "op": "destroy",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "artifact"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     }
   },
   {
@@ -73448,45 +72977,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-aura-mutation",
-    "name": "Aura Mutation",
-    "handledLines": [
-      "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.",
-        "effects": [
-          {
-            "op": "destroyAndCreateTokensEqualToManaValue",
-            "spec": {
-              "colors": [
-                "G"
-              ],
-              "name": "Saproling",
-              "power": 1,
-              "subtypes": [
-                "Saproling"
-              ],
-              "toughness": 1,
-              "typeLine": "Creature — Saproling",
-              "types": [
-                "Creature"
-              ]
-            },
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "enchantment"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "oracle-aura-thief",
     "name": "Aura Thief",
     "handledLines": [
@@ -75999,49 +75489,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-boompile",
-    "name": "Boompile",
-    "handledLines": [
-      "{T}: Flip a coin. If you win the flip, destroy all nonland permanents."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Flip a coin. If you win the flip, destroy all nonland permanents.",
-            "effects": [
-              {
-                "onLose": [],
-                "onWin": [
-                  {
-                    "op": "destroyEach",
-                    "selector": {
-                      "kind": "not",
-                      "of": {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    }
-                  }
-                ],
-                "op": "flipCoin"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -94008,70 +93455,6 @@
     }
   },
   {
-    "oracleId": "oracle-goblin-archaeologist",
-    "name": "Goblin Archaeologist",
-    "handledLines": [
-      "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature.",
-            "effects": [
-              {
-                "onLose": [
-                  {
-                    "op": "sacrifice",
-                    "target": "source"
-                  }
-                ],
-                "onWin": [
-                  {
-                    "op": "destroy",
-                    "target": 0
-                  },
-                  {
-                    "op": "untapTarget",
-                    "target": "source"
-                  }
-                ],
-                "op": "flipCoin"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "artifact"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-goblin-assault",
     "name": "Goblin Assault",
     "handledLines": [
@@ -97508,60 +96891,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hoard-smelter-dragon",
-    "name": "Hoard-Smelter Dragon",
-    "handledLines": [
-      "{3}{R}: Destroy target artifact. ~ gets +X/+0 until end of turn, where X is that artifact's mana value."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Destroy target artifact; ~ gets +X/+0 until end of turn, X is that artifact's mana value",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "manaValueOfTarget",
-                  "target": 0
-                },
-                "target": "source",
-                "toughness": 0
-              },
-              {
-                "op": "destroy",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "artifact"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-hollowhead-sliver",
@@ -112890,14 +112219,13 @@
     "oracleId": "oracle-peema-aether-seer",
     "name": "Peema Aether-Seer",
     "handledLines": [
-      "Pay {E}{E}{E}: Target creature blocks this turn if able.",
-      "When this creature enters, you get an amount of {E} equal to the greatest power among creatures you control."
+      "Pay {E}{E}{E}: Target creature blocks this turn if able."
     ],
     "def": {
       "activatedAbilities": [
         {
           "ability": {
-            "description": "Pay three energy — target creature must block this turn if able",
+            "description": "Pay three energy: target creature blocks this turn if able.",
             "effects": [
               {
                 "op": "setMustBlockThisTurn",
@@ -112919,34 +112247,9 @@
           ],
           "timing": "any"
         }
-      ],
-      "triggers": [
-        {
-          "description": "Enters — gain energy equal to the greatest power among creatures you control",
-          "effects": [
-            {
-              "amount": {
-                "kind": "greatestPowerAmong",
-                "scope": "you",
-                "selector": {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              },
-              "op": "gainEnergy"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
       ]
-    }
+    },
+    "compose": "append"
   },
   {
     "oracleId": "oracle-peema-trailblazer",
@@ -123572,90 +122875,6 @@
     }
   },
   {
-    "oracleId": "oracle-south-pole-voyager",
-    "name": "South Pole Voyager",
-    "handledLines": [
-      "Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.",
-          "effects": [
-            {
-              "cases": [
-                {
-                  "effects": [
-                    {
-                      "amount": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "gainLife"
-                    },
-                    {
-                      "count": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "draw"
-                    }
-                  ],
-                  "n": 2
-                }
-              ],
-              "key": "Whenever this creature or another Ally you control enters, you gain 1 life. If this is the second time this ability has resolved this turn, draw a card.",
-              "op": "byResolutionCountThisTurn",
-              "otherwise": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "gainLife"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Ally"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-sower-of-temptation",
     "name": "Sower of Temptation",
     "handledLines": [
@@ -125081,32 +124300,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-stitch-in-time",
-    "name": "Stitch in Time",
-    "handledLines": [
-      "Flip a coin. If you win the flip, take an extra turn after this one."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Flip a coin. If you win the flip, take an extra turn after this one.",
-        "effects": [
-          {
-            "onLose": [],
-            "onWin": [
-              {
-                "op": "takeExtraTurn"
-              }
-            ],
-            "op": "flipCoin"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-stitch-together",
     "name": "Stitch Together",
     "handledLines": [
@@ -126373,30 +125566,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-swords-to-plowshares",
-    "name": "Swords to Plowshares",
-    "handledLines": [
-      "unrecognized rules text: \"Exile target creature. Its controller gains life equal to its power.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Exile target creature; its controller gains life equal to its power",
-        "effects": [
-          {
-            "op": "exileAndGainLifeTargetController",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "oracle-sylvan-advocate",
     "name": "Sylvan Advocate",
     "handledLines": [
@@ -126808,73 +125977,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-tannuk-memorial-ensign",
-    "name": "Tannuk, Memorial Ensign",
-    "handledLines": [
-      "Whenever a land you control enters, ~ deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.",
-          "effects": [
-            {
-              "cases": [
-                {
-                  "effects": [
-                    {
-                      "amount": 1,
-                      "op": "eachOpponentDamage"
-                    },
-                    {
-                      "count": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "draw"
-                    }
-                  ],
-                  "n": 2
-                }
-              ],
-              "key": "Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.",
-              "op": "byResolutionCountThisTurn",
-              "otherwise": [
-                {
-                  "amount": 1,
-                  "op": "eachOpponentDamage"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-taunt-from-the-rampart",
     "name": "Taunt from the Rampart",
     "handledLines": [
@@ -126997,50 +126099,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-tavern-swindler",
-    "name": "Tavern Swindler",
-    "handledLines": [
-      "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.",
-            "effects": [
-              {
-                "onLose": [],
-                "onWin": [
-                  {
-                    "amount": {
-                      "kind": "const",
-                      "n": 6
-                    },
-                    "op": "gainLife"
-                  }
-                ],
-                "op": "flipCoin"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "amount": 3,
-              "kind": "payLife"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },

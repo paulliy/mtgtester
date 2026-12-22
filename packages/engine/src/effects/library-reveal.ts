@@ -64,6 +64,27 @@ function revealCard(ctx: GameContext, playerId: PlayerId, card: EngineCardObject
   );
 }
 
+/**
+ * Reveal cards from the top of a player's library, one at a time, until `wanted` of them match or
+ * the library runs out (CR 701.20). Nothing changes zone: a revealed card stays in the library
+ * until the effect moves it.
+ */
+export function revealFromTopUntil(
+  ctx: GameContext,
+  playerId: PlayerId,
+  wanted: number,
+  matches: (card: EngineCardObject) => boolean,
+): { hits: EngineCardObject[]; rest: EngineCardObject[] } {
+  const hits: EngineCardObject[] = [];
+  const rest: EngineCardObject[] = [];
+  for (const card of playerById(ctx, playerId).library) {
+    if (hits.length >= wanted) break;
+    revealCard(ctx, playerId, card);
+    (matches(card) ? hits : rest).push(card);
+  }
+  return { hits, rest };
+}
+
 function cardDefinition(ctx: GameContext, card: EngineCardObject): CardDefinition {
   return getDefByOracleId(ctx, card.oracleId, card.name);
 }

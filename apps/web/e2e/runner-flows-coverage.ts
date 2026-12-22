@@ -4545,5 +4545,97 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(counters).toContainText('quest');
       await expect(permanent(page, 'P1', 'Khalni Heart Expedition')).not.toHaveClass(/actionable/);
     },
+    'polymorph-reveals-until-creature': async (page) => {
+      await castAt(page, 'Polymorph', ['P2', 'Scenario Bear'], /Polymorph[^]*resolves/);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Trinket')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Trinket')).toHaveCount(0);
+    },
+    'polymorph-no-creature-in-library': async (page) => {
+      await castAt(page, 'Polymorph', ['P2', 'Scenario Bear'], /Polymorph[^]*resolves/);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'turn-to-frog-loses-abilities': async (page) => {
+      const pt = (name: string): Locator => permanent(page, 'P2', name).locator('.pt');
+      await expect(pt('Scenario Bear')).toHaveText('3/3');
+      await castAt(page, 'Turn to Frog', ['P2', 'Scenario Captain'], /Turn to Frog[^]*resolves/);
+      await expect(pt('Scenario Captain')).toHaveText('1/1');
+      await expect(pt('Scenario Bear')).toHaveText('2/2');
+    },
+    'turn-to-frog-ends-with-turn': async (page) => {
+      const pt = (name: string): Locator => permanent(page, 'P2', name).locator('.pt');
+      await castAt(page, 'Turn to Frog', ['P2', 'Scenario Captain'], /Turn to Frog[^]*resolves/);
+      // The scenario runs on into P2's turn by itself, so the change has already ended here.
+      await passUntil(page, gameOver(page));
+      await expect(pt('Scenario Captain')).toHaveText('3/3');
+      await expect(pt('Scenario Bear')).toHaveText('3/3');
+    },
+    'biorhythm-life-becomes-creature-count': async (page) => {
+      await castOnly(page, 'Biorhythm');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: /^\D*3\b/ }));
+      await expect(life(page, 'P2')).toContainText('2');
+      await expect(life(page, 'P3')).toContainText('1');
+      await expect(life(page, 'P4')).toContainText('1');
+    },
+    'biorhythm-no-creatures-loses': async (page) => {
+      await castOnly(page, 'Biorhythm');
+      await passStackUntil(page, logLine(page, /P4[^]*(?:loses|lost|eliminated)/));
+      await expect(life(page, 'P1')).toContainText('1');
+      await expect(life(page, 'P1')).not.toContainText('40');
+    },
+    'vendetta-lose-life-equal-to-toughness': async (page) => {
+      await castAt(page, 'Vendetta', ['P2', 'Scenario Colossus'], /Vendetta[^]*resolves/);
+      await expect(life(page, 'P1')).toContainText('35');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Colossus')).toHaveCount(1);
+    },
+    'vendetta-black-creature-not-a-target': async (page) => {
+      await startCast(page, 'Vendetta');
+      await expect(permanent(page, 'P2', 'Scenario Colossus')).toHaveClass(/targetable/);
+      await expect(permanent(page, 'P2', 'Scenario Shade')).not.toHaveClass(/targetable/);
+      await permanent(page, 'P2', 'Scenario Colossus').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Colossus'));
+      await expect(permanent(page, 'P2', 'Scenario Shade')).toHaveCount(1);
+      await expect(life(page, 'P1')).toContainText('35');
+    },
+    'spell-swindle-treasures-equal-mana-value': async (page) => {
+      await startCast(page, 'Scenario Study');
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await counterOnStack(page, 'Spell Swindle', 'Scenario Study');
+      const treasure = permanent(page, 'P1', 'Treasure');
+      await expect(treasure.locator('.stack-count-badge')).toHaveText(/2/);
+      await expect(life(page, 'P1')).toContainText('40');
+    },
+    'nissa-leyline-tamer-first-land-reveals': async (page) => {
+      await playLand(page, 'Forest');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(hand(page, 'Island')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Mountain')).toHaveCount(0);
+    },
+    'nissa-leyline-tamer-second-land-only-draws': async (page) => {
+      await playLand(page, 'Forest');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await castOnly(page, 'Scenario Hike');
+      const plains = hand(page, 'Plains').and(actionable(page));
+      await passStackUntil(page, page.getByRole('button', { name: /^Put none of them$/i }));
+      await plains.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Ogre'));
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'the-gold-saucer-win-the-flip': async (page) => {
+      await activateNamed(page, 'The Gold Saucer', /Flip a coin/);
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(1);
+    },
+    'the-gold-saucer-lose-the-flip': async (page) => {
+      await activateNamed(page, 'The Gold Saucer', /Flip a coin/);
+      await passStackUntil(page, logLine(page, /The Gold Saucer[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'The Gold Saucer')).toHaveCount(1);
+    },
   };
 }

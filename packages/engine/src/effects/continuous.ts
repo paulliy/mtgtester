@@ -355,6 +355,26 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
         op: { layer: 6, removeKeywords: eff.lostKeywords },
         timestamp: eff.timestamp,
       });
+    } else if (eff.kind === 'rewrite' && eff.rewrite !== undefined) {
+      const { creatureTypes, colors, loseAbilities, power, toughness } = eff.rewrite;
+      const timestamp = eff.timestamp;
+      if (creatureTypes !== undefined)
+        out.push({ applies, op: { layer: 4, setCreatureSubtypes: creatureTypes }, timestamp });
+      if (colors !== undefined)
+        out.push({ applies, op: { layer: 5, setColors: colors }, timestamp });
+      if (loseAbilities === true)
+        out.push({ applies, op: { layer: 6, loseAllAbilities: true }, timestamp });
+      if (power !== undefined && toughness !== undefined)
+        out.push({
+          applies,
+          op: {
+            layer: 7,
+            sublayer: 'b',
+            power: { kind: 'const', n: power },
+            toughness: { kind: 'const', n: toughness },
+          },
+          timestamp,
+        });
     } else if (eff.kind === 'denyKeywords' && eff.deniedKeywords !== undefined) {
       out.push({
         applies,
@@ -828,6 +848,11 @@ function applyOpTo(
       if (op.setTypes !== undefined) chars.types = [...op.setTypes];
       if (op.setSubtypes !== undefined) chars.subtypes = [...op.setSubtypes];
       if (op.setSupertypes !== undefined) chars.supertypes = [...op.setSupertypes];
+      if (op.setCreatureSubtypes !== undefined)
+        chars.subtypes = [
+          ...chars.subtypes.filter((subtype) => !CREATURE_TYPES.includes(subtype)),
+          ...op.setCreatureSubtypes,
+        ];
       if (op.removeCreatureType === true) {
         chars.types = chars.types.filter((type) => type !== 'Creature');
         if (!chars.types.includes('Kindred') && !chars.types.includes('Tribal'))

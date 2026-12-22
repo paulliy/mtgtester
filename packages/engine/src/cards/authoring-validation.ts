@@ -1154,7 +1154,11 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       owningScope,
       issues,
     );
-  if (['powerOfTarget', 'countersOnTarget', 'manaValueOfTarget'].includes(String(valueKind))) {
+  if (
+    ['powerOfTarget', 'toughnessOfTarget', 'countersOnTarget', 'manaValueOfTarget'].includes(
+      String(valueKind),
+    )
+  ) {
     if (record['target'] === 'attachedToSource')
       issues.push({
         path: `${path}.target`,
