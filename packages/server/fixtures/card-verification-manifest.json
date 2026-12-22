@@ -10393,15 +10393,16 @@
     "65410f7a-c749-4b23-ad61-8a7136efcad2": {
       "name": "Blur of Blades",
       "oracleSha256": "ea522ddfaffffbcb02069421f8a25bba4867265aa0281ac0b9b4bfcb76e80dc7",
-      "implementationStatus": "unsupported",
-      "unsupportedReason": "The ordinary spell does not bind the chosen creature controller for its second damage instruction.",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Put a -1/-1 counter on target creature. Blur of Blades deals 2 damage to that creature's controller.",
           "implementation": [
-            "unsupported: The ordinary spell does not bind the chosen creature controller for its second damage instruction."
+            "interpreter: putCounters -1/-1 on the target, then 2 damage to that creature's controller"
           ],
-          "engineTestIds": ["blur-of-blades-event-player-contained"],
+          "engineTestIds": [
+            "unsupported-event-player-containment.test.ts::blur-of-blades-damages-the-targets-controller"
+          ],
           "viewerScenarioIds": []
         }
       ],
@@ -10410,15 +10411,16 @@
     "b0c50079-5376-47ff-82c5-d52dbf49afdf": {
       "name": "Consign to the Pit",
       "oracleSha256": "432ac6b2fdf0e5ca024d50ffc83ff7c4678a76afc4d1f3126d4c9a3d5fef3f06",
-      "implementationStatus": "unsupported",
-      "unsupportedReason": "The ordinary spell does not retain the destroyed creature controller for its second damage instruction.",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Destroy target creature. Consign to the Pit deals 2 damage to that creature's controller.",
           "implementation": [
-            "unsupported: The ordinary spell does not retain the destroyed creature controller for its second damage instruction."
+            "interpreter: destroy on the target, then 2 damage to that creature's controller"
           ],
-          "engineTestIds": ["consign-to-the-pit-event-player-contained"],
+          "engineTestIds": [
+            "unsupported-event-player-containment.test.ts::consign-to-the-pit-damages-the-targets-controller"
+          ],
           "viewerScenarioIds": []
         }
       ],
