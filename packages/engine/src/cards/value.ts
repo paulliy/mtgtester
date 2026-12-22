@@ -19,9 +19,9 @@ import { counterCount } from '../state/counters';
  */
 
 import { assertNever } from '../utils/assert-never';
-import type { Color, PlayerId } from '@mtg/shared';
+import type { Color, ObjectId, PlayerId } from '@mtg/shared';
 import type { GameContext } from '../state/types';
-import type { Selector } from './selector';
+import type { Selector, SelectorCandidate } from './selector';
 import { gameStateRead } from './selector';
 import type { ObjectFacts, SourceCastState } from './source-identity';
 import type { EffectRef } from './ability';
@@ -130,6 +130,10 @@ export interface ValueScope {
   targets?: readonly string[];
   /** Mana values of targeted spells as this resolution began, for one it has since countered. */
   targetSpellManaValues?: Record<number, number>;
+  /** Tokens this resolution has created, which "all other creatures" spares (Martial Coup). */
+  createdThisWay?: readonly ObjectId[];
+  /** Targeted cards and spells as this resolution began, for "if it was a creature card". */
+  targetCandidates?: Record<number, SelectorCandidate>;
   /** Card id of the object that fired the trigger. */
   triggerObjectCardId?: string;
   /**

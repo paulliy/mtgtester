@@ -30394,6 +30394,172 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "814e321d-16fd-4f7b-a8d8-2b089be76f2c": {
+      "name": "Resculpt",
+      "oracleSha256": "463abedb8d8689f72907fe62bbbdd9b845b3f1734edb12888918ba9302135a97",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target artifact or creature. Its controller creates a 4/4 blue and red Elemental creature token.",
+          "implementation": [
+            "interpreter: exile target artifact or creature, then createTokenForPlayer for the target's controller, last known once it has left (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/resculpt.test.ts::resculpt-its-controller-gets-the-elemental",
+            "cards/resculpt.test.ts::resculpt-your-own-artifact",
+            "batch50.test.ts::get-lost-maps",
+            "batch50.test.ts::get-lost-indestructible"
+          ],
+          "viewerScenarioIds": [
+            "resculpt-its-controller-gets-the-elemental",
+            "resculpt-your-own-artifact"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d32c6f64-c4b0-4451-8986-a0abc1fc2bb3": {
+      "name": "Descent of the Dragons",
+      "oracleSha256": "036753100e7997f45e8c84fac462fc591b3c410793b293a6239f4180128f94f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy any number of target creatures. For each creature destroyed this way, its controller creates a 4/4 red Dragon creature token with flying.",
+          "implementation": [
+            "interpreter: destroyEachChosen on an any-number slot (one simultaneous destruction), then createTokensForRemoved: one Dragon for each creature destroyed, made by its last controller, all at once"
+          ],
+          "engineTestIds": [
+            "cards/descent-of-the-dragons.test.ts::descent-of-the-dragons-one-each",
+            "cards/descent-of-the-dragons.test.ts::descent-of-the-dragons-indestructible-makes-none",
+            "batch50.test.ts::rampage-of-the-clans-each"
+          ],
+          "viewerScenarioIds": [
+            "descent-of-the-dragons-one-each",
+            "descent-of-the-dragons-indestructible-makes-none"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "61a6341e-0d36-44b6-8026-9c87c8ef61cb": {
+      "name": "Second Harvest",
+      "oracleSha256": "47a2ed9ef5124774343dcd4ff18e12b7b7b884a3d992c5f411f4ed1926bebaee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each token you control, create a token that's a copy of that permanent.",
+          "implementation": [
+            "interpreter: createTokenCopiesOfEach over the tokens you control as it resolves, one creation event (CR 111.1, 707.2)"
+          ],
+          "engineTestIds": [
+            "cards/second-harvest.test.ts::second-harvest-copies-each-token",
+            "batch50.test.ts::parallel-evolution-every-player",
+            "batch50.test.ts::rhys-doubles-tokens"
+          ],
+          "viewerScenarioIds": ["second-harvest-copies-each-token"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2b7c4dab-e432-4b34-b058-3cec5c0d72df": {
+      "name": "Martial Coup",
+      "oracleSha256": "5e26fa238608add370912c01864f75a19155c262551e92eddde213b9cbf26f01",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create X 1/1 white Soldier creature tokens. If X is 5 or more, destroy all other creatures.",
+          "implementation": [
+            "interpreter: create X Soldiers; conditionalEffect on the announced X being 5 or more destroys every creature except the tokens this spell created"
+          ],
+          "engineTestIds": [
+            "cards/martial-coup.test.ts::martial-coup-x-five-destroys-others",
+            "cards/martial-coup.test.ts::martial-coup-x-four-destroys-nothing",
+            "batch50.test.ts::batch50-refusals"
+          ],
+          "viewerScenarioIds": [
+            "martial-coup-x-five-destroys-others",
+            "martial-coup-x-four-destroys-nothing"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9c44e556-4c7a-48bf-a108-c584f69c2cfa": {
+      "name": "Cling to Dust",
+      "oracleSha256": "4bb4afa387a6b86e0f7e48c51d46b46197fb70be3c82332cc77f9e0419f15b0e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target card from a graveyard. If it was a creature card, you gain 3 life. Otherwise, you draw a card.",
+          "implementation": [
+            "interpreter: exile target card from a graveyard; conditionalEffect with targetWas reads the card as it was when the spell began to resolve"
+          ],
+          "engineTestIds": [
+            "cards/cling-to-dust.test.ts::cling-to-dust-creature-card-gains-life",
+            "cards/cling-to-dust.test.ts::cling-to-dust-other-card-draws",
+            "batch50.test.ts::misfortune-teller-otherwise",
+            "batch50.test.ts::cemetery-recruitment-zombie"
+          ],
+          "viewerScenarioIds": [
+            "cling-to-dust-creature-card-gains-life",
+            "cling-to-dust-other-card-draws"
+          ]
+        },
+        {
+          "oracleText": "Escape—{3}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+          "implementation": ["interpreter: escape alternative cost (existing grammar)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "75a4ddf5-1b3c-4dde-a6e4-4346e46cebf1": {
+      "name": "Druidic Satchel",
+      "oracleSha256": "c03e1d54e8036656b427d77e73945eb1d9c5d5ff34b3a4a4cb8b8815d398abb1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}: Reveal the top card of your library. If it's a creature card, create a 1/1 green Saproling creature token. If it's a land card, put that card onto the battlefield under your control. If it's a noncreature, nonland card, you gain 2 life.",
+          "implementation": [
+            "interpreter: revealTopThen with a branch for a creature card, a land card (put onto the battlefield) and a noncreature, nonland card"
+          ],
+          "engineTestIds": [
+            "cards/druidic-satchel.test.ts::druidic-satchel-creature-makes-a-saproling",
+            "cards/druidic-satchel.test.ts::druidic-satchel-land-enters",
+            "cards/druidic-satchel.test.ts::druidic-satchel-other-card-gains-life",
+            "batch50.test.ts::matter-reshaper-declined",
+            "batch50.test.ts::gate-to-the-aether-each-player"
+          ],
+          "viewerScenarioIds": [
+            "druidic-satchel-creature-makes-a-saproling",
+            "druidic-satchel-land-enters",
+            "druidic-satchel-other-card-gains-life"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9a1de7e4-9930-4db3-a8f3-d146d0abf38b": {
+      "name": "Edric, Spymaster of Trest",
+      "oracleSha256": "922f87c576a93579645db51c68d4dc28e0bd1567352c2342ed128160f3b1e8ea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature deals combat damage to one of your opponents, its controller may draw a card.",
+          "implementation": [
+            "interpreter: dealsCombatDamageToPlayer for any creature, toOpponent; drawTarget (optional) for the controller of the creature that dealt the damage"
+          ],
+          "engineTestIds": [
+            "cards/edric-spymaster-of-trest.test.ts::edric-its-controller-may-draw",
+            "cards/edric-spymaster-of-trest.test.ts::edric-may-decline",
+            "batch50.test.ts::essence-sliver-controller"
+          ],
+          "viewerScenarioIds": ["edric-its-controller-may-draw", "edric-may-decline"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

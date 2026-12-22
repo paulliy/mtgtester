@@ -231,6 +231,19 @@ describe('scaffoldCard', () => {
     expect(file.scenarios[0]!.expect).toContainEqual({ life: { player: 'P1', equals: 42 } });
   });
 
+  it("gives a token for the target's controller to the side the target was on", () => {
+    const { file, units } = scaffoldPool("Zuko's Exile");
+    expect(units).toEqual([
+      expect.objectContaining({ part: 'spellAbility', status: 'scaffolded' }),
+    ]);
+    expect(file.scenarios[0]!.expect).toContainEqual({
+      zone: { player: 'P2', zone: 'battlefield', has: ['Clue'] },
+    });
+    expect(file.scenarios[0]!.expect).toContainEqual({
+      zone: { player: 'P1', zone: 'battlefield', lacks: ['Clue'] },
+    });
+  });
+
   it('expects the exact power and toughness a pump gives its target', () => {
     const { file } = scaffoldPool('Giant Growth');
     expect(file.scenarios[0]!.expect).toContainEqual({

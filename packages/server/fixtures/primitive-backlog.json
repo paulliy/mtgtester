@@ -224,74 +224,6 @@
     },
     {
       "rank": 5,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 7,
-      "weightedCards": 7,
-      "weightedDecks": 160137,
-      "slotShare": 0.00019047,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Skullwinder",
-          "rank": 3657,
-          "decks": 45022,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The opponent chooses and returns a card from their own graveyard, but returnCardFromGraveyardToHand is chosen by the ability's controller, and no effect lets a chosen opponent make that choice."
-        },
-        {
-          "name": "Smallpox",
-          "rank": 5272,
-          "decks": 29846,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "Each-player sacrifice ops take only a creature or any permanent, so the schema cannot say that each player sacrifices a land of their choice."
-        },
-        {
-          "name": "Synapse Sliver",
-          "rank": 5742,
-          "decks": 26886,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The draw must go to the Sliver's controller, but draw can address only the ability's controller or the damaged event player."
-        },
-        {
-          "name": "Blightwing Bandit",
-          "rank": 6114,
-          "decks": 25005,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The card looks at the opponent's library (the active player whose turn it is), but a castsSpell trigger's event player is the caster, and the schema offers no way to name the active opponent as the library owner without an announced target the card does not have."
-        },
-        {
-          "name": "Belbe, Corrupted Observer",
-          "rank": 9849,
-          "decks": 12523,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
-        },
-        {
-          "name": "Mana Breach",
-          "rank": 10506,
-          "decks": 11267,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "returnOneToHand has no chooser field, so the schema cannot say that the event player, not the controller, chooses and returns the land."
-        },
-        {
-          "name": "Expedited Inheritance",
-          "rank": 11484,
-          "decks": 9588,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 6,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 5,
@@ -343,7 +275,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -388,7 +320,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 6,
@@ -449,7 +381,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 6,
@@ -505,6 +437,66 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No selector matches creature cards whose mana value equals X, since manaValueAtMost and manaValueAtLeast take only fixed numbers."
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "feature": "Per-player scope and chooser on effects",
+      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
+      "cards": 6,
+      "weightedCards": 6,
+      "weightedDecks": 133251,
+      "slotShare": 0.00015849,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Skullwinder",
+          "rank": 3657,
+          "decks": 45022,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The opponent chooses and returns a card from their own graveyard, but returnCardFromGraveyardToHand is chosen by the ability's controller, and no effect lets a chosen opponent make that choice."
+        },
+        {
+          "name": "Smallpox",
+          "rank": 5272,
+          "decks": 29846,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "Each-player sacrifice ops take only a creature or any permanent, so the schema cannot say that each player sacrifices a land of their choice."
+        },
+        {
+          "name": "Blightwing Bandit",
+          "rank": 6114,
+          "decks": 25005,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The card looks at the opponent's library (the active player whose turn it is), but a castsSpell trigger's event player is the caster, and the schema offers no way to name the active opponent as the library owner without an announced target the card does not have."
+        },
+        {
+          "name": "Belbe, Corrupted Observer",
+          "rank": 9849,
+          "decks": 12523,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
+        },
+        {
+          "name": "Mana Breach",
+          "rank": 10506,
+          "decks": 11267,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "returnOneToHand has no chooser field, so the schema cannot say that the event player, not the controller, chooses and returns the land."
+        },
+        {
+          "name": "Expedited Inheritance",
+          "rank": 11484,
+          "decks": 9588,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
         }
       ]
     },
@@ -2120,6 +2112,10 @@
     },
     {
       "name": "Sword Coast Sailor",
+      "by": "modeled"
+    },
+    {
+      "name": "Synapse Sliver",
       "by": "modeled"
     },
     {
