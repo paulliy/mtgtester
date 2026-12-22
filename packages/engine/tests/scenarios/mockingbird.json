@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "card": "Mockingbird",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mockingbird-copies-within-the-mana-spent",
+      "title": "Mockingbird: three mana copies a three-drop",
+      "clauses": [2],
+      "instructions": [
+        "Cast Mockingbird with X=2 (three mana spent) and copy P2's Scenario Ogre (mana value 3)."
+      ],
+      "expectedOutcome": "P1 has a 5/5 Scenario Ogre with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Mockingbird"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mockingbird.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P2",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mockingbird-cannot-copy-above-the-mana-spent",
+      "title": "Mockingbird: two mana is too little for a three-drop",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Mockingbird with X=1 (two mana spent) with only P2's Scenario Ogre (mana value 3) on the battlefield."
+      ],
+      "expectedOutcome": "It cannot copy Scenario Ogre, so it is a 1/1 with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Mockingbird"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mockingbird.*X=1/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mockingbird",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Mockingbird",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

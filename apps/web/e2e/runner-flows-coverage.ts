@@ -512,6 +512,47 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await chosen.click();
     await confirmButton(page).click();
   }
+  /** Cast `name`, which has no target, for `x`. */
+  async function castWithX(page: Page, name: string, x: number): Promise<void> {
+    await startCast(page, name);
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+  /** Exile Naga Fleshcrafter from the graveyard for its renew ability on Scenario Ogre. */
+  async function renewNaga(page: Page): Promise<void> {
+    const thumb = graveyardThumb(page, 'Naga Fleshcrafter');
+    await passUntil(page, thumb.and(actionable(page)));
+    await thumb.click();
+    await permanent(page, 'P1', 'Scenario Ogre').first().click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+    await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Ogre', '6/6'));
+  }
+  /** Answer "you may have it enter as a copy" once it is asked; null enters it as itself. */
+  async function enterAsCopy(page: Page, of: string | null): Promise<void> {
+    const choice =
+      of === null
+        ? page.getByRole('button', { name: 'Enter normally' })
+        : cardChoice(page, of, 'Copy');
+    await passStackUntil(page, choice);
+    await choice.click();
+  }
+  /** Activate a permanent's one targeted ability (by its button when it has others). */
+  async function activateAtPermanent(
+    page: Page,
+    name: string,
+    label: RegExp,
+    target: [string, string],
+  ): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const button = page.locator('.source-actions').getByRole('button', { name: label }).first();
+    if (await visibleSoon(button)) await button.click();
+    await permanent(page, target[0], target[1]).first().click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
 
   /** Cast a hand card with no targets, without waiting for it to resolve. */
   async function castOnly(page: Page, name: string): Promise<void> {
@@ -5259,6 +5300,134 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Ogre', '1/1'));
       await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
       await expect(inZone(page, 'P1', 'Exile', 'Mass Diminish')).toHaveCount(1);
+    },
+    'vesuva-enters-tapped-as-a-copy': async (page) => {
+      await playLand(page, 'Vesuva');
+      await enterAsCopy(page, 'Scenario Grove');
+      await expect(permanent(page, 'P1', 'Scenario Grove')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Scenario Grove')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Vesuva')).toHaveCount(0);
+    },
+    'vesuva-copies-enters-with-counters': async (page) => {
+      await playLand(page, 'Vesuva');
+      await enterAsCopy(page, 'Scenario Quarry');
+      await expect(permanent(page, 'P1', 'Scenario Quarry').locator('.counters')).toContainText(
+        'charge×2',
+      );
+    },
+    'vesuva-declined-enters-untapped': async (page) => {
+      await playLand(page, 'Vesuva');
+      await enterAsCopy(page, null);
+      await expect(permanent(page, 'P1', 'Vesuva')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Vesuva')).toHaveCount(0);
+    },
+    'body-double-copies-a-graveyard-creature': async (page) => {
+      await castOnly(page, 'Body Double');
+      await enterAsCopy(page, 'Scenario Herald');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(powerToughness(page, 'P1', 'Scenario Herald', '3/3')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Herald')).toHaveCount(1);
+    },
+    'body-double-ignores-other-cards': async (page) => {
+      await castOnly(page, 'Body Double');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Body Double'));
+      await expect(permanent(page, 'P1', 'Body Double')).toHaveCount(0);
+    },
+    'thespians-stage-becomes-a-copy': async (page) => {
+      await activateAtPermanent(page, "Thespian's Stage", /becomes a copy/, [
+        'P2',
+        'Scenario Quarry',
+      ]);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Quarry'));
+      await expect(tapBadge(page, 'P1', 'Scenario Quarry')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Quarry').locator('.counters')).toHaveCount(0);
+    },
+    'thespians-stage-keeps-this-ability': async (page) => {
+      await activateAtPermanent(page, "Thespian's Stage", /becomes a copy/, [
+        'P2',
+        'Scenario Quarry',
+      ]);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Quarry'));
+      await castAt(page, 'Scenario Rest', ['P1', 'Scenario Quarry'], /Scenario Rest[^]*resolves/);
+      await activateAtPermanent(page, 'Scenario Quarry', /becomes a copy/, [
+        'P2',
+        'Scenario Grove',
+      ]);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Grove'));
+      await expect(permanent(page, 'P1', 'Scenario Quarry')).toHaveCount(0);
+    },
+    'mockingbird-copies-within-the-mana-spent': async (page) => {
+      await castWithX(page, 'Mockingbird', 2);
+      await enterAsCopy(page, 'Scenario Ogre');
+      const copy = permanent(page, 'P1', 'Scenario Ogre');
+      await expect(copy.locator('.pt')).toHaveText('5/5');
+      await expect(copy.locator('.keywords[title*="flying" i]')).toHaveCount(1);
+    },
+    'mockingbird-cannot-copy-above-the-mana-spent': async (page) => {
+      await castWithX(page, 'Mockingbird', 1);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mockingbird', '1/1'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'cursed-mirror-attacks-as-a-copy': async (page) => {
+      await castOnly(page, 'Cursed Mirror');
+      await enterAsCopy(page, 'Scenario Ogre');
+      await attack(page, [['Scenario Ogre', 'P3']]);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '35' }));
+    },
+    'cursed-mirror-is-itself-again-next-turn': async (page) => {
+      await castOnly(page, 'Cursed Mirror');
+      await enterAsCopy(page, 'Scenario Ogre');
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+      await attack(page, []);
+      await passUntil(page, permanent(page, 'P1', 'Cursed Mirror'));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+      await expect(powerToughness(page, 'P2', 'Scenario Ogre', '5/5')).toHaveCount(1);
+    },
+    'cursed-mirror-taps-for-red': async (page) => {
+      await castOnly(page, 'Scenario Banner');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Banner'));
+      await expect(tapBadge(page, 'P1', 'Cursed Mirror')).toHaveCount(1);
+    },
+    'evil-twin-destroys-the-original': async (page) => {
+      await castOnly(page, 'Evil Twin');
+      await enterAsCopy(page, 'Scenario Ogre');
+      await activateAtPermanent(page, 'Scenario Ogre', /Destroy target creature/, [
+        'P2',
+        'Scenario Ogre',
+      ]);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
+    },
+    'evil-twin-declined-dies': async (page) => {
+      await castOnly(page, 'Evil Twin');
+      await enterAsCopy(page, null);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Evil Twin'));
+    },
+    'naga-fleshcrafter-enters-as-a-copy': async (page) => {
+      await castOnly(page, 'Naga Fleshcrafter');
+      await enterAsCopy(page, 'Scenario Ogre');
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
+    },
+    'naga-fleshcrafter-renew-copies-each': async (page) => {
+      await renewNaga(page);
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
+      await expect(powerToughness(page, 'P3', 'Scenario Bear', '2/2')).toHaveCount(1);
+      const declare = page.getByRole('button', { name: /Declare attackers/ });
+      await passUntil(page, declare);
+      await declare.click();
+      const rows = page.locator('.combat-assignment-row').filter({ hasText: 'Scenario Ogre' });
+      await expect(rows).toHaveCount(2);
+      for (const at of [0, 1]) await rows.nth(at).getByRole('button', { name: 'P2' }).click();
+      await page.getByRole('button', { name: 'Confirm attacks' }).click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '29' }));
+    },
+    'naga-fleshcrafter-renew-ends': async (page) => {
+      await renewNaga(page);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+      await attack(page, []);
+      await passUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '6/6')).toHaveCount(1);
     },
   };
 }

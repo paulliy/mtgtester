@@ -691,42 +691,6 @@
     },
     {
       "rank": 17,
-      "feature": "Enter-with-counters rider on blink, reanimation and copy",
-      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 92536,
-      "slotShare": 0.00011007,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Altered Ego",
-          "rank": 3901,
-          "decks": 41962,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The copy enters with X additional +1/+1 counters, but addCounterByType takes a fixed number and no other field gives the copy a variable counter count."
-        },
-        {
-          "name": "Valkyrie's Call",
-          "rank": 4937,
-          "decks": 32046,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
-        },
-        {
-          "name": "Recommission",
-          "rank": 7633,
-          "decks": 18528,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
-        }
-      ]
-    },
-    {
-      "rank": 18,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -754,7 +718,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -782,7 +746,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -810,7 +774,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -846,7 +810,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -882,7 +846,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -926,7 +890,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -971,7 +935,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1016,7 +980,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -1044,7 +1008,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -1064,7 +1028,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -1088,6 +1052,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No selector matches a card that shares a creature type with the source, so the kinship look-at-top filter cannot be expressed."
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "feature": "Enter-with-counters rider on blink, reanimation and copy",
+      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 50574,
+      "slotShare": 0.00006015,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Valkyrie's Call",
+          "rank": 4937,
+          "decks": 32046,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
+        },
+        {
+          "name": "Recommission",
+          "rank": 7633,
+          "decks": 18528,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
         }
       ]
     },
@@ -1597,14 +1589,6 @@
       "reason": "The schema's createTokenCopyOf only copies a permanent on the battlefield, and no op creates a token copy of a creature card in a graveyard (with haste and a delayed sacrifice)."
     },
     {
-      "name": "Auton Soldier",
-      "rank": 2016,
-      "decks": 81916,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "Myriad (an attack trigger that makes a tapped and attacking token copy for each other opponent, exiled at end of combat) has no schema form, so the line cannot be implemented exactly."
-    },
-    {
       "name": "Spectacular Showdown",
       "rank": 2671,
       "decks": 62014,
@@ -1832,7 +1816,15 @@
   "ungrouped": [],
   "unblocked": [
     {
+      "name": "Altered Ego",
+      "by": "modeled"
+    },
+    {
       "name": "Ancient Greenwarden",
+      "by": "modeled"
+    },
+    {
+      "name": "Auton Soldier",
       "by": "modeled"
     },
     {

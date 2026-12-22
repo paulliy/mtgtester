@@ -649,6 +649,22 @@ export function selectMatches(
   }
 }
 
+/** Does `selector` read its source's own name or chosen type (so the caller must supply it)? */
+export function selectorReadsSourceIdentity(selector: Selector): boolean {
+  switch (selector.kind) {
+    case 'sameNameAsSource':
+    case 'chosenSubtype':
+      return true;
+    case 'allOf':
+    case 'anyOf':
+      return selector.of.some(selectorReadsSourceIdentity);
+    case 'not':
+      return selectorReadsSourceIdentity(selector.of);
+    default:
+      return false;
+  }
+}
+
 /** Does `selector` compare against its source's power (so the caller must supply it)? */
 export function selectorReadsSourcePower(selector: Selector): boolean {
   switch (selector.kind) {

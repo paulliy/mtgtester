@@ -719,6 +719,7 @@ const effectExpressions = {
   },
   becomeCopyOf: {},
   becomeCopyOfTarget: {},
+  becomeCopyEach: { selector: selector },
   untapEach: { selector: selector },
   untapBoundIf: { condition: condition },
   gainControl: { selector: selector },

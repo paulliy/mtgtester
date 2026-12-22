@@ -66,6 +66,10 @@ const returnedPermanent: ReferenceContract = {
   domains: ['permanent', 'graveyard', 'command'],
   selection: 'ordinary',
 };
+const permanentOrCard: ReferenceContract = {
+  domains: ['permanent', 'graveyard'],
+  selection: 'ordinary',
+};
 const many = (contract: ReferenceContract): ReferenceContract => ({
   ...contract,
   selection: 'counted',
@@ -340,8 +344,9 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   shareTokensWithChosenOpponent: {},
   shareCreatureLifeWithChosenOpponent: {},
   createTokenCopyOf: { ref: permanent },
-  becomeCopyOf: { ref: permanent },
+  becomeCopyOf: { ref: permanentOrCard },
   becomeCopyOfTarget: { target: permanent, ref: permanent },
+  becomeCopyEach: { ref: permanent },
   untapEach: {},
   untapBoundIf: {},
   gainControl: {},

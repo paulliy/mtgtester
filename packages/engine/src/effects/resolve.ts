@@ -84,6 +84,7 @@ import { abilityModeSelections } from '../actions/ability-modes';
 import type {
   AttackRequirementSpec,
   CharacteristicChange,
+  CopyExceptions,
   ManaRider,
   StackAbilitySnapshot,
   TokenSpec,
@@ -91,6 +92,7 @@ import type {
 } from '../cards/ability';
 import type {
   Ability,
+  ActivatedAbility,
   AbilityCost,
   Effect,
   EffectRef,
@@ -160,6 +162,8 @@ import {
   queueVanishingSacrifice,
   applyCopy,
   applyCopyOfCard,
+  restoreCopyBeneath,
+  type ApplyCopyOptions,
   applyTokenCreationReplacements,
   chooseTokenReplacementOrder,
   planTokenCreation,
@@ -9246,47 +9250,55 @@ function* executeAbilityEffects(
         doubleEachPlayerCounter(ctx, source, player, controller.id);
         break;
       }
-      case 'becomeCopyOf': {
-        const targetId = ref(effect.ref);
+      case 'becomeCopyOf':
+      case 'becomeCopyOfTarget':
+      case 'becomeCopyEach': {
+        const copiedId = ref(effect.ref);
         // "Becomes a copy of that creature" after it left: its last known copiable values
         // (CR 608.2h, 707.2), as for a token copy.
-        const target =
-          (targetId === null ? undefined : findPermanent(ctx, targetId)) ??
-          (effect.ref === 'triggerObject' ? lastKnownCopiable(ctx, scope) : undefined);
-        const self = ctx.state.battlefield.find(
-          (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
-        );
-        if (target === undefined || self === undefined || target.cardId === self.cardId) break;
-        applyCopy(ctx, self, target as EnginePermanent, {
-          untilEot: effect.untilEot,
-          addTypes: effect.addTypes,
-          addSupertypes: effect.addSupertypes,
-          nameOverride: effect.nameOverride,
-        });
-        emit(ctx, 'becomeCopy', {
-          source: source.name,
-          target: target.name,
-          untilEot: effect.untilEot === true,
-        });
-        break;
-      }
-      case 'becomeCopyOfTarget': {
-        const targetId = ref(effect.target);
-        const copyId = ref(effect.ref);
-        const target = targetId === null ? undefined : findPermanent(ctx, targetId);
-        const copy = copyId === null ? undefined : findPermanent(ctx, copyId);
-        if (target === undefined || copy === undefined || target.cardId === copy.cardId) break;
-        applyCopy(ctx, target as EnginePermanent, copy as EnginePermanent, {
-          untilEot: effect.untilEot,
-          addTypes: effect.addTypes,
-          addSupertypes: effect.addSupertypes,
-          nameOverride: effect.nameOverride,
-        });
-        emit(ctx, 'becomeCopy', {
-          source: source.name,
-          target: copy.name,
-          untilEot: effect.untilEot === true,
-        });
+        const permanent =
+          (copiedId === null ? undefined : findPermanent(ctx, copiedId)) ??
+          (effect.op === 'becomeCopyOf' && effect.ref === 'triggerObject'
+            ? lastKnownCopiable(ctx, scope)
+            : undefined);
+        const card =
+          permanent !== undefined || copiedId === null
+            ? undefined
+            : ctx.state.players
+                .flatMap((player) => player.graveyard)
+                .find((candidate) => candidate.id === copiedId);
+        const copied = permanent ?? card;
+        if (copied === undefined) break;
+        let copiers: EnginePermanent[];
+        if (effect.op === 'becomeCopyEach') copiers = affectedBy(ctx, source, effect.selector);
+        else if (effect.op === 'becomeCopyOf')
+          copiers = ctx.state.battlefield.filter(
+            (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
+          );
+        else {
+          const copierId = ref(effect.target);
+          const copier = copierId === null ? undefined : findPermanent(ctx, copierId);
+          copiers = copier === undefined ? [] : [copier];
+        }
+        const options: ApplyCopyOptions = {
+          ...effect,
+          ...(effect.hasThisAbility === true ? thisCopyAbility(ctx, source, ability, effect) : {}),
+        };
+        // The copied permanent changes last, so that the others copy the values it had before.
+        const others = copiers.filter((copier) => copier.cardId !== copied.cardId);
+        const itself = copiers.filter((copier) => copier.cardId === copied.cardId);
+        const leavesOutItself = effect.op === 'becomeCopyEach' && effect.other === true;
+        for (const copier of leavesOutItself ? others : [...others, ...itself]) {
+          const name = copier.name;
+          if (permanent !== undefined)
+            applyCopy(ctx, copier, permanent as EnginePermanent, options);
+          else applyCopyOfCard(ctx, copier, copied as EngineCardObject, options);
+          emit(ctx, 'becomeCopy', {
+            source: effect.op === 'becomeCopyEach' ? name : source.name,
+            target: copied.name,
+            untilEot: effect.untilEot === true,
+          });
+        }
         break;
       }
       case 'untapEach':
@@ -14070,6 +14082,51 @@ function* proliferate(
     }
   }
 }
+
+/**
+ * "… and it has this ability": the one ability that is resolving, added to the exceptions so the
+ * copy keeps it (CR 707.9a). It is looked for among the source's copiable abilities as they are
+ * now, which include one an earlier copy kept, then among its definition's, and a trigger whose
+ * source has since become something else is itself the ability it retains.
+ */
+function thisCopyAbility(
+  ctx: GameContext,
+  source: EffectSource,
+  resolving: Ability,
+  exceptions: CopyExceptions,
+): Pick<CopyExceptions, 'addActivatedAbilities' | 'addTriggers'> {
+  const carriesIt = (value: unknown): boolean =>
+    JSON.stringify(value).includes('"hasThisAbility":true');
+  const permanent = ctx.state.battlefield.find(
+    (perm) => perm.cardId === source.cardId && (source.id === undefined || perm.id === source.id),
+  );
+  const activated: ActivatedAbility[] = [];
+  const triggered: Ability[] = [];
+  for (const def of [
+    ...(permanent === undefined ? [] : [copiableDefinition(ctx, permanent)]),
+    getDefByOracleId(ctx, source.oracleId, source.name),
+  ]) {
+    activated.push(...def.activatedAbilities.filter(carriesIt));
+    triggered.push(...def.triggers.filter(carriesIt));
+  }
+  const trigger =
+    resolving.kind === 'triggered'
+      ? (triggered.find((each) => each.description === resolving.description) ?? resolving)
+      : undefined;
+  const activation =
+    resolving.kind === 'triggered'
+      ? undefined
+      : (activated.find((each) => each.ability.description === resolving.description) ??
+        activated[0]);
+  return {
+    addActivatedAbilities: [
+      ...(exceptions.addActivatedAbilities ?? []),
+      ...(activation === undefined ? [] : [activation]),
+    ],
+    addTriggers: [...(exceptions.addTriggers ?? []), ...(trigger === undefined ? [] : [trigger])],
+  };
+}
+
 /** End all until-end-of-turn effects (cleanup, CR 514.2). */
 export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.playerHexproofTurn;
@@ -14096,6 +14153,10 @@ export function endUntilEotEffects(ctx: GameContext): void {
     ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
   ]) {
     if (perm.copyUntilEot !== true || perm.copyOriginal === undefined) continue;
+    if (perm.copyBeneath !== undefined) {
+      restoreCopyBeneath(ctx, perm);
+      continue;
+    }
     const original = perm.copyOriginal;
     perm.oracleId = original.oracleId;
     perm.name = original.name;
