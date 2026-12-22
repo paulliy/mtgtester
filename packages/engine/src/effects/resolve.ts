@@ -8588,7 +8588,12 @@ function* executeAbilityEffects(
             ))
           )
             break;
-          createTokens(ctx, effect.spec, amountOf(effect.count), targetId as PlayerId);
+          yield* createTokenGroups(ctx, [
+            {
+              id: targetId as PlayerId,
+              tokens: [{ spec: effect.spec, count: amountOf(effect.count) }],
+            },
+          ]);
         }
         break;
       }
@@ -8610,7 +8615,7 @@ function* executeAbilityEffects(
             ? [controller.id]
             : playersInApnapOrder(ctx).map((player) => player.id);
         createdThisResolutionEvent.push(
-          ...createTokenGroups(
+          ...(yield* createTokenGroups(
             ctx,
             creators.map((id) => ({
               id,
@@ -8623,7 +8628,7 @@ function* executeAbilityEffects(
                 },
               ],
             })),
-          ),
+          )),
         );
         break;
       }
@@ -8658,7 +8663,7 @@ function* executeAbilityEffects(
           }
           plans.push({ id, tokens });
         }
-        createdThisResolutionEvent.push(...createTokenGroups(ctx, plans));
+        createdThisResolutionEvent.push(...(yield* createTokenGroups(ctx, plans)));
         break;
       }
       case 'revealTopThen': {
@@ -8684,7 +8689,9 @@ function* executeAbilityEffects(
         const matching = effect.branches.filter((entry) =>
           selectMatches(candidate, entry.filter, selectorSource),
         );
-        for (const branch of matching.length > 0 ? matching : [effect.elseBranch]) {
+        const pending: (typeof effect.elseBranch)[] =
+          matching.length > 0 ? [...matching] : [effect.elseBranch];
+        for (let branch = pending.shift(); branch !== undefined; branch = pending.shift()) {
           const put = branch.put;
           if (put !== undefined && player.library.includes(top)) {
             const place =
@@ -8701,7 +8708,13 @@ function* executeAbilityEffects(
                 player.id,
                 `put ${top.name} ${place}?`,
                 `Put it ${place}`,
-                put.declined === 'hand' ? 'Put it into your hand' : 'Leave it on top',
+                put.declined === 'else' &&
+                  effect.elseBranch.put?.to === 'hand' &&
+                  effect.elseBranch.put.may !== true
+                  ? 'Put it into your hand'
+                  : put.to === 'libraryBottom'
+                    ? 'Leave it on top'
+                    : `Don't put it ${place}`,
               ))
             ) {
               if (put.to === 'libraryBottom')
@@ -8713,7 +8726,7 @@ function* executeAbilityEffects(
                   ...(put.tapped === true ? { entersTapped: true } : {}),
                 });
               else yield* moveObject(ctx, top, { zone: put.to });
-            } else if (put.declined === 'hand') yield* moveObject(ctx, top, { zone: 'hand' });
+            } else if (put.declined === 'else') pending.push(effect.elseBranch);
           }
           if (branch.effects.length > 0)
             yield* executeAbility(
@@ -8740,7 +8753,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'eachOpponentCreatesTokens': {
-        createTokensForPlayers(
+        yield* createTokensForPlayers(
           ctx,
           effect.spec,
           amountOf(effect.count),
@@ -8755,7 +8768,7 @@ function* executeAbilityEffects(
           controller.id,
           'to create tokens with you',
         );
-        createTokensForPlayers(ctx, effect.spec, amountOf(effect.count), [
+        yield* createTokensForPlayers(ctx, effect.spec, amountOf(effect.count), [
           controller.id,
           ...(chosen === null ? [] : [chosen]),
         ]);

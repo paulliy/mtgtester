@@ -679,8 +679,12 @@ export interface RevealedCardMove {
   tapped?: true;
   /** "You may put it onto the battlefield": its player chooses. */
   may?: true;
-  /** Where a declined card goes ("Otherwise, put that card into your hand", Matter Reshaper). */
-  declined?: 'hand';
+  /**
+   * A "no" is followed by the else branch: "Otherwise, put that card into your hand" (Matter
+   * Reshaper), "Otherwise, you may put that card on the bottom of your library" (Aid from the
+   * Cowl). Both cards' rulings say it covers a permanent card kept off the battlefield.
+   */
+  declined?: 'else';
 }
 
 export type Effect =

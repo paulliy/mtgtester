@@ -361,7 +361,7 @@ function parseTopCard(
   };
   const branches: Branch[] = [];
   let elseBranch: Omit<Branch, 'filter'> | undefined;
-  let declinedToo = false;
+  let namesDecline = false;
   for (const part of (m[5] as string).split('; ')) {
     if (elseBranch !== undefined) return null;
     const trailing = part.match(
@@ -377,9 +377,7 @@ function parseTopCard(
       const read = action(fallback[1] as string);
       if (read === null) return null;
       elseBranch = read;
-      // "You may put that card onto the battlefield if … Otherwise, …" (Matter Reshaper) and "If
-      // you don't put it onto the battlefield, …" (N'Yami-Class Mother Ship) cover a "no" too.
-      declinedToo = !part.startsWith('otherwise') || /; you may put .+ if it's /.test(s);
+      namesDecline = !part.startsWith('otherwise');
       continue;
     }
     const [noun, text] =
@@ -395,13 +393,14 @@ function parseTopCard(
     branches.push({ filter, ...read });
   }
   if (branches.length === 0) return null;
-  if (declinedToo) {
-    if (elseBranch?.put?.to !== 'hand' || elseBranch.put.may === true) return null;
+  // A "no" to "you may put it onto the battlefield" is followed by the else branch, whether that
+  // says "Otherwise" (Matter Reshaper, Aid from the Cowl; see their rulings) or "If you don't put
+  // it onto the battlefield" (N'Yami-Class Mother Ship), which needs a put that can be declined.
+  if (elseBranch !== undefined)
     for (const branch of branches) {
-      if (branch.put?.may !== true) return null;
-      branch.put = { ...branch.put, declined: 'hand' };
+      if (branch.put?.may === true) branch.put = { ...branch.put, declined: 'else' };
+      else if (namesDecline) return null;
     }
-  }
   return [
     ...before,
     {

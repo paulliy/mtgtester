@@ -2500,8 +2500,23 @@ export function* chooseTokenReplacementOrder(
   count: number,
   controllerId: PlayerId,
 ): GameGen<string[]> {
+  return yield* chooseTokenEventOrder(ctx, [{ spec, count, named: true }], controllerId);
+}
+
+/** The same CR 616.1 choice for one creation event that may hold several kinds of token. */
+function* chooseTokenEventOrder(
+  ctx: GameContext,
+  tokens: readonly TokenGroup[],
+  controllerId: PlayerId,
+): GameGen<string[]> {
   const chosen: string[] = [];
-  if (count <= 0) return chosen;
+  const initial = tokens.filter(({ count }) => count > 0);
+  const first = initial[0];
+  if (first === undefined) return chosen;
+  const total = initial.reduce((sum, { count }) => sum + count, 0);
+  const label = initial.every(({ spec }) => spec.name === first.spec.name)
+    ? `${total} ${first.spec.name} token${total === 1 ? '' : 's'}`
+    : `${total} tokens`;
   const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId));
   if (!all.some((r) => r.kind === 'add') || !all.some((r) => r.kind === 'multiply')) return chosen;
   const outcomeAfter = (groups: readonly TokenGroup[], first: TokenReplacement): string => {
@@ -2526,7 +2541,7 @@ export function* chooseTokenReplacementOrder(
     const outcome = yield {
       decisionType: 'general',
       player: controllerId,
-      prompt: `Choose which effect applies first to creating ${count} ${spec.name} token${count === 1 ? '' : 's'}`,
+      prompt: `Choose which effect applies first to creating ${label}`,
       options: applicable.map((replacement) => {
         const source = ctx.state.battlefield.find(
           (perm) => perm.cardId === replacement.sourceCardId,
@@ -2543,7 +2558,7 @@ export function* chooseTokenReplacementOrder(
     asked.push(pick);
     return pick;
   };
-  let groups: TokenGroup[] = [{ spec, count, named: true }];
+  let groups: TokenGroup[] = [...initial];
   let pending = [...all];
   for (;;) {
     const applicable = pending.filter((r) => tokenReplacementApplies(groups, r));
@@ -2747,13 +2762,13 @@ export function createTokens(
 }
 
 /** Multiple players create tokens simultaneously (CR 101.4), with ownership per creator. */
-export function createTokensForPlayers(
+export function* createTokensForPlayers(
   ctx: GameContext,
   spec: TokenSpec,
   count: number,
   creators: readonly PlayerId[],
-): EnginePermanent[] {
-  return createTokenGroups(
+): GameGen<EnginePermanent[]> {
+  return yield* createTokenGroups(
     ctx,
     [...new Set(creators)].map((id) => ({ id, tokens: [{ spec, count }] })),
   );
@@ -2763,29 +2778,32 @@ export function createTokensForPlayers(
  * One creation event in which each creator makes their own tokens, which may differ ("For each
  * creature destroyed this way, its controller creates …", "for each token you control, create a
  * token that's a copy of it"). Every token enters simultaneously, and a "one or more tokens would
- * be created" replacement sees each creator's tokens as one event (CR 111.1, 614.1a).
+ * be created" replacement sees each creator's tokens as one event (CR 111.1, 614.1a). Each creator,
+ * in the order given, first orders the replacements to their own event (CR 616.1).
  */
-export function createTokenGroups(
+export function* createTokenGroups(
   ctx: GameContext,
   creators: readonly {
     id: PlayerId;
     tokens: readonly { spec: TokenSpec; count: number; multiplied?: true }[];
   }[],
-): EnginePermanent[] {
+): GameGen<EnginePermanent[]> {
+  const orders = new Map<PlayerId, string[]>();
+  const living = creators.filter(({ id }) =>
+    ctx.state.players.some((player) => player.id === id && !player.hasLost),
+  );
+  const groupsOf = (tokens: (typeof creators)[number]['tokens']): TokenGroup[] =>
+    tokens.filter(({ count }) => count > 0).map((token) => ({ ...token, named: true }));
+  for (const { id, tokens } of living)
+    orders.set(id, yield* chooseTokenEventOrder(ctx, groupsOf(tokens), id));
   // Read every creator's multiplier before any token enters. All entries precede any ETB or
   // token-created observation, including additional tokens from the existing replacements.
-  const plans = creators
-    .filter(({ id }) => ctx.state.players.some((player) => player.id === id && !player.hasLost))
-    .map(({ id, tokens }) => ({
-      id,
-      groups: withReadScope(ctx, () =>
-        planTokenCreationIn(
-          ctx,
-          tokens.filter(({ count }) => count > 0).map((token) => ({ ...token, named: true })),
-          id,
-        ),
-      ),
-    }));
+  const plans = living.map(({ id, tokens }) => ({
+    id,
+    groups: withReadScope(ctx, () =>
+      planTokenCreationIn(ctx, groupsOf(tokens), id, orders.get(id)),
+    ),
+  }));
   const created: EnginePermanent[] = [];
   for (const plan of plans)
     created.push(...createPlannedTokens(ctx, plan.groups, plan.id, false).created);

@@ -66,6 +66,7 @@ const SUPPORT = [
   spell('Scenario Levy', 'Instant', 'Create a 1/1 white Soldier creature token.'),
   spell('Scenario Zap', 'Instant', 'Scenario Zap deals 2 damage to any target.'),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
+  spell('Scenario Peek', 'Instant', 'Draw a card.'),
 ];
 
 const P1 = (choose: string, targets?: string[]) => ({
@@ -711,5 +712,83 @@ describe('batch 50', () => {
         ],
       }),
     ).toEqual([]);
+  });
+
+  it('aid-from-the-cowl-declined — Aid from the Cowl: a permanent kept off the battlefield may go to the bottom', () => {
+    const aid = (last: string, top: string) =>
+      play('Aid from the Cowl', {
+        seats: {
+          P1: {
+            battlefield: ['Aid from the Cowl', 'Scenario Giant', 'Mountain', 'Mountain'],
+            hand: ['Scenario Doom', 'Scenario Peek'],
+            libraryTop: ['Scenario Bear', 'Scenario Zombie'],
+          },
+        },
+        script: [
+          P1('/^Cast Scenario Doom/', ['Scenario Giant']),
+          P1("Don't put it onto the battlefield"),
+          P1(last),
+          // The next draw shows what is on top.
+          P1('/^Cast Scenario Peek/'),
+        ],
+        continue: { throughCombat: true, toPostcombatMain: true, toEndStep: true },
+        expect: [
+          { zone: { player: 'P1', zone: 'battlefield', lacks: ['Scenario Bear'] } },
+          { zone: { player: 'P1', zone: 'hand', has: [top] } },
+        ],
+      });
+    expect(aid('Put it on the bottom of your library', 'Scenario Zombie')).toEqual([]);
+    expect(aid('Leave it on top', 'Scenario Bear')).toEqual([]);
+  });
+
+  it('second-harvest-replacement-order — Second Harvest: its controller orders Queen Allenal and Doubling Season', () => {
+    // Doubling Season first each time: 1 doubled plus 1 is 3 Soldiers, then 3 doubled plus 1 is 7.
+    // Queen Allenal first: (1 + 1) doubled is 4, then (4 + 1) doubled is 10 (CR 616.1).
+    const harvest = (first: string, soldiers: number) =>
+      play('Second Harvest', {
+        seats: {
+          P1: {
+            hand: ['Scenario Rally', 'Second Harvest'],
+            battlefield: [
+              'Forest',
+              'Forest',
+              'Forest',
+              'Forest',
+              'Plains',
+              { card: 'Queen Allenal of Ruadach', tapped: true },
+              'Doubling Season',
+            ],
+          },
+        },
+        script: [P1('/^Cast Scenario Rally/'), P1(first), P1('/^Cast Second Harvest/'), P1(first)],
+        expect: [{ event: { type: 'tokenCreated', payload: 'Soldier', count: soldiers } }],
+      });
+    expect(harvest('/^Doubling Season: twice/', 10)).toEqual([]);
+    expect(harvest('/^Queen Allenal of Ruadach: /', 14)).toEqual([]);
+  });
+
+  it("resculpt-replacement-order — Resculpt: the token's creator orders its replacements", () => {
+    const resculpt = (first: string, soldiers: number) =>
+      play('Resculpt', {
+        seats: {
+          P1: {
+            hand: ['Resculpt'],
+            battlefield: [
+              'Island',
+              'Island',
+              'Scenario Relic',
+              { card: 'Queen Allenal of Ruadach', tapped: true },
+              'Doubling Season',
+            ],
+          },
+        },
+        script: [P1('/^Cast Resculpt/', ['Scenario Relic']), P1(first)],
+        expect: [
+          { event: { type: 'tokenCreated', payload: 'Elemental', count: 2 } },
+          { event: { type: 'tokenCreated', payload: 'Soldier', count: soldiers } },
+        ],
+      });
+    expect(resculpt('/^Doubling Season: twice/', 1)).toEqual([]);
+    expect(resculpt('/^Queen Allenal of Ruadach: /', 2)).toEqual([]);
   });
 });
