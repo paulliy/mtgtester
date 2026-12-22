@@ -5366,5 +5366,16 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, 'Match the Odds');
       await passStackUntil(page, powerToughness(page, 'P1', 'Ally', '4/4'));
     },
+    'wurm-opponents-lose-life': async (page) => {
+      await castOnly(page, 'Massacre Wurm');
+      // One death trigger for each opponent, put on the stack in an order you choose.
+      const first = page.getByRole('button', { name: /event player: P2/ }).first();
+      await passStackUntil(page, first);
+      await first.click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P4').filter({ hasText: '40' })).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ox')).toHaveCount(1);
+    },
   };
 }
