@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2152 | 11.59% |
-| subject | 1522 | 6.95% |
-| effect | 1490 | 6.55% |
+| line | 2188 | 11.71% |
+| subject | 1518 | 6.92% |
+| effect | 1462 | 6.50% |
 | trigger event | 180 | 0.77% |
 | cost | 177 | 0.74% |
-| target | 147 | 0.64% |
-| condition | 122 | 0.52% |
+| target | 146 | 0.64% |
+| condition | 120 | 0.50% |
 | amount | 93 | 0.34% |
-| card filter | 23 | 0.09% |
+| card filter | 22 | 0.08% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2152)
+## line (2188)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1522)
+## subject (1518)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 28 × `target creature` (Fists of Flame, Basilisk Gate, Renegade Tactics)
@@ -55,10 +55,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `players` (Everybody Lives!, Winter Moon, Winter Orb)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
 
-## effect (1490)
+## effect (1462)
 
-- 34 × `look at the top n cards of your library` (Loot, Exuberant Explorer, Experimental Augury, Lim-Dûl's Vault)
-- 12 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
+- 22 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
+- 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
 - 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (147)
+## target (146)
 
 - 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 
-## condition (122)
+## condition (120)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -163,7 +163,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
-## card filter (23)
+## card filter (22)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
@@ -176,10 +176,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `creature card and all other cards with the same name as that` (Echoing Return)
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
 - 1 × `activate abilities` (Cryptic Trilobite)
-- 1 × `card that shares a creature type with that creature` (Conjurer's Mantle)
 - 1 × `instant, sorcery,` (Scholar of the Lost Trove)
 - 1 × `historic permanent card` (Thran Temporal Gateway)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
+- 1 × `artifact, creature,` (Excava, the Risen Past)
 
 ## spell filter (11)
 

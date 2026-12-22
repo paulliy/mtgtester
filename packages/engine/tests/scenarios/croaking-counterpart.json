@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Croaking Counterpart",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "croaking-counterpart-makes-a-frog",
+      "title": "Croaking Counterpart: copy a creature as a 1/1 green Frog",
+      "clauses": [1],
+      "instructions": ["Cast Croaking Counterpart on P2's Scenario Ogre."],
+      "expectedOutcome": "P1 has a 1/1 token copy of Scenario Ogre. P2's own Scenario Ogre is still 3/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Croaking Counterpart"],
+          "battlefield": ["Forest", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Croaking Counterpart/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

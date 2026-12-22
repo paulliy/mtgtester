@@ -11,6 +11,7 @@ import type { Condition } from '../condition';
 import { allOf, anyOf, manaValueAtMost, not, ofType, YOURS, type Selector } from '../selector';
 import { constant, type Value } from '../value';
 
+import { parseConditionClause } from './condition';
 import { parseCreateTokenSentence } from './effect';
 import { knowsX, parseScope, type PlayerVerbOptions } from './player-verb';
 import { parseMassSubject, parseSearchFilter, type SlotAllocator } from './subject';
@@ -76,6 +77,7 @@ export function parseFollowUpSentence(
     parseForEachRemoved(s, card, opts) ??
     parseForEachPermanent(s, card, sentence) ??
     parseIfXIsAtLeast(s, card, opts, sentence) ??
+    parseIfNow(s, card, opts, sentence) ??
     parseIfItWas(s, card, opts, sentence) ??
     parseTopCard(s, card, opts, sentence) ??
     parseCopyOfTarget(s, opts)
@@ -228,6 +230,38 @@ function parseIfXIsAtLeast(
       else: [],
     },
   ];
+}
+
+/**
+ * "If it's your turn, scry 2." (Fated Infatuation), "If you control an Eldrazi, you gain 3 life."
+ * (Horrific Assault): a fact checked as this sentence is reached (CR 608.2c). "If you controlled
+ * that artifact, …" (Gleeful Demolition) is about the target as it was when this began to resolve.
+ */
+function parseIfNow(
+  s: string,
+  card: OracleCard,
+  opts: FollowUpOptions,
+  sentence: Sentence,
+): Effect[] | null {
+  const m = s.match(/^if (it's (?:not )?your turn|you control(?:led)? [^,]+), (.+)$/);
+  // "Instead" replaces an earlier instruction, which this only adds to.
+  if (m === null || /\b(?:instead|end the turn)\b/.test(m[2] as string)) return null;
+  const clause = m[1] as string;
+  let condition: Condition | null;
+  if (clause.startsWith('you controlled ')) {
+    if (
+      !/^you controlled that (?:artifact|creature|enchantment|land|permanent)$/.test(clause) ||
+      typeof opts.lastTarget !== 'number'
+    )
+      return null;
+    condition = { kind: 'targetWas', target: opts.lastTarget, selector: YOURS };
+  } else if (/\b(?:it|that|those|neither|this way|returned)\b/.test(clause.replace(/^it's /, ''))) {
+    return null;
+  } else condition = parseConditionClause(clause, card);
+  const then = condition === null ? null : sentence(m[2] as string);
+  return condition === null || then === null
+    ? null
+    : [{ op: 'conditionalEffect', condition, then, else: [] }];
 }
 
 /**

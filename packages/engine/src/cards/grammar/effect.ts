@@ -38,6 +38,7 @@ import type {
   TriggerSpec,
 } from '../ability';
 import {
+  CARD_TYPE_SINGULARS,
   COLOR_WORDS,
   FIVE_COLORS,
   KEYWORD_SET,
@@ -105,6 +106,8 @@ import {
 } from './follow-ups';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { parseDamageSentence } from './damage';
+import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
+import { parseDig } from './dig';
 import { parseCopyExceptions } from './copy';
 import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
@@ -546,40 +549,103 @@ function parseTokenCopyWithExceptions(
   refFor: (subject: string) => EffectRef | null,
 ): Effect[] | null {
   const general = s.match(
-    /^create a (tapped )?token that's a copy of (it|that creature|equipped creature|(?:another )?target .+?)(?:,? except (.+))?$/,
+    /^create (a|an|x|\w+) (tapped )?(and attacking )?tokens? (?:that's a copy|that are copies) of (it|that creature|equipped creature|enchanted creature|(?:another )?target .+?)(?:,? except (.+))?$/,
   );
   if (general === null) return null;
-  const subject = general[2] as string;
+  // "Tapped and attacking" is one phrase; "create an attacking token" is not printed this way.
+  if (general[3] !== undefined && general[2] === undefined) return null;
+  const subject = general[4] as string;
   // A plain "copy of it" is the older form above; this one needs an exception or a target.
-  if (general[3] === undefined && !subject.includes('target ')) return null;
+  if (
+    general[5] === undefined &&
+    !subject.includes('target ') &&
+    subject !== 'enchanted creature' &&
+    general[3] === undefined
+  )
+    return null;
+  const count = parseCountPhrase(general[1] as string) ?? (general[1] === 'x' ? X_VALUE : null);
+  if (count === null) return null;
+  const except = parseTokenCopyExceptions(
+    (general[5] ?? '').replace(/^(?:the token|they) /, 'it '),
+    card,
+  );
+  if (except === null) return null;
   const ref = refFor(subject);
   if (ref === null) return null;
-  let except = (general[3] ?? '').replace(/^the token /, 'it ');
-  let pt2: { power: number; toughness: number } | undefined;
-  const pt = except.match(/(?:^|,? and |, )it's (\d+)\/(\d+)(?=$|,| and )/);
-  if (pt !== null) {
-    pt2 = { power: Number(pt[1]), toughness: Number(pt[2]) };
-    except = except.replace(pt[0], '').replace(/^(?:,? and |, )/, '');
-  }
-  const exceptions =
-    except === '' ? {} : parseCopyExceptions(except.replace(/\bit's not\b/g, "it isn't"), card);
-  if (exceptions === null) return null;
-  const carried: ReadonlySet<string> = new Set(['removeSupertypes', 'addTypes', 'addKeywords']);
-  if (Object.keys(exceptions).some((field) => !carried.has(field))) return null;
   return [
     {
       op: 'createTokenCopyOf',
       ref,
-      count: constant(1),
-      ...(general[1] === undefined ? {} : { tapped: true as const }),
-      ...(exceptions.removeSupertypes?.includes('Legendary') === true
-        ? { exceptNonLegendary: true }
-        : {}),
-      ...(exceptions.addTypes === undefined ? {} : { addTypes: exceptions.addTypes }),
-      ...(exceptions.addKeywords === undefined ? {} : { addKeywords: exceptions.addKeywords }),
-      ...(pt2 === undefined ? {} : { powerOverride: pt2.power, toughnessOverride: pt2.toughness }),
+      count,
+      ...(general[2] === undefined ? {} : { tapped: true as const }),
+      ...(general[3] === undefined ? {} : { attacking: true as const }),
+      ...except,
     },
   ];
+}
+
+const X_VALUE: Value = { kind: 'xValue' };
+type TokenCopyExceptions = Partial<
+  Omit<Extract<Effect, { op: 'createTokenCopyOf' }>, 'op' | 'ref' | 'count'>
+>;
+
+/** "it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types". */
+function parseTokenCopyExceptions(text: string, card: OracleCard): TokenCopyExceptions | null {
+  let except = text;
+  const out: TokenCopyExceptions = {};
+  // "it's 1/1" / "it's a 1/1 green Frog" / "it's a 3/3 black Zombie creature in addition to …":
+  // power and toughness, then a color, then the types it is.
+  const sized = except.match(
+    /(?:^|,? and |, )it's (?:an? )?(\d+)\/(\d+)(?: (white|blue|black|red|green))?((?: [a-z]+)*?)( in addition to its other (colors and )?types)?(?=$|,? and it |,? and it's|, it )/,
+  );
+  if (sized !== null) {
+    out.powerOverride = Number(sized[1]);
+    out.toughnessOverride = Number(sized[2]);
+    const color = sized[3] === undefined ? undefined : COLOR_WORDS[sized[3]];
+    if (color !== undefined) {
+      // "In addition to its other colors": the color joins them; otherwise it is the only one.
+      if (sized[6] !== undefined) out.addColors = [color as Color];
+      else out.setColors = [color as Color];
+    }
+    const subtypes: string[] = [];
+    for (const word of (sized[4] as string).trim().split(' ')) {
+      if (word === '') continue;
+      const type = CARD_TYPE_SINGULARS[word];
+      const subtype = type === undefined ? CREATURE_TYPE_BY_LOWER.get(word) : undefined;
+      if (type !== undefined) (out.addTypes ??= []).push(type);
+      else if (subtype !== undefined) subtypes.push(subtype);
+      else return null;
+    }
+    // Without "in addition", a card type would replace the copied ones, which is not read.
+    if (sized[5] === undefined && out.addTypes !== undefined) return null;
+    if (subtypes.length > 0) {
+      if (sized[5] === undefined) out.setCreatureSubtypes = subtypes;
+      else out.addSubtypes = subtypes;
+    }
+    except = except.replace(sized[0], '').replace(/^(?:,? and |, )/, '');
+  }
+  if (except === '') return out;
+  const more = parseCopyExceptions(except.replace(/\bit's not\b/g, "it isn't"), card);
+  if (more === null) return null;
+  // Only these reach a token's copiable values; any other exception stays unread.
+  const carried: ReadonlySet<string> = new Set([
+    'removeSupertypes',
+    'addTypes',
+    'addSubtypes',
+    'addKeywords',
+    'addTriggers',
+  ]);
+  if (Object.keys(more).some((field) => !carried.has(field))) return null;
+  const addTypes = [...(out.addTypes ?? []), ...(more.addTypes ?? [])];
+  const addSubtypes = [...(out.addSubtypes ?? []), ...(more.addSubtypes ?? [])];
+  return {
+    ...out,
+    ...(more.removeSupertypes?.includes('Legendary') === true ? { exceptNonLegendary: true } : {}),
+    ...(addTypes.length > 0 ? { addTypes } : {}),
+    ...(addSubtypes.length > 0 ? { addSubtypes } : {}),
+    ...(more.addKeywords === undefined ? {} : { addKeywords: more.addKeywords }),
+    ...(more.addTriggers === undefined ? {} : { addTriggers: more.addTriggers }),
+  };
 }
 
 /** An effect whose only object is the ability's own source ("put a counter on this creature"). */
@@ -597,7 +663,7 @@ function actsOnlyOnSource(effect: Effect): boolean {
 export function parseCreateTokenSentence(
   s: string,
   card: OracleCard,
-  opts: { triggerObject?: boolean; thatMany?: Value },
+  opts: { triggerObject?: boolean; thatMany?: Value; departedSelf?: boolean },
 ): Effect[] | null {
   // The copy form first: it shares the "create a token" prefix but nothing else.
   // Per-opponent attacking tokens (Adeline, Ainok Strike Leader, Endless Foot Assault).
@@ -679,10 +745,13 @@ export function parseCreateTokenSentence(
   }
   {
     const copy = parseTokenCopyWithExceptions(s, card, (subject) => {
+      if (subject === 'it' && opts.departedSelf === true) return 'source';
       if (subject === 'it' || subject === 'that creature')
         return opts.triggerObject === true ? 'triggerObject' : null;
       if (subject === 'equipped creature')
         return card.subtypes.includes('Equipment') ? 'attachedToSource' : null;
+      if (subject === 'enchanted creature')
+        return card.subtypes.includes('Aura') ? 'attachedToSource' : null;
       return null;
     });
     if (copy !== null) return copy;
@@ -1166,7 +1235,25 @@ class VoteTargetRefused extends Error {}
  * refer to "them" and "the rest", which only mean anything relative to the first. Parsing them
  * independently would need the IR to carry a revealed set between ops, which it does not.
  */
-export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] | null {
+export function parseLookAtTopBlock(
+  lower: string,
+  card: OracleCard,
+  opts: Parameters<typeof parseDig>[2] = {},
+): Effect[] | null {
+  const whole = parseLookAtTopCore(lower, card) ?? parseDig(lower.replace(/\.$/, ''), card, opts);
+  if (whole !== null) return whole;
+  // A sentence after the dig that stands on its own ("Create a 0/1 … Eldrazi Spawn creature token
+  // …", Malevolent Rumble; "You gain 8 life.").
+  const sentences = splitSentences(lower);
+  const last = sentences.at(-1);
+  if (sentences.length < 3 || last === undefined || !/^(?:create|you gain) /.test(last))
+    return null;
+  const dig = parseDig(sentences.slice(0, -1).join('. '), card, opts);
+  const tail = dig === null ? null : parseEffectSentence(last, () => -1, card, {});
+  return dig === null || tail === null ? null : [...dig, ...tail];
+}
+
+function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
   const normalized = lower.replace(/\.$/, '');
   // "Mill four cards. You may put a creature card from among them into your hand." (Eerie
   // Gravestone's kin) and "Mill five cards, then return a creature card milled this way to your
@@ -2189,6 +2276,8 @@ function parseEffectSentenceUntraced(
     attachedDies?: boolean;
     /** Every head is one other permanent dying ("Whenever a creature you control dies"). */
     diedTriggerObject?: boolean;
+    /** The event player is the controller of the permanent that triggered this. */
+    subjectController?: boolean;
     /** The ability functions while its source is in the graveyard (CR 113.6k). */
     sourceInGraveyard?: boolean;
     /** Every head is a spell being cast: "it" / "that spell" is the spell (CR 603.2). */
@@ -2701,7 +2790,7 @@ function parseEffectSentenceUntraced(
   if (
     opts.lastTarget !== undefined &&
     opts.lastTargetHere === true &&
-    !(opts.afterCreateToken === true && /^it /.test(s))
+    !(opts.afterCreateToken === true && /^it |^(?:then )?put .+ on (?:it|them)\b/.test(s))
   ) {
     const target = opts.lastTarget;
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
@@ -2767,6 +2856,27 @@ function parseEffectSentenceUntraced(
         : { op: 'exileCreatedTokensAtNextEndStep' },
     ];
   if (opts.afterCreateToken === true) {
+    // "Put six +1/+1 counters on it." (Applied Geometry), "… X +1/+1 counters on it, where X is
+    // the number of cards in your library" (Body of Research), "… a +1/+1 counter on it for each
+    // creature your opponents control" (Match the Odds): the token, not an earlier target.
+    const put = s.match(
+      /^(?:then )?put (\w+|a number of) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on (?:it|them|each of them|that token|those tokens)(?:, where x is (.+)| equal to (.+)| for each (.+))?$/,
+    );
+    if (put !== null) {
+      const word = put[1] as string;
+      const phrase =
+        put[3] ?? put[4] ?? (put[5] === undefined ? undefined : `the number of ${put[5]}`);
+      let count: Value | number | null;
+      if (phrase === undefined) count = counterCount(word, opts, card);
+      else {
+        // Each phrasing goes with its own count word; anything else is not this sentence.
+        const expected = put[3] !== undefined ? 'x' : put[4] !== undefined ? 'a number of' : 'a';
+        count = word === expected ? parseDynamicCountValue(phrase, card, opts) : null;
+      }
+      return count === null
+        ? null
+        : [{ op: 'putCountersOnCreatedTokens', counter: put[2] as string, count }];
+    }
     const m = s.match(
       /^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+)( until end of turn)?$/,
     );
@@ -4264,8 +4374,21 @@ function parseEffectSentenceUntraced(
             },
           ];
       }
-      if (s === "~ deals 2 damage to that creature's controller") {
-        return [{ op: 'dealDamage', target: 'eventPlayer', amount: constant(2) }];
+      // "Whenever a land enters, ~ deals 2 damage to that land's controller" (Zo-Zu the
+      // Punisher): the trigger's own permanent. "Destroy target creature. ~ deals 3 damage to that
+      // creature's controller" (Unlicensed Disintegration): the target's controller, as last known.
+      {
+        const m = s.match(
+          /^~ deals (\d+) damage to that (?:creature|land|artifact|enchantment|permanent)'s controller$/,
+        );
+        const target: EffectRef | null =
+          opts.lastTarget !== undefined
+            ? { controllerOf: opts.lastTarget }
+            : opts.subjectController === true
+              ? 'eventPlayer'
+              : null;
+        if (m !== null && target !== null)
+          return [{ op: 'dealDamage', target, amount: constant(Number(m[1])) }];
       }
       if (
         s === "~ deals damage equal to the number of spells you've cast this turn to any target" ||
@@ -5635,6 +5758,25 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // as it resolves (CR 603.4).
     condition = { kind: 'attackedPlayerHasMostLifeAmongOpponents' };
     body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === "it wasn't cast" &&
+    heads.every(
+      (head) =>
+        head.when === 'enters' && head.subject.kind === 'permanent' && head.aggregate === undefined,
+    )
+  ) {
+    // "Whenever another nontoken creature you control enters, if it wasn't cast" (Preston).
+    condition = { kind: 'triggerObjectWasNotCast' };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    /^(?:it's not|it isn't|it wasn't) a token$/.test(iff[1] as string) &&
+    heads.every((head) => 'subject' in head && head.subject.kind === 'self')
+  ) {
+    // "When this creature dies, if it's not a token" (Vaultborn Tyrant): the source itself.
+    condition = { kind: 'sourceMatches', selector: { kind: 'not', of: { kind: 'isToken' } } };
+    body = iff[2] as string;
   } else if (iff !== null && /^this (?:card|creature) is in your graveyard$/.test(iff[1]!)) {
     condition = { kind: 'sourceInGraveyard' };
     body = iff[2] as string;
@@ -5731,10 +5873,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // (Dingus Staff): the event player is the dying creature's controller as it last existed on
   // the battlefield (CR 603.10a). One dying creature per firing, so not for aggregate heads.
   if (
-    / that creature's controller\b/.test(body) &&
+    / that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
     heads.every(
       (head) =>
-        head.when === 'dies' &&
+        (head.when === 'dies' || head.when === 'enters') &&
         'subject' in head &&
         head.subject.kind === 'permanent' &&
         head.aggregate === undefined,
@@ -5984,6 +6126,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ),
     enchantedPlayerAttacked: heads.every((head) => head.when === 'enchantedPlayerAttacked'),
     castSpellTrigger: heads.every((head) => head.when === 'castsSpell'),
+    subjectController: heads.every(
+      (head) =>
+        'subjectControllerIsEventPlayer' in head && head.subjectControllerIsEventPlayer === true,
+    ),
     diedTriggerObject: heads.every(
       (head) =>
         head.when === 'dies' &&
@@ -6036,7 +6182,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
           alloc,
           heads.every((head) => head.when === 'dealsCombatDamageToPlayer'),
         ) ??
-        parseLookAtTopBlock(body, card) ??
+        parseLookAtTopBlock(body, card, opts) ??
         parseExileTopPlayableBlock(body) ??
         parseAddManaTriggerBlock(body, card) ??
         parseHellkiteCourserBlock(body, alloc, card) ??
@@ -6499,7 +6645,7 @@ function parseBatch4Forms(
   s: string,
   alloc: SlotAllocator,
   card: OracleCard,
-  opts: { selfSubject?: boolean },
+  opts: { selfSubject?: boolean; departedSelf?: boolean; sourceInGraveyard?: boolean },
 ): Effect[] | null {
   // "Each player sacrifices a creature of their choice" (Fleshbag Marauder): APNAP choices, then
   // every chosen creature is sacrificed at once (CR 101.4).
@@ -6573,6 +6719,15 @@ function parseBatch4Forms(
     !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
   )
     return [{ op: 'sacrifice', target: 'source' }];
+  // "At the beginning of the end step, exile this creature.": the source while it is still that
+  // permanent; an ability of its own departure has nothing left on the battlefield to exile.
+  if (
+    /^exile (?:~|this (?:artifact|creature|enchantment|land|permanent))$/.test(s) &&
+    opts.departedSelf !== true &&
+    opts.sourceInGraveyard !== true &&
+    !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
+  )
+    return [{ op: 'exileSource' }];
   // Populate (CR 701.36): copy a creature token you control, chosen on resolution.
   if (s === 'populate') return [{ op: 'populate' }];
   // "At the beginning of your upkeep, sacrifice a creature other than this creature." (Demonic

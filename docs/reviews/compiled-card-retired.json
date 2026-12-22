@@ -163,6 +163,13 @@
       "reason": "The interpreter reads this line since coverage batch 50."
     },
     {
+      "name": "Arterial Flow",
+      "oracleId": "f5e2fb92-4678-410c-8c83-42aead9d29d3",
+      "patchSha256": "0f6120c1ca3b417282ae305aba735d3ea2c5e4d4fdaf742cc32b697ad8e1fda7",
+      "batch": "chunk-011",
+      "reason": "The grammar reads this line (coverage batch 53)."
+    },
+    {
       "name": "Artifact Mutation",
       "oracleId": "e77e8768-3ea8-44f9-aba6-1e023e006946",
       "patchSha256": "7ff9b5b06986797f14fea6153d9d513cf9cd9a31849c450990e95c9cd65a68a6",
@@ -182,6 +189,13 @@
       "patchSha256": "86a17510e6f8c6f9d240c3a4bc0107539e935cbfab7b8de9e46a4489f340fcaa",
       "batch": "chunk-015",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Attuma, Atlantean Warlord",
+      "oracleId": "e3b70a85-4296-411f-a673-7992b0c8a9aa",
+      "patchSha256": "8c34c47e8b6351fd4646c3f4194131bac7773236003aa2a734cb2c2ece52b59b",
+      "batch": "chunk-014",
+      "reason": "The grammar reads this line (coverage batch 53)."
     },
     {
       "name": "Awakening",
@@ -534,6 +548,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Commune with Evil",
+      "oracleId": "0248bf01-14e0-4a39-ba3a-5177fe272fe9",
+      "patchSha256": "05ac643752f14f15ab7736980e69724237964a687ee182143c9a618999a26732",
+      "batch": "chunk-014",
+      "reason": "The grammar reads this dig (coverage batch 53)."
+    },
+    {
       "name": "Commune with the Gods",
       "oracleId": "6042a806-6e6a-4f1d-9563-5932a17f32f9",
       "patchSha256": "233189283f5b9db4d81d9f4ec31ddbbf77dce6d8444462e5f6f2afc1aedfaa7f",
@@ -702,6 +723,13 @@
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
+      "name": "Destructive Revelry",
+      "oracleId": "7165fade-ea96-4026-bc80-620729b8f70c",
+      "patchSha256": "31a207952de7caf30766edac2d5e27da42611d6a52bbf4673d840200777c77fa",
+      "batch": "chunk-013",
+      "reason": "The grammar reads this line (coverage batch 53)."
+    },
+    {
       "name": "Devastating Onslaught",
       "oracleId": "2e17cd4c-ebf0-40d0-b52d-b4d84bbcf7b3",
       "patchSha256": "9130c00e72c379f1b6ef6be05d8861a5737e578f801f8dfa390c6caca2c6e92a",
@@ -791,6 +819,13 @@
       "patchSha256": "4070d0b2f6744d0d8b6123fc83e4718afc815fe0b413f3139561e8e2b35658fa",
       "batch": "chunk-005",
       "reason": "The self cost-reduction grammar now reads \"as long as\" conditions, so the interpreter models this line itself."
+    },
+    {
+      "name": "Drawn from Dreams",
+      "oracleId": "77acdc13-e1b5-4a6c-9be1-b987e8256f10",
+      "patchSha256": "034298cef876e40e109c274166189612481fda667500062ae71dabec8e367a01",
+      "batch": "chunk-013",
+      "reason": "The grammar reads this dig (coverage batch 53)."
     },
     {
       "name": "Dreadwing Scavenger",
@@ -1155,6 +1190,20 @@
       "patchSha256": "e456b418cf0f932b7ccd30a05557be7fa41aa39f531e8ef5d030b6c12a6f4952",
       "batch": "chunk-003",
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
+      "name": "Gimli of the Glittering Caves",
+      "oracleId": "f6747295-d21d-40d7-bc70-baa4a37ae668",
+      "patchSha256": "5fce2d9d3b05c1919c58d023e294e5ab23f83ae7e0e54251a29a8cb195efe1ef",
+      "batch": "chunk-003",
+      "reason": "The grammar reads this line (coverage batch 53)."
+    },
+    {
+      "name": "Gimli, Counter of Kills",
+      "oracleId": "96ebcd8b-ae3c-47b0-b895-bfc9848713e5",
+      "patchSha256": "1a324e7fe278300eceb1fa4853827d3b5790ff3a0d672b748b0369267f21aeb0",
+      "batch": "chunk-007",
+      "reason": "The grammar reads this line (coverage batch 53)."
     },
     {
       "name": "Gimli's Axe",
@@ -1878,6 +1927,13 @@
       "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
     },
     {
+      "name": "Memorial to Unity",
+      "oracleId": "a74494ef-aa35-4830-9b4c-47bff5270efc",
+      "patchSha256": "3a3cedcd03515d1fa3a6bf1005cd3a9b7a56969a49b56fc0089eecdcc8370070",
+      "batch": "chunk-016",
+      "reason": "The grammar reads this dig (coverage batch 53)."
+    },
+    {
       "name": "Merchant Scroll",
       "oracleId": "86cebe2a-95e7-4f22-99cc-e805aeaf347e",
       "patchSha256": "476c52dbd6b3198f300d87fbb8a0ee538d0aa235391182344f88f4a679507019",
@@ -1890,6 +1946,13 @@
       "patchSha256": "665eb52100fe5cd15c5c45a1bda28d3c9c3316a0ecab7f8e8b9a69de73951ade",
       "batch": "chunk-007",
       "reason": "Owner review on PR #72, 2026-11-17: the reward follows even when the counter removal fails (source destroyed in response)."
+    },
+    {
+      "name": "Meriadoc Brandybuck",
+      "oracleId": "fec6a4a7-4ded-4062-b99b-c1826dea7113",
+      "patchSha256": "a7c08e80d3cb32d401f59f8121ff4006ad0f01b0e4a6bd70edcb682083a2beaa",
+      "batch": "chunk-007",
+      "reason": "The grammar reads this line (coverage batch 53)."
     },
     {
       "name": "Merrow Reejerey",
@@ -2669,6 +2732,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Smash to Smithereens",
+      "oracleId": "e0583f29-c344-4b56-b0dc-bef1089a95c7",
+      "patchSha256": "1ec0bb6970486976727982231a5e4419299bdc00862a792b1125f934bf29d429",
+      "batch": "chunk-016",
+      "reason": "The grammar reads this line (coverage batch 53)."
+    },
+    {
       "name": "Smoke Shroud",
       "oracleId": "a621c5f6-c1c6-4bc9-88b1-f459efa07a39",
       "patchSha256": "006b2757e467adb92f6a1cdd1708b53a03374df07b546b200666282708aef6f6",
@@ -3003,6 +3073,13 @@
       "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
       "batch": "chunk-012",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Time of Need",
+      "oracleId": "4f2adfd0-c8ab-4bcc-ae55-cb0e798aec7f",
+      "patchSha256": "58c1b0ca320943a2dcd5955eed17c1bf597e06c72dd7b57946f0a3807bd7fbf9",
+      "batch": "chunk-006",
+      "reason": "The grammar reads this line (coverage batch 53)."
     },
     {
       "name": "Titanic Ultimatum",
