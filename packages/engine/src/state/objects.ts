@@ -1757,7 +1757,9 @@ export function* moveObject(
       // The copy enters as the copied object would (CR 707.5): tapped, and with its counters.
       if (copyConfigs.some((config) => config.tapped === true)) perm.tapped = true;
       else if (!losesAbilities && entryDef.entersTapped) perm.tapped = true;
-      else if (!losesAbilities && entryDef.entersTappedUnless !== undefined)
+      // Already tapped by the effect that moved it or another replacement: a condition the copied
+      // land meets doesn't untap it.
+      else if (!perm.tapped && !losesAbilities && entryDef.entersTappedUnless !== undefined)
         perm.tapped = !(yield* resolveCondition(
           ctx,
           entryDef.entersTappedUnless,
