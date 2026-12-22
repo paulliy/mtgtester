@@ -2640,7 +2640,7 @@ function* executeAbilityEffects(
     const object = findObjectById(ctx, id) as { controllerId?: PlayerId } | undefined;
     refControllerCache.set(slot, player?.id ?? stack?.controllerId ?? object?.controllerId);
     if (player !== undefined || stack !== undefined) refStableIdCache.set(slot, id);
-    if (stack?.kind === 'spell' && stack.card !== null)
+    if (stack?.kind === 'spell')
       (scope.targetSpellManaValues ??= {})[slot] = spellManaValue(
         spellDefinitionOf(ctx, stack),
         stack.announcedX,

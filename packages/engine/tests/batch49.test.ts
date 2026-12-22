@@ -62,6 +62,7 @@ const SUPPORT = [
     toughness: '2',
   },
   spell('Scenario Study', 'Sorcery', 'You gain 3 life.', '{2}'),
+  spell('Scenario Twin', 'Instant', 'Copy target instant or sorcery spell.', '{U}'),
   spell('Scenario Token Maker', 'Sorcery', 'Create a 1/1 white Soldier creature token.'),
 ];
 
@@ -353,6 +354,29 @@ describe('batch 49', () => {
         },
         script: [P1('/^Cast Scenario Study/'), P1('/^Cast Electrosiphon/', ['Scenario Study'])],
         expect: [{ energy: { player: 'P1', equals: 2 } }, { life: { player: 'P1', equals: 40 } }],
+      }),
+    ).toEqual([]);
+  });
+
+  it('spell-swindle-counters-a-copy — Spell Swindle: a copy of a spell has the mana value of the original', () => {
+    expect(
+      play('Spell Swindle', {
+        seats: {
+          P1: { hand: ['Scenario Study', 'Spell Swindle'], battlefield: lands('Island', 7) },
+          P2: { hand: ['Scenario Twin'], battlefield: ['Island'] },
+        },
+        script: [
+          P1('/^Cast Scenario Study/'),
+          { player: 'P2', choose: '/^Cast Scenario Twin/', targets: ['Scenario Study'] },
+          // The copy exists only once Scenario Twin has resolved.
+          P1('Pass priority'),
+          P1('/^Cast Spell Swindle/', ['Copy of Scenario Study']),
+        ],
+        expect: [
+          { zone: { player: 'P1', zone: 'battlefield', has: ['Treasure', 'Treasure'] } },
+          { life: { player: 'P1', equals: 43 } },
+          { life: { player: 'P2', equals: 40 } },
+        ],
       }),
     ).toEqual([]);
   });
