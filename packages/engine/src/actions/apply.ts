@@ -658,6 +658,8 @@ function* applyPriorityActionBody(
         targets,
         activeSlots,
         abilityOfPermanent(ctx, perm),
+        undefined,
+        payload.x ?? 0,
       );
       const allTargets = [
         ...targets.filter((id): id is ObjectId => id !== undefined),

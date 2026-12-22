@@ -1569,7 +1569,80 @@ export function parseResolutionCountBlock(
 /** Sentinel object phrase for "the player or planeswalker that creature is attacking". */
 const ATTACKED_DEFENDER = 'zzattackeddefenderzz';
 
-export function parseReflexiveAbility(text: string, card: OracleCard): Ability | null {
+/** Sentinel sentence for a "When you do, …" ability already read (`opts.reflexiveThen`). */
+const REFLEXIVE = 'zzreflexivezz';
+
+/** Actions a player always performs when told to, so "when you do" always follows (CR 603.12). */
+const ALWAYS_DONE_RE = /^(?:surveil|scry) \w+$|^amass [a-z]+ \w+$/;
+
+/**
+ * "[You may] <do one thing>. If you do, …" for the actions of the `doThen` op. "It" is the source
+ * only in a trigger about the source itself.
+ */
+export function parseDoThenBlock(
+  body: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+  opts: NonNullable<Parameters<typeof parseEffectSentence>[3]>,
+): Effect[] | null {
+  const m = body.match(/^(you may )?([^.]+)\. if you do, ([^.]+?)\.?$/);
+  if (m === null) return null;
+  const did = m[2] as string;
+  const sentence = m[3] as string;
+  const names = (noun: string): boolean => noun !== 'it' || opts.selfSubject === true;
+  let action: Pick<
+    Extract<Effect, { op: 'doThen' }>,
+    'action' | 'selector' | 'counter' | 'count'
+  > | null = null;
+  const back = did.match(/^return (another|an?) (.+) you control to its owner's hand$/);
+  const exile = did.match(/^exile an? (.+) card from your graveyard$/);
+  const tap = did.match(/^tap (it|~|this creature|this artifact)$/);
+  const remove = did.match(
+    /^remove (an?|\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? from (it|~|this creature|this artifact)$/,
+  );
+  if (back !== null) {
+    const noun = back[2] as string;
+    const base = parseSubject(noun, card) ?? parseTriggerSubject(noun, card);
+    if (base !== null)
+      action = {
+        action: 'returnToHand',
+        selector: back[1] === 'another' ? allOf(base, OTHER, YOURS) : allOf(base, YOURS),
+      };
+  } else if (exile !== null) {
+    const selector = parseCardFilterPhrase(exile[1] as string, card);
+    if (selector !== null) action = { action: 'exileFromGraveyard', selector };
+  } else if (tap !== null) {
+    if (names(tap[1] as string)) action = { action: 'tapSource' };
+  } else if (remove !== null) {
+    const count = /^an?$/.test(remove[1] as string) ? 1 : parseAmount(remove[1] as string);
+    if (count !== null && count > 0 && remove[2] !== 'time' && names(remove[3] as string))
+      action = { action: 'removeCounters', counter: remove[2] as string, count };
+  }
+  // A follow-up about the object just moved ("that creature", "the exiled card") isn't bound.
+  if (
+    action === null ||
+    /\b(?:that creature|that card|that permanent|exiled|returned)\b/.test(sentence)
+  )
+    return null;
+  if ((back !== null || exile !== null) && /\b(?:it|its)\b/.test(sentence)) return null;
+  const parsed = parseEffectSentence(sentence, alloc, card, opts);
+  if (parsed === null) return null;
+  const then: Effect[] = [];
+  appendSentenceEffects(then, sentence, parsed);
+  return [
+    { op: 'doThen', ...action, ...(m[1] === undefined ? {} : { optional: true as const }), then },
+  ];
+}
+
+export function parseReflexiveAbility(
+  body: string,
+  card: OracleCard,
+  /** The action before it paid an {X} this ability reads. */
+  xBound = false,
+): Ability | null {
+  // "When you do, you may return target …" (Dream Eater): asked as the ability resolves.
+  const optional = body.startsWith('you may ') && !/\bif you do\b/.test(body);
+  const text = optional ? body.slice('you may '.length) : body;
   const targets: TargetSpec[] = [];
   let countSlotSeen = false;
   let ordinaryAfterCount = false;
@@ -1606,12 +1679,21 @@ export function parseReflexiveAbility(text: string, card: OracleCard): Ability |
   const sentences = splitSentences(text);
   if (sentences.length !== 1) return null;
   const sentence = sentences[0] as string;
-  const parsed = parseEffectSentence(sentence, alloc, card, { allocCount });
+  const parsed = parseEffectSentence(sentence, alloc, card, {
+    allocCount,
+    ...(xBound ? { xBound } : {}),
+  });
   if (parsed === null) return null;
   const effects: Effect[] = [];
   appendSentenceEffects(effects, sentence, parsed);
   if (effects.length === 0 || ordinaryAfterCount) return null;
-  return { kind: 'triggered', targets, effects, description: `When you do, ${text}` };
+  return {
+    kind: 'triggered',
+    ...(optional ? { optional: true as const } : {}),
+    targets,
+    effects,
+    description: `When you do, ${body}`,
+  };
 }
 
 export function parseModalSpellBlock(
@@ -2043,6 +2125,10 @@ function parseEffectSentenceUntraced(
     enchantedPlayerAttacked?: boolean;
     thatMany?: Value;
     allocCount?: CountSlotAllocator;
+    /** What the sentinel sentence `REFLEXIVE` stands for ("… When you do, …"). */
+    reflexiveThen?: Ability;
+    /** This spell or activated ability announces X, so "X target …" has a number (CR 601.2b). */
+    announcesX?: true;
     /** Reads an activated ability an object gains in quotes (the activated grammar is above us). */
     quotedActivated?: (text: string) => ActivatedAbility | null;
   } = {},
@@ -3222,7 +3308,9 @@ function parseEffectSentenceUntraced(
       /^return (?:up to (\w+) )?(other )?target (.+?)s? to (?:its owner's hand|their owners' hands)$/,
     );
     if (m) {
-      const clause = parseTargetClause(m[3] as string);
+      // The optional "s" is a plural noun's, but "an opponent controls" ends in one too.
+      const noun = m[3] as string;
+      const clause = parseTargetClause(noun) ?? parsePluralTargetClause(`${noun}s`);
       if (clause !== null) {
         const kind = clause.kind;
         const filter =
@@ -4158,6 +4246,25 @@ function parseEffectSentenceUntraced(
       }
     }
   }
+  // "Untap up to two target lands" / "Gain control of up to two target creatures": the same
+  // variable-count slot as tapping. Without a duration the control change lasts (CR 611.2a).
+  {
+    const m = s.match(/^(untap|gain control of) up to (\w+) target (.+)$/);
+    const max = m === null ? null : parseAmount(m[2] as string);
+    const clause = m === null ? null : parsePluralTargetClause(m[3] as string);
+    if (max !== null && max > 0 && clause !== null && opts.allocCount !== undefined) {
+      const steal = m![1] !== 'untap';
+      if (STEALABLE_TARGET_KINDS.has(clause.kind)) {
+        const targetSlot = opts.allocCount(
+          clause.kind,
+          { min: 0, max },
+          clause.controller,
+          clause.filter,
+        );
+        return [{ op: steal ? 'gainControlEachChosen' : 'untapEachChosen', targetSlot }];
+      }
+    }
+  }
   // "Exile up to two target creatures you control, then return those cards to the battlefield
   // under their owner's control" (Displace, Illusionist's Stratagem): a variable-count blink.
   {
@@ -4205,12 +4312,18 @@ function parseEffectSentenceUntraced(
   // "~ deals 3 damage to up to one target creature" (Tri-Sentinel): each chosen target is dealt
   // the same fixed damage; choosing none is legal (CR 115.1d).
   {
-    const m = s.match(/^(?:it|~) deals (\w+) damage to (?:each of )?up to (\w+) target (.+)$/);
+    const m = s.match(
+      /^(?:it|~) deals (?:(twice|\w+ times) )?(\w+) damage to (?:each of )?up to (\w+) (targets|target .+)$/,
+    );
     if (m && opts.allocCount !== undefined) {
-      const amount = parseAmount(m[1] as string);
-      const max = parseAmount(m[2] as string);
-      const noun = m[3] as string;
-      const parsed = parseTargetClause(noun) ?? parseTargetClause(noun.replace(/s\b/, ''));
+      const amount = scaledAmount(m[1], m[2] as string, card, opts);
+      const max = parseAmount(m[3] as string);
+      // "up to X targets" (Crackle with Power): any target (CR 115.4).
+      const noun = m[4] === 'targets' ? 'any target' : (m[4] as string).slice('target '.length);
+      const parsed =
+        noun === 'any target'
+          ? { kind: 'anyTarget' as const, controller: undefined, filter: undefined }
+          : (parseTargetClause(noun) ?? parseTargetClause(noun.replace(/s\b/, '')));
       if (amount !== null && max !== null && max > 0 && parsed !== null) {
         const targetSlot = opts.allocCount(
           parsed.kind,
@@ -4218,7 +4331,7 @@ function parseEffectSentenceUntraced(
           parsed.controller,
           parsed.filter,
         );
-        return [{ op: 'dealDamageEachChosen', targetSlot, amount: constant(amount) }];
+        return [{ op: 'dealDamageEachChosen', targetSlot, amount }];
       }
     }
   }
@@ -4251,11 +4364,7 @@ function parseEffectSentenceUntraced(
         m[2] === 'any number of' ? Infinity : parseAmount((m[2] as string).slice('up to '.length));
       // "Any number of target creatureS": the noun is plural past one.
       const noun = m[3] as string;
-      const parsed =
-        parseTargetClause(noun) ??
-        parseTargetClause(
-          noun.replace(/\b(creature|artifact|enchantment|land|permanent|planeswalker)s\b/g, '$1'),
-        );
+      const parsed = parsePluralTargetClause(noun);
       if (max !== null && parsed !== null) {
         const targetSlot = opts.allocCount(
           parsed.kind,
@@ -4348,7 +4457,7 @@ function parseEffectSentenceUntraced(
       const tapped = m[8] === undefined ? {} : { tapped: true as const };
       // "… with a finality counter on it" (From the Rubble, CR 122.1h): one target only.
       const withCounter = m[9] === undefined ? {} : { withCounter: m[9] };
-      const typePhrase = m[3];
+      const typePhrase = m[3]?.replace(/ and\/or /g, ' or ');
       const typeFilter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
       // "with mana value 3 or less" (Sun Titan): a bound on the same graveyard card.
       const bound =
@@ -5454,16 +5563,18 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // do, …" (Lockjaw): a reflexive trigger (CR 603.12) whose ability announces its own targets
   // when it goes on the stack, after this one has resolved.
   let reflexive: Effect[] | null = null;
+  let reflexiveThen: Ability | undefined;
   {
     const m = body.match(/^(.+?)\. when you do, (.+?)\.?$/);
-    const then = m === null ? null : parseReflexiveAbility(m[2] as string, card);
+    const paysX = m !== null && /^you may pay (?:\{[^}]+\})*\{x\}/.test(m[1] as string);
+    const then = m === null ? null : parseReflexiveAbility(m[2] as string, card, paysX);
     if (m !== null && then !== null) {
       const action = m[1] as string;
       const pay = action.match(/^you may pay ((?:\{[^}]+\})+)$/);
       const put = action.match(
         /^put (a|an|one|two|three|four|five) ([+-]\d+\/[+-]\d+) counters? on ~$/,
       );
-      if (pay !== null) {
+      if (pay !== null && !paysX) {
         const parsed = parseManaCost((pay[1] as string).toUpperCase() as never);
         if (parsed.cost !== null && parsed.unsupportedSymbols.length === 0)
           reflexive = [{ op: 'mayPayManaThenReflexive', cost: parsed.cost, then }];
@@ -5477,14 +5588,25 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         // "You may sacrifice another creature. When you do, destroy target …": one permanent
         // you control, chosen and sacrificed as this ability resolves.
         const noun = action.slice('you may sacrifice '.length);
-        const another = noun.startsWith('another ');
-        const base = noun.replace(/^(?:another|an?) /, '');
-        const selector = parseSubject(base, card) ?? parseTriggerSubject(base, card);
-        if (selector !== null)
+        // "another creature or a token" (Old Man Willow): "another" is about the creature alone.
+        const selectors = noun.split(/ or (?=an? )/).map((part) => {
+          const base = part.replace(/^(?:another|an?) /, '');
+          const selector =
+            base === 'nonland permanent'
+              ? not(ofType('Land'))
+              : base === 'token'
+                ? IS_TOKEN
+                : (parseSubject(base, card) ?? parseTriggerSubject(base, card));
+          if (selector === null) return null;
+          return part.startsWith('another ')
+            ? allOf(selector, OTHER, YOURS)
+            : allOf(selector, YOURS);
+        });
+        if (selectors.every((selector): selector is Selector => selector !== null))
           reflexive = [
             {
               op: 'maySacrificeThenReflexive',
-              selector: another ? allOf(selector, OTHER, YOURS) : allOf(selector, YOURS),
+              selector: selectors.length === 1 ? (selectors[0] as Selector) : anyOf(...selectors),
               then,
             },
           ];
@@ -5493,6 +5615,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         const created = parseEffectSentence(action, () => -1, card, {});
         if (created !== null && created.length === 1 && created[0]?.op === 'createToken')
           reflexive = [created[0], { op: 'reflexiveOnCreatedToken', then }];
+      }
+      // Any other action the grammar can follow with "If you do, …" (or one that always
+      // happens): the reflexive ability triggers where that follow-up would happen.
+      if (reflexive === null && (action.startsWith('you may ') || ALWAYS_DONE_RE.test(action))) {
+        reflexiveThen = then;
+        body = `${action}. ${action.startsWith('you may ') ? 'if you do, ' : ''}${REFLEXIVE}`;
       }
     }
   }
@@ -5517,10 +5645,22 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // you do, …": the payment is offered as the ability resolves, and the rest happens only if it
   // was paid (CR 608.2c). Read once the body's own sentences are allocated (below).
   const paidThen =
-    paidTransform === null && reflexive === null
+    paidTransform === null && reflexive === null && !/^you may pay [^.]*\{x\}/.test(body)
       ? body.match(/^you may pay ((?:\{[^}]+\})+|\w+ life)\. if you do, (.+?)\.?$/)
       : null;
   let paidCondition: Condition | null = null;
+  // "you may pay {X}. If you do, create X … tokens" (Decree of Justice) / "…, where X is less than
+  // or equal to the amount of life you gained" (Well of Lost Dreams): X is chosen as it is paid.
+  let paidX: { cost: ParsedManaCost; max?: string } | null = null;
+  const paysX = body.match(
+    /^you may pay ((?:\{[^}]+\})*\{x\}(?:\{[^}]+\})*)(?:, where x is less than or equal to ([^.]+))?\. if you do, (.+?)\.?$/,
+  );
+  if (paidTransform === null && reflexive === null && paysX !== null) {
+    const parsed = parseManaCost((paysX[1] as string).toUpperCase() as never);
+    if (parsed.cost === null || parsed.unsupportedSymbols.length > 0) return null;
+    paidX = { cost: parsed.cost, ...(paysX[2] === undefined ? {} : { max: paysX[2] }) };
+    body = paysX[3] as string;
+  }
   if (paidThen !== null) {
     const life = (paidThen[1] as string).match(/^(\w+) life$/);
     if (life !== null) {
@@ -5546,6 +5686,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     paidTransform === null &&
     reflexive === null &&
     paidCondition === null &&
+    paidX === null &&
     body.startsWith('you may ') &&
     !RUMMAGE_RE.test(body) &&
     !body.startsWith('you may move any number of ');
@@ -5651,6 +5792,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         head.subject.selector.kind === 'attachedToSource',
     ),
     allocCount,
+    ...(reflexiveThen === undefined ? {} : { reflexiveThen }),
+    ...(paidX === null ? {} : { xBound: true }),
     // What "that many" refers back to. A combat-damage head makes it the damage; an aggregate
     // head makes it the number of objects. See `parseCountPhrase`.
     // A life-gain or life-loss head carries its amount the same way ("that much life").
@@ -5695,6 +5838,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseResolutionCountBlock(body, line, alloc, card, opts) ??
         parseSacrificeSelfIfYouDoBlock(body, alloc, card, opts) ??
         parseDiscardIfYouDoBlock(body, alloc, card, opts) ??
+        parseDoThenBlock(body, alloc, card, opts) ??
         parseExileDepartedSelfIfYouDoBlock(body, alloc, card, opts, heads) ??
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
@@ -5748,6 +5892,14 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   if (paidCondition !== null) {
     if (modalBlock !== null) return null;
     effects = [{ op: 'conditionalEffect', condition: paidCondition, then: effects, else: [] }];
+  }
+  if (paidX !== null) {
+    if (modalBlock !== null) return null;
+    const max = paidX.max === undefined ? undefined : paidXBound(paidX.max, opts);
+    if (max === null) return null;
+    effects = [
+      { op: 'mayPayXThen', cost: paidX.cost, ...(max === undefined ? {} : { max }), then: effects },
+    ];
   }
   // "Do this only once each turn" limits a yes; only a plain optional trigger asks one.
   if (doOnceEachTurn && optional !== true) return null;
@@ -5808,9 +5960,96 @@ function pumpKeywords(text: string): KeywordAbility[] | null {
   return parsed.keywords;
 }
 
+/** "the amount of life you gained" in a life-gain trigger: the amount that fired it. */
+function paidXBound(phrase: string, opts: { thatMany?: Value }): Value | null {
+  return phrase === 'the amount of life you gained' ? (opts.thatMany ?? null) : null;
+}
+
+/** A target phrase as printed after "up to two": its nouns are plural ("nonland permanents"). */
+function parsePluralTargetClause(noun: string): ReturnType<typeof parseTargetClause> {
+  const singular = noun
+    .replace(/\band\/or\b/g, 'or')
+    .replace(/\b(creature|artifact|enchantment|land|permanent|planeswalker)s\b/g, '$1');
+  return parseTargetClause(noun) ?? parseTargetClause(singular);
+}
+
+/** "three", "X" (announced), "twice X" or "five times X" as a value. */
+function scaledAmount(
+  scale: string | undefined,
+  word: string,
+  card: OracleCard,
+  opts: { xBound?: boolean },
+): Value | null {
+  const fixed = parseAmount(word);
+  const base: Value | null =
+    fixed !== null
+      ? constant(fixed)
+      : word === 'x' && knowsX(card, opts)
+        ? { kind: 'xValue' }
+        : null;
+  if (base === null || scale === undefined) return base;
+  const n = scale === 'twice' ? 2 : parseAmount(scale.replace(/ times$/, ''));
+  return n === null ? null : { kind: 'times', of: base, n };
+}
+
+/** Stands for X while "X target …" is read by the "up to N target …" readings. */
+const X_TARGETS = 1_000_000;
+
+/**
+ * "Destroy X target artifacts" (By Force), "return up to X target cards from your graveyard"
+ * (Divergent Equation): read as "up to N target …", with the slot's bounds set by the X announced
+ * with the spell or ability. Undefined when the sentence is not of that form.
+ */
+function parseXTargetsSentence(
+  ...args: Parameters<typeof parseEffectSentenceUntraced>
+): Effect[] | null | undefined {
+  const [sentence, alloc, card, opts] = args;
+  const phrase = /\b(up to )?x (?=(?:other )?targets?\b)/gi;
+  const found = [...sentence.matchAll(phrase)];
+  if (found.length === 0) return undefined;
+  // "… where X is the number of …" is no announced X, and a trigger announces none.
+  const allocCount = opts?.allocCount;
+  if (found.length > 1 || opts?.announcesX !== true) return null;
+  if (allocCount === undefined || /\bwhere x is\b/i.test(sentence)) return null;
+  const xTargets = found[0]![1] === undefined ? ('exactly' as const) : ('upTo' as const);
+  let marked = false;
+  const parsed = parseEffectSentence(sentence.replace(phrase, `up to ${X_TARGETS} `), alloc, card, {
+    ...opts,
+    allocCount: (kind, count, controller, filter, extra) => {
+      if (count.max !== X_TARGETS) return allocCount(kind, count, controller, filter, extra);
+      marked = true;
+      return allocCount(kind, { min: 0, max: Infinity }, controller, filter, {
+        ...extra,
+        xTargets,
+      });
+    },
+  });
+  return marked ? parsed : null;
+}
+
 export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
+  // "Create twice X 1/1 … tokens" (Pest Infestation), "put twice X stun counters on it"
+  // (Procrastinate): the one X in the sentence, doubled.
+  const twice = args[0].match(/^((?:create|put|you gain|you lose|draw)) twice x (.+)$/i);
+  if (twice !== null && !/\bx\b/i.test(twice[2] as string) && knowsX(args[2], args[3] ?? {})) {
+    const once = parseEffectSentence(
+      `${twice[1] as string} X ${twice[2] as string}`,
+      args[1],
+      args[2],
+      args[3],
+    );
+    if (once === null) return null;
+    const { effects, replaced } = bindX(once, { kind: 'times', of: { kind: 'xValue' }, n: 2 });
+    return replaced === 1 ? effects : null;
+  }
+  if (args[0].replace(/\.$/, '').toLowerCase() === REFLEXIVE)
+    return args[3]?.reflexiveThen === undefined
+      ? null
+      : [{ op: 'reflexiveTrigger', then: args[3].reflexiveThen }];
+  const xTargets = parseXTargetsSentence(...args);
+  if (xTargets !== undefined) return xTargets;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "If excess damage was dealt to a permanent this way, create that many tapped Treasure
   // tokens" (Bottle-Cap Blast): with no excess, "that many" is zero tokens.
@@ -6330,7 +6569,9 @@ function parseAmountForm(
       lastTargetValue(body, valuePhrase, opts ?? {}) ??
       parseDynamicCountValue(valuePhrase, card, opts);
     if (value === null) return null;
-    const parsed = parseEffectSentence(body, alloc, withX, { ...opts, xBound: true });
+    // This X is the phrase's, not one the spell or ability announces.
+    const { announcesX: _announced, ...rest } = opts ?? {};
+    const parsed = parseEffectSentence(body, alloc, withX, { ...rest, xBound: true });
     if (parsed === null) return null;
     const { effects, replaced } = bindX(parsed, value);
     return replaced > 0 ? effects : null;

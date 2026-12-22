@@ -590,50 +590,6 @@
     },
     {
       "rank": 14,
-      "feature": "Announced X where a fixed number is required",
-      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 103848,
-      "slotShare": 0.00012352,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Stargaze",
-          "rank": 3931,
-          "decks": 41640,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
-        },
-        {
-          "name": "Mass Manipulation",
-          "rank": 6200,
-          "decks": 24599,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The number of target creatures and/or planeswalkers equals the announced X, but target slot counts are fixed numbers and cannot reference X."
-        },
-        {
-          "name": "Candelabra of Tawnos",
-          "rank": 6285,
-          "decks": 24200,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The number of target lands is the announced X, and TargetSpec.count is a fixed min and max that cannot depend on X."
-        },
-        {
-          "name": "Full Flowering",
-          "rank": 9454,
-          "decks": 13409,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The populate op has no repeat count, so 'populate X times' with X from the spell cannot be expressed."
-        }
-      ]
-    },
-    {
-      "rank": 15,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -661,7 +617,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -689,7 +645,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 4,
@@ -733,7 +689,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 3,
@@ -769,7 +725,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 2,
@@ -797,7 +753,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -825,7 +781,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -853,7 +809,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -889,7 +845,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -925,7 +881,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -969,7 +925,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -1014,7 +970,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -1055,6 +1011,34 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The Vibranium token's mana may not be spent to cast nonartifact spells, but a ManaRestriction filter also applies to abilities and cannot express that exactly."
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "feature": "Announced X where a fixed number is required",
+      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 55049,
+      "slotShare": 0.00006548,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Stargaze",
+          "rank": 3931,
+          "decks": 41640,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
+        },
+        {
+          "name": "Full Flowering",
+          "rank": 9454,
+          "decks": 13409,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The populate op has no repeat count, so 'populate X times' with X from the spell cannot be expressed."
         }
       ]
     },
@@ -1907,6 +1891,10 @@
       "by": "modeled"
     },
     {
+      "name": "Candelabra of Tawnos",
+      "by": "modeled"
+    },
+    {
       "name": "Cataclysmic Gearhulk",
       "by": "modeled"
     },
@@ -2020,6 +2008,10 @@
     },
     {
       "name": "Maelstrom Pulse",
+      "by": "modeled"
+    },
+    {
+      "name": "Mass Manipulation",
       "by": "modeled"
     },
     {

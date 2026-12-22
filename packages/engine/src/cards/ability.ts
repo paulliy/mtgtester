@@ -579,6 +579,13 @@ export interface TargetSpec {
    */
   count?: { min: number; max: number };
   /**
+   * "Destroy X target artifacts" (By Force) / "return up to X target cards" (Divergent Equation):
+   * the X announced with the spell or activated ability sets this `count` slot's bounds, so the
+   * slot declares `count` 0 to Infinity. Read through `countBounds`. A triggered ability
+   * announces no X and never carries it.
+   */
+  xTargets?: 'exactly' | 'upTo';
+  /**
    * "Any number of target nonland permanents with total mana value 6 or less" (Kairi) — a
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
    */
@@ -1339,6 +1346,34 @@ export type Effect =
    * with fewer the instruction can't be followed, so nothing is discarded and `then` is skipped.
    */
   | { op: 'discardOneThen'; then: Effect[]; optional?: true; count?: number }
+  /**
+   * "[You may] <do one thing>. If you do, …", where `then` runs only if it was actually done:
+   * return one permanent you control matching `selector` to its owner's hand (Temur Sabertooth),
+   * tap the source (The Fire Nation Drill), exile one card matching `selector` from your
+   * graveyard (Masked Vandal), or remove `count` `counter` counters from the source (Atraxa's
+   * Skitterfang). `optional` asks as it resolves; a trigger's own "you may" asks before it.
+   */
+  | {
+      op: 'doThen';
+      action: 'returnToHand' | 'tapSource' | 'exileFromGraveyard' | 'removeCounters';
+      selector?: Selector;
+      counter?: string;
+      count?: number;
+      optional?: true;
+      then: Effect[];
+    }
+  /**
+   * "You may pay {X}. If you do, …" (Decree of Justice, Wildborn Preserver): X is chosen as the
+   * ability resolves, up to `max` when given (Well of Lost Dreams), and `then` reads it as the
+   * announced X. Declining does nothing; paying {0} for X = 0 is a payment (CR 118.5).
+   */
+  | { op: 'mayPayXThen'; cost: ParsedManaCost; max?: Value; then: Effect[] }
+  /**
+   * "… When you do, …" after an action that was just done: `then` triggers now and goes on the
+   * stack as its own ability, announcing its own targets (CR 603.12). It keeps an X paid by the
+   * action.
+   */
+  | { op: 'reflexiveTrigger'; then: Ability }
   /**
    * "Sacrifice it. When you do, …" (Brokers Hideout) — a reflexive trigger (CR 603.12). If the
    * source is sacrificed, `then` triggers and goes on the stack as its own ability, with a
@@ -2211,6 +2246,10 @@ export type Effect =
   | { op: 'tapAndGoadEachChosen'; targetSlot: number }
   /** "Tap up to one target creature" (High-Speed Hoverbike): each legal chosen permanent taps. */
   | { op: 'tapEachChosen'; targetSlot: number }
+  /** "Untap X target lands" (Candelabra of Tawnos). */
+  | { op: 'untapEachChosen'; targetSlot: number }
+  /** "Gain control of X target creatures and/or planeswalkers" (Mass Manipulation), for good. */
+  | { op: 'gainControlEachChosen'; targetSlot: number }
   | {
       op: 'blinkEachChosen';
       targetSlot: number;
@@ -2712,16 +2751,6 @@ export type Effect =
    * library" (Loaming Shaman) — always shuffles, even if zero cards were chosen.
    */
   | { op: 'shuffleChosenGraveyardCardsIntoLibrary'; playerSlot: number; cardsSlot: number }
-  /**
-   * "You may pay {X}{R}. If you do, it deals X damage to any target" (Flameblast Dragon) — X is
-   * chosen as part of the SAME decision as whether to pay at all, so this is one self-contained
-   * op rather than a `conditionalEffect` composed with a choice condition.
-   *
-   * `templatedCost` is the PRINTED cost, `{X}` symbol and all — a cost with no `x` set would make
-   * every candidate-X payability check identical, turning the affordable-X search into an
-   * infinite loop.
-   */
-  | { op: 'mayPayXThenDealDamage'; target: EffectRef; templatedCost: ParsedManaCost }
   /**
    * "Destroy each nonland permanent with mana value X whose controller was dealt combat damage
    * by this creature this turn" (Steel Hellkite). Untargeted: "whose controller was dealt

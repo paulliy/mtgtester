@@ -8977,19 +8977,18 @@
     "4f4358cb-59df-46d9-be27-69929f5a615c": {
       "name": "Ishgard, the Holy See // Faith & Grief",
       "oracleSha256": "ef44e30f600f256db46e08f62fb1105de5fff5f2affbfe630e424aee16b7f5fb",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Return up to two target artifact and/or enchantment cards from your graveyard to your hand. (Then exile this card. You may play the land later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Faith & Grief: unrecognized rules text: \"Return up to two target artifact and/or enchantment cards from your graveyard to your hand.\""
+            "adventure face: graveyardToHandEachChosen on a 0..2 slot of artifact and enchantment cards (choosing fewer is legal, CR 115.1d)"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch51.test.ts::ishgard-faith-and-grief"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Faith & Grief: unrecognized rules text: \"Return up to two target artifact and/or enchantment cards from your graveyard to your hand.\""
+      "gameplayAiScenarioIds": []
     },
     "5005df36-a100-492d-89b9-e221793cfb56": {
       "name": "Tempest Hart // Scan the Clouds",
@@ -30706,6 +30705,158 @@
             "batch50.test.ts::essence-sliver-controller"
           ],
           "viewerScenarioIds": ["edric-its-controller-may-draw", "edric-may-decline"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7ce950fb-e065-45d3-aeff-f8c475460754": {
+      "name": "By Force",
+      "oracleSha256": "63066b587cd12413796d6c5aeabff60fdcff4cc4e88265290e0490e50ee21c4f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy X target artifacts.",
+          "implementation": [
+            "interpreter: destroyEachChosen on a slot whose size is exactly the announced X (xTargets, CR 601.2c)"
+          ],
+          "engineTestIds": [
+            "cards/by-force.test.ts::by-force-x-two-destroys-two",
+            "cards/by-force.test.ts::by-force-x-one-stops-at-one"
+          ],
+          "viewerScenarioIds": ["by-force-x-two-destroys-two", "by-force-x-one-stops-at-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "30e58e88-ac99-4d32-b2fe-6d6cb6288af3": {
+      "name": "Magus of the Candelabra",
+      "oracleSha256": "47a836a26a08e0e131aa4edc0503966a3cd15ffdfe897a152a3f87b750e935a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}, {T}: Untap X target lands.",
+          "implementation": [
+            "interpreter: {X}, {T} activated ability; untapEachChosen over exactly X target lands"
+          ],
+          "engineTestIds": [
+            "cards/magus-of-the-candelabra.test.ts::magus-of-the-candelabra-untaps-x-lands"
+          ],
+          "viewerScenarioIds": ["magus-of-the-candelabra-untaps-x-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68e87559-7cae-4dcf-b7cd-a61f19bcd840": {
+      "name": "Mass Manipulation",
+      "oracleSha256": "f8e0e99e25d1b74803e56a5969089ccaa093acfa6a2953988fcb0d12bced1c68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Gain control of X target creatures and/or planeswalkers.",
+          "implementation": [
+            "interpreter: gainControlEachChosen, with no duration, over exactly X target creatures and planeswalkers"
+          ],
+          "engineTestIds": ["cards/mass-manipulation.test.ts::mass-manipulation-takes-x"],
+          "viewerScenarioIds": ["mass-manipulation-takes-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b704798-0c69-4c18-ac7e-42933ce90028": {
+      "name": "Pest Infestation",
+      "oracleSha256": "bc827ada2271da038d5e0f536e64ee6c8813847e062b9d60cd0cb9fe6e4cbe55",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\"",
+          "implementation": [
+            "interpreter: destroyEachChosen on an up-to-X slot, then create twice the announced X Pest tokens"
+          ],
+          "engineTestIds": ["cards/pest-infestation.test.ts::pest-infestation-twice-x"],
+          "viewerScenarioIds": ["pest-infestation-twice-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "55cec4bc-3de6-4c0d-a4cc-c5a30849fbda": {
+      "name": "Wildborn Preserver",
+      "oracleSha256": "e2c3512f9d920a4ee800cf2da68d1e2764babedd1a3ca5c9deb71b246144dc96",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash (You may cast this spell any time you could cast an instant.)",
+          "implementation": ["interpreter: flash keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Reach (This creature can block creatures with flying.)",
+          "implementation": ["interpreter: reach keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever another non-Human creature you control enters, you may pay {X}. When you do, put X +1/+1 counters on this creature.",
+          "implementation": [
+            "interpreter: another non-Human creature entering; mayPayXThen chooses X as the ability resolves, then a reflexive trigger puts X counters on the source (CR 603.12)"
+          ],
+          "engineTestIds": [
+            "cards/wildborn-preserver.test.ts::wildborn-preserver-pays-x",
+            "cards/wildborn-preserver.test.ts::wildborn-preserver-declines"
+          ],
+          "viewerScenarioIds": ["wildborn-preserver-pays-x", "wildborn-preserver-declines"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "210940f1-3c11-4877-bbfc-2429c03f98ee": {
+      "name": "Masked Vandal",
+      "oracleSha256": "619a93b54ed667dd9a2c52203312a55cf307ccbf9ee976b096ed279cc1db842a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling (existing keyword)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you may exile a creature card from your graveyard. If you do, exile target artifact or enchantment an opponent controls.",
+          "implementation": [
+            "interpreter: doThen exileFromGraveyard; the target is exiled only if a creature card was exiled"
+          ],
+          "engineTestIds": [
+            "cards/masked-vandal.test.ts::masked-vandal-exiles",
+            "cards/masked-vandal.test.ts::masked-vandal-no-creature-card"
+          ],
+          "viewerScenarioIds": ["masked-vandal-exiles", "masked-vandal-no-creature-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "91f410c5-4313-462f-8d21-da63988d919f": {
+      "name": "Sutina, Speaker of the Tajuru",
+      "oracleSha256": "5c68fa840c670d7ffe35ed04f5bf67ac1bfadf23ce4093cedb14e74ffaeee907",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Sutina enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: enters trigger that searches for a tapped basic land (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Sutina attacks, you may return a land you control to its owner's hand. When you do, put a +1/+1 counter on target creature.",
+          "implementation": [
+            "interpreter: doThen returnToHand, then a reflexive trigger that chooses its target after the land is returned (CR 603.12)"
+          ],
+          "engineTestIds": [
+            "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-returns-a-land",
+            "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-declines"
+          ],
+          "viewerScenarioIds": ["sutina-returns-a-land", "sutina-declines"]
         }
       ],
       "gameplayAiScenarioIds": []

@@ -3748,6 +3748,25 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'untapEachChosen': {
+        for (const permanent of legalChosenPermanents(effect.targetSlot))
+          untapPermanent(ctx, permanent);
+        break;
+      }
+      case 'gainControlEachChosen': {
+        // The whole set is fixed before anything changes hands (CR 611.2c).
+        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
+          const change = permanent.controllerId !== source.controllerId;
+          changeController(ctx, permanent, source.controllerId);
+          if (change)
+            emit(ctx, 'gainControl', {
+              source: source.name,
+              target: permanent.name,
+              newController: source.controllerId,
+            });
+        }
+        break;
+      }
       case 'tapAndGoadEachChosen': {
         for (const permanent of legalChosenPermanents(effect.targetSlot)) {
           if (!permanent.tapped) {
@@ -6210,6 +6229,149 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'doThen': {
+        const chosen = (
+          cards: (EngineCardObject | EnginePermanent)[],
+          what: string,
+          verb: string,
+        ) =>
+          chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: ${effect.optional === true ? 'you may choose' : 'choose'} ${what}`,
+            cards,
+            type: 'pickCard',
+            verb,
+            ...(effect.optional === true
+              ? { decline: { type: 'decline', description: 'Choose nothing', verb: 'Decline' } }
+              : {}),
+          });
+        let done = false;
+        if (effect.action === 'returnToHand') {
+          const pick = yield* chosen(
+            affectedBy(ctx, source, effect.selector!).filter(
+              (permanent) => permanent.controllerId === controller.id,
+            ),
+            "a permanent to return to its owner's hand",
+            'Return',
+          );
+          if (pick !== null) {
+            yield* moveObject(ctx, pick, { zone: 'hand' });
+            done = true;
+          }
+        } else if (effect.action === 'exileFromGraveyard') {
+          const pick = yield* chosen(
+            controller.graveyard.filter((card) =>
+              selectMatches(cardZoneCandidate(ctx, card, controller.id), effect.selector!, {
+                cardId: source.cardId,
+                controllerId: source.controllerId,
+              }),
+            ),
+            'a card in your graveyard to exile',
+            'Exile',
+          );
+          if (pick !== null) {
+            yield* moveObject(ctx, pick, { zone: 'exile' });
+            done = true;
+          }
+        } else {
+          const perm = sourcePermanent();
+          if (perm === undefined) break;
+          if (effect.action === 'tapSource') {
+            if (perm.tapped) break;
+            perm.tapped = true;
+            queueTriggersForObject(ctx, 'becomesTapped', perm);
+            done = true;
+          } else {
+            const count = effect.count ?? 1;
+            if (counterCount(perm.counters, effect.counter!) < count) break;
+            yield* executeAbility(
+              ctx,
+              source,
+              {
+                ...ability,
+                effects: [
+                  { op: 'removeCounters', target: 'source', counter: effect.counter!, count },
+                ],
+              },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+            );
+            done = true;
+          }
+        }
+        if (done)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
+        break;
+      }
+      case 'mayPayXThen': {
+        const max = Math.min(
+          effect.max === undefined ? Infinity : Math.max(0, amountOf(effect.max)),
+          // A cost with no {X} would never stop being payable.
+          (effect.cost.x ?? 0) > 0 ? Infinity : 0,
+        );
+        const mana = manaSourcesFor(ctx, controller.id);
+        const allows = allowanceFor(ctx, controller.id, { kind: 'other' });
+        const life = playerLifeLocked(ctx, controller.id) ? 0 : controller.life;
+        const payable: number[] = [];
+        for (let x = 0; x <= max; x++) {
+          if (!canPay(withX(effect.cost, x), controller.manaEntries, mana, allows, life)) break;
+          payable.push(x);
+        }
+        if (payable.length === 0) break;
+        // Declining and paying X=0 (just the rest of the cost, e.g. {R}) are different choices
+        // (CR 107.3b): the second spends mana, the first does not.
+        const outcome = yield {
+          decisionType: 'general',
+          player: controller.id,
+          prompt: `${source.name}: pay ${describeManaCost(effect.cost)} for X?`,
+          options: [
+            plainOption({ type: 'decline', description: "Don't pay", verb: 'Decline' }),
+            ...payable.map((x) => ({
+              type: 'payX',
+              description: `Pay X=${x} (${describeManaCost(withX(effect.cost, x))})`,
+            })),
+          ],
+        };
+        if (outcome.index === 0) break;
+        const x = optionAt(
+          payable,
+          { ...outcome, index: outcome.index - 1 },
+          'resolve.mayPayXThen',
+        );
+        yield* payManaCost(ctx, controller, withX(effect.cost, x));
+        yield* executeAbility(
+          ctx,
+          source,
+          { ...ability, effects: effect.then },
+          targets,
+          triggerObjectCardId,
+          { ...extraScope, x },
+          countTargets,
+          divisionAmounts,
+        );
+        break;
+      }
+      case 'reflexiveTrigger':
+        ctx.state.pendingTriggers.push({
+          controllerId: source.controllerId,
+          sourceCardId: source.cardId,
+          ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+          sourceOracleId: source.oracleId,
+          sourceName: ctx.defs.get(source.oracleId)?.name ?? source.name,
+          ability: effect.then,
+          ...(scope.x === undefined ? {} : { scope: { x: scope.x } }),
+        });
+        break;
       case 'sacrificeSourceThenReflexive': {
         const perm = sourcePermanent();
         // Only a permanent you control can be sacrificed (CR 701.21a).
@@ -11710,42 +11872,6 @@ function* executeAbilityEffects(
         for (const perm of toDestroy) {
           yield* destroyPermanent(ctx, source, perm);
         }
-        break;
-      }
-      case 'mayPayXThenDealDamage': {
-        const t = ref(effect.target);
-        if (t === null) break;
-        const sources = manaSourcesFor(ctx, controller.id);
-        const allows = allowanceFor(ctx, controller.id, { kind: 'other' });
-        // Search upward for the largest affordable X; a hard cap guards against a templated
-        // cost with no `{X}` symbol ever growing, which would make every candidate identical
-        // and loop forever (see the op's doc comment).
-        const hardCap = controller.manaEntries.length + sources.length * 2 + 1;
-        const choices: number[] = [];
-        for (let x = 0; x <= hardCap; x++) {
-          if (!canPay(withX(effect.templatedCost, x), controller.manaEntries, sources, allows))
-            break;
-          choices.push(x);
-        }
-        if (choices.length === 0) break;
-        // Declining and paying X=0 (just the rest of the cost, e.g. {R}) are different choices
-        // (CR 107.3b, 601.2b): the second spends mana, the first does not.
-        const outcome = yield {
-          decisionType: 'general',
-          player: controller.id,
-          prompt: `${source.name}: pay ${describeManaCost(effect.templatedCost)} for X?`,
-          options: [
-            plainOption({ type: 'decline', description: "Don't pay", verb: 'Decline' }),
-            ...choices.map((x) => ({
-              type: 'payX',
-              description: `Pay X=${x} (${describeManaCost(withX(effect.templatedCost, x))})`,
-            })),
-          ],
-        };
-        if (outcome.index <= 0) break;
-        const chosenX = choices[outcome.index - 1] ?? 0;
-        yield* payManaCost(ctx, controller, withX(effect.templatedCost, chosenX));
-        yield* dealDamageToObject(ctx, source, t, chosenX);
         break;
       }
       case 'exileTopNPlayableUntilEot': {

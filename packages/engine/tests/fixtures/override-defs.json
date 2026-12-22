@@ -5393,44 +5393,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "14878a5f-7983-4133-a1a7-9d539531e092",
-    "name": "Angel of the Ruins",
-    "handledLines": [
-      "When this creature enters, exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, exile up to two target artifacts and/or enchantments.",
-          "effects": [
-            {
-              "op": "exileEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "artifactOrEnchantment"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "14c3ff84-1e82-4606-a433-869fc52cc382",
     "name": "Syr Konrad, the Grim",
     "handledLines": [],
@@ -12841,50 +12803,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "oracleId": "3180ee4f-66d7-4b73-bc10-9ee0c790ec18",
-    "name": "Flameblast Dragon",
-    "handledLines": [
-      "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target",
-          "effects": [
-            {
-              "op": "mayPayXThenDealDamage",
-              "target": 0,
-              "templatedCost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "x": 1
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     }
   },
   {
@@ -24613,35 +24531,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5f627e45-deee-4a4f-8128-57b0d8ebc553",
-    "name": "Force of Vigor",
-    "handledLines": [
-      "Destroy up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to two target artifacts and/or enchantments.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -40837,52 +40726,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "a1cdcb8c-1e12-4d39-aa4a-db678a80df9c",
-    "name": "Baral's Expertise",
-    "handledLines": [
-      "Return up to three target artifacts and/or creatures to their owners' hands."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return up to three target artifacts and/or creatures to their owners' hands. You may cast a spell with mana value 4 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "op": "returnToHandEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "maxManaValue": 4,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "a2196bc3-2fe6-49d4-8c79-d6beb3d6c5d8",
     "name": "Wren's Run Hydra",
     "handledLines": [
@@ -44048,46 +43891,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "aeec8e85-6571-4da6-8a48-f5d3985ca10b",
-    "name": "Sylvan Reclamation",
-    "handledLines": [
-      "Exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "op": "exileEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    }
   },
   {
     "oracleId": "af18e496-fef9-4869-867b-bdac653cafd0",
@@ -63901,38 +63704,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f5f0deb0-070a-45b6-9b81-0bc8143f3040",
-    "name": "Jaya's Immolating Inferno",
-    "handledLines": [
-      "~ deals X damage to each of up to three targets."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Jaya's Immolating Inferno deals X damage to each of up to three targets.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "xValue"
-            },
-            "op": "dealDamageEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "kind": "anyTarget"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f60b879e-82b4-442d-a544-2349429fe4c9",
     "name": "Orzhov Enforcer",
     "handledLines": [
@@ -69315,44 +69086,6 @@
     }
   },
   {
-    "oracleId": "oracle-angel-of-the-ruins",
-    "name": "Angel of the Ruins",
-    "handledLines": [
-      "When this creature enters, exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, exile up to two target artifacts and/or enchantments.",
-          "effects": [
-            {
-              "op": "exileEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "artifactOrEnchantment"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-angel-s-grace",
     "name": "Angel's Grace",
     "handledLines": [
@@ -71340,52 +71073,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-baral-s-expertise",
-    "name": "Baral's Expertise",
-    "handledLines": [
-      "Return up to three target artifacts and/or creatures to their owners' hands."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return up to three target artifacts and/or creatures to their owners' hands. You may cast a spell with mana value 4 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "op": "returnToHandEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "maxManaValue": 4,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -87463,50 +87150,6 @@
     }
   },
   {
-    "oracleId": "oracle-flameblast-dragon",
-    "name": "Flameblast Dragon",
-    "handledLines": [
-      "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target",
-          "effects": [
-            {
-              "op": "mayPayXThenDealDamage",
-              "target": 0,
-              "templatedCost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "x": 1
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-flare-of-denial",
     "name": "Flare of Denial",
     "handledLines": [],
@@ -88184,35 +87827,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-force-of-vigor",
-    "name": "Force of Vigor",
-    "handledLines": [
-      "Destroy up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to two target artifacts and/or enchantments.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "kind": "artifactOrEnchantment"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -96848,38 +96462,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-jaya-s-immolating-inferno",
-    "name": "Jaya's Immolating Inferno",
-    "handledLines": [
-      "~ deals X damage to each of up to three targets."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Jaya's Immolating Inferno deals X damage to each of up to three targets.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "xValue"
-            },
-            "op": "dealDamageEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "kind": "anyTarget"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -122040,46 +121622,6 @@
           }
         }
       ]
-    }
-  },
-  {
-    "oracleId": "oracle-sylvan-reclamation",
-    "name": "Sylvan Reclamation",
-    "handledLines": [
-      "Exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "op": "exileEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     }
   },
   {
