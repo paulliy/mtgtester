@@ -174,6 +174,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/casting/preview.ts',
   'packages/engine/src/actions/legal.ts',
   'packages/engine/src/cards/condition.ts',
+  'packages/engine/src/cards/continuous-types.ts',
   'packages/engine/src/cards/creature-types.ts',
   'packages/engine/src/cards/definition-cache.ts',
   'packages/engine/src/cards/definition.ts',

@@ -45,13 +45,10 @@ const KEPT: Record<string, string> = {
   'Avacyn, Angel of Horror': 'end-step delayed trigger: wrong only if created during an end step',
   'Ideas Unbound': 'end-step delayed trigger: wrong only if cast during an end step',
   'Honor-Worn Shaku': 'owner backlog (#95 section 5): self-eligible cost, pending review',
-  'Castle Doom': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Slobad, Goblin Tinkerer': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Hearthhull, the Worldseed': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Jinxed Idol': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Scion of Opulence': 'owner backlog (#95 section 5): self-eligible cost, pending review',
-  'Savage Thallid': 'owner backlog (#95 section 5): self-eligible cost, pending review',
-  'Dark Privilege': 'sweep 2026-11-19: self-eligible cost, pending review',
 };
 
 describe('known engine gap detectors', () => {

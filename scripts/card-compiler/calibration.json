@@ -1750,6 +1750,262 @@
       }
     },
     {
+      "id": "demolition-field",
+      "name": "Demolition Field",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 2,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              },
+              {
+                "kind": "sacrificeSelf"
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [
+                {
+                  "kind": "land",
+                  "controller": "opponent",
+                  "filter": {
+                    "kind": "not",
+                    "of": {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    }
+                  }
+                }
+              ],
+              "effects": [
+                {
+                  "op": "removeTargetAndControllerMaySearchBasicLand",
+                  "target": 0,
+                  "action": "destroy",
+                  "entersTapped": false
+                },
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "supertype",
+                        "value": "Basic"
+                      },
+                      {
+                        "kind": "type",
+                        "value": "Land"
+                      }
+                    ]
+                  },
+                  "destinations": [
+                    {
+                      "zone": "battlefield",
+                      "tapped": false
+                    }
+                  ]
+                },
+                {
+                  "op": "shuffle"
+                }
+              ],
+              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "demolition-field~widen-target-n-to-its-kind-drop-filter-controller-",
+      "name": "Demolition Field",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: widen target 0 to its kind (drop filter, controller)",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 2,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              },
+              {
+                "kind": "sacrificeSelf"
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [
+                {
+                  "kind": "land"
+                }
+              ],
+              "effects": [
+                {
+                  "op": "removeTargetAndControllerMaySearchBasicLand",
+                  "target": 0,
+                  "action": "destroy",
+                  "entersTapped": false
+                },
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "supertype",
+                        "value": "Basic"
+                      },
+                      {
+                        "kind": "type",
+                        "value": "Land"
+                      }
+                    ]
+                  },
+                  "destinations": [
+                    {
+                      "zone": "battlefield",
+                      "tapped": false
+                    }
+                  ]
+                },
+                {
+                  "op": "shuffle"
+                }
+              ],
+              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "forbidden-orchard",
+      "name": "Forbidden Orchard",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "becomesTapped",
+              "subject": {
+                "kind": "self"
+              },
+              "forMana": true
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "player",
+                "controller": "opponent"
+              }
+            ],
+            "effects": [
+              {
+                "op": "createTokenForPlayer",
+                "target": 0,
+                "spec": {
+                  "name": "Spirit",
+                  "typeLine": "Token Creature — Spirit",
+                  "types": ["Creature"],
+                  "subtypes": ["Spirit"],
+                  "colors": [],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever you tap this land for mana, target opponent creates a 1/1 colorless Spirit creature token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "forbidden-orchard~const-n-n",
+      "name": "Forbidden Orchard",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "becomesTapped",
+              "subject": {
+                "kind": "self"
+              },
+              "forMana": true
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "player",
+                "controller": "opponent"
+              }
+            ],
+            "effects": [
+              {
+                "op": "createTokenForPlayer",
+                "target": 0,
+                "spec": {
+                  "name": "Spirit",
+                  "typeLine": "Token Creature — Spirit",
+                  "types": ["Creature"],
+                  "subtypes": ["Spirit"],
+                  "colors": [],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 2
+                }
+              }
+            ],
+            "description": "Whenever you tap this land for mana, target opponent creates a 1/1 colorless Spirit creature token."
+          }
+        ]
+      }
+    },
+    {
       "id": "loyal-warhound",
       "name": "Loyal Warhound",
       "expected": "same",
@@ -1951,6 +2207,213 @@
               }
             ],
             "description": "At the beginning of your upkeep, if you have four or more creature cards in your graveyard, you may return target creature card from your graveyard to your hand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "simulacrum-synthesizer",
+      "name": "Simulacrum Synthesizer",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    },
+                    {
+                      "kind": "manaValueAtLeast",
+                      "n": 3
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Construct",
+                  "typeLine": "Artifact Creature — Construct",
+                  "types": ["Artifact", "Creature"],
+                  "subtypes": ["Construct"],
+                  "colors": [],
+                  "power": 0,
+                  "toughness": 0,
+                  "staticEffects": [
+                    {
+                      "affects": {
+                        "kind": "self"
+                      },
+                      "op": {
+                        "layer": 7,
+                        "sublayer": "d",
+                        "power": {
+                          "kind": "countPermanents",
+                          "selector": {
+                            "kind": "allOf",
+                            "of": [
+                              {
+                                "kind": "controller",
+                                "who": "you"
+                              },
+                              {
+                                "kind": "type",
+                                "value": "Artifact"
+                              }
+                            ]
+                          },
+                          "scope": "you"
+                        },
+                        "toughness": {
+                          "kind": "countPermanents",
+                          "selector": {
+                            "kind": "allOf",
+                            "of": [
+                              {
+                                "kind": "controller",
+                                "who": "you"
+                              },
+                              {
+                                "kind": "type",
+                                "value": "Artifact"
+                              }
+                            ]
+                          },
+                          "scope": "you"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "simulacrum-synthesizer~widen-trigger-subject-drop-condition-n-",
+      "name": "Simulacrum Synthesizer",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    },
+                    {
+                      "kind": "manaValueAtLeast",
+                      "n": 3
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Construct",
+                  "typeLine": "Artifact Creature — Construct",
+                  "types": ["Artifact", "Creature"],
+                  "subtypes": ["Construct"],
+                  "colors": [],
+                  "power": 0,
+                  "toughness": 0,
+                  "staticEffects": [
+                    {
+                      "affects": {
+                        "kind": "self"
+                      },
+                      "op": {
+                        "layer": 7,
+                        "sublayer": "d",
+                        "power": {
+                          "kind": "countPermanents",
+                          "selector": {
+                            "kind": "allOf",
+                            "of": [
+                              {
+                                "kind": "controller",
+                                "who": "you"
+                              },
+                              {
+                                "kind": "type",
+                                "value": "Artifact"
+                              }
+                            ]
+                          },
+                          "scope": "you"
+                        },
+                        "toughness": {
+                          "kind": "countPermanents",
+                          "selector": {
+                            "kind": "allOf",
+                            "of": [
+                              {
+                                "kind": "controller",
+                                "who": "you"
+                              },
+                              {
+                                "kind": "type",
+                                "value": "Artifact"
+                              }
+                            ]
+                          },
+                          "scope": "you"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\""
           }
         ]
       }
