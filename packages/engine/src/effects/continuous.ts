@@ -933,6 +933,7 @@ function applyOpTo(
         chars.ward = null;
         delete chars.toxic;
         chars.protectionFrom = [];
+        chars.cantBeBlocked = false;
         chars.loseAbilities = true;
       } else if ('addManaAbility' in op) {
         chars.manaAbilities.push(op.addManaAbility);

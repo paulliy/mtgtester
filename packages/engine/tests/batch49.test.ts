@@ -52,6 +52,8 @@ const SUPPORT = [
   creature('Scenario Bear', 'Bear'),
   creature('Scenario Giant', 'Giant', '4'),
   creature('Scenario Hawk', 'Bird', '1', 'Flying'),
+  creature('Scenario Ghost', 'Spirit', '2', "This creature can't be blocked."),
+  creature('Scenario Coward', 'Goblin', '2', "This creature can't block."),
   creature('Scenario Statue', 'Golem', '2', 'Indestructible'),
   { ...creature('Scenario Shade', 'Shade'), manaCost: '{B}' },
   {
@@ -379,6 +381,29 @@ describe('batch 49', () => {
         ],
       }),
     ).toEqual([]);
+  });
+
+  it('turn-to-frog-removes-block-restrictions — Turn to Frog: printed "can\'t block" and "can\'t be blocked" go with the other abilities', () => {
+    const attack = (frogs: string[], blocks: string) =>
+      play('Turn to Frog', {
+        seats: {
+          P1: {
+            hand: frogs.map(() => 'Turn to Frog'),
+            battlefield: ['Scenario Ghost', ...lands('Island', 6)],
+          },
+          P2: { battlefield: ['Scenario Coward'] },
+        },
+        script: [
+          ...frogs.map((target) => P1('/^Cast Turn to Frog/', [target])),
+          P1('Declare attackers', ['P2']),
+          ...(blocks === '' ? [] : [{ player: 'P2', choose: 'Declare blockers', targets: [blocks] }]),
+        ],
+        continue: { throughCombat: true },
+        expect: [{ life: { player: 'P2', equals: blocks === '' ? 38 : 40 } }],
+      });
+    // Both restrictions hold until both creatures are Frogs.
+    expect(attack([], '')).toEqual([]);
+    expect(attack(['Scenario Ghost', 'Scenario Coward'], 'Scenario Ghost')).toEqual([]);
   });
 
   it('the-ring-goes-south-counts-legends — The Ring Goes South: reveals as many lands as legendary creatures', () => {
