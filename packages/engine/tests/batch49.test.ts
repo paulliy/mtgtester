@@ -64,6 +64,12 @@ const SUPPORT = [
     toughness: '2',
   },
   spell('Scenario Study', 'Sorcery', 'You gain 3 life.', '{2}'),
+  spell(
+    'Scenario Slick',
+    'Enchantment — Aura',
+    "Enchant creature\nEnchanted creature can't be blocked.",
+    '{U}',
+  ),
   spell('Scenario Twin', 'Instant', 'Copy target instant or sorcery spell.', '{U}'),
   spell('Scenario Token Maker', 'Sorcery', 'Create a 1/1 white Soldier creature token.'),
 ];
@@ -396,7 +402,9 @@ describe('batch 49', () => {
         script: [
           ...frogs.map((target) => P1('/^Cast Turn to Frog/', [target])),
           P1('Declare attackers', ['P2']),
-          ...(blocks === '' ? [] : [{ player: 'P2', choose: 'Declare blockers', targets: [blocks] }]),
+          ...(blocks === ''
+            ? []
+            : [{ player: 'P2', choose: 'Declare blockers', targets: [blocks] }]),
         ],
         continue: { throughCombat: true },
         expect: [{ life: { player: 'P2', equals: blocks === '' ? 38 : 40 } }],
@@ -404,6 +412,31 @@ describe('batch 49', () => {
     // Both restrictions hold until both creatures are Frogs.
     expect(attack([], '')).toEqual([]);
     expect(attack(['Scenario Ghost', 'Scenario Coward'], 'Scenario Ghost')).toEqual([]);
+  });
+
+  it('turn-to-frog-keeps-imposed-evasion — Turn to Frog: an Aura that makes the creature unblockable still does', () => {
+    expect(
+      play('Turn to Frog', {
+        seats: {
+          P1: {
+            hand: ['Turn to Frog'],
+            battlefield: [
+              'Scenario Giant',
+              {
+                card: 'Scenario Slick',
+                attachedTo: { player: 'P1', card: 'Scenario Giant' },
+              },
+              ...lands('Island', 2),
+            ],
+          },
+          P2: { battlefield: ['Scenario Bear'] },
+        },
+        script: [P1('/^Cast Turn to Frog/', ['Scenario Giant']), P1('Declare attackers', ['P2'])],
+        continue: { throughCombat: true },
+        // Scenario Bear is offered no block, so the 1/1 Frog's damage gets through.
+        expect: [{ life: { player: 'P2', equals: 39 } }],
+      }),
+    ).toEqual([]);
   });
 
   it('the-ring-goes-south-counts-legends — The Ring Goes South: reveals as many lands as legendary creatures', () => {

@@ -152,6 +152,8 @@ export interface Characteristics {
   protectionFrom: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */
   cantBeBlocked: boolean;
+  /** `cantBeBlocked` came from a continuous effect, so losing its own abilities keeps it. */
+  imposedCantBeBlocked?: true;
   /** Static goad requirements, stored as the controlling player id. */
   staticGoadedBy?: string[];
   /** Static attack requirement checked by combat. */

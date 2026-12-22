@@ -933,7 +933,8 @@ function applyOpTo(
         chars.ward = null;
         delete chars.toxic;
         chars.protectionFrom = [];
-        chars.cantBeBlocked = false;
+        // Its own printed evasion goes; a restriction something else imposes stays (Aqueous Form).
+        chars.cantBeBlocked = chars.imposedCantBeBlocked === true;
         chars.loseAbilities = true;
       } else if ('addManaAbility' in op) {
         chars.manaAbilities.push(op.addManaAbility);
@@ -959,6 +960,7 @@ function applyOpTo(
         }
       } else if ('setCantBeBlocked' in op) {
         chars.cantBeBlocked = true;
+        chars.imposedCantBeBlocked = true;
       } else if ('setMustAttackEachCombat' in op) {
         chars.mustAttackEachCombat = true;
       } else if ('addGoad' in op) {
@@ -1063,6 +1065,9 @@ function cloneWork(work: WorkMap): WorkMap {
         ...(entry.chars.toxic !== undefined ? { toxic: entry.chars.toxic } : {}),
         protectionFrom: [...entry.chars.protectionFrom],
         cantBeBlocked: entry.chars.cantBeBlocked,
+        ...(entry.chars.imposedCantBeBlocked === undefined
+          ? {}
+          : { imposedCantBeBlocked: entry.chars.imposedCantBeBlocked }),
         ...(entry.chars.staticGoadedBy === undefined
           ? {}
           : { staticGoadedBy: [...entry.chars.staticGoadedBy] }),
