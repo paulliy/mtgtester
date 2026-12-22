@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "card": "Doran, the Siege Tower",
+  "supportCards": [
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Plant",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "5",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "doran-attacker-deals-its-toughness",
+      "title": "Doran, the Siege Tower: an attacker deals its toughness",
+      "clauses": [1],
+      "instructions": ["Cast Doran, then attack P2 with Scenario Wall (1/4)."],
+      "expectedOutcome": "P2 takes 4.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Swamp", "Forest", "Scenario Wall"],
+          "hand": ["Doran, the Siege Tower"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Doran/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "doran-blocker-with-more-power-deals-less",
+      "title": "Doran, the Siege Tower: more power than toughness deals less",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Doran; P2 blocks with Scenario Ogre (5/2)."],
+      "expectedOutcome": "Scenario Ogre deals only 2 damage, so Doran (0/5) survives and destroys it.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Doran, the Siege Tower"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Doran, the Siege Tower"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Doran, the Siege Tower"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

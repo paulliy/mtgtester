@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Gnat Miser",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gnat-miser-opponent-discards-to-six",
+      "title": "Gnat Miser: an opponent discards down to six",
+      "clauses": [1],
+      "instructions": [
+        "Cast Gnat Miser.",
+        "Pass through P2's turn; P2 draws a seventh card and keeps it to the cleanup step."
+      ],
+      "expectedOutcome": "P2 discards one card, down to six.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp"],
+          "hand": ["Gnat Miser"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gnat Miser/"
+        },
+        {
+          "player": "P2",
+          "choose": "Discard Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gnat-miser-not-its-controller",
+      "title": "Gnat Miser: its controller keeps seven",
+      "clauses": [1],
+      "instructions": ["With Gnat Miser on the battlefield and seven cards in hand, end the turn."],
+      "expectedOutcome": "P1 discards nothing.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "end": "gameOver",
+      "seats": {
+        "P1": {
+          "battlefield": ["Gnat Miser"],
+          "hand": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

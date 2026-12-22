@@ -57,7 +57,7 @@ Secrets and variables, Actions, Variables) for the job to run:
 
 That file is 25,573,974 bytes and builds a bank of 39,412 cards whose SHA-256 is
 `2dd4dc92b118…` (the build is byte-for-byte reproducible). Against it `bulk-smoke` reads 35,527
-cards, 13,554 modeled, none throwing and none invalid, and the six bulk-only suites pass 58 tests
+cards, 13,677 modeled, none throwing and none invalid, and the six bulk-only suites pass 58 tests
 with nothing skipped. Scryfall still served the 2026-08-28 snapshot two months later, so a pinned
 URL lasts; if one is ever removed, the job's download fails and the pin moves.
 

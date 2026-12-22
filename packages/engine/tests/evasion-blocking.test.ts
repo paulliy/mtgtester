@@ -440,6 +440,24 @@ describe('block restrictions in combat', () => {
     expect(run.applied.length).toBeLessThanOrEqual(1);
   });
 
+  it('menace — the repair moves a stranded required blocker into a group that is already big enough', () => {
+    const ctx = pod('menace-required-groups');
+    const menacing = (name: string) => body(name, { power: 3, text: 'Menace' });
+    const first = spawn(ctx, 'P1', menacing('First Brute'));
+    const second = spawn(ctx, 'P1', menacing('Second Brute'));
+    const blockers = ['One Bear', 'Two Bear', 'Three Bear'].map((name) =>
+      spawn(ctx, 'P2', body(name, { power: 2 })),
+    );
+    for (const blocker of blockers) blocker.mustBlockThisTurn = true;
+    // Two on the first attacker and one on the second: CR 509.1c wants all three requirements met.
+    const run = combat(ctx, [first, second], {
+      [blockers[0]!.id]: first.id,
+      [blockers[1]!.id]: first.id,
+      [blockers[2]!.id]: second.id,
+    });
+    expect(run.applied.sort()).toEqual(['One Bear', 'Three Bear', 'Two Bear']);
+  });
+
   it('more than one — one blocker is accepted', () => {
     const ctx = pod('sunder-one');
     const shaman = spawn(ctx, 'P1', pinned('Sunder Shaman'));
