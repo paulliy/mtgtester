@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2135 | 11.45% |
-| effect | 1843 | 8.14% |
-| subject | 1105 | 5.21% |
-| trigger event | 255 | 1.05% |
+| line | 2166 | 11.57% |
+| effect | 1807 | 7.95% |
+| subject | 1105 | 5.25% |
+| trigger event | 254 | 1.04% |
 | cost | 184 | 0.76% |
-| target | 141 | 0.60% |
-| amount | 113 | 0.44% |
+| target | 146 | 0.64% |
+| amount | 114 | 0.44% |
 | condition | 104 | 0.45% |
 | card filter | 26 | 0.09% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2135)
+## line (2166)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,11 +37,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## effect (1843)
+## effect (1807)
 
 - 42 × `look at the top n cards of your library` (Thassa's Oracle, Loot, Exuberant Explorer, Experimental Augury)
 - 13 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
-- 11 × `reveal the top card of your library` (Ad Nauseam, Descendants' Path, Rashmi, Eternities Crafter)
 - 10 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
 - 9 × `discover n` (Hit the Mother Lode, Hidden Nursery, Hidden Volcano)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
@@ -53,6 +52,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
+- 5 × `reveal the top card of your library` (Ad Nauseam, Rashmi, Eternities Crafter, Dark Tutelage)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 
 ## subject (1105)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `of those creatures` (Sphere of Safety, Baird, Steward of Argive, Monstrosity of the Lake)
 
-## trigger event (255)
+## trigger event (254)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -109,15 +109,15 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 - 1 × `{m}, sacrifice n treasures` (Grim Hireling)
 
-## target (141)
+## target (146)
 
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
+- 4 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `artifacts and/or enchantments` (Angel of the Ruins, Force of Vigor, Pest Infestation)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
 - 3 × `creature defending player controls` (Conformer Shuriken, Warkite Marauder, Sensational Spider-Man)
 - 3 × `creature or vehicle` (Agonasaur Rex, Kari Zev's Expertise, Bounce Off)
-- 3 × `creatures` (Protection Magic, Armaggon, Future Shark, Agent Bishop, Man in Black)
 - 2 × `permanent you own` (Staff of Compleation, Despotic Scepter)
 - 2 × `creature card in your graveyard` (Feldon of the Third Path, Cursecloth Wrappings)
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
@@ -127,9 +127,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 2 × `artifacts` (Red Sun's Twilight, Rampaging War Mammoth)
 
-## amount (113)
+## amount (114)
 
-- 21 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
+- 22 × `its power` (Goldvein Hydra, Threefold Thunderhulk, Juri, Master of the Revue)
 - 6 × `that spell's mana value` (Kaervek the Merciless, Chrome Host Seedshark, Dancing from Dark to Dawn)
 - 6 × `that many` (Tolarian Winds, Elder Brain, Hex Magic)
 - 4 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Shantotto, Tactician Magician, Smoldering Egg)

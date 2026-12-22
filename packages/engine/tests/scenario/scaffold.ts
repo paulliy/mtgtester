@@ -889,6 +889,27 @@ function addEffect(
       else draft.outcome.push(`P1 creates ${n} ${spec.name} token${n === 1 ? '' : 's'}`);
       return null;
     }
+    case 'createTokenForPlayer': {
+      // "Its controller creates …" after a removal: the arranged target's side gets the tokens.
+      const ref = e['target'] as { controllerOf?: unknown } | number | string;
+      const slot = typeof ref === 'object' && ref !== null ? ref.controllerOf : undefined;
+      const placed = typeof slot === 'number' ? draft.slotChoice.get(slot) : undefined;
+      if (placed === undefined || !draft.support.has(placed))
+        return "a token for someone other than an arranged target's controller";
+      if (e['optional'] !== undefined) return 'an optional token';
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'tokens of a non-constant count';
+      const owner = ownerOf(placed);
+      const other: Seat = owner === 'P1' ? 'P2' : 'P1';
+      const spec = e['spec'] as TokenSpec;
+      draft.expect.push(
+        { event: { type: 'tokenCreated', payload: escapeRegex(`"${spec.name}`), count: n } },
+        { zone: { player: owner, zone: 'battlefield', has: Array<string>(n).fill(spec.name) } },
+        { zone: { player: other, zone: 'battlefield', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`${owner} creates ${n} ${spec.name} token${n === 1 ? '' : 's'}`);
+      return null;
+    }
     case 'createTokenAttacking': {
       // Tokens put onto the battlefield attacking (CR 508.4): each asks whom it attacks, P2 here,
       // and deals its combat damage to P2 unblocked.

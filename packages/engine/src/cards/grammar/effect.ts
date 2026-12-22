@@ -15,6 +15,7 @@ import {
   parseCoinFlipSentence,
   parseLifeTotalSentence,
   parseLoseAbilitiesSentence,
+  TOP_CARD_IF_RE,
 } from './linked-sentences';
 import { graveyardCardTarget } from '../target-builders';
 import { searchLibraryCards } from '../effect-builders';
@@ -95,6 +96,12 @@ import {
 } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
+import {
+  createsTokens,
+  earlierEffects,
+  parseFollowUpSentence,
+  type EarlierEffects,
+} from './follow-ups';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { parseDamageSentence } from './damage';
 import { parseCopyExceptions } from './copy';
@@ -1243,9 +1250,7 @@ export function parseLookAtTopBlock(lower: string, card: OracleCard): Effect[] |
   // onto the battlefield. Otherwise, put that card into your hand." (Coiling Oracle), "Look at
   // the top card of your library. If it's a land card, you may put it onto the battlefield tapped.
   // If you don't put the card onto the battlefield, you may put it into your hand." (Risen Reef).
-  const ifTop = normalized.match(
-    /^(look at|reveal) the top card of your library\. if it's (?:a|an) (.+?), (you may )?(reveal it and )?put (?:it|that card) (onto the battlefield( tapped)?|into your hand)(?:\. (?:if you don't put the card (onto the battlefield|into your hand), (you may )?put it|otherwise, (you may )?put (?:it|that card)) (into your hand|into your graveyard|on the bottom of your library))?$/,
-  );
+  const ifTop = normalized.match(TOP_CARD_IF_RE);
   if (ifTop !== null) {
     const filter = parseSearchFilter(ifTop[2] as string, card);
     if (filter === null) return null;
@@ -1982,9 +1987,14 @@ export function lastMassCounterSelector(effects: readonly Effect[]): Selector | 
 }
 
 /** `lastMassCounterSelector` as an options fragment. */
-export function lastMassOpt(effects: readonly Effect[]): { lastMassSelector?: Selector } {
+export function lastMassOpt(
+  effects: readonly Effect[],
+): { lastMassSelector?: Selector } & EarlierEffects {
   const selector = lastMassCounterSelector(effects);
-  return selector === undefined ? {} : { lastMassSelector: selector };
+  return {
+    ...(selector === undefined ? {} : { lastMassSelector: selector }),
+    ...earlierEffects(effects),
+  };
 }
 
 function parseEffectSentenceUntraced(
@@ -1994,6 +2004,9 @@ function parseEffectSentenceUntraced(
   opts: {
     /** The previous sentence's counter group (`lastMassCounterSelector`). */
     lastMassSelector?: Selector;
+    /** What the previous sentence destroyed, exiled or moved (`earlierEffects`). */
+    lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean };
+    lastCardTarget?: number;
     triggerObject?: boolean;
     /** Every head's subject is the source itself ("Whenever ~ attacks"): a bare "it" is the source. */
     selfSubject?: boolean;
@@ -3163,6 +3176,11 @@ function parseEffectSentenceUntraced(
   if (s === 'exile target card from a graveyard') {
     return [{ op: 'exileCard', target: alloc('cardInGraveyard', undefined, undefined, 'any') }];
   }
+  if (s === "exile target card from an opponent's graveyard") {
+    return [
+      { op: 'exileCard', target: alloc('cardInGraveyard', undefined, undefined, 'opponent') },
+    ];
+  }
   // "Exile target player's graveyard" (Angel of Finality, Boggart Trawler): the same op the
   // Bojuka Bog-style overrides compose, any player as the target.
   if (s === "exile target player's graveyard") {
@@ -4227,10 +4245,17 @@ function parseEffectSentenceUntraced(
   // "exile up to one target nonland permanent" (Canoptek Tomb Sentinel) — a variable-count slot:
   // choosing no target is legal, and the ability still resolves (CR 115.1d, 601.2c).
   {
-    const m = s.match(/^(destroy|exile) up to (\w+) target (.+)$/);
+    const m = s.match(/^(destroy|exile) (up to \w+|any number of) target (.+)$/);
     if (m && opts.allocCount !== undefined) {
-      const max = parseAmount(m[2] as string);
-      const parsed = parseTargetClause(m[3] as string);
+      const max =
+        m[2] === 'any number of' ? Infinity : parseAmount((m[2] as string).slice('up to '.length));
+      // "Any number of target creatureS": the noun is plural past one.
+      const noun = m[3] as string;
+      const parsed =
+        parseTargetClause(noun) ??
+        parseTargetClause(
+          noun.replace(/\b(creature|artifact|enchantment|land|permanent|planeswalker)s\b/g, '$1'),
+        );
       if (max !== null && parsed !== null) {
         const targetSlot = opts.allocCount(
           parsed.kind,
@@ -5705,11 +5730,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
                 effects.length > 0 &&
                 effects.every(actsOnlyOnSource),
               ...(afterToken ? { triggerObject: false, afterToken: true } : {}),
-              ...(effects.filter(
-                (effect) => effect.op === 'createToken' || effect.op === 'createTokenCopyOf',
-              ).length === 1
-                ? { afterCreateToken: true }
-                : {}),
+              ...(effects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
               ...(lastTarget !== undefined
                 ? { lastTarget, lastTargetHere: targetStaysOnBattlefield(effects, lastTarget) }
                 : {}),
@@ -5816,7 +5837,10 @@ export function parseEffectSentence(
       parseLifeTotalSentence(bare, args[1], (phrase) =>
         parseDynamicCountValue(phrase, args[2], args[3]),
       ) ??
-      parseLoseAbilitiesSentence(bare, args[1], args[2], args[3] ?? {});
+      parseLoseAbilitiesSentence(bare, args[1], args[2], args[3] ?? {}) ??
+      parseFollowUpSentence(bare, args[1], args[2], args[3] ?? {}, (text) =>
+        parseEffectSentence(text, args[1], args[2], args[3]),
+      );
     if (linked !== null) return linked;
   }
   // "Whenever you cast …, copy it[. You may choose new targets for the copy.]" (Double Vision,

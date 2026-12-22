@@ -361,6 +361,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirm)) await confirm.click();
   }
 
+  /** Cast `name`, a spell with no targets, for `x`. */
+  async function castWithX(page: Page, name: string, x: number): Promise<void> {
+    await startCast(page, name);
+    const row = page.locator('.source-actions .x-group');
+    await row.getByRole('spinbutton').fill(String(x));
+    await row.getByRole('button').click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Cast `name` with `x` at the permanent `target` ([player, card]). */
   async function castWithXAt(
     page: Page,
@@ -4747,6 +4756,114 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, bear);
       await expect(bear.locator('.keywords[title*="haste" i]')).toHaveCount(0);
       await expect(inZone(page, 'P1', 'Graveyard', 'Anger')).toHaveCount(1);
+    },
+    'resculpt-its-controller-gets-the-elemental': async (page) => {
+      await castAt(page, 'Resculpt', ['P2', 'Scenario Ogre'], /Resculpt[^]*resolves/);
+      await expect(permanent(page, 'P2', 'Elemental')).toContainText('4/4');
+      await expect(permanent(page, 'P1', 'Elemental')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'resculpt-your-own-artifact': async (page) => {
+      await castAt(page, 'Resculpt', ['P1', 'Scenario Trinket'], /Resculpt[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Elemental')).toContainText('4/4');
+      await expect(permanent(page, 'P2', 'Elemental')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'descent-of-the-dragons-one-each': async (page) => {
+      await castChoosing(page, 'Descent of the Dragons', ['Scenario Bear', 'Scenario Ogre'], false);
+      await passStackUntil(page, logLine(page, /Descent of the Dragons[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Dragon')).toContainText('4/4');
+      await expect(permanent(page, 'P2', 'Dragon')).toContainText('4/4');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'descent-of-the-dragons-indestructible-makes-none': async (page) => {
+      await castChoosing(
+        page,
+        'Descent of the Dragons',
+        ['Scenario Bear', 'Scenario Statue'],
+        false,
+      );
+      await passStackUntil(page, logLine(page, /Descent of the Dragons[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Dragon')).toContainText('4/4');
+      await expect(permanent(page, 'P2', 'Dragon')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Statue')).toHaveCount(1);
+    },
+    'second-harvest-copies-each-token': async (page) => {
+      await cast(page, 'Scenario Rally', /Scenario Rally[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Soldier').locator('.stack-count-badge')).toHaveCount(0);
+      await cast(page, 'Second Harvest', /Second Harvest[^]*resolves/);
+      await expect(permanent(page, 'P1', 'Soldier').locator('.stack-count-badge')).toHaveText('×2');
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(
+        permanent(page, 'P1', 'Scenario Bear').locator('.stack-count-badge'),
+      ).toHaveCount(0);
+    },
+    'martial-coup-x-five-destroys-others': async (page) => {
+      await castWithX(page, 'Martial Coup', 5);
+      await passStackUntil(page, logLine(page, /Martial Coup[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Soldier').locator('.stack-count-badge')).toHaveText('×5');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'martial-coup-x-four-destroys-nothing': async (page) => {
+      await castWithX(page, 'Martial Coup', 4);
+      await passStackUntil(page, logLine(page, /Martial Coup[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Soldier').locator('.stack-count-badge')).toHaveText('×4');
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'cling-to-dust-creature-card-gains-life': async (page) => {
+      await startCast(page, 'Cling to Dust');
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+      await expect(hand(page, 'Island')).toHaveCount(0);
+    },
+    'cling-to-dust-other-card-draws': async (page) => {
+      await startCast(page, 'Cling to Dust');
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Study').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Study')).toHaveCount(0);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'druidic-satchel-creature-makes-a-saproling': async (page) => {
+      await activateOnly(page, 'Druidic Satchel');
+      await passStackUntil(page, permanent(page, 'P1', 'Saproling'));
+      await expect(permanent(page, 'P1', 'Saproling')).toContainText('1/1');
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'druidic-satchel-land-enters': async (page) => {
+      await activateOnly(page, 'Druidic Satchel');
+      await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
+      await expect(permanent(page, 'P1', 'Saproling')).toHaveCount(0);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'druidic-satchel-other-card-gains-life': async (page) => {
+      await activateOnly(page, 'Druidic Satchel');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(permanent(page, 'P1', 'Saproling')).toHaveCount(0);
+    },
+    'edric-its-controller-may-draw': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const draw = page.getByRole('button', { name: /^Draw/ }).first();
+      await passUntil(page, draw);
+      await draw.click();
+      await passUntil(page, hand(page, 'Island'));
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'edric-may-decline': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const decline = page.getByRole('button', { name: /^Don't/ }).first();
+      await passUntil(page, decline);
+      await decline.click();
+      await settled(page);
+      await expect(life(page, 'P2')).toHaveText('38');
+      await expect(hand(page, 'Island')).toHaveCount(0);
     },
     'training-grounds-discounts-creature-ability': async (page) => {
       await castOnly(page, 'Training Grounds');
