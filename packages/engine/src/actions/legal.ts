@@ -1,3 +1,4 @@
+import { zoneActivatedAbilities } from '../state/zone-grants';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { targetingSourceFields } from '../targets/context';
 import type { TargetingSource } from '../targets/context';
@@ -19,7 +20,7 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
-  withTemporaryFlashback,
+  withGrantedGraveyardCasts,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
@@ -952,7 +953,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   ): void => {
     if (fromCommand && !mayCastCommanderFromCommand(player, obj)) return;
     const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
-    const def = fromGraveyard ? withTemporaryFlashback(ctx, obj, printedDef) : printedDef;
+    const def = fromGraveyard ? withGrantedGraveyardCasts(ctx, obj, printedDef) : printedDef;
     let paymentCtx = ctx;
     let paymentPlayer = player;
     let paymentSources = sources;
@@ -2447,7 +2448,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   // `EnginePermanent`, so there is no tap/sacrifice/`activationsThisTurn` machinery to reuse.
   for (const card of player.hand) {
     const def = getDefByOracleId(ctx, card.oracleId, card.name);
-    for (const [index, activated] of def.activatedAbilities.entries()) {
+    for (const [index, activated] of zoneActivatedAbilities(ctx, card, 'hand').entries()) {
       if (activated.zone !== 'hand') continue;
       if (activated.timing === 'sorcery' && !sorcerySpeed) continue;
       if (activated.timing === 'yourTurn' && !isActive) continue;
@@ -2539,11 +2540,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   // permanent, so it has no `activationsThisTurn`/tap/sacrifice machinery to reuse.
   for (const card of graveyardAbilitiesBlocked(ctx) ? [] : player.graveyard) {
     const def = getDefByOracleId(ctx, card.oracleId, card.name);
-    const activatedAbilities = [
-      ...def.activatedAbilities,
-      ...(ctx.state.temporaryGraveyardAbilities[card.cardId] ?? []),
-    ];
-    for (const [index, activated] of activatedAbilities.entries()) {
+    for (const [index, activated] of zoneActivatedAbilities(ctx, card, 'graveyard').entries()) {
       if (activated.zone !== 'graveyard') continue;
       if (activated.timing === 'sorcery' && !sorcerySpeed) continue;
       if (activated.timing === 'yourTurn' && !isActive) continue;

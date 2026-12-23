@@ -1071,6 +1071,7 @@ const shapes = {
     creatureTypes: leaf,
     to: { node: 'Selector' },
     blockers: { node: 'Selector' },
+    grant: { object: { kind: leaf, activatedAbility: { node: 'ActivatedAbility' } } },
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,
@@ -2096,6 +2097,7 @@ const families = {
       legendRuleDoesntApply: true,
       createClueFoodAndTreasure: true,
       grantForetell: true,
+      cardsInZoneHave: true,
     } satisfies Record<Extract<RuleStatic['kind'], string | number>, true>,
   },
   ContinuousOp: {

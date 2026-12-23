@@ -5842,6 +5842,7 @@ function* executeAbilityEffects(
           ...(effect.staticEffects === undefined
             ? {}
             : { staticEffects: effect.staticEffects, timestamp: ctx.state.nextTimestamp++ }),
+          ...(effect.ruleStatics === undefined ? {} : { ruleStatics: effect.ruleStatics }),
         });
         emit(ctx, 'createEmblem', { player: owner.id, name: effect.name }, owner.id);
         break;

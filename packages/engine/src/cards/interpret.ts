@@ -45,6 +45,14 @@ import { SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
 import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
+import {
+  cyclingAbility,
+  encoreAbility,
+  parseZoneGrant,
+  retraceCast,
+  scavengeAbility,
+  unearthAbility,
+} from './grammar/zone-grants';
 import { parseCrewPower } from './grammar/crew';
 import { knowsX } from './grammar/player-verb';
 import {
@@ -3732,6 +3740,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       parseMatchingRestriction(lower, card) ??
       parseActivationDiscount(lower, card) ??
       parseGrantedSpellKeyword(lower, card) ??
+      parseZoneGrant(lower, card) ??
       parseHandSizeReduction(lower) ??
       parseDamageByToughness(lower, card) ??
       parseLure(lower, card);
@@ -5649,13 +5658,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       costResult.unsupportedSymbols.length === 0
     ) {
       if (alternativeCasts === undefined) alternativeCasts = [];
-      alternativeCasts.push({
-        kind: 'nonMana',
-        from: 'graveyard',
-        manaCost: costResult.cost,
-        costs: [{ kind: 'discardCard', selector: ofType('Land') }],
-        description: 'Retrace — cast from your graveyard by discarding a land card',
-      });
+      alternativeCasts.push(retraceCast(costResult.cost));
       continue;
     }
     // "Flashback—Sacrifice three creatures" (Dread Return): a flashback cost with no mana at all.
@@ -7087,17 +7090,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null) {
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'discardSelf' }],
-            timing: 'any',
-            zone: 'hand',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [{ op: 'draw', count: constant(1) }],
-              description: line,
-            },
-          });
+          activatedAbilities.push(cyclingAbility(cost.cost, line));
           continue;
         }
       }
@@ -7307,17 +7300,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'exileSelfFromGraveyard' }],
-            timing: 'sorcery',
-            zone: 'graveyard',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [{ op: 'encore' }],
-              description: line,
-            },
-          });
+          activatedAbilities.push(encoreAbility(cost.cost, line));
+          continue;
+        }
+      }
+    }
+    {
+      const m = lower.match(/^scavenge ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
+      if (m) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          activatedAbilities.push(scavengeAbility(cost.cost, line));
           continue;
         }
       }
@@ -7327,17 +7320,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null) {
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }],
-            timing: 'sorcery',
-            zone: 'graveyard',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [{ op: 'unearth' }],
-              description: line,
-            },
-          });
+          activatedAbilities.push(unearthAbility(cost.cost, line));
           continue;
         }
       }

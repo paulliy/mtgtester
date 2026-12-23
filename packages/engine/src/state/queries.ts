@@ -1992,6 +1992,15 @@ function gatherRuleStaticsNow(ctx: GameContext): RuleStaticEntry[] {
         }
       }
     }
+    // An emblem's abilities function from the command zone, for its owner (CR 114.4).
+    for (const emblem of player.emblems)
+      for (const rs of emblem.ruleStatics ?? [])
+        out.push({
+          static: rs,
+          sourceCardId: emblem.id,
+          sourceOracleId: emblem.id as OracleId,
+          controllerId: emblem.controllerId,
+        });
   }
   return out;
 }

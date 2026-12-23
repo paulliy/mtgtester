@@ -1,3 +1,4 @@
+import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
 import {
   castSpell,
@@ -302,7 +303,7 @@ function* applyPriorityActionBody(
         const card = player.hand.find((c) => c.id === payload.objectId);
         if (card === undefined) throw new Error('engine bug: hand ability source not in hand');
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
-        const activated = def.activatedAbilities[payload.index];
+        const activated = zoneActivatedAbilities(ctx, card, 'hand')[payload.index];
         if (activated === undefined) throw new Error('engine bug: activated ability index invalid');
         const ability = bindAnnouncedX(activated.ability, payload.x ?? 0);
 
@@ -449,10 +450,7 @@ function* applyPriorityActionBody(
         if (card === undefined)
           throw new Error('engine bug: graveyard ability source not in graveyard');
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
-        const activated = [
-          ...def.activatedAbilities,
-          ...(ctx.state.temporaryGraveyardAbilities[card.cardId] ?? []),
-        ][payload.index];
+        const activated = zoneActivatedAbilities(ctx, card, 'graveyard')[payload.index];
         if (activated === undefined) throw new Error('engine bug: activated ability index invalid');
         if (
           activated.condition !== undefined &&

@@ -124,6 +124,7 @@ import { parseDig } from './dig';
 import { triggered } from '../templates';
 import { parseCopyExceptions } from './copy';
 import { parseCrewPower } from './crew';
+import { parseZoneGrant } from './zone-grants';
 import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
@@ -4177,19 +4178,32 @@ function parseEffectSentenceUntraced(
   // "You get an emblem with \"Whenever you cast a spell, exile target permanent.\"" (Venser, the
   // Sojourner): the quoted ability is parsed as a trigger line, in its printed casing.
   {
-    const emblem = s.match(/^you get an emblem with "(.+)"$/);
+    // "Target opponent gets an emblem …" (Ob Nixilis Reignited): "you" is then that player.
+    const emblem = s.match(/^(you get|target opponent gets) an emblem with "(.+)"$/);
     if (emblem !== null) {
-      const quoted = (emblem[1] as string).replace(/\.$/, '');
+      const quoted = (emblem[2] as string).replace(/\.$/, '');
+      const owner = () =>
+        emblem[1] === 'you get' ? {} : { forPlayer: alloc('player', undefined, 'opponent') };
       const at = card.oracleText.toLowerCase().indexOf(quoted);
       const abilities = parseTriggerLine(
         at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length),
         card,
       );
       if (abilities !== null && abilities.length > 0)
-        return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities }];
-      const staticEffects = parseEmblemStatics(quoted, card);
-      if (staticEffects === null) return null;
-      return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities: [], staticEffects }];
+        return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities, ...owner() }];
+      const ruleStatics = parseZoneGrant(quoted, card);
+      const staticEffects = ruleStatics === null ? parseEmblemStatics(quoted, card) : null;
+      if (ruleStatics === null && staticEffects === null) return null;
+      return [
+        {
+          op: 'createEmblem',
+          name: `${card.name} emblem`,
+          abilities: [],
+          ...(staticEffects === null ? {} : { staticEffects }),
+          ...(ruleStatics === null ? {} : { ruleStatics }),
+          ...owner(),
+        },
+      ];
     }
   }
   if (s === "players can't gain life this turn") {
