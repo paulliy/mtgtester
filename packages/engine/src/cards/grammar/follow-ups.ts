@@ -80,8 +80,17 @@ export function parseFollowUpSentence(
     parseIfNow(s, card, opts, sentence) ??
     parseIfItWas(s, card, opts, sentence) ??
     parseTopCard(s, card, opts, sentence) ??
+    parseDiscardUnless(s, card) ??
     parseCopyOfTarget(s, opts)
   );
+}
+
+/** "Then discard a card unless you attacked this turn." (Chart a Course): checked as it is reached. */
+function parseDiscardUnless(s: string, card: OracleCard): Effect[] | null {
+  const m = s.match(/^(?:then )?discard a card unless (.+)$/);
+  const condition = m === null ? null : parseConditionClause(m[1] as string, card);
+  if (condition === null) return null;
+  return [{ op: 'conditionalEffect', condition, then: [], else: [{ op: 'discard', count: 1 }] }];
 }
 
 /** "[Gain control of target creature.] … create a token that's a copy of that creature." */

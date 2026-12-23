@@ -31808,6 +31808,377 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "103d9ad0-d655-4bd5-a899-e9f8869e333d": {
+      "name": "Gaze of Granite",
+      "oracleSha256": "93c702b03b154c66753c9b404b4f7ff0b075bdb1942d139b6a2d65b90cd42cae",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy each nonland permanent with mana value X or less.",
+          "implementation": [
+            "interpreter: destroyEach over nonland permanents, bounded by maxManaValue X as it resolves"
+          ],
+          "engineTestIds": ["cards/gaze-of-granite.test.ts::gaze-of-granite-x-two"],
+          "viewerScenarioIds": ["gaze-of-granite-x-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c52cfb41-18f3-4e73-b5e7-d75baf74e578": {
+      "name": "River's Rebuke",
+      "oracleSha256": "62bc745c8c0021bf516e1b0b947cf6db657c81acfa14b595e79dc8948583f122",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return all nonland permanents target player controls to their owner's hand.",
+          "implementation": [
+            "interpreter: returnToHandEach limited to the permanents the targeted player controls"
+          ],
+          "engineTestIds": ["cards/rivers-rebuke.test.ts::rivers-rebuke-one-players-board"],
+          "viewerScenarioIds": ["rivers-rebuke-one-players-board"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f73da5d8-fd15-4315-ad3c-c86c28087285": {
+      "name": "Nasty End",
+      "oracleSha256": "9137029e089559a78017f6daf5fa5d89b9d0770405e8ebcc69544a81c4469e7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice a creature.",
+          "implementation": ["interpreter: sacrifice a creature as an additional cost"],
+          "engineTestIds": [
+            "cards/nasty-end.test.ts::nasty-end-legendary-sacrifice",
+            "cards/nasty-end.test.ts::nasty-end-other-sacrifice"
+          ],
+          "viewerScenarioIds": ["nasty-end-legendary-sacrifice", "nasty-end-other-sacrifice"]
+        },
+        {
+          "oracleText": "Draw two cards. If the sacrificed creature was legendary, draw three cards instead.",
+          "implementation": [
+            "interpreter: a conditional effect on the sacrificed creature's last known supertypes; the \"instead\" half replaces the draw"
+          ],
+          "engineTestIds": [
+            "cards/nasty-end.test.ts::nasty-end-legendary-sacrifice",
+            "cards/nasty-end.test.ts::nasty-end-other-sacrifice"
+          ],
+          "viewerScenarioIds": ["nasty-end-legendary-sacrifice", "nasty-end-other-sacrifice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "616c7f45-5295-4b8c-a828-ff3a5ba4d917": {
+      "name": "Increasing Savagery",
+      "oracleSha256": "d6b81c24f2e4f44ab9bc96f22377a0e0d793c989e8f19b957ec6c878359b48fc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put five +1/+1 counters on target creature. If this spell was cast from a graveyard, put ten +1/+1 counters on that creature instead.",
+          "implementation": [
+            "interpreter: a conditional effect on castFromGraveyard, ten counters instead of five"
+          ],
+          "engineTestIds": [
+            "cards/increasing-savagery.test.ts::increasing-savagery-from-hand",
+            "cards/increasing-savagery.test.ts::increasing-savagery-from-graveyard"
+          ],
+          "viewerScenarioIds": [
+            "increasing-savagery-from-hand",
+            "increasing-savagery-from-graveyard"
+          ]
+        },
+        {
+          "oracleText": "Flashback {5}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": [
+            "interpreter: flashback alternative cost, exiled as it leaves the stack"
+          ],
+          "engineTestIds": [
+            "cards/increasing-savagery.test.ts::increasing-savagery-from-graveyard"
+          ],
+          "viewerScenarioIds": ["increasing-savagery-from-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8ebb6fe0-3ed1-4cc9-bcb1-5317de199efc": {
+      "name": "Tale's End",
+      "oracleSha256": "612a35351979522aef87fb2e44111f0e64a4e709a1e7c20ccc4cc17d54d6a441",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target activated ability, triggered ability, or legendary spell.",
+          "implementation": [
+            "interpreter: a stack target that is an ability or a legendary spell; counter"
+          ],
+          "engineTestIds": [
+            "cards/tales-end.test.ts::tales-end-counters-a-trigger",
+            "cards/tales-end.test.ts::tales-end-counters-a-legendary-spell"
+          ],
+          "viewerScenarioIds": [
+            "tales-end-counters-a-trigger",
+            "tales-end-counters-a-legendary-spell"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c387f46f-ad91-4964-8dc6-acefe537fe3c": {
+      "name": "Unsubstantiate",
+      "oracleSha256": "22f0cda446afa15f7a11bf5f911ad32c3d310fb4b6e441fecf58d48b725420ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target spell or creature to its owner's hand.",
+          "implementation": [
+            "interpreter: a spellOrCreature target; returnToHand from the stack or the battlefield"
+          ],
+          "engineTestIds": [
+            "cards/unsubstantiate.test.ts::unsubstantiate-returns-a-spell",
+            "cards/unsubstantiate.test.ts::unsubstantiate-returns-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "unsubstantiate-returns-a-spell",
+            "unsubstantiate-returns-a-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2bfec482-be0d-4768-84e7-1c2c74ea1373": {
+      "name": "Journey to Nowhere",
+      "oracleSha256": "3f996a6a275ef1db4f1915c9251a5fcd72516a27ab65c4796c86534029b87366",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, exile target creature.",
+          "implementation": ["interpreter: enters trigger; exileTargetWithSource"],
+          "engineTestIds": [
+            "cards/journey-to-nowhere.test.ts::journey-to-nowhere-exile-and-return"
+          ],
+          "viewerScenarioIds": ["journey-to-nowhere-exile-and-return"]
+        },
+        {
+          "oracleText": "When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+          "implementation": [
+            "interpreter: leaves-the-battlefield trigger; returnExiledWithSource (CR 607.2a)"
+          ],
+          "engineTestIds": [
+            "cards/journey-to-nowhere.test.ts::journey-to-nowhere-exile-and-return"
+          ],
+          "viewerScenarioIds": ["journey-to-nowhere-exile-and-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7bd22c98-0782-447f-a5fa-4281585a3eab": {
+      "name": "Smallpox",
+      "oracleSha256": "9a160244a9cd1619a6579f0f521f59cdb5b0d96f7d53074d0708198e2bd4b222",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player loses 1 life, discards a card, sacrifices a creature of their choice, then sacrifices a land of their choice.",
+          "implementation": [
+            "interpreter: eachPlayerLosesLife, discardEachPlayer, then sacrificeEachPlayer for a creature and a land"
+          ],
+          "engineTestIds": ["cards/smallpox.test.ts::smallpox-each-player-loses-one-of-each"],
+          "viewerScenarioIds": ["smallpox-each-player-loses-one-of-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fbe61f74-1b3c-4e12-8758-7029872c9ff1": {
+      "name": "Exhume",
+      "oracleSha256": "65c3788968165c097389875b550a8de876fe690a00bc4c48b0c2f5eedce9b4a3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player puts a creature card from their graveyard onto the battlefield.",
+          "implementation": [
+            "interpreter: eachPlayerReanimatesOne, chosen in turn order and entering together (CR 101.4)"
+          ],
+          "engineTestIds": ["cards/exhume.test.ts::exhume-each-player-returns-one"],
+          "viewerScenarioIds": ["exhume-each-player-returns-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7b1a59db-0ffc-490b-a881-c8192f3747db": {
+      "name": "Gift of the Viper",
+      "oracleSha256": "5e5f8eaf99d43b3ce661d0b017f59fb495b3e8f9050358ccfabd269cd6d9707b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a +1/+1 counter, a reach counter, and a deathtouch counter on target creature. Untap it.",
+          "implementation": ["interpreter: putCounters for each kind named, then untapTarget"],
+          "engineTestIds": ["cards/gift-of-the-viper.test.ts::gift-of-the-viper-three-counters"],
+          "viewerScenarioIds": ["gift-of-the-viper-three-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "be5138fd-3e92-42b9-93c5-311e66bd443f": {
+      "name": "Perennation",
+      "oracleSha256": "14c3720e5b473a2c4ee61d22bc60608480ddac0a8813d4514a828963e8353883",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target permanent card from your graveyard to the battlefield with a hexproof counter and an indestructible counter on it.",
+          "implementation": [
+            "interpreter: graveyardToBattlefield entering with a hexproof and an indestructible counter"
+          ],
+          "engineTestIds": ["cards/perennation.test.ts::perennation-returns-with-two-counters"],
+          "viewerScenarioIds": ["perennation-returns-with-two-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dba16032-66c1-4ccb-9d65-d41ac550d182": {
+      "name": "Amulet of Vigor",
+      "oracleSha256": "e0891d2234429a3ced0e92876124e66425a874fb3bbbd0da5565986caef0c72f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a permanent you control enters tapped, untap it.",
+          "implementation": [
+            "interpreter: enters trigger that requires the permanent to enter tapped; untapTarget on that permanent"
+          ],
+          "engineTestIds": [
+            "cards/amulet-of-vigor.test.ts::amulet-of-vigor-untaps-a-tapped-land",
+            "cards/amulet-of-vigor.test.ts::amulet-of-vigor-ignores-an-untapped-land"
+          ],
+          "viewerScenarioIds": [
+            "amulet-of-vigor-untaps-a-tapped-land",
+            "amulet-of-vigor-ignores-an-untapped-land"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9538d53-480b-481a-abbf-83ab17e1a45b": {
+      "name": "No Mercy",
+      "oracleSha256": "ecf4b14a1fe10b3a929c3966b53980acdaee35d3ec889342a7f0fe0b0335c8b3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature deals damage to you, destroy it.",
+          "implementation": [
+            "interpreter: a creature deals damage to you, combat or not; destroy that creature"
+          ],
+          "engineTestIds": [
+            "cards/no-mercy.test.ts::no-mercy-destroys-a-creature-that-damages-you",
+            "cards/no-mercy.test.ts::no-mercy-ignores-damage-to-others"
+          ],
+          "viewerScenarioIds": [
+            "no-mercy-destroys-a-creature-that-damages-you",
+            "no-mercy-ignores-damage-to-others"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0e3246ef-e0b4-49bc-a715-b69c4b6be461": {
+      "name": "Skola Grovedancer",
+      "oracleSha256": "e1309de547cb38fd4f05f51e55febbf9a250ecbd22f35d55017e78c7f1e2da6a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a land card is put into your graveyard from anywhere, you gain 1 life.",
+          "implementation": [
+            "interpreter: putIntoGraveyardFromAnywhere trigger on land cards going to your graveyard; gain 1 life"
+          ],
+          "engineTestIds": [
+            "cards/skola-grovedancer.test.ts::skola-grovedancer-mills-a-land",
+            "cards/skola-grovedancer.test.ts::skola-grovedancer-mills-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "skola-grovedancer-mills-a-land",
+            "skola-grovedancer-mills-a-creature"
+          ]
+        },
+        {
+          "oracleText": "{2}{G}: Mill a card. (Put the top card of your library into your graveyard.)",
+          "implementation": ["interpreter: activated mill"],
+          "engineTestIds": [
+            "cards/skola-grovedancer.test.ts::skola-grovedancer-mills-a-land",
+            "cards/skola-grovedancer.test.ts::skola-grovedancer-mills-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "skola-grovedancer-mills-a-land",
+            "skola-grovedancer-mills-a-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05878e49-93ad-4144-9c50-a0bb86126c2e": {
+      "name": "Chart a Course",
+      "oracleSha256": "6714dcb322f0292a66706c9fe9be6b7e970185767af94839c8d23db2557526e9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw two cards. Then discard a card unless you attacked this turn.",
+          "implementation": ["interpreter: draw two, then discard unless you attacked this turn"],
+          "engineTestIds": [
+            "cards/chart-a-course.test.ts::chart-a-course-without-attacking",
+            "batch54.test.ts::chart-a-course-after-attacking"
+          ],
+          "viewerScenarioIds": ["chart-a-course-without-attacking"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c946be2c-1e8f-46bc-ab75-861926d4aa63": {
+      "name": "Immortal Servitude",
+      "oracleSha256": "b5831ffefb66081a111512665438502ccd295c1fc3c64e0e221c71b39ebfa821",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return each creature card with mana value X from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: graveyardToBattlefieldEach for creature cards with mana value exactly X"
+          ],
+          "engineTestIds": ["cards/immortal-servitude.test.ts::immortal-servitude-x-three"],
+          "viewerScenarioIds": ["immortal-servitude-x-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bcd086ce-de5c-4b34-92a1-ece22055e479": {
+      "name": "Sledge-Class Seedship",
+      "oracleSha256": "fa527c9c6e0a64daecd125d7206bc26117657dddd3bc3ed62b6091c8bc7e30e7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)",
+          "implementation": ["interpreter: station activated ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "7+ | Flying",
+          "implementation": [
+            "interpreter: flying and the creature type while it has seven charge counters (CR 721.2b)"
+          ],
+          "engineTestIds": [
+            "cards/sledge-class-seedship.test.ts::sledge-class-seedship-attacks-at-seven",
+            "batch54.test.ts::sledge-class-seedship"
+          ],
+          "viewerScenarioIds": ["sledge-class-seedship-attacks-at-seven"]
+        },
+        {
+          "oracleText": "Whenever this Spacecraft attacks, you may put a creature card from your hand onto the battlefield.",
+          "implementation": [
+            "interpreter: attacks trigger in the same striation, so it needs the seven counters (CR 721.2a)"
+          ],
+          "engineTestIds": [
+            "cards/sledge-class-seedship.test.ts::sledge-class-seedship-attacks-at-seven",
+            "batch54.test.ts::sledge-class-seedship"
+          ],
+          "viewerScenarioIds": ["sledge-class-seedship-attacks-at-seven"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

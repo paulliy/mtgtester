@@ -13,6 +13,7 @@
 
 import {
   parseCoinFlipSentence,
+  parseInsteadSentence,
   parseLifeTotalSentence,
   parseLoseAbilitiesSentence,
   TOP_CARD_IF_RE,
@@ -104,7 +105,11 @@ import {
   parseFollowUpSentence,
   type EarlierEffects,
 } from './follow-ups';
+import { parseCounterListSentence } from './counter-lists';
+import { parseEachPlayerSentence } from './each-player';
+import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
+import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import { parseDig } from './dig';
@@ -1142,8 +1147,14 @@ export const EXILE_TOP_PLAYABLE_RE =
 const EXILE_TOP_PLAYABLE_NEXT_TURN_RE =
   /^exile the top (?:(\w+) cards|card) of your library\. until the end of your next turn, you may play (?:those cards|that card|them|it)$/;
 
-export function parseExileTopPlayableBlock(lower: string): Effect[] | null {
+export function parseExileTopPlayableBlock(lower: string, announcedX = false): Effect[] | null {
   const body = lower.replace(/\.$/, '');
+  // "Exile the top X cards of your library. Until …" (Commune with Lava): the announced X.
+  if (/^exile the top x cards /.test(body)) {
+    if (!announcedX) return null;
+    const one = parseExileTopPlayableBlock(body.replace('top x cards', 'top one cards'));
+    return one === null ? null : bindCount(one);
+  }
   const next = body.match(EXILE_TOP_PLAYABLE_NEXT_TURN_RE);
   if (next !== null) {
     const count = next[1] === undefined ? 1 : parseAmount(next[1]);
@@ -1223,6 +1234,11 @@ export function parseExileFaceDownPlayableBlock(
     ];
   return null;
 }
+
+const bindCount = (effects: Effect[]): Effect[] =>
+  effects.map((effect) =>
+    effect.op === 'exileTopNPlayableUntilEot' ? { ...effect, count: { kind: 'xValue' } } : effect,
+  );
 
 /** Thrown when a vote outcome would allocate a target slot, which the vote cannot announce. */
 class VoteTargetRefused extends Error {}
@@ -1805,7 +1821,7 @@ export function parseReflexiveAbility(
   const targets: TargetSpec[] = [];
   let countSlotSeen = false;
   let ordinaryAfterCount = false;
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     if (countSlotSeen) ordinaryAfterCount = true;
     targets.push(
       kind === 'cardInGraveyard'
@@ -1817,7 +1833,7 @@ export function parseReflexiveAbility(
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
-            ...(stackKind !== undefined ? { stackKind } : {}),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -1884,7 +1900,7 @@ export function parseModalSpellBlock(
   if (maxChoicesIf === null) return null;
 
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -1895,7 +1911,7 @@ export function parseModalSpellBlock(
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
-            ...(stackKind !== undefined ? { stackKind } : {}),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -3406,6 +3422,8 @@ function parseEffectSentenceUntraced(
   if (/^untap (?:it|~|this (?:artifact|creature|enchantment|land|permanent))$/.test(s)) {
     // A bare spell pronoun needs an explicit preceding referent; its source is on the stack.
     if (card.types.includes('Instant') || card.types.includes('Sorcery')) return null;
+    if (s === 'untap it' && opts.triggerObject === true)
+      return [{ op: 'untapTarget', target: 'triggerObject' }];
     return [{ op: 'untapTarget', target: 'source' }];
   }
   // "Put any number of target creature cards from your graveyard on top of your library"
@@ -4955,6 +4973,19 @@ function parseEffectSentenceUntraced(
     if (attach !== null && opts.triggerObject === true)
       return [{ op: 'returnSelfFromGraveyardToBattlefield', attachTo: 'triggerObject' }];
   }
+  if (
+    opts.departedSelf === true &&
+    opts.departedToGraveyard === true &&
+    s === "return it to its owner's hand at the beginning of the next end step"
+  )
+    return [{ op: 'returnDepartedSourceToHand', fromGraveyard: true, delay: 'nextEndStep' }];
+  // "return the exiled card to the battlefield under its owner's control" (Journey to Nowhere):
+  // `linkExileAndReturn` ties it to the card's other ability, or leaves the card unread.
+  if (
+    opts.departedSelf === true &&
+    s === "return the exiled card to the battlefield under its owner's control"
+  )
+    return [{ op: 'returnExiledWithSource' }];
   if (opts.departedSelf === true && s === "return it to its owner's hand")
     return [
       {
@@ -5720,7 +5751,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // an object the effect itself introduced earlier ("exile target creature, then return this
   // creature") — so this only rewrites the leading word of the body, never a later sentence.
   body = body.replace(
-    /^this (creature|artifact|enchantment|land|permanent|token|vehicle|equipment|saga|planeswalker|aura)\b/,
+    /^this (creature|artifact|enchantment|land|permanent|token|vehicle|equipment|saga|planeswalker|aura|siege|spacecraft)\b/,
     '~',
   );
 
@@ -6064,7 +6095,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // stack (CR 603.3d), which `placePendingTriggers` surfaces as a decision.
   const targets: TargetSpec[] = [];
   if (modalBlock !== null) targets.push(...modalBlock.targets);
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -6075,7 +6106,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
-            ...(stackKind !== undefined ? { stackKind } : {}),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -6183,7 +6214,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
           heads.every((head) => head.when === 'dealsCombatDamageToPlayer'),
         ) ??
         parseLookAtTopBlock(body, card, opts) ??
-        parseExileTopPlayableBlock(body) ??
+        parseExileTopPlayableBlock(body, opts.xBound === true) ??
         parseAddManaTriggerBlock(body, card) ??
         parseHellkiteCourserBlock(body, alloc, card) ??
         parseDoublePowerThoseGainBlock(body) ??
@@ -6383,9 +6414,20 @@ function parseXTargetsSentence(
 export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
+  // A merged "A. If C, B instead." is read as that choice or not at all.
+  if (/; if [^,]+, instead /i.test(args[0]))
+    return parseInsteadSentence(
+      args[0].toLowerCase().replace(/\.$/, ''),
+      args[1],
+      args[2],
+      (clause) => parseConditionClause(clause, args[2]),
+      (text, alloc) => parseEffectSentence(text, alloc, args[2], withoutCountSlots(args[3])),
+    );
   // "Create twice X 1/1 … tokens" (Pest Infestation), "put twice X stun counters on it"
   // (Procrastinate): the one X in the sentence, doubled.
-  const twice = args[0].match(/^((?:create|put|you gain|you lose|draw)) twice x (.+)$/i);
+  const twice = args[0].match(
+    /^((?:create|put|you gain|you lose|draw|target player mills)) twice x (.+)$/i,
+  );
   if (twice !== null && !/\bx\b/i.test(twice[2] as string) && knowsX(args[2], args[3] ?? {})) {
     const once = parseEffectSentence(
       `${twice[1] as string} X ${twice[2] as string}`,
@@ -6465,7 +6507,7 @@ export function parseEffectSentence(
           : abilityCopy[1] === 'activated'
             ? 'activatedAbility'
             : 'ability';
-      const target = args[1]('stackObject', undefined, 'you', undefined, stackKind);
+      const target = args[1]('stackObject', undefined, 'you', undefined, { stackKind });
       return [{ op: 'copyTargetAbility', target, count: 1, newTargets: true }];
     }
   }
@@ -6609,6 +6651,10 @@ export function parseEffectSentence(
       args[3],
     );
   }
+  // "You may have it deal 1 damage to any target" (Goblin Arsonist): the choice is the trigger's.
+  const haveIt = lower.match(/^have (?:it|~) deal (.+)$/);
+  if (haveIt !== null)
+    return parseEffectSentence(`it deals ${haveIt[1] as string}`, args[1], args[2], args[3]);
   // "At the beginning of each player's draw step, that player draws an additional card"
   // (Spiteful Visions): "additional" only sets it apart from the draw step's own draw (CR 504.1);
   // the instruction is an ordinary draw.
@@ -6625,16 +6671,30 @@ export function parseEffectSentence(
     const rewritten = `${fronted[2] as string} for each ${fronted[1] as string}`;
     return parseEffectSentence(rewritten, args[1], args[2], args[3]);
   }
+  const plainLower = lower.replace(/\.$/, '');
   const result =
     parseEffectSentenceUntraced(...args) ??
     parsePlayerVerbSentence(lower, args[1], args[2], args[3] ?? {}) ??
     parseDamageSentence(lower, args[1], args[2], args[3] ?? {}) ??
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
+    parseMassEffect(plainLower, args[1], args[2], args[3] ?? {}) ??
+    parseStackTargetSentence(plainLower, args[1], args[2]) ??
+    parseCounterListSentence(plainLower, args[1], args[2]) ??
+    parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
+    ) ??
     parseCharacteristicSentence(...args) ??
     parseBecomesCopySentence(...args) ??
     parseAmountForm(...args);
   if (result === null) noteSlotFailure('effect', args[0]);
   return result;
+}
+
+/** The same reading context without variable-count target slots. */
+function withoutCountSlots<T extends { allocCount?: unknown }>(opts: T | undefined): T | undefined {
+  if (opts === undefined) return undefined;
+  const { allocCount: _allocCount, ...rest } = opts;
+  return rest as T;
 }
 
 /**

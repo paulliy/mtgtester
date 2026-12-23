@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Gift of the Viper",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gift-of-the-viper-three-counters",
+      "title": "Gift of the Viper: three kinds of counter and an untap",
+      "clauses": [1],
+      "instructions": ["Cast Gift of the Viper on your tapped Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 3/3 with reach and deathtouch, and it untaps.",
+      "seats": {
+        "P1": {
+          "hand": ["Gift of the Viper"],
+          "battlefield": [
+            "Forest",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gift of the Viper/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["reach", "deathtouch"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

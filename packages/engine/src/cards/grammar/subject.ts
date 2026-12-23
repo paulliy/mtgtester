@@ -25,6 +25,7 @@ import {
   IS_MONOCOLORED,
   IS_MULTICOLORED,
   IS_COLORLESS,
+  IS_COMMANDER,
   HAS_ANY_COUNTER,
   IS_TOKEN,
   NONLAND,
@@ -59,8 +60,8 @@ export type SlotAllocator = (
   filter?: Selector,
   controller?: TargetSpec['controller'],
   graveyardOwnerScope?: TargetSpec['graveyardOwnerScope'],
-  /** A `stackObject` slot's kind restriction ("target activated or triggered ability"). */
-  stackKind?: TargetSpec['stackKind'],
+  /** What else a stack target must be ("target activated or triggered ability"). */
+  extra?: Pick<TargetSpec, 'stackKind' | 'orSpell' | 'spellTargets'>,
 ) => number;
 
 /**
@@ -393,6 +394,12 @@ const OUTLAW: Selector = anyOf(
 );
 
 function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector | null {
+  // "a creature you control with a counter on it" (Yathan Tombguard): a counter of any kind.
+  const countered = phrase.match(/^(.+) with a counter on it$/);
+  if (countered !== null) {
+    const rest = parseTriggerSubject(countered[1] as string, card);
+    return rest === null ? null : allOf(rest, HAS_ANY_COUNTER);
+  }
   // Aura/Equipment combat triggers refer to the permanent attached to this source.
   if (/^(equipped|enchanted) creature$/.test(phrase)) return { kind: 'attachedToSource' };
   // "Whenever a creature you control of the chosen type enters or attacks" (Kindred Discovery):
@@ -594,6 +601,13 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
     noun = enchantedClause[1] as string;
   }
 
+  // "exile all nonland permanents that aren't legendary" (Urza's Ruinous Blast).
+  const legendaryClause = noun.match(/^(.+) that (?:aren't|are not) legendary$/i);
+  if (legendaryClause !== null) {
+    parts.push(not(ofSupertype('Legendary')));
+    noun = legendaryClause[1] as string;
+  }
+
   const equippedClause = noun.match(/^(.+) that (?:aren't|are not) equipped$/i);
   if (equippedClause !== null) {
     parts.push(not(IS_EQUIPPED));
@@ -664,8 +678,8 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   // its selector order.
   const negations: Selector[] = [];
   for (;;) {
-    const m = noun.match(/^(non-?[a-z]+),? (.+)$/);
-    if (m === null || /^permanents\b/.test(m[2] as string)) break;
+    const m = noun.match(/^(non-?[a-z]+|multicolored),? (.+)$/i);
+    if (m === null || (m[1] !== 'multicolored' && /^permanents\b/.test(m[2] as string))) break;
     const qualifier = parseTargetQualifier(m[1] as string);
     if (qualifier === null) break;
     negations.push(qualifier);
@@ -684,7 +698,20 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
     lands: 'Land',
     planeswalkers: 'Planeswalker',
   };
-  let compoundTypeSelected = false;
+  // "creatures and Spacecraft" (Beyond the Quiet): an artifact subtype beside a card type.
+  const spacecraft = noun.match(/^creatures and (spacecraft|vehicles)$/i);
+  if (spacecraft !== null) {
+    parts.push(
+      anyOf(
+        ofType('Creature'),
+        ofSubtype(
+          (spacecraft[1] as string).toLowerCase() === 'vehicles' ? 'Vehicle' : 'Spacecraft',
+        ),
+      ),
+    );
+    noun = 'permanents';
+  }
+  let compoundTypeSelected = spacecraft !== null;
   if (
     typeAlternation.length > 1 &&
     typeAlternation.every((type) => typeNames[type] !== undefined)
@@ -753,6 +780,11 @@ function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Select
   // "legendary creature card" combines a supertype with the ordinary card filter. Keep this
   // here rather than teaching trigger subjects about card-zone-only wording.
   if (noun === 'legendary') return ofSupertype('Legendary');
+  const nonlegendary = noun.match(/^nonlegendary (.+)$/);
+  if (nonlegendary !== null) {
+    const rest = parseCardFilterPhrase(nonlegendary[1] as string, card);
+    return rest === null ? null : allOf(not(ofSupertype('Legendary')), rest);
+  }
   const legendary = noun.match(/^legendary (.+)$/);
   if (legendary !== null) {
     const rest = parseCardFilterPhrase(legendary[1] as string, card);
@@ -1204,6 +1236,7 @@ function parseTargetQualifier(word: string): Selector | null {
   if (negated !== null) {
     const inner = negated[1] as string;
     if (inner === 'token') return not(IS_TOKEN);
+    if (inner === 'commander') return not(IS_COMMANDER);
     const color = COLOR_WORDS[inner];
     if (color !== undefined) return not(ofColor(color as Color));
     const supertype = QUALIFIER_SUPERTYPES[inner];
@@ -1217,6 +1250,7 @@ function parseTargetQualifier(word: string): Selector | null {
   if (color !== undefined) return ofColor(color as Color);
   const supertype = QUALIFIER_SUPERTYPES[word];
   if (supertype !== undefined) return ofSupertype(supertype);
+  if (word === 'multicolored') return IS_MULTICOLORED;
   if (word === 'tapped') return { kind: 'tapped' };
   if (word === 'untapped') return not({ kind: 'tapped' });
   if (word === 'attacking') return { kind: 'combatRole', role: 'attacking' };

@@ -396,56 +396,6 @@
     }
   },
   {
-    "oracleId": "00e9957a-5684-4a07-954e-8161925fefe4",
-    "name": "Bond of Discipline",
-    "handledLines": [
-      "Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn.",
-        "effects": [
-          {
-            "op": "tapEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "lifelink",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "00fdcc19-88ed-46c3-91f0-095806228105",
     "name": "Waste Not",
     "handledLines": [],
@@ -4498,77 +4448,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "12c57ebe-35a7-4cb3-936b-99c148a3cfed",
-    "name": "Chakra Meditation",
-    "handledLines": [
-      "Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            },
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "compareValues",
-                "left": {
-                  "kind": "countCardsInZone",
-                  "owner": "you",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Lesson"
-                  },
-                  "zone": "graveyard"
-                },
-                "right": {
-                  "kind": "const",
-                  "n": 3
-                }
-              },
-              "else": [
-                {
-                  "count": 1,
-                  "op": "discard"
-                }
-              ],
-              "op": "conditionalEffect",
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "12d617b1-c95b-4b1c-a586-ccfdf5898b03",
     "name": "Hexhaven Invigorator",
     "handledLines": [
@@ -7537,75 +7416,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1bf982e9-5868-46bf-81e3-f29ada33d169",
-    "name": "Psychotic Fury",
-    "handledLines": [
-      "Target multicolored creature gains double strike until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target multicolored creature gains double strike until end of turn. Draw a card.",
-        "effects": [
-          {
-            "keyword": "double strike",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "not",
-                  "of": {
-                    "kind": "isMonocolored"
-                  }
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "color",
-                      "value": "W"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "U"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "B"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "R"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "G"
-                    }
-                  ]
-                }
-              ]
-            },
-            "kind": "creature"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -16005,35 +15815,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "40601061-1b25-4db8-8b99-33324ce945cf",
-    "name": "Hatred",
-    "handledLines": [
-      "Target creature gets +X/+0 until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +X/+0 until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "40760bfa-a423-487c-ba29-043b2d00c736",
     "name": "Dark Fortress",
     "handledLines": [
@@ -20749,50 +20530,6 @@
     }
   },
   {
-    "oracleId": "52c6afc6-aff1-46a8-b1ea-b183facec1ae",
-    "name": "Atmospheric Greenhouse",
-    "handledLines": [
-      "When this Spacecraft enters, put a +1/+1 counter on each creature you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Spacecraft enters, put a +1/+1 counter on each creature you control.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "53b2c8f2-db9a-4ab0-a4e8-17385b2fa3bd",
     "name": "Aethertide Whale",
     "handledLines": [
@@ -22478,48 +22215,6 @@
             },
             "minAttackers": 1,
             "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5a8e7e35-e9ea-4808-8aa7-7580a23b9d9d",
-    "name": "Ultimecia, Temporal Threat",
-    "handledLines": [
-      "When ~ enters, tap all creatures your opponents control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Ultimecia enters, tap all creatures your opponents control.",
-          "effects": [
-            {
-              "op": "tapEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -26924,74 +26619,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "6d56bd32-f47a-4e54-a88e-b69d16283ea4",
-    "name": "Dazzling Denial",
-    "handledLines": [
-      "Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Bird"
-              }
-            },
-            "else": [
-              {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 2
-                },
-                "op": "counterUnlessControllerPays",
-                "target": 0
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 4
-                },
-                "op": "counterUnlessControllerPays",
-                "target": 0
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -32726,48 +32353,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "88b1e06c-5899-4e83-8204-e2c32c0c6aff",
-    "name": "Subjugator Angel",
-    "handledLines": [
-      "When this creature enters, tap all creatures your opponents control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, tap all creatures your opponents control.",
-          "effects": [
-            {
-              "op": "tapEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "88b51e15-6630-4e14-a6b8-db0aa12e34ef",
     "name": "Disallow",
     "handledLines": [
@@ -35422,75 +35007,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "934e2634-4b1c-4d92-b4d6-9241620f3770",
-    "name": "Splitskin Doll",
-    "handledLines": [
-      "When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            },
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "countPermanents",
-                "n": 1,
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "powerAtMost",
-                      "n": 2
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "else": [
-                {
-                  "count": 1,
-                  "op": "discard"
-                }
-              ],
-              "op": "conditionalEffect",
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "939556c8-e363-4453-a624-ca52b151467e",
@@ -41983,48 +41499,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ad556aee-3dbf-4c8b-9f3a-31947e26c6f5",
-    "name": "Pinnacle Kill-Ship",
-    "handledLines": [
-      "When this Spacecraft enters, it deals 10 damage to up to one target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Spacecraft enters, it deals 10 damage to up to one target creature.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 10
-              },
-              "op": "dealDamageEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ad7b9db0-e061-4360-9b81-0408d18d971d",
     "name": "Ugin's Insight",
     "handledLines": [
@@ -43939,37 +43413,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b55d8cd6-037d-4d7c-90ec-51249d34b02e",
-    "name": "Sire of Insanity",
-    "handledLines": [
-      "At the beginning of each end step, each player discards their hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each end step, each player discards their hand.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 0
-              },
-              "op": "eachPlayerDiscardHandThenDraw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b57f06e4-da97-4473-9fbf-f66e9129502a",
@@ -47442,54 +46885,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c15cad77-e70f-42cc-a9f5-50e1fd8c9c96",
-    "name": "Shoreline Looter",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Threshold — Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            },
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "cardsInYourGraveyard",
-                "n": 7
-              },
-              "else": [
-                {
-                  "count": 1,
-                  "op": "discard"
-                }
-              ],
-              "op": "conditionalEffect",
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c1a7d108-8073-42a5-ade0-a0643d078268",
     "name": "Ashnod's Intervention",
     "handledLines": [
@@ -49210,49 +48605,6 @@
     }
   },
   {
-    "oracleId": "c947171b-ed9e-4b83-af45-bd595a8d84ee",
-    "name": "Warmaker Gunship",
-    "handledLines": [
-      "When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "type",
-                  "value": "Artifact"
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c9db8f36-2c72-403e-b2b7-7cdfba5feaa4",
     "name": "Marcus, Mutant Mayor",
     "handledLines": [
@@ -49981,42 +49333,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "cd271e61-0135-484f-ae02-5aaca57c1124",
-    "name": "Deluge",
-    "handledLines": [
-      "Tap all creatures without flying."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Tap all creatures without flying.",
-        "effects": [
-          {
-            "op": "tapEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "not",
-                  "of": {
-                    "keyword": "flying",
-                    "kind": "hasKeyword"
-                  }
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "cdba7f43-df9e-4bfb-9480-721c787ad051",
@@ -57538,7 +56854,6 @@
     "oracleId": "e70f5520-1b9c-4351-8484-30f0dc692e01",
     "name": "The Haunt of Hightower",
     "handledLines": [
-      "unrecognized rules text: \"Whenever a card is put into an opponent's graveyard from anywhere, put a +1/+1 counter on ~.\"",
       "unrecognized rules text: \"Whenever ~ attacks, defending player discards a card.\""
     ],
     "def": {
@@ -67709,50 +67024,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-atmospheric-greenhouse",
-    "name": "Atmospheric Greenhouse",
-    "handledLines": [
-      "When this Spacecraft enters, put a +1/+1 counter on each creature you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Spacecraft enters, put a +1/+1 counter on each creature you control.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-attune-with-aether",
     "name": "Attune with Aether",
     "handledLines": [
@@ -70011,56 +69282,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-bond-of-discipline",
-    "name": "Bond of Discipline",
-    "handledLines": [
-      "Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn.",
-        "effects": [
-          {
-            "op": "tapEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                }
-              ]
-            }
-          },
-          {
-            "keyword": "lifelink",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-boomer-scrapper",
@@ -72904,77 +72125,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-chakra-meditation",
-    "name": "Chakra Meditation",
-    "handledLines": [
-      "Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            },
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "compareValues",
-                "left": {
-                  "kind": "countCardsInZone",
-                  "owner": "you",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Lesson"
-                  },
-                  "zone": "graveyard"
-                },
-                "right": {
-                  "kind": "const",
-                  "n": 3
-                }
-              },
-              "else": [
-                {
-                  "count": 1,
-                  "op": "discard"
-                }
-              ],
-              "op": "conditionalEffect",
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-chameleon-colossus",
@@ -76929,74 +76079,6 @@
     }
   },
   {
-    "oracleId": "oracle-dazzling-denial",
-    "name": "Dazzling Denial",
-    "handledLines": [
-      "Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Bird"
-              }
-            },
-            "else": [
-              {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 2
-                },
-                "op": "counterUnlessControllerPays",
-                "target": 0
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 4
-                },
-                "op": "counterUnlessControllerPays",
-                "target": 0
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dead-of-winter",
     "name": "Dead of Winter",
     "handledLines": [
@@ -77564,42 +76646,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-deluge",
-    "name": "Deluge",
-    "handledLines": [
-      "Tap all creatures without flying."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Tap all creatures without flying.",
-        "effects": [
-          {
-            "op": "tapEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "not",
-                  "of": {
-                    "keyword": "flying",
-                    "kind": "hasKeyword"
-                  }
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-demanding-dragon",
@@ -88714,35 +87760,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hatred",
-    "name": "Hatred",
-    "handledLines": [
-      "Target creature gets +X/+0 until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +X/+0 until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -104570,48 +103587,6 @@
     }
   },
   {
-    "oracleId": "oracle-pinnacle-kill-ship",
-    "name": "Pinnacle Kill-Ship",
-    "handledLines": [
-      "When this Spacecraft enters, it deals 10 damage to up to one target creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Spacecraft enters, it deals 10 damage to up to one target creature.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 10
-              },
-              "op": "dealDamageEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-pit-fight",
     "name": "Pit Fight",
     "handledLines": [
@@ -105757,75 +104732,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-psychotic-fury",
-    "name": "Psychotic Fury",
-    "handledLines": [
-      "Target multicolored creature gains double strike until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target multicolored creature gains double strike until end of turn. Draw a card.",
-        "effects": [
-          {
-            "keyword": "double strike",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "not",
-                  "of": {
-                    "kind": "isMonocolored"
-                  }
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "color",
-                      "value": "W"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "U"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "B"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "R"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "G"
-                    }
-                  ]
-                }
-              ]
-            },
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -112018,54 +110924,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-shoreline-looter",
-    "name": "Shoreline Looter",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Threshold — Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            },
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "cardsInYourGraveyard",
-                "n": 7
-              },
-              "else": [
-                {
-                  "count": 1,
-                  "op": "discard"
-                }
-              ],
-              "op": "conditionalEffect",
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-shrieking-affliction",
     "name": "Shrieking Affliction",
     "handledLines": [
@@ -112638,37 +111496,6 @@
           "targets": [],
           "trigger": {
             "player": "you",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sire-of-insanity",
-    "name": "Sire of Insanity",
-    "handledLines": [
-      "At the beginning of each end step, each player discards their hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each end step, each player discards their hand.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 0
-              },
-              "op": "eachPlayerDiscardHandThenDraw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "each",
             "when": "endStep"
           }
         }
@@ -114816,75 +113643,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-splitskin-doll",
-    "name": "Splitskin Doll",
-    "handledLines": [
-      "When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            },
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "countPermanents",
-                "n": 1,
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "powerAtMost",
-                      "n": 2
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "else": [
-                {
-                  "count": 1,
-                  "op": "discard"
-                }
-              ],
-              "op": "conditionalEffect",
-              "then": []
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-spread-the-sickness",
     "name": "Spread the Sickness",
     "handledLines": [
@@ -116054,48 +114812,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-subjugator-angel",
-    "name": "Subjugator Angel",
-    "handledLines": [
-      "When this creature enters, tap all creatures your opponents control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, tap all creatures your opponents control.",
-          "effects": [
-            {
-              "op": "tapEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -118513,7 +117229,6 @@
     "oracleId": "oracle-the-haunt-of-hightower",
     "name": "The Haunt of Hightower",
     "handledLines": [
-      "unrecognized rules text: \"Whenever a card is put into an opponent's graveyard from anywhere, put a +1/+1 counter on ~.\"",
       "unrecognized rules text: \"Whenever ~ attacks, defending player discards a card.\""
     ],
     "def": {
@@ -122549,48 +121264,6 @@
     }
   },
   {
-    "oracleId": "oracle-ultimecia-temporal-threat",
-    "name": "Ultimecia, Temporal Threat",
-    "handledLines": [
-      "When ~ enters, tap all creatures your opponents control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Ultimecia enters, tap all creatures your opponents control.",
-          "effects": [
-            {
-              "op": "tapEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ulvenwald-tracker",
     "name": "Ulvenwald Tracker",
     "handledLines": [
@@ -125874,49 +124547,6 @@
                 "max": 1,
                 "min": 1
               },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-warmaker-gunship",
-    "name": "Warmaker Gunship",
-    "handledLines": [
-      "When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "type",
-                  "value": "Artifact"
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
               "kind": "creature"
             }
           ],

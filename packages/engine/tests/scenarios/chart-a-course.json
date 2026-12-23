@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Chart a Course",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chart-a-course-without-attacking",
+      "title": "Chart a Course: discard when you have not attacked",
+      "clauses": [1],
+      "instructions": ["Cast Chart a Course before attacking. Discard Island."],
+      "expectedOutcome": "P1 draws Island and Forest, then discards Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Chart a Course"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Island", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Chart a Course/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"],
+            "lacks": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}
