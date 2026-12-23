@@ -74,12 +74,12 @@ describe('measureCard and summarize', () => {
  * intended, rewrite the baseline and say why in the pull request.
  */
 describe('hill-climb gate: authoring metrics against the committed baseline', () => {
-  it('leaves no more mutants and no fewer scaffolded parts than the baseline', () => {
+  it('leaves no more mutants and no fewer scaffolded parts than the baseline', async () => {
     const quick = baseline.profiles['quick']!;
     const current: Report = {
       ...quick,
       probes: ['authoring'],
-      metrics: authoringProbe(PROFILES['quick']!.authoringStride).metrics,
+      metrics: (await authoringProbe(PROFILES['quick']!.authoringStride)).metrics,
       fingerprints: {},
     };
     const comparison = compareReports(quick, current);
