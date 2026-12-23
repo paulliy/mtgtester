@@ -1602,6 +1602,10 @@ function isLossChoice(type: string, ctx: PolicyContext): boolean {
   return LOSS_CHOICES.has(type) || (type === 'sacrificeCost' && fixOn(ctx, 'costChoices'));
 }
 
+function canStopTapping(ctx: PolicyContext): boolean {
+  return ctx.request.legalActions.some((action) => action.type === 'decline');
+}
+
 /** Opt-out choices that score below opting in. */
 const DECLINES: ReadonlySet<string> = new Set([
   'findNothing',
@@ -1659,6 +1663,8 @@ export function choiceValue(action: LegalAction, ctx: PolicyContext): number | n
   if (action.type === 'acceptTrigger') return P.acceptOptional;
   if (DECLINES.has(action.type)) return 0;
   if (action.type === 'promiseGift') return -1;
+  // A tap cost offers "stop" only once it is paid (crew): every further tap buys nothing.
+  if (action.type === 'tapCost' && fixOn(ctx, 'crewStop') && canStopTapping(ctx)) return -1;
   const id = subjectOf(action, ctx);
   if (id !== undefined) {
     const value = subjectValue(id, action, ctx);

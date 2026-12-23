@@ -284,6 +284,14 @@ should not: neither has lethal on the board, so only reading the stack lifts the
 | one decision | `counter-the-lethal-bolt` | `scarceAnswer` | At 3 life, the last Counterspell answers a Bolt aimed at P1 |
 | one decision | `win-the-counter-war`     | `scarceAnswer` | The last Counterspell counters a Negate aimed at our Wrath  |
 
+### Added for crewing
+
+A random game showed the bot tapping over a hundred creatures, one decision each, to crew 2.
+
+| Kind         | Case                         | For        | What it tests                             |
+| ------------ | ---------------------------- | ---------- | ----------------------------------------- |
+| one decision | `crew-with-two-not-the-team` | `crewStop` | Stop tapping once the crew's power is met |
+
 ### Added with ADR 0044
 
 Four positions per escalation trigger. For `scarce-answer`, two where the last answer should be

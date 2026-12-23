@@ -115,6 +115,30 @@
       "fixes": ["commanderValue", "costChoices"]
     },
     {
+      "id": "local-heuristic-before-crew-stop",
+      "kind": "local",
+      "policy": "heuristic",
+      "fixes": [
+        "ownStack",
+        "neverYield",
+        "lethalTargets",
+        "lethalValue",
+        "castOrder",
+        "landColors",
+        "attackReserve",
+        "scarceAnswer",
+        "faceDamage",
+        "costChoices",
+        "commanderValue"
+      ]
+    },
+    {
+      "id": "fix-crew-stop",
+      "kind": "local",
+      "policy": "heuristic",
+      "fixes": ["crewStop"]
+    },
+    {
       "id": "bot-led-never",
       "kind": "bot-led",
       "escalation": []
