@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Guardian of Faith",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Sweep",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy all creatures."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "guardian-of-faith-phases-team",
+      "title": "Guardian of Faith: your creatures phase out",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Guardian of Faith and choose Scenario Bear. Then cast Scenario Sweep."
+      ],
+      "expectedOutcome": "The phased-out Scenario Bear isn't destroyed. The unchosen Scenario Ogre and the Guardian are.",
+      "seats": {
+        "P1": {
+          "hand": ["Guardian of Faith", "Scenario Sweep"],
+          "battlefield": ["Scenario Bear", "Scenario Ogre", "Plains", "Plains", "Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Guardian of Faith/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sweep/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Guardian of Faith", "Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

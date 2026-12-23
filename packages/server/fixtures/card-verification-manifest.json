@@ -8792,19 +8792,16 @@
     "288da486-393c-4995-ad02-c5093a71970d": {
       "name": "Beorn, Reluctant Host // Till and Tend",
       "oracleSha256": "721dbf7cde3634c197fc3353c980ae9b0bd5ba0bfc635d24518ed6b90d2fb4f4",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "You may play an additional land this turn. (Then exile this card. You may cast the creature later from exile.)",
-          "implementation": [
-            "explicit unsupported spell clause: Till and Tend: unrecognized rules text: \"You may play an additional land this turn.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["interpreter: additionalLandPlaysThisTurn 1"],
+          "engineTestIds": ["batch61.test.ts::beorn-and-beanstalk-wurm"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Till and Tend: unrecognized rules text: \"You may play an additional land this turn.\""
+      "gameplayAiScenarioIds": []
     },
     "38503d34-f4f9-4eeb-9b1e-4fec1df921b3": {
       "name": "An Unexpected Party // At the Door",
@@ -8867,19 +8864,18 @@
     "3ef02f2b-b611-40c3-a1d5-8b34989643cf": {
       "name": "Pollen-Shield Hare // Hare Raising",
       "oracleSha256": "e139ce1467890defe4570012d05bc71e1a9f3ab90acd017ac9b18133ededd3e1",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Target creature you control gains vigilance and gets +X/+X until end of turn, where X is the number of creatures you control.",
           "implementation": [
-            "explicit unsupported spell clause: Hare Raising: unrecognized rules text: \"Target creature you control gains vigilance and gets +X/+X until end of turn, where X is the number of creatures you control.\""
+            "interpreter: vigilance and +X/+X until end of turn, X = the creatures you control"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch61.test.ts::hare-raising-counts-your-creatures"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Hare Raising: unrecognized rules text: \"Target creature you control gains vigilance and gets +X/+X until end of turn, where X is the number of creatures you control.\""
+      "gameplayAiScenarioIds": []
     },
     "3fb5fe93-f61a-46bc-85ef-419ed1ea3522": {
       "name": "Stonehide Ancient // Warning Tremor",
@@ -9428,19 +9424,16 @@
     "a2192c80-c48f-44e2-807c-2f9ee1aa1152": {
       "name": "Beanstalk Wurm // Plant Beans",
       "oracleSha256": "02f950e975bf811cef8ede88a5696b037d694e2bf32db8f67bafc9c9060c6648",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "You may play an additional land this turn. (Then exile this card. You may cast the creature later from exile.)",
-          "implementation": [
-            "explicit unsupported spell clause: Plant Beans: unrecognized rules text: \"You may play an additional land this turn.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["interpreter: additionalLandPlaysThisTurn 1"],
+          "engineTestIds": ["batch61.test.ts::beorn-and-beanstalk-wurm"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Plant Beans: unrecognized rules text: \"You may play an additional land this turn.\""
+      "gameplayAiScenarioIds": []
     },
     "a73d9109-36e0-40ea-ab06-5c5f7eb4ac54": {
       "name": "Bilbo, Luckwearer // Burglar's Plot",
@@ -38217,6 +38210,398 @@
             "cards/heritage-druid.test.ts::heritage-druid-five-elves-pay-once"
           ],
           "viewerScenarioIds": ["heritage-druid-pays-twice", "heritage-druid-five-elves-pay-once"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b83a3ba0-249e-4c39-bbf0-cb005413f7d2": {
+      "name": "Show and Tell",
+      "oracleSha256": "d4019c18487a2c7716dbc2eec086f123f1b91bed74f1066230705f66b5636f60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+          "implementation": [
+            "interpreter: playersPutFromHand, every player, chosen in turn order and put together"
+          ],
+          "engineTestIds": ["cards/show-and-tell.test.ts::show-and-tell-both-players"],
+          "viewerScenarioIds": ["show-and-tell-both-players"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ef75be00-1a88-47a1-a1ae-fe2c9881a798": {
+      "name": "Desecration Demon",
+      "oracleSha256": "02d3113f3eeb12769fdf9610028707136760a364abb5e77ae94a78972db57793",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of each combat, any opponent may sacrifice a creature of their choice. If a player does, tap this creature and put a +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: each combat; anyOpponentMaySacrifice a creature; then tap it and add one counter"
+          ],
+          "engineTestIds": [
+            "cards/desecration-demon.test.ts::desecration-demon-fed",
+            "batch61.test.ts::desecration-demon-choices"
+          ],
+          "viewerScenarioIds": ["desecration-demon-fed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3765e8bb-e70d-4503-b8dc-1e684e434c18": {
+      "name": "Verdurous Gearhulk",
+      "oracleSha256": "1865899fbc6d21610dd695aabbe6271578feb64aca2b792e270066d5a86ed7ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, distribute four +1/+1 counters among any number of target creatures you control.",
+          "implementation": [
+            "interpreter: putCountersDivided, four counters among any number of targets"
+          ],
+          "engineTestIds": ["cards/verdurous-gearhulk.test.ts::verdurous-gearhulk-splits-counters"],
+          "viewerScenarioIds": ["verdurous-gearhulk-splits-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8e04a5e0-e22c-430b-a39a-c9f38e16ea86": {
+      "name": "Guardian of Faith",
+      "oracleSha256": "3f782ebc93857668fcd7cbe72796fe88f6348c5c535f04704ba485dc9c273514",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, any number of other target creatures you control phase out. (Treat them and anything attached to them as though they don't exist until their controller's next turn.)",
+          "implementation": [
+            "interpreter: phaseOutEachChosen, any number of other creatures you control"
+          ],
+          "engineTestIds": ["cards/guardian-of-faith.test.ts::guardian-of-faith-phases-team"],
+          "viewerScenarioIds": ["guardian-of-faith-phases-team"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fb3f5097-0da0-458c-8508-60823567e2da": {
+      "name": "Sunfall",
+      "oracleSha256": "e11ece9f7c4af7f6aad733309227e600a4649acbe2adbebdcd21cc491909e3e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creatures. Incubate X, where X is the number of creatures exiled this way. (Create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+          "implementation": ["interpreter: exileEach creature; incubate exiledThisWay"],
+          "engineTestIds": ["cards/sunfall.test.ts::sunfall-incubates"],
+          "viewerScenarioIds": ["sunfall-incubates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ec79255f-4b4d-4a0a-89d8-c59ba640275b": {
+      "name": "Caller of the Claw",
+      "oracleSha256": "a862ded34d7c32ca93f665ad17ee4ee0841cb92a9962a7af00876475d131cc7b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, create a 2/2 green Bear creature token for each nontoken creature put into your graveyard from the battlefield this turn.",
+          "implementation": [
+            "interpreter: a Bear for each nontoken creature put into your graveyard this turn"
+          ],
+          "engineTestIds": [
+            "cards/caller-of-the-claw.test.ts::caller-of-the-claw-after-sweep",
+            "batch61.test.ts::caller-of-the-claw-tokens"
+          ],
+          "viewerScenarioIds": ["caller-of-the-claw-after-sweep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b3ea71d2-6298-452a-9c54-7c880b7e9cc0": {
+      "name": "Unseal the Necropolis",
+      "oracleSha256": "757613b1958bd6bcab1e9ab1e69d5610e0b5aa26e93433774fd00561c4ecfafe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player mills three cards. Then you return up to two creature cards from your graveyard to your hand. (To mill three cards, a player puts the top three cards of their library into their graveyard.)",
+          "implementation": [
+            "interpreter: each player mills three; return up to two creature cards"
+          ],
+          "engineTestIds": [
+            "cards/unseal-the-necropolis.test.ts::unseal-the-necropolis-returns-two"
+          ],
+          "viewerScenarioIds": ["unseal-the-necropolis-returns-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce00e0d0-c6f4-4fe8-97c3-7279b06d8fdb": {
+      "name": "Crypt Incursion",
+      "oracleSha256": "c8660c6cbc197a820b1a93b9f771428e5acde0d77cc5216bf92efbe7f9294e4f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way.",
+          "implementation": [
+            "interpreter: exile the creature cards of one graveyard; 3 life for each"
+          ],
+          "engineTestIds": ["cards/crypt-incursion.test.ts::crypt-incursion-exiles-creatures"],
+          "viewerScenarioIds": ["crypt-incursion-exiles-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d3264482-2a5a-45e8-987f-593b8aceac12": {
+      "name": "Excise the Imperfect",
+      "oracleSha256": "3fe99bc3585e544054ce25b9060f9a2f592c808ac16ade309cf63bedfb022c0c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target nonland permanent. Its controller incubates X, where X is its mana value. (They create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+          "implementation": ["interpreter: exile; its controller incubates its mana value"],
+          "engineTestIds": [
+            "cards/excise-the-imperfect.test.ts::excise-the-imperfect-its-controller"
+          ],
+          "viewerScenarioIds": ["excise-the-imperfect-its-controller"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3ceac6ce-acde-42ab-b79d-ff153074d2d8": {
+      "name": "The Spot's Portal",
+      "oracleSha256": "5ff112050682dd79240b81ef19eff63fef6b30377d1901291a3fa167082aca1c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target creature on the bottom of its owner's library. You lose 2 life unless you control a Villain.",
+          "implementation": [
+            "interpreter: targetToLibraryBottom; lose 2 life unless you control a Villain"
+          ],
+          "engineTestIds": [
+            "cards/the-spots-portal.test.ts::the-spots-portal-bottom",
+            "batch61.test.ts::the-spots-portal-with-villain"
+          ],
+          "viewerScenarioIds": ["the-spots-portal-bottom"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0342b085-be20-475a-bc38-59b9cb6012e8": {
+      "name": "Goblin Chainwhirler",
+      "oracleSha256": "37cca8607cb3c0e3858c66472b0b27ff80e5e2a614424a0da74f7db9a3ca36f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control.",
+          "implementation": [
+            "interpreter: damageEach opponent's creature and planeswalker, and each opponent"
+          ],
+          "engineTestIds": [
+            "cards/goblin-chainwhirler.test.ts::goblin-chainwhirler-opponents-only"
+          ],
+          "viewerScenarioIds": ["goblin-chainwhirler-opponents-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "57308fc8-8915-4211-a5fd-9363caea9ab9": {
+      "name": "Scourge of Fleets",
+      "oracleSha256": "fa65f9abd4c59928149ef4015257611b9c62f9aed5e8ba9f9509a9395d5e1f39",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, return each creature your opponents control with toughness X or less to its owner's hand, where X is the number of Islands you control.",
+          "implementation": [
+            "interpreter: returnToHandEach with toughness up to the Islands you control"
+          ],
+          "engineTestIds": ["cards/scourge-of-fleets.test.ts::scourge-of-fleets-small-toughness"],
+          "viewerScenarioIds": ["scourge-of-fleets-small-toughness"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0c8cb2ec-5b58-497c-a6e7-2d25512d5a44": {
+      "name": "Dire Tactics",
+      "oracleSha256": "fa08c765509ac6faea1b226e5bea53936b0aec50fb88840c32e47e2ed84fcf4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature. If you don't control a Human, you lose life equal to that creature's toughness.",
+          "implementation": [
+            "interpreter: exile; lose life equal to its toughness without a Human"
+          ],
+          "engineTestIds": [
+            "cards/dire-tactics.test.ts::dire-tactics-no-human",
+            "batch61.test.ts::dire-tactics-with-human"
+          ],
+          "viewerScenarioIds": ["dire-tactics-no-human"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0bbcb563-09b3-499d-a9cc-3a6d7501dd81": {
+      "name": "Collected Company",
+      "oracleSha256": "78456610304ef77658c2272ff374659dceebe0354076a1c4980e0d7e17b0ff58",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top six cards of your library. Put up to two creature cards with mana value 3 or less from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+          "implementation": [
+            "interpreter: look at six; up to two creatures with mana value 3 or less"
+          ],
+          "engineTestIds": ["cards/collected-company.test.ts::collected-company-two-creatures"],
+          "viewerScenarioIds": ["collected-company-two-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ab28a801-6ab1-4db2-8ae2-c24bb4c10ebb": {
+      "name": "Ancestral Blade",
+      "oracleSha256": "6567d7b6b1a8edfdef6e56e2a082445e2631227ed69e8113b1bb3205f7cb0a16",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this Equipment enters, create a 1/1 white Soldier creature token, then attach this Equipment to it.",
+          "implementation": ["interpreter: create a Soldier; attach this Equipment to it"],
+          "engineTestIds": ["cards/ancestral-blade.test.ts::ancestral-blade-arms-a-soldier"],
+          "viewerScenarioIds": ["ancestral-blade-arms-a-soldier"]
+        },
+        {
+          "oracleText": "Equipped creature gets +1/+1.",
+          "implementation": ["interpreter: equipped creature gets +1/+1"],
+          "engineTestIds": ["cards/ancestral-blade.test.ts::ancestral-blade-arms-a-soldier"],
+          "viewerScenarioIds": ["ancestral-blade-arms-a-soldier"]
+        },
+        {
+          "oracleText": "Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8b50de69-121a-48c4-bd7c-c8858f35f6ed": {
+      "name": "Blood Curdle",
+      "oracleSha256": "7738355df8c304975c65cd8246e0de8c615812f4cea9be2c76d9ab96051ae875",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target creature. Put a menace counter on a creature you control. (It can't be blocked except by two or more creatures.)",
+          "implementation": ["interpreter: destroy; a menace counter on a creature you control"],
+          "engineTestIds": ["cards/blood-curdle.test.ts::blood-curdle-menace-counter"],
+          "viewerScenarioIds": ["blood-curdle-menace-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13d5b664-db13-406e-9956-3d9fe4177d33": {
+      "name": "Scale the Heights",
+      "oracleSha256": "8b4b50d73f972176b8cabd90b13b733ffe651b3035535b4cd139d8764f7856af",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn.",
+          "implementation": [
+            "interpreter: +1/+1 counter on up to one target; 2 life; one more land play this turn"
+          ],
+          "engineTestIds": ["cards/scale-the-heights.test.ts::scale-the-heights-second-land"],
+          "viewerScenarioIds": ["scale-the-heights-second-land"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/scale-the-heights.test.ts::scale-the-heights-second-land"],
+          "viewerScenarioIds": ["scale-the-heights-second-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69d4ecac-4735-4667-bfc1-c8800b436d08": {
+      "name": "Endless Ranks of the Dead",
+      "oracleSha256": "e0419bd50591f3fc70c25e43cfba94969e4d4af2caa1882bad24d3d817d1ea11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, create X 2/2 black Zombie creature tokens, where X is half the number of Zombies you control, rounded down.",
+          "implementation": ["interpreter: half the Zombies you control, rounded down"],
+          "engineTestIds": [
+            "cards/endless-ranks-of-the-dead.test.ts::endless-ranks-of-the-dead-half-rounded-down"
+          ],
+          "viewerScenarioIds": ["endless-ranks-of-the-dead-half-rounded-down"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b9df437-6988-4ddc-80c4-893e11076067": {
+      "name": "Charmbreaker Devils",
+      "oracleSha256": "4b490caccb83ae25d68558f90b5db7c48ac363d024e7733557b865e26987509b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.",
+          "implementation": ["interpreter: return an instant or sorcery card at random"],
+          "engineTestIds": ["cards/charmbreaker-devils.test.ts::charmbreaker-devils-random-return"],
+          "viewerScenarioIds": ["charmbreaker-devils-random-return"]
+        },
+        {
+          "oracleText": "Whenever you cast an instant or sorcery spell, this creature gets +4/+0 until end of turn.",
+          "implementation": ["interpreter: castsSpell head; +4/+0 until end of turn"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f5e18b27-c5cc-4f5e-b767-4b1b43e00fd0": {
+      "name": "Dominus of Fealty",
+      "oracleSha256": "f5ce5fba7856740fce0b58288e624a9011e6f91583651652174652bf67552e1f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, you may gain control of target permanent until end of turn. If you do, untap it and it gains haste until end of turn.",
+          "implementation": ["interpreter: optional control until end of turn, untap, haste"],
+          "engineTestIds": ["cards/dominus-of-fealty.test.ts::dominus-of-fealty-borrows"],
+          "viewerScenarioIds": ["dominus-of-fealty-borrows"]
         }
       ],
       "gameplayAiScenarioIds": []

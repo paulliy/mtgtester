@@ -3940,7 +3940,7 @@ describe('Will of the Mardu', () => {
 describe('Aether Channeler', () => {
   const channeler = pinned('Aether Channeler');
   const relic = () => oracle({ name: 'Channel Relic', typeLine: 'Artifact', manaCost: '{2}' });
-  const MODE = /Bird creature token/;
+  const MODE = /Bird creature token/i;
 
   const modeOptions = (decisions: PendingDecision[]) =>
     decisions
@@ -3988,7 +3988,7 @@ describe('Aether Channeler', () => {
 
   it('aether-channeler-bird — the Bird mode creates a 1/1 white flying Bird', () => {
     const ctx = pod('channeler-bird');
-    castChanneler(ctx, /^Create a 1\/1 white Bird/);
+    castChanneler(ctx, /^Create a 1\/1 white Bird/i);
     // Exactly one Bird is created.
     expect(ctx.state.battlefield.filter((entry) => entry.name === 'Bird')).toHaveLength(1);
     const bird = ctx.state.battlefield.find((entry) => entry.name === 'Bird')!;
@@ -4001,7 +4001,7 @@ describe('Aether Channeler', () => {
     const theirs = spawn(ctx, 'P2', relic());
     const mine = spawn(ctx, 'P1', bear());
     const land = spawn(ctx, 'P2', forest());
-    const { offered } = castChanneler(ctx, /^Return another target/, theirs.id);
+    const { offered } = castChanneler(ctx, /^Return another target/i, theirs.id);
     expect(offered).toContain(mine.id);
     const self = ctx.state.battlefield.find((entry) => entry.name === 'Aether Channeler')!;
     expect(offered).toContain(theirs.id);
@@ -4013,14 +4013,14 @@ describe('Aether Channeler', () => {
   it('aether-channeler-draw — the draw mode draws one card', () => {
     const ctx = pod('channeler-draw');
     const before = playerById(ctx, 'P1').hand.length;
-    castChanneler(ctx, /^Draw a card$/);
+    castChanneler(ctx, /^Draw a card$/i);
     expect(playerById(ctx, 'P1').hand.length).toBe(before + 1);
   });
 
   it('aether-channeler-bounce-needs-another — with no other nonland permanent the bounce mode is not offered', () => {
     const ctx = pod('channeler-alone');
     spawn(ctx, 'P2', forest());
-    const { decisions } = castChanneler(ctx, /^Draw a card$/);
+    const { decisions } = castChanneler(ctx, /^Draw a card$/i);
     expect(modeOptions(decisions)).toEqual([
       'Create a 1/1 white Bird creature token with flying',
       'Draw a card',

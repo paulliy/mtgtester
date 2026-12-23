@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Show and Tell",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Artifact",
+      "manaCost": "{2}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "show-and-tell-both-players",
+      "title": "Show and Tell: players put cards from their hands",
+      "clauses": [1],
+      "instructions": [
+        "Cast Show and Tell and put Scenario Titan onto the battlefield. P2 puts Scenario Charm."
+      ],
+      "expectedOutcome": "Both cards enter at the same time under their owners' control.",
+      "seats": {
+        "P1": {
+          "hand": ["Show and Tell", "Scenario Titan"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Charm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Show and Tell/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Titan/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Charm/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Charm"]
+          }
+        }
+      ]
+    }
+  ]
+}

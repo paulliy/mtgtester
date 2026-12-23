@@ -792,6 +792,10 @@ describe('independent selected spell face contracts', () => {
     'Zanarkand, Ancient Metropolis // Lasting Fayth',
     // "becomes a 0/0 artifact creature"; tests/characteristic-changes.test.ts casts it.
     'Animating Faerie // Bring to Life',
+    // Batch 61 reads the extra land play and "gains vigilance and gets +X/+X"; tests/batch61.test.ts.
+    'Beorn, Reluctant Host // Till and Tend',
+    'Beanstalk Wurm // Plant Beans',
+    'Pollen-Shield Hare // Hare Raising',
   ];
 
   it.each(

@@ -12,22 +12,7 @@ export function registerPilotCurrentOverrides(): void {
   // Jet Medallion: the spell-filter slot reads the color word, so the interpreter models "Black
   // spells you cast cost {1} less to cast" and no override remains.
 
-  // "You may play an additional land this turn. Draw a card." The spell grants one more land play
-  // this turn (CR 305.2) and plays nothing itself; the parser's draw stays the second effect.
-  defineCard(
-    'b8f566ea-8283-4afa-9ac8-737e26419283',
-    'Explore',
-    ['You may play an additional land this turn.'],
-    {
-      spellAbility: spell({
-        effects: [
-          { op: 'additionalLandPlaysThisTurn', count: constant(1) },
-          { op: 'draw', count: constant(1) },
-        ],
-        description: 'You may play an additional land this turn. Draw a card',
-      }),
-    },
-  );
+  // Explore: the interpreter reads its land play and its draw, so no override remains.
 
   // "This spell costs {X} less to cast, where X is the greatest power among creatures you
   // control." A self cost reduction, measured as the spell's total cost is determined (CR

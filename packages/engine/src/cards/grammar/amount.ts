@@ -66,6 +66,38 @@ function parseDynamicCountValueUntraced(
       ...(destroyed[3] !== undefined ? { controlledByYou: true } : {}),
     };
   }
+  // "The number of creatures exiled this way" (Sunfall), "for each card exiled this way" (Crypt
+  // Incursion): what an earlier exile of the same resolution exiled (`exiledThisWay` scope).
+  const exiled = text.match(
+    /^the number of (creature cards?|creatures?|cards?|permanents?) exiled this way$/,
+  );
+  if (exiled !== null)
+    return {
+      kind: 'exiledThisWay',
+      ...((exiled[1] as string).startsWith('creature') ? { creature: true as const } : {}),
+    };
+  // "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead).
+  const half = text.match(/^half (.+), rounded (up|down)$/);
+  if (half !== null) {
+    const of = parseDynamicCountValue(half[1] as string, card, opts);
+    return of === null ? null : { kind: 'half', of, round: half[2] as 'up' | 'down' };
+  }
+  // "The number of creatures that died under your control this turn" (Liliana's Standard Bearer),
+  // "each nontoken creature put into your graveyard from the battlefield this turn" (Caller of the
+  // Claw): the turn's record of deaths. Only creatures are recorded.
+  const died = text.match(
+    /^the number of ((?:[a-z]+ )?creatures?)(?: that)? (died under your control|(?:were )?put into your graveyard from the battlefield) this turn$/,
+  );
+  if (died !== null) {
+    const selector = parseSubject(died[1] as string, card);
+    if (selector !== null)
+      return {
+        kind: 'turnHistoryCount',
+        event: 'died',
+        selector,
+        who: (died[2] as string).startsWith('died') ? 'yourControl' : 'yourGraveyard',
+      };
+  }
   // "You gain life equal to the damage dealt this way" (Creeping Bloodsucker, Corrupt): the damage
   // an earlier instruction of the same resolution actually dealt. Validation refuses it without
   // one (`damageDealtThisWay` scope).

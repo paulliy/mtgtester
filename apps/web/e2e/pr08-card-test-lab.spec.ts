@@ -1323,6 +1323,11 @@ async function expectCouncilVotePanel(page: Page, candidates: string[]): Promise
   for (const name of candidates) {
     await expect(panel.locator('.group-card').filter({ hasText: name })).toHaveCount(1);
   }
+  // Each name is whole, not cut to its first letters beside the card.
+  const cut = await panel
+    .locator('.group-card > span')
+    .evaluateAll((names) => names.filter((el) => el.scrollWidth > el.clientWidth + 1).length);
+  expect(cut).toBe(0);
   // Nobody may abstain and nothing is a target: no such buttons, no target slot, no highlighting.
   await expect(panel.getByRole('button', { name: /abstain|skip|choose none/i })).toHaveCount(0);
   await expect(page.getByText(/Target \d of \d/)).toHaveCount(0);

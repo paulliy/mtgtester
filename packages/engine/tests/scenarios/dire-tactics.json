@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Dire Tactics",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "3",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dire-tactics-no-human",
+      "title": "Dire Tactics: without a Human",
+      "clauses": [1],
+      "instructions": ["Cast Dire Tactics on P2's Scenario Colossus without controlling a Human."],
+      "expectedOutcome": "Scenario Colossus is exiled and P1 loses 5 life, its toughness.",
+      "seats": {
+        "P1": {
+          "hand": ["Dire Tactics"],
+          "battlefield": ["Plains", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dire Tactics/",
+          "targets": ["Scenario Colossus"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

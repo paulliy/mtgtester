@@ -1467,95 +1467,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e1e96802-fd0c-41f1-aa21-3287d75a0e88',
-    name: 'Overwhelming Stampede',
-    handledLines: [
-      'Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'pumpEachUntilEot',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            power: {
-              kind: 'greatestPowerAmong',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-            toughness: {
-              kind: 'greatestPowerAmong',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-          },
-          {
-            op: 'grantKeywordEachUntilEot',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            keyword: 'trample',
-          },
-        ],
-        description:
-          'Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '5e11ddab8930d36ea771e8c5be927591ea9614fb6ea6bc3e95dce9d7dce509a4',
-    behaviorSha256: '77c48388c532b996af14e975111b072ca343113a13454bb9e8fd3949b9097ece',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '41fed659-237c-4d8e-ad31-d17fa0d3f764',
     name: 'Ozolith, the Shattered Spire',
     handledLines: [
@@ -2616,61 +2527,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: 'ebc1c0f37a8cef7d3b413524661c576a55908da0cd7f573b78ead8ad8c2d0f88',
     behaviorSha256: 'f43c12dc61388ef5ea279d0015e0f5e1d92979a91c6f485719fce9e9e980ec9e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '09618da4-6e2d-4047-96d7-0576c0754e7d',
-    name: 'End the Festivities',
-    handledLines: [
-      '~ deals 1 damage to each opponent and each creature and planeswalker they control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'eachOpponentDamage',
-            amount: 1,
-          },
-          {
-            op: 'damageEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'opponents',
-                },
-                {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Planeswalker',
-                    },
-                  ],
-                },
-              ],
-            },
-            amount: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          'End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '8247568cdad8eeabf5391181c5114b6aad6d4f207b5fe1dc8812e0c3623de33d',
-    behaviorSha256: '32c769f50729942cb790b722d28f16deaf52082aae456153278816e0f970e7a6',
     acceptedBy: 'main-thread',
   },
   {
@@ -3977,48 +3833,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '1b5d4565abe3aeb793abdea1e303a320ed7bd099639ee07b0b06d69a4eff026b',
     behaviorSha256: '8db88807652a303029b5e844ee27bf7768a14a8ae4cf9271b0792ce93e706a3d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '7a8baaf9-e21f-41a0-9f15-80764f6e5e68',
-    name: 'Sword of Truth and Justice',
-    handledLines: [
-      'Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'attachedToSource',
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersOnCreatureOfChoice',
-              counter: '+1/+1',
-              count: 1,
-            },
-            {
-              op: 'proliferate',
-            },
-          ],
-          description:
-            'Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'eaac95f933f2abe111811c4647b790a29c0db8713ddffbe26d74f893ffa36f10',
-    behaviorSha256: '96b6846f6b1433be8b7b711bac25d95a56566dc68cc42e9dd72018aadf586004',
     acceptedBy: 'main-thread',
   },
   {
@@ -6215,50 +6029,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '9097243a-39fa-4e18-8316-c0e57699c783',
-    name: 'Tectonic Hazard',
-    handledLines: ['~ deals 1 damage to each opponent and each creature they control.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'eachOpponentDamage',
-            amount: 1,
-          },
-          {
-            op: 'damageEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'opponents',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            amount: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          'Tectonic Hazard deals 1 damage to each opponent and each creature they control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'c61204a4635634cde140ddae857742d9852a6467caba8c950c947a7bd71604f8',
-    behaviorSha256: '491b91a8eaa33e1a4a971b5a5a995fdb161f332c07809104d6ef4b004b914a9b',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd5770b0f-4493-42e9-a2d7-0e74a28da4ba',
     name: 'The Earth King',
     handledLines: [
@@ -6481,39 +6251,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: 'b14ea1d4dfb98e4bf515ab8aff75bfe8f1c9085a2ab8094777b8248463f7ea7e',
     behaviorSha256: 'e092da723affb33e0d2ee12d1e6a7a44dbe655da7574427161b66f5ac67e9898',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'c715e525-fc3a-4cab-94a0-04e0a22a5013',
-    name: 'Urban Evolution',
-    handledLines: ['Draw three cards. You may play an additional land this turn.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 3,
-            },
-          },
-          {
-            op: 'additionalLandPlaysThisTurn',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: 'Draw three cards. You may play an additional land this turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '4270b9722bb586b75281fa0e8af6ec0d0e1afecf85ffbebb55fa7c71c6af112a',
-    behaviorSha256: '7d5490b7d95526ce927feca796bf20522eea21c89a1d8d787f26503c13274229',
     acceptedBy: 'main-thread',
   },
   {
@@ -21071,91 +20808,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8d6f82d9-5c5b-4c41-8857-c0936f2d894c',
-    name: 'Hearthhull, the Worldseed',
-    handledLines: [
-      '2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Land',
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'any',
-          condition: {
-            kind: 'hasCounters',
-            selector: {
-              kind: 'self',
-            },
-            counter: 'charge',
-            cmp: '>=',
-            n: 2,
-          },
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'draw',
-                count: {
-                  kind: 'const',
-                  n: 2,
-                },
-              },
-              {
-                op: 'additionalLandPlaysThisTurn',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description:
-              '{1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '09cea8ffab1e63cfef0fe3b356e99a2f9b18524ff63bd9abfd9eb5136d66d068',
-    behaviorSha256: 'd2613e96cb3b00cbbcc728ea37fee950bde9417699155e183918f9f8fd8461a7',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '18ca77c9-e7d2-4afc-a72b-98772578fad7',
     name: 'Juniper Order Ranger',
     handledLines: [
@@ -33709,58 +33361,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '849e54f9-7662-4186-859c-e4f52afbccac',
-    name: 'Kyoshi Battle Fan',
-    handledLines: [
-      'When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Ally',
-                typeLine: 'Token Creature — Ally',
-                types: ['Creature'],
-                subtypes: ['Ally'],
-                colors: ['W'],
-                power: 1,
-                toughness: 1,
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'attach',
-              what: 'source',
-              to: 'createdToken',
-            },
-          ],
-          description:
-            'When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'e7995d27608658edb98266d315f7f68bf0dbfa71b5bf3defc78fc9940d7a19d2',
-    behaviorSha256: '1c504ab78f2422bf65e15126cbca438467ba58c9e36a7023c4c98baf376edce1',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f0c4414f-f153-40f6-a3b3-94bcbf1d3e29',
     name: 'Lantern of the Lost',
     handledLines: [
@@ -35785,48 +35385,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '3c34a1fc24078dda93e4a87ea6cc1833d2224d33fc32d139c555bb5b277d2e34',
     behaviorSha256: '9babb468a9555fddafba442c033cf297e44cfd236f730b62b6dbe5f89a4e883c',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9fb901db-1ff7-4a8d-8233-fe7e3dee7fd1',
-    name: 'Icefeather Aven',
-    handledLines: [
-      "When this creature is turned face up, you may return another target creature to its owner's hand.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'turnedFaceUp',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [
-            {
-              kind: 'creature',
-              filter: {
-                kind: 'other',
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'returnToHand',
-              target: 0,
-            },
-          ],
-          description:
-            "When this creature is turned face up, you may return another target creature to its owner's hand.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '22b0e853adbe5a569bb14ac8a6eb018fefb25a00ee11692eab8cb4fc7315f61b',
-    behaviorSha256: '9cb058a866adbdb3a2b7ef9e34506409c6b34cdfbf8906be95fb60e8140a892d',
     acceptedBy: 'main-thread',
   },
   {

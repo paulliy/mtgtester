@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Blood Curdle",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blood-curdle-menace-counter",
+      "title": "Blood Curdle: a menace counter on your creature",
+      "clauses": [1],
+      "instructions": ["Cast Blood Curdle on P2's Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre is destroyed and P1's Scenario Bear gets a menace counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Blood Curdle"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Blood Curdle/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["menace"]
+          }
+        }
+      ]
+    }
+  ]
+}
