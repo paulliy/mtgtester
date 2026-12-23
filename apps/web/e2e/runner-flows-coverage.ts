@@ -2813,6 +2813,24 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, guard.locator('.pt').filter({ hasText: '4/1' }));
       await expect(guard.locator('.pt')).toHaveText('4/1');
     },
+    'nettle-guard-paid-by-another-sacrifice': async (page) => {
+      const guard = permanent(page, 'P1', 'Nettle Guard');
+      await passUntil(page, guard.and(actionable(page)));
+      await guard.click();
+      await permanent(page, 'P2', 'Scenario Gem').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Gem'));
+      for (const name of ['Nettle Guard', 'Scenario Bear'])
+        await expect(inZone(page, 'P1', 'Graveyard', name)).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Altar')).toHaveCount(1);
+    },
+    'nettle-guard-cannot-pay-with-itself': async (page) => {
+      // The only creature to sacrifice for the {1} is the Guard itself.
+      await passUntil(page, permanent(page, 'P1', 'Scenario Altar').first());
+      const guard = permanent(page, 'P1', 'Nettle Guard');
+      await expect(guard).toHaveCount(1);
+      await expect(guard).not.toHaveClass(/actionable/);
+    },
     'akki-ronin-attacks-alone-rummages': async (page) => {
       await attack(page, [['Akki Ronin', 'P2']]);
       const discard = cardChoice(page, 'Scenario Study', 'Discard');

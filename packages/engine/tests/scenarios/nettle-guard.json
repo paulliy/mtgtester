@@ -13,6 +13,26 @@
       "typeLine": "Instant",
       "manaCost": "{W}",
       "oracleText": "Target creature gets +1/+0 until end of turn."
+    },
+    {
+      "name": "Scenario Altar",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "Sacrifice a creature: Add one mana of any color."
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
     }
   ],
   "scenarios": [
@@ -83,6 +103,87 @@
             "power": 4,
             "toughness": 1,
             "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nettle-guard-paid-by-another-sacrifice",
+      "title": "Nettle Guard: another creature sacrificed for mana pays its {1}",
+      "clauses": [2],
+      "instructions": [
+        "Activate Nettle Guard targeting Scenario Gem, with Scenario Altar as the only mana source."
+      ],
+      "expectedOutcome": "Scenario Bear is sacrificed for the mana, Nettle Guard is sacrificed for its own cost, and Scenario Gem is destroyed.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Nettle Guard", "Scenario Altar", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Gem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Nettle Guard: /",
+          "targets": ["Scenario Gem"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Nettle Guard", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Gem"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Altar"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nettle-guard-cannot-pay-with-itself",
+      "title": "Nettle Guard: it can't be sacrificed for mana and for its own cost",
+      "clauses": [2],
+      "instructions": [
+        "Try to activate Nettle Guard with only itself to sacrifice to Scenario Altar."
+      ],
+      "expectedOutcome": "The ability can't be activated: Nettle Guard would have to be sacrificed twice. Everything stays on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Nettle Guard", "Scenario Altar"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Gem"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Nettle Guard", "Scenario Altar"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Gem"]
           }
         }
       ]

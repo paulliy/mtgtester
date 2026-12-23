@@ -26659,10 +26659,17 @@
         {
           "oracleText": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
           "implementation": [
-            "interpreter: activated {1}, sacrifice self: destroy target artifact or enchantment (existing grammar; not exercised by these scenarios)"
+            "interpreter: activated {1}, sacrifice self: destroy target artifact or enchantment (existing grammar)",
+            "mana/activation.ts: a source its own cost sacrifices is never sacrificed for that cost's mana"
           ],
-          "engineTestIds": [],
-          "viewerScenarioIds": []
+          "engineTestIds": [
+            "cards/nettle-guard.test.ts::nettle-guard-paid-by-another-sacrifice",
+            "cards/nettle-guard.test.ts::nettle-guard-cannot-pay-with-itself"
+          ],
+          "viewerScenarioIds": [
+            "nettle-guard-paid-by-another-sacrifice",
+            "nettle-guard-cannot-pay-with-itself"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
