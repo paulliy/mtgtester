@@ -32,6 +32,7 @@ import {
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
   leavingPermanentsKeepProduction,
+  paymentLeavesLifeAlone,
   selectorOnlyFallsAsPermanentsLeave,
   stableSelector,
 } from './payment-stability';
@@ -460,8 +461,6 @@ export function searchPayment(
   /** Set when the static solve below answered (`staticSolve`). */
   trace?: { staticSolve?: boolean },
 ): PaymentPlan | null {
-  const premise = current && characteristicsFixedDuringPayment(definitionsInPlay(ctx));
-  const gatedBound = premise;
   let states = 0;
   let outsideScope = false;
   /** Second phase: sacrifice sources join the final payment (see `sacrificeSource`). */
@@ -520,12 +519,18 @@ export function searchPayment(
     .filter((permanent) => permanent.controllerId === player.id)
     .map(charsOf);
   const ownAbilities = ownCharacteristics.flatMap((chars) => chars.manaAbilities);
+  const characteristicsFixed = characteristicsFixedDuringPayment(
+    definitionsInPlay(ctx),
+    current && lifeReserved === 0 && paymentLeavesLifeAlone(cost, ownAbilities),
+  );
+  const premise = current && characteristicsFixed;
+  const gatedBound = premise;
   // "Sacrifice a creature: Add {B}{B}" (Ashnod's Altar) or "{T}, Sacrifice another creature" is a
   // fixed-capacity cost too, once nothing in play can give production back when a permanent leaves.
   // Its victim is the player's choice, so the search never makes it (see `outsideScope` below);
   // the bound only has to know that no sacrifice can make another source produce more.
   const leavingBound =
-    characteristicsFixedDuringPayment(definitionsInPlay(ctx)) &&
+    characteristicsFixed &&
     leavingPermanentsKeepProduction(
       definitionsInPlay(ctx),
       ownAbilities.some((ability) => ability.condition !== undefined),
@@ -555,15 +560,21 @@ export function searchPayment(
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
   // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the
-  // same premise, unless a cost takes counters off a permanent.
-  const countersStay = !ownAbilities.some((ability) =>
-    ability.costs?.some((cost) => cost.kind.startsWith('removeCounter')),
+  // same premise, unless a cost takes counters off a permanent or a rider puts some on.
+  const countersStay = !ownAbilities.some(
+    (ability) =>
+      ability.costs?.some((cost) => cost.kind.startsWith('removeCounter')) ||
+      ability.onActivate?.some((effect) => effect.op === 'putCounters'),
   );
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
-    nothingLeaves &&
-    ((amount.kind === 'countPermanents' && stableSelector(amount.selector)) ||
-      (amount.kind === 'powerOfSource' && countersStay));
+    // "Add {C} for each charge counter on this" (Everflowing Chalice): nothing that leaves takes
+    // counters off another permanent. Without this one Chalice dropped every bound, and beside a
+    // Springleaf Drum an unpayable spell halted the game.
+    ((amount.kind === 'countersOnSelf' && countersStay) ||
+      (nothingLeaves &&
+        ((amount.kind === 'countPermanents' && stableSelector(amount.selector)) ||
+          (amount.kind === 'powerOfSource' && countersStay))));
   // "Add {G}{G} instead if you control ..." the same way: its condition is fixed with the count.
   const fixedCondition = (condition: Condition): boolean =>
     premise && nothingLeaves && countFixedWhileNothingLeaves(condition);
@@ -715,7 +726,8 @@ export function searchPayment(
   // tap. The same holds for what a source makes: a counted amount or a conditional "instead" must
   // be a count over a stable selector too ("{G}{G} instead if you control a tapped creature" would
   // make more once the deferred tapOther cost taps a creature, an order the final payment never
-  // tries). Dynamic production (`DynamicManaKind`) reads colors, lands and choices, never tapped
+  // tries). A source's own power or counters do not change by a tap either, while no cost or rider
+  // moves counters (`countersStay`). Dynamic production (`DynamicManaKind`) reads colors, lands and choices, never tapped
   // status, and `premise` keeps a tap from changing a color.
   const tapOtherBound =
     premise &&
@@ -725,7 +737,9 @@ export function searchPayment(
         (ability.conditionalUnits === undefined ||
           countFixedWhileNothingLeaves(ability.conditionalUnits.condition)) &&
         (ability.amount === undefined ||
-          (ability.amount.kind === 'countPermanents' && stableSelector(ability.amount.selector))),
+          (ability.amount.kind === 'countPermanents' && stableSelector(ability.amount.selector)) ||
+          ((ability.amount.kind === 'powerOfSource' || ability.amount.kind === 'countersOnSelf') &&
+            countersStay)),
     );
   // The life the colored bound lets a pay-life source spend: what the payer has beyond the spell's
   // own life (no life comes back when this bound runs). The solver reads a `payLife` cost against
