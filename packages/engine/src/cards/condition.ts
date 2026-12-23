@@ -41,6 +41,7 @@ import {
   getDefByOracleId,
   manaSourcesFor,
   opponentsOf,
+  payableLife,
 } from '../state/queries';
 import type { GameContext } from '../state/types';
 import { canPay, describeManaCost } from '../mana/cost';
@@ -1069,15 +1070,7 @@ export function* resolveCondition(
       if (player === undefined) throw new Error(`unknown player ${source.controllerId}`);
       const sources = manaSourcesFor(ctx, player.id);
       const allows = allowanceFor(ctx, player.id, { kind: 'other' });
-      if (
-        !canPay(
-          condition.cost,
-          player.manaEntries,
-          sources,
-          allows,
-          playerLifeLocked(ctx, player.id) ? 0 : player.life,
-        )
-      )
+      if (!canPay(condition.cost, player.manaEntries, sources, allows, payableLife(ctx, player)))
         return false;
       const outcome = yield {
         decisionType: 'general',

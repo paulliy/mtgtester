@@ -61,7 +61,6 @@ import {
   untapPermanent,
 } from '../state/objects';
 import {
-  activePlayer,
   costSource,
   graveyardCostCards,
   removableCounters,
@@ -70,6 +69,8 @@ import {
   lifeGainProhibited,
   spellCandidate,
   spellDefinitionOf,
+  payableLife,
+  lossFactor,
 } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
 import { chooseCounterReplacementOrder } from './counter-replacement-order';
@@ -1192,23 +1193,6 @@ function* replaceLifeGain(
     pending = pending.filter((replacement) => replacement !== next);
   }
   return amount;
-}
-
-/**
- * How many times over `playerId` loses life or mills (Bloodletter of Aclazotz, Bruvac the
- * Grandiloquent). Every such replacement multiplies, so their order never matters (CR 616.1).
- */
-function lossFactor(ctx: GameContext, playerId: PlayerId, event: 'loseLife' | 'mill'): number {
-  let factor = 1;
-  for (const entry of gatherRuleStatics(ctx))
-    if (
-      entry.static.kind === 'opponentLossMultiplier' &&
-      entry.static.event === event &&
-      entry.controllerId !== playerId &&
-      (entry.static.yourTurnOnly !== true || activePlayer(ctx).id === entry.controllerId)
-    )
-      factor *= entry.static.factor;
-  return factor;
 }
 
 export function loseLife(ctx: GameContext, player: EnginePlayerState, amount: number): void {
@@ -6483,7 +6467,7 @@ function* executeAbilityEffects(
         );
         const mana = manaSourcesFor(ctx, controller.id);
         const allows = allowanceFor(ctx, controller.id, { kind: 'other' });
-        const life = playerLifeLocked(ctx, controller.id) ? 0 : controller.life;
+        const life = payableLife(ctx, controller);
         const payable: number[] = [];
         for (let x = 0; x <= max; x++) {
           if (!canPay(withX(effect.cost, x), controller.manaEntries, mana, allows, life)) break;
@@ -14569,13 +14553,7 @@ export function* payManaCost(
   );
   const plan =
     preparedPlan ??
-    planPayment(
-      cost,
-      player.manaEntries,
-      sources,
-      allows,
-      playerLifeLocked(ctx, player.id) ? 0 : player.life,
-    );
+    planPayment(cost, player.manaEntries, sources, allows, payableLife(ctx, player));
   if (plan === null) {
     throw new Error(`engine bug: cost for ${player.id} became unpayable at application time`);
   }

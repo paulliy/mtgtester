@@ -686,6 +686,7 @@
     "Majestic Heliopterus": "24b77c9e5c1c73f047b36f846f01a44002daaad44eaec117320118e11deb3eb4",
     "Malakir Rebirth // Malakir Mire": "e0707453e36b4abf8fa1bdc6bb1870907515b78f1a6deab2881d497ca1431b7f",
     "Malcator, Purity Overseer": "f780fde41bd777cc50949aa66db13f73a74e0612b5f685451e59f0228b25aaa4",
+    "Mana Confluence": "5e9828604ee69c5e08de3740a28658c97756e2991253c815f9fde94fe060a107",
     "Mana Flare": "287044350b451f87810ca984a729b3772b3db4e59dca21b45351ea3e693d0730",
     "Mana Geyser": "df0f3dd0847eb5cf60a9067bfc458c264d65562e36e24db219b209b18d74b3cd",
     "Mana Leak": "03099f6c339bfd576aa3e49f1c4da939008e5b5191c5f3531181a570f22d2ba0",
@@ -16409,6 +16410,30 @@
         "Ward",
         "Connive"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5e9828604ee69c5e08de3740a28658c97756e2991253c815f9fde94fe060a107": {
+      "oracleId": "d0ee5bdc-2b69-4b73-9a20-ffcc18783b29",
+      "scryfallId": "504a69eb-3c2d-4bb1-b117-252b15acf0c2",
+      "name": "Mana Confluence",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}, Pay 1 life: Add one mana of any color.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

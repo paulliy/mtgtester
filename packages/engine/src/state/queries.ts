@@ -2665,3 +2665,36 @@ export function unblockedAttackersOf(ctx: GameContext, playerId: PlayerId): Engi
       computeCharacteristics(ctx, permanent).types.includes('Creature'),
   );
 }
+
+/**
+ * How many times over `playerId` loses life or mills (Bloodletter of Aclazotz, Bruvac the
+ * Grandiloquent). Every such replacement multiplies, so their order never matters (CR 616.1).
+ */
+export function lossFactor(
+  ctx: GameContext,
+  playerId: PlayerId,
+  event: 'loseLife' | 'mill',
+): number {
+  let factor = 1;
+  for (const entry of gatherRuleStatics(ctx))
+    if (
+      entry.static.kind === 'opponentLossMultiplier' &&
+      entry.static.event === event &&
+      entry.controllerId !== playerId &&
+      (entry.static.yourTurnOnly !== true || activePlayer(ctx).id === entry.controllerId)
+    )
+      factor *= entry.static.factor;
+  return factor;
+}
+
+/**
+ * The most life `player` can count on paying in one cost, however the cost splits it into payments
+ * (three Mana Confluences pay 1 life three times). When each payment loses a multiple of what is
+ * paid (Bloodletter of Aclazotz), paying in ones is the split that runs out first: `n` payments
+ * need `factor * (n - 1) + 1` life. A single larger payment could then go a little further, but
+ * only by leaving the payer below 0 life.
+ */
+export function payableLife(ctx: GameContext, player: EnginePlayerState): number {
+  if (playerLifeLocked(ctx, player.id)) return 0;
+  return Math.ceil(player.life / lossFactor(ctx, player.id, 'loseLife'));
+}
