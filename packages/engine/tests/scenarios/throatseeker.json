@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Throatseeker",
+  "supportCards": [
+    {
+      "name": "Scenario Shinobi",
+      "typeLine": "Creature — Human Ninja",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "throatseeker-unblocked",
+      "title": "Throatseeker: one Ninja unblocked",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Throatseeker and Scenario Shinobi. P2 blocks Scenario Shinobi with Scenario Guard."
+      ],
+      "expectedOutcome": "Throatseeker deals 3 damage with lifelink. P2 has 37 life and P1 has 43.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Throatseeker", "Scenario Shinobi"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Shinobi"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1284,7 +1284,7 @@ export function canPayNonManaCosts(
         break;
       }
       case 'tapXOthers': {
-        // The first pass happens before X is announced; the per-X pass below supplies it.
+        // Without X announced there is nothing to count yet.
         if (announcedX === undefined) break;
         const payable = ctx.state.battlefield.filter(
           (candidate) =>
@@ -3124,6 +3124,16 @@ export function counterReplacementsForCandidate(
   );
 }
 
+/** Whether this combat's blockers have been declared, so an attacker is blocked or unblocked. */
+export function blockersWereDeclared(step: GameContext['state']['step']): boolean {
+  return (
+    step === 'declareBlockers' ||
+    step === 'firstStrikeCombatDamage' ||
+    step === 'combatDamage' ||
+    step === 'endCombat'
+  );
+}
+
 /**
  * The unblocked attacking creatures `playerId` controls (CR 509.1h): only the active player has
  * attackers, and a creature is blocked or unblocked only once blockers have been declared, from
@@ -3131,15 +3141,8 @@ export function counterReplacementsForCandidate(
  * blocked (its `blockedByOrdered` keeps the id). Ninjutsu's return cost reads this.
  */
 export function unblockedAttackersOf(ctx: GameContext, playerId: PlayerId): EnginePermanent[] {
-  const step = ctx.state.step;
   if (ctx.state.currentTurnPlayer !== playerId) return [];
-  if (
-    step !== 'declareBlockers' &&
-    step !== 'firstStrikeCombatDamage' &&
-    step !== 'combatDamage' &&
-    step !== 'endCombat'
-  )
-    return [];
+  if (!blockersWereDeclared(ctx.state.step)) return [];
   return ctx.state.battlefield.filter(
     (permanent) =>
       permanent.controllerId === playerId &&

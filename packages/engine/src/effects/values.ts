@@ -13,7 +13,13 @@ import type { ScopeField } from '../cards/scope-contracts';
  */
 
 import { evaluateCondition } from '../cards/condition';
-import { halfOf, type Value, type ValueScope } from '../cards/value';
+import {
+  cardsInCountedZone,
+  halfOf,
+  lifeBelowStarting,
+  type Value,
+  type ValueScope,
+} from '../cards/value';
 import {
   assertNumericReference,
   cardTypesInAllGraveyards,
@@ -21,7 +27,8 @@ import {
   devotionTo,
   isCountedAttachment,
 } from '../cards/value';
-import type { Selector } from '../cards/selector';
+import { CREATURE_TYPES } from '../cards/creature-types';
+import type { Selector, SelectorSource } from '../cards/selector';
 import { selectMatches, tappedState } from '../cards/selector';
 import type { EngineCardObject, EnginePermanent, GameContext } from '../state/types';
 import {
@@ -68,7 +75,14 @@ function scopedPermanents(
   selector: Selector,
   who: 'you' | 'opponents' | 'all',
 ): EnginePermanent[] {
-  const source = { cardId: scope.sourceCardId ?? '', controllerId: scope.controllerId };
+  const cardId = scope.sourceCardId ?? '';
+  // "Creatures you control of the chosen type" (Banner of Kinship) asks what the source chose.
+  const chosenOption = ctx.state.battlefield.find((perm) => perm.cardId === cardId)?.chosenOption;
+  const source = {
+    cardId,
+    controllerId: scope.controllerId,
+    ...(chosenOption === undefined ? {} : { chosenOption }),
+  };
   return selectPermanents(ctx, selector, source).filter((perm) => {
     if (who === 'you') return perm.controllerId === scope.controllerId;
     if (who === 'opponents') return perm.controllerId !== scope.controllerId;
@@ -170,7 +184,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         if (value.owner === 'you' && player.id !== scope.controllerId) continue;
         if (value.owner === 'opponents' && player.id === scope.controllerId) continue;
         if (value.owner === 'eventPlayer' && player.id !== scope.eventPlayerId) continue;
-        for (const card of player[value.zone]) {
+        for (const card of cardsInCountedZone(ctx, player, value.zone)) {
           if (selectMatches(cardZoneCandidate(ctx, card, player.id), value.selector, source)) {
             count++;
           }
@@ -228,6 +242,19 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         (best, perm) => Math.max(best, effectivePT(ctx, perm).toughness),
         0,
       );
+    case 'greatestPowerInYourGraveyard':
+      return greatestPowerInGraveyard(
+        ctx,
+        value.selector,
+        { cardId: scope.sourceCardId ?? '', controllerId: scope.controllerId },
+        (power, card) =>
+          evaluateValueIn(ctx, power, {
+            controllerId: scope.controllerId,
+            sourceCardId: card.cardId,
+          }),
+      );
+    case 'lifeBelowStarting':
+      return lifeBelowStarting(ctx, scope.controllerId);
     case 'greatestPowerAmong':
       return scopedPermanents(ctx, scope, value.selector, value.scope).reduce(
         (best, perm) => Math.max(best, effectivePT(ctx, perm).power),
@@ -240,8 +267,14 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           ? group.map((perm) => effectivePT(ctx, perm).power)
           : value.by === 'manaValue'
             ? group.map((perm) => permanentManaValue(ctx, perm))
-            : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
-              group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
+            : value.by === 'creatureType'
+              ? group.flatMap((perm) =>
+                  computeCharacteristics(ctx, perm).subtypes.filter((subtype) =>
+                    CREATURE_TYPES.includes(subtype),
+                  ),
+                )
+              : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
+                group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
       ).size;
     }
     case 'countersAmong': {
@@ -303,6 +336,16 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'xValue':
       // A spell announced with no X is X=0 (CR 601.2b), which is a legal announcement.
       return scope.x ?? 0;
+    case 'minusX':
+      return Math.max(0, value.n - (scope.x ?? 0));
+    case 'creaturesThatConvoked':
+      return scope.sourceCastState?.convoked ?? 0;
+    case 'mostOnePlayerControls': {
+      const counts = new Map<string, number>();
+      for (const perm of scopedPermanents(ctx, scope, value.selector, 'all'))
+        counts.set(perm.controllerId, (counts.get(perm.controllerId) ?? 0) + 1);
+      return Math.max(0, ...counts.values());
+    }
     case 'optionalCostCount': {
       const resolving = scope.resolvingOptionalCostCounts?.[value.mechanic];
       if (resolving !== undefined) return resolving;
@@ -628,18 +671,56 @@ export function offBattlefieldCdaToughness(
   return offBattlefieldCdaStat(ctx, card, ownerId, 'toughness');
 }
 
+/**
+ * The greatest power among the matching cards in the graveyard of `source`'s controller (Carrion
+ * Grub), 0 with none. A "*" power is its characteristic-defining ability, which functions there
+ * too (CR 604.3); `cdaPower` evaluates it, because a layer pass must not ask for characteristics.
+ */
+export function greatestPowerInGraveyard(
+  ctx: GameContext,
+  selector: Selector,
+  source: SelectorSource,
+  cdaPower: (value: Value, card: EngineCardObject) => number,
+): number {
+  let greatest = 0;
+  const owner = ctx.state.players.find((player) => player.id === source.controllerId);
+  for (const card of owner?.graveyard ?? []) {
+    const candidate = cardZoneCandidate(ctx, card, source.controllerId);
+    if (!selectMatches(candidate, selector, source)) continue;
+    const defined =
+      candidate.powerUnknown === true ? offBattlefieldCdaValue(ctx, card, 'power') : undefined;
+    greatest = Math.max(
+      greatest,
+      defined === undefined ? candidate.power : cdaPower(defined, card),
+    );
+  }
+  return greatest;
+}
+
 function offBattlefieldCdaStat(
   ctx: GameContext,
   card: EngineCardObject,
   ownerId: string,
   stat: 'power' | 'toughness',
 ): number | undefined {
+  const value = offBattlefieldCdaValue(ctx, card, stat);
+  return value === undefined
+    ? undefined
+    : evaluateValueIn(ctx, value, { controllerId: ownerId, sourceCardId: card.cardId });
+}
+
+/** The value a card's own characteristic-defining ability gives its power or toughness. */
+function offBattlefieldCdaValue(
+  ctx: GameContext,
+  card: EngineCardObject,
+  stat: 'power' | 'toughness',
+): Value | undefined {
   const def = getDefByOracleId(ctx, card.oracleId, card.name);
   for (const effect of def.staticEffects) {
     const { op } = effect;
     if (effect.affects.kind !== 'self' || effect.condition !== undefined) continue;
     if (!('layer' in op) || op.layer !== 7 || op.sublayer !== 'a') continue;
-    return evaluateValueIn(ctx, op[stat], { controllerId: ownerId, sourceCardId: card.cardId });
+    return op[stat];
   }
   return undefined;
 }

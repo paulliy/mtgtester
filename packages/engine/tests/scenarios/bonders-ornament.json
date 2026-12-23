@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Bonder's Ornament",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bonders-ornament-draws",
+      "title": "Bonder's Ornament: two players have one",
+      "clauses": [2],
+      "instructions": ["P1 and P2 each control Bonder's Ornament. Activate P1's with four Wastes."],
+      "expectedOutcome": "P1 and P2 each draw Island. P3 draws nothing.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bonder's Ornament", "Wastes", "Wastes", "Wastes", "Wastes"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Bonder's Ornament"],
+          "libraryTop": ["Island"]
+        },
+        "P3": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Bonder's Ornament.*draws/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "hand",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bonders-ornament-mana",
+      "title": "Bonder's Ornament: mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear for {G} with Bonder's Ornament."],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bonder's Ornament"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

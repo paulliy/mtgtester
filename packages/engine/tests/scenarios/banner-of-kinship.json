@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Banner of Kinship",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "banner-of-kinship-bears",
+      "title": "Banner of Kinship: choose Bear",
+      "clauses": [1, 2],
+      "instructions": [
+        "With Scenario Bear, Scenario Cub and Scenario Guard, cast Banner of Kinship and choose Bear."
+      ],
+      "expectedOutcome": "It has two fellowship counters. Scenario Bear is 4/4 and Scenario Guard, a Soldier, is still 1/1.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Cub",
+            "Scenario Guard",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Banner of Kinship"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Banner of Kinship/"
+        },
+        {
+          "player": "P1",
+          "choose": "Bear"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Banner of Kinship",
+            "counter": "fellowship",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Guard",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

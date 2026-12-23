@@ -27,6 +27,7 @@ import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
 import {
   completingGroup,
+  permanentManaValue,
   spellMatchesSelector,
   targetCandidates,
   targetIsLegal,
@@ -69,6 +70,7 @@ import type {
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import type { RuleStatic } from '../cards/rule-statics';
 import { bindAnnouncedX, selectMatches } from '../cards/selector';
+import { costsAnnounceX, costsAtX, costsBeforeX, costsMatchX } from '../cards/x-costs';
 import type { EngineActionOption } from '../decisions';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
@@ -560,13 +562,18 @@ export function costReductionFor(
           : source;
       if (!selectMatches(candidate, entry.static.filter, entrySource)) continue;
     }
-    generic += Math.max(
+    const each = Math.max(
       0,
       evaluateValueIn(ctx, entry.static.amount, {
         controllerId: entry.controllerId,
         sourceCardId: entry.sourceCardId,
       }),
     );
+    const times =
+      entry.static.perSameNameInGraveyard === true
+        ? sameNameInGraveyard(ctx, entry.controllerId, def.name, castCardId)
+        : 1;
+    generic += Math.min(each * times, entry.static.maximum ?? Infinity);
     if (entry.static.coloredAmount !== undefined) {
       if (colored === undefined) {
         colored = {
@@ -582,6 +589,17 @@ export function costReductionFor(
     }
   }
   return { generic, ...(colored !== undefined ? { colored } : {}) };
+}
+
+/** Cards named `name` in `playerId`'s graveyard, other than the one being cast from there. */
+function sameNameInGraveyard(
+  ctx: GameContext,
+  playerId: PlayerId,
+  name: string,
+  castCardId: string,
+): number {
+  const graveyard = ctx.state.players.find((player) => player.id === playerId)?.graveyard ?? [];
+  return graveyard.filter((card) => card.cardId !== castCardId && card.name === name).length;
 }
 
 /** The highest "mana value N or greater" a selector asks for, 0 with none. */
@@ -2279,7 +2297,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         continue;
       // Boast (CR 702.146a): "activate only if this creature attacked this turn."
       if (activated.requiresAttackedThisTurn === true && perm.attackedThisTurn !== true) continue;
-      if (!canPayNonManaCosts(ctx, perm, activated.costs)) continue;
+      if (!canPayNonManaCosts(ctx, perm, costsBeforeX(activated.costs))) continue;
       // A cost that taps or sacrifices the source spends the source, so it cannot ALSO be
       // tapped for mana toward the same cost. `payActivationCosts` enforces the same thing by
       // paying the non-mana half first; excluding it here keeps the two in agreement.
@@ -2304,13 +2322,20 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       // every affordable value is its own option (Steel Hellkite).
       const xSymbols = baseManaCost.x ?? 0;
       // "Tap X untapped artifacts you control" (Secluded Starforge) announces X without any {X}.
-      const tapsX = activated.costs.some((c) => c.kind === 'tapXOthers');
-      const announcesX = xSymbols > 0 || tapsX;
+      const announcesX = costsAnnounceX(activated.costs);
+      const payableAt = (x: number): boolean =>
+        canPayNonManaCosts(ctx, perm, costsAtX(activated.costs, x), x);
       const xChoices: number[] = [];
       if (!announcesX) xChoices.push(0);
-      else if (xSymbols === 0) {
-        for (let x = activated.minX ?? 0; canPayNonManaCosts(ctx, perm, activated.costs, x); x++)
-          xChoices.push(x);
+      else if (xSymbols === 0 && costsMatchX(activated.costs)) {
+        // "Sacrifice an artifact with mana value X" (Scrap Welder): X is one of the mana values
+        // around, and the ones between them can't be paid.
+        const values = new Set(
+          ctx.state.battlefield.map((candidate) => permanentManaValue(ctx, candidate)),
+        );
+        xChoices.push(...[...values].sort((a, b) => a - b).filter(payableAt));
+      } else if (xSymbols === 0) {
+        for (let x = activated.minX ?? 0; payableAt(x); x++) xChoices.push(x);
       } else {
         for (let x = activated.minX ?? 0; ; x++) {
           if (!canPay(reducedWithX(x), player.manaEntries, usable, allows, lifeBudget(ctx, player)))
@@ -2326,8 +2351,15 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         const manaCost = reducedWithX(x);
         if (!canPay(manaCost, player.manaEntries, usable, allows, lifeBudget(ctx, player)))
           continue;
-        if (!canPayNonManaCosts(ctx, perm, activated.costs, x)) continue;
-        const jointSources = activationManaSources(ctx, player, perm, activated.costs, manaCost, x);
+        if (!payableAt(x)) continue;
+        const jointSources = activationManaSources(
+          ctx,
+          player,
+          perm,
+          costsAtX(activated.costs, x),
+          manaCost,
+          x,
+        );
         if (jointSources === null) continue;
 
         // Equip (CR 702.6, `attachSelfTo`): re-attaching to the creature this is ALREADY

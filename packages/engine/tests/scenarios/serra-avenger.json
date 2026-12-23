@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "card": "Serra Avenger",
+  "scenarios": [
+    {
+      "id": "serra-avenger-fourth-turn",
+      "title": "Serra Avenger: fourth turn",
+      "clauses": [1, 2],
+      "instructions": ["On P1's fourth turn, cast Serra Avenger with two Plains."],
+      "expectedOutcome": "Serra Avenger is on the battlefield with flying and vigilance.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains"],
+          "hand": ["Serra Avenger"]
+        }
+      },
+      "turn": {
+        "player": "P1",
+        "number": 13
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Serra Avenger/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Serra Avenger",
+            "player": "P1",
+            "has": ["flying", "vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

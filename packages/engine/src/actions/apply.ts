@@ -1,6 +1,7 @@
 import { paymentAidOf } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
+import { costsAtX } from '../cards/x-costs';
 import {
   castSpell,
   chooseCountTargets,
@@ -732,7 +733,7 @@ function* applyPriorityActionBody(
       let reductionLeft =
         announcedMana.generic -
         activationCostReductionFor(ctx, player.id, perm, activated)(announcedMana).generic;
-      const costsToPay = activated.costs.map((c) => {
+      const costsToPay = costsAtX(activated.costs, payload.x ?? 0).map((c) => {
         if (c.kind !== 'mana') return c;
         const announced = withX(c.cost, payload.x ?? 0);
         const reduced = subtractGeneric(announced, reductionLeft);

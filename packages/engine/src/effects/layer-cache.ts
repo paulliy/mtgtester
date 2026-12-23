@@ -417,7 +417,8 @@ export function digestOf(
       perm.attacking !== null
         ? 1 +
             (perm.attackingPlaneswalker !== null ? 2 : 0) +
-            (perm.attackedPlaneswalkerRemoved ? 4 : 0)
+            (perm.attackedPlaneswalkerRemoved ? 4 : 0) +
+            (perm.blockedByOrdered.length > 0 ? 16 : 0)
         : perm.blocking !== null
           ? 8
           : 0,
@@ -549,6 +550,8 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(Object.keys(s.turnHistory?.creatureCardToGraveyard ?? {}).length);
     feed(Object.keys(s.turnHistory?.assassinOrCommanderDamagedPlayer ?? {}).length);
     feed(Object.keys(s.turnHistory?.permanentToHand ?? {}).length);
+    feed(Object.values(s.turnHistory?.damagedPlayers ?? {}).flat().length);
+    feed(Object.keys(s.turnHistory?.combatDamagedByLegendaryCreature ?? {}).length);
     feed(Object.keys(s.turnHistory?.committedCrime ?? {}).length);
     feed(s.combatPhasesThisTurn ?? 0);
     feed(s.excessDamageControllerIds.length);

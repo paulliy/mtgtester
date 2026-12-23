@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Grim Hireling",
+  "supportCards": [
+    {
+      "name": "Scenario Coin",
+      "typeLine": "Artifact — Treasure",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grim-hireling-two-treasures",
+      "title": "Grim Hireling: sacrifice two Treasures",
+      "clauses": [2],
+      "instructions": [
+        "Activate Grim Hireling with a Swamp, sacrificing two Treasures, targeting P2's Scenario Ogre, a 4/4."
+      ],
+      "expectedOutcome": "Scenario Ogre is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Grim Hireling",
+            "Swamp",
+            "Scenario Coin",
+            "Scenario Coin",
+            "Scenario Coin"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Grim Hireling.*X=2/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Coin"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Coin"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grim-hireling-combat",
+      "title": "Grim Hireling: combat damage",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Grim Hireling."],
+      "expectedOutcome": "P2 has 37 life and P1 controls Treasure tokens.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Grim Hireling"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

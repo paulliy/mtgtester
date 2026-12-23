@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2819 | 15.06% |
-| subject | 1318 | 5.99% |
-| effect | 1170 | 4.94% |
-| cost | 144 | 0.53% |
-| target | 142 | 0.56% |
-| trigger event | 125 | 0.47% |
-| condition | 91 | 0.36% |
-| amount | 87 | 0.31% |
+| line | 2840 | 15.11% |
+| subject | 1308 | 5.98% |
+| effect | 1166 | 4.93% |
+| target | 141 | 0.56% |
+| cost | 139 | 0.50% |
+| trigger event | 126 | 0.47% |
+| condition | 90 | 0.36% |
+| amount | 86 | 0.31% |
 | card filter | 16 | 0.04% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2819)
+## line (2840)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1318)
+## subject (1308)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 24 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -53,9 +53,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `it` (Idolized, Agonasaur Rex, Justiciar's Portal)
 - 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 - 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
-- 6 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
+- 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 
-## effect (1170)
+## effect (1166)
 
 - 25 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -73,25 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `reveal the top card of your library` (Ad Nauseam, Rashmi, Eternities Crafter, Dark Tutelage)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 
-## cost (144)
-
-- 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
-- 4 × `{m}, {m}` (Umbral Mantle, Pili-Pala, Icebind Pillar)
-- 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
-- 3 × `enchanted creature has "{m}` (Splinter Twin, Elemental Mastery, Burning Anger)
-- 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
-- 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
-- 2 × `blight n or pay {m}` (Bogslither's Embrace, Wild Unraveling)
-- 1 × `{m}, sacrifice n treasures` (Grim Hireling)
-- 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
-- 1 × `{m}{m}{m}, {m}, sacrifice ~ and a legendary artifact` (Mount Doom)
-- 1 × `n+ | {m}{m}, {m}` (Adagia, Windswept Bastion)
-- 1 × `at the beginning of your upkeep, if you control thirty or more artifacts, you win the game` (Knuckles the Echidna)
-- 1 × `you may have ~ enter as a copy of any creature on the battlefield, except its name is ~, it's legendary in addition to its other types, and it has "{m}{m}{m}` (Sakashima the Impostor)
-- 1 × `exile a creature you control` (Food Chain)
-- 1 × `whenever n or more lands enter under an opponent's control without being played, you may search your library for a plains card, put it onto the battlefield tapped, then shuffle. do this only once each turn` (Deep Gnome Terramancer)
-
-## target (142)
+## target (141)
 
 - 12 × `creatures` (Protection Magic, Cauldron of Souls, Coronation of Chaos)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -109,7 +91,25 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 - 1 × `card that's an instant or sorcery from your graveyard` (Mizzix's Mastery)
 
-## trigger event (125)
+## cost (139)
+
+- 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
+- 4 × `{m}, {m}` (Umbral Mantle, Pili-Pala, Icebind Pillar)
+- 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
+- 3 × `enchanted creature has "{m}` (Splinter Twin, Elemental Mastery, Burning Anger)
+- 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
+- 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
+- 2 × `blight n or pay {m}` (Bogslither's Embrace, Wild Unraveling)
+- 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
+- 1 × `{m}{m}{m}, {m}, sacrifice ~ and a legendary artifact` (Mount Doom)
+- 1 × `n+ | {m}{m}, {m}` (Adagia, Windswept Bastion)
+- 1 × `at the beginning of your upkeep, if you control thirty or more artifacts, you win the game` (Knuckles the Echidna)
+- 1 × `you may have ~ enter as a copy of any creature on the battlefield, except its name is ~, it's legendary in addition to its other types, and it has "{m}{m}{m}` (Sakashima the Impostor)
+- 1 × `exile a creature you control` (Food Chain)
+- 1 × `whenever n or more lands enter under an opponent's control without being played, you may search your library for a plains card, put it onto the battlefield tapped, then shuffle. do this only once each turn` (Deep Gnome Terramancer)
+- 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
+
+## trigger event (126)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}: each player reveals the top card of their library. for each nonland card revealed this way, add {m} and you gain n life. then each player draws a card` (Selvala, Explorer Returned)
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 
-## condition (91)
+## condition (90)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -145,16 +145,16 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 - 1 × `it remains exiled, and you may spend mana as though it were mana of any color to cast it` (Cunning Rhetoric)
 
-## amount (87)
+## amount (86)
 
 - 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Itzquinth, Firstborn of Gishath)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
 - 4 × `that creature's power` (Ziatora, the Incinerator, Azog, Moria's Ruin, Brightmare)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
-- 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Shadow of Mortality)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
 - 3 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Smoldering Egg, Uncover the Moon-Letters)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
+- 2 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
 - 2 × `that creature's toughness` (Canopy Gargantuan, Consuming Vapors)

@@ -147,6 +147,35 @@ function parseDynamicCountValueUntraced(
   if (/^the number of creatures? in your party$/.test(text)) return { kind: 'partySize' };
   const opponents = text.match(/^(?:the )?number of opponents$/);
   if (opponents !== null) return { kind: 'countOpponents' };
+  // "the number of creature cards you own in exile and in your graveyard" (Huskburster Swarm).
+  const ownedAway = text.match(
+    /^the number of (.+? cards?) you own in exile and in your graveyard$/,
+  );
+  if (ownedAway !== null) {
+    const selector = parseCardFilterPhrase(ownedAway[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'countCardsInZone', zone: 'exileAndGraveyard', selector, owner: 'you' };
+  }
+  // "the greatest number of creatures a player controls" (Investigator's Journal).
+  const mostControlled = text.match(/^the greatest number of (.+) a player controls$/);
+  if (mostControlled !== null) {
+    const selector = parseMassSubject(mostControlled[1] as string, card);
+    return selector === null ? null : { kind: 'mostOnePlayerControls', selector };
+  }
+  // "the number of creature types among creatures you control" (Valiant Changeling).
+  const creatureTypes = text.match(/^the number of creature types? among (.+) you control$/);
+  if (creatureTypes !== null) {
+    const selector = parseMassSubject(creatureTypes[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'differentAmong', by: 'creatureType', selector, scope: 'you' };
+  }
+  const graveyardPower = text.match(/^the greatest power among (.+ cards) in your graveyard$/);
+  if (graveyardPower !== null) {
+    const selector = parseCardFilterPhrase(graveyardPower[1] as string, card);
+    return selector === null ? null : { kind: 'greatestPowerInYourGraveyard', selector };
+  }
   const cardsInYourZone = text.match(
     /^the number of (.+ cards?) in your (graveyard|hand|library)$/,
   );

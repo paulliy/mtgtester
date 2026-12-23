@@ -197,6 +197,11 @@ export interface CardDefinition {
    * state-based action before its own trigger could resolve.
    */
   entersWithCounters?: Record<string, number | import('./value').Value>;
+  /**
+   * Counters it enters with that count "the chosen type" (Banner of Kinship), placed once its
+   * as-enters choice is made.
+   */
+  entersWithCountersAfterChoice?: Record<string, import('./value').Value>;
   /** Additional counters applied by static replacement effects as another permanent enters. */
   additionalCountersOnEntry?: {
     affects: import('./selector').Selector;
