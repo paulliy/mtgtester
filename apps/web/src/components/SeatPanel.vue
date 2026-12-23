@@ -94,9 +94,9 @@ const groupedLands = computed(() => groupPermanents(lands.value));
 const flexStyles = computed(() => {
   const n = groupedNonlands.value.length;
   const l = groupedLands.value.length;
-  if (n === 0 && l === 0) return { nonlandsFlex: 1, landsFlex: 1 };
-  if (n === 0) return { nonlandsFlex: 0, landsFlex: 1 };
-  if (l === 0) return { nonlandsFlex: 1, landsFlex: 0 };
+  // An empty side keeps the width of its "Lands (0)" label.
+  if (n === 0) return { nonlandsFlex: '0 0 auto', landsFlex: 1 };
+  if (l === 0) return { nonlandsFlex: 1, landsFlex: '0 0 auto' };
   return { nonlandsFlex: 1.4, landsFlex: 1 };
 });
 
@@ -221,7 +221,11 @@ onBeforeUnmount(() => unregisterAnchor(props.seat.seat));
     </div>
 
     <div class="battlefield-grid">
-      <div class="battlefield-col nonlands-col" :style="{ flex: flexStyles.nonlandsFlex }">
+      <div
+        v-show="permanents.length > 0"
+        class="battlefield-col nonlands-col"
+        :style="{ flex: flexStyles.nonlandsFlex }"
+      >
         <div class="row-header">Board ({{ nonlands.length }})</div>
         <TransitionGroup tag="div" name="chip" class="chips-grid">
           <PermanentChip
@@ -234,7 +238,11 @@ onBeforeUnmount(() => unregisterAnchor(props.seat.seat));
           />
         </TransitionGroup>
       </div>
-      <div class="battlefield-col lands-col" :style="{ flex: flexStyles.landsFlex }">
+      <div
+        v-show="permanents.length > 0"
+        class="battlefield-col lands-col"
+        :style="{ flex: flexStyles.landsFlex }"
+      >
         <div class="row-header">Lands ({{ lands.length }})</div>
         <TransitionGroup tag="div" name="chip" class="chips-grid">
           <PermanentChip
