@@ -12,6 +12,7 @@ import { activationInvariantProduction } from '../cards/mana-production';
  * 613 layer engine — see `effects/continuous.ts`), players in the game, and mana sources.
  */
 
+import type { GameGen } from '../decisions';
 import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { ManaRestriction, PaymentPurpose, WardCost } from '../cards/ability';
 import type {
@@ -772,7 +773,7 @@ export function sacrificeCandidateAllowed(
   source: EnginePermanent,
   candidate: EnginePermanent,
 ): boolean {
-  if (!canBeSacrificed(ctx, candidate)) return false;
+  if (!canBeSacrificedAsCost(ctx, candidate)) return false;
   if (cost.onlyCardId !== undefined && candidate.cardId !== cost.onlyCardId) return false;
   return cost.allowSelf === true || candidate.id !== source.id;
 }
@@ -830,11 +831,52 @@ export function lifeGainProhibited(ctx: GameContext, playerId: PlayerId): boolea
   );
 }
 
-/** Rules prohibition applies to both costs and effects, and disappears with the ability. */
+/**
+ * Rules prohibition applies to both costs and effects, and disappears with the ability. While an
+ * opponent's spell or ability is carrying out its instructions, "can't cause you to sacrifice"
+ * (Sigarda, Host of Herons) also rules it out.
+ */
 export function canBeSacrificed(ctx: GameContext, permanent: EnginePermanent): boolean {
+  return sacrificeAllowed(ctx, permanent, ctx.resolvingControllerId);
+}
+
+/**
+ * May `permanent` be sacrificed to pay one of its controller's own costs? Nobody causes a payment
+ * its player chooses to make, so the answer is the same while an opponent's effect resolves: a
+ * spell cast from that effect, or a mana ability that pays its tax. `payingCosts` runs the payment
+ * itself the same way.
+ */
+export function canBeSacrificedAsCost(ctx: GameContext, permanent: EnginePermanent): boolean {
+  return sacrificeAllowed(ctx, permanent, undefined);
+}
+
+function sacrificeAllowed(
+  ctx: GameContext,
+  permanent: EnginePermanent,
+  cause: PlayerId | undefined,
+): boolean {
+  const forced = cause !== undefined && cause !== permanent.controllerId;
   return !gatherRuleStatics(ctx).some(
-    (entry) => entry.sourceCardId === permanent.cardId && entry.static.kind === 'cantBeSacrificed',
+    (entry) =>
+      (entry.static.kind === 'cantBeSacrificed' && entry.sourceCardId === permanent.cardId) ||
+      (forced &&
+        entry.static.kind === 'opponentsCantCauseSacrifice' &&
+        entry.controllerId === permanent.controllerId),
   );
+}
+
+/**
+ * Run a cost payment made while something resolves (mana for a tax, a spell cast from the effect):
+ * the player chooses to pay it, so the resolving object's controller causes none of it.
+ */
+export function* payingCosts<T>(ctx: GameContext, payment: GameGen<T>): GameGen<T> {
+  const cause = ctx.resolvingControllerId;
+  delete ctx.resolvingControllerId;
+  try {
+    return yield* payment;
+  } finally {
+    if (cause !== undefined) ctx.resolvingControllerId = cause;
+  }
 }
 
 /**
@@ -943,7 +985,7 @@ export function canPayNonManaCosts(
         }
         break;
       case 'sacrificeSelf':
-        if (!canBeSacrificed(ctx, perm)) return false;
+        if (!canBeSacrificedAsCost(ctx, perm)) return false;
         break;
       case 'exileSelf':
         break;

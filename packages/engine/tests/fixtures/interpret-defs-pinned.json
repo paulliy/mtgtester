@@ -18267,7 +18267,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever one or more other creatures die, draw a card",
+        "description": "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn.",
         "effects": [
           {
             "count": {
@@ -18278,6 +18278,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "aggregate": true,
@@ -18288,11 +18289,11 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
+                  "kind": "other"
                 },
                 {
-                  "kind": "other"
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }
@@ -40175,7 +40176,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Draw a card",
+          "description": "{4}, {T}: Draw a card. Activate only if you control a creature with toughness 4 or greater.",
           "effects": [
             {
               "count": {
@@ -40197,12 +40198,12 @@
             "kind": "allOf",
             "of": [
               {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
                 "kind": "toughnessAtLeast",
                 "n": 4
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
               }
             ]
           }
@@ -77039,7 +77040,7 @@
                 "flying"
               ],
               "legendary": true,
-              "name": "karox bladewing",
+              "name": "Karox Bladewing",
               "power": 4,
               "subtypes": [
                 "Dragon"

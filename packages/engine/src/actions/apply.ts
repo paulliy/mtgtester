@@ -49,6 +49,7 @@ import {
   makePermanent,
   moveObject,
   queueActivationTriggers,
+  queueLandPlayed,
   queuePlayerTriggersForEvent,
   queueTriggersForObject,
   unlockRoomDoor,
@@ -272,12 +273,13 @@ function* applyPriorityActionBody(
         player.id,
       );
       debug(ctx, 'legalActions', `${player.id} plays ${mdfc?.landFace?.name ?? obj.name}`);
-      yield* moveObject(ctx, obj, {
+      const from = obj.zone;
+      const played = yield* moveObject(ctx, obj, {
         zone: 'battlefield',
         controllerId: player.id,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
-      queuePlayerTriggersForEvent(ctx, 'playsLand', player.id);
+      queueLandPlayed(ctx, player.id, played, from);
       return;
     }
 

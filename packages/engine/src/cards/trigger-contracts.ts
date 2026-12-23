@@ -4,6 +4,15 @@ import { validateExpression } from './expression-validation';
 import { assertNever } from '../utils/assert-never';
 
 /** The `becomesTargeted` targeting-source restrictions. */
+/** Where a permanent can go as it leaves the battlefield. */
+const LEAVES_TO_ZONES: ReadonlySet<string> = new Set([
+  'graveyard',
+  'exile',
+  'hand',
+  'library',
+  'command',
+]);
+
 const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
   'anySpell',
   'yoursFirstTimeEachTurn',
@@ -72,6 +81,8 @@ export function triggerEventFamily(
     case 'playerDealtDamage':
     case 'commitsCrime':
     case 'playsLand':
+    case 'expends':
+    case 'rollsDice':
     case 'fullyUnlocksRoom':
       return 'player';
     case 'attackDeclared':
@@ -123,6 +134,8 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'playerDealtDamage':
     case 'commitsCrime':
     case 'playsLand':
+    case 'expends':
+    case 'rollsDice':
     case 'fullyUnlocksRoom':
     case 'attackDeclared':
     case 'upkeep':
@@ -177,7 +190,12 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
   const allowed = [
     'when',
     'condition',
-    ...(head['when'] === 'attacks' ? ['eventCondition'] : []),
+    // "During your turn" (Kishla Skimmer) is part of a graveyard event, as an attack's are.
+    ...(head['when'] === 'attacks' ||
+    head['when'] === 'leavesGraveyard' ||
+    head['when'] === 'putIntoGraveyardFromAnywhere'
+      ? ['eventCondition']
+      : []),
     ...(family === 'object'
       ? [
           'subject',
@@ -220,6 +238,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
                   ? ['firstTimeEachTurn']
                   : []),
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
+                ...(head['when'] === 'playsLand' ? ['filter', 'playedFrom'] : []),
+                ...(head['when'] === 'expends' ? ['threshold'] : []),
                 ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
               ]),
   ];
@@ -342,7 +362,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         head['when'] !== 'leavesBattlefield' ||
         !Array.isArray(zones) ||
         zones.length === 0 ||
-        zones.some((zone) => zone !== 'graveyard' && zone !== 'exile')
+        zones.some((zone) => !LEAVES_TO_ZONES.has(String(zone)))
       )
         issues.push({
           path: `${path}.leavesTo`,
@@ -527,6 +547,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             head['when'] === 'scries' ||
             head['when'] === 'proliferates' ||
             head['when'] === 'surveils' ||
+            head['when'] === 'expends' ||
+            head['when'] === 'rollsDice' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
           : head['when'] === 'commitsCrime' || head['when'] === 'activatesAbility'

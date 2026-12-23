@@ -915,7 +915,7 @@ export function parseCreateTokenSentence(
   // rather than mutate `parsedSpec` in place; mutating it would corrupt the shared catalog const
   // for every other card that references the same token afterward in this process.
   const spec = customName
-    ? { ...parsedSpec, name: customName.trim(), legendary: true }
+    ? { ...parsedSpec, name: asPrinted(customName.trim(), card), legendary: true }
     : parsedSpec;
 
   const bareKeywords = m[7];
@@ -4043,7 +4043,7 @@ function parseEffectSentenceUntraced(
   // narrowed by the subtype.
   {
     const m = s.match(
-      /^target ((?:\d+\/\d+ creature|[a-z]+(?: or [a-z]+)?)(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
+      /^target ((?:\d+\/\d+ creature|(?:legendary|attacking|blocking) creature|[a-z]+ creature|[a-z]+(?:, [a-z]+)*,? or [a-z]+|[a-z]+)(?: you control| you don't control| an opponent controls)?) gets ([+-]\d+)\/([+-]\d+)(?: and gains ([a-z ,]+))? until end of turn$/,
     );
     const clause = m === null ? null : parseTargetClause(m[1] as string);
     const filter = clause?.filter;
@@ -5296,7 +5296,7 @@ function parseEffectSentenceUntraced(
       // rulings); the engine gives it no meaning, so it stays unread.
       if (m[2] === 'hone' || m[5] === 'hone') return null;
       const count = counterCount(m[1] as string, opts, card);
-      const selector = parseSubject(m[3] as string, card);
+      const selector = parseSubject(m[3] as string, card) ?? parseMassSubject(m[3] as string, card);
       if (count === null || selector === null) return null;
       const first: Effect = { op: 'putCountersEach', selector, counter: m[2] as string, count };
       if (m[4] === undefined) return [first];
@@ -6629,6 +6629,20 @@ export function parseEffectSentence(
       ];
     }
   }
+  // "Remove target attacking creature you control from combat and untap it" (Reconnaissance): "it"
+  // is that creature, so the whole sentence is read before anything splits it at "and".
+  {
+    const removal = lower.match(/^remove target (.+?) from combat( and untap it)?\.?$/);
+    const clause = removal === null ? null : parseTargetClause(removal[1] as string);
+    if (removal !== null && clause?.kind === 'creature')
+      return [
+        {
+          op: 'removeTargetFromCombat',
+          target: args[1]('creature', clause.filter, clause.controller),
+          ...(removal[2] === undefined ? {} : { untap: true as const }),
+        },
+      ];
+  }
   // "Copy target activated or triggered ability you control. You may choose new targets for the
   // copy." (Strionic Resonator, Kirol): one copy, whose targets may change (CR 707.10c).
   {
@@ -6806,8 +6820,14 @@ export function parseEffectSentence(
     const rewritten = `${fronted[2] as string} for each ${fronted[1] as string}`;
     return parseEffectSentence(rewritten, args[1], args[2], args[3]);
   }
+  // "Target player draws three cards, then discards three cards" (Cephalid Coliseum) has one
+  // target. Splitting it at ", then" first would allocate a slot for a half that can't stand alone.
+  const oneTarget = /^target (?:player|opponent) .+, then /.test(lower)
+    ? parsePlayerVerbSentence(lower, args[1], args[2], args[3] ?? {})
+    : null;
   const plainLower = lower.replace(/\.$/, '');
   const result =
+    oneTarget ??
     parseEffectSentenceUntraced(...args) ??
     parsePlayerVerbSentence(lower, args[1], args[2], args[3] ?? {}) ??
     parseDamageSentence(lower, args[1], args[2], args[3] ?? {}) ??
@@ -6846,7 +6866,12 @@ function parseBatch4Forms(
   s: string,
   alloc: SlotAllocator,
   card: OracleCard,
-  opts: { selfSubject?: boolean; departedSelf?: boolean; sourceInGraveyard?: boolean },
+  opts: {
+    selfSubject?: boolean;
+    departedSelf?: boolean;
+    sourceInGraveyard?: boolean;
+    allocCount?: CountSlotAllocator;
+  },
 ): Effect[] | null {
   // "Each player sacrifices a creature of their choice" (Fleshbag Marauder): APNAP choices, then
   // every chosen creature is sacrificed at once (CR 101.4).
@@ -6957,6 +6982,42 @@ function parseBatch4Forms(
     const m = s.match(/^(creatures(?: .+)?) can't block this turn$/);
     const selector = m === null ? null : parseSubject(m[1] as string, card);
     if (selector !== null) return [{ op: 'cantBlockThisTurnRule', selector }];
+  }
+  // "Target creature can't attack or block this turn" (Endbringer).
+  {
+    const m = s.match(/^target (.+?) can't attack or block this turn$/);
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    if (clause?.kind === 'creature')
+      return [
+        {
+          op: 'cantAttackOrBlockThisTurn',
+          target: alloc('creature', clause.filter, clause.controller),
+        },
+      ];
+  }
+  // "Remove all counters from target permanent" (Vampire Hexmage).
+  {
+    const m = s.match(/^remove all counters from target (.+)$/);
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent'))
+      return [
+        { op: 'removeAllCounters', target: alloc(clause.kind, clause.filter, clause.controller) },
+      ];
+  }
+  // "Exchange life totals with target opponent" (Magus of the Mirror).
+  {
+    const m = s.match(/^exchange life totals with target (opponent|player)$/);
+    if (m !== null)
+      return [
+        {
+          op: 'exchangeLifeTotals',
+          target: alloc('player', undefined, m[1] === 'opponent' ? 'opponent' : undefined),
+        },
+      ];
+    if (s === 'two target players exchange life totals' && opts.allocCount !== undefined) {
+      const targetSlot = opts.allocCount('player', { min: 2, max: 2 });
+      return targetSlot < 0 ? null : [{ op: 'exchangeChosenLifeTotals', targetSlot }];
+    }
   }
   // "You may tap or untap target artifact, creature, or land." (Twiddle, Twitch): the choice is
   // made on resolution; "you may" adds leaving it as it is.
@@ -7399,6 +7460,13 @@ const TYPE_WORDS: Record<string, string> = {
   artifact: 'Artifact',
   enchantment: 'Enchantment',
 };
+
+/** A name read off a lowercased line, in the card's own capitals ("Marit Lage"). */
+function asPrinted(name: string, card: OracleCard): string {
+  const text = card.oracleText;
+  const at = text.toLowerCase().indexOf(name.toLowerCase());
+  return at < 0 ? name : text.slice(at, at + name.length);
+}
 
 function titleCaseWord(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);

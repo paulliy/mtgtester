@@ -4,15 +4,23 @@
  */
 
 import type { OracleCard } from '@mtg/shared';
+import type { Condition } from '../condition';
 import { SELF_SUBJECT, type TriggerHead, type TriggerSubject } from '../ability';
-import { allOf, anyOf, ofType, type Selector } from '../selector';
+import { allOf, anyOf, ofSupertype, ofType, type Selector } from '../selector';
 import { parseTriggerSubject } from './subject';
 import { parseAmount } from './words';
 
 export interface EventHead {
   heads: TriggerHead[];
   body: string;
+  /** A condition on the triggering event, checked when the event happens. */
+  eventCondition?: Condition | undefined;
 }
+
+/** The whole head grammar, for a line whose head is made of other heads. */
+type ParseHead = (
+  line: string,
+) => (EventHead & { implicitCondition?: Condition | undefined }) | null;
 
 const SELF_PHRASE = /^(?:~|this (?:creature|land|artifact|permanent))$/;
 
@@ -26,8 +34,17 @@ const PERMANENT_TYPES: Record<string, string> = {
 
 const permanent = (selector: Selector): TriggerSubject => ({ kind: 'permanent', selector });
 
-export function parseEventHead(line: string, card: OracleCard): EventHead | null {
+export function parseEventHead(
+  line: string,
+  card: OracleCard,
+  parseHead: ParseHead,
+): EventHead | null {
   return (
+    parsePlayerEvent(line) ??
+    parsePlayed(line, parseHead) ??
+    parseCompound(line, parseHead) ??
+    parseLeavesAlive(line, parseHead) ??
+    parseCardsIntoGraveyard(line, parseHead) ??
     parseDamageHead(line, card) ??
     parseTappedForMana(line, card) ??
     parseGraveyardOf(line, card) ??
@@ -46,7 +63,11 @@ function parseActivates(line: string): EventHead | null {
     /^whenever (you|an opponent) activates? an ability of an? ([a-z, ]+?)(?: that isn't a mana ability| on the battlefield, if it isn't a mana ability), (.*)$/,
   );
   if (m === null) return null;
-  const types = (m[2] as string).split(/, or |, | or /).map((type) => PERMANENT_TYPES[type]);
+  // "… of a permanent" (Wizened Mentor): any of them.
+  const any = m[2] === 'permanent';
+  const types = any
+    ? []
+    : (m[2] as string).split(/, or |, | or /).map((type) => PERMANENT_TYPES[type]);
   if (types.some((type) => type === undefined)) return null;
   const filters = types.map((type) => ofType(type as string));
   return {
@@ -54,7 +75,11 @@ function parseActivates(line: string): EventHead | null {
       {
         when: 'activatesAbility',
         player: m[1] === 'you' ? 'you' : 'opponent',
-        sourceFilter: filters.length === 1 ? (filters[0] as Selector) : anyOf(...filters),
+        sourceFilter: any
+          ? allOf()
+          : filters.length === 1
+            ? (filters[0] as Selector)
+            : anyOf(...filters),
       },
     ],
     body: m[3] as string,
@@ -154,5 +179,141 @@ function parseGraveyardOf(line: string, card: OracleCard): EventHead | null {
       },
     ],
     body: m[3] as string,
+  };
+}
+
+const ONCE_EACH_TURN = /this ability triggers only once each turn\.?$/;
+
+function parsePlayerEvent(line: string): EventHead | null {
+  // "Whenever you expend 4" (CR 700.14).
+  const expend = line.match(/^whenever you expend (\d+), (.*)$/);
+  if (expend !== null)
+    return {
+      heads: [{ when: 'expends', player: 'you', threshold: Number(expend[1]) }],
+      body: expend[2] as string,
+    };
+  const dice = line.match(/^whenever you roll one or more dice, (.*)$/);
+  if (dice !== null)
+    return { heads: [{ when: 'rollsDice', player: 'you' }], body: dice[1] as string };
+  // "Whenever an opponent is dealt noncombat damage" (Chandra's Spitfire): any source's. The event
+  // player of this head is the source's controller, so a body about "that player" is not read.
+  const burned = line.match(
+    /^whenever (you are|you're|an opponent is|a player is) dealt noncombat damage, (.*)$/,
+  );
+  if (burned !== null && !/\bthat player\b|\bthey\b/.test(burned[2] as string)) {
+    const who = burned[1] as string;
+    return {
+      heads: [
+        {
+          when: 'playerDealtDamage',
+          player: who.startsWith('you') ? 'you' : who.startsWith('an') ? 'opponent' : 'each',
+          noncombat: true,
+        },
+      ],
+      body: burned[2] as string,
+    };
+  }
+  // "Whenever you discard one or more cards, … This ability triggers only once each turn." (Dying
+  // to Serve): with that limit, one trigger per batch and one per card are the same.
+  const discard = line.match(/^whenever you discard one or more cards, (.*)$/);
+  if (discard !== null && ONCE_EACH_TURN.test(discard[1] as string))
+    return { heads: [{ when: 'discardsCard', player: 'you' }], body: discard[1] as string };
+  return null;
+}
+
+/**
+ * "Whenever you play a legendary land or cast a legendary spell" (Shanid), "… play a land from
+ * exile or cast a spell from exile" (Pia Nalaar), "… play a card from exile"; "when you play
+ * another land" (City of Traitors).
+ */
+function parsePlayed(line: string, parseHead: ParseHead): EventHead | null {
+  const another = line.match(/^when(?:ever)? you play another land, (.*)$/);
+  if (another !== null)
+    return {
+      heads: [{ when: 'playsLand', player: 'you', filter: { kind: 'other' } }],
+      body: another[1] as string,
+    };
+  const card = line.match(/^whenever you play a card from exile, (.*)$/);
+  const m =
+    card === null
+      ? line.match(
+          /^whenever you play a (legendary )?land( from exile)? or (cast an? (?:[a-z]+ )?spell(?: from exile)?), (.*)$/,
+        )
+      : ['', undefined, ' from exile', 'cast a spell from exile', card[1] as string];
+  if (m === null || (m[1] === undefined && m[2] === undefined)) return null;
+  const cast = parseHead(`whenever you ${m[3] as string}, ${m[4] as string}`);
+  if (cast === null || !isPlain(cast)) return null;
+  return {
+    heads: [
+      {
+        when: 'playsLand',
+        player: 'you',
+        ...(m[1] === undefined ? {} : { filter: ofSupertype('Legendary') }),
+        ...(m[2] === undefined ? {} : { playedFrom: 'exile' as const }),
+      },
+      ...cast.heads,
+    ],
+    body: m[4] as string,
+  };
+}
+
+const isPlain = (head: NonNullable<ReturnType<ParseHead>>): boolean =>
+  head.implicitCondition === undefined && head.eventCondition === undefined;
+
+/** Two events that share one effect (CR 603.2): each is read on its own. */
+function parseCompound(line: string, parseHead: ParseHead): EventHead | null {
+  const both = (first: string, second: string, body: string): EventHead | null => {
+    const heads = [first, second].map((head) => parseHead(`${head}, ${body}`));
+    if (heads.some((head) => head === null || !isPlain(head) || head.body !== body)) return null;
+    return { heads: heads.flatMap((head) => head!.heads), body };
+  };
+  // "When you cast this spell and whenever this creature attacks" (Cityscape Leveler).
+  const two = line.match(/^(when(?:ever)? [^,]+?) and (when(?:ever)? [^,]+), (.*)$/);
+  if (two !== null) return both(two[1] as string, two[2] as string, two[3] as string);
+  // "Whenever this creature or a commander you control attacks alone" (Ironsoul Enforcer).
+  const alone = line.match(/^whenever (~|this creature) or (an? [^,]+?) (attacks alone), (.*)$/);
+  if (alone !== null)
+    return both(
+      `whenever ${alone[1] as string} ${alone[3] as string}`,
+      `whenever ${alone[2] as string} ${alone[3] as string}`,
+      alone[4] as string,
+    );
+  // "Whenever Raph & Mikey attack": a card whose name is plural.
+  const plural = line.match(/^whenever ~ attack, (.*)$/);
+  return plural === null ? null : parseHead(`whenever ~ attacks, ${plural[1] as string}`);
+}
+
+/** "Whenever a creature you control leaves the battlefield without dying" (Three Tree Scribe). */
+function parseLeavesAlive(line: string, parseHead: ParseHead): EventHead | null {
+  const m = line.match(/^whenever (.+?) leaves the battlefield without dying, (.*)$/);
+  if (m === null) return null;
+  const leaves = parseHead(`whenever ${m[1] as string} leaves the battlefield, ${m[2] as string}`);
+  if (leaves === null || !isPlain(leaves)) return null;
+  const heads: TriggerHead[] = [];
+  for (const head of leaves.heads) {
+    if (head.when !== 'leavesBattlefield') return null;
+    heads.push({ ...head, leavesTo: ['exile', 'hand', 'library', 'command'] });
+  }
+  return { heads, body: leaves.body };
+}
+
+/**
+ * "Whenever one or more creature cards are put into your graveyard from anywhere during your turn,
+ * … This ability triggers only once each turn." (Crawling Infestation): with that limit, one
+ * trigger per batch and one per card are the same.
+ */
+function parseCardsIntoGraveyard(line: string, parseHead: ParseHead): EventHead | null {
+  const m = line.match(
+    /^whenever one or more ((?:[a-z]+ )?card)s are put into your graveyard from anywhere( during your turn)?, (.*)$/,
+  );
+  if (m === null || !ONCE_EACH_TURN.test(m[3] as string)) return null;
+  const single = parseHead(
+    `whenever a ${m[1] as string} is put into your graveyard from anywhere, ${m[3] as string}`,
+  );
+  if (single === null || !isPlain(single)) return null;
+  return {
+    heads: single.heads,
+    body: single.body,
+    ...(m[2] === undefined ? {} : { eventCondition: { kind: 'yourTurn' } }),
   };
 }

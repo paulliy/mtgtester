@@ -49,7 +49,7 @@ export interface SelectorCandidate {
   colors: readonly Color[];
   /** Current power. Only `powerAtLeast` reads it — see the module comment. */
   power: number;
-  /** Tapped status; only the event-only `tapped` selector reads it. Absent off the battlefield. */
+  /** Tapped status; only the `tapped` selector reads it. Absent off the battlefield. */
   tapped?: boolean;
   /**
    * A card outside the battlefield whose power is not a printed number ("*", a characteristic-
@@ -250,7 +250,8 @@ export type Selector =
    * permanent become or stop being a token, so no layer's output can change this answer.
    */
   | { kind: 'isToken' }
-  /** EVENT-ONLY (see the module comment): "each tapped creature" (Rowan Kenrith). */
+  /** "Each tapped creature" (Rowan Kenrith), "other tapped creatures you control" (Adept
+   * Watershaper): game state rather than a layer's output, so a static may read it. */
   | { kind: 'tapped' }
   /** "a creature you control that entered this turn" (Neriv, Heart of the Storm). */
   | { kind: 'enteredThisTurn' }
@@ -268,6 +269,10 @@ export type Selector =
   /** "attached to permanents you control" (Umbra Mystic): its host's controller is the source's. */
   | { kind: 'attachedToPermanentYouControl' }
   | { kind: 'isEquipped' }
+  /** Modified (CR 700.9): any counter, equipped, or enchanted by an Aura its controller controls. */
+  | { kind: 'isModified' }
+  /** "with power equal to its toughness" (Symmetry Matrix). */
+  | { kind: 'powerEqualsToughness' }
   | { kind: 'inCombat' }
   | { kind: 'combatRole'; role: 'attacking' | 'blocking' }
   /** A resolving attack trigger's "that player": compare against the event's defender. */
@@ -444,6 +449,8 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerAtMost':
     case 'powerAtMostSource':
     case 'manaValueAtMostSourcePower':
+    case 'isModified':
+    case 'powerEqualsToughness':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
     case 'powerPlusToughnessAtMost':
@@ -456,7 +463,6 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'dealtDamageThisTurn':
     case 'attackedThisTurn':
     case 'controlledSinceTurnStart':
-    case 'tapped':
       return true;
     case 'allOf':
     case 'anyOf':
@@ -466,7 +472,9 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'combatRole':
     case 'attackingOpponent':
     case 'attackingChosenPlayer':
-      // Attack/block assignment is game state, not output from a continuous-effect layer.
+    case 'tapped':
+      // Being tapped is game state too; a layer pass that reads it keeps it in its cache key
+      // (`tappedState`). Attack/block assignment is game state, not output from a continuous-effect layer.
       // Static effects such as attacking-creature anthems may therefore use this selector.
       return false;
     case 'self':
@@ -565,6 +573,15 @@ export function selectMatches(
     case 'powerAtMost':
       // A "*" power outside the battlefield is unknown, not 0 (CR 604.3): refuse it.
       return candidate.powerUnknown !== true && candidate.power <= selector.n;
+    case 'isModified':
+      return (
+        candidate.hasAnyCounter === true ||
+        candidate.isEquipped === true ||
+        (candidate.controllerId !== undefined &&
+          candidate.auraControllerIds?.includes(candidate.controllerId) === true)
+      );
+    case 'powerEqualsToughness':
+      return candidate.power !== undefined && candidate.power === candidate.toughness;
     case 'manaValueAtMostSourcePower':
       return (
         source.sourcePower !== undefined &&

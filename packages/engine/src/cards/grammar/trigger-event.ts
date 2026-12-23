@@ -27,6 +27,7 @@ import {
   SELF,
   YOURS,
   allOf,
+  hasCounter,
   anyOf,
   not,
   ofType,
@@ -51,7 +52,7 @@ export const STEP_TRIGGER_HEAD_RE =
  * selector.
  */
 export const AGGREGATE_TRIGGER_HEAD_RE =
-  /^whenever (?:(~) and\/or )?one or more (.+?) (attack|enter|deals? combat damage to a player), (.*)$/;
+  /^whenever (?:(~) and\/or )?one or more (.+?) (attack|enter|die|deals? combat damage to a player), (.*)$/;
 
 /**
  * "Whenever you cast a Dragon spell" (CR 603.2) / "Whenever you cast OR COPY an instant or
@@ -224,7 +225,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // aggregate event per batch of cards leaving (CR 603.2c); a card is in its owner's graveyard,
   // so "your" is the card's owner.
   const leaveGraveyard = firstLine.match(
-    /^whenever (one or more|an?) (artifact|creature|land|enchantment) cards? leaves? your graveyard, (.*)$/,
+    /^whenever (one or more|an?) (?:(artifact|creature|land|enchantment) )?cards? leaves? your graveyard( during your turn)?, (.*)$/,
   );
   // "Whenever one or more +1/+1 counters are put on this creature" (Pensive Professor): one
   // event per placement, entering with counters included (CR 122.6).
@@ -363,15 +364,20 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
         body = body.replace(/\bthat spell's controller\b/g, 'that player');
     }
   } else if (leaveGraveyard !== null) {
-    const type = CARD_TYPE_SINGULARS[leaveGraveyard[2] as string] as string;
+    const type = CARD_TYPE_SINGULARS[leaveGraveyard[2] ?? ''];
+    // "During your turn" (Kishla Skimmer) is part of the event.
+    if (leaveGraveyard[3] !== undefined) eventCondition = { kind: 'yourTurn' };
     heads = [
       {
         when: 'leavesGraveyard',
-        subject: { kind: 'permanent', selector: allOf(ofType(type), YOURS) },
+        subject: {
+          kind: 'permanent',
+          selector: type === undefined ? YOURS : allOf(ofType(type), YOURS),
+        },
         ...(leaveGraveyard[1] === 'one or more' ? { aggregate: true } : {}),
       },
     ];
-    body = leaveGraveyard[3] as string;
+    body = leaveGraveyard[4] as string;
   } else if (graveyardCrossing !== null) {
     heads = [
       {
@@ -542,8 +548,13 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   } else if (aggregate !== null) {
     // The subject is plural here ("Dragons you control"), so it reads through `parseSubject`
     // rather than `parseTriggerSubject`.
-    const plural = parseSubject(aggregate[2] as string, card);
-    if (plural === null) return null;
+    // "… with +1/+1 counters on them" (Haliya, Ascendant Cadet).
+    const counters = (aggregate[2] as string).match(
+      /^(.+) with ([+-]\d+\/[+-]\d+) counters on them$/,
+    );
+    const noun = parseSubject((counters?.[1] ?? aggregate[2]) as string, card);
+    if (noun === null) return null;
+    const plural = counters === null ? noun : allOf(noun, hasCounter(counters[2] as string));
     // "Whenever Satoru and/or one or more other nontoken creatures you control enter" — the
     // source itself joins the same aggregate event.
     const selector = aggregate[1] === undefined ? plural : anyOf(SELF, plural);
@@ -554,7 +565,9 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
             ? 'attacks'
             : aggregate[3] === 'enter'
               ? 'enters'
-              : 'dealsCombatDamageToPlayer',
+              : aggregate[3] === 'die'
+                ? 'dies'
+                : 'dealsCombatDamageToPlayer',
         subject: { kind: 'permanent', selector },
         // "… deal combat damage to a player" fires once for EACH player dealt damage, "that
         // damage" being the damage to that player — the same grouping as Pia Nalaar's override.
@@ -1057,8 +1070,8 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
                 ];
     return { heads, body: compound[3] as string, ...none };
   }
-  const event = parseEventHead(firstLine, card);
-  return event === null ? null : { ...event, ...none };
+  const event = parseEventHead(firstLine, card, (line) => parseTriggerHead(line, card));
+  return event === null ? null : { ...none, ...event };
 }
 
 /** `parseTriggerHeadUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */

@@ -3879,7 +3879,7 @@ function queueCardZoneTriggers(
     );
     if (!hasWatcher) return;
     for (const source of sources) {
-      for (const ability of triggersOf(ctx, source)) {
+      for (const [abilityIndex, ability] of triggersOf(ctx, source).entries()) {
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when || !('subject' in spec)) continue;
         if (fromBattlefield && spec.fromAnyOrigin !== true) continue;
@@ -3927,22 +3927,33 @@ function queueCardZoneTriggers(
         for (const firing of firings) {
           const first = firing[0] as EngineCardObject;
           if (
-            spec.condition !== undefined &&
-            !evaluateCondition(ctx, spec.condition, {
-              ...from,
-              triggerObjectCardId: first.cardId,
-            })
+            [spec.eventCondition, spec.condition].some(
+              (condition) =>
+                condition !== undefined &&
+                !evaluateCondition(ctx, condition, {
+                  ...from,
+                  triggerObjectCardId: first.cardId,
+                }),
+            )
           ) {
             continue;
+          }
+          // "This ability triggers only once each turn" (Crawling Infestation): additional
+          // copies are capped too (CR 603.2d), as in `queueObjectEventTriggers`.
+          const once = spec.oncePerTurn === true;
+          if (once) {
+            if (source.triggeredOnceThisTurn?.includes(abilityIndex) === true) break;
+            source.triggeredOnceThisTurn = [...(source.triggeredOnceThisTurn ?? []), abilityIndex];
           }
           // "Put into a graveyard from anywhere" seen on a permanent that died: a creature dying.
           const died = fromBattlefield
             ? firing.map((card) => ({ candidate: departureFacts.get(card.cardId)!.candidate }))
             : [];
-          const copies =
-            1 +
-            additionalTypedTriggerCopies(ctx, source) +
-            (died.length === 0 ? 0 : additionalEventTriggerCopies(ctx, source, 'dies', died));
+          const copies = once
+            ? 1
+            : 1 +
+              additionalTypedTriggerCopies(ctx, source) +
+              (died.length === 0 ? 0 : additionalEventTriggerCopies(ctx, source, 'dies', died));
           for (let copy = 0; copy < copies; copy++) {
             ctx.state.pendingTriggers.push({
               controllerId: source.controllerId,
@@ -4116,8 +4127,7 @@ function queueObjectEventTriggers(
         }
         if (!matchesEntryRestrictions(spec, s.permanent, source.controllerId)) return false;
         if ('leavesTo' in spec && spec.leavesTo !== undefined) {
-          if (s.toZone !== 'graveyard' && s.toZone !== 'exile') return false;
-          if (!spec.leavesTo.includes(s.toZone)) return false;
+          if (!spec.leavesTo.some((zone) => zone === s.toZone)) return false;
         }
         if (
           'counter' in spec &&
@@ -5783,6 +5793,47 @@ export function noteCrime(
   queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
 }
 
+/** "Whenever you play a land" (CR 305.4): `played` is what entered, from the zone `from`. */
+export function queueLandPlayed(
+  ctx: GameContext,
+  playerId: PlayerId,
+  played: EngineObject | null,
+  from: Zone,
+): void {
+  const permanent = ctx.state.battlefield.find((candidate) => candidate.id === played?.id);
+  queuePlayerTriggersForEvent(
+    ctx,
+    'playsLand',
+    playerId,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    permanent === undefined ? {} : { land: { permanent, from } },
+  );
+}
+
+/** Mana `playerId` spent to cast one spell, which may reach an expend threshold (CR 700.14). */
+export function noteManaSpent(ctx: GameContext, playerId: PlayerId, spent: number): void {
+  if (spent <= 0) return;
+  const player = playerById(ctx, playerId);
+  const before = player.manaSpentThisTurn ?? 0;
+  const after = before + spent;
+  player.manaSpentThisTurn = after;
+  queuePlayerTriggersForEvent(
+    ctx,
+    'expends',
+    playerId,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    { expended: { before, after } },
+  );
+}
+
 export function queuePlayerTriggersForEvent(
   ctx: GameContext,
   when:
@@ -5797,6 +5848,8 @@ export function queuePlayerTriggersForEvent(
     | 'playerDealtDamage'
     | 'commitsCrime'
     | 'playsLand'
+    | 'expends'
+    | 'rollsDice'
     | 'fullyUnlocksRoom',
   playerId: PlayerId,
   amount?: number,
@@ -5808,6 +5861,12 @@ export function queuePlayerTriggersForEvent(
   combatDamage?: boolean,
   /** `playerDealtDamage`: the permanent that dealt it, when it is one. */
   damagedBy?: EnginePermanent,
+  facts: {
+    /** `playsLand`: the land as it entered, and the zone it was played from. */
+    land?: { permanent: EnginePermanent; from: Zone };
+    /** `expends`: the player's total mana spent this turn before and after this payment. */
+    expended?: { before: number; after: number };
+  } = {},
 ): void {
   assertTriggerEventFamily(when, 'player');
   /** The event as `ability` sees it from a source `controllerId` controls, or null: no trigger. */
@@ -5855,6 +5914,26 @@ export function queuePlayerTriggersForEvent(
       spec.when === 'playerDealtDamage' && sourceControllerId !== undefined
         ? sourceControllerId
         : playerId;
+    if (
+      spec.when === 'expends' &&
+      (facts.expended === undefined ||
+        facts.expended.before >= spec.threshold ||
+        facts.expended.after < spec.threshold)
+    )
+      return null;
+    if (spec.when === 'playsLand') {
+      if (spec.playedFrom !== undefined && facts.land?.from !== spec.playedFrom) return null;
+      if (
+        spec.filter !== undefined &&
+        (facts.land === undefined ||
+          !selectMatches(captureObjectFacts(ctx, facts.land.permanent).candidate, spec.filter, {
+            cardId: watcher.cardId,
+            objectId: watcher.id,
+            controllerId: watcher.controllerId,
+          }))
+      )
+        return null;
+    }
     const source: SelectorSource = {
       cardId: watcher.cardId,
       objectId: watcher.id,

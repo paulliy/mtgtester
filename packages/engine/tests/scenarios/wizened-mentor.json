@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Wizened Mentor",
+  "supportCards": [
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{2}{R}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: This creature deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wizened-mentor-opponent-ability",
+      "title": "Wizened Mentor: an opponent uses an ability",
+      "clauses": [1],
+      "instructions": ["On P2's turn, P2 uses Scenario Pinger on P3."],
+      "expectedOutcome": "P1 creates one Zombie.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Wizened Mentor"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Pinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/Scenario Pinger/",
+          "targets": ["P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie"]
+          }
+        }
+      ]
+    }
+  ]
+}

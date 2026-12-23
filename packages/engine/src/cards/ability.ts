@@ -1108,6 +1108,12 @@ export type Effect =
    */
   | { op: 'loseHalfLifeTarget'; target: EffectRef }
   /**
+   * "Two target players exchange life totals" (Soul Conduit), "Exchange life totals with target
+   * opponent" (Magus of the Mirror), CR 701.12c.
+   */
+  | { op: 'exchangeLifeTotals'; target: EffectRef }
+  | { op: 'exchangeChosenLifeTotals'; targetSlot: number }
+  /**
    * "Double target player's life total" (Beacon of Immortality): the player gains or loses the
    * life that makes the new total twice the current one (CR 701.10d).
    */
@@ -1562,6 +1568,8 @@ export type Effect =
       count: Value | number;
     }
   | { op: 'removeCounters'; target: EffectRef; counter: string; count: Value | number }
+  /** "Remove all counters from target permanent" (Vampire Hexmage): every kind of counter. */
+  | { op: 'removeAllCounters'; target: EffectRef }
   | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
   | { op: 'crewVehicle'; minPower: number }
   /**
@@ -2652,6 +2660,13 @@ export type Effect =
    * also covers creatures arriving later (CR 611.2c), unlike a locked set.
    */
   | { op: 'cantBlockThisTurnRule'; selector: Selector }
+  /** "Target creature can't attack or block this turn" (Endbringer). */
+  | { op: 'cantAttackOrBlockThisTurn'; target: EffectRef }
+  /**
+   * "Remove target attacking creature you control from combat and untap it" (Reconnaissance,
+   * CR 506.4).
+   */
+  | { op: 'removeTargetFromCombat'; target: EffectRef; untap?: true }
   /**
    * "Until your next turn, each player may attack only the nearest opponent in the last chosen
    * direction and planeswalkers controlled by that opponent" (Teyo's −2, after its left/right
@@ -3436,7 +3451,7 @@ export type TriggerHead =
        * (Psychomancer), "dies or is put into exile from the battlefield" (God-Eternal Rhonas): the
        * zones a `leavesBattlefield` event must have gone to.
        */
-      leavesTo?: ('graveyard' | 'exile')[];
+      leavesTo?: ('graveyard' | 'exile' | 'hand' | 'library' | 'command')[];
       /**
        * "Whenever ~ attacks, destroy target artifact or enchantment **defending player** controls"
        * (Kogla) — for an `attacks` trigger, `eventPlayer` is the player the creature is attacking
@@ -3554,7 +3569,21 @@ export type TriggerHead =
    */
   | { when: 'commitsCrime'; player: 'you' | 'opponent'; oncePerTurn?: true }
   /** "Whenever an opponent plays a land" (Burgeoning): the special action, not an entry (CR 305.4). */
-  | { when: 'playsLand'; player: 'you' | 'each' | 'opponent' }
+  | {
+      when: 'playsLand';
+      player: 'you' | 'each' | 'opponent';
+      /** "plays a legendary land" (Shanid), "plays another land" (City of Traitors). */
+      filter?: Selector;
+      /** "plays a land from exile" (Pia Nalaar, Consul of Revival). */
+      playedFrom?: 'exile';
+    }
+  /**
+   * "Whenever you expend N" (CR 700.14): you spend your Nth total mana this turn, on anything.
+   * One payment can reach several thresholds; each is reached once a turn.
+   */
+  | { when: 'expends'; player: 'you'; threshold: number }
+  /** "Whenever you roll one or more dice" (CR 706): once per instruction to roll. */
+  | { when: 'rollsDice'; player: 'you' }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**

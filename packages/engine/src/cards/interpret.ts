@@ -1457,6 +1457,10 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   lower = lower
     .replace(/(\. activate only if .+) and only as a sorcery$/, '$1. activate only as a sorcery')
     .replace(
+      /(\. activate only if .+) and only during your turn$/,
+      '$1. activate only during your turn',
+    )
+    .replace(
       /\. activate only during your turn and only if (.+)$/,
       '. activate only if $1. activate only during your turn',
     );
@@ -2940,6 +2944,19 @@ function parseMatchingRestriction(lower: string, card: OracleCard): RuleStatic[]
           ]),
     ];
   }
+  // "Players can't untap more than one creature during their untap steps" (Smoke).
+  const limited = lower.match(
+    /^players can't untap more than (\w+) (.+) during their untap steps$/,
+  );
+  if (limited !== null) {
+    const max = parseAmount(limited[1] as string);
+    // "Two permanents" (Static Orb) narrows nothing.
+    const noun = limited[2] as string;
+    const filter = noun === 'permanents' ? allOf() : parseMassSubject(noun, card);
+    return max === null || max < 1 || filter === null
+      ? null
+      : [{ kind: 'untapLimit', filter, max }];
+  }
   const untap = lower.match(/^(.+) don't untap during their controllers' untap steps$/);
   if (untap !== null) {
     const filter = parseMassSubject(untap[1] as string, card);
@@ -3617,6 +3634,12 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     lower === 'if a player would gain life, that player gains no life instead'
   )
     return [{ kind: 'cantGainLife', who: 'all' }];
+  if (lower === 'if an opponent would gain life, that player loses that much life instead')
+    return [{ kind: 'opponentLifeGainBecomesLoss' }];
+  if (
+    lower === "spells and abilities your opponents control can't cause you to sacrifice permanents"
+  )
+    return [{ kind: 'opponentsCantCauseSacrifice' }];
   if (lower === "your opponents can't gain life")
     return [{ kind: 'cantGainLife', who: 'opponents' }];
   // "You can't cast creature spells" (Steel Golem, Grid Monitor).

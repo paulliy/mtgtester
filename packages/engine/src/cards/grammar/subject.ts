@@ -180,6 +180,12 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push(OTHER);
     noun = noun.slice('other '.length);
   }
+  // "Other tapped creatures you control have indestructible" (Adept Watershaper).
+  const tapStatus = noun.match(/^(un)?tapped (.+)$/);
+  if (tapStatus !== null) {
+    parts.push(tapStatus[1] === undefined ? { kind: 'tapped' } : not({ kind: 'tapped' }));
+    noun = tapStatus[2] as string;
+  }
   // "Nontoken creatures you control have riot" (Rhythm of the Wild) — the plural counterpart
   // to `parseTriggerSubject`'s "another nontoken Dragon you control" (Miirym).
   if (noun.startsWith('nontoken ')) {
@@ -404,6 +410,14 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
  * Returns null for anything unrecognized, leaving the card unmodeled: a trigger with a subject
  * that silently matches nothing would never fire, which is a misplay every game.
  */
+/** Adjectives of a trigger subject that no card type or subtype covers. */
+const QUALIFIERS: Record<string, Selector> = {
+  historic: anyOf(ofType('Artifact'), ofSupertype('Legendary'), ofSubtype('Saga')),
+  modified: { kind: 'isModified' },
+  nonbasic: not(ofSupertype('Basic')),
+  snow: ofSupertype('Snow'),
+};
+
 /** "Outlaw" (CR 700.12): an Assassin, Mercenary, Pirate, Rogue, or Warlock. */
 const OUTLAW: Selector = anyOf(
   ...['Assassin', 'Mercenary', 'Pirate', 'Rogue', 'Warlock'].map((subtype) => ofSubtype(subtype)),
@@ -483,6 +497,28 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
       else if (m[2] !== undefined) parts.push(OPPONENTS);
       return parts.length === 1 ? (parts[0] as Selector) : allOf(...parts);
     }
+  }
+
+  // "Whenever an equipped creature you control dies" (Stone Haven Outfitter): any of them, unlike
+  // "equipped creature" alone, which is the one this Equipment is attached to.
+  if (/^(?:an|another) equipped creature you control/.test(phrase)) {
+    parts.push(IS_EQUIPPED);
+    noun = noun.replace(/^equipped /, '');
+  }
+  // "a **historic** creature you control" (Aya of Alexandria, CR 700.6), "a **modified** creature
+  // you control" (SP//dr, CR 700.9), "a **nonbasic** land" (Spectrum Sentinel), "another **snow**
+  // permanent" (Iceberg Cancrix).
+  {
+    const m = noun.match(/^(historic|modified|nonbasic|snow) (.+)$/);
+    if (m !== null) {
+      parts.push(QUALIFIERS[m[1] as string] as Selector);
+      noun = m[2] as string;
+    }
+  }
+  // "a creature you control with power equal to its toughness" (Symmetry Matrix).
+  if (noun.endsWith(' with power equal to its toughness')) {
+    parts.push({ kind: 'powerEqualsToughness' });
+    noun = noun.slice(0, -' with power equal to its toughness'.length);
   }
 
   // "Whenever an enchanted creature dies" (Hateful Eidolon): any creature with an Aura attached,
@@ -670,6 +706,13 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   if (noCounters !== null) {
     parts.push(not(HAS_ANY_COUNTER));
     noun = noCounters[1] as string;
+  }
+
+  // "put a +1/+1 counter on each creature that entered this turn" (Novijen).
+  const arrived = noun.match(/^(.+) that entered this turn$/i);
+  if (arrived !== null) {
+    parts.push({ kind: 'enteredThisTurn' });
+    noun = arrived[1] as string;
   }
 
   // "untap all creatures that attacked this turn" (Relentless Assault): declared as an attacker
@@ -1241,6 +1284,21 @@ function parseTargetClauseUntraced(
     cleaned = damagedClause[1] as string;
   }
 
+  // "target colorless creature that entered this turn" (Ruins of Oran-Rief).
+  const enteredClause = cleaned.match(/^(.+) that entered this turn$/);
+  if (enteredClause !== null) {
+    const entered: Selector = { kind: 'enteredThisTurn' };
+    filter = filter === undefined ? entered : allOf(filter, entered);
+    cleaned = enteredClause[1] as string;
+  }
+
+  // "target creature with a +1/+1 counter on it" (Rishkar's Expertise-style nouns).
+  const plusCounter = cleaned.match(/^(.+) with a \+1\/\+1 counter on it$/);
+  if (plusCounter !== null) {
+    filter = filter === undefined ? hasCounter('+1/+1') : allOf(filter, hasCounter('+1/+1'));
+    cleaned = plusCounter[1] as string;
+  }
+
   // "target creature you control with a counter on it" (Hidden Hideout): any kind of counter.
   const counterClause = cleaned.match(/^(.+?)(?: (you control))? with a counter on it$/);
   if (counterClause !== null && (counterClause[2] === undefined || controller === undefined)) {
@@ -1332,6 +1390,7 @@ function parseTargetQualifier(word: string): Selector | null {
   if (word === 'multicolored') return IS_MULTICOLORED;
   if (word === 'tapped') return { kind: 'tapped' };
   if (word === 'untapped') return not({ kind: 'tapped' });
+  if (word === 'colorless') return { kind: 'isColorless' };
   if (word === 'attacking') return { kind: 'combatRole', role: 'attacking' };
   if (word === 'blocking') return { kind: 'combatRole', role: 'blocking' };
   return null;
@@ -1458,7 +1517,7 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
     filters.push(qualifier);
     rest = m[2] as string;
   }
-  if (filters.length === 0 && !/^[a-z]+$/.test(rest)) return null;
+  if (filters.length === 0 && !/^[a-z]+(?: creature)?$/.test(rest)) return null;
   let kind = parseTargetNoun(rest);
   if (kind === null) {
     const compound = parseCompoundPermanentTypeNoun(rest);
@@ -1466,10 +1525,12 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
       kind = 'permanent';
       filters.unshift(compound);
     } else {
-      // A bare subtype: "target Forest", "target Wizard".
-      const subtype = resolveSubtype(titleCase(rest), NO_CARD);
+      // A bare subtype: "target Forest", "target Wizard"; or one with its card type, "target
+      // Goblin creature" (Goblin Burrows).
+      const typed = rest.match(/^([a-z]+) creature$/);
+      const subtype = resolveSubtype(titleCase(typed?.[1] ?? rest), NO_CARD);
       if (subtype === null) return null;
-      kind = 'permanent';
+      kind = typed === null ? 'permanent' : 'creature';
       filters.unshift(ofSubtype(subtype));
     }
   }

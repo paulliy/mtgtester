@@ -31828,6 +31828,264 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "1dcbd583-3388-4b34-a7cd-131648aa6abd": {
+      "name": "Winter Orb",
+      "oracleSha256": "4a40050d256c8f3122293b75c4f1cbb2a4ad572a7bc747da0b6101e500e7140e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As long as this artifact is untapped, players can't untap more than one land during their untap steps.",
+          "implementation": [
+            "interpreter: untapLimit of one land while the source is untapped (CR 502.3)"
+          ],
+          "engineTestIds": [
+            "cards/winter-orb.test.ts::winter-orb-one-land-untaps",
+            "cards/winter-orb.test.ts::winter-orb-cast",
+            "cards/winter-orb.test.ts::winter-orb-tapped-does-nothing"
+          ],
+          "viewerScenarioIds": [
+            "winter-orb-one-land-untaps",
+            "winter-orb-cast",
+            "winter-orb-tapped-does-nothing"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "602cce3e-7033-47d6-aec1-d755f234f270": {
+      "name": "Adept Watershaper",
+      "oracleSha256": "dca75f78895d247cf20afd67290f1a0ce53a8c1719ce60e6d8490a6852614b9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other tapped creatures you control have indestructible.",
+          "implementation": ["interpreter: tapped-creature subject, read with the layers"],
+          "engineTestIds": [
+            "cards/adept-watershaper.test.ts::adept-watershaper-tapped-creatures-survive"
+          ],
+          "viewerScenarioIds": ["adept-watershaper-tapped-creatures-survive"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "126aab4d-df6e-4840-8cdc-49e890b1557f": {
+      "name": "Shao Jun",
+      "oracleSha256": "52b3f8dd07968ecc574aa3402a5acf7e9618c9842cf63c88776cb3833f3afa9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Leap Strike — During your turn, Shao Jun has flying and first strike.",
+          "implementation": ["interpreter: during-your-turn sentence with two keywords"],
+          "engineTestIds": [
+            "cards/shao-jun.test.ts::shao-jun-flies-on-your-turn",
+            "cards/shao-jun.test.ts::shao-jun-grounded-on-other-turns"
+          ],
+          "viewerScenarioIds": ["shao-jun-flies-on-your-turn", "shao-jun-grounded-on-other-turns"]
+        },
+        {
+          "oracleText": "Rope Dart — Tap two untapped artifacts you control: Shao Jun deals 1 damage to each opponent.",
+          "implementation": [
+            "interpreter: taps two untapped artifacts for 1 damage to each opponent"
+          ],
+          "engineTestIds": ["cards/shao-jun.test.ts::shao-jun-rope-dart"],
+          "viewerScenarioIds": ["shao-jun-rope-dart"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "51b114cd-c174-4d74-a854-07c68b41fc9d": {
+      "name": "Tainted Remedy",
+      "oracleSha256": "bd7e5e47cd5c30dd6c55156fd1240d73481eab7697d502e9f0a43c0a9081572e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If an opponent would gain life, that player loses that much life instead.",
+          "implementation": [
+            "interpreter: replaces an opponent's life gain with a loss (CR 614.1a)"
+          ],
+          "engineTestIds": ["cards/tainted-remedy.test.ts::tainted-remedy-opponents-lose-life"],
+          "viewerScenarioIds": ["tainted-remedy-opponents-lose-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f574bd9f-4246-42cb-bf4e-d2888daa44c9": {
+      "name": "Alchemist's Vial",
+      "oracleSha256": "b215d380155cfe84d4390ee51c912de0cb24cc2329ffc42b6bf7e4e78ba58f09",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this artifact enters, draw a card.",
+          "implementation": ["interpreter: draws a card as it enters"],
+          "engineTestIds": ["cards/alchemists-vial.test.ts::alchemists-vial-stops-a-blocker"],
+          "viewerScenarioIds": ["alchemists-vial-stops-a-blocker"]
+        },
+        {
+          "oracleText": "{1}, {T}, Sacrifice this artifact: Target creature can't attack or block this turn.",
+          "implementation": ["interpreter: target creature can't attack or block for the turn"],
+          "engineTestIds": ["cards/alchemists-vial.test.ts::alchemists-vial-stops-a-blocker"],
+          "viewerScenarioIds": ["alchemists-vial-stops-a-blocker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32599d7c-243b-447b-9d5d-e8e29830ac61": {
+      "name": "Reconnaissance",
+      "oracleSha256": "25d8ff74e9d08163352b3b30119a64f37f8efa949c5972df50aba63b3e39fc68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)",
+          "implementation": [
+            "interpreter: removes the attacker from combat (CR 506.4) and untaps it"
+          ],
+          "engineTestIds": ["cards/reconnaissance.test.ts::reconnaissance-calls-off-an-attack"],
+          "viewerScenarioIds": ["reconnaissance-calls-off-an-attack"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fcb2a95b-cef0-4b29-8b2b-538f380aff2b": {
+      "name": "Vampire Hexmage",
+      "oracleSha256": "2180116f1bf4f56057eb80de1c97cf76a2e6cdaad5b3c6155cc2e14be33c87d7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["keyword: first strike"],
+          "engineTestIds": ["cards/vampire-hexmage.test.ts::vampire-hexmage-strips-counters"],
+          "viewerScenarioIds": ["vampire-hexmage-strips-counters"]
+        },
+        {
+          "oracleText": "Sacrifice this creature: Remove all counters from target permanent.",
+          "implementation": ["interpreter: removes every counter of every kind from the target"],
+          "engineTestIds": ["cards/vampire-hexmage.test.ts::vampire-hexmage-strips-counters"],
+          "viewerScenarioIds": ["vampire-hexmage-strips-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b48befc5-a9f2-4a64-a16d-c883b034ea9c": {
+      "name": "Soul Conduit",
+      "oracleSha256": "8691a1eefa95164d15f3439133bc7d79d3dfbd61aef4949af17d33c25ab72c73",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{6}, {T}: Two target players exchange life totals.",
+          "implementation": ["interpreter: two target players exchange life totals (CR 701.12c)"],
+          "engineTestIds": ["cards/soul-conduit.test.ts::soul-conduit-swaps-life-totals"],
+          "viewerScenarioIds": ["soul-conduit-swaps-life-totals"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e55104e2-4900-48de-b288-d3e6abd5e09e": {
+      "name": "Sigarda, Host of Herons",
+      "oracleSha256": "db45f8bca2c6583bcbccad9b40cdfe7c8662c721997343b413f0ca7f0e1a8d13",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, hexproof",
+          "implementation": ["keywords: flying, hexproof"],
+          "engineTestIds": ["cards/sigarda-host-of-herons.test.ts::sigarda-ignores-an-edict"],
+          "viewerScenarioIds": ["sigarda-ignores-an-edict"]
+        },
+        {
+          "oracleText": "Spells and abilities your opponents control can't cause you to sacrifice permanents.",
+          "implementation": [
+            "interpreter: an opponent's instruction to sacrifice does nothing, costs still can be paid"
+          ],
+          "engineTestIds": [
+            "cards/sigarda-host-of-herons.test.ts::sigarda-ignores-an-edict",
+            "cards/sigarda-host-of-herons.test.ts::sigarda-your-own-costs-still-work"
+          ],
+          "viewerScenarioIds": ["sigarda-ignores-an-edict", "sigarda-your-own-costs-still-work"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7140f396-1bfa-4b28-ba28-fa15eba74652": {
+      "name": "Ruins of Oran-Rief",
+      "oracleSha256": "687b6e0a943449444e301cfd627bd68945b643541b50d37efb8120a2f1ba4011",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-enters-tapped"],
+          "viewerScenarioIds": ["ruins-of-oran-rief-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Add {C}. ({C} represents colorless mana.)",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Put a +1/+1 counter on target colorless creature that entered this turn.",
+          "implementation": [
+            "interpreter: +1/+1 counter on a colorless creature that entered this turn"
+          ],
+          "engineTestIds": [
+            "cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-grows-a-new-creature",
+            "cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-no-legal-creature"
+          ],
+          "viewerScenarioIds": [
+            "ruins-of-oran-rief-grows-a-new-creature",
+            "ruins-of-oran-rief-no-legal-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad65bb8e-57de-49f3-ba7c-be62cf3fe3df": {
+      "name": "Goblin Burrows",
+      "oracleSha256": "25adee7d621df03162d3d943a6ca5853f94721b8d73f700c5a8c86c93f75d5de",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/goblin-burrows.test.ts::goblin-burrows-pumps-a-goblin"],
+          "viewerScenarioIds": ["goblin-burrows-pumps-a-goblin"]
+        },
+        {
+          "oracleText": "{1}{R}, {T}: Target Goblin creature gets +2/+0 until end of turn.",
+          "implementation": ["interpreter: a creature-type creature target gets +2/+0"],
+          "engineTestIds": ["cards/goblin-burrows.test.ts::goblin-burrows-pumps-a-goblin"],
+          "viewerScenarioIds": ["goblin-burrows-pumps-a-goblin"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d604c75e-9d81-49de-80bc-08f4ef3ee975": {
+      "name": "Potioner's Trove",
+      "oracleSha256": "f996768809ac3ff698d6295fdd094f8fea3fe8e59cfd9f2063b7f03a54117cb9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: {T}: Add one mana of any color"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: You gain 2 life. Activate only if you've cast an instant or sorcery spell this turn.",
+          "implementation": [
+            "interpreter: activation condition on the instants and sorceries cast this turn"
+          ],
+          "engineTestIds": [
+            "cards/potioners-trove.test.ts::potioners-trove-after-a-sorcery",
+            "cards/potioners-trove.test.ts::potioners-trove-creature-spell-is-not-enough"
+          ],
+          "viewerScenarioIds": [
+            "potioners-trove-after-a-sorcery",
+            "potioners-trove-creature-spell-is-not-enough"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "e2487868-f386-438e-a73f-b494f6d35fac": {
       "name": "Genesis Wave",
       "oracleSha256": "b3e86bcf0d26672596b880c53fc9f94caf956d5f33bb20c4f74735fd97ecd360",
@@ -32994,6 +33252,408 @@
           "implementation": ["interpreter: searchLibrary for a snow land, tapped; shuffle"],
           "engineTestIds": ["cards/into-the-north.test.ts::into-the-north-snow-land"],
           "viewerScenarioIds": ["into-the-north-snow-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5ba19dbe-9dbb-4cc9-81a3-18c26f27bd0f": {
+      "name": "Teapot Slinger",
+      "oracleSha256": "37680f8e59658cbee855a25ae5c447a8d0952041d51a8671f6746581e1bb9ee2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you expend 4, this creature deals 2 damage to each opponent. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)",
+          "implementation": [
+            "interpreter: expends head with threshold 4, spell mana only (CR 700.14); damage to each opponent"
+          ],
+          "engineTestIds": [
+            "cards/teapot-slinger.test.ts::teapot-slinger-expend-four",
+            "batch57.test.ts::teapot-slinger-short",
+            "batch57.test.ts::teapot-slinger-ability"
+          ],
+          "viewerScenarioIds": ["teapot-slinger-expend-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "256ab1e2-0c6a-41c1-ba01-021f3c90cfa2": {
+      "name": "Brazen Dwarf",
+      "oracleSha256": "eb1e1821bedb88e3ff492af79a4b5d6a85e5baec5bce5c30baa11494c8ef134f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you roll one or more dice, this creature deals 1 damage to each opponent.",
+          "implementation": ["interpreter: rollsDice head; damage to each opponent"],
+          "engineTestIds": ["cards/brazen-dwarf.test.ts::brazen-dwarf-rolls-a-die"],
+          "viewerScenarioIds": ["brazen-dwarf-rolls-a-die"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5a0eb270-b142-45da-87a2-2f1c4e25db17": {
+      "name": "Chandra's Spitfire",
+      "oracleSha256": "32bbaf9c6a5b9c5c0b01cf299c17e7297dc047fc338aa95c7b60a8b18f208830",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever an opponent is dealt noncombat damage, this creature gets +3/+0 until end of turn.",
+          "implementation": [
+            "interpreter: playerDealtDamage by an opponent, noncombat; pump on itself"
+          ],
+          "engineTestIds": [
+            "cards/chandras-spitfire.test.ts::chandras-spitfire-noncombat-damage",
+            "batch57.test.ts::chandras-spitfire-combat"
+          ],
+          "viewerScenarioIds": ["chandras-spitfire-noncombat-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6eb5193b-5ef0-4261-acdc-958e161c8118": {
+      "name": "Wizened Mentor",
+      "oracleSha256": "b571d2c1c284a847baca06cc8cabe730ac5e6445175c82ad9ff74cb817ee38cf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an opponent activates an ability of a permanent that isn't a mana ability, you create a 1/1 white Zombie creature token. This ability triggers only once each turn.",
+          "implementation": [
+            "interpreter: activatesAbility by an opponent from any permanent, once each turn; Zombie token"
+          ],
+          "engineTestIds": [
+            "cards/wizened-mentor.test.ts::wizened-mentor-opponent-ability",
+            "batch57.test.ts::wizened-mentor-mana"
+          ],
+          "viewerScenarioIds": ["wizened-mentor-opponent-ability"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a3275d80-112b-4839-a014-e44ef48d2e6b": {
+      "name": "Kishla Skimmer",
+      "oracleSha256": "b666a139a5de95315b855f1b73bb642c2cdaf3fde8b00ee9eac541d2c4063d11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a card leaves your graveyard during your turn, draw a card. This ability triggers only once each turn.",
+          "implementation": [
+            "interpreter: leavesGraveyard with a your-turn event condition, once each turn; draw"
+          ],
+          "engineTestIds": [
+            "cards/kishla-skimmer.test.ts::kishla-skimmer-card-leaves",
+            "batch57.test.ts::kishla-skimmer-other-turn"
+          ],
+          "viewerScenarioIds": ["kishla-skimmer-card-leaves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a42262b8-8a26-4570-a6ee-24b239d095fc": {
+      "name": "Crawling Infestation",
+      "oracleSha256": "af85bc0d73a82b5739c191d9f53a3d95dd515c6b99b50cab9b64f5e68235f95d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, you may mill two cards. (You may put the top two cards of your library into your graveyard.)",
+          "implementation": ["interpreter: optional mill at upkeep"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more creature cards are put into your graveyard from anywhere during your turn, create a 1/1 green Insect creature token. This ability triggers only once each turn.",
+          "implementation": [
+            "interpreter: putIntoGraveyardFromAnywhere with a your-turn event condition, once each turn; Insect token"
+          ],
+          "engineTestIds": ["cards/crawling-infestation.test.ts::crawling-infestation-one-insect"],
+          "viewerScenarioIds": ["crawling-infestation-one-insect"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f161111d-9747-47b3-bb10-3c8bded32e21": {
+      "name": "City of Traitors",
+      "oracleSha256": "538b2ffe5eb4bce96fb2741eba73545babe949cf38bb7c0f078365a907b9c12a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you play another land, sacrifice this land.",
+          "implementation": ["interpreter: playsLand head for another land; sacrifice itself"],
+          "engineTestIds": [
+            "cards/city-of-traitors.test.ts::city-of-traitors-another-land",
+            "batch57.test.ts::city-of-traitors-itself"
+          ],
+          "viewerScenarioIds": ["city-of-traitors-another-land"]
+        },
+        {
+          "oracleText": "{T}: Add {C}{C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70e03c58-194f-443d-ab64-646dd14d2f53": {
+      "name": "Shanid, Sleepers' Scourge",
+      "oracleSha256": "b9bbceb637ed48269b7593d69e9b25ee2169c87afeba6fe74bbcf0dd5d402c5b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Other legendary creatures you control have menace.",
+          "implementation": ["interpreter: menace to other legendary creatures"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you play a legendary land or cast a legendary spell, you draw a card and you lose 1 life.",
+          "implementation": [
+            "interpreter: playsLand and castsSpell heads for legendary cards; draw and lose 1 life"
+          ],
+          "engineTestIds": [
+            "cards/shanid-sleepers-scourge.test.ts::shanid-sleepers-scourge-legendary-spell",
+            "batch57.test.ts::shanid-lands"
+          ],
+          "viewerScenarioIds": ["shanid-sleepers-scourge-legendary-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "65d4ebdb-8757-4e5e-9411-d78597e20d57": {
+      "name": "Pia Nalaar, Consul of Revival",
+      "oracleSha256": "ec2f09ca37173024731425708cbc3c7bcf0633ce42637184a4255cbe5fa7fcc6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Thopters you control have haste.",
+          "implementation": ["interpreter: haste to Thopters"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you play a land from exile or cast a spell from exile, create a 1/1 colorless Thopter artifact creature token with flying.",
+          "implementation": [
+            "interpreter: playsLand and castsSpell heads from exile; Thopter token"
+          ],
+          "engineTestIds": [
+            "cards/pia-nalaar-consul-of-revival.test.ts::pia-nalaar-consul-of-revival-land-from-exile",
+            "batch57.test.ts::pia-nalaar-hand"
+          ],
+          "viewerScenarioIds": ["pia-nalaar-consul-of-revival-land-from-exile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d4d65797-2b92-4265-9169-133120c86c7f": {
+      "name": "Cityscape Leveler",
+      "oracleSha256": "0b2dcd78553c03829376b5a8372824c93bafc50fd8148bad187dff718872bcc0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When you cast this spell and whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.",
+          "implementation": [
+            "interpreter: castsSpell on itself and attacks heads; destroy up to one, Powerstone for its controller"
+          ],
+          "engineTestIds": [
+            "cards/cityscape-leveler.test.ts::cityscape-leveler-cast-trigger",
+            "batch57.test.ts::cityscape-leveler-attack"
+          ],
+          "viewerScenarioIds": ["cityscape-leveler-cast-trigger"]
+        },
+        {
+          "oracleText": "Unearth {8}",
+          "implementation": ["interpreter: unearth"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a613b00e-d6e8-4470-a7dc-5eab5e48dce0": {
+      "name": "Ironsoul Enforcer",
+      "oracleSha256": "b040b368489afedb27c72de10fe01387bc8a4cc4fafaa4b7ab123f0d58a4625a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: attacks alone, for itself or your commander; return an artifact card"
+          ],
+          "engineTestIds": [
+            "cards/ironsoul-enforcer.test.ts::ironsoul-enforcer-attacks-alone",
+            "batch57.test.ts::ironsoul-together"
+          ],
+          "viewerScenarioIds": ["ironsoul-enforcer-attacks-alone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7d2a7741-1dff-4fac-92d8-abea24f23f97": {
+      "name": "Three Tree Scribe",
+      "oracleSha256": "089050d59f86e4f21004651d4dd5efc11d22ff9919dba53f2e56d8f20748001d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature or another creature you control leaves the battlefield without dying, put a +1/+1 counter on target creature you control.",
+          "implementation": [
+            "interpreter: leavesBattlefield to any zone but a graveyard; +1/+1 counter"
+          ],
+          "engineTestIds": [
+            "cards/three-tree-scribe.test.ts::three-tree-scribe-leaves-without-dying",
+            "batch57.test.ts::three-tree-scribe-dies"
+          ],
+          "viewerScenarioIds": ["three-tree-scribe-leaves-without-dying"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6846448b-d5a0-4ae0-bb11-ea7fa6ed2558": {
+      "name": "Haliya, Ascendant Cadet",
+      "oracleSha256": "8b0d34bf72e1751892bdbd958ab2c2250b132fff1f0f89a931c0b9eb796d7c86",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Haliya enters or attacks, put a +1/+1 counter on target creature you control.",
+          "implementation": ["interpreter: enters and attacks heads; +1/+1 counter"],
+          "engineTestIds": [
+            "cards/haliya-ascendant-cadet.test.ts::haliya-ascendant-cadet-counter-draws"
+          ],
+          "viewerScenarioIds": ["haliya-ascendant-cadet-counter-draws"]
+        },
+        {
+          "oracleText": "Whenever one or more creatures you control with +1/+1 counters on them deal combat damage to a player, draw a card.",
+          "implementation": [
+            "interpreter: combat damage by creatures with +1/+1 counters, once per player; draw"
+          ],
+          "engineTestIds": [
+            "cards/haliya-ascendant-cadet.test.ts::haliya-ascendant-cadet-counter-draws",
+            "batch57.test.ts::haliya-no-counter"
+          ],
+          "viewerScenarioIds": ["haliya-ascendant-cadet-counter-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "27b690f2-d7ce-43b6-8e8b-98a8ffe487bb": {
+      "name": "Aya of Alexandria",
+      "oracleSha256": "857bdd53eb7a2d50477456eda30f70212aac0661e428decc68cb01f9a82f8092",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace, lifelink",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a historic creature you control deals combat damage to a player, create a 1/1 black Assassin creature token with menace. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": ["interpreter: combat damage by a historic creature; Assassin token"],
+          "engineTestIds": [
+            "cards/aya-of-alexandria.test.ts::aya-of-alexandria-historic-creature",
+            "batch57.test.ts::aya-artifact"
+          ],
+          "viewerScenarioIds": ["aya-of-alexandria-historic-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "722ab6e4-a2e0-4aaa-a050-7b6436e22b40": {
+      "name": "SP//dr, Piloted by Peni",
+      "oracleSha256": "7ec12e695c58404c16aee7ba76aa16ac933ee53010cf7230768e0bb2803ad064",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When SP//dr enters, put a +1/+1 counter on target creature.",
+          "implementation": ["interpreter: enters trigger; +1/+1 counter"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a modified creature you control deals combat damage to a player, draw a card. (Equipment, Auras you control, and counters are modifications.)",
+          "implementation": ["interpreter: combat damage by a modified creature (CR 700.9); draw"],
+          "engineTestIds": [
+            "cards/sp-dr-piloted-by-peni.test.ts::sp-dr-piloted-by-peni-modified-draws",
+            "batch57.test.ts::sp-dr-modified"
+          ],
+          "viewerScenarioIds": ["sp-dr-piloted-by-peni-modified-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2f6d129c-e6ad-4f35-b8b1-56a101fdd5db": {
+      "name": "Symmetry Matrix",
+      "oracleSha256": "5f84c372ae580ef8539a4ba1fbe8b6417ab72dd64368d9e827e7cfa89d057252",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control with power equal to its toughness enters, you may pay {1}. If you do, draw a card.",
+          "implementation": [
+            "interpreter: enters head with power equal to toughness; may pay {1} to draw"
+          ],
+          "engineTestIds": [
+            "cards/symmetry-matrix.test.ts::symmetry-matrix-equal-stats",
+            "batch57.test.ts::symmetry-matrix-unequal"
+          ],
+          "viewerScenarioIds": ["symmetry-matrix-equal-stats"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8e646a6b-77ba-4f7d-8ee9-b0b084453f77": {
+      "name": "Stone Haven Outfitter",
+      "oracleSha256": "012f83d5ce58c4197b711cf2f4dd04d279cd2e58a57c1a57c604472960c83ea2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creatures you control get +1/+1.",
+          "implementation": ["interpreter: +1/+1 to equipped creatures"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever an equipped creature you control dies, draw a card.",
+          "implementation": [
+            "interpreter: dies head for an equipped creature, looking back (CR 603.10a); draw"
+          ],
+          "engineTestIds": [
+            "cards/stone-haven-outfitter.test.ts::stone-haven-outfitter-equipped-dies",
+            "batch57.test.ts::stone-haven-unequipped"
+          ],
+          "viewerScenarioIds": ["stone-haven-outfitter-equipped-dies"]
         }
       ],
       "gameplayAiScenarioIds": []

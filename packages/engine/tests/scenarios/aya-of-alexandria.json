@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Aya of Alexandria",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aya-of-alexandria-historic-creature",
+      "title": "Aya of Alexandria: a historic creature deals damage",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Aya of Alexandria and Scenario Bear."],
+      "expectedOutcome": "Aya is legendary, so its damage creates one Assassin. Scenario Bear is not historic.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Aya of Alexandria", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Assassin"]
+          }
+        }
+      ]
+    }
+  ]
+}

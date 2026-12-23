@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "card": "Shao Jun",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shao-jun-flies-on-your-turn",
+      "title": "Shao Jun: flying and first strike on your turn",
+      "clauses": [1],
+      "instructions": ["Cast Shao Jun."],
+      "expectedOutcome": "Shao Jun has flying and first strike.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Island", "Plains"],
+          "hand": ["Shao Jun"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shao Jun/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Shao Jun",
+            "player": "P1",
+            "has": ["flying", "first strike"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shao-jun-grounded-on-other-turns",
+      "title": "Shao Jun: no flying on another player's turn",
+      "clauses": [1],
+      "instructions": ["Look at P2's Shao Jun on P1's turn."],
+      "expectedOutcome": "Shao Jun has neither flying nor first strike.",
+      "seats": {
+        "P2": {
+          "battlefield": ["Shao Jun"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Shao Jun",
+            "player": "P2",
+            "lacks": ["flying", "first strike"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shao-jun-rope-dart",
+      "title": "Shao Jun: two artifacts tap for damage",
+      "clauses": [2],
+      "instructions": ["Tap two Scenario Relics for Rope Dart."],
+      "expectedOutcome": "Each opponent loses 1 life, to 39.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Shao Jun", "Scenario Relic", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Shao Jun: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tap Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
