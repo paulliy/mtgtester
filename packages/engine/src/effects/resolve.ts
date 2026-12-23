@@ -6375,11 +6375,7 @@ function* executeAbilityEffects(
           const chars = computeCharacteristics(ctx, perm);
           return chars.types.includes('Land') && !chars.supertypes.includes('Basic');
         }).length;
-        yield* dealDamageToPlayer(ctx, source, target, amount, {
-          combat: false,
-          sourceIsCommander: false,
-          sourceHasLifelink: false,
-        });
+        yield* dealDamageToObject(ctx, source, target.id, amount);
         break;
       }
       case 'sacrificeOneEachOpponent': {
@@ -8250,11 +8246,8 @@ function* executeAbilityEffects(
         break;
       }
       case 'damageController':
-        yield* dealDamageToPlayer(ctx, source, controller, amountOf(effect.amount), {
-          combat: false,
-          sourceIsCommander: false,
-          sourceHasLifelink: false,
-        });
+        // Its source's lifelink and infect apply to its own controller too (CR 702.15b, 702.90b).
+        yield* dealDamageToObject(ctx, source, controller.id, amountOf(effect.amount));
         break;
       case 'damageEach': {
         // The affected set is fixed here (CR 611.2c) and the damage is dealt simultaneously,

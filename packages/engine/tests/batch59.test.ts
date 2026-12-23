@@ -64,6 +64,9 @@ const SUPPORT = [
   spell('Scenario Gain', 'Sorcery', 'You gain 1 life.'),
   spell('Scenario Halo', 'Enchantment — Aura', 'Enchant creature\nEnchanted creature gets +1/+1.'),
   spell('Scenario Trinket', 'Artifact', ''),
+  { name: 'Scenario Hoard', typeLine: 'Artifact — Treasure', manaCost: '{1}' },
+  spell('Scenario Link', 'Enchantment', 'Creatures you control have lifelink.'),
+  spell('Scenario Plague', 'Enchantment', 'Creatures you control have infect.'),
 ];
 
 const P1 = (choose: string, targets?: string[]) => ({
@@ -506,6 +509,30 @@ describe('batch 59', () => {
           ...COMBAT_TO_END,
           expect: [life('P1', 40), stats('Demon', 1, 1)],
         }),
+      ).toEqual([]);
+    });
+  });
+
+  describe('damage a permanent deals to its own controller', () => {
+    const upkeepWith = (enchantment: string, expect_: unknown[]) =>
+      play('Black Market Tycoon', {
+        continue: { throughUpkeeps: 4 },
+        seats: {
+          P1: {
+            battlefield: ['Black Market Tycoon', 'Scenario Hoard', enchantment],
+          },
+        },
+        script: [P1('/Create a Treasure token/')],
+        expect: expect_,
+      });
+
+    it('black-market-tycoon-lifelink — Black Market Tycoon with lifelink gains the life back', () => {
+      expect(upkeepWith('Scenario Link', [life('P1', 40)])).toEqual([]);
+    });
+
+    it('black-market-tycoon-infect — Black Market Tycoon with infect gives poison counters', () => {
+      expect(
+        upkeepWith('Scenario Plague', [life('P1', 40), { poison: { player: 'P1', equals: 4 } }]),
       ).toEqual([]);
     });
   });
