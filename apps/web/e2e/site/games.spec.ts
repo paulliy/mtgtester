@@ -34,6 +34,17 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
   await expect(page.locator('.battlefield-col > .row-header').first()).toBeAttached();
   await expect.poll(cutLabels).toEqual([]);
   await page.screenshot({ path: test.info().outputPath('phone-end.png') });
+
+  // On a phone every playback control is on screen, and Game info covers the seats, whole.
+  await page.getByRole('button', { name: 'Playback', exact: true }).click();
+  for (const name of ['◀ Turn', '◀ Action', 'Action ▶', 'Turn ▶', 'Abandon Game'])
+    await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'Hide playback' }).click();
+  await page.getByRole('button', { name: 'Game info', exact: true }).click();
+  const info = page.getByRole('complementary', { name: 'Game info' });
+  await expect(info).toBeInViewport({ ratio: 1 });
+  expect((await info.boundingBox())!.width).toBeGreaterThan(340);
+  await page.getByRole('button', { name: 'Close game info' }).click();
   await page.setViewportSize(desktop);
 
   const last = await boardTurn(page);
