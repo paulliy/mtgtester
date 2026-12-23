@@ -57,10 +57,10 @@ describe('batch 36', () => {
         "{3}, {T}: Create a token that's a copy of target artifact you control, except it's legendary.",
       ).modeled,
     ).toBe(false);
-    // A card in a graveyard is not a permanent to copy.
+    // A card in exile is neither a permanent nor a graveyard card to copy.
     expect(
       probe(
-        "{T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types.",
+        "{T}: Create a token that's a copy of target creature card in exile, except it's an artifact in addition to its other types.",
       ).modeled,
     ).toBe(false);
     // "On it" from another creature's trigger is not this creature.

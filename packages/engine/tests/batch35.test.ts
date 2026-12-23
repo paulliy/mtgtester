@@ -84,10 +84,10 @@ describe('batch 35', () => {
   });
 
   it('batch35-refusals', () => {
-    // A copy of a card in a graveyard is not a copy of a permanent.
+    // A copy of a card in exile: no target slot covers it.
     expect(
       probe(
-        "When this creature enters, create a token that's a copy of target creature card in your graveyard.",
+        "When this creature enters, create a token that's a copy of target creature card in exile.",
       ).modeled,
     ).toBe(false);
     // "Deals combat damage" to an opponent is not the noncombat head.
