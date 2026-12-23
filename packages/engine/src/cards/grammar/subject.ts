@@ -217,6 +217,13 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     noun = powerClause[1] as string;
   }
 
+  // "each creature other than Massacre Girl": the same as "each other creature".
+  const otherThanSelf = noun.match(/^(.+) other than (?:~|this creature)$/);
+  if (otherThanSelf !== null) {
+    parts.push(OTHER);
+    noun = otherThanSelf[1] as string;
+  }
+
   // "each other creature you control that's a token or a Rabbit" (Finneas, Ace Archer).
   const tokenOrType = noun.match(/^(.+?) that's a token or an? ([a-z]+)$/);
   if (tokenOrType !== null) {
