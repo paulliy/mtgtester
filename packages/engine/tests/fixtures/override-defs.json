@@ -3781,38 +3781,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0f2d038e-6dab-4352-9ba7-ed9e063bb304",
-    "name": "Force of Despair",
-    "handledLines": [
-      "Destroy all creatures that entered this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy all creatures that entered this turn.",
-        "effects": [
-          {
-            "op": "destroyEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "enteredThisTurn"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0f539127-535f-4e0d-abaa-e884521098d2",
     "name": "Gatecreeper Vine",
     "handledLines": [
@@ -5590,45 +5558,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "16aba9af-7a12-4c3d-87eb-06278921cb7c",
-    "name": "Merfolk Sovereign",
-    "handledLines": [
-      "{T}: Target Merfolk creature can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target Merfolk creature can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Merfolk"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "16e9c452-6288-4da8-813d-2eb6b7a538c3",
@@ -9640,85 +9569,6 @@
             "player": "you",
             "when": "beginningOfCombat"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "2750451f-348e-452f-88d0-bc921c46e8cc",
-    "name": "Undercity Scrounger",
-    "handledLines": [
-      "{T}: Create a Treasure token. Activate only if a creature died this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Create a Treasure token. Activate only if a creature died this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [],
-                  "manaAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "tap"
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ],
-                      "units": [
-                        [
-                          "W",
-                          "U",
-                          "B",
-                          "R",
-                          "G"
-                        ]
-                      ]
-                    }
-                  ],
-                  "name": "Treasure",
-                  "power": null,
-                  "subtypes": [
-                    "Treasure"
-                  ],
-                  "toughness": null,
-                  "typeLine": "Artifact — Treasure",
-                  "types": [
-                    "Artifact"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "creaturesDiedThisTurn"
-            },
-            "right": {
-              "kind": "const",
-              "n": 1
-            }
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -19730,64 +19580,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "526db754-abb6-450c-bead-81dd1e1c347c",
-    "name": "Street Riot",
-    "handledLines": [
-      "During your turn, creatures you control get +1/+0 and have trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 0
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "52bd4331-67b6-4eb8-9566-e00359889fc6",
     "name": "Soul Snare",
     "handledLines": [
@@ -22128,65 +21920,6 @@
     }
   },
   {
-    "oracleId": "5cf92fd4-7c0b-4d8e-92f1-53dc2e0476fc",
-    "name": "Centaur Garden",
-    "handledLines": [
-      "{G}, {T}, Sacrifice this land: Target creature gets +3/+3 until end of turn. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{G}, {T}, Sacrifice this land: Target creature gets +3/+3 until end of turn. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 3,
-                "target": 0,
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5cfdfcac-57fb-4507-a97a-cccbac2d1327",
     "name": "Flayer Husk",
     "handledLines": [
@@ -22745,44 +22478,6 @@
               "kind": "self"
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "604ef241-df8f-48f8-8680-f9ed77ff30ae",
-    "name": "Quick-Draw Katana",
-    "handledLines": [
-      "During your turn, equipped creature gets +2/+0 and has first strike."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 0
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "first strike",
-            "layer": 6
           }
         }
       ]
@@ -26877,72 +26572,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "71bc69a5-7cec-4abd-b97d-13f8e1f9afac",
-    "name": "Baxter Building",
-    "handledLines": [
-      "{4}, {T}: Draw a card. Activate only if you control a creature with toughness 4 or greater."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Draw a card",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 1,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "toughnessAtLeast",
-                  "n": 4
-                }
-              ]
-            }
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "71c52bf5-2a5d-488e-8b15-7ef290e4b77d",
     "name": "War Room",
     "handledLines": [
@@ -29915,50 +29544,6 @@
     }
   },
   {
-    "oracleId": "81b50d34-d778-4606-80de-0e0780610d1f",
-    "name": "Thousand Winds",
-    "handledLines": [
-      "When this creature is turned face up, return all other tapped creatures to their owners' hands."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature is turned face up, return all other tapped creatures to their owners' hands.",
-          "effects": [
-            {
-              "op": "returnToHandEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "tapped"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "turnedFaceUp"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "81c6c4f0-81ad-463c-a42b-60a73e6d70f3",
     "name": "Alexios, Deimos of Kosmos",
     "handledLines": [
@@ -32108,47 +31693,6 @@
     }
   },
   {
-    "oracleId": "8b34d1df-4024-497d-bd28-a7caa8c3fa24",
-    "name": "Sunblast Angel",
-    "handledLines": [
-      "When this creature enters, destroy all tapped creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, destroy all tapped creatures.",
-          "effects": [
-            {
-              "op": "destroyEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "tapped"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8b5cffd5-5db3-4151-9275-d91387554412",
     "name": "Cut a Deal",
     "handledLines": [
@@ -33480,65 +33024,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "92392467-a22f-4dd7-a0eb-393bef956dc0",
-    "name": "Cabal Pit",
-    "handledLines": [
-      "{B}, {T}, Sacrifice this land: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{B}, {T}, Sacrifice this land: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": -2,
-                "target": 0,
-                "toughness": -2
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "9243b539-5f9e-4bb3-9973-3d48366aa7cc",
@@ -35180,55 +34665,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "986ae327-f433-4c58-93dc-afc544b9bfcb",
-    "name": "Steel Overseer",
-    "handledLines": [
-      "{T}: Put a +1/+1 counter on each artifact creature you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Put a +1/+1 counter on each artifact creature you control.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -43282,30 +42718,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "bad2385b-6981-46fa-a012-d3992c3bc118",
-    "name": "Hookblade Veteran",
-    "handledLines": [
-      "During your turn, this creature has flying."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "bb2b324c-970a-4920-884e-c92ba49669f0",
     "name": "Tamiyo's Safekeeping",
     "handledLines": [
@@ -46419,66 +45831,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c5081f2d-ebe2-4ff3-a8ef-fe50f8ecde60",
-    "name": "Liberated Dwarf",
-    "handledLines": [
-      "{R}, Sacrifice this creature: Target green creature gets +1/+0 and gains first strike until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice this creature: Target green creature gets +1/+0 and gains first strike until end of turn.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 1,
-                "target": 0,
-                "toughness": 0
-              },
-              {
-                "keyword": "first strike",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "color",
-                  "value": "G"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c51ed6e3-813b-49c4-b1de-7f92a77f8f6e",
     "name": "Galvanic Iteration",
     "handledLines": [
@@ -46538,86 +45890,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "c6064c08-e4e0-49f4-9f0b-55cdecf443af",
-    "name": "Skirsdag High Priest",
-    "handledLines": [
-      "{T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Morbid — {T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "B"
-                  ],
-                  "keywords": [
-                    "flying"
-                  ],
-                  "name": "Demon",
-                  "power": 5,
-                  "subtypes": [
-                    "Demon"
-                  ],
-                  "toughness": 5,
-                  "typeLine": "Token Creature — Demon",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "creaturesDiedThisTurn"
-            },
-            "right": {
-              "kind": "const",
-              "n": 1
-            }
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "c6331ce3-21f7-4784-80fe-df1f541a4c46",
@@ -46883,75 +46155,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c733873e-77db-471f-8061-139db24f7e7c",
-    "name": "Cephalid Coliseum",
-    "handledLines": [
-      "{U}, {T}, Sacrifice this land: Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{U}, {T}, Sacrifice this land: Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "drawTarget",
-                "target": 0
-              },
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "discardTarget",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "player"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -49100,75 +48303,6 @@
     }
   },
   {
-    "oracleId": "d1f10cca-8dfa-4ea5-b227-4446cd8514a8",
-    "name": "Drannith Ruins",
-    "handledLines": [
-      "{2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "counter": "+1/+1",
-                "op": "putCounters",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "subtype",
-                        "value": "Human"
-                      }
-                    },
-                    {
-                      "kind": "enteredThisTurn"
-                    }
-                  ]
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d22ff377-d282-4a28-9dce-96f25913dc96",
     "name": "Grazilaxx, Illithid Scholar",
     "handledLines": [
@@ -49536,66 +48670,6 @@
             "count": {
               "max": 1,
               "min": 1
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d459b3f5-a18c-4c17-a855-dc147f7c2161",
-    "name": "Spider-Girl, Legacy Hero",
-    "handledLines": [
-      "During your turn, ~ has flying."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d463de75-8d3c-4077-a2cc-c304a63acc69",
-    "name": "Run Amok",
-    "handledLines": [
-      "Target attacking creature gets +3/+3 and gains trample until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target attacking creature gets +3/+3 and gains trample until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 3,
-            "target": 0,
-            "toughness": 3
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "combatRole",
-              "role": "attacking"
             },
             "kind": "creature"
           }
@@ -55563,54 +54637,6 @@
     }
   },
   {
-    "oracleId": "e88027a6-24cc-4a8b-86db-734f26149ea8",
-    "name": "Oran-Rief, the Vastwood",
-    "handledLines": [
-      "{T}: Put a +1/+1 counter on each green creature that entered this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Put a +1/+1 counter on each green creature that entered this turn.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "G"
-                    },
-                    {
-                      "kind": "enteredThisTurn"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e88a2b71-c90d-4e16-99a3-93d11fe7a968",
     "name": "Poison Dart Frog",
     "handledLines": [
@@ -56594,88 +55620,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ec19a9bc-6fc1-4150-976b-37a47b165016",
-    "name": "Sandstorm Salvager",
-    "handledLines": [
-      "{2}, {T}: Put a +1/+1 counter on each creature token you control. They gain trample until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Put a +1/+1 counter on each creature token you control. They gain trample until end of turn.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "isToken"
-                    }
-                  ]
-                }
-              },
-              {
-                "keyword": "trample",
-                "op": "grantKeywordEachUntilEot",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "isToken"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ec2968fb-163d-4907-862b-b84a1f167833",
     "name": "Volcanic Torrent",
     "handledLines": [
@@ -57351,67 +56295,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "eeb9377b-72c1-4214-9a66-0f55577c17d1",
-    "name": "Barbarian Ring",
-    "handledLines": [
-      "{R}, {T}, Sacrifice this land: It deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, {T}, Sacrifice this land: It deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "dealDamage",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "anyTarget"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -61241,66 +60124,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "ff052137-2ffd-4399-8fdd-906f8e2041f8",
-    "name": "Enslaved Dwarf",
-    "handledLines": [
-      "{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 1,
-                "target": 0,
-                "toughness": 0
-              },
-              {
-                "keyword": "first strike",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "color",
-                  "value": "B"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "ff0ab867-b710-4b1a-baed-95fc3cf68f79",
@@ -65456,67 +64279,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-barbarian-ring",
-    "name": "Barbarian Ring",
-    "handledLines": [
-      "{R}, {T}, Sacrifice this land: It deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, {T}, Sacrifice this land: It deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "dealDamage",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "anyTarget"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-barge-in",
     "name": "Barge In",
     "handledLines": [
@@ -65794,72 +64556,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-baxter-building",
-    "name": "Baxter Building",
-    "handledLines": [
-      "{4}, {T}: Draw a card. Activate only if you control a creature with toughness 4 or greater."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Draw a card",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "countPermanents",
-            "n": 1,
-            "scope": "you",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "toughnessAtLeast",
-                  "n": 4
-                }
-              ]
-            }
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-baxter-fly-in-the-ointment",
@@ -68348,65 +67044,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-cabal-pit",
-    "name": "Cabal Pit",
-    "handledLines": [
-      "{B}, {T}, Sacrifice this land: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{B}, {T}, Sacrifice this land: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": -2,
-                "target": 0,
-                "toughness": -2
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-cabal-ritual",
     "name": "Cabal Ritual",
     "handledLines": [
@@ -69496,134 +68133,6 @@
             },
             {
               "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-centaur-garden",
-    "name": "Centaur Garden",
-    "handledLines": [
-      "{G}, {T}, Sacrifice this land: Target creature gets +3/+3 until end of turn. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{G}, {T}, Sacrifice this land: Target creature gets +3/+3 until end of turn. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 3,
-                "target": 0,
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-cephalid-coliseum",
-    "name": "Cephalid Coliseum",
-    "handledLines": [
-      "{U}, {T}, Sacrifice this land: Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{U}, {T}, Sacrifice this land: Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "drawTarget",
-                "target": 0
-              },
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "discardTarget",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "player"
-              }
-            ]
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "cardsInYourGraveyard",
-            "n": 7
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
             }
           ],
           "timing": "any"
@@ -75994,75 +74503,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-drannith-ruins",
-    "name": "Drannith Ruins",
-    "handledLines": [
-      "{2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "counter": "+1/+1",
-                "op": "putCounters",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "subtype",
-                        "value": "Human"
-                      }
-                    },
-                    {
-                      "kind": "enteredThisTurn"
-                    }
-                  ]
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dreadmaw-s-ire",
     "name": "Dreadmaw's Ire",
     "handledLines": [
@@ -77509,66 +75949,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-enslaved-dwarf",
-    "name": "Enslaved Dwarf",
-    "handledLines": [
-      "{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 1,
-                "target": 0,
-                "toughness": 0
-              },
-              {
-                "keyword": "first strike",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "color",
-                  "value": "B"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -80800,38 +79180,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-force-of-despair",
-    "name": "Force of Despair",
-    "handledLines": [
-      "Destroy all creatures that entered this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy all creatures that entered this turn.",
-        "effects": [
-          {
-            "op": "destroyEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "enteredThisTurn"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-forge-of-heroes",
@@ -86129,30 +84477,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hookblade-veteran",
-    "name": "Hookblade Veteran",
-    "handledLines": [
-      "During your turn, this creature has flying."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
         }
       ]
     },
@@ -91480,66 +89804,6 @@
     }
   },
   {
-    "oracleId": "oracle-liberated-dwarf",
-    "name": "Liberated Dwarf",
-    "handledLines": [
-      "{R}, Sacrifice this creature: Target green creature gets +1/+0 and gains first strike until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice this creature: Target green creature gets +1/+0 and gains first strike until end of turn.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": 1,
-                "target": 0,
-                "toughness": 0
-              },
-              {
-                "keyword": "first strike",
-                "op": "grantKeywordUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "color",
-                  "value": "G"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-library-of-leng",
     "name": "Library of Leng",
     "handledLines": [
@@ -94120,45 +92384,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-merfolk-sovereign",
-    "name": "Merfolk Sovereign",
-    "handledLines": [
-      "{T}: Target Merfolk creature can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target Merfolk creature can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Merfolk"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -99196,54 +97421,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-oran-rief-the-vastwood",
-    "name": "Oran-Rief, the Vastwood",
-    "handledLines": [
-      "{T}: Put a +1/+1 counter on each green creature that entered this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Put a +1/+1 counter on each green creature that entered this turn.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "color",
-                      "value": "G"
-                    },
-                    {
-                      "kind": "enteredThisTurn"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-orcish-bowmasters",
     "name": "Orcish Bowmasters",
     "handledLines": [
@@ -101946,44 +100123,6 @@
     }
   },
   {
-    "oracleId": "oracle-quick-draw-katana",
-    "name": "Quick-Draw Katana",
-    "handledLines": [
-      "During your turn, equipped creature gets +2/+0 and has first strike."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 0
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "first strike",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-rabble-rousing",
     "name": "Rabble Rousing",
     "handledLines": [
@@ -104490,42 +102629,6 @@
     "def": {}
   },
   {
-    "oracleId": "oracle-run-amok",
-    "name": "Run Amok",
-    "handledLines": [
-      "Target attacking creature gets +3/+3 and gains trample until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target attacking creature gets +3/+3 and gains trample until end of turn.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 3,
-            "target": 0,
-            "toughness": 3
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "combatRole",
-              "role": "attacking"
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-runechanter-s-pike",
     "name": "Runechanter's Pike",
     "handledLines": [
@@ -105089,88 +103192,6 @@
             }
           },
           "kind": "costReduction"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sandstorm-salvager",
-    "name": "Sandstorm Salvager",
-    "handledLines": [
-      "{2}, {T}: Put a +1/+1 counter on each creature token you control. They gain trample until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Put a +1/+1 counter on each creature token you control. They gain trample until end of turn.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "isToken"
-                    }
-                  ]
-                }
-              },
-              {
-                "keyword": "trample",
-                "op": "grantKeywordEachUntilEot",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "isToken"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -108491,86 +106512,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-skirsdag-high-priest",
-    "name": "Skirsdag High Priest",
-    "handledLines": [
-      "{T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Morbid — {T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "B"
-                  ],
-                  "keywords": [
-                    "flying"
-                  ],
-                  "name": "Demon",
-                  "power": 5,
-                  "subtypes": [
-                    "Demon"
-                  ],
-                  "toughness": 5,
-                  "typeLine": "Token Creature — Demon",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "creaturesDiedThisTurn"
-            },
-            "right": {
-              "kind": "const",
-              "n": 1
-            }
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-skorpekh-destroyer",
     "name": "Skorpekh Destroyer",
     "handledLines": [
@@ -110056,30 +107997,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-spider-girl-legacy-hero",
-    "name": "Spider-Girl, Legacy Hero",
-    "handledLines": [
-      "During your turn, ~ has flying."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "flying",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-spider-ham-peter-porker",
     "name": "Spider-Ham, Peter Porker",
     "handledLines": [
@@ -110726,55 +108643,6 @@
     }
   },
   {
-    "oracleId": "oracle-steel-overseer",
-    "name": "Steel Overseer",
-    "handledLines": [
-      "{T}: Put a +1/+1 counter on each artifact creature you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Put a +1/+1 counter on each artifact creature you control.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "+1/+1",
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-step-through",
     "name": "Step Through",
     "handledLines": [
@@ -111158,64 +109026,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-street-riot",
-    "name": "Street Riot",
-    "handledLines": [
-      "During your turn, creatures you control get +1/+0 and have trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 0
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "condition": {
-            "kind": "yourTurn"
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-strength-of-will",
     "name": "Strength of Will",
     "handledLines": [
@@ -111560,47 +109370,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-sunblast-angel",
-    "name": "Sunblast Angel",
-    "handledLines": [
-      "When this creature enters, destroy all tapped creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, destroy all tapped creatures.",
-          "effects": [
-            {
-              "op": "destroyEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "tapped"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-sundering-growth",
@@ -114693,50 +112462,6 @@
     }
   },
   {
-    "oracleId": "oracle-thousand-winds",
-    "name": "Thousand Winds",
-    "handledLines": [
-      "When this creature is turned face up, return all other tapped creatures to their owners' hands."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature is turned face up, return all other tapped creatures to their owners' hands.",
-          "effects": [
-            {
-              "op": "returnToHandEach",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "tapped"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "turnedFaceUp"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-thrakkus-the-butcher",
     "name": "Thrakkus the Butcher",
     "handledLines": [
@@ -117766,85 +115491,6 @@
               },
               "kind": "mana"
             },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-undercity-scrounger",
-    "name": "Undercity Scrounger",
-    "handledLines": [
-      "{T}: Create a Treasure token. Activate only if a creature died this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Create a Treasure token. Activate only if a creature died this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [],
-                  "manaAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "tap"
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ],
-                      "units": [
-                        [
-                          "W",
-                          "U",
-                          "B",
-                          "R",
-                          "G"
-                        ]
-                      ]
-                    }
-                  ],
-                  "name": "Treasure",
-                  "power": null,
-                  "subtypes": [
-                    "Treasure"
-                  ],
-                  "toughness": null,
-                  "typeLine": "Artifact — Treasure",
-                  "types": [
-                    "Artifact"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "kind": "compareValues",
-            "left": {
-              "kind": "creaturesDiedThisTurn"
-            },
-            "right": {
-              "kind": "const",
-              "n": 1
-            }
-          },
-          "costs": [
             {
               "kind": "tap"
             }

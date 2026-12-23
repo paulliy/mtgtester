@@ -227,6 +227,7 @@ import {
   spellHasConvoke,
   sacrificeCandidateAllowed,
   canBeSacrificed,
+  payingCosts,
   selfMayTap,
   resolveConditionalUnits,
   resolveDynamicAmount,
@@ -1069,12 +1070,15 @@ function* gainLifeForPlayers(
   grants: readonly { player: EnginePlayerState; amount: number }[],
 ): GameGen<void> {
   const gains: { player: EnginePlayerState; amount: number }[] = [];
+  const losses: { player: EnginePlayerState; amount: number }[] = [];
   for (const { player, amount } of grants) {
     if (amount <= 0 || playerLifeLocked(ctx, player.id) || lifeGainProhibited(ctx, player.id))
       continue;
     const replaced = yield* replaceLifeGain(ctx, player, amount);
     if (replaced > 0) gains.push({ player, amount: replaced });
+    else if (replaced < 0) losses.push({ player, amount: -replaced });
   }
+  for (const { player, amount } of losses) loseLife(ctx, player, amount);
   // A gain is the turn's first when nothing was gained earlier this turn (Vanguard Seraph).
   const first = new Set(
     gains
@@ -1102,7 +1106,8 @@ function* gainLifeForPlayers(
 /**
  * Apply `player`'s life-gain replacements to one gain (CR 616.1): each applies once; when the
  * order changes the result ("plus 1" and "twice that much"), the player chooses which applies
- * first, and the rest are re-checked after each one.
+ * first, and the rest are re-checked after each one. A negative result is a loss of that much life
+ * (Tainted Remedy), which no life-gain replacement applies to any more.
  */
 function* replaceLifeGain(
   ctx: GameContext,
@@ -1117,6 +1122,21 @@ function* replaceLifeGain(
   }[] = [];
   const perCard = new Map<string, number>();
   for (const entry of gatherRuleStatics(ctx)) {
+    if (
+      entry.static.kind === 'opponentLifeGainBecomesLoss' &&
+      entry.controllerId !== player.id &&
+      // With one applied there is no gain left for a second one.
+      !replacements.some((replacement) => replacement.apply(1) < 0)
+    ) {
+      const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+      replacements.push({
+        id: `${entry.sourceCardId}:loss`,
+        source,
+        label: `${source?.name ?? entry.sourceCardId}: lose that much life instead`,
+        apply: (gain) => -gain,
+      });
+      continue;
+    }
     if (entry.static.kind !== 'lifeGainReplacement' || entry.controllerId !== player.id) continue;
     const n = perCard.get(entry.sourceCardId) ?? 0;
     perCard.set(entry.sourceCardId, n + 1);
@@ -1135,13 +1155,13 @@ function* replaceLifeGain(
     });
   }
   let pending = replacements;
-  while (pending.length > 0) {
+  while (pending.length > 0 && amount > 0) {
     let next = pending[0]!;
     if (pending.length > 1) {
       const finals = new Set(
         pending.map((first) =>
           [first, ...pending.filter((other) => other !== first)].reduce(
-            (gain, replacement) => replacement.apply(gain),
+            (gain, replacement) => (gain < 0 ? gain : replacement.apply(gain)),
             amount,
           ),
         ),
@@ -1510,7 +1530,13 @@ function* discardAtRandomCards(
  * Pay the non-mana components of a spell's additional casting cost. Mana components are folded
  * into the normal payment plan before this generator is called.
  */
-export function* paySpellAdditionalCosts(
+export function paySpellAdditionalCosts(
+  ...args: Parameters<typeof paySpellAdditionalCostsNow>
+): GameGen<CostPaymentFacts> {
+  return payingCosts(args[0], paySpellAdditionalCostsNow(...args));
+}
+
+function* paySpellAdditionalCostsNow(
   ctx: GameContext,
   player: EnginePlayerState,
   costs: readonly AbilityCost[],
@@ -5262,6 +5288,19 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'removeAllCounters': {
+        const id = ref(effect.target);
+        const permanent = id === null ? undefined : findPermanent(ctx, id);
+        if (permanent === undefined) break;
+        const time = counterCount(permanent.counters, 'time');
+        for (const [counter, count] of Object.entries(permanent.counters)) {
+          delete permanent.counters[counter];
+          if (count > 0) emit(ctx, 'removeCounter', { target: permanent.name, counter, count });
+        }
+        expireCounterBoundAttackRestrictions(permanent);
+        if (time > 0) queueVanishingSacrifice(ctx, permanent, time);
+        break;
+      }
       case 'removeCountersEach': {
         // The counterpart to `putCountersEach`, and NOT symmetric with it: removal is capped at
         // what is actually there (CR 122.1c — you cannot remove counters a permanent lacks), and
@@ -5815,6 +5854,31 @@ function* executeAbilityEffects(
         // negative total double further below zero).
         if (target.life > 0) yield* gainLife(ctx, target, target.life);
         else if (target.life < 0) loseLife(ctx, target, -target.life);
+        break;
+      }
+      case 'exchangeLifeTotals':
+      case 'exchangeChosenLifeTotals': {
+        const ids =
+          effect.op === 'exchangeLifeTotals'
+            ? [controller.id, ref(effect.target)]
+            : [...chosenReferents(effect.targetSlot)];
+        const [first, second] = ids.map((id) =>
+          ctx.state.players.find((p) => p.id === id && !p.hasLost),
+        );
+        // With either player gone or no longer a legal target, nothing is exchanged.
+        if (first === undefined || second === undefined) break;
+        const [low, high] = first.life <= second.life ? [first, second] : [second, first];
+        const difference = high.life - low.life;
+        // CR 701.12c, 119.7, 119.8: no exchange if either couldn't gain or lose their part of it.
+        if (
+          difference === 0 ||
+          playerLifeLocked(ctx, low.id) ||
+          playerLifeLocked(ctx, high.id) ||
+          lifeGainProhibited(ctx, low.id)
+        )
+          break;
+        loseLife(ctx, high, difference);
+        yield* gainLife(ctx, low, difference);
         break;
       }
       case 'setLifeTotal': {
@@ -10037,6 +10101,39 @@ function* executeAbilityEffects(
           expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
         });
         emit(ctx, 'cantBlockThisTurn', { source: source.name });
+        break;
+      }
+      case 'cantAttackOrBlockThisTurn': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent === undefined) break;
+        const expires = { kind: 'thisTurn' as const, turn: ctx.state.turnNumber };
+        (ctx.state.attackRequirements ??= []).push({
+          id: `ar-${ctx.state.nextObjectNum++}`,
+          controllerId: controller.id,
+          sourceCardId: source.cardId,
+          affects: { kind: 'objects', objectIds: [permanent.id] },
+          requirements: [],
+          // Attacking is limited to an empty set of creatures: this one can't attack at all.
+          restrictions: [{ kind: 'cantAttackExcept', objectIds: [] }],
+          expires,
+        });
+        (ctx.state.blockRestrictions ??= []).push({
+          id: `br-${ctx.state.nextObjectNum++}`,
+          controllerId: controller.id,
+          objectIds: [permanent.id],
+          expires,
+        });
+        emit(ctx, 'cantAttackOrBlockThisTurn', { source: source.name, target: permanent.name });
+        break;
+      }
+      case 'removeTargetFromCombat': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent === undefined) break;
+        removeFromCombat(ctx, permanent);
+        emit(ctx, 'removedFromCombat', { source: source.name, count: 1 });
+        if (effect.untap === true) untapPermanent(ctx, permanent);
         break;
       }
       case 'cantBlockEach': {
@@ -14872,7 +14969,13 @@ function tapCostOptions(
  * Sacrifice is applied last so a tap/counter cost on the same permanent is recorded on a
  * permanent that still exists.
  */
-export function* payAbilityCosts(
+export function payAbilityCosts(
+  ...args: Parameters<typeof payAbilityCostsNow>
+): GameGen<CostPaymentFacts> {
+  return payingCosts(args[0], payAbilityCostsNow(...args));
+}
+
+function* payAbilityCostsNow(
   ctx: GameContext,
   player: EnginePlayerState,
   perm: EnginePermanent,

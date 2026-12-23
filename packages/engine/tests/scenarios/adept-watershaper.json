@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Adept Watershaper",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Blast",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}{R}",
+      "oracleText": "Destroy all creatures."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "adept-watershaper-tapped-creatures-survive",
+      "title": "Adept Watershaper: your other tapped creatures are indestructible",
+      "clauses": [1],
+      "instructions": [
+        "Cast Adept Watershaper.",
+        "Cast Scenario Blast, which destroys all creatures, with Scenario Bear tapped and Scenario Elf untapped."
+      ],
+      "expectedOutcome": "Scenario Bear survives. Scenario Elf and Adept Watershaper die.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Scenario Elf"
+          ],
+          "hand": ["Adept Watershaper", "Scenario Blast"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Adept Watershaper/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Elf", "Adept Watershaper"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2316 | 12.53% |
-| subject | 1470 | 6.71% |
-| effect | 1378 | 5.94% |
+| line | 2345 | 12.63% |
+| subject | 1455 | 6.68% |
+| effect | 1378 | 5.92% |
 | trigger event | 176 | 0.74% |
 | cost | 174 | 0.73% |
-| target | 147 | 0.62% |
-| condition | 133 | 0.53% |
-| amount | 91 | 0.33% |
+| target | 142 | 0.60% |
+| condition | 122 | 0.49% |
+| amount | 93 | 0.34% |
 | card filter | 21 | 0.06% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2316)
+## line (2345)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1470)
+## subject (1455)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
@@ -50,10 +50,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `this creature` (Temur Sabertooth, Roil Elemental, Mind Flayer)
-- 8 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
-- 7 × `players` (Everybody Lives!, Winter Moon, Winter Orb)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
 - 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
+- 7 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
+- 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 
 ## effect (1378)
 
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (147)
+## target (142)
 
 - 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -124,30 +124,30 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
-- 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 
-## condition (133)
+## condition (122)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
-- 2 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring)
 - 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
 - 2 × `this creature remains on the battlefield` (Tishana's Tidebinder, Sower of Temptation)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `it remains exiled` (Ramirez DePietro, Pillager, Kheru Spellsnatcher)
-- 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
-- 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
 - 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
 - 2 × `this card is in your graveyard` (Riftstone Portal, Glory)
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
+- 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
+- 1 × `it's the first combat phase of the turn` (Genji Glove)
+- 1 × `you control a legendary creature` (The Shire)
 
-## amount (91)
+## amount (93)
 
-- 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
+- 16 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)

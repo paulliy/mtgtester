@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "card": "Winter Orb",
+  "scenarios": [
+    {
+      "id": "winter-orb-one-land-untaps",
+      "title": "Winter Orb: a player untaps only one land",
+      "clauses": [1],
+      "instructions": [
+        "Start on P4's turn, then go to P1's. P1 has Winter Orb and a tapped Forest, Island and Swamp.",
+        "Choose Island as the land that untaps."
+      ],
+      "expectedOutcome": "Only Island untaps.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Winter Orb",
+            {
+              "card": "Forest",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "tapped": true
+            },
+            {
+              "card": "Swamp",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Untap Island/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "winter-orb-cast",
+      "title": "Winter Orb: cast for two mana",
+      "clauses": [1],
+      "instructions": ["Cast Winter Orb with two Plains."],
+      "expectedOutcome": "Winter Orb is on the battlefield, untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains"],
+          "hand": ["Winter Orb"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Winter Orb/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Winter Orb"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Winter Orb",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "winter-orb-tapped-does-nothing",
+      "title": "Winter Orb: tapped, it limits nothing",
+      "clauses": [1],
+      "instructions": ["Pass to P2's turn with Winter Orb tapped."],
+      "expectedOutcome": "Both of P2's lands untap.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Winter Orb",
+              "tapped": true
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Forest",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P2",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "player": "P2",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

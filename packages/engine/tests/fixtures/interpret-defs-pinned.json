@@ -40175,7 +40175,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Draw a card",
+          "description": "{4}, {T}: Draw a card. Activate only if you control a creature with toughness 4 or greater.",
           "effects": [
             {
               "count": {
@@ -40197,12 +40197,12 @@
             "kind": "allOf",
             "of": [
               {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
                 "kind": "toughnessAtLeast",
                 "n": 4
+              },
+              {
+                "kind": "type",
+                "value": "Creature"
               }
             ]
           }

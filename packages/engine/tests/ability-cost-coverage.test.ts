@@ -89,7 +89,7 @@ describe('ability cost coverage', () => {
   });
 
   it('has a payment arm in payAbilityCosts for every cost kind', () => {
-    const handled = armsIn('effects/resolve.ts', 'export function* payAbilityCosts');
+    const handled = armsIn('effects/resolve.ts', 'function* payAbilityCostsNow');
     const missing = [...declared]
       .filter((kind) => kind in SPELL_ONLY_COSTS === false)
       .filter((kind) => kind in PAID_ON_A_ZONE_PATH === false)

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Tainted Remedy",
+  "supportCards": [
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Each player gains 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tainted-remedy-opponents-lose-life",
+      "title": "Tainted Remedy: life opponents would gain is lost instead",
+      "clauses": [1],
+      "instructions": [
+        "Cast Tainted Remedy.",
+        "Cast Scenario Feast, with which each player gains 3 life."
+      ],
+      "expectedOutcome": "P1 gains 3 life, to 43. Each opponent loses 3 life, to 37.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Tainted Remedy", "Scenario Feast"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tainted Remedy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}
