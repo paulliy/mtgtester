@@ -13,7 +13,7 @@ const fields = {
   >,
   gainLife: { op: true, amount: true } satisfies Fields<Extract<ManaRider, { op: 'gainLife' }>>,
   putCounters: { op: true, target: true, counter: true, count: true } satisfies Fields<
-    Extract<ManaRider, { op: 'putCounters' }>
+    Omit<Extract<ManaRider, { op: 'putCounters' }>, 'onlyIf'>
   >,
 } satisfies Record<ManaRider['op'], object>;
 

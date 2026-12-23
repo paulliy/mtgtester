@@ -1453,14 +1453,6 @@
       "reason": "The schema cannot exclude the targeted creature from 'each other creature' damage, and has no delayed exile-and-play effect for your creatures that die this turn."
     },
     {
-      "name": "Knight of New Alara",
-      "rank": 6921,
-      "decks": 21270,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No selector matches multicolored creatures, and no value counts a creature's colors for a +1/+1 per color bonus."
-    },
-    {
       "name": "Town Greeter",
       "rank": 7397,
       "decks": 19356,
@@ -1749,6 +1741,10 @@
     },
     {
       "name": "Jin-Gitaxias, Core Augur",
+      "by": "modeled"
+    },
+    {
+      "name": "Knight of New Alara",
       "by": "modeled"
     },
     {

@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "943044308f8ba47fb5fd07afa345eb8042fc5e12b3fabb2d27d9fe15ccae1c13",
+      "card": {
+        "oracleId": "839fb071-6585-4f3e-a13e-1c14779b401a",
+        "scryfallId": "fd210c45-57f3-4d7d-93ba-81fe4298ade3",
+        "name": "Alpha Status",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 for each other creature on the battlefield that shares a creature type with it.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1ccd7d311c121e0305bf307f2c1e811d226ce629f502be2425a22d140d23690d",
+      "card": {
+        "oracleId": "92380c57-0a92-48eb-b562-2be149b5792a",
+        "scryfallId": "cd4aee25-496d-453e-95b7-d773fe21cacc",
+        "name": "Angel of Suffering",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Nightmare Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare",
+          "Angel"
+        ],
+        "oracleText": "Flying\nIf damage would be dealt to you, prevent that damage and mill twice that many cards.",
+        "power": "5",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "36ae0031c197dc3407b828c5b88e7857e851b8b82528180b20fe60c2be034d48",
+      "card": {
+        "oracleId": "7e81853c-d0c0-40bc-80fc-13a5964878b2",
+        "scryfallId": "142c5b67-5de9-41da-b57f-7ce771457a3e",
+        "name": "Ascendant Packleader",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Wolf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wolf"
+        ],
+        "oracleText": "This creature enters with a +1/+1 counter on it if you control a permanent with mana value 4 or greater.\nWhenever you cast a spell with mana value 4 or greater, put a +1/+1 counter on this creature.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05e1e860eed514b59ec3075b06350d821b51eabc07c570992cccbef3460f7227",
+      "card": {
+        "oracleId": "1b70d7fa-ba2c-4945-b8fd-23623b88c036",
+        "scryfallId": "ff80029e-650e-469d-8393-0edf7d9cd695",
+        "name": "Blessed Sanctuary",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Prevent all noncombat damage that would be dealt to you and creatures you control.\nWhenever a nontoken creature you control enters, create a 2/2 white Unicorn creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fdc45ad96cfdeb87d8e0bf48152b29b7639bd5297c6a788ed6fd6cd9394d2f83",
+      "card": {
+        "oracleId": "5f7f133e-58ea-41ab-b1be-be4b400fac4c",
+        "scryfallId": "513d4c36-6ad4-4ee9-b161-3136eb59504f",
+        "name": "Coat of Arms",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it. (For example, if two Goblin Warriors and a Goblin Shaman are on the battlefield, each gets +2/+2.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "089e896ef83c30d04f65f02a90add1a4f4e9083d4e1be1dd9fd05250be51cc39",
+      "card": {
+        "oracleId": "649e4969-71d4-434f-85b0-205ec2c6b24f",
+        "scryfallId": "1ec084cc-997d-4079-b445-8f701ec3c277",
+        "name": "Collective Inferno",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAs this enchantment enters, choose a creature type.\nDouble all damage that sources you control of the chosen type would deal.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double",
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e094065c2bbdde25346452d1774e3c463c7f5ba0eb3a0508f5d44f07b35d244",
+      "card": {
+        "oracleId": "3383a72f-fb83-4b9a-aca6-b736ed929c2e",
+        "scryfallId": "9dc4ac6f-0005-47f8-bee9-10429cc542e4",
+        "name": "Curse of Bloodletting",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura Curse",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura",
+          "Curse"
+        ],
+        "oracleText": "Enchant player\nIf a source would deal damage to enchanted player, it deals double that damage to that player instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "194bf1b939d804cb5d5a2e5480dc8e8e2a89b598ed823425475372bafa19ecb1",
+      "card": {
+        "oracleId": "5d520dd4-7986-41fa-ab94-9226da751668",
+        "scryfallId": "2234df89-0835-4a17-b5d8-2334ee8f692d",
+        "name": "Djeru, With Eyes Open",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "Vigilance\nWhen Djeru enters, you may search your library for a planeswalker card, reveal it, put it into your hand, then shuffle.\nIf a source would deal damage to a planeswalker you control, prevent 1 of that damage.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e9f4f34830e001914a1d857ec133e91d087a4356f5ada724e825db7430f05855",
+      "card": {
+        "oracleId": "7d8b53f4-bdb5-4ba1-b6c0-f4846d8d3565",
+        "scryfallId": "b52ba87f-3ac7-4f32-901c-d089df979f94",
+        "name": "Emissary Escort",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Robot Soldier",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Robot",
+          "Soldier"
+        ],
+        "oracleText": "This creature gets +X/+0, where X is the greatest mana value among other artifacts you control.",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c27364695224bc139a0a64da9997bf9e567746e9a659a8602373f4f3e7ad65c1",
+      "card": {
+        "oracleId": "13daa21c-278d-45bd-9a6e-a77d6a558453",
+        "scryfallId": "51352127-1f86-42e9-b4ca-2fd58b14e86b",
+        "name": "Fated Firepower",
+        "manaCost": "{X}{R}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Flash\nThis enchantment enters with X fire counters on it.\nIf a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus an amount of damage equal to the number of fire counters on this enchantment instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "510dae8d1b092b3981adcf41aace2b2c822bef7ac8aef9f349e4d14846dbbfcf",
+      "card": {
+        "oracleId": "4a7fef1e-3f11-4350-86da-6f1315fedc53",
+        "scryfallId": "5976e8d8-5122-4423-b3eb-61170390ad7a",
+        "name": "Ferocious Tigorilla",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Cat Ape",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Ape"
+        ],
+        "oracleText": "This creature enters with your choice of a trample counter or a menace counter on it. (A creature with menace can't be blocked except by two or more creatures.)",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "17d2dd1ce60479a33ee5f36c6a2b84e361723c729f4b28b6910f8825a75c8dea",
+      "card": {
+        "oracleId": "dbf64afa-ace6-44b9-b47f-750c7e52cc29",
+        "scryfallId": "f3af0acc-258e-4979-bab7-7792006ec7bc",
+        "name": "Fire Servant",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "If a red instant or sorcery spell you control would deal damage, it deals double that damage instead.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4d7fda07d544c07000802fb0a5b06e4bc17c38664cbe4e64333c6f52ee5dd292",
+      "card": {
+        "oracleId": "adf9aed9-dd63-48da-b799-ea94839fc22a",
+        "scryfallId": "39bda1b4-3f02-4cbc-9573-f5b6e6c991d5",
+        "name": "Hancock, Ghoulish Mayor",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Zombie Mutant Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Mutant",
+          "Advisor"
+        ],
+        "oracleText": "Each other creature you control that's a Zombie or Mutant gets +X/+X, where X is the number of counters on Hancock.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Undying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aa41d4f50152218ed31a6e0c7c6b92ce3fbad7786f6247f1974b3d2b9edcaac6",
+      "card": {
+        "oracleId": "c8f8b4ed-8455-45cd-a24c-e2f42cd5e5b1",
+        "scryfallId": "3cebccbb-dde2-41fe-bfdc-0a46ee185749",
+        "name": "Hawkeye, Young Avenger",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Archer Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Archer",
+          "Hero"
+        ],
+        "oracleText": "Reach\nIf a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, instead it deals that much damage plus X, where X is Hawkeye's power.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d9bf04445b840b58ed2b01e50f4b3767e507e272e60f132eb50489a3a37da159",
+      "card": {
+        "oracleId": "cef72b9b-91b1-47ff-ab6e-91d3c548e98b",
+        "scryfallId": "0215cbbf-7bac-4ff7-bceb-23d728797848",
+        "name": "Ironscale Hydra",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Hydra",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Hydra"
+        ],
+        "oracleText": "If a creature would deal combat damage to this creature, prevent that damage and put a +1/+1 counter on this creature.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0675500f40409834e76a75cd7c9ee7166ce4edd0d79390a0ede35a1258ab59da",
+      "card": {
+        "oracleId": "170856f4-7c9d-494b-9bae-20e4d9eba0da",
+        "scryfallId": "10076adb-8bd2-4a65-9ee6-192ecd79cc2b",
+        "name": "Knight of New Alara",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Each other multicolored creature you control gets +1/+1 for each of its colors.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "751beba19722ba56f85ac4fa3cdf26a04302974bb796e3a4758176dbce523e35",
+      "card": {
+        "oracleId": "8806ee05-10d5-4492-b672-2f6bcab94be0",
+        "scryfallId": "1afe55c3-53c3-4257-afb6-32a553639f50",
+        "name": "Knowledge Is Power",
+        "manaCost": "{3}{W}{U}",
+        "cmc": 5,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7884e4162186ad5a2acfaaec7c1684c39f78171c86901c2881fce215819a4bd8",
+      "card": {
+        "oracleId": "726cd041-5d0b-436c-bced-9335f56c0b0d",
+        "scryfallId": "62a78aae-598e-4f2b-a7bc-c3afc1d0d191",
+        "name": "Kyler, Sigardian Emissary",
+        "manaCost": "{3}{G}{W}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Cleric",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Whenever another Human you control enters, put a +1/+1 counter on Kyler.\nOther Humans you control get +1/+1 for each counter on Kyler.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a63b3928de2a265db0aa06d013d3dbedbd640d05ee21b402d952b145e3141680",
+      "card": {
+        "oracleId": "bdf476e5-1d57-4b17-b45b-d52fd75aadeb",
+        "scryfallId": "1b0502c5-43d0-4c36-b585-e5507134bf9e",
+        "name": "Lake of the Dead",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "If this land would enter, sacrifice a Swamp instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {B}.\n{T}, Sacrifice a Swamp: Add {B}{B}{B}{B}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dc558d0b42e7d99d5aa5d554e8fce05508a58cfafb77dceb1a26541e7705359e",
+      "card": {
+        "oracleId": "01fc5bb3-ebd7-4ab4-8aef-2ece1e1d9b7c",
+        "scryfallId": "2e5cd12a-2a07-44a8-8eac-de00d26fe9e3",
+        "name": "Lotus Vale",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add three mana of any one color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "926904acc6557d2a8f7405ecf26928a03c72c0f99c39f44f86f036385f7ce5ce",
+      "card": {
+        "oracleId": "a4f99939-4b70-41ee-ad38-2dda56dbc9ce",
+        "scryfallId": "041cc6b1-61c8-4c34-86fc-d647ce306f59",
+        "name": "Narnam Renegade",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Warrior"
+        ],
+        "oracleText": "Deathtouch\nRevolt — This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control this turn.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Revolt",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "04f958d145c07e0f1e9ba3fc90cd0a02309d7337f8259ed586fc72f6bab5ded2",
+      "card": {
+        "oracleId": "75ec25b3-ae91-46be-af8b-2649727638f4",
+        "scryfallId": "111f2e18-43b7-4a80-b53a-ed1cc14e500d",
+        "name": "Panther Habit",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "If equipped creature would be dealt damage, prevent that damage and put that many +1/+1 counters on it.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b3be77125693e472e3039fd69a769321a8bfb4e94aec3b2009e68ec54452f34b",
+      "card": {
+        "oracleId": "6ee68855-c8c5-422b-88da-163c09a96416",
+        "scryfallId": "75a4e843-937c-47fb-8768-0f42c5cb4e4f",
+        "name": "Scorched Ruins",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {C}{C}{C}{C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a5597e49123e2781227f992370ab7525823d73a10cfce65dffb65538bd9184e7",
+      "card": {
+        "oracleId": "83db5c28-e172-4a4d-9324-ed5ade5255bc",
+        "scryfallId": "ae5b78f5-6a49-4433-a42b-5abf5ea60919",
+        "name": "Stoneforge Masterwork",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1a2756b9de278a30f919bf9a4cb2e1e6359343476b0bdfb1f06154d4c6cf8d28",
+      "card": {
+        "oracleId": "1f499d39-b963-45c0-9604-d3cab98c9e05",
+        "scryfallId": "83c1ba83-c394-4ff1-b2ba-56907403162a",
+        "name": "Temple Altisaur",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e66aa26334ee0dbaacc214eefc061082936754bca47c221a552d885501308968",
+      "card": {
+        "oracleId": "2e3ec514-fc9e-4964-a493-2a6cc9e63630",
+        "scryfallId": "7f1bb4c5-99be-46cc-ad54-7affb5f0144c",
+        "name": "The Mindskinner",
+        "manaCost": "{U}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment Creature — Nightmare",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare"
+        ],
+        "oracleText": "The Mindskinner can't be blocked.\nIf a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards.",
+        "power": "10",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

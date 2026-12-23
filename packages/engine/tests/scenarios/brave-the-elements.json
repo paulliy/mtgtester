@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Brave the Elements",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Quake",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Quake deals 2 damage to each creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brave-the-elements-white-creatures-only",
+      "title": "Brave the Elements: white creatures only",
+      "clauses": [1],
+      "instructions": [
+        "Cast Brave the Elements and choose red.",
+        "Play a Mountain, then cast Scenario Quake, a red spell that deals 2 damage to each creature."
+      ],
+      "expectedOutcome": "Scenario Knight, which is white, survives. Scenario Bear, which is green, dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Knight", "Scenario Bear", "Plains"],
+          "hand": ["Brave the Elements", "Mountain", "Scenario Quake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Brave the Elements/"
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from R"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Knight"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "brave-the-elements-wrong-color",
+      "title": "Brave the Elements: the wrong color",
+      "clauses": [1],
+      "instructions": [
+        "Cast Brave the Elements and choose blue.",
+        "Play a Mountain, then cast Scenario Quake, a red spell."
+      ],
+      "expectedOutcome": "Scenario Knight dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Knight", "Plains"],
+          "hand": ["Brave the Elements", "Mountain", "Scenario Quake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Brave the Elements/"
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from U"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Knight"]
+          }
+        }
+      ]
+    }
+  ]
+}

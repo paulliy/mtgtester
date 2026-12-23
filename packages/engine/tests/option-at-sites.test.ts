@@ -296,7 +296,7 @@ describe('an out-of-range answer at an optionAt site throws EngineInvariantError
     expect(site).toBe('resolve.addManaFromAbility');
   });
 
-  it('damageModifiers.applyDamageModifiers', () => {
+  it('damageModifiers.runDamageModifiers', () => {
     const ctx = pod(2, 'option-at-damage-order');
     const shieldSource = permanentSource(spawn(ctx, 'P1', named('Shield Source')));
     // Two prevention shields over the same damage; the one-shot's consequence differs by order,
@@ -319,7 +319,7 @@ describe('an out-of-range answer at an optionAt site throws EngineInvariantError
         { strict: true },
       ),
     );
-    expect(site).toBe('damageModifiers.applyDamageModifiers');
+    expect(site).toBe('damageModifiers.runDamageModifiers');
   });
 
   it('sba.pushTriggerOnStack.modes', () => {

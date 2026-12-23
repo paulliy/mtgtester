@@ -107,7 +107,7 @@ function legalFreeCastSelections(
   }
   for (const { definition, ...variant } of variants) {
     if (!spellAllowed(definition)) continue;
-    if (castingSpellsBlockedFor(ctx, controllerId, definition)) continue;
+    if (castingSpellsBlockedFor(ctx, controllerId, definition, card)) continue;
     // "Cast this spell only during an opponent's turn" holds however it is cast (CR 601.3), so a
     // free cast the restriction forbids is never offered: `castSpell` would refuse it.
     if (

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Narnam Renegade",
+  "supportCards": [
+    {
+      "name": "Scenario Clearing",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target land."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "narnam-renegade-after-a-land-left",
+      "title": "Narnam Renegade: a land left, so it enters bigger",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Clearing on your own Swamp, then play a Forest.",
+        "Cast Narnam Renegade."
+      ],
+      "expectedOutcome": "Narnam Renegade has a +1/+1 counter and deathtouch.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Swamp"],
+          "hand": ["Scenario Clearing", "Forest", "Narnam Renegade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Clearing/",
+          "targets": ["Swamp"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Narnam Renegade/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Narnam Renegade",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Narnam Renegade",
+            "player": "P1",
+            "has": ["deathtouch"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "narnam-renegade-nothing-left",
+      "title": "Narnam Renegade: nothing left, no counter",
+      "clauses": [2],
+      "instructions": ["Cast Narnam Renegade."],
+      "expectedOutcome": "Narnam Renegade is 1/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest"],
+          "hand": ["Narnam Renegade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Narnam Renegade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Narnam Renegade",
+            "power": 1,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

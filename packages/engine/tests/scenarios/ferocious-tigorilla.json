@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Ferocious Tigorilla",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "ferocious-tigorilla-trample",
+      "title": "Ferocious Tigorilla: choose trample",
+      "clauses": [1],
+      "instructions": ["Cast Ferocious Tigorilla and choose the trample counter."],
+      "expectedOutcome": "Ferocious Tigorilla has trample and not menace.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Ferocious Tigorilla"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ferocious Tigorilla/"
+        },
+        {
+          "player": "P1",
+          "choose": "trample counter"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Ferocious Tigorilla",
+            "player": "P1",
+            "has": ["trample"],
+            "lacks": ["menace"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferocious-tigorilla-menace",
+      "title": "Ferocious Tigorilla: choose menace",
+      "clauses": [1],
+      "instructions": ["Cast Ferocious Tigorilla and choose the menace counter."],
+      "expectedOutcome": "Ferocious Tigorilla has menace and not trample.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Ferocious Tigorilla"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ferocious Tigorilla/"
+        },
+        {
+          "player": "P1",
+          "choose": "menace counter"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Ferocious Tigorilla",
+            "player": "P1",
+            "has": ["menace"],
+            "lacks": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

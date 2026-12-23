@@ -175,6 +175,9 @@ export function prepareScenario(ctx: GameContext, spec: PreparedScenarioSpec): v
       }
     }
   }
+  // Every player has had an upkeep since these permanents arrived, so none of them owes its echo
+  // cost at the next one (CR 702.30a).
+  for (const player of ctx.state.players) player.upkeepsBegun = 1;
   // Resolved once the whole battlefield exists, so the host may be listed after its attachment.
   for (const { permanent, host } of pendingAttachments) {
     const target = ctx.state.battlefield.find(

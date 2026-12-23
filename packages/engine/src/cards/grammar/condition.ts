@@ -18,7 +18,18 @@ import { STARTING_LIFE, anyOfConditions, countPermanents } from '../condition';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
-import { OTHER, allOf, anyOf, named, not, ofSubtype, ofSupertype, ofType } from '../selector';
+import {
+  OTHER,
+  allOf,
+  anyOf,
+  manaValueAtLeast,
+  manaValueAtMost,
+  named,
+  not,
+  ofSubtype,
+  ofSupertype,
+  ofType,
+} from '../selector';
 import { noteSlotFailure } from './diagnostics';
 
 /** The intervening-if clause (CR 603.4): "…, if you control a Dragon, draw a card". */
@@ -672,9 +683,13 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       const noun = some[2] as string;
       // "if you control a creature with flying" (Winged Words): the keyword clause the mass
       // subject grammar reads, judged on current characteristics as the condition is checked.
+      // "A permanent with mana value 4 or greater" (Ascendant Packleader): any permanent.
+      const bound = noun.match(/^permanents? with mana value (\d+) or (greater|less)$/);
       const selector =
-        parseSubject(noun, card) ??
-        (/ with(?:out)? [a-z ]+$/.test(noun) ? parseMassSubject(noun, card) : null);
+        bound !== null
+          ? (bound[2] === 'greater' ? manaValueAtLeast : manaValueAtMost)(Number(bound[1]))
+          : (parseSubject(noun, card) ??
+            (/ with(?:out)? [a-z ]+$/.test(noun) ? parseMassSubject(noun, card) : null));
       if (n !== null && selector !== null) return countPermanents(selector, 'you', '>=', n);
     }
   }

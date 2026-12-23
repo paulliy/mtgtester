@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Knight of New Alara",
+  "supportCards": [
+    {
+      "name": "Scenario Drake",
+      "typeLine": "Creature — Drake",
+      "manaCost": "{W}{U}{R}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "knight-of-new-alara-counts-colors",
+      "title": "Knight of New Alara: three colors, +3/+3",
+      "clauses": [1],
+      "instructions": ["Cast Knight of New Alara."],
+      "expectedOutcome": "Scenario Drake is white, blue and red, so it is 4/7.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Plains", "Plains", "Scenario Drake"],
+          "hand": ["Knight of New Alara"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Knight of New Alara/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Drake",
+            "power": 4,
+            "toughness": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "knight-of-new-alara-one-color",
+      "title": "Knight of New Alara: one color gets nothing, and neither does the Knight",
+      "clauses": [1],
+      "instructions": ["Cast Knight of New Alara."],
+      "expectedOutcome": "Scenario Bear is still 2/2 and Knight of New Alara, itself green and white, is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Knight of New Alara"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Knight of New Alara/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Knight of New Alara",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

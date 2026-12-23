@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Giver of Runes",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Quake",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Quake deals 2 damage to each creature."
+    },
+    {
+      "name": "Scenario Tremor",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Tremor deals 2 damage to each creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "giver-of-runes-protects-from-colorless",
+      "title": "Giver of Runes: colorless",
+      "clauses": [1],
+      "instructions": [
+        "Give Scenario Bear protection from colorless.",
+        "Cast Scenario Tremor, a colorless spell that deals 2 damage to each creature."
+      ],
+      "expectedOutcome": "Scenario Bear survives and Giver of Runes dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Giver of Runes", "Scenario Bear", "Mountain"],
+          "hand": ["Scenario Tremor"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Giver of Runes: /",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from colorless"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tremor/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Giver of Runes"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "giver-of-runes-one-quality",
+      "title": "Giver of Runes: only the chosen quality",
+      "clauses": [1],
+      "instructions": [
+        "Give Scenario Bear protection from colorless.",
+        "Cast Scenario Quake, a red spell that deals 2 damage to each creature."
+      ],
+      "expectedOutcome": "Scenario Bear dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Giver of Runes", "Scenario Bear", "Mountain"],
+          "hand": ["Scenario Quake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Giver of Runes: /",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from colorless"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Giver of Runes"]
+          }
+        }
+      ]
+    }
+  ]
+}
