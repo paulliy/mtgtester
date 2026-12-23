@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "card": "Brazen Borrower // Petty Theft",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wisp",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}{U}",
+      "oracleText": "Flying",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brazen-borrower-flash-block",
+      "title": "Brazen Borrower: flash in and block a flyer",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "On P2's turn, P2 attacks P1 with Scenario Wisp. Cast Brazen Borrower with flash before blocks, then block the Wisp."
+      ],
+      "expectedOutcome": "Scenario Wisp dies, and so does Brazen Borrower. P1 still has 40 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Brazen Borrower // Petty Theft"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wisp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Brazen Borrower/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Wisp"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Wisp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Brazen Borrower // Petty Theft"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "brazen-borrower-cant-block-the-bear",
+      "title": "Brazen Borrower: a creature without flying",
+      "clauses": [3],
+      "instructions": ["P2 attacks P1 with Scenario Bear while P1 controls Brazen Borrower."],
+      "expectedOutcome": "Brazen Borrower can't block it, so P1 has 38 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Brazen Borrower // Petty Theft"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Brazen Borrower // Petty Theft"]
+          }
+        }
+      ]
+    }
+  ]
+}

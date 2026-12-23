@@ -138,50 +138,6 @@
       }
     },
     {
-      "id": "charmbreaker-devils",
-      "name": "Charmbreaker Devils",
-      "expected": "different",
-      "origin": "trial 01 audit: the random graveyard card is made a target; the real card does not target",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "upkeep",
-              "player": "you"
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "cardInGraveyard",
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Instant"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Sorcery"
-                    }
-                  ]
-                },
-                "random": true
-              }
-            ],
-            "effects": [
-              {
-                "op": "graveyardToHand",
-                "target": 0
-              }
-            ],
-            "description": "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand."
-          }
-        ]
-      }
-    },
-    {
       "id": "descend-upon-the-sinful",
       "name": "Descend upon the Sinful",
       "expected": "same",

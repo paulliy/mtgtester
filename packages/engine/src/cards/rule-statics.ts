@@ -30,6 +30,14 @@ export type DoubledTriggerEvent =
   'enters' | 'dies' | 'attacks' | 'dealsCombatDamageToPlayer' | 'castsOrCopiesSpell' | 'drawsCard';
 export type RuleStatic =
   | { kind: 'cantBlockMatching'; filter: Selector }
+  /** "This creature can block only creatures with flying" (Brazen Borrower), CR 509.1b. */
+  | { kind: 'canBlockOnly'; blockers: Selector; attackers: Selector }
+  /**
+   * "All damage that would be dealt to you is dealt to enchanted creature instead" (Pariah): a
+   * redirection (CR 614.9), so the damage keeps its source, and what would apply to damage dealt
+   * to that creature then applies to it.
+   */
+  | { kind: 'redirectDamageToYou'; to: Selector }
   /**
    * "Creatures without flying can't attack" (Magus of the Moat), "Enchanted creature can't attack or
    * block" (Pacifism, with `cantBlockMatching`): a restriction on attacking anyone (CR 508.1c).

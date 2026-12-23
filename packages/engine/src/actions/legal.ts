@@ -16,7 +16,9 @@ import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
 import {
   castsItselfFromGraveyard,
+  discardedThisTurn,
   mayCastCommanderFromCommand,
+  mayCastWarped,
   withTemporaryFlashback,
 } from '../casting/permissions';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
@@ -65,7 +67,7 @@ import type {
 } from '../cards/definition';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import type { RuleStatic } from '../cards/rule-statics';
-import { selectMatches } from '../cards/selector';
+import { bindAnnouncedX, selectMatches } from '../cards/selector';
 import type { EngineActionOption } from '../decisions';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
@@ -1671,7 +1673,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                             variant.altIndex !== undefined &&
                             castingDef.alternativeCasts?.[variant.altIndex]?.dashed === true
                               ? 'dash'
-                              : variant.alternativeCast,
+                              : ((variant.altIndex === undefined
+                                  ? undefined
+                                  : castingDef.alternativeCasts?.[variant.altIndex]?.mechanic) ??
+                                variant.alternativeCast),
                         }),
                     ...(energyCost > 0 ? { energyCost } : {}),
                     sourceName: obj.name,
@@ -1987,6 +1992,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             : alt.from === 'graveyard' || alt.from === 'exile'
         )
           continue;
+        if (alt.mechanic === 'mayhem' && !discardedThisTurn(ctx, obj)) continue;
         if (
           alt.condition !== undefined &&
           !evaluateCondition(conditionCtx(), alt.condition, {
@@ -2015,7 +2021,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 ? ' (dash)'
                 : alt.evoked === true
                   ? ' (evoke)'
-                  : ' (alternate cost)',
+                  : ` (${alt.mechanic ?? 'alternate cost'})`,
               0,
               instantSpeed || alt.instantTiming === true,
             );
@@ -2160,6 +2166,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     if (
       (obj.ownerId === player.id && obj.onAdventure === true) ||
       obj.playableUntilEotBy === player.id ||
+      mayCastWarped(ctx, obj, player.id) ||
       // A prepared permanent's prepare-spell copy (CR 722.3c).
       preparedCopyHolder(ctx, obj)?.controllerId === player.id ||
       // Foretold: castable after the turn it was foretold (CR 702.143a).
@@ -2295,6 +2302,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       }
 
       for (const x of xChoices) {
+        // "With mana value X" reads the X announced here (CR 107.3a), so each X has its own targets.
+        const ability = bindAnnouncedX(activated.ability, x);
         const manaCost = reducedWithX(x);
         if (!canPay(manaCost, player.manaEntries, usable, allows, lifeBudget(ctx, player)))
           continue;
@@ -2306,7 +2315,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // attached to is a strict no-op — same state in, same state out — so it is not a
         // meaningful target. Left in, the model can spam it forever for free once the
         // decision cache starts answering it identically every time (ADR 0010).
-        const isAttachAbility = activated.ability.effects.some(
+        const isAttachAbility = ability.effects.some(
           (e: import('../cards/ability').Effect) => e.op === 'attachSelfTo',
         );
         const targetOptionsFor = (spec: TargetSpec): ObjectId[] => {
@@ -2326,11 +2335,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // A modal ability's mode is announced as part of activating it, before its targets
         // (CR 602.2b, 700.2a) — one option per choosable mode, the same "the option menu is the
         // contract" treatment a modal spell gets. A non-modal ability is one `undefined` mode.
-        const modes = activated.ability.modes;
+        const modes = ability.modes;
         const selections: (number[] | undefined)[] =
           modes === undefined
             ? [undefined]
-            : legalAbilityModeSelections(activated.ability, (spec) => targetOptionsFor(spec));
+            : legalAbilityModeSelections(ability, (spec) => targetOptionsFor(spec));
 
         for (const selectedModes of selections) {
           const activeSlots =
@@ -2343,7 +2352,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               : abilityModeLabel(modes, selectedModes);
           const slots: { slot: number; options: ObjectId[] }[] = [];
           let missingTarget = false;
-          for (const [slot, spec] of activated.ability.targets.entries()) {
+          for (const [slot, spec] of ability.targets.entries()) {
             if (!slotIsActive(activeSlots, slot)) continue;
             const targetOptions = targetOptionsFor(spec);
             if (isCountSlot(spec)) {
@@ -2363,7 +2372,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           const option: EngineActionOption = {
             type: 'activateAbility',
             description:
-              `${perm.name}: ${modeLabel ?? activated.ability.description ?? 'activate ability'}` +
+              `${perm.name}: ${modeLabel ?? ability.description ?? 'activate ability'}` +
               (xSymbols > 0 ? ` with X=${x}` : ''),
             payload: {
               kind: 'activateAbility',
@@ -2375,7 +2384,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             data: {
               sourceName: perm.name,
               sourceZone: 'battlefield',
-              abilityDescription: activated.ability.description ?? 'activate ability',
+              abilityDescription: ability.description ?? 'activate ability',
               ...(modeLabel !== undefined ? { modeLabel } : {}),
               manaCost: describeManaCost(manaCost),
               ...paymentPreview(ctx, player, manaCost, jointSources, allows),
@@ -2383,8 +2392,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               // Descriptive policy input only. Include every mode conservatively so
               // smart yield cannot hide an untargeted team buff/protection mode.
               abilityEffectOps: [
-                ...activated.ability.effects,
-                ...(activated.ability.modes?.options.flatMap((mode) => mode.effects) ?? []),
+                ...ability.effects,
+                ...(ability.modes?.options.flatMap((mode) => mode.effects) ?? []),
               ].map((effect) => effect.op),
               ...(xSymbols > 0 ? { x } : {}),
             },
@@ -2399,7 +2408,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           // creature") cannot be offered as independent menus: the cross product would include
           // one object in both slots, which the engine refuses on activation. Offer one action
           // per legal assignment instead, as a spell's targets are (`legalTargetMenus`).
-          const dependent = activated.ability.targets.some(
+          const dependent = ability.targets.some(
             (spec, slot) =>
               slotIsActive(activeSlots, slot) &&
               (spec.differentFromSlots !== undefined ||
@@ -2412,7 +2421,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           }
           for (const menu of legalTargetMenus(
             ctx,
-            activated.ability,
+            ability,
             {
               controllerId: player.id,
               sourceCardId: perm.cardId,

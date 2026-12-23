@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Pernicious Deed",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pernicious-deed-x-two",
+      "title": "Pernicious Deed: X is 2",
+      "clauses": [1],
+      "instructions": ["Activate Pernicious Deed with X = 2."],
+      "expectedOutcome": "Both players lose their permanents with mana value 2 or less, and the 4-mana Ogre and the lands stay.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pernicious Deed", "Forest", "Forest", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Gem", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Pernicious Deed.*X=2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Pernicious Deed", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Gem"],
+            "lacks": ["Scenario Ogre", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pernicious-deed-x-zero",
+      "title": "Pernicious Deed: X is 0",
+      "clauses": [1],
+      "instructions": ["Cast Pernicious Deed, then activate it with X = 0."],
+      "expectedOutcome": "Only Pernicious Deed leaves: every other permanent with a mana value above 0 stays.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Forest", "Forest", "Scenario Bear"],
+          "hand": ["Pernicious Deed"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pernicious Deed/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Pernicious Deed.*X=0/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Pernicious Deed"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -233,6 +233,13 @@ export type Selector =
    * `manaValueAtMost` — not event-only. */
   | { kind: 'manaValueAtLeast'; n: number }
   /**
+   * "with mana value X" / "… X or less" (Gorilla Shaman, Pernicious Deed), X being what was
+   * announced for the ability (CR 107.3a). `bindAnnouncedX` turns it into a number as the ability
+   * is activated; unbound it matches nothing.
+   */
+  | { kind: 'manaValueIsX' }
+  | { kind: 'manaValueAtMostX' }
+  /**
    * "with mana cost {0} or {1}" (Urza's Saga): the printed mana cost itself, not its mana value,
    * so {X} or no mana cost at all never matches. Not event-only, as for the mana value.
    */
@@ -393,6 +400,32 @@ export function bindChosenOption(selector: Selector, chosen: string | undefined)
   }
 }
 
+/** Whether an ability has a "mana value X" in it: asked for every activation offered. */
+const readsAnnouncedX = new WeakMap<object, boolean>();
+
+/**
+ * `value` (an ability, a cost, a target spec) with every "mana value X" in it fixed at the
+ * announced `x` (CR 107.3a). The ability on the stack keeps the number, as its copies do
+ * (CR 707.10).
+ */
+export function bindAnnouncedX<T extends object>(value: T, x: number): T {
+  let reads = readsAnnouncedX.get(value);
+  if (reads === undefined) {
+    reads = JSON.stringify(value).match(/"manaValue(IsX|AtMostX)"/) !== null;
+    readsAnnouncedX.set(value, reads);
+  }
+  if (!reads) return value;
+  const bind = (node: unknown): unknown => {
+    if (Array.isArray(node)) return node.map(bind);
+    if (node === null || typeof node !== 'object') return node;
+    const record = node as Record<string, unknown>;
+    if (record['kind'] === 'manaValueAtMostX') return manaValueAtMost(x);
+    if (record['kind'] === 'manaValueIsX') return allOf(manaValueAtMost(x), manaValueAtLeast(x));
+    return Object.fromEntries(Object.entries(record).map(([key, each]) => [key, bind(each)]));
+  };
+  return bind(value) as T;
+}
+
 export const allOf = (...of: Selector[]): Selector => ({ kind: 'allOf', of });
 export const anyOf = (...of: Selector[]): Selector => ({ kind: 'anyOf', of });
 export const not = (of: Selector): Selector => ({ kind: 'not', of });
@@ -501,6 +534,8 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'controller':
     case 'manaValueAtMost':
     case 'manaValueAtLeast':
+    case 'manaValueIsX':
+    case 'manaValueAtMostX':
     case 'manaCostIs':
     case 'hasAnyCounter':
     case 'hasCounter':
@@ -636,6 +671,9 @@ export function selectMatches(
       return candidate.manaValue !== undefined && candidate.manaValue <= selector.n;
     case 'manaValueAtLeast':
       return candidate.manaValue !== undefined && candidate.manaValue >= selector.n;
+    case 'manaValueIsX':
+    case 'manaValueAtMostX':
+      return false;
     case 'manaCostIs':
       return (
         typeof candidate.manaCostText === 'string' &&

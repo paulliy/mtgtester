@@ -1,3 +1,4 @@
+import { bindAnnouncedX } from '../cards/selector';
 import {
   castSpell,
   chooseCountTargets,
@@ -588,6 +589,8 @@ function* applyPriorityActionBody(
       const activated = (computeCharacteristics(ctx, perm).activatedAbilities ??
         def.activatedAbilities)[payload.index];
       if (activated === undefined) throw new Error('engine bug: activated ability index invalid');
+      // "With mana value X" is fixed at the announced X from here on (CR 107.3a).
+      const ability = bindAnnouncedX(activated.ability, payload.x ?? 0);
       if (
         activated.condition !== undefined &&
         !evaluateCondition(ctx, activated.condition, {
@@ -604,7 +607,7 @@ function* applyPriorityActionBody(
       // CR 601.2b/602.2b: a modal ability's mode was announced by the option itself, before
       // targets. Fold it in now so the stack entry, fizzle check and executor see only the
       // chosen modes' effects, and only those modes' target slots are announced.
-      const modes = activated.ability.modes;
+      const modes = ability.modes;
       if ((modes === undefined) !== (payload.modes === undefined)) {
         throw new Error(`engine bug: mode announcement mismatch for ${perm.name}`);
       }
@@ -621,9 +624,7 @@ function* applyPriorityActionBody(
         throw new Error(`engine bug: invalid modes ${selectedModes.join(',')} for ${perm.name}`);
       }
       const announced =
-        selectedModes === undefined
-          ? activated.ability
-          : abilityForModes(activated.ability, selectedModes);
+        selectedModes === undefined ? ability : abilityForModes(ability, selectedModes);
       const activeSlots =
         modes === undefined || selectedModes === undefined
           ? undefined
@@ -638,7 +639,7 @@ function* applyPriorityActionBody(
       // which is why sacrificing the source does not remove the ability from the stack.
       // Indexed by slot, so an unchosen mode's slot stays empty (as a modal spell's does).
       const targets: ObjectId[] = [];
-      for (const [slot, spec] of activated.ability.targets.entries()) {
+      for (const [slot, spec] of ability.targets.entries()) {
         if (spec.count !== undefined || !slotIsActive(activeSlots, slot)) continue;
         const choice = outcome.targets.get(slot);
         if (choice === undefined)
@@ -674,7 +675,7 @@ function* applyPriorityActionBody(
         ...Object.values(counted.countTargets).flat(),
       ];
       const description =
-        (activated.ability.description ?? 'activated ability') +
+        (ability.description ?? 'activated ability') +
         (modeLabel === undefined ? '' : ` [mode: ${modeLabel}]`);
       const id = `o-${s.nextObjectNum++}` as ObjectId;
       // Snapshot before paying: a sacrifice cost removes the permanent, and the stack entry

@@ -544,6 +544,8 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(Object.keys(s.turnHistory?.descended ?? {}).length);
     feed(Object.keys(s.turnHistory?.cardLeftGraveyard ?? {}).length);
     feed(Object.keys(s.turnHistory?.enchantmentToGraveyard ?? {}).length);
+    feed(Object.keys(s.turnHistory?.creatureCardToGraveyard ?? {}).length);
+    feed(Object.keys(s.turnHistory?.assassinOrCommanderDamagedPlayer ?? {}).length);
     feed(Object.keys(s.turnHistory?.permanentToHand ?? {}).length);
     feed(Object.keys(s.turnHistory?.committedCrime ?? {}).length);
     feed(s.combatPhasesThisTurn ?? 0);

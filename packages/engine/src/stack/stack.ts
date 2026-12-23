@@ -7,13 +7,19 @@
 import type { GameGen } from '../decisions';
 import { evaluateCondition } from '../cards/condition';
 import { isPermanentCard } from '../cards/definition';
-import { executeAbility, drawCards, optionalAbilityHasNothingToDo } from '../effects/resolve';
+import {
+  attackWhatTheReturnedCreatureAttacked,
+  executeAbility,
+  drawCards,
+  optionalAbilityHasNothingToDo,
+} from '../effects/resolve';
 import { TREASURE } from '../cards/tokens';
 import { captureResolutionTargets } from '../targets/resolution';
 import { emit, debug } from '../log/log';
 import {
   atResolutionDepth,
   createTokens,
+  forgetLibraryTop,
   makePermanent,
   chooseEnteringCounterTotals,
   moveObject,
@@ -29,6 +35,7 @@ import type {
   EngineObject,
   EngineStackObject,
   GameContext,
+  EnginePermanent,
 } from '../state/types';
 
 /** Resolve the top object of the stack. Caller guarantees the stack is nonempty. */
@@ -260,7 +267,10 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
   if (spell.alternativeCastKind === 'omen') {
     yield* moveObject(ctx, card, { zone: 'library', libraryPosition: 'bottom' });
     const player = ctx.state.players.find((p) => p.id === card.ownerId);
-    if (player) ctx.rng.shuffle(player.library);
+    if (player) {
+      ctx.rng.shuffle(player.library);
+      forgetLibraryTop(ctx, player);
+    }
     return;
   }
   // Permanent spells (creatures, artifacts, enchantments, planeswalkers, battles) enter
@@ -279,6 +289,8 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       // A Room spell cast as one door enters with that door unlocked (CR 709.5d).
       ...(unlockedDoor === undefined ? {} : { unlockedDoor }),
       ...(def.subtypes.includes('Aura') || bestowed ? { attachedTo: spell.targets[0] } : {}),
+      // Its sneak cost was paid (CR 702.190b).
+      ...(spell.sneakAttack === undefined ? {} : { entersTapped: true }),
       // A bestowed Aura spell becomes a bestowed Aura (CR 702.103b).
       ...(bestowed ? { bestowed: true } : {}),
       // A face-down spell becomes a face-down permanent (CR 708.4).
@@ -293,7 +305,12 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       moved.isToken = true;
       delete moved.isCardCopy;
     }
-    if (moved !== null && moved.zone === 'battlefield') applyDash(ctx, spell, moved);
+    if (moved !== null && moved.zone === 'battlefield') {
+      applyDash(ctx, spell, moved);
+      applyWarp(ctx, spell, moved);
+      if (spell.sneakAttack !== undefined)
+        attackWhatTheReturnedCreatureAttacked(ctx, moved as EnginePermanent, spell.sneakAttack);
+    }
     if (spell.suspendHaste === true && moved && moved.zone === 'battlefield') {
       ctx.state.effects.push({
         id: `eff-${ctx.state.nextObjectNum++}`,
@@ -389,6 +406,30 @@ function applyDash(ctx: GameContext, spell: EngineStackObject, moved: EngineObje
 }
 
 /**
+ * Warp (CR 702.185a): the permanent this spell becomes is exiled at the beginning of the next end
+ * step, whoever's turn that is. A copy of a warped spell is warped too (CR 707.10).
+ */
+function applyWarp(ctx: GameContext, spell: EngineStackObject, moved: EngineObject): void {
+  if (spell.warped !== true) return;
+  ctx.state.delayedTriggers.push({
+    id: `dt-${ctx.state.nextObjectNum++}`,
+    sourceCardId: moved.cardId,
+    sourceOracleId: moved.oracleId,
+    controllerId: spell.controllerId,
+    targetId: moved.cardId,
+    targetObjectId: moved.id,
+    when: 'endStep',
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'exile', target: 'triggerObject', warp: true }],
+      description: `Warp: exile ${moved.name}; its owner may cast it on a later turn`,
+    },
+    expiry: 'onFire',
+  });
+}
+
+/**
  * A copy of a permanent spell becomes a token as it resolves (CR 608.3f, 707.10f) — not
  * "created", so no token-creation trigger or replacement applies. An Aura copy enters attached
  * to its target (CR 303.4f), as the spell it copies would.
@@ -423,6 +464,8 @@ function* putPermanentSpellCopyOntoBattlefield(
       : { optionalCostCounts: { ...spell.optionalCostCounts } }),
     // A copy of an evoked permanent spell is evoked too (CR 707.10, 702.74a).
     ...(spell.evoked === true ? { evoked: true } : {}),
+    // One of an escaped spell "escapes with" its counters.
+    ...(spell.escaped === true ? { escaped: true } : {}),
   };
   // Its own entry replacements apply as it would enter (Mox Diamond's discard, CR 614.1c). Put
   // anywhere else instead, a copy of a spell ceases to exist (CR 707.10a).
@@ -432,7 +475,8 @@ function* putPermanentSpellCopyOntoBattlefield(
     ctx,
     entering,
     spell.controllerId,
-    undefined,
+    // A copy of a spell whose sneak cost was paid enters tapped too (CR 702.190b, 707.10).
+    spell.sneakAttack === undefined ? undefined : true,
     false,
     {},
     counterTotals === undefined ? undefined : { totals: counterTotals },
@@ -447,6 +491,9 @@ function* putPermanentSpellCopyOntoBattlefield(
   ctx.state.battlefield.push(perm);
   recordEnteredHistory(ctx, perm);
   applyDash(ctx, spell, perm);
+  applyWarp(ctx, spell, perm);
+  if (spell.sneakAttack !== undefined)
+    attackWhatTheReturnedCreatureAttacked(ctx, perm, spell.sneakAttack);
   emit(
     ctx,
     'permanentSpellCopyResolved',

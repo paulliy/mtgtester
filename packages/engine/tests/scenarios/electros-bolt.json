@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "card": "Electro's Bolt",
+  "supportCards": [
+    {
+      "name": "Scenario Chore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card. You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "electros-bolt-discarded-then-cast",
+      "title": "Electro's Bolt: mayhem",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Chore and discard Electro's Bolt, then cast the Bolt from your graveyard for {1}{R}, targeting Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre dies, and Electro's Bolt is back in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "hand": ["Scenario Chore", "Electro's Bolt"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Chore/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Electro's Bolt.*mayhem.*graveyard/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Electro's Bolt", "Scenario Chore"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "electros-bolt-from-hand",
+      "title": "Electro's Bolt: from hand",
+      "clauses": [1],
+      "instructions": ["Cast Electro's Bolt for {2}{R}, targeting Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "hand": ["Electro's Bolt"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Electro's Bolt/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,9 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { assertNever } from '../utils/assert-never';
 import { KEYWORD_COUNTERS } from '../state/counters';
+import { persistAbility } from './grammar/activated-sentences';
 import { createsTokens } from './grammar/follow-ups';
 import { parseCumulativeUpkeep, parseEcho, parseFirebending } from './grammar/set-mechanics';
 import {
@@ -63,6 +65,7 @@ import {
   parseSubject,
   parseTargetClause,
   parseTriggerSubject,
+  ANNOUNCED_X,
 } from './grammar/subject';
 import type { CountSlotAllocator, SlotAllocator } from './grammar/subject';
 import { parseCountPhrase, parseDynamicCountValue } from './grammar/amount';
@@ -1630,10 +1633,23 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // The header keeps its own punctuation: "choose one —" as printed, "choose one." restored.
   if (modeLines !== '') lower = `${lower}${/[\u2014-]$/.test(lower) ? '' : '.'}${modeLines}`;
 
-  const split = splitActivation(lower);
-  if (split === null) return null;
-  const costs = parseActivationCosts(split.costText, card);
+  const printedSplit = splitActivation(lower);
+  if (printedSplit === null) return null;
+  const costs = parseActivationCosts(printedSplit.costText, card);
   if (costs === null) return null;
+  // "Destroy target noncreature artifact with mana value X" (Gorilla Shaman): the X in the cost.
+  // A search has its own reading of it (Fiend Artisan).
+  const split =
+    costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0) &&
+    !/\bsearch your library\b/.test(printedSplit.effectText)
+      ? {
+          ...printedSplit,
+          effectText: printedSplit.effectText.replace(
+            /\bwith mana value x\b(?!.*\bwhere x\b)/g,
+            `with mana value ${ANNOUNCED_X}`,
+          ),
+        }
+      : printedSplit;
   if (costs.some((c) => c.kind === 'loyalty') || card.types.includes('Planeswalker')) {
     timing = 'sorcery';
     oncePerTurn = true;
@@ -1805,6 +1821,11 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // ability functions only from the graveyard. The graveyard payment path pays mana and the
   // exile, nothing else, so any other cost (or a once-per-turn limit it doesn't track) fails
   // closed.
+  const functionsElsewhere =
+    inGraveyard !== null ||
+    costs.some((c) => c.kind === 'exileSelfFromGraveyard' || c.kind === 'discardSelf');
+  // Only an activation from the battlefield announces an X that "mana value X" can read.
+  if (functionsElsewhere && split.effectText.includes(ANNOUNCED_X)) return null;
   const fromGraveyard =
     inGraveyard !== null || costs.some((c) => c.kind === 'exileSelfFromGraveyard');
   if (
@@ -3135,6 +3156,12 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
         ...(both[1] === 'noncombat ' ? { noncombatOnly: true as const } : {}),
       },
     ];
+  if (
+    /^all damage that would be dealt to you is dealt to (?:enchanted|equipped) creature instead$/.test(
+      lower,
+    )
+  )
+    return [{ kind: 'redirectDamageToYou', to: { kind: 'attachedToSource' } }];
   // "If a source would deal damage to a planeswalker you control, prevent 1 of that damage."
   const partly = lower.match(
     /^if a source would deal damage to (.+ you control), prevent (all but )?(\d+) of that damage$/,
@@ -4993,6 +5020,56 @@ function buildPathwayLand(card: OracleCard): {
   };
 }
 
+/** "Warp {2}{U}", "Mayhem {1}{R}", "Freerunning {1}{B}", "Web-slinging {W}", "Sneak {B}". */
+function parseKeywordAlternative(lower: string): AlternativeCast | null {
+  const m = lower.match(/^(warp|mayhem|freerunning|web-slinging|sneak) ((?:\{[^}]+\})+)$/);
+  if (m === null) return null;
+  const text = m[2]!.toUpperCase();
+  const cost = parseManaCost(text as never);
+  if (cost.cost === null || cost.unsupportedSymbols.length > 0) return null;
+  const mechanic = m[1] as NonNullable<AlternativeCast['mechanic']>;
+  const base = { kind: 'nonMana' as const, manaCost: cost.cost, mechanic };
+  switch (mechanic) {
+    case 'warp':
+      return { ...base, from: 'hand', description: `Warp ${text}` };
+    case 'mayhem':
+      return { ...base, from: 'graveyard', description: `Mayhem ${text}` };
+    case 'freerunning':
+      return {
+        ...base,
+        condition: { kind: 'turnHistoryHappened', event: 'assassinOrCommanderDamagedPlayer' },
+        description: `Freerunning ${text}`,
+      };
+    case 'web-slinging':
+      return {
+        ...base,
+        costs: [
+          {
+            kind: 'returnPermanentToHand',
+            selector: {
+              kind: 'allOf',
+              of: [{ kind: 'type', value: 'Creature' }, { kind: 'tapped' }],
+            },
+          },
+        ],
+        description: `Web-slinging ${text} — return a tapped creature you control`,
+      };
+    case 'sneak':
+      return {
+        ...base,
+        costs: [{ kind: 'returnUnblockedAttacker' }],
+        instantTiming: true,
+        condition: {
+          kind: 'allOf',
+          of: [{ kind: 'yourTurn' }, { kind: 'duringStep', step: 'declareBlockers' }],
+        },
+        description: `Sneak ${text} — return an unblocked attacker you control`,
+      };
+    default:
+      return assertNever(mechanic, 'keyword alternative');
+  }
+}
+
 /**
  * Interpret one oracle card. Never throws â€” unmodeled cards are reported, not errors.
  *
@@ -5166,6 +5243,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let announcesX = false;
   let ravenous = false;
   let castFromGraveyard = false;
+  let mayhemPlay = false;
   let castFromGraveyardCondition: Condition | undefined;
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
   let morphCost: ParsedManaCost | undefined;
@@ -5400,7 +5478,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "Copy it. You may choose new targets for the copy." (Double Vision, Strionic Resonator): the
     // second sentence only says the one copy's targets may change (CR 707.10c).
     .replace(
-      /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?))\. You may choose new targets for the copy(?=\.|$)/g,
+      /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?(?: from an?(?:other)? [a-z' ]*?source(?: that's not a commander)?)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
     )
     // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
@@ -5884,14 +5962,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // Persist and undying (CR 702.79a, 702.93a): each is a dies trigger with an intervening-if
     // read from the permanent's last-known counters, returning the card it became.
     if (lower === 'persist' || lower === 'undying') {
-      const counter = lower === 'persist' ? '-1/-1' : '+1/+1';
-      triggers.push(
-        triggered(onDies(), {
-          condition: { kind: 'sourceHasCounters', counter, cmp: '<=', n: 0 },
-          effects: [{ op: 'returnDiedSourceToBattlefield', counter }],
-          description: lower === 'persist' ? 'Persist' : 'Undying',
-        }),
-      );
+      triggers.push(persistAbility(lower));
       continue;
     }
     // Graft N (CR 702.58a): "This permanent enters with N +1/+1 counters on it" and "Whenever
@@ -6074,29 +6145,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
-    // Sneak [cost] on an instant or sorcery: an alternative cost of returning an unblocked attacker
-    // you control, castable only in your declare blockers step (New Generation's Technique's
-    // authored shape). A permanent with sneak also enters tapped and attacking, which the engine
-    // does not model, so creature sneak stays unparsed.
+    // Warp, Mayhem, Freerunning, Web-slinging and Sneak (CR 702.185, 702.187, 702.173, 702.188,
+    // 702.190): one alternative cost each, whose further rules follow from its `mechanic`.
     {
-      const m = lower.match(/^sneak ((?:\{[^}]+\})+)$/);
-      if (m !== null && (card.types.includes('Sorcery') || card.types.includes('Instant'))) {
-        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
-        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
-          if (alternativeCasts === undefined) alternativeCasts = [];
-          alternativeCasts.push({
-            kind: 'nonMana',
-            manaCost: cost.cost,
-            costs: [{ kind: 'returnUnblockedAttacker' }],
-            instantTiming: true,
-            condition: {
-              kind: 'allOf',
-              of: [{ kind: 'yourTurn' }, { kind: 'duringStep', step: 'declareBlockers' }],
-            },
-            description: `Sneak ${m[1]!.toUpperCase()} — return an unblocked attacker you control`,
-          });
-          continue;
-        }
+      const alternative = parseKeywordAlternative(lower);
+      if (alternative !== null && !card.types.includes('Land')) {
+        (alternativeCasts ??= []).push(alternative);
+        continue;
+      }
+      // Mayhem without a cost is on lands: "you may play this card from your graveyard if you
+      // discarded it this turn" (CR 702.187c).
+      if (lower === 'mayhem' && card.types.includes('Land')) {
+        mayhemPlay = true;
+        continue;
       }
     }
     // Foretell [cost] (CR 702.143a): the foretell special action (pay {2}, exile it from your hand
@@ -6698,6 +6759,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "~ can't block." — the printed characteristic `combat.ts` checks on the permanent.
     if (lower === "~ can't block") {
       cantBlock = true;
+      continue;
+    }
+    // "~ can block only creatures with flying" (Brazen Borrower).
+    if (/^(?:~|this creature) can block only creatures with flying$/.test(lower)) {
+      ruleStatics.push({
+        kind: 'canBlockOnly',
+        blockers: SELF,
+        attackers: allOf(ofType('Creature'), { kind: 'hasKeyword', keyword: 'flying' }),
+      });
       continue;
     }
     // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A
@@ -7849,6 +7919,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(cantBlock ? { cantBlock: true } : {}),
       ...(graveyardStatics.length === 0 ? {} : { graveyardStatics }),
       ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),
+      ...(mayhemPlay ? { mayhemPlay: true as const } : {}),
       ...(castFromGraveyardCondition === undefined ? {} : { castFromGraveyardCondition }),
       ...(announcesX ? { announcesX: true } : {}),
       ...(ravenous ? { ravenous: true as const } : {}),

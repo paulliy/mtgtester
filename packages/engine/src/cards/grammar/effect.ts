@@ -116,6 +116,7 @@ import { parseEachPlayerSentence } from './each-player';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
+import { parseActivatedSentence } from './activated-sentences';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { parseDoublePower } from './double-power';
@@ -266,6 +267,12 @@ export function splitSentences(line: string): string[] {
     line
       // A sentence that ends inside its quotation: `… with "~ can't block." Creatures you control …`.
       .replace(/("(?:~|this token) can't block)\."(?=\s|$)/gi, '$1".')
+      // "Choose any number of target creatures. Each of those creatures gains persist …" (Cauldron
+      // of Souls) is one instruction to the creatures chosen.
+      .replace(
+        /\bchoose (any number of target creatures)\. each of those creatures (gains?) /i,
+        '$1 each gain ',
+      )
       .split(/(?<=\.)\s+/)
       .map((s) => s.trim().replace(/\.$/, ''))
       .filter((s) => s.length > 0)
@@ -2135,6 +2142,22 @@ export function parseExileReturnAtNextEndStepBlock(
     .match(
       /^exile (another )?target (permanent|creature|nonland permanent|attacking creature an opponent controls)( you own| you control)?\. (?:return (?:that card|it) to the battlefield under (its owner's|your) control at the beginning of the next end step|at the beginning of the next end step, return (?:that card|it) to the battlefield( tapped)? under (its owner's|your) control( with a \+1\/\+1 counter on it)?)$/,
     );
+  // "Exile ~. Return it to the battlefield tapped under its owner's control at the beginning of the
+  // next end step." (Nezahal).
+  const self = body
+    .trim()
+    .match(
+      /^exile (?:~|this creature)\. return it to the battlefield( tapped)? under its owner's control at the beginning of the next end step\.?$/,
+    );
+  if (self !== null)
+    return [
+      {
+        op: 'exileTargetReturnAtNextEndStep',
+        target: 'source',
+        returnUnder: 'owner',
+        ...(self[1] === undefined ? {} : { tapped: true as const }),
+      },
+    ];
   if (m === null) return null;
   const under = m[4] ?? m[6];
   const parts: Selector[] = [];
@@ -7248,6 +7271,9 @@ export function parseEffectSentence(
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
     parseMassEffect(plainLower, args[1], args[2], args[3] ?? {}) ??
     parseStackTargetSentence(plainLower, args[1], args[2]) ??
+    parseActivatedSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
+    ) ??
     parseSetMechanicSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseReflexiveAbility(text, args[2]),
     ) ??
@@ -7804,9 +7830,9 @@ function parseBecomesCopySentence(
 
   if (self) {
     // "target permanent card in your graveyard" (Shifting Woodland).
-    const inGraveyard = object.match(/^target (.+ card) in your graveyard$/);
+    const inGraveyard = object.match(/^target (.+ card) in your graveyard( with mana value .+)?$/);
     if (inGraveyard !== null) {
-      const filter = parseCardFilterPhrase(inGraveyard[1] as string, card);
+      const filter = parseCardFilterPhrase(`${inGraveyard[1]}${inGraveyard[2] ?? ''}`, card);
       if (filter === null) return null;
       return [{ op: 'becomeCopyOf', ref: alloc('cardInGraveyard', filter), ...rider }];
     }
