@@ -13,6 +13,7 @@ import {
   manaSourcesFor,
   spellHasConvoke,
   canBeSacrificed,
+  payableLife,
 } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
 import { planPayment } from './cost';
@@ -283,7 +284,7 @@ export function planSpellPayment(
             player.manaEntries,
             usableFrom(player, sources),
             allows,
-            playerLifeLocked(ctx, player.id) ? 0 : player.life - lifePaid,
+            Math.max(0, payableLife(ctx, player) - lifePaid),
           );
       if (manaPlan === null) return null;
       return {
