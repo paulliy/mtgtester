@@ -210,6 +210,7 @@ const SPEEDS: Array<{ label: string; ms: number }> = [
   cursor: pointer;
 }
 .nav-btn {
+  white-space: nowrap;
   font-weight: 700;
   padding: 0.3rem 0.6rem;
   background: var(--surface-2);
@@ -304,5 +305,22 @@ const SPEEDS: Array<{ label: string; ms: number }> = [
 .danger-btn:hover {
   background: var(--danger);
   color: var(--paper);
+}
+/* On a phone the scrubber takes a line of its own, and the buttons wrap instead of running off. */
+@media (max-width: 760px) {
+  .row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .main-row {
+    justify-content: space-between;
+  }
+  .scrubber,
+  .waiting {
+    flex-basis: 100%;
+  }
+  .scrubber {
+    order: -1;
+  }
 }
 </style>

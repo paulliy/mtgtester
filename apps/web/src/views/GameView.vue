@@ -544,6 +544,42 @@ const roundLabel = computed(() => {
   gap: 0.6rem;
   min-height: 0;
 }
+/* A phone has no room beside the seats, so the panel covers them until it is closed. */
+@media (max-width: 760px) {
+  .layout.info-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layout > * {
+    grid-column: 1;
+  }
+  .info-panel {
+    z-index: 21;
+    background: var(--paper);
+  }
+}
+/* A phone on its side is too short for two rows of seats: they keep a readable height and the
+   page scrolls, with the playback controls held at the bottom. */
+@media (max-height: 560px) {
+  .game {
+    height: auto;
+    min-height: 100%;
+  }
+  .layout {
+    flex: none;
+  }
+  .seats {
+    height: 38rem;
+  }
+  /* The log scrolls inside the panel here too, rather than stretching the page. */
+  .info-panel {
+    max-height: 42rem;
+  }
+  .game > .controls-slot {
+    position: sticky;
+    bottom: 0;
+    z-index: 22;
+  }
+}
 .info-head {
   display: flex;
   align-items: center;
