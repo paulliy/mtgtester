@@ -5036,9 +5036,12 @@ export function stackAbilitySnapshot(entry: EngineStackObject): StackAbilitySnap
 
 /** Bind a cast trigger's `copyCastSpell` effects to the spell that was cast. */
 function bindCastSpell(ctx: GameContext, ability: Ability, spell: EngineStackObject): Ability {
-  // "They may pay {2}. If they don't, you may copy that spell" (Wandering Archaic) nests the copy.
+  // "They may pay {2}. If they don't, you may copy that spell" (Wandering Archaic) and "you may
+  // pay {3}. If you do, copy that spell" (Mirari) nest the copy.
   const copies = (effect: Effect): boolean =>
-    effect.op === 'copyCastSpell' || (effect.op === 'unlessPays' && effect.then.some(copies));
+    effect.op === 'copyCastSpell' ||
+    (effect.op === 'unlessPays' && effect.then.some(copies)) ||
+    (effect.op === 'conditionalEffect' && [...effect.then, ...effect.else].some(copies));
   if (!ability.effects.some(copies)) return ability;
   const snapshot = castSpellSnapshot(ctx, spell);
   const bind = (effect: Effect): Effect =>
@@ -5053,7 +5056,9 @@ function bindCastSpell(ctx: GameContext, ability: Ability, spell: EngineStackObj
         }
       : effect.op === 'unlessPays'
         ? { ...effect, then: effect.then.map(bind) }
-        : effect;
+        : effect.op === 'conditionalEffect'
+          ? { ...effect, then: effect.then.map(bind), else: effect.else.map(bind) }
+          : effect;
   return { ...ability, effects: ability.effects.map(bind) };
 }
 
