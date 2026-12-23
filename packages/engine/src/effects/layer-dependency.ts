@@ -50,6 +50,7 @@ export function selectorReads(selector: Selector): number {
     case 'isCommander':
     case 'isEnchanted':
     case 'enchantedByAuraYouControl':
+    case 'enchantedByAnotherAura':
     case 'attachedToPermanentYouControl':
     case 'isEquipped':
     case 'combatRole':
@@ -120,6 +121,7 @@ export function writesOf(op: ContinuousOp): number {
         'removeKeywords' in op ||
         'addWard' in op ||
         'addProtection' in op ||
+        'addToxic' in op ||
         'addTrigger' in op ||
         'addActivatedAbility' in op ||
         'addManaAbility' in op ||
@@ -147,7 +149,7 @@ interface ReadableEffect {
 export function readsOf(effect: ReadableEffect): number {
   const op = effect.op;
   const opReads =
-    op.layer === 7 && !('setToughness' in op)
+    op.layer === 7 && !('setToughness' in op) && !('setPower' in op)
       ? valueReads(op.power) | valueReads(op.toughness)
       : 'addActivatedAbilitiesOf' in op
         ? // It copies abilities other layer-6 effects may still add or remove.

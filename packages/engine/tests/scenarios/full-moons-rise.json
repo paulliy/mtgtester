@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Full Moon's Rise",
+  "supportCards": [
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Werewolf",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Sweep",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy all creatures."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "full-moons-rise-regenerates",
+      "title": "Full Moon's Rise: regenerate",
+      "clauses": [1, 2],
+      "instructions": [
+        "Sacrifice Full Moon's Rise, then cast Scenario Sweep, which destroys all creatures."
+      ],
+      "expectedOutcome": "Scenario Wolf regenerates and is tapped. Scenario Bear dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Full Moon's Rise", "Scenario Wolf", "Scenario Bear", "Forest"],
+          "hand": ["Scenario Sweep"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Full Moon's Rise/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sweep/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Wolf",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Full Moon's Rise"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-moons-rise-werewolves",
+      "title": "Full Moon's Rise: Werewolves",
+      "clauses": [1],
+      "instructions": ["Look at P1's creatures."],
+      "expectedOutcome": "Scenario Wolf is 3/2 with trample. Scenario Bear is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Full Moon's Rise", "Scenario Wolf", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Wolf",
+            "power": 3,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Wolf",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

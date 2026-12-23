@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Archon of the Wild Rose",
+  "supportCards": [
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Halo",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{W}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "archon-of-the-wild-rose-enchanted",
+      "title": "Archon of the Wild Rose: an enchanted creature",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Halo on Scenario Guard, a 1/1."],
+      "expectedOutcome": "Scenario Guard is 5/5 with flying. Scenario Bear is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Archon of the Wild Rose", "Scenario Guard", "Scenario Bear", "Plains"],
+          "hand": ["Scenario Halo"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Halo/",
+          "targets": ["Scenario Guard"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Guard",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Guard",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Archon of the Wild Rose",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

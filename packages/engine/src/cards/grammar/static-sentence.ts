@@ -115,6 +115,9 @@ function parseGrant(item: string, readers: StaticSentenceReaders): ContinuousOp[
       return [{ layer: 6, addWard: { kind: 'life', amount: Number(wardLife[1]) } }];
     return readers.quoted(text);
   }
+  // "Has toxic 1" (Prosthetic Injector).
+  const toxic = item.match(/^toxic (\d+)$/);
+  if (toxic !== null) return [{ layer: 6, addToxic: Number(toxic[1]) }];
   const parsed = parseKeywordLine(item);
   if (parsed === null) return null;
   return [
@@ -261,6 +264,14 @@ export function parseStaticSentence(
     return statics === null ? null : { statics, rules: [] };
   }
 
+  // "As long as another Aura is attached to enchanted creature, it …" (Face of Divinity).
+  if (clause === 'another aura is attached to enchanted creature') {
+    text = text.replace(/^it /, 'enchanted creature ');
+    if (!text.startsWith('enchanted creature ')) return null;
+    const statics = parseClauses(text, card, readers, { kind: 'enchantedByAnotherAura' });
+    return statics === null ? null : { statics, rules: [] };
+  }
+
   const condition = parseStaticCondition(clause, card);
   if (condition === null) return null;
   if (fronted !== null && /^it /.test(text)) {
@@ -286,7 +297,8 @@ export function parseStaticSentence(
     if (
       rule.kind !== 'costReduction' &&
       rule.kind !== 'doesntUntapMatching' &&
-      rule.kind !== 'untapLimit'
+      rule.kind !== 'untapLimit' &&
+      rule.kind !== 'untapDuringOthersUntapSteps'
     )
       return null;
     conditional.push({ ...rule, condition: both(condition, rule.condition) });

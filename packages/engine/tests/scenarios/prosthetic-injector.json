@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Prosthetic Injector",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "prosthetic-injector-poison",
+      "title": "Prosthetic Injector: toxic",
+      "clauses": [1, 2],
+      "instructions": ["Equip Scenario Bear with Prosthetic Injector and attack P2."],
+      "expectedOutcome": "P2 has 38 life and one poison counter. Scenario Bear is 2/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Prosthetic Injector", "Scenario Bear", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Prosthetic Injector/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "poison": {
+            "player": "P2",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

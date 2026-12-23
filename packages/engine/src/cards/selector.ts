@@ -89,6 +89,8 @@ export interface SelectorCandidate {
   isEnchanted?: boolean;
   /** The controller of each Aura attached to it, one entry per Aura. */
   auraControllerIds?: readonly string[];
+  /** The card id of each Aura attached to it. */
+  auraCardIds?: readonly string[];
   /** The controller of the permanent this one is attached to, when it is attached to one. */
   attachedToControllerId?: string;
   /** Is this permanent equipped by an Equipment? */
@@ -286,6 +288,8 @@ export type Selector =
   | { kind: 'isEnchanted' }
   /** "enchanted by an Aura you control" (Killian, Decisive Mentor). */
   | { kind: 'enchantedByAuraYouControl' }
+  /** "With another Aura attached to it" (Daybreak Coronet): an Aura other than the source. */
+  | { kind: 'enchantedByAnotherAura' }
   /** "attached to permanents you control" (Umbra Mystic): its host's controller is the source's. */
   | { kind: 'attachedToPermanentYouControl' }
   | { kind: 'isEquipped' }
@@ -556,6 +560,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'isColorless':
     case 'isEnchanted':
     case 'enchantedByAuraYouControl':
+    case 'enchantedByAnotherAura':
     case 'attachedToPermanentYouControl':
     case 'isEquipped':
       return false;
@@ -715,6 +720,8 @@ export function selectMatches(
       return candidate.isEnchanted === true;
     case 'enchantedByAuraYouControl':
       return candidate.auraControllerIds?.includes(source.controllerId) === true;
+    case 'enchantedByAnotherAura':
+      return candidate.auraCardIds?.some((cardId) => cardId !== source.cardId) === true;
     case 'attachedToPermanentYouControl':
       return candidate.attachedToControllerId === source.controllerId;
     case 'isEquipped':

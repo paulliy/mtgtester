@@ -45,8 +45,8 @@ type Helpers = {
  * another permanent, token replacements, types in every zone, Junk tokens, historic cards, limits
  * on casting, drawing and playing lands, echo, protection from a chosen quality, and Curses on a
  * player's permanents, cycling, unearth, retrace, flashback and scavenge given to cards in a hand or
- * graveyard, an opponent's emblem, waterbend costs, "has all activated abilities of", devour and
- * affinity for a subtype.
+ * graveyard, an opponent's emblem, waterbend costs, "has all activated abilities of", devour,
+ * affinity for a subtype, costs that scale with the game state, and combat rules for a turn.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -9296,6 +9296,245 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'mazes-end-mana': async (page) => {
       await castOnly(page, 'Scenario Gizmo');
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Gizmo'));
+    },
+    'ezzaroot-channeler-discount': async (page) => {
+      await activateOnly(page, 'Ezzaroot Channeler');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await castOnly(page, 'Scenario Colossus');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Colossus'));
+    },
+    'ezzaroot-channeler-reach': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Ezzaroot Channeler' })
+        .getByRole('button', { name: /Scenario Wisp/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Wisp'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'lumbering-megasloth-counters': async (page) => {
+      await castOnly(page, 'Lumbering Megasloth');
+      await passStackUntil(page, permanent(page, 'P1', 'Lumbering Megasloth'));
+      await expect(tapBadge(page, 'P1', 'Lumbering Megasloth')).toHaveCount(1);
+    },
+    'lumbering-megasloth-trample': async (page) => {
+      await attack(page, [['Lumbering Megasloth', 'P2']]);
+      await passUntil(
+        page,
+        page.getByRole('button', { name: /^All 8 damage to Scenario Guard/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^All 8 damage to Scenario Guard/ })
+        .first()
+        .click();
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Guard'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '40' }));
+    },
+    'deepwood-denizen-discount': async (page) => {
+      await activateOnly(page, 'Deepwood Denizen');
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(tapBadge(page, 'P1', 'Deepwood Denizen')).toHaveCount(1);
+    },
+    'deepwood-denizen-vigilance': async (page) => {
+      await attack(page, [['Deepwood Denizen', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(tapBadge(page, 'P1', 'Deepwood Denizen')).toHaveCount(0);
+    },
+    'daybreak-coronet-second-aura': async (page) => {
+      await castTargeting(page, 'Daybreak Coronet', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '6/6'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'lifelink')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'first strike')).toHaveCount(1);
+    },
+    'walking-bulwark-sends-a-wall': async (page) => {
+      await activateAtPermanent(page, 'Walking Bulwark', /defender/, ['P1', 'Scenario Wall']);
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Wall', 'haste'));
+      await attack(page, [['Scenario Wall', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'walking-bulwark-blocks': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Walking Bulwark' })
+        .getByRole('button', { name: /Scenario Bear/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passUntil(page, logLine(page, /combat damage/));
+      await passStackUntil(page, permanent(page, 'P1', 'Walking Bulwark'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'wakestone-gargoyle-attacks': async (page) => {
+      await activateOnly(page, 'Wakestone Gargoyle');
+      await passStackUntil(page, logLine(page, /Wakestone Gargoyle[^]*resolves/));
+      await attack(page, [['Wakestone Gargoyle', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'evra-halcyon-witness-exchange': async (page) => {
+      await activateOnly(page, 'Evra, Halcyon Witness');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '4' }));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Evra, Halcyon Witness', '25/4'));
+    },
+    'evra-halcyon-witness-lifelink': async (page) => {
+      await attack(page, [['Evra, Halcyon Witness', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+    },
+    'varragoth-bloodsky-sire-boast': async (page) => {
+      await attack(page, [['Varragoth, Bloodsky Sire', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await activateAtPlayer(page, 'Varragoth, Bloodsky Sire', 'P1');
+      await passStackUntil(page, cardChoice(page, 'Scenario Gizmo', 'Find'));
+      await cardChoice(page, 'Scenario Gizmo', 'Find').click();
+      await passStackUntil(page, logLine(page, /Varragoth[^]*resolves/));
+    },
+    'varragoth-bloodsky-sire-deathtouch': async (page) => {
+      await attack(page, [['Varragoth, Bloodsky Sire', 'P2']]);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Colossus'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Varragoth, Bloodsky Sire'));
+    },
+    'shielding-plax-draws': async (page) => {
+      await castTargeting(page, 'Shielding Plax', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, permanent(page, 'P1', 'Shielding Plax'));
+      await passStackUntil(page, hand(page, 'Island'));
+    },
+    'shielding-plax-protects': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cub'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+    },
+    'quest-for-renewal-counter': async (page) => {
+      await activateOnly(page, 'Scenario Healer');
+      await passStackUntil(page, page.getByRole('button', { name: /^(Yes|Use|Put)/ }).first());
+      await page
+        .getByRole('button', { name: /^(Yes|Use|Put)/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Quest for Renewal')
+          .locator('.counters')
+          .filter({ hasText: 'quest' }),
+      );
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'quest-for-renewal-untaps': async (page) => {
+      await passUntil(page, permanent(page, 'P1', 'Scenario Healer').and(actionable(page)));
+      await expect(tapBadge(page, 'P1', 'Scenario Healer')).toHaveCount(0);
+    },
+    'prosthetic-injector-poison': async (page) => {
+      await equipTo(page, 'Prosthetic Injector', 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/4'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(page.locator('.opponent[data-seat="P2"] .counter-poison')).toContainText('1');
+    },
+    'sun-quan-lord-of-wu-unblocked': async (page) => {
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'horsemanship')).toHaveCount(1);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'full-moons-rise-regenerates': async (page) => {
+      await activateOnly(page, "Full Moon's Rise");
+      await passStackUntil(page, logLine(page, /Full Moon.s Rise[^]*resolves/));
+      await castOnly(page, 'Scenario Sweep');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Wolf'));
+      await expect(tapBadge(page, 'P1', 'Scenario Wolf')).toHaveCount(1);
+    },
+    'full-moons-rise-werewolves': async (page) => {
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Wolf', '3/2'));
+      await expect(keyword(page, 'P1', 'Scenario Wolf', 'trample')).toHaveCount(1);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
+    'doctor-doom-unrivaled-draws': async (page) => {
+      await activateOnly(page, 'Doctor Doom, Unrivaled');
+      await passStackUntil(page, hand(page, 'Island'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'doctor-doom-unrivaled-lifelink': async (page) => {
+      await attack(page, [['Doctor Doom, Unrivaled', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+    },
+    'secluded-starforge-taps-two': async (page) => {
+      const starforge = permanent(page, 'P1', 'Secluded Starforge').first();
+      await passUntil(page, starforge.and(actionable(page)));
+      await starforge.click();
+      const row = page.locator('.source-actions .x-group').first();
+      await row.getByRole('spinbutton').fill('2');
+      await row.getByRole('button').click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await chooseOnBoard(page, 'Scenario Gizmo');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/2'));
+    },
+    'secluded-starforge-robot': async (page) => {
+      await activateNamed(page, 'Secluded Starforge', /Robot/);
+      await passStackUntil(page, permanent(page, 'P1', 'Robot'));
+    },
+    'secluded-starforge-mana': async (page) => {
+      await castOnly(page, 'Scenario Gizmo');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gizmo'));
+      await expect(tapBadge(page, 'P1', 'Secluded Starforge')).toHaveCount(1);
+    },
+    'friendly-neighborhood-tokens': async (page) => {
+      await castTargeting(page, 'Friendly Neighborhood', ['P1', 'Island']);
+      await passStackUntil(page, stackedTokens(page, 'Human Citizen', 3));
+    },
+    'friendly-neighborhood-pump': async (page) => {
+      await activateAtPermanent(page, 'Island', /gets/, ['P1', 'Scenario Bear']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+    },
+    'goro-goro-disciple-of-ryusei-dragon': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await activateNamed(page, 'Goro-Goro, Disciple of Ryusei', /Dragon/);
+      await passStackUntil(page, permanent(page, 'P1', 'Dragon Spirit'));
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'goro-goro-disciple-of-ryusei-haste': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await activateNamed(page, 'Goro-Goro, Disciple of Ryusei', /haste/);
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Bear', 'haste'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'mushroom-watchdogs-eats': async (page) => {
+      await activateOnly(page, 'Mushroom Watchdogs');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mushroom Watchdogs', '3/3'));
+      await attack(page, [['Mushroom Watchdogs', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(tapBadge(page, 'P1', 'Mushroom Watchdogs')).toHaveCount(0);
+    },
+    'tel-jilad-stylus-bottom': async (page) => {
+      await activateAtPermanent(page, 'Tel-Jilad Stylus', /library/, ['P1', 'Scenario Bear']);
+      await passStackUntil(page, logLine(page, /Tel-Jilad Stylus[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'archon-of-the-wild-rose-enchanted': async (page) => {
+      await castTargeting(page, 'Scenario Halo', ['P1', 'Scenario Guard']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Guard', '5/5'));
+      await expect(keyword(page, 'P1', 'Scenario Guard', 'flying')).toHaveCount(1);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
+    'feral-appetite-creature-card': async (page) => {
+      const appetite = permanent(page, 'P1', 'Feral Appetite').first();
+      await passUntil(page, appetite.and(actionable(page)));
+      await appetite.click();
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await passStackUntil(page, permanent(page, 'P1', 'Pest'));
+    },
+    'feral-appetite-attacking-pest': async (page) => {
+      await attack(page, [['Scenario Pest', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
     },
   };
 }

@@ -1,0 +1,1190 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "2de9a7c6e9f09ef453d04fbf14660cd5e0485816132727aa505eae21530fdd8e",
+      "card": {
+        "oracleId": "180efbd4-0f77-41cc-8ae2-2e6ccf853d10",
+        "scryfallId": "00174be7-0dc8-43b9-81b6-f25a8c3fb4eb",
+        "name": "Archon of the Wild Rose",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Archon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Archon"
+        ],
+        "oracleText": "Flying\nOther creatures you control that are enchanted by Auras you control have base power and toughness 4/4 and have flying.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e6ef690d8a6aab0edd090779c39a47dca7c4416f65202372e4b8758cff2cd564",
+      "card": {
+        "oracleId": "e461ef8d-59ca-440a-8773-da1de3b6b195",
+        "scryfallId": "9ac68519-ed7f-4f38-9549-c02975f88eed",
+        "name": "Bill the Pony",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Horse",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Horse"
+        ],
+        "oracleText": "When Bill the Pony enters, create two Food tokens. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice a Food: Until end of turn, target creature you control assigns combat damage equal to its toughness rather than its power.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cd044e60e81ff9b0e085493c54f6e99336f463f4dcc0a11efbb16b2507620ec1",
+      "card": {
+        "oracleId": "f61c0fc0-7241-455e-bbf5-f1f3862d46e3",
+        "scryfallId": "0e843102-b8cc-4bc8-872e-79924197f4cc",
+        "name": "Brightcap Badger // Fungus Frolic",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Badger Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Badger",
+          "Druid"
+        ],
+        "oracleText": "Each Fungus and Saproling you control has \"{T}: Add {G}.\"\nAt the beginning of your end step, create a 1/1 green Saproling creature token.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Fungus Frolic",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Create two 1/1 green Saproling creature tokens. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{2}{G}",
+          "colors": [
+            "G"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "e448d902c5bd0808b67f4f27a54f0110057465c308cfa75548eec4977e9dda9d",
+      "card": {
+        "oracleId": "95d018f4-7f97-4b2c-abb4-cef69031caa1",
+        "scryfallId": "ba77763c-b50c-4787-b352-68af16e4c741",
+        "name": "Dalek Drone",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact Creature — Dalek",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Dalek"
+        ],
+        "oracleText": "Flying, menace\nExterminate! — When this creature enters, destroy target creature an opponent controls. That player loses 3 life.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Exterminate!",
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "23f4e7a521f8f76688b7e082b0892d111771c2ef0e30e9d2bea0f1c56d95c372",
+      "card": {
+        "oracleId": "0f5ac364-447b-4c43-9aed-6098dc0bab82",
+        "scryfallId": "818537cd-4c95-4538-b61f-c276a6fc8864",
+        "name": "Daybreak Coronet",
+        "manaCost": "{W}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature with another Aura attached to it\nEnchanted creature gets +3/+3 and has first strike, vigilance, and lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "70198f61775aa6a24f8b98c403bb26a648f1675e08eeac6cd57047faaf8d945c",
+      "card": {
+        "oracleId": "4a6887e3-7a65-4f24-be71-183b00a0ad56",
+        "scryfallId": "333f02f7-3b8a-41e3-9ae5-2151539e64ad",
+        "name": "Deepwood Denizen",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Warrior"
+        ],
+        "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\n{5}{G}, {T}: Draw a card. This ability costs {1} less to activate for each +1/+1 counter on creatures you control.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "56e8919c4404df7ca16817c8e032c89f1edbd651e5ac771a70905c14069e4ae4",
+      "card": {
+        "oracleId": "cb3dd50b-ce78-4727-b174-06f99fc5ec74",
+        "scryfallId": "2973e855-fe93-41a1-a62e-4699ef2c3d1d",
+        "name": "Doctor Doom, Unrivaled",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Human Sorcerer Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Sorcerer",
+          "Villain"
+        ],
+        "oracleText": "Lifelink\n{T}: You draw a card and lose 1 life. Then if your library has no cards in it, you win the game. (You win even if you have 0 life or didn't draw a card.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8ab73dd25c7570314a58bc8fb0d79e13713438526e85525dd0e4b66cad9053d",
+      "card": {
+        "oracleId": "cf4b538d-7115-406d-94bf-bfa25197b6ef",
+        "scryfallId": "02f57a57-8ce8-4d01-9b91-99ec0623d1e9",
+        "name": "Evra, Halcyon Witness",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Avatar",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Avatar"
+        ],
+        "oracleText": "Lifelink\n{4}: Exchange your life total with Evra's power.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "658155528083672e71a4f8e2a206a40fa8dc246d5efed532158321bdf039b77c",
+      "card": {
+        "oracleId": "3e72ec1f-9941-42e6-b832-58b79b44066b",
+        "scryfallId": "a7fd9ede-cc6e-4a96-934b-d91d4aa7fa0a",
+        "name": "Ezzaroot Channeler",
+        "manaCost": "{5}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Treefolk Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk",
+          "Druid"
+        ],
+        "oracleText": "Reach\nCreature spells you cast cost {X} less to cast, where X is the amount of life you gained this turn.\n{T}: You gain 2 life.",
+        "power": "4",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0136b53b3753146ea0cb43099eb177852138964e918fb8f9181f44f72ce6bdd1",
+      "card": {
+        "oracleId": "90b5ed05-7a67-4bd3-a8c4-2a4565d084fc",
+        "scryfallId": "207b7c60-ecf0-4661-8022-1e1714237e9f",
+        "name": "Face of Divinity",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +2/+2.\nAs long as another Aura is attached to enchanted creature, it has first strike and lifelink.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ac9792e00450790b28db1589671847418af62c754584a8cc907c1aefa8035a02",
+      "card": {
+        "oracleId": "adf731a1-fc4d-4260-bb85-535edb1d82e9",
+        "scryfallId": "69dda877-c176-456c-8cd8-5a1ea288e4c9",
+        "name": "Feral Appetite",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Attacking Pests you control get +1/+0 and have deathtouch.\n{1}{G}: Exile target card from a graveyard. If a creature card is exiled this way, create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "92a43a5bd2126fadfc8a0dd7fe23931080cc44188abd53932c13bae2cc7932dc",
+      "card": {
+        "oracleId": "755230c3-0b89-4123-bed4-2f7729daa859",
+        "scryfallId": "137ee879-bbc3-4e11-b103-3cc604867b1c",
+        "name": "Font of Magic",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Instant and sorcery spells you cast cost {1} less to cast for each time you've cast a commander from the command zone this game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d98c28eb05a5661c74237e3de6d52c4573c835b635b7fadfc2e7bb0cdbd6084c",
+      "card": {
+        "oracleId": "10fe402e-8d6f-4058-9f42-86f229055359",
+        "scryfallId": "17a18e2f-221f-4fc2-8dab-25bf12fb8756",
+        "name": "Friendly Neighborhood",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant land\nWhen this Aura enters, create three 1/1 green and white Human Citizen creature tokens.\nEnchanted land has \"{1}, {T}: Target creature gets +1/+1 until end of turn for each creature you control. Activate only as a sorcery.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "19864578945aa5e478c318d61f4a3ce0be4e0a9373f309187fff02bd08b5ce09",
+      "card": {
+        "oracleId": "3aef097b-711a-4463-a59c-831e4dd5e69a",
+        "scryfallId": "02a35eac-b962-466e-a4da-a4010c68ef16",
+        "name": "Full Moon's Rise",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Werewolf creatures you control get +1/+0 and have trample.\nSacrifice this enchantment: Regenerate all Werewolf creatures you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Regenerate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b367ddd8764783b7c72cdfc74e86b17dc48455d0f5155844d3eb4d156d31be8d",
+      "card": {
+        "oracleId": "b80df711-af51-4f9a-9a3f-f7a4cddc9c2c",
+        "scryfallId": "1ca736c7-35a9-48c7-b5a9-69b2a6e33ad0",
+        "name": "Goro-Goro, Disciple of Ryusei",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Goblin Samurai",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Samurai"
+        ],
+        "oracleText": "{R}: Creatures you control gain haste until end of turn.\n{3}{R}{R}: Create a 5/5 red Dragon Spirit creature token with flying. Activate only if you control an attacking modified creature. (Equipment, Auras you control, and counters are modifications.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45837ce773be8ecd65e48f94ecec86ca6e0992cfd46e0efb9db5bf9bb786e11f",
+      "card": {
+        "oracleId": "23320d55-80cb-4da3-a53c-8c75abdc8c8f",
+        "scryfallId": "ab4f9721-5b2c-4371-98a5-3f6714265e57",
+        "name": "Ignis Scientia",
+        "manaCost": "{1}{G}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "When Ignis Scientia enters, look at the top six cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.\nI've Come Up with a New Recipe! — {1}{G}{U}, {T}: Exile target card from a graveyard. If a creature card was exiled this way, create a Food token.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8209064a18c950923f92f0dcbd62ef4707ac0adf9b8f140f3986cea99dfefdb2",
+      "card": {
+        "oracleId": "4f597675-0f6d-438c-990c-337171927a5e",
+        "scryfallId": "b9c03336-a321-4c06-94d1-809f328fabd8",
+        "name": "Leyline Axe",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nEquipped creature gets +1/+1 and has double strike and trample.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9140d64a6a6db72abad3abba657e72b3867e82a16fb748fcc374ad85eacddf2c",
+      "card": {
+        "oracleId": "6492c381-0fa1-4d43-bf72-d8956d8a34b6",
+        "scryfallId": "53b92e8a-fadf-4568-8b30-2df68e6ff7cf",
+        "name": "Lumbering Megasloth",
+        "manaCost": "{10}{G}{G}",
+        "cmc": 12,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Sloth Mutant",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sloth",
+          "Mutant"
+        ],
+        "oracleText": "This spell costs {1} less to cast for each counter among players and permanents.\nTrample\nThis creature enters tapped.",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fbd3afaa5fdfa9f6787de2360c48a94aacea9039de26039f436be8e1a40d9baa",
+      "card": {
+        "oracleId": "82259c84-773d-4670-9b09-d73f5a3be7ea",
+        "scryfallId": "d15fd66d-fa7e-411d-9014-a56caa879d93",
+        "name": "Mushroom Watchdogs",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dog",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dog"
+        ],
+        "oracleText": "Sacrifice a Food: Put a +1/+1 counter on this creature. It gains vigilance until end of turn. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "400a6fbcbad4820101ba0f1260c68c0a94054d60cf65eed267929b81e152aa99",
+      "card": {
+        "oracleId": "6736bb96-6718-48bb-9385-789d3349dc20",
+        "scryfallId": "b7d4f6b0-ea17-4374-a80c-ba4dd207e9d6",
+        "name": "On Thin Ice",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Snow Enchantment — Aura",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant snow land you control\nWhen this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "48e39a3b5c85a249fc974ba8bedd145027bb8ca02ba210295d0a6311d2b55f41",
+      "card": {
+        "oracleId": "e29bfd62-286f-4982-813f-7086573c333b",
+        "scryfallId": "0da03224-c1af-438f-96c2-b0e41e1070b7",
+        "name": "Ossification",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant basic land you control\nWhen this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f39d93e01523afac35ba641ee7dbdd50debc6fd6e22f88ccde5e70cbe295e552",
+      "card": {
+        "oracleId": "8026533d-c0e7-48b7-9e1a-9a370899aa57",
+        "scryfallId": "75a1beec-bafe-4243-b91e-040a88fb0e95",
+        "name": "Prosthetic Injector",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +0/+2 and has toxic 1. (Players dealt combat damage by equipped creature also get a poison counter.)\nEquip {1}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "46172ec320abb5900bf36213035323f1559a255f243f5107b0b06e9ab40fd334",
+      "card": {
+        "oracleId": "cba4ab80-09e8-4868-a082-a9a3bade9571",
+        "scryfallId": "41b7ad82-1115-4f80-886a-3f59f568423f",
+        "name": "Quest for Renewal",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.\nAs long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "480dc7d3bf9221400bb710d47b0d9d1c655a6189b709aced508fc552d8504f77",
+      "card": {
+        "oracleId": "ec77d23b-0165-450d-9aae-73b755163753",
+        "scryfallId": "4f618e07-f06f-45d2-8512-e6cef88c0434",
+        "name": "Rat Colony",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Rat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Rat"
+        ],
+        "oracleText": "This creature gets +1/+0 for each other Rat you control.\nA deck can have any number of cards named Rat Colony.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ca0744ea1d2f67bf88eb5b58bd6dfc5fe64786ce39976148ed24ab5a15215016",
+      "card": {
+        "oracleId": "46b96552-830e-4732-9560-9872aeec858b",
+        "scryfallId": "69ab37d4-6ba3-404a-8162-f207874738ea",
+        "name": "Rolling Earthquake",
+        "manaCost": "{X}{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Rolling Earthquake deals X damage to each creature without horsemanship and each player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8f5bd5d395e4d9daafa685ca7bfe32da2ef8eeba1104490f6ea466abd564783",
+      "card": {
+        "oracleId": "69f55a7c-6ddf-412e-b63b-b395731a1ff2",
+        "scryfallId": "a997ff9f-045a-44a2-983d-f36414cef1ab",
+        "name": "Secluded Starforge",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}, Tap X untapped artifacts you control: Target creature gets +X/+0 until end of turn. Activate only as a sorcery.\n{5}, {T}: Create a 2/2 colorless Robot artifact creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "25e77dde59113d0d394e830a28d965f133099961ccde2d942d89e49440a35182",
+      "card": {
+        "oracleId": "e9bdb194-745d-4abb-9312-a65a68c40a18",
+        "scryfallId": "81e632d8-ee9c-4635-9654-4d6405cb0bf2",
+        "name": "Shielding Plax",
+        "manaCost": "{2}{G/U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "({G/U} can be paid with either {G} or {U}.)\nEnchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature can't be the target of spells or abilities your opponents control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fe68d5479a5aff05e4b6fa78cf0f792df13fe5619aab3940a4d8257dc80f81f9",
+      "card": {
+        "oracleId": "70503280-6bdf-431d-8213-367a9783463a",
+        "scryfallId": "78c71971-fa26-4ae6-aa6f-a401e5285b76",
+        "name": "Sun Quan, Lord of Wu",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c4bd58258958d0547a4992c9e8573c3c97211353b71db5ff258d06b24e5fd6e8",
+      "card": {
+        "oracleId": "53745903-de8f-42cf-a949-842e5831de30",
+        "scryfallId": "9b4278ea-6cd8-45ad-b024-daf3dedd29e0",
+        "name": "Survey Mechan",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Robot",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Robot"
+        ],
+        "oracleText": "Flying\nHexproof (This creature can't be the target of spells or abilities your opponents control.)\n{10}, Sacrifice this creature: It deals 3 damage to any target. Target player draws three cards and gains 3 life. This ability costs {X} less to activate, where X is the number of differently named lands you control.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Hexproof"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9d503137d358f2c08ffb1c64d4aa3c8a72cdb75fdd024087c605945c3d744a4b",
+      "card": {
+        "oracleId": "75a7fdd4-046a-433b-b16f-a0424a05c904",
+        "scryfallId": "522570eb-e654-4f8a-828c-3e456a0ad8e6",
+        "name": "Tel-Jilad Stylus",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Put target permanent you own on the bottom of your library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "15dc5e26d4f4f2a56be1f8ce0352390450e30cfcb078a11e82521b00f9392565",
+      "card": {
+        "oracleId": "d8ae8c38-501e-44ea-9faf-cf9d11ba6616",
+        "scryfallId": "407e8993-e56d-477d-ab85-d10a2522eab3",
+        "name": "The Scarlet Witch",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Mutant Warlock Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Mutant",
+          "Warlock",
+          "Hero"
+        ],
+        "oracleText": "Instant and sorcery spells you cast with mana value 4 or greater cost {X} less to cast, where X is The Scarlet Witch's power.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "183563735c114f449f90ce047ddb595a8c8d41c269e490e8bf9a1a529776c1ef",
+      "card": {
+        "oracleId": "68b41a04-8cb0-4edf-b488-a219494453ae",
+        "scryfallId": "efa8dbf0-4e5a-452b-826f-5813e8cd9d85",
+        "name": "Varragoth, Bloodsky Sire",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Demon Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon",
+          "Rogue"
+        ],
+        "oracleText": "Deathtouch\nBoast — {1}{B}: Target player searches their library for a card, then shuffles and puts that card on top. (Activate only if this creature attacked this turn and only once each turn.)",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Boast",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "59e26771eccfba59aa6aa320bdbbd8e806d293ea2b099ad5e22844c59fad3fb3",
+      "card": {
+        "oracleId": "11284767-7095-4e0e-bc60-c69d58098348",
+        "scryfallId": "4d5f0939-6b99-401d-99c9-e4339a9c5822",
+        "name": "Wakestone Gargoyle",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Gargoyle",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Gargoyle"
+        ],
+        "oracleText": "Defender, flying\n{1}{W}: Creatures you control with defender can attack this turn as though they didn't have defender.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "39f494522aed33f33fb86ad24f070815cb60d0079d2bf90270d39644eb05a745",
+      "card": {
+        "oracleId": "8ad0d89b-beef-40f7-8ce8-65589e3970be",
+        "scryfallId": "33e94caa-30cb-4f38-b240-7893dd2dc94d",
+        "name": "Walking Bulwark",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "Defender\n{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Friendly Neighborhood",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "friendly-neighborhood-tokens",
+      "title": "Friendly Neighborhood: cast it",
+      "clauses": [1, 2],
+      "instructions": ["Cast Friendly Neighborhood on Island with four Plains."],
+      "expectedOutcome": "P1 controls Human Citizen tokens.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Friendly Neighborhood"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Friendly Neighborhood/",
+          "targets": ["Island"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Human Citizen", "Friendly Neighborhood"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "friendly-neighborhood-pump",
+      "title": "Friendly Neighborhood: the granted ability",
+      "clauses": [3],
+      "instructions": [
+        "With Scenario Bear and Scenario Cub, use the ability of the enchanted Island on Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            {
+              "card": "Friendly Neighborhood",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Island"
+              }
+            },
+            "Scenario Bear",
+            "Scenario Cub",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Island.*\\+/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

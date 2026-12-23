@@ -58,6 +58,7 @@ import {
   scavengeAbility,
   unearthAbility,
 } from './grammar/zone-grants';
+import { parseScalingCostReduction } from './grammar/scaling-costs';
 import { parseCrewPower } from './grammar/crew';
 import { knowsX } from './grammar/player-verb';
 import {
@@ -99,6 +100,7 @@ import {
 } from './grammar/cost';
 import {
   ANTHEM_RE,
+  actsOnlyOnSource,
   appendSentenceEffects,
   solePlayerTargetSince,
   carriedTargetAfter,
@@ -279,7 +281,7 @@ function stripGenericAbilityLabel(line: string): string {
   // Capitalized words, with lowercase connectors allowed between them ("Lord of the Pyrrhian
   // Legions"), never first or last.
   const m = line.match(
-    /^([A-Z][A-Za-z0-9'’/-]*(?: (?:(?:of|the|and|to|in|for|on|a|an|from|with|at|by|into|over|or) )*[A-Z0-9][A-Za-z0-9'’/-]*){0,7})\s+[—–-]\s+(.+)$/,
+    /^([A-Z][A-Za-z0-9'’/-]*(?: (?:(?:of|the|and|to|in|for|on|a|an|from|with|at|by|into|over|or) )*[A-Z0-9][A-Za-z0-9'’/-]*){0,7}!?)\s+[—–-]\s+(.+)$/,
   );
   if (m === null) return line;
   if (/^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/.test(m[1] as string)) return line;
@@ -1833,17 +1835,24 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   if (effects.length === 0) {
     let lastTarget: number | undefined;
     let lastPlayerTarget: number | undefined;
-    for (const sentence of splitSentences(split.effectText)) {
+    const announcesX = costs.some(
+      (c) => c.kind === 'tapXOthers' || (c.kind === 'mana' && (c.cost.x ?? 0) > 0),
+    );
+    for (const printed of splitSentences(split.effectText)) {
+      // "Put a +1/+1 counter on this creature. It gains vigilance until end of turn." (Mushroom
+      // Watchdogs): after sentences that acted only on the source, "it" is the source.
+      const sentence =
+        effects.length > 0 && effects.every(actsOnlyOnSource)
+          ? printed.replace(/^it (?=gains |gets )/i, '~ ')
+          : printed;
       const slotsBefore = targets.length;
       const parsed = parseEffectSentence(sentence, ordinaryAlloc, card, {
         allocCount,
-        ...(costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0)
-          ? { announcesX: true as const }
-          : {}),
+        ...(announcesX ? { announcesX: true as const } : {}),
         quotedActivated: (text) => parseActivatedLine(text, card),
         // "{X}: Until end of turn, creatures you control have base power and toughness X/X"
         // (Mirror Entity): X is announced as the ability is activated (CR 107.3a, 602.2b).
-        ...(costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0) ? { xBound: true } : {}),
+        ...(announcesX ? { xBound: true } : {}),
         ...(effects.filter(createsTokens).length === 1 ? { afterCreateToken: true } : {}),
         ...(lastTarget === undefined
           ? {}
@@ -1958,7 +1967,9 @@ function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null
 function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffect[] | null {
   const m = lower
     .replace(/\. it (has|loses|is) /g, ' and $1 ')
-    .match(/^([^"]+?) ((?:is an? |are |loses? all abilities|(?:has|have) base power)[^]*)$/);
+    .match(
+      /^([^"]+?) ((?:is an? |are (?!enchanted by )|loses? all abilities|(?:has|have) base power)[^]*)$/,
+    );
   if (m === null) return null;
   const subject = m[1] as string;
   const affects: Selector | null = /^(?:enchanted|equipped) (?:creature|permanent)$/.test(subject)
@@ -3847,6 +3858,22 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   }
   const affinity = parseAffinity(lower, card);
   if (affinity !== null) return affinity;
+  const scaling = parseScalingCostReduction(lower, card);
+  if (scaling !== null) return scaling;
+  // "If this card is in your opening hand, you may begin the game with it on the battlefield"
+  // (the Leylines, CR 103.6a).
+  if (
+    /^if (?:this card|~) is in your opening hand, you may begin the game with it on the battlefield$/.test(
+      lower,
+    )
+  )
+    return [{ kind: 'beginOnBattlefieldFromOpeningHand' }];
+  if (
+    lower ===
+      "enchanted creature can't be the target of spells or abilities your opponents control" &&
+    card.subtypes.includes('Aura')
+  )
+    return [{ kind: 'attachedCantBeTargetedByOpponents' }];
   if (LOOK_AT_TOP_ANY_TIME_RE.test(lower)) return [{ kind: 'lookTopLibrary' }];
   if (DAMAGE_DOUBLED_RE.test(lower)) {
     return [
@@ -5892,6 +5919,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     ) {
       continue;
     }
+    // "A deck can have any number of cards named Rat Colony." is deck construction only (CR 100.2a);
+    // deck validation reads it off the printed text.
+    if (lower === 'a deck can have any number of cards named ~') continue;
     // Two-commander pairing keywords are deck construction only (CR 702.124a); deck validation
     // checks the pairing, and nothing happens in a game.
     if (
@@ -7439,6 +7469,22 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           spellTargets.push({ kind: 'player', controller: 'opponent' });
           continue;
         }
+        // "Enchant creature with another Aura attached to it" (Daybreak Coronet): checked as it is
+        // cast and as long as it stays attached (CR 303.4c), so the other Aura leaving drops this.
+        if (clause === 'creature with another aura attached to it') {
+          spellTargets.push({ kind: 'creature', filter: { kind: 'enchantedByAnotherAura' } });
+          continue;
+        }
+        // "Enchant basic land you control" (Ossification), "Enchant snow land you control".
+        const land = clause.match(/^(basic|snow) land you control$/);
+        if (land !== null) {
+          spellTargets.push({
+            kind: 'land',
+            filter: ofSupertype(land[1] === 'basic' ? 'Basic' : 'Snow'),
+            controller: 'you',
+          });
+          continue;
+        }
       }
     }
     // 4c. An activated ability â€” "<costs>: <effect>" (CR 602). Tried after statics so a line
@@ -7483,6 +7529,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const discount = activatedText.match(
         /^([\s\S]+?)\. this ability costs \{(\d+)\} less to activate for each ([^.]+?)\.?(?: (activate only [^.]+\.?))?$/i,
       );
+      // "This ability costs {X} less to activate, where X is …" (Survey Mechan).
+      const discountX = activatedText.match(
+        /^([\s\S]+?)\. this ability costs \{x\} less to activate, where x is ([^.]+?)\.?$/i,
+      );
+      if (discountX !== null) {
+        const amount = parseDynamicCountValue((discountX[2] as string).toLowerCase(), card);
+        if (amount !== null) {
+          activationDiscount = amount;
+          activatedText = discountX[1] as string;
+        }
+      }
       if (discount !== null) {
         const noun = (discount[3] as string).toLowerCase();
         const selector = parseSubject(noun, card);

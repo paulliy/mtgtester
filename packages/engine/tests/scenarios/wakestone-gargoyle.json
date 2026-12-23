@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Wakestone Gargoyle",
+  "supportCards": [
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{W}",
+      "oracleText": "Defender",
+      "power": "0",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wakestone-gargoyle-attacks",
+      "title": "Wakestone Gargoyle: defenders attack",
+      "clauses": [1, 2],
+      "instructions": ["Activate Wakestone Gargoyle and attack P2 with it."],
+      "expectedOutcome": "P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Wakestone Gargoyle", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Wakestone Gargoyle/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "keywords": {
+            "card": "Wakestone Gargoyle",
+            "player": "P1",
+            "has": ["defender", "flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

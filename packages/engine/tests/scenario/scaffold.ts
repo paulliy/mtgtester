@@ -1598,6 +1598,14 @@ const PRIMER_EXHUME: SupportCardSpec = {
   oracleText: 'Return target creature card from your graveyard to your hand.',
 };
 
+/** A second Aura for one that can enchant only an already enchanted creature (Daybreak Coronet). */
+const RIBBON: SupportCardSpec = {
+  name: 'Scaffold Ribbon',
+  typeLine: 'Enchantment — Aura',
+  manaCost: '{W}',
+  oracleText: 'Enchant creature',
+};
+
 const PRIMER_SQUIRE: SupportCardSpec = {
   name: 'Scaffold Squire',
   typeLine: 'Sorcery',
@@ -2671,7 +2679,14 @@ function draftStatic(
   if (keyword !== null && selfSubject !== null && definition.keywords.includes(keyword as never))
     return unit('unsupported', 'the card already has the keyword it grants', clause);
 
+  // It stays attached only while another Aura is there too (CR 704.5m).
+  const needsAura = JSON.stringify(definition.spellAbility?.targets ?? []).includes(
+    '"enchantedByAnotherAura"',
+  );
   const p1Battlefield: Array<string | PlacedSpec> = [
+    ...(attaches && needsAura
+      ? [{ card: RIBBON.name, attachedTo: { player: 'P1' as const, card: squire } }]
+      : []),
     attaches ? { card: card.name, attachedTo: { player: 'P1', card: squire } } : card.name,
     ...subjects.filter((target) => target.seat === 'P1').map((target) => target.name),
   ];
@@ -2691,7 +2706,10 @@ function draftStatic(
     script: [],
     expect,
   };
-  const support = subjects.map((target) => target.spec);
+  const support = [
+    ...subjects.map((target) => target.spec),
+    ...(attaches && needsAura ? [RIBBON] : []),
+  ];
   const file: CardScenarioFile = {
     schemaVersion: 1,
     card: card.name,

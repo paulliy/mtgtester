@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Secluded Starforge",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gizmo",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "secluded-starforge-taps-two",
+      "title": "Secluded Starforge: two artifacts",
+      "clauses": [2],
+      "instructions": [
+        "Activate it with two Mountains, tapping two copies of Scenario Gizmo, targeting Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Secluded Starforge",
+            "Scenario Bear",
+            "Scenario Gizmo",
+            "Scenario Gizmo",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Secluded Starforge.*X=2/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Gizmo"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "secluded-starforge-robot",
+      "title": "Secluded Starforge: a Robot",
+      "clauses": [3],
+      "instructions": ["Activate the last ability with five Mountains."],
+      "expectedOutcome": "P1 controls a Robot token.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Secluded Starforge",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Secluded Starforge.*Robot/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Robot"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "secluded-starforge-mana",
+      "title": "Secluded Starforge: mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Gizmo for {1} with Secluded Starforge."],
+      "expectedOutcome": "Scenario Gizmo is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Secluded Starforge"],
+          "hand": ["Scenario Gizmo"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gizmo/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gizmo"]
+          }
+        }
+      ]
+    }
+  ]
+}

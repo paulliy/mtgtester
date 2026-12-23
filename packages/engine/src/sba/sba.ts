@@ -289,6 +289,9 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
       }
       continue;
     }
+    // The game already ended when they won it (CR 104.1): Doctor Doom wins even with 0 life or
+    // after drawing from an empty library.
+    if (player.wonGame === true) continue;
     if (playerCantLose(ctx, player.id)) {
       // CR 704.5b looks only at draws since the last check: this one is spent, not deferred.
       player.attemptedDrawFromEmptyLibrary = false;

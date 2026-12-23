@@ -3732,6 +3732,35 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'combatRuleUntilEot': {
+        const t = effect.target === undefined ? null : ref(effect.target);
+        const perm = t === null ? undefined : findPermanent(ctx, t);
+        if (effect.selector === undefined && perm === undefined) break;
+        const who = perm?.name ?? 'Matching creatures';
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description:
+            effect.rule === 'damageByToughness'
+              ? `${who}: combat damage equal to toughness this turn`
+              : `${who}: can attack as though without defender this turn`,
+          targetCardIds: perm === undefined ? [] : [perm.cardId],
+          ...(perm === undefined ? {} : { targetObjectIds: [perm.id] }),
+          ...(effect.selector === undefined
+            ? {}
+            : {
+                combatRuleFor: {
+                  selector: effect.selector,
+                  sourceCardId: source.cardId,
+                  controllerId: controller.id,
+                },
+              }),
+          kind: 'combatRule',
+          combatRule: effect.rule,
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        break;
+      }
       case 'cantBeBlockedEachChosen': {
         const chosen = legalChosenPermanents(effect.targetSlot);
         if (chosen.length > 0) {
@@ -6614,7 +6643,8 @@ function* executeAbilityEffects(
         )
           break;
         const former = player.life;
-        const difference = effectivePT(ctx, creature).toughness - former;
+        const stat = effect.stat ?? 'toughness';
+        const difference = effectivePT(ctx, creature)[stat] - former;
         // CR 701.12a, 119.7-8: no exchange if the player couldn't gain or lose their part of it.
         if (
           difference !== 0 &&
@@ -6625,11 +6655,18 @@ function* executeAbilityEffects(
         ctx.state.effects.push({
           id: `eff-${ctx.state.nextObjectNum++}`,
           sourceId: source.cardId,
-          description: `${creature.name}'s toughness is ${former}`,
+          description: `${creature.name}'s ${stat} is ${former}`,
           targetCardIds: [creature.cardId],
           targetObjectIds: [creature.id],
           kind: 'changeCharacteristics',
-          changes: [{ op: { layer: 7, sublayer: 'b', setToughness: former } }],
+          changes: [
+            {
+              op:
+                stat === 'power'
+                  ? { layer: 7, sublayer: 'b', setPower: former }
+                  : { layer: 7, sublayer: 'b', setToughness: former },
+            },
+          ],
           duration: 'permanent',
           timestamp: ctx.state.nextTimestamp++,
         });
@@ -7676,12 +7713,23 @@ function* executeAbilityEffects(
             prompt: `${source.name}: search your library for a card to put ${
               effect.destination.zone === 'battlefield'
                 ? 'onto the battlefield'
-                : `into your ${effect.destination.zone}`
+                : effect.destination.zone === 'libraryTop'
+                  ? 'on top of it'
+                  : `into your ${effect.destination.zone}`
             }`,
             cards: candidates,
             type: 'search',
             verb: 'Find',
-            decline: { type: 'findNothing', description: 'Find nothing', verb: 'Find nothing' },
+            // A search for just "a card" states no quality, so it must find one (CR 701.23d).
+            ...(effect.filter.kind === 'allOf' && effect.filter.of.length === 0
+              ? {}
+              : {
+                  decline: {
+                    type: 'findNothing',
+                    description: 'Find nothing',
+                    verb: 'Find nothing',
+                  },
+                }),
           });
           if (card !== null) {
             found.push(card);
@@ -7698,14 +7746,18 @@ function* executeAbilityEffects(
             zone: 'battlefield',
             ...(effect.destination.tapped === true ? { entersTapped: true } : {}),
           });
-        else {
+        else if (effect.destination.zone === 'libraryTop') {
+          // "Then shuffles and puts that card on top" (Varragoth): out of the library while it is
+          // shuffled, then on top of it.
+          for (const player of searchers) {
+            const card = found.find((candidate) => player.library.includes(candidate));
+            if (card !== undefined) player.library.splice(player.library.indexOf(card), 1);
+            shuffleLibrary(ctx, player);
+            if (card !== undefined) player.library.unshift(card);
+          }
+          break;
+        } else {
           const zone = effect.destination.zone;
-          // The grammar never asks for "on top of their library" here: that is a different shape.
-          if (zone === 'libraryTop')
-            throw new EngineInvariantError(
-              'playersSearchLibrary',
-              'a players search cannot put a card on top of a library',
-            );
           for (const card of found) yield* moveObject(ctx, card, { zone });
         }
         for (const player of searchers) if (!player.hasLost) shuffleLibrary(ctx, player);
@@ -12641,7 +12693,7 @@ function* executeAbilityEffects(
         });
         const changes = effect.changes.map((change): CharacteristicChange => {
           const op = change.op;
-          return change.live === true || op.layer !== 7 || 'setToughness' in op
+          return change.live === true || op.layer !== 7 || 'setToughness' in op || 'setPower' in op
             ? change
             : { op: { ...op, power: fixed(op.power), toughness: fixed(op.toughness) } };
         });
@@ -17485,6 +17537,7 @@ function winTheGame(ctx: GameContext, winner: EnginePlayerState, source: EffectS
     return;
   }
   emit(ctx, 'winGame', { player: winner.id, source: source.name }, winner.id);
+  winner.wonGame = true;
   for (const player of ctx.state.players) {
     if (player.id === winner.id || player.hasLost) continue;
     player.hasLost = true;

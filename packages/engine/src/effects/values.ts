@@ -244,6 +244,23 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
               group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
       ).size;
     }
+    case 'countersAmong': {
+      const tally = (counters: Readonly<Record<string, number>>): number =>
+        value.counter === undefined
+          ? Object.values(counters).reduce((sum, n) => sum + Math.max(0, n), 0)
+          : counterCount(counters, value.counter);
+      const onPermanents = scopedPermanents(ctx, scope, value.selector, value.scope).reduce(
+        (sum, perm) => sum + tally(perm.counters),
+        0,
+      );
+      return value.players === true
+        ? onPermanents +
+            ctx.state.players.reduce(
+              (sum, p) => sum + p.energy + p.poisonCounters + tally(p.counters),
+              0,
+            )
+        : onPermanents;
+    }
     case 'poisonCountersOfOpponents':
       return opponentsOf(ctx, scope.controllerId).reduce(
         (total, opponent) => total + opponent.poisonCounters,

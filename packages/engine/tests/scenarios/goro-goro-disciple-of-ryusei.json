@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "card": "Goro-Goro, Disciple of Ryusei",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "goro-goro-disciple-of-ryusei-dragon",
+      "title": "Goro-Goro: an attacking modified creature",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Scenario Bear, which has a +1/+1 counter, then activate the last ability."
+      ],
+      "expectedOutcome": "P1 controls a Dragon Spirit token and P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Goro-Goro, Disciple of Ryusei",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            },
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Goro-Goro.*Dragon/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Dragon Spirit"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goro-goro-disciple-of-ryusei-haste",
+      "title": "Goro-Goro: haste",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear, give haste, and attack P2 with it."],
+      "expectedOutcome": "P2 has 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Goro-Goro, Disciple of Ryusei", "Mountain", "Forest", "Forest"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/Goro-Goro.*haste/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}
