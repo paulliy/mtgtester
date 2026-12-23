@@ -514,7 +514,9 @@ const handCardWidth = computed(() => {
   const size = zoneSizes.get('hand');
   const count = (human.value?.hand?.length ?? 0) + humanCommandZoneCount.value;
   if (!size) return 110;
-  const byHeight = (size.height * 5) / 7;
+  // Less the strip's 4px bottom padding, and 4px on each side of the centered tiles: they rise that
+  // much under the pointer, and the strip cuts off whatever leaves it.
+  const byHeight = ((size.height - 12) * 5) / 7;
   const byWidth = count > 0 ? (size.width - (count - 1) * 6 - 12) / count : byHeight;
   return Math.floor(Math.max(72, Math.min(170, byHeight, byWidth)));
 });
@@ -5153,10 +5155,10 @@ button.primary {
 .decision :deep(.decision-panel) {
   margin-top: 0;
 }
-/* On a short screen the stack and the hint fill the decision's share. Its answer stays in view at
-   the bottom, on one line, while the rest scrolls behind it. */
-@media (min-width: 901px) and (max-height: 860px) {
-  /* With the combat strip open the board is taller than the window and scrolls. Your hand and the
+/* The stack and the hint can fill the decision's share, on a 1080px screen too. Its answer stays in
+   view at the bottom, on one line, while the rest scrolls behind it. */
+@media (min-width: 901px) {
+  /* With the combat strip open the board can be taller than the window and scroll. Your hand and the
      decision stay at the bottom of it. `clip` keeps this zone from becoming their scroller. */
   .human-zone {
     overflow: clip;
