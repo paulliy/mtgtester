@@ -18,9 +18,17 @@ import type { RuleStatic } from './rule-statics';
 import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
 
+/**
+ * What besides mana may pay generic mana of a cost that isn't a spell's: "while paying a waterbend
+ * cost, you can tap your artifacts and creatures to help", or untapped creatures alone (Heirloom
+ * Epic). Each one tapped pays for {1}.
+ */
+export type ManaPaymentAid = 'waterbend' | 'tapCreatures';
+
 /** A ward payment (CR 702.21b). Target legality never depends on ability to pay it. */
 export type WardCost =
-  | { kind: 'mana'; cost: ParsedManaCost }
+  /** `aid`: "Ward—Waterbend {4}" (The Unagi of Kyoshi Island), see `ManaPaymentAid`. */
+  | { kind: 'mana'; cost: ParsedManaCost; aid?: ManaPaymentAid }
   | { kind: 'life'; amount: number }
   /** "Ward—Sacrifice a creature" (Vein Ripper): a permanent the payer controls. */
   | { kind: 'sacrifice'; filter: Selector; noun: string }
@@ -120,7 +128,7 @@ export type AbilityCost =
   /** Pay energy counters (CR 122.8). */
   | { kind: 'payEnergy'; amount: number }
   | { kind: 'loyalty'; delta: number }
-  | { kind: 'mana'; cost: ParsedManaCost }
+  | { kind: 'mana'; cost: ParsedManaCost; aid?: ManaPaymentAid }
   /** "Exile this card from your graveyard" (Runehorn Hellkite) — a graveyard-only cost. */
   | { kind: 'exileSelfFromGraveyard' }
   /** Exile other cards from the controller's graveyard as an Escape-style casting cost. */
@@ -232,6 +240,8 @@ export interface ActivatedAbility {
    * copies of Beledros each get their own activation.
    */
   oncePerTurn?: boolean;
+  /** "X can't be 0" (Katara, Water Tribe's Hope): the least X that may be announced. */
+  minX?: number;
   /** Zone from which the ability is activated (default: battlefield). */
   zone?: 'hand' | 'battlefield' | 'graveyard';
   /** Boast (CR 702.146): "Activate only if this creature attacked this turn." */
@@ -303,14 +313,14 @@ export type PaymentPurpose =
       spellDefinition?: import('./definition').CardDefinition;
     }
   /** Activating an ability of a permanent. */
-  | { kind: 'activateAbility'; sourceOracleId: string }
+  | { kind: 'activateAbility'; sourceOracleId: string; aid?: ManaPaymentAid }
   /**
    * Anything else that charges mana — a ward tax, the companion {3}, an equip cost paid as part
    * of an activation the engine did not model as one. NO restricted mana may pay for this: an
    * unrecognized purpose must fail closed, or "spend only on X" silently becomes "spend on
    * anything" (brief §6.3).
    */
-  | { kind: 'other' };
+  | { kind: 'other'; aid?: ManaPaymentAid };
 
 /**
  * "Spend this mana only to cast a Dragon creature spell" (CR 106.6).
@@ -2787,6 +2797,8 @@ export type Effect =
       op: 'unlessPays';
       payer: 'eventPlayer' | 'controller' | 'eventObjectController';
       cost: ParsedManaCost;
+      /** "Discard a card unless you waterbend {2}" (Waterbending Lesson). */
+      aid?: ManaPaymentAid;
       genericValue?: Value;
       then: Effect[];
     }
@@ -3025,7 +3037,12 @@ export type Effect =
    * with at least that much life (CR 119.4).
    */
   | { op: 'castForLifeFromZones'; selector: Selector; zones: ('hand' | 'graveyard')[] }
-  | { op: 'castOneFromHandFreeUpTo'; maxManaValue: number }
+  | {
+      op: 'castOneFromHandFreeUpTo';
+      maxManaValue?: number;
+      /** "A noncreature spell" (Yue, the Moon Spirit): judged for the face being cast. */
+      filter?: Selector;
+    }
   | { op: 'setMustBlockThisTurn'; target: EffectRef }
   /**
    * "After this phase, there is an additional combat phase": inserted directly after the phase

@@ -75,6 +75,7 @@ const leaf = { leaf: true } as const;
 const shapes = {
   WardCost: {
     kind: leaf,
+    aid: leaf,
     cost: { node: 'ParsedManaCost' },
     amount: leaf,
     filter: { node: 'Selector' },
@@ -82,6 +83,7 @@ const shapes = {
   } satisfies Fields<Objects<WardCost>>,
   AbilityCost: {
     kind: leaf,
+    aid: leaf,
     selector: { node: 'Selector' },
     capturePowerForStation: leaf,
     count: { union: [leaf, { node: 'Value' }] },
@@ -141,6 +143,7 @@ const shapes = {
     oncePerTurn: leaf,
     zone: leaf,
     requiresAttackedThisTurn: leaf,
+    minX: leaf,
     boast: leaf,
     exhaust: leaf,
     costReduction: { node: 'Value' },
@@ -222,6 +225,7 @@ const shapes = {
     addTriggers: { array: { node: 'Ability' } },
     addStaticEffects: { array: { node: 'StaticEffect' } },
     staticEffects: { array: { node: 'StaticEffect' } },
+    ruleStatics: { array: { node: 'RuleStatic' } },
     addActivatedAbilities: { array: { node: 'ActivatedAbility' } },
     addManaAbilities: { array: { node: 'ManaAbilitySpec' } },
     cantBeBlocked: leaf,

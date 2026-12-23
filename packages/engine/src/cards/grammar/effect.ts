@@ -5792,6 +5792,26 @@ function parseEffectSentenceUntraced(
     if (freeCast !== null) {
       return [{ op: 'castOneFromHandFreeUpTo', maxManaValue: Number(freeCast[1]) }];
     }
+    // "You may cast a noncreature spell from your hand …" (Yue, the Moon Spirit).
+    const kind = s.match(
+      /^you may cast an? ([a-z ]*spell) from your hand without paying its mana cost$/,
+    );
+    const filter = kind === null ? null : parseSpellFilter(kind[1] as string, card);
+    if (filter !== null) {
+      return [
+        { op: 'castOneFromHandFreeUpTo', ...(filter === ANY_SPELL ? {} : { filter }) },
+      ];
+    }
+  }
+  // "Discard a card unless you waterbend {2}" (Waterbending Lesson).
+  {
+    const m = s.match(/^(?:then )?(.+?) unless you waterbend ((?:\{[^}]+\})+)$/);
+    if (m !== null) {
+      const { cost } = parseManaCost((m[2] as string).toUpperCase() as never);
+      const then = parseEffectSentence(m[1] as string, alloc, card, opts);
+      if (cost === null || then === null) return null;
+      return [{ op: 'unlessPays', payer: 'controller', cost, aid: 'waterbend', then }];
+    }
   }
   // "draw a card" / "draw two cards" / "you draw a card" / "draw that many cards"
   // "draw a card unless that player pays {1}" (Rhystic Study). The payment belongs to the

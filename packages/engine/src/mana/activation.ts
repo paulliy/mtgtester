@@ -5,6 +5,8 @@ import {
   costSource,
   crewPower,
   manaSourcesFor,
+  paymentAidOf,
+  paymentAidSources,
   sacrificeCandidateAllowed,
   selfMayTap,
   lifeBudget,
@@ -72,9 +74,10 @@ function planActivation(
   const takesFromHand = costs.some(
     (c) => c.kind === 'discardCard' || c.kind === 'discardHand' || c.kind === 'exileCardFromHand',
   );
-  const sources = manaSourcesFor(ctx, player.id).filter(
-    (s) => !takesFromHand || s.fromHand !== true,
-  );
+  const sources = [
+    ...manaSourcesFor(ctx, player.id),
+    ...paymentAidSources(ctx, player.id, paymentAidOf(costs)),
+  ].filter((s) => !takesFromHand || s.fromHand !== true);
   const excluded = new Set(unavailable);
   if (costs.some((c) => c.kind === 'tap' || c.kind === 'sacrificeSelf' || c.kind === 'exileSelf'))
     excluded.add(source.cardId);

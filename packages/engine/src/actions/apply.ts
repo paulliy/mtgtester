@@ -1,3 +1,4 @@
+import { paymentAidOf } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
 import {
@@ -119,6 +120,7 @@ function* payActivationCosts(
   announcedX = 0,
 ): GameGen<CostPaymentFacts> {
   const mana = manaPortionOf(costs);
+  const aid = paymentAidOf(costs);
   const paysManaBeforeSacrifice = costs.some(
     (cost) =>
       cost.kind === 'sacrificeOther' ||
@@ -149,7 +151,11 @@ function* payActivationCosts(
         ctx,
         player,
         mana,
-        { kind: 'activateAbility', sourceOracleId: perm.oracleId },
+        {
+          kind: 'activateAbility',
+          sourceOracleId: perm.oracleId,
+          ...(aid === undefined ? {} : { aid }),
+        },
         spendsSource || spareSource ? [perm.cardId] : [],
         reserved ?? new Set(),
       );

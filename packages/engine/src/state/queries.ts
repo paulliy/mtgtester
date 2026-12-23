@@ -15,6 +15,7 @@ import { activationInvariantProduction } from '../cards/mana-production';
  * 613 layer engine — see `effects/continuous.ts`), players in the game, and mana sources.
  */
 
+import type { ManaPaymentAid } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { ManaRestriction, PaymentPurpose, WardCost } from '../cards/ability';
@@ -2838,6 +2839,32 @@ export function convokeSourcesFor(
         })
       : [];
   return [...convoke, ...improvise, ...delve];
+}
+
+/** The aid a cost's mana component allows, if any. */
+export function paymentAidOf(costs: readonly AbilityCost[]): ManaPaymentAid | undefined {
+  for (const cost of costs) if (cost.kind === 'mana' && cost.aid !== undefined) return cost.aid;
+  return undefined;
+}
+
+/**
+ * The permanents that may be tapped to help pay a cost with `aid`, each for {1}. Like convoke's
+ * creatures they aren't mana sources, so a creature that came under its controller's control this
+ * turn may be tapped (CR 302.6).
+ */
+export function paymentAidSources(
+  ctx: GameContext,
+  playerId: PlayerId,
+  aid: ManaPaymentAid | undefined,
+): ManaSource[] {
+  if (aid === undefined) return [];
+  return ctx.state.battlefield.flatMap((perm): ManaSource[] => {
+    if (perm.controllerId !== playerId || perm.tapped) return [];
+    const { types } = computeCharacteristics(ctx, perm);
+    if (!types.includes('Creature') && !(aid === 'waterbend' && types.includes('Artifact')))
+      return [];
+    return [{ cardId: perm.cardId, units: [['C']], costs: [{ kind: 'tap' }], convoke: true }];
+  });
 }
 
 function convokeCreatureSources(ctx: GameContext, playerId: PlayerId): ManaSource[] {

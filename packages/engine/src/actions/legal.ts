@@ -111,6 +111,8 @@ import {
   previewManaAbilities,
   requireModeled,
   convokeSourcesFor,
+  paymentAidOf,
+  paymentAidSources,
   spellHasConvoke,
   abilityOfPermanent,
   targetingFromDefinition,
@@ -2284,7 +2286,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       const spendsSelf = activated.costs.some(
         (c) => c.kind === 'tap' || c.kind === 'sacrificeSelf' || c.kind === 'exileSelf',
       );
-      const usable = spendsSelf ? sources.filter((s) => s.cardId !== perm.cardId) : sources;
+      const helped = [
+        ...sources,
+        ...paymentAidSources(ctx, player.id, paymentAidOf(activated.costs)),
+      ];
+      const usable = spendsSelf ? helped.filter((s) => s.cardId !== perm.cardId) : helped;
       const allows = allowanceFor(ctx, player.id, {
         kind: 'activateAbility',
         sourceOracleId: perm.oracleId,
@@ -2300,7 +2306,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       const xChoices: number[] = [];
       if (xSymbols === 0) xChoices.push(0);
       else {
-        for (let x = 0; ; x++) {
+        for (let x = activated.minX ?? 0; ; x++) {
           if (!canPay(reducedWithX(x), player.manaEntries, usable, allows, lifeBudget(ctx, player)))
             break;
           xChoices.push(x);

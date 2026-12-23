@@ -1628,6 +1628,14 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     timing = 'sorcery';
     lower = sorceryOnly[1] as string;
   }
+  // "X can't be 0" (Katara, Water Tribe's Hope).
+  const nonzeroX = lower.match(/^(.+)\. x can't be 0$/);
+  if (nonzeroX !== null) lower = nonzeroX[1] as string;
+  // Heirloom Epic: creatures may be tapped for the cost's mana, which is all generic there.
+  const tapsCreatures = lower.match(
+    /^((?:\{\d+\}).+)\. for each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that mana$/,
+  );
+  if (tapsCreatures !== null) lower = tapsCreatures[1] as string;
   // "Activate only if this card is in your graveyard" (Glory) names where the ability functions.
   const inGraveyard = lower.match(/^(.+)\. activate only if this card is in your graveyard$/);
   if (inGraveyard !== null) lower = inGraveyard[1] as string;
@@ -1649,8 +1657,22 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
 
   const printedSplit = splitActivation(lower);
   if (printedSplit === null) return null;
-  const costs = parseActivationCosts(printedSplit.costText, card);
-  if (costs === null) return null;
+  const printedCosts = parseActivationCosts(printedSplit.costText, card);
+  if (printedCosts === null) return null;
+  const costs =
+    tapsCreatures === null
+      ? printedCosts
+      : printedCosts.map((cost) =>
+          cost.kind === 'mana' ? { ...cost, aid: 'tapCreatures' as const } : cost,
+        );
+  // Read below only for an ability of a permanent with one unmodal effect.
+  if (nonzeroX !== null || costs.some((c) => c.kind === 'mana' && c.aid !== undefined)) {
+    const announcesX = costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0);
+    if (nonzeroX !== null && !announcesX) return null;
+    if (modeLines !== '' || inGraveyard !== null) return null;
+    if (costs.some((c) => c.kind === 'exileSelfFromGraveyard' || c.kind === 'discardSelf'))
+      return null;
+  }
   // "Destroy target noncreature artifact with mana value X" (Gorilla Shaman): the X in the cost.
   // A search has its own reading of it (Fiend Artisan).
   const split =
@@ -1855,6 +1877,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     costs,
     timing,
     ...(oncePerTurn ? { oncePerTurn: true } : {}),
+    ...(nonzeroX === null ? {} : { minX: 1 }),
     ...(condition === undefined ? {} : { condition }),
     ...(fromGraveyard ? { zone: 'graveyard' as const } : {}),
     // "Discard this card" can only be paid from the hand, so the ability functions there
@@ -6507,6 +6530,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     }
     // "Ward—Sacrifice a creature" (Vein Ripper), "Ward—Discard a card" (Scavenger Regent).
     {
+      const waterbend = lower.match(/^ward[\u2014\u2013-]\s*waterbend ((?:\{[^}]+\})+)$/);
+      const cost =
+        waterbend === null ? null : parseManaCost(waterbend[1]!.toUpperCase() as never).cost;
+      if (cost !== null && ward === undefined && wardOther === undefined) {
+        wardOther = { kind: 'mana', cost, aid: 'waterbend' };
+        continue;
+      }
       const m = lower.match(/^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+))|(discard a card))$/);
       if (m !== null && ward === undefined && wardLife === undefined && wardOther === undefined) {
         const filter = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
