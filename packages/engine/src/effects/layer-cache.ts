@@ -534,6 +534,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     }
     feed(s.eliminatedPlayers.length);
     feed(s.creaturesDiedThisTurn + 0x10000);
+    feed(s.declareAttackersReachedThisTurn === true ? 1 : 0);
     feed(Object.keys(s.modifiedCreatureDiedThisTurn ?? {}).length);
     // "As long as an artifact entered the battlefield under your control this turn" (a static
     // reading `turnHistoryCount`): the records only grow within a turn, so their sizes suffice.
@@ -556,6 +557,14 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
       feed(player.noncreatureSpellsCastThisTurn);
       feed(player.cardsDrawnThisTurn);
       feed(player.cardsDrawnThisDrawStep);
+      // "As long as an opponent has three or more poison counters" (Apostle of Invasion). The
+      // turn's life totals are apart from `life`: gaining 3 and paying 3 leaves that as it was.
+      feed(player.poisonCounters);
+      feed(player.landsPlayedThisTurn);
+      feed(player.discardedCardsThisTurn ?? 0);
+      feed(s.lifeGainedThisTurn[player.id] ?? 0);
+      feed(s.lifeLostThisTurn[player.id] ?? 0);
+      feed(s.attackedThisTurnPlayers?.[player.id] === true ? 1 : 0);
       feed((s.damageDealtToPlayersThisTurn[player.id] ?? 0) + 0x10000);
       feed(s.createdTokenThisTurn?.[player.id] === true ? 1 : 0);
       feed(s.putCounterOnCreatureThisTurn?.includes(player.id) === true ? 1 : 0);

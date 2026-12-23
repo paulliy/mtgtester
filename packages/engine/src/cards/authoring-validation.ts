@@ -26,6 +26,7 @@ import {
 } from './effect-reference-contracts';
 import type { ReferenceContract, TargetDomain } from './effect-reference-contracts';
 import { assertNever } from '../utils/assert-never';
+import { staticConditionSupported } from './condition';
 import { layerEvaluable, manaAmountEvaluable } from './value';
 import type { Value } from './value';
 import { TOKEN_OPS_ACTING_FIRST, tokenCharacteristicFixed } from './tokens';
@@ -1839,6 +1840,14 @@ export function validateCardDefinition(definition: CardDefinition): AuthoringIss
             message: 'static value the layer engine cannot evaluate',
           });
       }
+    });
+  for (const field of ['staticEffects', 'graveyardStatics'] as const)
+    (definition[field] ?? []).forEach((effect, index) => {
+      if (effect.condition !== undefined && !staticConditionSupported(effect.condition))
+        issues.push({
+          path: `definition.${field}[${index}].condition`,
+          message: 'static condition the layer engine cannot evaluate',
+        });
     });
   if (definition.gift !== undefined && !['treasure', 'card', 'extraTurn'].includes(definition.gift))
     issues.push({ path: 'definition.gift', message: 'unsupported gift kind' });
