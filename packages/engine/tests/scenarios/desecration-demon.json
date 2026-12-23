@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Desecration Demon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "desecration-demon-fed",
+      "title": "Desecration Demon: an opponent sacrifices a creature",
+      "clauses": [1, 2],
+      "instructions": ["Move to combat. P2 sacrifices Scenario Bear."],
+      "expectedOutcome": "Desecration Demon is tapped and gets a +1/+1 counter, so it can't attack.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Desecration Demon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/Sacrifice Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Desecration Demon",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

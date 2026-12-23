@@ -124,6 +124,8 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'dieRolled',
       // Written by `destroyEach` for the later effects of the same resolution.
       'destroyedThisWay',
+      // Written by the exile effects for the later effects of the same resolution.
+      'exiledThisWay',
       // Written by `executeAbility` before each effect: the noncombat damage this resolution's
       // source has dealt so far.
       'damageDealtThisWay',

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Collected Company",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "collected-company-two-creatures",
+      "title": "Collected Company: two creatures from the top six",
+      "clauses": [1],
+      "instructions": [
+        "Cast Collected Company and put Scenario Bear and Scenario Ogre onto the battlefield."
+      ],
+      "expectedOutcome": "Both enter. Scenario Titan has mana value 6 and can't be chosen.",
+      "seats": {
+        "P1": {
+          "hand": ["Collected Company"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": [
+            "Scenario Bear",
+            "Scenario Ogre",
+            "Scenario Titan",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Collected Company/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current bottom order"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"],
+            "lacks": ["Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}

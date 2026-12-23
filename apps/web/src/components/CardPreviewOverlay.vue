@@ -23,6 +23,13 @@ const OFFSET = 24;
 /** Approximate height of one line in the live-state panel under the image, for edge clamping. */
 const DETAIL_LINE_PX = 20;
 
+/**
+ * On a phone the decision fills up to 42% of the screen from the bottom (PlayerGameView's
+ * `.decision`), and a tap leaves the preview open. Keep it above that where it fits.
+ */
+const PHONE_WIDTH = 900;
+const DECISION_SHARE = 0.42;
+
 const card = computed(() => store.hovered);
 
 /**
@@ -75,7 +82,11 @@ const style = computed(() => {
     const bottom = Math.max(8, window.innerHeight - store.cursorY + OFFSET);
     return { left: `${clampedLeft}px`, bottom: `${bottom}px` };
   }
-  const clampedTop = Math.min(Math.max(8, top), window.innerHeight - box.height - 8);
+  const floor =
+    window.innerWidth <= PHONE_WIDTH
+      ? window.innerHeight * (1 - DECISION_SHARE)
+      : window.innerHeight;
+  const clampedTop = Math.max(8, Math.min(top, floor - box.height - 8));
   return { left: `${clampedLeft}px`, top: `${clampedTop}px` };
 });
 </script>

@@ -25,6 +25,7 @@ import { parseCreateTokenSentence } from './effect';
 import { knowsX, parseScope, type PlayerVerbOptions } from './player-verb';
 import { parseSpellSentence } from './spell-sentences';
 import { parseMassSubject, parseSearchFilter, type SlotAllocator } from './subject';
+import { parseAmount } from './words';
 
 /** What the last effect so far did, for the sentence after it. */
 export interface EarlierEffects {
@@ -93,6 +94,8 @@ export function parseFollowUpSentence(
     parseIfItWas(s, card, opts, sentence) ??
     parseTopCard(s, card, opts, sentence) ??
     parseDiscardUnless(s, card) ??
+    parseLoseLifeUnless(s, card) ??
+    parseTheyIncubate(s, alloc, card, opts) ??
     parseCopyOfTarget(s, opts) ??
     parseSpellSentence(s, alloc, card, opts) ??
     parseThen(s, sentence)
@@ -115,6 +118,39 @@ function parseDiscardUnless(s: string, card: OracleCard): Effect[] | null {
   const condition = m === null ? null : parseConditionClause(m[1] as string, card);
   if (condition === null) return null;
   return [{ op: 'conditionalEffect', condition, then: [], else: [{ op: 'discard', count: 1 }] }];
+}
+
+/** "You lose 2 life unless you control a Villain." (The Spot's Portal) */
+function parseLoseLifeUnless(s: string, card: OracleCard): Effect[] | null {
+  const m = s.match(/^you lose (\w+) life unless (you control .+)$/);
+  const amount = m === null ? null : parseAmount(m[1] as string);
+  const condition = m === null ? null : parseConditionClause(m[2] as string, card);
+  if (amount === null || condition === null) return null;
+  return [
+    {
+      op: 'conditionalEffect',
+      condition,
+      then: [],
+      else: [{ op: 'loseLife', amount: constant(amount) }],
+    },
+  ];
+}
+
+/** "[Exile target nonland permanent.] Its controller incubates X, …" (Excise the Imperfect). */
+function parseTheyIncubate(
+  s: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+  opts: FollowUpOptions,
+): Effect[] | null {
+  const m = s.match(/^its controller incubates (\w+)$/);
+  if (m === null) return null;
+  const n = parseAmount(m[1] as string);
+  if (n === null && !(m[1] === 'x' && knowsX(card, opts))) return null;
+  const scope = parseScope('its controller', alloc, opts);
+  return scope?.kind === 'one'
+    ? [{ op: 'incubate', player: scope.ref, count: n === null ? { kind: 'xValue' } : constant(n) }]
+    : null;
 }
 
 /** "[Gain control of target creature.] … create a token that's a copy of that creature." */
@@ -297,7 +333,7 @@ function parseIfNow(
   sentence: Sentence,
 ): Effect[] | null {
   const m = s.match(
-    /^if (it's (?:not )?your turn|you control(?:led)? [^,]+|that (?:permanent|creature|artifact|enchantment) had mana value \d+ or (?:less|greater)), (.+)$/,
+    /^if (it's (?:not )?your turn|you (?:don't )?control(?:led)? [^,]+|that (?:permanent|creature|artifact|enchantment) had mana value \d+ or (?:less|greater)), (.+)$/,
   );
   // "Instead" replaces an earlier instruction, which this only adds to.
   if (m === null || /\b(?:instead|end the turn)\b/.test(m[2] as string)) return null;
@@ -322,10 +358,13 @@ function parseIfNow(
     condition = { kind: 'targetWas', target: opts.lastTarget, selector: YOURS };
   } else if (/\b(?:it|that|those|neither|this way|returned)\b/.test(clause.replace(/^it's /, ''))) {
     return null;
-  } else condition = parseConditionClause(clause, card);
+  } else
+    condition = parseConditionClause(clause.replace(/^you don't control /, 'you control '), card);
   const then = condition === null ? null : sentence(m[2] as string);
-  return condition === null || then === null
-    ? null
+  if (condition === null || then === null) return null;
+  // "If you don't control a Human, …" (Dire Tactics): the printed effect is the other branch.
+  return clause.startsWith("you don't control ")
+    ? [{ op: 'conditionalEffect', condition, then: [], else: then }]
     : [{ op: 'conditionalEffect', condition, then, else: [] }];
 }
 

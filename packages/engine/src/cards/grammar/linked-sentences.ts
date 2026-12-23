@@ -83,6 +83,25 @@ function mergeCoinFlip(line: string, fragments: Fragments): string {
   );
 }
 
+/** "Any opponent may sacrifice … . If a player does, …" and "you may gain control of … . If you do, …". */
+function mergeSharedChoices(line: string, fragments: Fragments): string {
+  const merge = (whole: string, merged: string): string => {
+    fragments.push([merged, whole]);
+    return merged;
+  };
+  return line
+    .replace(
+      /\b(any opponent may sacrifice [^."]+)\. If a player does, ([^."]+)(?=\.|$)/i,
+      (whole, first: string, then: string) => merge(whole, `${first}; if a player does, ${then}`),
+    )
+    .replace(
+      // Choosing not to gain control skips the rest too, as one optional ability does.
+      /\b(you may gain control of target [^."]+? until end of turn)\. If you do, (untap it) and (it gains haste until end of turn)(?=\.|$)/i,
+      (whole, first: string, untap: string, haste: string) =>
+        merge(whole, `${first}. ${untap}. ${haste}`),
+    );
+}
+
 /** What may follow "reveal the top card of your library." and still be about that card. */
 const TOP_CARD_FOLLOW_UP =
   "(?:If (?:it's an? |an? [^.\"]+? card is revealed this way, |you don't put (?:it|that card) onto the battlefield, )|You may put (?:it|that card) onto the battlefield if it's |Otherwise, )[^.\"]+";
@@ -257,29 +276,21 @@ function mergeWhoCant(line: string, fragments: Fragments): string {
 
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
+  // In this order: a later merge may read a form an earlier one made.
+  const merges = [
+    mergeWhoCant,
+    mergeWhenYouDo,
+    mergeRevealUntil,
+    mergeCoinFlip,
+    mergeSharedChoices,
+    mergeTopCard,
+    mergeOtherwise,
+    mergeIfOtherwise,
+    mergeInstead,
+  ];
   return text
     .split('\n')
-    .map((line) =>
-      mergeInstead(
-        mergeIfOtherwise(
-          mergeOtherwise(
-            mergeTopCard(
-              mergeCoinFlip(
-                mergeRevealUntil(
-                  mergeWhenYouDo(mergeWhoCant(line, fragments), fragments),
-                  fragments,
-                ),
-                fragments,
-              ),
-              fragments,
-            ),
-            fragments,
-          ),
-          fragments,
-        ),
-        fragments,
-      ),
-    )
+    .map((line) => merges.reduce((merged, merge) => merge(merged, fragments), line))
     .join('\n');
 }
 

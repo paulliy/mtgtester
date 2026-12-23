@@ -291,6 +291,17 @@ const SUPPORT_OF: Record<string, (toughness: number) => SupportCardSpec> = {
   [PLOT]: () => ({ name: PLOT, typeLine: 'Land' }),
 };
 
+/** The permanent that pays a one-permanent "sacrifice another [kind]" cost. */
+function sacrificedPermanent(cost: Record<string, unknown>): SupportCardSpec | null {
+  const { kind: _kind, selector, allowSelf: _allowSelf, ...rider } = cost;
+  if (Object.keys(rider).length > 0) return null;
+  const whole = selector as Record<string, unknown> | undefined;
+  const parts = whole?.['kind'] === 'allOf' ? (whole['of'] as Record<string, unknown>[]) : [whole];
+  const kinds = parts.filter((part) => part !== undefined && part['kind'] !== 'controller');
+  const spec = graveyardCard(kinds.length === 0 ? undefined : { kind: 'allOf', of: kinds });
+  return spec === null ? null : { ...spec, name: 'Scaffold Offering' };
+}
+
 /** A card a graveyard target with this filter accepts, or null for a filter it cannot read. */
 function graveyardCard(filter: unknown): SupportCardSpec | null {
   const types = (selector: Record<string, unknown> | undefined): string[] | null => {
@@ -590,6 +601,20 @@ function addEffect(
       (draft.seats.P2.graveyard ??= []).push(FIND);
       draft.expect.push({ zone: { player: 'P2', zone: 'exile', has: [FIND] } });
       draft.outcome.push(`the target player (P2) has ${FIND} exiled from the graveyard`);
+      return null;
+    }
+    case 'shuffleGraveyardIntoLibrary': {
+      // One card waits in the graveyard of P1, or of the targeted P2, and leaves it.
+      const player = e['player'];
+      const target = player === undefined ? null : targetSlot(player);
+      if (player !== undefined && target === null) return 'a graveyard not targeted';
+      const seat: Seat = target === null ? 'P1' : 'P2';
+      if (target !== null) draft.slotChoice.set(target.slot, seat);
+      draft.support.set(FIND, creatureSpec(FIND, 1));
+      (draft.seats[seat].graveyard ??= []).push(FIND);
+      const gone = e['withSource'] === true ? [FIND, sourceName] : [FIND];
+      draft.expect.push({ zone: { player: seat, zone: 'graveyard', lacks: gone } });
+      draft.outcome.push(`${gone.join(' and ')} is shuffled into ${seat}'s library`);
       return null;
     }
     case 'ringTemptsYou': {
@@ -2162,7 +2187,20 @@ function draftPart(
     const allowed = zone === 'hand' ? new Set(['discardSelf']) : ALLOWED_COSTS;
     // A loyalty cost (CR 606.4): the planeswalker sits there with enough counters to pay it.
     const loyalty = costs.find((cost) => cost.kind === 'loyalty');
-    const extra = costs.find((cost) => cost !== loyalty && !allowed.has(cost.kind));
+    // "Sacrifice another creature": one permanent of that kind waits to pay for it.
+    const offering = costs.find((cost) => cost.kind === 'sacrificeOther');
+    if (offering !== undefined) {
+      const fodder = sacrificedPermanent(offering as unknown as Record<string, unknown>);
+      if (fodder === null) return { gap: 'a sacrifice cost the generator cannot pay' };
+      draft.support.set(fodder.name, fodder);
+      p1.battlefield = [...(p1.battlefield ?? []), fodder.name];
+      draft.prefer.push(fodder.name);
+      draft.expect.push({ zone: { player: 'P1', zone: 'graveyard', has: [fodder.name] } });
+      draft.outcome.unshift(`${fodder.name} is sacrificed`);
+    }
+    const extra = costs.find(
+      (cost) => cost !== loyalty && cost !== offering && !allowed.has(cost.kind),
+    );
     if (extra !== undefined) return { gap: `the ${extra.kind} cost` };
     if (zone !== 'battlefield' && zone !== 'hand')
       return { gap: `an ability activated from the ${zone}` };

@@ -5775,6 +5775,13 @@
   ],
   "interpreterRestored": [
     {
+      "oracleId": "fb220f46-f8b8-4804-baa4-e7d50b4871f7",
+      "name": "Aether Channeler",
+      "sourceFile": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
+      "restoredIn": "coverage-batch61",
+      "note": "Registration deleted: the interpreter reads 'another target' in a bounce, so all three modes and the one that targets come from the printed text."
+    },
+    {
       "oracleId": "58d7b8b3-ac47-4805-8259-4ba8e70d7dc3",
       "name": "Primal Might",
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",

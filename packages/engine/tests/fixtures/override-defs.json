@@ -1921,56 +1921,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "09618da4-6e2d-4047-96d7-0576c0754e7d",
-    "name": "End the Festivities",
-    "handledLines": [
-      "~ deals 1 damage to each opponent and each creature and planeswalker they control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control.",
-        "effects": [
-          {
-            "amount": 1,
-            "op": "eachOpponentDamage"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "09b71c95-7b5d-4cee-a505-e0dda72715b7",
     "name": "Gran Pulse Ochu",
     "handledLines": [
@@ -26578,43 +26528,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "7a8baaf9-e21f-41a0-9f15-80764f6e5e68",
-    "name": "Sword of Truth and Justice",
-    "handledLines": [
-      "Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersOnCreatureOfChoice"
-            },
-            {
-              "op": "proliferate"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7b8f1458-c638-4907-9363-f7cc22d04605",
     "name": "Chameleon Colossus",
     "handledLines": [
@@ -28193,59 +28106,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "849e54f9-7662-4186-859c-e4f52afbccac",
-    "name": "Kyoshi Battle Fan",
-    "handledLines": [
-      "When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "name": "Ally",
-                "power": 1,
-                "subtypes": [
-                  "Ally"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Ally",
-                "types": [
-                  "Creature"
-                ]
-              }
-            },
-            {
-              "op": "attach",
-              "to": "createdToken",
-              "what": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "851be993-35d7-4566-96a0-3fe84d17979e",
@@ -29875,86 +29735,6 @@
     }
   },
   {
-    "oracleId": "8d6f82d9-5c5b-4c41-8857-c0936f2d894c",
-    "name": "Hearthhull, the Worldseed",
-    "handledLines": [
-      "2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "draw"
-              },
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "additionalLandPlaysThisTurn"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "counter": "charge",
-            "kind": "hasCounters",
-            "n": 2,
-            "selector": {
-              "kind": "self"
-            }
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8d907a1b-f301-46a3-aa1c-25fb7f29c949",
     "name": "Otherworld Atlas",
     "handledLines": [
@@ -30412,47 +30192,6 @@
                 {
                   "controller": "opponent",
                   "kind": "creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9097243a-39fa-4e18-8316-c0e57699c783",
-    "name": "Tectonic Hazard",
-    "handledLines": [
-      "~ deals 1 damage to each opponent and each creature they control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Tectonic Hazard deals 1 damage to each opponent and each creature they control.",
-        "effects": [
-          {
-            "amount": 1,
-            "op": "eachOpponentDamage"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
                 }
               ]
             }
@@ -33841,43 +33580,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9fb901db-1ff7-4a8d-8233-fe7e3dee7fd1",
-    "name": "Icefeather Aven",
-    "handledLines": [
-      "When this creature is turned face up, you may return another target creature to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature is turned face up, you may return another target creature to its owner's hand.",
-          "effects": [
-            {
-              "op": "returnToHand",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "filter": {
-                "kind": "other"
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "turnedFaceUp"
-          }
         }
       ]
     },
@@ -39021,36 +38723,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
-    "name": "Explore",
-    "handledLines": [
-      "You may play an additional land this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You may play an additional land this turn. Draw a card",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "additionalLandPlaysThisTurn"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "b9000917-4f09-42f4-ae85-fc1ac7571d93",
     "name": "Benthic Biomancer",
     "handledLines": [
@@ -42962,37 +42634,6 @@
             "kind": "artifactOrEnchantment"
           }
         ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c715e525-fc3a-4cab-94a0-04e0a22a5013",
-    "name": "Urban Evolution",
-    "handledLines": [
-      "Draw three cards. You may play an additional land this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Draw three cards. You may play an additional land this turn.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "draw"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "additionalLandPlaysThisTurn"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
       }
     },
     "compose": "append"
@@ -48724,90 +48365,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
-    "name": "Overwhelming Stampede",
-    "handledLines": [
-      "Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": {
-              "kind": "greatestPowerAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": {
-              "kind": "greatestPowerAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "e2375f13-fd45-4087-abd1-c884acc6c736",
@@ -54941,113 +54498,6 @@
     }
   },
   {
-    "oracleId": "fb220f46-f8b8-4804-baa4-e7d50b4871f7",
-    "name": "Aether Channeler",
-    "handledLines": [
-      "When this creature enters, choose one —",
-      "• Create a 1/1 white Bird creature token with flying.",
-      "• Draw a card.",
-      "• Return another target nonland permanent to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Aether Channeler enters, choose one",
-          "effects": [],
-          "kind": "triggered",
-          "modes": {
-            "maxChoices": 1,
-            "minChoices": 1,
-            "options": [
-              {
-                "description": "Create a 1/1 white Bird creature token with flying",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "createToken",
-                    "spec": {
-                      "colors": [
-                        "W"
-                      ],
-                      "keywords": [
-                        "flying"
-                      ],
-                      "name": "Bird",
-                      "power": 1,
-                      "subtypes": [
-                        "Bird"
-                      ],
-                      "toughness": 1,
-                      "typeLine": "Creature — Bird",
-                      "types": [
-                        "Creature"
-                      ]
-                    }
-                  }
-                ],
-                "targetSlots": []
-              },
-              {
-                "description": "Return another target nonland permanent to its owner's hand",
-                "effects": [
-                  {
-                    "op": "returnToHand",
-                    "target": 0
-                  }
-                ],
-                "targetSlots": [
-                  0
-                ]
-              },
-              {
-                "description": "Draw a card",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ],
-                "targetSlots": []
-              }
-            ]
-          },
-          "targets": [
-            {
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  },
-                  {
-                    "kind": "other"
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "fbe190eb-fd4b-40e7-9a17-48c96b60f653",
     "name": "Michiko Konda, Truth Seeker",
     "handledLines": [
@@ -56627,113 +56077,6 @@
               }
             },
             "when": "attacks"
-          }
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "oracle-aether-channeler",
-    "name": "Aether Channeler",
-    "handledLines": [
-      "When this creature enters, choose one —",
-      "• Create a 1/1 white Bird creature token with flying.",
-      "• Draw a card.",
-      "• Return another target nonland permanent to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Aether Channeler enters, choose one",
-          "effects": [],
-          "kind": "triggered",
-          "modes": {
-            "maxChoices": 1,
-            "minChoices": 1,
-            "options": [
-              {
-                "description": "Create a 1/1 white Bird creature token with flying",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "createToken",
-                    "spec": {
-                      "colors": [
-                        "W"
-                      ],
-                      "keywords": [
-                        "flying"
-                      ],
-                      "name": "Bird",
-                      "power": 1,
-                      "subtypes": [
-                        "Bird"
-                      ],
-                      "toughness": 1,
-                      "typeLine": "Creature — Bird",
-                      "types": [
-                        "Creature"
-                      ]
-                    }
-                  }
-                ],
-                "targetSlots": []
-              },
-              {
-                "description": "Return another target nonland permanent to its owner's hand",
-                "effects": [
-                  {
-                    "op": "returnToHand",
-                    "target": 0
-                  }
-                ],
-                "targetSlots": [
-                  0
-                ]
-              },
-              {
-                "description": "Draw a card",
-                "effects": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ],
-                "targetSlots": []
-              }
-            ]
-          },
-          "targets": [
-            {
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  },
-                  {
-                    "kind": "other"
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -70383,56 +69726,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-end-the-festivities",
-    "name": "End the Festivities",
-    "handledLines": [
-      "~ deals 1 damage to each opponent and each creature and planeswalker they control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control.",
-        "effects": [
-          {
-            "amount": 1,
-            "op": "eachOpponentDamage"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-endless-foot-assault",
     "name": "Endless Foot Assault",
     "handledLines": [
@@ -71355,36 +70648,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-explore",
-    "name": "Explore",
-    "handledLines": [
-      "You may play an additional land this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You may play an additional land this turn. Draw a card",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "additionalLandPlaysThisTurn"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
   },
   {
     "oracleId": "oracle-expressive-iteration",
@@ -77571,86 +76834,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hearthhull-the-worldseed",
-    "name": "Hearthhull, the Worldseed",
-    "handledLines": [
-      "2+ | {1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}, Sacrifice a land: Draw two cards. You may play an additional land this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "draw"
-              },
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "additionalLandPlaysThisTurn"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "condition": {
-            "cmp": ">=",
-            "counter": "charge",
-            "kind": "hasCounters",
-            "n": 2,
-            "selector": {
-              "kind": "self"
-            }
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-heliod-god-of-the-sun",
     "name": "Heliod, God of the Sun",
     "handledLines": [
@@ -78908,43 +78091,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-icefeather-aven",
-    "name": "Icefeather Aven",
-    "handledLines": [
-      "When this creature is turned face up, you may return another target creature to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature is turned face up, you may return another target creature to its owner's hand.",
-          "effects": [
-            {
-              "op": "returnToHand",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "filter": {
-                "kind": "other"
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "turnedFaceUp"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-ichorclaw-myr",
@@ -82601,59 +81747,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kyoshi-battle-fan",
-    "name": "Kyoshi Battle Fan",
-    "handledLines": [
-      "When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "name": "Ally",
-                "power": 1,
-                "subtypes": [
-                  "Ally"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Ally",
-                "types": [
-                  "Creature"
-                ]
-              }
-            },
-            {
-              "op": "attach",
-              "to": "createdToken",
-              "what": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
         }
       ]
     },
@@ -90564,90 +89657,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-overwhelming-stampede",
-    "name": "Overwhelming Stampede",
-    "handledLines": [
-      "Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": {
-              "kind": "greatestPowerAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "toughness": {
-              "kind": "greatestPowerAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -101934,43 +100943,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-sword-of-truth-and-justice",
-    "name": "Sword of Truth and Justice",
-    "handledLines": [
-      "Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersOnCreatureOfChoice"
-            },
-            {
-              "op": "proliferate"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-sylvan-advocate",
     "name": "Sylvan Advocate",
     "handledLines": [
@@ -102504,47 +101476,6 @@
               ]
             },
             "op": "nextCastThisTurn"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-tectonic-hazard",
-    "name": "Tectonic Hazard",
-    "handledLines": [
-      "~ deals 1 damage to each opponent and each creature they control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Tectonic Hazard deals 1 damage to each opponent and each creature they control.",
-        "effects": [
-          {
-            "amount": 1,
-            "op": "eachOpponentDamage"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
           }
         ],
         "kind": "spell",
@@ -107633,37 +106564,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-urban-evolution",
-    "name": "Urban Evolution",
-    "handledLines": [
-      "Draw three cards. You may play an additional land this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Draw three cards. You may play an additional land this turn.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "draw"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "additionalLandPlaysThisTurn"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

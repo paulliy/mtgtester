@@ -92,6 +92,7 @@ export const CARD_TYPE_SINGULARS: Record<string, string> = {
   enchantment: 'Enchantment',
   land: 'Land',
   planeswalker: 'Planeswalker',
+  battle: 'Battle',
 };
 
 export const KEYWORD_SET = new Set<string>(IMPLEMENTED_KEYWORDS);

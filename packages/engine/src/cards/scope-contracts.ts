@@ -21,6 +21,7 @@ export type ScopeField =
   | 'damageDealtThisWay'
   | 'excessDamageDealtThisWay'
   | 'destroyedThisWay'
+  | 'exiledThisWay'
   | 'stationPower'
   | 'sacrificedPower'
   | 'sacrificedToughness'
@@ -38,6 +39,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   minus: null,
   negate: null,
   times: null,
+  half: null,
   countPermanents: null,
   countTappedPermanents: null,
   countPermanentsControlledByTarget: null,
@@ -73,6 +75,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   damageDealtThisWay: 'damageDealtThisWay',
   excessDamageDealtThisWay: 'excessDamageDealtThisWay',
   destroyedThisWay: 'destroyedThisWay',
+  exiledThisWay: 'exiledThisWay',
+  turnHistoryCount: null,
   energyAvailable: null,
   stationPower: 'stationPower',
   sacrificedPower: 'sacrificedPower',

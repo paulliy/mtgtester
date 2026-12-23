@@ -2968,6 +2968,13 @@ function abandon(): void {
                       </div>
                     </div>
                   </div>
+                  <!-- On a phone the lane scrolls away with the boards, so its confirm is here. -->
+                  <div class="tray-actions pinned phone-confirm">
+                    <button type="button" class="primary" @click="confirmCombatPlan">
+                      Confirm {{ combatPlan.kind === 'attackers' ? 'attacks' : 'blocks'
+                      }}<span aria-hidden="true"> · {{ combatPlan.assignment.size }}</span>
+                    </button>
+                  </div>
                 </template>
                 <p v-else-if="combatPlan.mode === 'replaying'" class="tray-hint">
                   Submitting your {{ combatPlan.kind === 'attackers' ? 'attacks' : 'blocks' }}…
@@ -5439,6 +5446,22 @@ button.selected,
   color: var(--ink);
 }
 
+@media (min-width: 901px) {
+  .phone-confirm {
+    display: none;
+  }
+}
+/* The links beside Leave game: "[ Combat ]" joins them mid-game, so they may wrap, and lose their
+   brackets. */
+@media (max-width: 480px) {
+  .bar-links {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+  }
+  .bar-link > [aria-hidden] {
+    display: none;
+  }
+}
 /* Phone and narrow windows: everything in one column, in reading order, scrolling. */
 @media (max-width: 900px) {
   .player-layout {
@@ -5512,6 +5535,17 @@ button.selected,
     border-top: 1px solid var(--ink);
     padding: 0.75rem 1rem;
     background: var(--paper);
+  }
+  /* Its answer stays in view at the bottom while a long list scrolls behind it. */
+  .decision .pinned {
+    position: sticky;
+    bottom: -0.75rem;
+    z-index: 1;
+    padding-block: 0.4rem 0.75rem;
+    background: var(--paper);
+  }
+  .combat-strip :deep(.lane-confirm) {
+    display: none;
   }
   /* Room to scroll the last of your hand clear of it: its content, padding and border. */
   .player-layout {

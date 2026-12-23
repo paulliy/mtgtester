@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Scale the Heights",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scale-the-heights-second-land",
+      "title": "Scale the Heights: a second land drop",
+      "clauses": [1, 2],
+      "instructions": ["Play Forest, cast Scale the Heights on Scenario Bear, then play Island."],
+      "expectedOutcome": "Scenario Bear is 3/3, P1 gains 2 life and draws a card, and both lands are on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scale the Heights", "Forest", "Island"],
+          "battlefield": ["Scenario Bear", "Forest", "Forest"],
+          "libraryTop": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scale the Heights/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}
