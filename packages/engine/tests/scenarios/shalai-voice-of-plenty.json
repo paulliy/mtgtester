@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Shalai, Voice of Plenty",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shalai-protects-others-and-grows-all",
+      "title": "Shalai, Voice of Plenty: hexproof for the others, counters for all",
+      "clauses": [1, 2, 3],
+      "instructions": ["Activate Shalai with six Forests."],
+      "expectedOutcome": "Scenario Bear is 3/3 with hexproof. Shalai is 4/5 and has no hexproof itself.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Shalai, Voice of Plenty",
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Shalai, Voice of Plenty: /"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Shalai, Voice of Plenty",
+            "power": 4,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["hexproof"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Shalai, Voice of Plenty",
+            "player": "P1",
+            "has": ["flying"],
+            "lacks": ["hexproof"]
+          }
+        }
+      ]
+    }
+  ]
+}

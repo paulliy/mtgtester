@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Bruvac the Grandiloquent",
+  "supportCards": [
+    {
+      "name": "Scenario Grind",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Target player mills two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bruvac-doubles-an-opponents-mill",
+      "title": "Bruvac the Grandiloquent: an opponent mills twice as many",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Grind, which mills two cards, on P2."],
+      "expectedOutcome": "P2 mills all four of the known cards on top of the library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bruvac the Grandiloquent", "Island"],
+          "hand": ["Scenario Grind"]
+        },
+        "P2": {
+          "libraryTop": ["Plains", "Swamp", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grind/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Plains", "Swamp", "Mountain", "Forest"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruvac-leaves-your-own-mill-alone",
+      "title": "Bruvac the Grandiloquent: your own mill is not doubled",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Grind on P1."],
+      "expectedOutcome": "P1 mills two cards.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bruvac the Grandiloquent", "Island"],
+          "hand": ["Scenario Grind"],
+          "libraryTop": ["Plains", "Swamp", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grind/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains", "Swamp"],
+            "lacks": ["Mountain", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

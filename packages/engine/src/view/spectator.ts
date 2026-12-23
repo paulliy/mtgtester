@@ -1,3 +1,4 @@
+import type { ProtectionQuality } from '../cards/continuous-types';
 import { isRingBearer, ringTemptationsOf } from '../state/ring';
 import { withReadScope } from '../effects/layer-cache';
 /**
@@ -46,6 +47,19 @@ export function boardGroupOf(types: readonly string[]): BoardGroup {
   if (types.includes('Creature')) return 'creatures';
   if (types.includes('Land')) return 'lands';
   return 'other';
+}
+
+const COLOR_NAMES: Record<string, string> = {
+  W: 'white',
+  U: 'blue',
+  B: 'black',
+  R: 'red',
+  G: 'green',
+};
+
+/** "white", "multicolored", "artifacts" or "Demon": what a permanent has protection from. */
+function protectionLabel(quality: ProtectionQuality): string {
+  return COLOR_NAMES[quality] ?? quality.replace(/^subtype:/, '');
 }
 
 function cardView(ctx: GameContext, obj: EngineCardObject): SpectatorCard {
@@ -97,22 +111,7 @@ function permanentView(ctx: GameContext, perm: EnginePermanent): SpectatorPerman
     keywords: [
       ...new Set([
         ...chars.keywords,
-        ...chars.protectionFrom.map(
-          (quality) =>
-            `protection from ${
-              (
-                {
-                  W: 'white',
-                  U: 'blue',
-                  B: 'black',
-                  R: 'red',
-                  G: 'green',
-                  multicolored: 'multicolored',
-                  creatures: 'creatures',
-                } as const
-              )[quality]
-            }`,
-        ),
+        ...chars.protectionFrom.map((quality) => `protection from ${protectionLabel(quality)}`),
       ]),
     ],
     isToken: perm.isToken,

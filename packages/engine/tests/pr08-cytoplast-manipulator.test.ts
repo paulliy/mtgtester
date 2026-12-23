@@ -283,7 +283,7 @@ describe('Cytoplast Manipulator (PR08.06)', () => {
       ctx,
       spec,
       'P1',
-      { traits: { colors: ['U'], types: ['Creature'] }, kind: 'ability' },
+      { traits: { colors: ['U'], types: ['Creature'], subtypes: [] }, kind: 'ability' },
       undefined,
       undefined,
       source.cardId,

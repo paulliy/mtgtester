@@ -182,27 +182,6 @@
       }
     },
     {
-      "id": "cloudpost",
-      "name": "Cloudpost",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "manaAbilities": [
-          {
-            "units": [["C"]],
-            "amount": {
-              "kind": "countPermanents",
-              "selector": {
-                "kind": "subtype",
-                "value": "Locus"
-              },
-              "scope": "all"
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "descend-upon-the-sinful",
       "name": "Descend upon the Sinful",
       "expected": "same",
@@ -950,95 +929,6 @@
       }
     },
     {
-      "id": "yavimaya-hollow",
-      "name": "Yavimaya Hollow",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 0,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 1
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "creature"
-                }
-              ],
-              "effects": [
-                {
-                  "op": "regenerate",
-                  "target": 0
-                }
-              ],
-              "description": "{G}, {T}: Regenerate target creature."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "yavimaya-hollow~drop-effect-n",
-      "name": "Yavimaya Hollow",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: activatedAbilities[0].ability: drop effect 0",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 0,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 1
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "creature"
-                }
-              ],
-              "effects": [],
-              "description": "{G}, {T}: Regenerate target creature."
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "scale-the-heights",
       "name": "Scale the Heights",
       "expected": "same",
@@ -1178,98 +1068,6 @@
             "amount": {
               "kind": "countersOnSelf",
               "counter": "charge"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "death-baron",
-      "name": "Death Baron",
-      "expected": "same",
-      "origin": "trial 02 audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Skeleton"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                },
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Zombie"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              ]
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "d",
-              "power": 1,
-              "toughness": 1
-            }
-          },
-          {
-            "affects": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Skeleton"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                },
-                {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Zombie"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              ]
-            },
-            "op": {
-              "layer": 6,
-              "addKeyword": "deathtouch"
             }
           }
         ]
@@ -1816,8 +1614,8 @@
       }
     },
     {
-      "id": "ominous-seas",
-      "name": "Ominous Seas",
+      "id": "demolition-field",
+      "name": "Demolition Field",
       "expected": "same",
       "origin": "pilot chunk audit: correct",
       "def": {
@@ -1825,78 +1623,169 @@
           {
             "costs": [
               {
-                "kind": "removeCounters",
-                "counter": "foreshadow",
-                "count": 8
+                "kind": "mana",
+                "cost": {
+                  "generic": 2,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              },
+              {
+                "kind": "sacrificeSelf"
               }
             ],
             "timing": "any",
             "ability": {
               "kind": "activated",
-              "targets": [],
-              "effects": [
+              "targets": [
                 {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Kraken",
-                    "typeLine": "Token Creature — Kraken",
-                    "types": ["Creature"],
-                    "subtypes": ["Kraken"],
-                    "colors": ["U"],
-                    "power": 8,
-                    "toughness": 8
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
+                  "kind": "land",
+                  "controller": "opponent",
+                  "filter": {
+                    "kind": "not",
+                    "of": {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    }
                   }
                 }
               ],
-              "description": "Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token."
+              "effects": [
+                {
+                  "op": "removeTargetAndControllerMaySearchBasicLand",
+                  "target": 0,
+                  "action": "destroy",
+                  "entersTapped": false
+                },
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "supertype",
+                        "value": "Basic"
+                      },
+                      {
+                        "kind": "type",
+                        "value": "Land"
+                      }
+                    ]
+                  },
+                  "destinations": [
+                    {
+                      "zone": "battlefield",
+                      "tapped": false
+                    }
+                  ]
+                },
+                {
+                  "op": "shuffle"
+                }
+              ],
+              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
             }
           }
         ]
       }
     },
     {
-      "id": "ominous-seas~const-n-n",
-      "name": "Ominous Seas",
+      "id": "demolition-field~drop-effect-n",
+      "name": "Demolition Field",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: drop effect 0",
       "def": {
         "activatedAbilities": [
           {
             "costs": [
               {
-                "kind": "removeCounters",
-                "counter": "foreshadow",
-                "count": 8
+                "kind": "mana",
+                "cost": {
+                  "generic": 2,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              },
+              {
+                "kind": "sacrificeSelf"
               }
             ],
             "timing": "any",
             "ability": {
               "kind": "activated",
-              "targets": [],
-              "effects": [
+              "targets": [
                 {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Kraken",
-                    "typeLine": "Token Creature — Kraken",
-                    "types": ["Creature"],
-                    "subtypes": ["Kraken"],
-                    "colors": ["U"],
-                    "power": 8,
-                    "toughness": 8
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 0
+                  "kind": "land",
+                  "controller": "opponent",
+                  "filter": {
+                    "kind": "not",
+                    "of": {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    }
                   }
                 }
               ],
-              "description": "Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token."
+              "effects": [
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "supertype",
+                        "value": "Basic"
+                      },
+                      {
+                        "kind": "type",
+                        "value": "Land"
+                      }
+                    ]
+                  },
+                  "destinations": [
+                    {
+                      "zone": "battlefield",
+                      "tapped": false
+                    }
+                  ]
+                },
+                {
+                  "op": "shuffle"
+                }
+              ],
+              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
             }
+          }
+        ]
+      }
+    },
+    {
+      "id": "leyline-axe",
+      "name": "Leyline Axe",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "ruleStatics": [
+          {
+            "kind": "beginOnBattlefieldFromOpeningHand"
           }
         ]
       }
@@ -2775,6 +2664,202 @@
                 }
               ],
               "description": "Sacrifice three Foods: Return target historic card from your graveyard to your hand."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "volatile-fault",
+      "name": "Volatile Fault",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 1,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              },
+              {
+                "kind": "sacrificeSelf"
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [
+                {
+                  "kind": "land",
+                  "controller": "opponent",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "type",
+                        "value": "Land"
+                      },
+                      {
+                        "kind": "not",
+                        "of": {
+                          "kind": "supertype",
+                          "value": "Basic"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "effects": [
+                {
+                  "op": "removeTargetAndControllerMaySearchBasicLand",
+                  "target": 0,
+                  "action": "destroy",
+                  "entersTapped": false
+                },
+                {
+                  "op": "createToken",
+                  "spec": {
+                    "name": "Treasure",
+                    "typeLine": "Artifact — Treasure",
+                    "types": ["Artifact"],
+                    "subtypes": ["Treasure"],
+                    "colors": [],
+                    "power": null,
+                    "toughness": null,
+                    "manaAbilities": [
+                      {
+                        "units": [["W", "U", "B", "R", "G"]],
+                        "costs": [
+                          {
+                            "kind": "tap"
+                          },
+                          {
+                            "kind": "sacrificeSelf"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "count": {
+                    "kind": "const",
+                    "n": 1
+                  }
+                }
+              ],
+              "description": "{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "volatile-fault~const-n-n",
+      "name": "Volatile Fault",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[1].count: const 1 - 1",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 1,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              },
+              {
+                "kind": "sacrificeSelf"
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [
+                {
+                  "kind": "land",
+                  "controller": "opponent",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "type",
+                        "value": "Land"
+                      },
+                      {
+                        "kind": "not",
+                        "of": {
+                          "kind": "supertype",
+                          "value": "Basic"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "effects": [
+                {
+                  "op": "removeTargetAndControllerMaySearchBasicLand",
+                  "target": 0,
+                  "action": "destroy",
+                  "entersTapped": false
+                },
+                {
+                  "op": "createToken",
+                  "spec": {
+                    "name": "Treasure",
+                    "typeLine": "Artifact — Treasure",
+                    "types": ["Artifact"],
+                    "subtypes": ["Treasure"],
+                    "colors": [],
+                    "power": null,
+                    "toughness": null,
+                    "manaAbilities": [
+                      {
+                        "units": [["W", "U", "B", "R", "G"]],
+                        "costs": [
+                          {
+                            "kind": "tap"
+                          },
+                          {
+                            "kind": "sacrificeSelf"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "count": {
+                    "kind": "const",
+                    "n": 0
+                  }
+                }
+              ],
+              "description": "{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token."
             }
           }
         ]

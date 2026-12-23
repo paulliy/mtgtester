@@ -20,6 +20,7 @@ import {
   IS_COMMANDER,
   SELF,
   allOf,
+  anyOf,
   ofColor,
   ofSubtype,
   ofSupertype,
@@ -88,6 +89,13 @@ function parseStaticSubject(text: string, card: OracleCard): Selector | null {
   // Ownership, not control (CR 108.3).
   if (text === 'commander creatures you own')
     return allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' });
+  // "Skeletons you control and other Zombies you control" (Death Baron): "other" belongs to the
+  // second group alone.
+  const pair = text.match(/^(.+ you control) and (other .+ you control)$/);
+  if (pair !== null) {
+    const sides = [parseSubject(pair[1] as string, card), parseSubject(pair[2] as string, card)];
+    return sides.some((side) => side === null) ? null : anyOf(...(sides as Selector[]));
+  }
   return parseSubject(text, card);
 }
 
@@ -203,6 +211,18 @@ export function parseStaticSentence(
   card: OracleCard,
   readers: StaticSentenceReaders,
 ): StaticSentence | null {
+  // "You, planeswalkers you control, and other creatures you control have hexproof" (Shalai).
+  const you = lower.match(/^you(?:, (.+?),)? and (.+?) have hexproof$/);
+  if (you !== null) {
+    const statics: StaticEffect[] = [];
+    for (const subject of [you[1], you[2]]) {
+      if (subject === undefined) continue;
+      const affects = parseStaticSubject(subject, card);
+      if (affects === null) return null;
+      statics.push({ affects, op: { layer: 6, addKeyword: 'hexproof' } });
+    }
+    return { statics, rules: [{ kind: 'controllerHexproof' }] };
+  }
   const masked = maskQuotes(lower);
   const fronted = masked.match(/^as long as (.+?), /);
   const trailing = fronted === null ? masked.match(/^(.+) as long as ([^"]+)$/) : null;

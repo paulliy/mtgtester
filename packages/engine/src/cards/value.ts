@@ -545,6 +545,7 @@ export function isCountedAttachment(
  * True when a mana ability can use this value as its amount ("Add {G} for each creature you
  * control"). A mana ability has no resolving ability's scope: `resolveDynamicAmount` answers the
  * amount from the board, the source's controller and the source's counters, and nothing else.
+ * `powerOfSource` is the source permanent's own power (Marwyn, the Nurturer).
  * Any other value would throw when the engine lists the player's mana sources.
  */
 export function manaAmountEvaluable(value: Value): boolean {
@@ -566,6 +567,7 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'devotionTo':
     case 'commanderCastCount':
     case 'commanderIdentityColorCount':
+    case 'powerOfSource':
       return true;
     default:
       return false;
@@ -731,6 +733,8 @@ export function devotionTo(
  */
 export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents'> & {
   sourceCounters?: Readonly<Record<string, number>>;
+  /** A mana ability's own source's power; the layer engine never offers it (CR 613.8). */
+  sourcePower?: () => number;
   /** For `timesAttackedThisTurn`: the count of the one object the effect is being applied to. */
   affectedTimesAttacked?: number;
   countAurasYouControlAttachedToCreatures?: () => number;
@@ -778,6 +782,10 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
         throw new Error('engine bug: source counters need a layer evaluation scope');
       }
       return counterCount(scope.sourceCounters, value.counter);
+    case 'powerOfSource':
+      if (scope?.sourcePower === undefined)
+        throw new Error('engine bug: value powerOfSource needs a mana ability or resolution scope');
+      return scope.sourcePower();
     case 'countPermanents':
       if (!scope?.countPermanents) {
         throw new Error('engine bug: value countPermanents needs a layer evaluation scope');
@@ -871,7 +879,6 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaValueOfTarget':
     case 'countOpponentsWithFewerCreatures':
     case 'creaturesDiedThisTurn':
-    case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
     case 'toughnessOfTarget':

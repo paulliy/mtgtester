@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Liquimetal Coating",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Shatter",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Destroy target artifact."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "liquimetal-coating-makes-an-artifact",
+      "title": "Liquimetal Coating: a creature becomes an artifact too",
+      "clauses": [1],
+      "instructions": [
+        "Activate Liquimetal Coating for P2's Scenario Bear.",
+        "Cast Scenario Shatter, which destroys an artifact, on it."
+      ],
+      "expectedOutcome": "Scenario Bear is destroyed.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Liquimetal Coating", "Mountain"],
+          "hand": ["Scenario Shatter"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Liquimetal Coating: /",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shatter/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

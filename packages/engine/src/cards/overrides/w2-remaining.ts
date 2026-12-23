@@ -15,7 +15,7 @@ import {
 } from '../selector';
 import { NINJA_1_1_BLACK, SPIDER_2_2_REACH_GREEN } from '../tokens';
 import { constant } from '../value';
-import { mana, manaCost, SAC_SELF, sacOther, spell, TAP, triggered } from '../templates';
+import { activated, mana, manaCost, SAC_SELF, sacOther, spell, TAP, triggered } from '../templates';
 import { defineCard, unsupportedCard } from './index';
 
 const CREATURE = ofType('Creature');
@@ -167,25 +167,18 @@ export function registerW2RemainingOverrides(): void {
     'fe83087d-c6c1-40be-9295-baaa1c6b2db1',
     'Mondrak, Glory Dominus',
     [
-      'If one or more tokens would be created under your control, twice that many of those tokens are created instead.',
       '{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on ~.',
     ],
     {
-      ruleStatics: [{ kind: 'tokenCountMultiplier', multiplier: 2 }],
       activatedAbilities: [
-        {
+        activated({
           costs: [
             mana('{1}{W/P}{W/P}'),
             sacOther(allOf(OTHER, anyOf(ofType('Artifact'), CREATURE)), 2),
           ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [{ op: 'putCounters', target: 'source', counter: 'indestructible', count: 1 }],
-            description: 'Put an indestructible counter on Mondrak',
-          },
-        },
+          effects: [{ op: 'putCounters', target: 'source', counter: 'indestructible', count: 1 }],
+          description: 'Put an indestructible counter on Mondrak',
+        }),
       ],
     },
   );

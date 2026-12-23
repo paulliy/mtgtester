@@ -608,34 +608,6 @@
     },
     {
       "rank": 16,
-      "feature": "Protection from creature types and players",
-      "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 86522,
-      "slotShare": 0.00010291,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Feline Sovereign",
-          "rank": 3365,
-          "decks": 48923,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "Protection quality can only be a color, multicolored, or creatures; the schema cannot express protection from the creature type Dogs."
-        },
-        {
-          "name": "Absolute Virtue",
-          "rank": 4297,
-          "decks": 37599,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no protection quality for a player: protectionFrom only takes colors, 'multicolored' or 'creatures', so 'protection from each of your opponents' cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 17,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -663,7 +635,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -691,7 +663,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -727,7 +699,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -763,7 +735,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -807,7 +779,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -851,7 +823,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -896,7 +868,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -941,7 +913,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -969,7 +941,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -989,7 +961,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -1017,7 +989,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -1045,7 +1017,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -1081,7 +1053,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1117,7 +1089,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1145,7 +1117,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -1178,6 +1150,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "feature": "Protection from creature types and players",
+      "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 37599,
+      "slotShare": 0.00004472,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Absolute Virtue",
+          "rank": 4297,
+          "decks": 37599,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no protection quality for a player: protectionFrom only takes colors, 'multicolored' or 'creatures', so 'protection from each of your opponents' cannot be stated."
         }
       ]
     },
@@ -1808,6 +1800,10 @@
     },
     {
       "name": "Essence of Orthodoxy",
+      "by": "modeled"
+    },
+    {
+      "name": "Feline Sovereign",
       "by": "modeled"
     },
     {

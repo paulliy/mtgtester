@@ -6,6 +6,7 @@ import {
   manaSourcesFor,
   sacrificeCandidateAllowed,
   selfMayTap,
+  lifeBudget,
 } from '../state/queries';
 import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
 import { planPayment, type ManaSource, type ParsedManaCost } from './cost';
@@ -108,7 +109,7 @@ function planActivation(
       }),
       reserved,
     );
-    return planPayment(mana, player.manaEntries, usable, allows, player.life) === null
+    return planPayment(mana, player.manaEntries, usable, allows, lifeBudget(ctx, player)) === null
       ? null
       : { sources: usable, reservedForSacrifice: new Set(reserved) };
   }

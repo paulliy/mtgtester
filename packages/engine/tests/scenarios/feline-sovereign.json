@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Feline Sovereign",
+  "supportCards": [
+    {
+      "name": "Scenario Cat",
+      "typeLine": "Creature — Cat",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Dog",
+      "typeLine": "Creature — Dog",
+      "manaCost": "{W}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feline-sovereign-dogs-cannot-block",
+      "title": "Feline Sovereign: a Dog can't block the Cat, and the Cat destroys an artifact",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Cat only.",
+        "P2's only creature, Scenario Dog, can't block it.",
+        "Choose Scenario Relic for the trigger."
+      ],
+      "expectedOutcome": "Scenario Cat is 3/3 and P2 goes to 37. Scenario Relic is destroyed.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Feline Sovereign", "Scenario Cat"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Dog", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Relic"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Cat",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

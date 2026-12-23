@@ -16,6 +16,20 @@
       "reason": "Its draw condition is an intervening-if on the trigger; the card checks it on resolution (PR review)."
     },
     {
+      "name": "Access Tunnel",
+      "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
+      "patchSha256": "0d4a0703a9554de45d80a9d7f23f695ec7584d73e658720b491980167315d080",
+      "batch": "api-01",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Accursed Duneyard",
+      "oracleId": "48edc348-93f6-4dce-9cc4-7244d76b6f4a",
+      "patchSha256": "b4e25c2a13b35014a0582f2403484ffa71177961fe7c006cf0f8db278346f78d",
+      "batch": "chunk-003",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Act of Aggression",
       "oracleId": "9d7624ea-ffff-470b-928b-bbac66ddbd1c",
       "patchSha256": "cb4365d0f47ddf5bba67244e97bf98d07b0137ca666704bc221931c2041b93a2",
@@ -49,6 +63,13 @@
       "patchSha256": "35133aa222081b7b702ea82dff1b214fc64aa5c10c78c8128253714c148a92ef",
       "batch": "chunk-013",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Airborne Aid",
+      "oracleId": "7f715f72-5444-4ab3-a6ca-3d5bfd0d4851",
+      "patchSha256": "486f36924bd247a2dc5cdf7b2f72ee2b0628740e00f272449b5472478ba28d31",
+      "batch": "chunk-009",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Ajani, Adversary of Tyrants",
@@ -93,11 +114,25 @@
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
     },
     {
+      "name": "Alseid of Life's Bounty",
+      "oracleId": "d371031e-78be-4964-b521-b1eaa22a5480",
+      "patchSha256": "23c0b2ca45b4923b99f41585905b6ca5a477ac4db966413438ed0155c334db1c",
+      "batch": "chunk-003",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Amphibian Downpour",
       "oracleId": "a4280cea-386b-450d-a7e9-29c7aa58ce5a",
       "patchSha256": "e84d12d580337fdc1621f667b2e623dd73496ffd3617cf5e3af428741ca54029",
       "batch": "chunk-001",
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
+    },
+    {
+      "name": "Ancestral Mask",
+      "oracleId": "db5380ed-ba28-4ea2-abc3-4998e2022903",
+      "patchSha256": "06cb55bab4e9dd0f68b105ef1c92a6d14bbd13b4ff4355b7233a18c71aabd438",
+      "batch": "chunk-002",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Andúril, Flame of the West",
@@ -175,6 +210,13 @@
       "patchSha256": "7ff9b5b06986797f14fea6153d9d513cf9cd9a31849c450990e95c9cd65a68a6",
       "batch": "chunk-003",
       "reason": "Creates the tokens before the destroy (PR review)."
+    },
+    {
+      "name": "Asceticism",
+      "oracleId": "9396546c-d067-4ce3-9c3d-b62cca970b4f",
+      "patchSha256": "0f59d6833a37f2de5f7796e19ca952025bb17da6f67330040e25851cda3f1e90",
+      "batch": "chunk-001",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Aspect of Hydra",
@@ -310,6 +352,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Bessie, the Doctor's Roadster",
+      "oracleId": "776aa036-08aa-4fa0-82bd-c09e6e3e2c5e",
+      "patchSha256": "0e038673b817103c1c479c345580a42ecf98df7efd2f0c5bc6c0a9585e637d63",
+      "batch": "chunk-014",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Bile-Vial Boggart",
       "oracleId": "5a651557-ce08-46ba-aecd-0e4fbfdef3c0",
       "patchSha256": "4999cc3e74a7c07cb364f6b0572b30e19897f9c8270b9eec29a42f888998c4d6",
@@ -352,6 +401,13 @@
       "reason": "Its Vampire condition selects attachedToSource, which never matches in a condition (chunk 011)."
     },
     {
+      "name": "Blessing of Leeches",
+      "oracleId": "923b725a-e189-4b61-b01a-c5056f1328ba",
+      "patchSha256": "02506585547b322a265f083e80082b2a753ba7da01f7d7cdcc1a9ff995e0c3b4",
+      "batch": "chunk-012",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Blighted Fen",
       "oracleId": "b8f3da11-7c8f-4846-98a6-204bfd8d572b",
       "patchSha256": "e88e6658be5058307358f42d4a2257542925dc472953b9e8fa6aa417ef171b1f",
@@ -385,6 +441,13 @@
       "patchSha256": "89109183abd40010ec44c832cb0c92a948be3605cb5fef8af95c47711d55b8ca",
       "batch": "chunk-007",
       "reason": "The grammar reads this line now (batch 54)."
+    },
+    {
+      "name": "Blunt the Assault",
+      "oracleId": "dccd0533-fda0-41ff-b540-c4f1bb32fc95",
+      "patchSha256": "c87e9ecfb9b8f6318c2efc5acaf1fab824e0de890218d5f9571e4294cb104f07",
+      "batch": "chunk-016",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Bonders' Enclave",
@@ -434,6 +497,13 @@
       "patchSha256": "2c0087cef0caabd48ccdd0d506a3dbb9c2c3365dd68a07da9d68a2f5c0ab8b67",
       "batch": "chunk-016",
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
+    },
+    {
+      "name": "Brightstone Ritual",
+      "oracleId": "08e90e85-4103-4acb-a8a7-e1329b460aa7",
+      "patchSha256": "1722f321b0ab0afd3b64dadf8031180e908bce2910100263b541359980239e59",
+      "batch": "chunk-003",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Broodhatch Nantuko",
@@ -499,6 +569,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: removing the Cartouche before its trigger resolves cancels the former host's fight."
     },
     {
+      "name": "Castle Doom",
+      "oracleId": "9bd013df-ad75-4099-940b-1765c58faf26",
+      "patchSha256": "7ec875812b85aa7029a71f76861ab44fc9ab3560b81117aea9a5ee7f446eee65",
+      "batch": "chunk-009",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Catastrophe",
       "oracleId": "ed68160e-5e3d-44f2-ac7a-3749fda10119",
       "patchSha256": "ee85358fe901e127d3acff1d88e2aaa75ec282ced4c62bb011dfda695a3ec1d6",
@@ -546,6 +623,13 @@
       "patchSha256": "38d189977c7b2b29e9f425eb130e223fbfc1b8b39e81629cf5e1fd255672feed",
       "batch": "chunk-008",
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
+    },
+    {
+      "name": "Clammy Prowler",
+      "oracleId": "afe4a60c-747a-439b-bf61-cd323b8dffe7",
+      "patchSha256": "9d2cc9888669bd2038f5d6f58f8214a1c9d7a44c1357059cefb4c66f26c899bc",
+      "batch": "chunk-014",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Clattering Augur",
@@ -653,6 +737,13 @@
       "reason": "The interpreter now reads the line (batch 32: two-card-type trigger subjects)."
     },
     {
+      "name": "Crypt Sliver",
+      "oracleId": "b0bc2d60-20d0-4ca2-be86-65b297226ac7",
+      "patchSha256": "998835af07c207a361f60fff45dc51b02c929ffd1bbdc5dd8a481f100947b377",
+      "batch": "chunk-006",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Cryptbreaker",
       "oracleId": "16f75a65-d067-4f79-81b9-833c373cf4d2",
       "patchSha256": "efc59c0195b1b6d41b7b5a823593d02bcd235f7d5da900d5c214ae01e8e3e46e",
@@ -723,6 +814,13 @@
       "reason": "The interpreter reads this card's line since coverage batch 37."
     },
     {
+      "name": "Dark Privilege",
+      "oracleId": "29f4c69a-ca59-4e9f-a808-87ba85b34f2f",
+      "patchSha256": "8d1db0b3a017b3383a5a09bcb9e4b8c3a4750542a4c42a39ad03544007d9c043",
+      "batch": "chunk-014",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Dawn's Reflection",
       "oracleId": "362b7838-3b70-4a00-8c26-1c8b8a3b6acf",
       "patchSha256": "8ea89e458a2dc26898619a6e8730665c93143b11664954fdd5dfad567d3f5988",
@@ -777,6 +875,13 @@
       "patchSha256": "31a207952de7caf30766edac2d5e27da42611d6a52bbf4673d840200777c77fa",
       "batch": "chunk-013",
       "reason": "The grammar reads this line (coverage batch 53)."
+    },
+    {
+      "name": "Deploy to the Front",
+      "oracleId": "135cb4af-f4b6-455b-8fea-84fcef78ee03",
+      "patchSha256": "3f4b54514a86a8f2e9d01ea9087b8ce34c59a92e9d8ca7b7f6a154f9d6148cf1",
+      "batch": "chunk-007",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Devastating Onslaught",
@@ -1080,6 +1185,13 @@
       "reason": "interpreter reads it (coverage batch 27)"
     },
     {
+      "name": "Fanatical Devotion",
+      "oracleId": "34e56412-4649-481d-be51-357b331d0b75",
+      "patchSha256": "39feeaf5188ca76f9e1d458a1b7cf4d443f876c856eaf59e697ace5812ebea11",
+      "batch": "chunk-007",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Fear of Missing Out",
       "oracleId": "236ce592-1321-4a7c-b695-fd84496f8924",
       "patchSha256": "b2671f7fb7b7a495edeae8f42aebe807c5b0b8bb80cc81961279f734b9b3fefb",
@@ -1297,6 +1409,13 @@
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
+      "name": "Glimmerpost",
+      "oracleId": "92c9aad6-35ec-425d-be7d-393328992820",
+      "patchSha256": "b9595acd73da59eff83de4e303ae81094361b98271d9e6c4168364f51e5b1801",
+      "batch": "chunk-008",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Gnarlwood Dryad",
       "oracleId": "e823639f-1308-47f6-9b51-8fd9a682489a",
       "patchSha256": "d6362bcb24cc9fdf5d88245171582985814d2bac542d64f1c1511a2d156da76a",
@@ -1323,6 +1442,20 @@
       "patchSha256": "3d564192b26ee5536cfca30e4ac6d5eef7d891394636a86771587f072f76d0c0",
       "batch": "chunk-012",
       "reason": "The rules-text grammar reads this line now (batch 51)."
+    },
+    {
+      "name": "Goblin Chirurgeon",
+      "oracleId": "ea55db87-a5c3-49f7-b968-77510cdeb469",
+      "patchSha256": "72b2bd54e8cb4f6d22eab35574093c94af977aca727369e2cb2a8de6d0f27599",
+      "batch": "chunk-004",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Goblin Tunneler",
+      "oracleId": "1005bc16-8a6a-476a-a647-4ed40d2e96de",
+      "patchSha256": "005bb2dd1b9db431a3f7bf804ad983f11acb97e6e0446e8722c7cc5e6527023c",
+      "batch": "chunk-015",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Goblin War Strike",
@@ -1400,6 +1533,13 @@
       "patchSha256": "f8385574e5a39a93816e28fb1f96358c1afe1c96860ce283e6c4754c34262d44",
       "batch": "chunk-011",
       "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Grove of the Guardian",
+      "oracleId": "f746612a-fbed-44ca-b2cc-5928e10cf4bb",
+      "patchSha256": "0653feb0efd4c6ed893dbb002f436a402c50bf50504b67ea8ec34a37136abdde",
+      "batch": "chunk-012",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Growing Ranks",
@@ -1484,6 +1624,13 @@
       "patchSha256": "2685fbf9022eb22b0363cd31a636f4efbd58b3569e4a70c6aa8c8fe7427da4e3",
       "batch": "chunk-001",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Herbal Poultice",
+      "oracleId": "4a8e1f8e-3740-4ff3-b7fa-390ea278fb95",
+      "patchSha256": "bb55969dd8e5988df85fa12a8de59d5023254b78485b5479c0f36a4cbc971c0a",
+      "batch": "chunk-013",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Hermes, Overseer of Elpis",
@@ -1780,6 +1927,13 @@
       "reason": "interpreter reads it (coverage batch 27)"
     },
     {
+      "name": "Karametra's Acolyte",
+      "oracleId": "e8cf80a1-6908-4adb-88e7-2015672d4905",
+      "patchSha256": "1c338f00504f12b03a161a308b5195ef5b87fa8c82d33a28fca087878ad0fe14",
+      "batch": "chunk-003",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Kasmina's Transmutation",
       "oracleId": "a9be16d1-5e53-4b85-8921-c6fe9473f923",
       "patchSha256": "24d2f8991ffb963767355fc9f9df6b71ffe42d54039b53b10316b2add5bd391b",
@@ -1855,6 +2009,13 @@
       "patchSha256": "64e6065c681e8d5ac891ee41df206ed752a62ab62903e1efa2a1e48e02ff63e9",
       "batch": "chunk-014",
       "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Krosan Warchief",
+      "oracleId": "88350861-244c-4634-9bc9-e9a79401bd02",
+      "patchSha256": "850d713bc809a78eaa7796385bc45b5b69b1a1ff70b249bacca9a19c9b4af4ce",
+      "batch": "chunk-014",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Kudo, King Among Bears",
@@ -2417,6 +2578,13 @@
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
     },
     {
+      "name": "Priest of Titania",
+      "oracleId": "3a198a16-17b9-481e-b516-5bc945c7e247",
+      "patchSha256": "f36ae1b7bd938bd4682a70ede84fa84237eaa5a945c5d7e666f7d7834e347e80",
+      "batch": "chunk-001",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Primal Empathy",
       "oracleId": "24645d9e-5e6d-411d-be41-c2bd1659937f",
       "patchSha256": "3ff574c78c5356cfb8102d7d3f66a3ef39b4ce93ad2f88c93fd78a7be21c3c76",
@@ -2487,6 +2655,13 @@
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
+      "name": "Ragged Playmate",
+      "oracleId": "d0732ebf-91ad-4e3c-a09a-f410d20587fc",
+      "patchSha256": "41ae75e738d05fb5d5263810079cc315423cc87cf7518493e26dba7dee48e7dc",
+      "batch": "chunk-013",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Raging Ravine",
       "oracleId": "8d38194e-b607-4ff4-9c19-0e8636d463bf",
       "patchSha256": "9c1ab6f523f6ff37017aa4c500c74df5f9167ce1da5d03f48ed8d5b1f6c12ac7",
@@ -2520,6 +2695,13 @@
       "patchSha256": "7feb9173a84f1f89335ffa204bb0bea10a6d2b901bbe9ac91ce8278c2fee66b7",
       "batch": "chunk-011",
       "reason": "The interpreter now reads this card's search filter (batch 11 tutor qualifiers and mana value bounds)."
+    },
+    {
+      "name": "Raucous Audience",
+      "oracleId": "5be6f245-31cf-4294-ace0-ca6ce3463fed",
+      "patchSha256": "c0004ee60d52b85ba2c1223da0cb512dd412553a7191906741de6848b7a55eac",
+      "batch": "chunk-007",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Ravenous Squirrel",
@@ -2704,6 +2886,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "Savage Thallid",
+      "oracleId": "309a57cb-cc08-4892-bc63-c424ca9c5b43",
+      "patchSha256": "84f11998f9b5fdafffbbacee27a2aa92ccdeef74710031d03bc83228a489e613",
+      "batch": "chunk-014",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Saved by the Shell",
       "oracleId": "7ef5c812-ad7d-4d6c-8ee5-68561e7e4bd7",
       "patchSha256": "11152a00fd851085c8671752313cff378e9f098caec6d99d606eb7dee2a4659c",
@@ -2814,6 +3003,13 @@
       "patchSha256": "e0988cc9e7bd628f67300c51e0b9474e9328583522efd5e404b92b3858afe18f",
       "batch": "chunk-003",
       "reason": "The grammar reads this line now (batch 54)."
+    },
+    {
+      "name": "Shepherd of Rot",
+      "oracleId": "af18e496-fef9-4869-867b-bdac653cafd0",
+      "patchSha256": "54f117e6fe3a3709a1ea0bb1dccd98a39d639d581dfb60dd8333335f2f3a4389",
+      "batch": "chunk-007",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Shrine Steward",
@@ -3033,6 +3229,13 @@
       "reason": "Its Map token's explore threw in an activated ability (chunk 009 fuzz)."
     },
     {
+      "name": "Squirrel Mob",
+      "oracleId": "451486df-6160-4ff7-b47c-dd3760417a31",
+      "patchSha256": "3117654d4f5351d4584657e8f611b4b5b6727b07233bba55feddc69e45891cc9",
+      "batch": "chunk-006",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Squirrel Nest",
       "oracleId": "2d584333-b25e-4291-a2c9-80c6d9f8732a",
       "patchSha256": "c4631c00f9c0b6aff8646a99b59bc2b4de960ef2c3d1c803978a48bef77cc59e",
@@ -3152,6 +3355,13 @@
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
+      "name": "Swarmyard",
+      "oracleId": "4b508087-99da-4eb1-8b12-29162f2ec85d",
+      "patchSha256": "a3fb378d1eaeabaa6d2ab89cb6de0a1bf827a3c80aad1900bcaff236c8d563bf",
+      "batch": "chunk-001",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Sword of War and Peace",
       "oracleId": "b10ad415-0aae-4d70-82e6-a4055a40cbe4",
       "patchSha256": "841fc45f7dcdacff45521e1bc82b6849bdf4ffbb57badbf32d819a124a38fa4c",
@@ -3257,6 +3467,13 @@
       "reason": "The grammar reads this line (coverage batch 53)."
     },
     {
+      "name": "Timberwatch Elf",
+      "oracleId": "50cee3ac-cba0-4abb-babf-de1928b1590e",
+      "patchSha256": "3fc3230f6e1f87a1ad54703ebd440ed3e668004babf5563ac801061a982d5e28",
+      "batch": "chunk-005",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Titanic Ultimatum",
       "oracleId": "0cd28580-d718-4d0b-96e3-a836c2911c27",
       "patchSha256": "4925cc920ab6db1b54fe1432b8a7f3f77f5497ab3cd79b263d0b5cfa51052010",
@@ -3341,6 +3558,13 @@
       "reason": "The interpreter now reads the spell-level exile-and-return-at-next-end-step block (batch 22)"
     },
     {
+      "name": "Turtle Lair",
+      "oracleId": "eb002bbc-08df-4bf0-bea3-46494ad261b6",
+      "patchSha256": "d98593ec4a3b33b7c8a21fef6ceed585ac02ee3c5f4775d296feb50a91eef775",
+      "batch": "chunk-006",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Twincast",
       "oracleId": "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb",
       "patchSha256": "e17b3eff10b8a7034b3138947777e7679260da5b6dc6dc77168a6db5324af6c7",
@@ -3397,6 +3621,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Urza's Tower",
+      "oracleId": "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
+      "patchSha256": "450f81b3ea58b87bf1102853c031b3ace98a93294f8a6ad89fe061d0ab20ee9a",
+      "batch": "chunk-001",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Utter Insignificance",
       "oracleId": "44074791-da32-498b-879f-22192b94a9b0",
       "patchSha256": "fc551e80e280ce1323c3970692f666eb101393109b40cded844eaa8ccfa2cd10",
@@ -3439,6 +3670,13 @@
       "reason": "batch 17: the interpreter now reads this card's lines (predefined tokens / damage trigger heads)"
     },
     {
+      "name": "Vanquish the Horde",
+      "oracleId": "a332e80a-dc51-4dc6-bc85-e114a1c6fdb8",
+      "patchSha256": "8f16086e1ce5b96bde5314674f1e18702ebe823e0d7aa400f23602f7fd66ad59",
+      "batch": "chunk-001",
+      "reason": "The shared grammar reads this line now."
+    },
+    {
       "name": "Vat Emergence",
       "oracleId": "03e59169-d8f8-40da-b5f7-645d16365e7b",
       "patchSha256": "b5403c565979f10cffcebdf2758bf124421800451897a5c2435ed117f12d5b54",
@@ -3479,6 +3717,13 @@
       "patchSha256": "a9a3b3e6c69ec1480510e05e187249d9d3f26a2414e25a1e7f3b598d80a0fed5",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Vital Splicer",
+      "oracleId": "e1899133-635d-46ff-b90d-6f8d46a1ffe1",
+      "patchSha256": "ca7096d6820c353e53d3d79d0bd532c8762892d6a83babd7c69b9ec0677ecdc5",
+      "batch": "chunk-016",
+      "reason": "The shared grammar reads this line now."
     },
     {
       "name": "Voldaren Epicure",
