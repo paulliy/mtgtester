@@ -24,18 +24,45 @@
   ],
   "scenarios": [
     {
+      "id": "gaeas-herald-cast",
+      "title": "Gaea's Herald: cast for two mana",
+      "clauses": [1],
+      "instructions": ["Cast Gaea's Herald with two Forests."],
+      "expectedOutcome": "Gaea's Herald is on the battlefield as a 1/1.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Gaea's Herald"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gaea's Herald/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Gaea's Herald",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "gaeas-herald-protects-creature-spells",
       "title": "Gaea's Herald: a creature spell can't be countered",
       "clauses": [1],
       "instructions": [
-        "Cast Gaea's Herald.",
-        "Cast Scenario Bear. P2 answers with Scenario Denial, a counterspell."
+        "With Gaea's Herald in play, cast Scenario Bear. P2 answers with Scenario Denial, a counterspell."
       ],
       "expectedOutcome": "Scenario Bear resolves anyway.",
       "seats": {
         "P1": {
-          "battlefield": ["Forest", "Forest", "Forest"],
-          "hand": ["Gaea's Herald", "Scenario Bear"]
+          "battlefield": ["Forest", "Gaea's Herald"],
+          "hand": ["Scenario Bear"]
         },
         "P2": {
           "battlefield": ["Island"],
@@ -43,10 +70,6 @@
         }
       },
       "script": [
-        {
-          "player": "P1",
-          "choose": "/^Cast Gaea's Herald/"
-        },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bear/"

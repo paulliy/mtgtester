@@ -32992,10 +32992,12 @@
           "oracleText": "Creature spells can't be countered.",
           "implementation": ["interpreter: creature spells can't be countered, whoever casts them"],
           "engineTestIds": [
+            "cards/gaeas-herald.test.ts::gaeas-herald-cast",
             "cards/gaeas-herald.test.ts::gaeas-herald-protects-creature-spells",
             "cards/gaeas-herald.test.ts::gaeas-herald-leaves-sorceries-alone"
           ],
           "viewerScenarioIds": [
+            "gaeas-herald-cast",
             "gaeas-herald-protects-creature-spells",
             "gaeas-herald-leaves-sorceries-alone"
           ]
