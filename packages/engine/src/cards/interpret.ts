@@ -4149,7 +4149,7 @@ function buildPathwayLand(card: OracleCard): {
  * call, after the cache.
  */
 export function interpretCard(card: OracleCard): CardDefinition {
-  return transformDefinition(cachedDefinition(card, interpretOracleCard));
+  return transformDefinition(cachedDefinition(card, interpretNamed));
 }
 
 /**
@@ -4163,9 +4163,46 @@ export function interpretCardWithDiagnostics(card: OracleCard): {
 } {
   // Bypasses the cache: slot failures are recorded only while the grammar actually runs.
   const { result, failures } = collectSlotDiagnostics(() =>
-    transformDefinition(interpretOracleCard(card)),
+    transformDefinition(interpretNamed(card)),
   );
   return { definition: result, failures };
+}
+
+/** The interpreted card with every description worded for a player (`nameSelf`). */
+function interpretNamed(card: OracleCard): CardDefinition {
+  return nameSelf(interpretOracleCard(card), card.name.split(' // ')[0] as string);
+}
+
+/**
+ * Authored definitions may write `~` for the card's own name in a description, as the grammar
+ * does. Descriptions are what a player reads on prompts, buttons and the stack, so the name goes
+ * back in here. A nested face (the back of a transforming card) is named by its own name. Returns
+ * `value` itself when nothing changed: authored definitions are shared and must not be mutated.
+ */
+function nameSelf<T>(value: T, name: string): T {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) {
+    let copy: unknown[] | undefined;
+    for (const [index, item] of value.entries()) {
+      const named = nameSelf(item, name);
+      if (named !== item) (copy ??= [...value])[index] = named;
+    }
+    return (copy as T | undefined) ?? value;
+  }
+  const record = value as Record<string, unknown>;
+  const own =
+    typeof record['name'] === 'string' && Array.isArray(record['types'])
+      ? (record['name'].split(' // ')[0] as string)
+      : name;
+  let copy: Record<string, unknown> | undefined;
+  for (const [key, item] of Object.entries(record)) {
+    const named =
+      key === 'description' && typeof item === 'string'
+        ? item.replaceAll('~', own)
+        : nameSelf(item, own);
+    if (named !== item) (copy ??= { ...record })[key] = named;
+  }
+  return (copy as T | undefined) ?? value;
 }
 
 /** `interpretCard` without the test-only transform: its recursive calls for halves and faces. */

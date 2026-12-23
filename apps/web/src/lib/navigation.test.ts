@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentPlaceIndex, navPlaces, startsGroup } from './navigation';
+import { currentPlaceIndex, documentTitle, navPlaces, startsGroup } from './navigation';
 
 describe('navigation places', () => {
   it('lists the production places in group order', () => {
@@ -55,5 +55,19 @@ describe('navigation places', () => {
     const starts = places.map((_, i) => startsGroup(places, i));
     // New game | Stats, Batch runs | Card lab, Deals, Debug
     expect(starts).toEqual([true, true, false, true, false, false]);
+  });
+});
+
+describe('documentTitle', () => {
+  it('names the page, and leaves the front page as the site', () => {
+    expect(documentTitle('stats')).toBe('Stats · Decktank');
+    expect(documentTitle('setup')).toBe('Decktank');
+    expect(documentTitle(undefined)).toBe('Decktank');
+  });
+
+  it('names every place in the ruler but the front page', () => {
+    const routes = navPlaces({ dev: true, gameRunning: true }).flatMap((place) => place.routes);
+    for (const route of routes.filter((name) => name !== 'setup'))
+      expect(documentTitle(route)).toMatch(/ · Decktank$/);
   });
 });

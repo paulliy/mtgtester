@@ -805,6 +805,27 @@ describe('a counted amount', () => {
     expect(outcome).not.toEqual({ plan: null });
     expect('error' in outcome).toBe(false);
   });
+
+  /** Fuzz-1024's board: Brigid's count (two) beside a Treasure, ten other mana, thirteen in all. */
+  function brigidWithTreasure() {
+    const ctx = brigidBoard(false);
+    spawn(ctx, 'P1', treasure());
+    return ctx;
+  }
+
+  it('stateful-planner-counted-treasure — a Treasure beside a counted amount keeps the bound (fuzz-1024)', () => {
+    const ctx = brigidWithTreasure();
+    const cost = parseManaCost('{13}{W}').cost!;
+    const legacy = search(ctx, cost, false);
+    expect('error' in legacy && legacy.error).toContain('budget exceeded');
+    expect(search(ctx, cost, true)).toEqual({ plan: null });
+  }, 30_000);
+
+  it('stateful-planner-counted-treasure-pays — the same board still pays for exactly what it can make', () => {
+    const outcome = search(brigidWithTreasure(), parseManaCost('{12}{W}').cost!, true);
+    expect('error' in outcome).toBe(false);
+    expect(outcome).not.toEqual({ plan: null });
+  });
 });
 
 describe('the static solve, widened (#46)', () => {

@@ -3241,7 +3241,7 @@
     "toughness": 7,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, it deals 4 damage to any target and 3 damage to each of up to two other targets.",
+        "description": "Whenever Drakuseth, Maw of Flames attacks, it deals 4 damage to any target and 3 damage to each of up to two other targets.",
         "effects": [
           {
             "amount": {
@@ -5348,7 +5348,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{R}: ~ gets +1/+0 until end of turn.",
+          "description": "{R}: Scourge of Valkas gets +1/+0 until end of turn.",
           "effects": [
             {
               "op": "pumpEachUntilEot",
@@ -6806,7 +6806,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "When ~ enters, create a 0/4 white Wall creature token with defender and flying.",
+        "description": "When Teyo, Geometric Tactician enters, create a 0/4 white Wall creature token with defender and flying.",
         "effects": [
           {
             "count": {
@@ -8216,7 +8216,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, ~ deals 1 damage to each opponent.",
+        "description": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad, the Grim deals 1 damage to each opponent.",
         "effects": [
           {
             "amount": 1,
@@ -8246,7 +8246,7 @@
         }
       },
       {
-        "description": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, ~ deals 1 damage to each opponent.",
+        "description": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad, the Grim deals 1 damage to each opponent.",
         "effects": [
           {
             "amount": 1,
@@ -8279,7 +8279,7 @@
         }
       },
       {
-        "description": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, ~ deals 1 damage to each opponent.",
+        "description": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad, the Grim deals 1 damage to each opponent.",
         "effects": [
           {
             "amount": 1,
@@ -9316,7 +9316,7 @@
         }
       },
       {
-        "description": "Whenever ~ attacks a player who has more life than you, other creatures you control attacking that player get +2/+0 until end of turn.",
+        "description": "Whenever Namor, Atlantean King attacks a player who has more life than you, other creatures you control attacking that player get +2/+0 until end of turn.",
         "effects": [
           {
             "op": "pumpEachUntilEot",
@@ -10073,7 +10073,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on ~.",
+        "description": "Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.",
         "effects": [
           {
             "op": "transferCountersFromTriggerObject",
@@ -10110,7 +10110,7 @@
         }
       },
       {
-        "description": "At the beginning of combat on your turn, if ~ has counters on it, you may move all counters from ~ onto target creature.",
+        "description": "At the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.",
         "effects": [
           {
             "from": "source",
@@ -10986,7 +10986,7 @@
     "toughness": 10,
     "triggers": [
       {
-        "description": "When ~ enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.",
+        "description": "When Ureni, the Song Unending enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.",
         "effects": [
           {
             "op": "dealDamageDivided",
@@ -13102,7 +13102,7 @@
     "toughness": 7,
     "triggers": [
       {
-        "description": "When ~ enters, gain control of all Dragons, then untap all Dragons.",
+        "description": "When Karrthus, Tyrant of Jund enters, gain control of all Dragons, then untap all Dragons.",
         "effects": [
           {
             "op": "gainControl",
@@ -18445,7 +18445,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, you may cast an artifact spell from your hand or graveyard by paying life equal to its mana value rather than paying its mana cost.",
+        "description": "Whenever Anrakyr the Traveller attacks, you may cast an artifact spell from your hand or graveyard by paying life equal to its mana value rather than paying its mana cost.",
         "effects": [
           {
             "op": "castForLifeFromZones",
@@ -18481,7 +18481,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{2}{R}: ~ deals 1 damage to each creature without flying.",
+          "description": "{2}{R}: Harbinger of the Hunt deals 1 damage to each creature without flying.",
           "effects": [
             {
               "amount": {
@@ -18530,7 +18530,7 @@
       },
       {
         "ability": {
-          "description": "{2}{G}: ~ deals 1 damage to each other creature with flying.",
+          "description": "{2}{G}: Harbinger of the Hunt deals 1 damage to each other creature with flying.",
           "effects": [
             {
               "amount": {
@@ -18768,7 +18768,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever you cast a noncreature spell, ~ deals X damage to each opponent, where X is the number of colors that spell is.",
+        "description": "Whenever you cast a noncreature spell, Crystal, Inhuman Princess deals X damage to each opponent, where X is the number of colors that spell is.",
         "effects": [
           {
             "amount": {
@@ -24185,7 +24185,7 @@
     "toughness": 12,
     "triggers": [
       {
-        "description": "When ~ enters, exile target permanent.",
+        "description": "When Galactus, Devourer of Worlds enters, exile target permanent.",
         "effects": [
           {
             "op": "exile",
@@ -27083,7 +27083,7 @@
         "op": {
           "addActivatedAbility": {
             "ability": {
-              "description": "sacrifice a creature: ~ gets +2/+1 until end of turn",
+              "description": "sacrifice a creature: Fallen Ideal gets +2/+1 until end of turn",
               "effects": [
                 {
                   "op": "pumpEachUntilEot",
@@ -28865,7 +28865,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "When ~ enters, create a Treasure token.",
+        "description": "When Kalain, Reclusive Painter enters, create a Treasure token.",
         "effects": [
           {
             "count": {
@@ -33103,7 +33103,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Whenever ~ attacks while you control a creature with power 4 or greater, ~ gets +2/+2 until end of turn.",
+        "description": "Whenever Ruby, Daring Tracker attacks while you control a creature with power 4 or greater, Ruby, Daring Tracker gets +2/+2 until end of turn.",
         "effects": [
           {
             "op": "pumpEachUntilEot",
@@ -33338,7 +33338,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "When ~ enters, untap all creatures target player controls. They get +2/+2 until end of turn.",
+        "description": "When Great Oak Guardian enters, untap all creatures target player controls. They get +2/+2 until end of turn.",
         "effects": [
           {
             "op": "untapTargetPlayerCreatures",
@@ -33680,7 +33680,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "When ~ dies, it deals 5 damage to each creature without flying.",
+        "description": "When Ryusei, the Falling Star dies, it deals 5 damage to each creature without flying.",
         "effects": [
           {
             "amount": {
@@ -33858,14 +33858,14 @@
     "toughness": 1,
     "triggers": [
       {
-        "description": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, put a +1/+1 counter on ~. When you do, ~ and up to one other target creature you control can't be blocked this turn.",
+        "description": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, put a +1/+1 counter on Lockjaw, Slobbering Teleporter. When you do, Lockjaw, Slobbering Teleporter and up to one other target creature you control can't be blocked this turn.",
         "effects": [
           {
             "count": 1,
             "counter": "+1/+1",
             "op": "putCountersOnSourceThenReflexive",
             "then": {
-              "description": "When you do, ~ and up to one other target creature you control can't be blocked this turn",
+              "description": "When you do, Lockjaw, Slobbering Teleporter and up to one other target creature you control can't be blocked this turn",
               "effects": [
                 {
                   "op": "cantBeBlockedUntilEot",
@@ -34552,7 +34552,7 @@
       "toughness": 2,
       "triggers": [
         {
-          "description": "At the beginning of your first main phase, you may pay {W}. If you do, transform ~.",
+          "description": "At the beginning of your first main phase, you may pay {W}. If you do, transform Brigid, Doun's Mind.",
           "effects": [
             {
               "condition": {
@@ -34634,7 +34634,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Whenever this creature enters or transforms into ~, create a 1/1 green and white Kithkin creature token.",
+        "description": "Whenever this creature enters or transforms into Brigid, Clachan's Heart, create a 1/1 green and white Kithkin creature token.",
         "effects": [
           {
             "count": {
@@ -34671,7 +34671,7 @@
         }
       },
       {
-        "description": "Whenever this creature enters or transforms into ~, create a 1/1 green and white Kithkin creature token.",
+        "description": "Whenever this creature enters or transforms into Brigid, Clachan's Heart, create a 1/1 green and white Kithkin creature token.",
         "effects": [
           {
             "count": {
@@ -34708,7 +34708,7 @@
         }
       },
       {
-        "description": "At the beginning of your first main phase, you may pay {G}. If you do, transform ~.",
+        "description": "At the beginning of your first main phase, you may pay {G}. If you do, transform Brigid, Clachan's Heart.",
         "effects": [
           {
             "condition": {
@@ -37393,7 +37393,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, put a +1/+1 counter on each other creature you control that's a token or a Rabbit. Then if creatures you control have total power 10 or greater, draw a card.",
+        "description": "Whenever Finneas, Ace Archer attacks, put a +1/+1 counter on each other creature you control that's a token or a Rabbit. Then if creatures you control have total power 10 or greater, draw a card.",
         "effects": [
           {
             "count": 1,
@@ -37588,7 +37588,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{2}: ~ becomes a copy of target artifact, creature, enchantment, or land until end of turn.",
+          "description": "{2}: Mirage Mirror becomes a copy of target artifact, creature, enchantment, or land until end of turn.",
           "effects": [
             {
               "op": "becomeCopyOf",
@@ -39339,7 +39339,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{2}: ~ gets +1/+0 until end of turn.",
+          "description": "{2}: Steel Hellkite gets +1/+0 until end of turn.",
           "effects": [
             {
               "op": "pumpEachUntilEot",
@@ -40536,7 +40536,7 @@
         }
       },
       {
-        "description": "Whenever a Dragon you control enters, put a +1/+1 counter on ~. Until end of turn, ~ becomes a Dragon in addition to its other types and gains flying.",
+        "description": "Whenever a Dragon you control enters, put a +1/+1 counter on Sarkhan, Dragon Ascendant. Until end of turn, Sarkhan, Dragon Ascendant becomes a Dragon in addition to its other types and gains flying.",
         "effects": [
           {
             "count": 1,
@@ -41240,7 +41240,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{2}, {T}, Sacrifice ~: Exile target player's graveyard. Draw a card.",
+          "description": "{2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card.",
           "effects": [
             {
               "op": "exileTargetPlayerGraveyard",
@@ -41602,7 +41602,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{9}{G/P}: Transform ~. Activate only as a sorcery.",
+          "description": "{9}{G/P}: Transform Etali, Primal Conqueror. Activate only as a sorcery.",
           "effects": [
             {
               "op": "transformSelf"
@@ -41668,7 +41668,7 @@
       "toughness": 11,
       "triggers": [
         {
-          "description": "Whenever ~ deals combat damage to a player, they get that many poison counters.",
+          "description": "Whenever Etali, Primal Sickness deals combat damage to a player, they get that many poison counters.",
           "effects": [
             {
               "count": {
@@ -41808,7 +41808,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever ~ and/or one or more other nontoken creatures you control enter, if none of them were cast or no mana was spent to cast them, draw a card.",
+        "description": "Whenever Satoru, the Infiltrator and/or one or more other nontoken creatures you control enter, if none of them were cast or no mana was spent to cast them, draw a card.",
         "effects": [
           {
             "count": {
@@ -42507,7 +42507,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "When ~ enters, put a +1/+1 counter on each of up to two target creatures.",
+        "description": "When Rishkar, Peema Renegade enters, put a +1/+1 counter on each of up to two target creatures.",
         "effects": [
           {
             "count": 1,
@@ -44288,7 +44288,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "When ~ enters, you gain 2 life and scry 2.",
+        "description": "When Oji, the Exquisite Blade enters, you gain 2 life and scry 2.",
         "effects": [
           {
             "amount": {
@@ -46702,7 +46702,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{R}: ~ gets +1/+0 until end of turn.",
+          "description": "{R}: Furnace Whelp gets +1/+0 until end of turn.",
           "effects": [
             {
               "op": "pumpEachUntilEot",
@@ -47717,7 +47717,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{2}{R}, Sacrifice an artifact: ~ deals 2 damage to any target.",
+          "description": "{2}{R}, Sacrifice an artifact: Pia and Kiran Nalaar deals 2 damage to any target.",
           "effects": [
             {
               "amount": {
@@ -47812,7 +47812,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "When ~ enters, create two 1/1 colorless Thopter artifact creature tokens with flying.",
+        "description": "When Pia and Kiran Nalaar enters, create two 1/1 colorless Thopter artifact creature tokens with flying.",
         "effects": [
           {
             "count": {
@@ -48852,7 +48852,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever ~ deals combat damage to a player, put a +1/+1 counter on each attacking creature you control.",
+        "description": "Whenever Drana, Liberator of Malakir deals combat damage to a player, put a +1/+1 counter on each attacking creature you control.",
         "effects": [
           {
             "count": 1,
@@ -50390,7 +50390,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
+        "description": "Whenever Klauth, Unrivaled Ancient attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
         "effects": [
           {
             "amount": {
@@ -51949,7 +51949,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Whenever a player casts a noncreature spell, put a +1/+1 counter on ~.",
+        "description": "Whenever a player casts a noncreature spell, put a +1/+1 counter on Medusa, Inhuman Queen.",
         "effects": [
           {
             "count": 1,
@@ -54621,7 +54621,7 @@
     "toughness": 7,
     "triggers": [
       {
-        "description": "Whenever ~ enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+        "description": "Whenever Ureni of the Unwritten enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
         "effects": [
           {
             "count": 8,
@@ -54658,7 +54658,7 @@
         }
       },
       {
-        "description": "Whenever ~ enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+        "description": "Whenever Ureni of the Unwritten enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
         "effects": [
           {
             "count": 8,
@@ -54966,7 +54966,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "When ~ enters, create two 1/1 white and green Soldier creature tokens with lifelink.",
+        "description": "When Trostani Discordant enters, create two 1/1 white and green Soldier creature tokens with lifelink.",
         "effects": [
           {
             "count": {
@@ -55532,7 +55532,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "Whenever you cast a noncreature spell, you may have ~ become an artifact creature until end of turn.",
+        "description": "Whenever you cast a noncreature spell, you may have The Fantasticar become an artifact creature until end of turn.",
         "effects": [
           {
             "op": "becomeArtifactCreature"
@@ -55554,7 +55554,7 @@
         }
       },
       {
-        "description": "Whenever you cast your fourth noncreature spell each turn, you may sacrifice ~. If you do, create four 4/4 colorless Construct artifact creature tokens with flying and haste.",
+        "description": "Whenever you cast your fourth noncreature spell each turn, you may sacrifice The Fantasticar. If you do, create four 4/4 colorless Construct artifact creature tokens with flying and haste.",
         "effects": [
           {
             "op": "sacrificeOneThen",
@@ -57411,7 +57411,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever you cast a noncreature spell, ~ gets +2/+2 until end of turn.",
+        "description": "Whenever you cast a noncreature spell, Black Bolt, Inhuman King gets +2/+2 until end of turn.",
         "effects": [
           {
             "op": "pumpEachUntilEot",
@@ -57438,7 +57438,7 @@
         }
       },
       {
-        "description": "Whenever ~ becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.",
+        "description": "Whenever Black Bolt, Inhuman King becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.",
         "effects": [
           {
             "op": "destroy",
@@ -61047,7 +61047,7 @@
         "minChoices": 1,
         "options": [
           {
-            "description": "~ deals X damage to target creature with flying",
+            "description": "Clan Defiance deals X damage to target creature with flying",
             "effects": [
               {
                 "amount": {
@@ -61062,7 +61062,7 @@
             ]
           },
           {
-            "description": "~ deals X damage to target creature without flying",
+            "description": "Clan Defiance deals X damage to target creature without flying",
             "effects": [
               {
                 "amount": {
@@ -61077,7 +61077,7 @@
             ]
           },
           {
-            "description": "~ deals X damage to target player or planeswalker",
+            "description": "Clan Defiance deals X damage to target player or planeswalker",
             "effects": [
               {
                 "amount": {
@@ -64307,7 +64307,7 @@
     "toughness": 1,
     "triggers": [
       {
-        "description": "When ~ enters, destroy up to one target artifact or enchantment.",
+        "description": "When Loran of the Third Path enters, destroy up to one target artifact or enchantment.",
         "effects": [
           {
             "op": "destroyEachChosen",
@@ -65359,7 +65359,7 @@
     "toughness": 12,
     "triggers": [
       {
-        "description": "When ~ enters, put any number of creature cards from your hand onto the battlefield.",
+        "description": "When Ghalta, Stampede Tyrant enters, put any number of creature cards from your hand onto the battlefield.",
         "effects": [
           {
             "count": "any",
@@ -68237,7 +68237,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever ~ attacks, each creature you control with power 4 or greater gets +1/+1 and gains trample until end of turn.",
+        "description": "Whenever Goreclaw, Terror of Qal Sisma attacks, each creature you control with power 4 or greater gets +1/+1 and gains trample until end of turn.",
         "effects": [
           {
             "op": "pumpEachUntilEot",
@@ -68650,7 +68650,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{1}{R}: ~ gets +1/+0 until end of turn.",
+          "description": "{1}{R}: Mordant Dragon gets +1/+0 until end of turn.",
           "effects": [
             {
               "op": "pumpEachUntilEot",
@@ -69551,7 +69551,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "When ~ enters, you may return target Dragon permanent card from your graveyard to the battlefield.",
+        "description": "When Bladewing the Risen enters, you may return target Dragon permanent card from your graveyard to the battlefield.",
         "effects": [
           {
             "op": "graveyardToBattlefield",
@@ -71046,7 +71046,7 @@
     "toughness": 2,
     "triggers": [
       {
-        "description": "Whenever ~ becomes tapped, create a 1/1 white Soldier creature token with lifelink.",
+        "description": "Whenever Emmara, Soul of the Accord becomes tapped, create a 1/1 white Soldier creature token with lifelink.",
         "effects": [
           {
             "count": {
@@ -71994,7 +71994,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, put four +1/+1 counters on ~.",
+        "description": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, put four +1/+1 counters on The Thing.",
         "effects": [
           {
             "count": 4,
@@ -72020,7 +72020,7 @@
         }
       },
       {
-        "description": "Whenever ~ attacks, you may pay {R}{G}{W}{U}. When you do, double the number of each kind of counter on any number of target permanents you control.",
+        "description": "Whenever The Thing attacks, you may pay {R}{G}{W}{U}. When you do, double the number of each kind of counter on any number of target permanents you control.",
         "effects": [
           {
             "cost": {
@@ -74412,7 +74412,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{3}{R}: Destroy target artifact. ~ gets +X/+0 until end of turn, where X is that artifact's mana value.",
+          "description": "{3}{R}: Destroy target artifact. Hoard-Smelter Dragon gets +X/+0 until end of turn, where X is that artifact's mana value.",
           "effects": [
             {
               "op": "destroy",
@@ -77037,7 +77037,7 @@
     "toughness": 4,
     "triggers": [
       {
-        "description": "When ~ enters, if it was kicked, create Karox Bladewing, a legendary 4/4 red Dragon creature token with flying.",
+        "description": "When Verix Bladewing enters, if it was kicked, create Karox Bladewing, a legendary 4/4 red Dragon creature token with flying.",
         "effects": [
           {
             "count": {
@@ -80130,7 +80130,7 @@
     "toughness": 1,
     "triggers": [
       {
-        "description": "Whenever one or more other creatures you control with base power and toughness 1/1 enter, put a +1/+1 counter on ~.",
+        "description": "Whenever one or more other creatures you control with base power and toughness 1/1 enter, put a +1/+1 counter on Bess, Soul Nourisher.",
         "effects": [
           {
             "count": 1,
@@ -80174,7 +80174,7 @@
         }
       },
       {
-        "description": "Whenever ~ attacks, each other creature you control with base power and toughness 1/1 gets +X/+X until end of turn, where X is the number of +1/+1 counters on ~.",
+        "description": "Whenever Bess, Soul Nourisher attacks, each other creature you control with base power and toughness 1/1 gets +X/+X until end of turn, where X is the number of +1/+1 counters on Bess, Soul Nourisher.",
         "effects": [
           {
             "op": "pumpEachUntilEot",
@@ -83720,7 +83720,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "Whenever ~ and at least two other creatures attack, put a +1/+1 counter on each attacking creature. They gain indestructible until end of turn.",
+        "description": "Whenever Captain America, Skybound and at least two other creatures attack, put a +1/+1 counter on each attacking creature. They gain indestructible until end of turn.",
         "effects": [
           {
             "count": 1,
@@ -84718,7 +84718,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "{4}{R}{G}: ~ becomes a 4/4 red and green Dragon artifact creature with flying until end of turn.",
+          "description": "{4}{R}{G}: Atarka Monument becomes a 4/4 red and green Dragon artifact creature with flying until end of turn.",
           "effects": [
             {
               "changes": [
@@ -85369,7 +85369,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Sacrifice a creature: ~ deals 1 damage to any target.",
+          "description": "Sacrifice a creature: Goblin Bombardment deals 1 damage to any target.",
           "effects": [
             {
               "amount": {
@@ -89055,7 +89055,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "When ~ enters, create a 1/1 white Vampire creature token with lifelink.",
+        "description": "When Legion's Landing enters, create a 1/1 white Vampire creature token with lifelink.",
         "effects": [
           {
             "count": {
@@ -90290,7 +90290,7 @@
         "minChoices": 1,
         "options": [
           {
-            "description": "~ deals 3 damage to target creature",
+            "description": "Abrade deals 3 damage to target creature",
             "effects": [
               {
                 "amount": {
@@ -91187,7 +91187,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "When ~ enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.",
+        "description": "When God-Eternal Rhonas enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.",
         "effects": [
           {
             "op": "doublePower",
@@ -91240,7 +91240,7 @@
         }
       },
       {
-        "description": "When ~ dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+        "description": "When God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
         "effects": [
           {
             "fromTop": 3,
@@ -91369,7 +91369,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever ~ deals combat damage to a player, for each token you control, create a 1/1 white Rabbit creature token.",
+        "description": "Whenever Cadira, Caller of the Small deals combat damage to a player, for each token you control, create a 1/1 white Rabbit creature token.",
         "effects": [
           {
             "count": {

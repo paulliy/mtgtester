@@ -176,6 +176,26 @@ function sampleHit(counter: WeakMap<GameContext, number>, ctx: GameContext): boo
   return hits % SAMPLE_EVERY === 0;
 }
 
+/**
+ * The digests of each read scope a sampled hit already re-checked. Each is sampled at most once,
+ * as each cached pass is: a view of the board hits one digest several times per permanent, and a
+ * re-check walks the whole board, so sampling every hit made the checking grow with board size
+ * squared (fuzz-414: 910 permanents). The scope still re-checks the board's digests as it closes.
+ */
+const SAMPLED_DIGESTS = new WeakMap<Map<string, number>, Set<string>>();
+
+function sampleScopedHit(ctx: GameContext, scope: Map<string, number>, key: string): boolean {
+  if (ctx.strictInvariants !== true) return false;
+  let sampled = SAMPLED_DIGESTS.get(scope);
+  if (sampled?.has(key) === true || !sampleHit(SCOPED_HITS, ctx)) return false;
+  if (sampled === undefined) {
+    sampled = new Set();
+    SAMPLED_DIGESTS.set(scope, sampled);
+  }
+  sampled.add(key);
+  return true;
+}
+
 /** Discard a speculative casting pass after in-place recovery. */
 export function clearCached(ctx: GameContext): void {
   CACHE.delete(ctx);
@@ -760,10 +780,8 @@ export function scopedDigestOf(
     scope.set(key, digest);
     return digest;
   }
-  if (
-    (VERIFY_SCOPES || sampleHit(SCOPED_HITS, ctx)) &&
-    digestOf(ctx, extra, includeGameState, includeTapped) !== known
-  )
-    throw new Error(STALE);
+  if (VERIFY_SCOPES || sampleScopedHit(ctx, scope, key)) {
+    if (digestOf(ctx, extra, includeGameState, includeTapped) !== known) throw new Error(STALE);
+  }
   return known;
 }

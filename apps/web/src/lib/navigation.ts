@@ -128,3 +128,24 @@ export function currentPlaceIndex(
 export function startsGroup(places: readonly NavPlace[], index: number): boolean {
   return index === 0 || places[index - 1]?.group !== places[index]?.group;
 }
+
+const PAGE_NAMES: Readonly<Record<string, string>> = {
+  game: 'Game',
+  stats: 'Stats',
+  batch: 'Batch runs',
+  'batch-results': 'Batch runs',
+  'batch-new': 'New batch',
+  debug: 'Debug',
+  'import-report': 'Import report',
+  'card-test-lab': 'Card lab',
+  'deals-preview': 'Deals',
+  'table-home': 'Multiplayer',
+  table: 'Table',
+  'not-found': 'Page not found',
+};
+
+/** The browser tab's title, so tabs and history entries can be told apart. */
+export function documentTitle(routeName: string | null | undefined): string {
+  const page = routeName === null || routeName === undefined ? undefined : PAGE_NAMES[routeName];
+  return page === undefined ? 'Decktank' : `${page} · Decktank`;
+}

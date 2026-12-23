@@ -249,7 +249,7 @@ const scenarioFlows: Record<string, (page: Page) => Promise<void>> = {
       .getByRole('button', { name: 'P3', exact: true })
       .click();
     await page.getByRole('button', { name: 'Confirm attacks', exact: true }).click();
-    await choose(page, /Zurgo and Ojutai.*event player: P2/);
+    await choose(page, /Zurgo and Ojutai.*\(for P2\)/);
     await pick(page, 'PR12 Lab Relic', 'Put into your hand');
     await choose(page, 'Keep current order');
     await pick(page, 'PR12 Lab Dragon', 'Return');
