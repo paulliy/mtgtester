@@ -1521,6 +1521,11 @@ export type { GameEvent };
 export interface TurnHistory {
   /** Each permanent that entered the battlefield, as it entered; `controllerId` is its controller then. */
   entered?: SelectorCandidate[];
+  /**
+   * Each token created, as it entered; `controllerId` created it. The token a copy of a permanent
+   * spell becomes was never created (CR 608.3f), so it is in `entered` only.
+   */
+  created?: SelectorCandidate[];
   /** Each creature that died, by last-known information (CR 603.10a); `controllerId` is its controller as it died. */
   died?: SelectorCandidate[];
   /** Players under whose control a permanent left the battlefield (revolt). */

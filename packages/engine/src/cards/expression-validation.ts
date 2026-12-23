@@ -246,7 +246,7 @@ const valueShapes = {
   },
   exiledThisWay: { creature: optional(flag) },
   turnHistoryCount: {
-    event: oneOf('died', 'entered'),
+    event: oneOf('died', 'entered', 'created'),
     selector: selector,
     who: oneOf('yourControl', 'yourGraveyard'),
   },

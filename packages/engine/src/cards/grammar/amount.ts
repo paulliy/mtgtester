@@ -428,7 +428,7 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
   if (/^the number of tokens you(?:'ve)? created this turn$/.test(text))
     return {
       kind: 'turnHistoryCount',
-      event: 'entered',
+      event: 'created',
       selector: { kind: 'isToken' },
       who: 'yourControl',
     };

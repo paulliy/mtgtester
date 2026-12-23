@@ -377,8 +377,8 @@ export type Value =
    */
   | {
       kind: 'turnHistoryCount';
-      /** `entered`: "tokens you created this turn" (Thalisse) entered under your control. */
-      event: 'died' | 'entered';
+      /** `created`: "tokens you created this turn" (Thalisse). */
+      event: 'died' | 'entered' | 'created';
       selector: Selector;
       who: 'yourControl' | 'yourGraveyard';
     }
