@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2345 | 12.63% |
-| subject | 1455 | 6.68% |
-| effect | 1378 | 5.92% |
+| line | 2373 | 12.79% |
+| subject | 1443 | 6.61% |
+| effect | 1372 | 5.86% |
 | trigger event | 176 | 0.74% |
-| cost | 174 | 0.73% |
+| cost | 166 | 0.70% |
 | target | 142 | 0.60% |
-| condition | 122 | 0.49% |
+| condition | 119 | 0.48% |
 | amount | 93 | 0.34% |
-| card filter | 21 | 0.06% |
+| card filter | 22 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2345)
+## line (2373)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1455)
+## subject (1443)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 
-## effect (1378)
+## effect (1372)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -91,15 +91,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever you activate an ability, if it isn't a mana ability, you may pay {m}. if you do, copy that ability. you may choose new targets for the copy` (Rings of Brighthearth)
 - 1 × `whenever a spell or ability you control counters a spell, you may draw a card. if you do, discard a card` (Baral, Chief of Compliance)
 
-## cost (174)
+## cost (166)
 
 - 14 × `{m}` (Abundant Growth, Squirrel Nest, The Odd Acorn Gang)
 - 5 × `{m}, {m}` (Umbral Mantle, Pili-Pala, Icebind Pillar)
-- 5 × `{m}, remove n storage counters from this land` (Crucible of the Spirit Dragon, Molten Slagheap, Dreadship Reef)
 - 3 × `waterbend {m}` (Waterbender Ascension, Katara, Water Tribe's Hope, Water Tribe Rallier)
 - 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
 - 2 × `n+ | {m}, {m}` (Evendo, Waking Haven, Uthros, Titanic Godcore)
-- 2 × `{m}, mill a card` (Millikin, Deranged Assistant)
 - 2 × `all slivers have "{m}` (Gemhide Sliver, Clot Sliver)
 - 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
 - 2 × `{m}{m}, remove a counter from this creature` (Glen Elendra Guardian, Flitterwing Nuisance)
@@ -108,6 +106,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `blight n or pay {m}` (Bogslither's Embrace, Wild Unraveling)
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
+- 1 × `{m}, sacrifice n treasures` (Grim Hireling)
+- 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
 
 ## target (142)
 
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 
-## condition (122)
+## condition (119)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -163,11 +163,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
-## card filter (21)
+## card filter (22)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
+- 1 × `permanent with mana value n` (Ulamog's Dreadsire)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
 - 1 × `creature card with mana value equal to the number of charge counters on this artifact` (Aether Vial)
 - 1 × `artifact card, up to n target enchantment card, up to n target instant card, up to n target sorcery card, and up to n target planeswalker` (Reconstruct History)
@@ -179,7 +180,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)
-- 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
 
 ## spell filter (11)
 

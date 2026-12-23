@@ -19,7 +19,13 @@ import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
 
 /** A ward payment (CR 702.21b). Target legality never depends on ability to pay it. */
-export type WardCost = { kind: 'mana'; cost: ParsedManaCost } | { kind: 'life'; amount: number };
+export type WardCost =
+  | { kind: 'mana'; cost: ParsedManaCost }
+  | { kind: 'life'; amount: number }
+  /** "Ward—Sacrifice a creature" (Vein Ripper): a permanent the payer controls. */
+  | { kind: 'sacrifice'; filter: Selector; noun: string }
+  /** "Ward—Discard a card" (Scavenger Regent). */
+  | { kind: 'discard' };
 
 /**
  * One component of an activation cost (CR 602.1b). A cost is a *list* of these, all paid
@@ -100,6 +106,8 @@ export type AbilityCost =
    * casting cost is `exileOtherCardsFromGraveyard`.
    */
   | { kind: 'exileCardsFromGraveyard'; count: number; selector?: Selector }
+  /** "Mill a card" (Millikin): payable only with that many cards in the library (CR 118.3). */
+  | { kind: 'mill'; count: number }
   /** "Pay 10 life" (CR 118.8) — payable only if the controller's life is at least this much. */
   | { kind: 'payLife'; amount: number }
   /** Pay a state-derived amount of life, evaluated when the cost is checked and paid. */
@@ -390,6 +398,13 @@ export interface ManaAbilitySpec {
    * that permanent, so the payment solver sees exactly what each choice produces.
    */
   amountFromSacrificedManaValue?: true;
+  /**
+   * "{1}, Remove X storage counters from this land: Add X mana in any combination of {U} and/or
+   * {B}" (Dreadship Reef): the ability makes one `units[0]` per counter its `removeCounters` cost
+   * takes. `manaSourcesFor` offers one alternative per payable X, each with its count fixed, so
+   * paying for a spell chooses X (CR 107.3a).
+   */
+  amountFromCountersRemoved?: true;
 }
 
 /**
@@ -2610,6 +2625,14 @@ export type Effect =
    * CR 506.4).
    */
   | { op: 'removeTargetFromCombat'; target: EffectRef; untap?: true }
+  /** "Target creature can't be blocked this turn except by creatures with haste" (Gingerbrute). */
+  | { op: 'cantBeBlockedExceptByThisTurn'; target: EffectRef; onlyBy: Selector }
+  /** "Target spell can't be countered" (Vexing Shusher). */
+  | { op: 'spellCantBeCountered'; target: EffectRef }
+  /** "The next spell you cast this turn can't be countered" (Mistrise Village). */
+  | { op: 'nextSpellCantBeCountered' }
+  /** "Enchanted creature phases out" (Vanishing). */
+  | { op: 'phaseOutTarget'; target: EffectRef }
   /**
    * "Until your next turn, each player may attack only the nearest opponent in the last chosen
    * direction and planeswalkers controlled by that opponent" (Teyo's −2, after its left/right

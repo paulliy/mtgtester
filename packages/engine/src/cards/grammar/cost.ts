@@ -176,6 +176,14 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       });
       continue;
     }
+    // "Mill a card" (Millikin).
+    const milled = part.match(/^mill (a|two|three|four|five) cards?$/);
+    if (milled !== null) {
+      const count = milled[1] === 'a' ? 1 : parseAmount(milled[1] as string);
+      if (count === null) return null;
+      costs.push({ kind: 'mill', count });
+      continue;
+    }
     // "Put a -1/-1 counter on this creature" (Devoted Druid), "Put a verse counter on ~" (Yisan).
     const putCounter = part.match(/^put an? ([+-]\d+\/[+-]\d+|[a-z]+) counter on (.+)$/);
     if (putCounter !== null) {

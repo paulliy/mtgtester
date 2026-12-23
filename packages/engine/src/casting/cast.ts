@@ -178,7 +178,16 @@ export function queueWardTriggers(
 }
 
 function describeWardCost(cost: WardCost): string {
-  return cost.kind === 'mana' ? describeManaCost(cost.cost) : `pay ${cost.amount} life`;
+  switch (cost.kind) {
+    case 'mana':
+      return describeManaCost(cost.cost);
+    case 'life':
+      return `pay ${cost.amount} life`;
+    case 'sacrifice':
+      return `sacrifice ${cost.noun}`;
+    case 'discard':
+      return 'discard a card';
+  }
 }
 
 /**

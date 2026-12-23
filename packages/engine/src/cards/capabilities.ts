@@ -76,6 +76,8 @@ const shapes = {
     kind: leaf,
     cost: { node: 'ParsedManaCost' },
     amount: leaf,
+    filter: { node: 'Selector' },
+    noun: leaf,
   } satisfies Fields<Objects<WardCost>>,
   AbilityCost: {
     kind: leaf,
@@ -170,6 +172,7 @@ const shapes = {
     },
     amount: { node: 'Value' },
     amountFromSacrificedManaValue: leaf,
+    amountFromCountersRemoved: leaf,
   } satisfies Fields<Objects<ManaAbilitySpec>>,
   TargetSpec: {
     random: leaf,
@@ -200,6 +203,7 @@ const shapes = {
     slotGroup: leaf,
   } satisfies Fields<Objects<TargetSpec>>,
   Effect: {
+    onlyBy: { node: 'Selector' },
     removeSupertypes: { array: leaf },
     addTriggers: { array: { node: 'Ability' } },
     addStaticEffects: { array: { node: 'StaticEffect' } },
@@ -925,6 +929,7 @@ const shapes = {
       object: {
         kind: leaf,
         units: { array: { array: leaf } },
+        factor: leaf,
       } satisfies Fields<Objects<Property<RuleStatic, 'add'>>>,
     },
     count: { node: 'Value' },
@@ -1041,7 +1046,7 @@ const families = {
   WardCost: {
     prefix: 'WardCost',
     discriminator: 'kind',
-    tags: { mana: true, life: true } satisfies Record<
+    tags: { mana: true, life: true, sacrifice: true, discard: true } satisfies Record<
       Extract<WardCost['kind'], string | number>,
       true
     >,
@@ -1067,6 +1072,7 @@ const families = {
       putCounterOnSelf: true,
       returnPermanentToHand: true,
       exileCardsFromGraveyard: true,
+      mill: true,
       payLife: true,
       payLifeValue: true,
       payEnergy: true,
@@ -1468,6 +1474,10 @@ const families = {
       cantBlockThisTurnRule: true,
       cantAttackOrBlockThisTurn: true,
       removeTargetFromCombat: true,
+      cantBeBlockedExceptByThisTurn: true,
+      spellCantBeCountered: true,
+      nextSpellCantBeCountered: true,
+      phaseOutTarget: true,
       limitAttacksToNearestOpponent: true,
       attackLifeTaxUntilYourNextTurn: true,
       chooseOpponentForSource: true,

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Tin Street Dodger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{R}",
+      "power": "0",
+      "toughness": "5",
+      "oracleText": "Defender"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tin-street-dodger-slips-past",
+      "title": "Tin Street Dodger: only a defender may block it",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Tin Street Dodger and activate it.",
+        "Attack P2, who has Scenario Bear and no creature with defender."
+      ],
+      "expectedOutcome": "Scenario Bear can't block, so P2 loses 1 life, to 39.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain"],
+          "hand": ["Tin Street Dodger"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tin Street Dodger/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Tin Street Dodger: /"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "tin-street-dodger-meets-a-wall",
+      "title": "Tin Street Dodger: a creature with defender still blocks",
+      "clauses": [2],
+      "instructions": [
+        "Activate Tin Street Dodger and attack P2.",
+        "P2 blocks with Scenario Wall."
+      ],
+      "expectedOutcome": "P2 loses no life and Scenario Wall survives.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Tin Street Dodger"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Tin Street Dodger: /"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Tin Street Dodger"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Wall"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Dreadship Reef",
+  "supportCards": [
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}{B}{B}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dreadship-reef-stores-a-counter",
+      "title": "Dreadship Reef: stores a counter",
+      "clauses": [1, 2],
+      "instructions": [
+        "Play Dreadship Reef.",
+        "Activate its second ability with an Island paying {1}."
+      ],
+      "expectedOutcome": "Dreadship Reef is tapped with one storage counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island"],
+          "hand": ["Dreadship Reef"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Dreadship Reef/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Dreadship Reef: /"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Dreadship Reef",
+            "counter": "storage",
+            "equals": 1
+          }
+        },
+        {
+          "tapped": {
+            "card": "Dreadship Reef",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dreadship-reef-pays-with-counters",
+      "title": "Dreadship Reef: three counters pay {U}{B}{B}",
+      "clauses": [3],
+      "instructions": [
+        "With four storage counters on Dreadship Reef, cast Scenario Rite for {U}{B}{B}. A Plains pays the {1}."
+      ],
+      "expectedOutcome": "P1 gains 5 life, to 45, and one storage counter is left.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            {
+              "card": "Dreadship Reef",
+              "counters": {
+                "storage": 4
+              }
+            }
+          ],
+          "hand": ["Scenario Rite"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rite/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "counters": {
+            "card": "Dreadship Reef",
+            "counter": "storage",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}
