@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Viridian Joiner",
+  "supportCards": [
+    {
+      "name": "Scenario Club",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Twin",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{G}{G}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "viridian-joiner-taps-for-its-power",
+      "title": "Viridian Joiner: taps for green mana equal to its power",
+      "clauses": [1],
+      "instructions": [
+        "Scenario Club gives Viridian Joiner, a 1/2, +1/+0.",
+        "Cast Scenario Twin, which costs {G}{G}, with Viridian Joiner's mana."
+      ],
+      "expectedOutcome": "Viridian Joiner is 2/2, so it adds {G}{G} and Scenario Twin is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Viridian Joiner",
+            {
+              "card": "Scenario Club",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Viridian Joiner"
+              }
+            }
+          ],
+          "hand": ["Scenario Twin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Twin/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Viridian Joiner",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Twin"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Viridian Joiner",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

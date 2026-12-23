@@ -61,6 +61,7 @@ import {
   untapPermanent,
 } from '../state/objects';
 import {
+  activePlayer,
   costSource,
   graveyardCostCards,
   removableCounters,
@@ -332,8 +333,9 @@ function pushGroupRemoval(
  * The cards a mill of `count` takes: fixed before any of them moves (CR 701.17a), so a card that
  * shuffles itself back instead (Darksteel Colossus) does not change which cards the rest take.
  */
-function millBatch(player: EnginePlayerState, count: number): EngineCardObject[] {
-  return player.library.slice(0, Math.max(0, Math.ceil(count)));
+function millBatch(ctx: GameContext, player: EnginePlayerState, count: number): EngineCardObject[] {
+  const cards = Math.max(0, Math.ceil(count)) * lossFactor(ctx, player.id, 'mill');
+  return player.library.slice(0, cards);
 }
 function* destroyPermanent(
   ctx: GameContext,
@@ -527,7 +529,10 @@ export function effectSourceTraits(ctx: GameContext, source: EffectSource): Prot
     ...(source.lastKnownTypes !== undefined
       ? { types: source.lastKnownTypes }
       : source.lastKnownFacts !== undefined
-        ? { types: source.lastKnownFacts.candidate.types }
+        ? {
+            types: source.lastKnownFacts.candidate.types,
+            subtypes: source.lastKnownFacts.candidate.subtypes,
+          }
         : {}),
   });
 }
@@ -737,12 +742,14 @@ export function* dealDamageToPlayer(
     );
   } else {
     const before = target.life;
+    // The life the damage makes the player lose (CR 120.3a) can be multiplied; the damage isn't.
+    const lost = amount * lossFactor(ctx, target.id, 'loseLife');
     // Angel's Grace: damage that would reduce the total below 1 reduces it to 1 instead. A total
     // already below 1 is left alone; the replacement never raises it.
     target.life =
       ctx.state.lifeFloorPlayers[target.id] === true
-        ? Math.min(before, Math.max(1, before - amount))
-        : before - amount;
+        ? Math.min(before, Math.max(1, before - lost))
+        : before - lost;
     // CR 120.3: damage dealt to a player causes that player to lose that much life. Cards that
     // ask who "lost life this turn" (Gev, Scaled Scorch) must see damage, not just `loseLife`.
     // The infect branch above is deliberately excluded: it gives poison counters instead.
@@ -1167,8 +1174,26 @@ function* replaceLifeGain(
   return amount;
 }
 
+/**
+ * How many times over `playerId` loses life or mills (Bloodletter of Aclazotz, Bruvac the
+ * Grandiloquent). Every such replacement multiplies, so their order never matters (CR 616.1).
+ */
+function lossFactor(ctx: GameContext, playerId: PlayerId, event: 'loseLife' | 'mill'): number {
+  let factor = 1;
+  for (const entry of gatherRuleStatics(ctx))
+    if (
+      entry.static.kind === 'opponentLossMultiplier' &&
+      entry.static.event === event &&
+      entry.controllerId !== playerId &&
+      (entry.static.yourTurnOnly !== true || activePlayer(ctx).id === entry.controllerId)
+    )
+      factor *= entry.static.factor;
+  return factor;
+}
+
 export function loseLife(ctx: GameContext, player: EnginePlayerState, amount: number): void {
   if (amount <= 0 || playerLifeLocked(ctx, player.id)) return;
+  amount *= lossFactor(ctx, player.id, 'loseLife');
   // Angel's Grace's floor is for damage only (applyDamageToPlayer); life loss goes below 1.
   player.life -= amount;
   noteLifeLost(ctx, player.id, amount);
@@ -1194,8 +1219,10 @@ export function payLife(ctx: GameContext, player: EnginePlayerState, amount: num
   if (amount === 0) return;
   if (amount > player.life || playerLifeLocked(ctx, player.id))
     throw new Error('life cost became unpayable');
-  player.life -= amount;
   if (ctx.costLifePaid !== undefined) ctx.costLifePaid.amount += amount;
+  // Paying life is losing it (CR 119.4), so the loss can be multiplied; the amount paid isn't.
+  amount *= lossFactor(ctx, player.id, 'loseLife');
+  player.life -= amount;
   noteLifeLost(ctx, player.id, amount);
   emit(ctx, 'lifeLoss', { player: player.id, amount, life: player.life });
 }
@@ -1358,7 +1385,7 @@ function* replaceDrawWithDredge(ctx: GameContext, player: EnginePlayerState): Ga
   if (chosen === null) return false;
   const n = dredgeOf(chosen) ?? 0;
   emit(ctx, 'dredge', { player: player.id, name: chosen.name, count: n }, player.id);
-  for (const top of millBatch(player, n)) {
+  for (const top of millBatch(ctx, player, n)) {
     yield* moveObject(ctx, top, { zone: 'graveyard' });
     emit(ctx, 'mill', { player: player.id, cardId: top.cardId, name: top.name }, player.id);
   }
@@ -1767,6 +1794,7 @@ function protectedFromCounter(ctx: GameContext, entry: EngineStackObject): boole
     entry.controllerId,
     entry.sourceOracleId,
     spellDefinitionOf(ctx, entry),
+    entry.announcedX,
   );
 }
 
@@ -4626,7 +4654,7 @@ function* executeAbilityEffects(
             yield* moveObject(ctx, entry.card, { zone: counteredCardZone(entry) });
         }
         const count = 1 + ctx.rng.nextInt(3);
-        for (const top of millBatch(victim, count)) {
+        for (const top of millBatch(ctx, victim, count)) {
           yield* moveObject(ctx, top, { zone: 'graveyard' });
           emit(ctx, 'mill', { player: victim.id, cardId: top.cardId, name: top.name }, victim.id);
         }
@@ -5324,7 +5352,7 @@ function* executeAbilityEffects(
       }
       case 'mill': {
         const count = amountOf(effect.count);
-        for (const top of millBatch(controller, count)) {
+        for (const top of millBatch(ctx, controller, count)) {
           yield* moveObject(ctx, top, { zone: 'graveyard' });
           emit(
             ctx,
@@ -5533,7 +5561,7 @@ function* executeAbilityEffects(
         for (const player of playersInApnapOrder(ctx)) {
           if (player.hasLost || (effect.scope === 'opponents' && player.id === controller.id))
             continue;
-          for (const top of millBatch(player, count)) {
+          for (const top of millBatch(ctx, player, count)) {
             yield* moveObject(ctx, top, { zone: 'graveyard' });
             emit(
               ctx,
@@ -5579,7 +5607,7 @@ function* executeAbilityEffects(
           (player) => !player.hasLost && chosen.has(player.id),
         );
         for (const player of players)
-          for (const top of millBatch(player, count)) {
+          for (const top of millBatch(ctx, player, count)) {
             yield* moveObject(ctx, top, { zone: 'graveyard' });
             emit(
               ctx,
@@ -7225,7 +7253,7 @@ function* executeAbilityEffects(
       }
       case 'millAndCreateTokensForCreatures': {
         let creatureCount = 0;
-        for (const top of millBatch(controller, 3)) {
+        for (const top of millBatch(ctx, controller, 3)) {
           if (getDefByOracleId(ctx, top.oracleId, top.name).types.includes('Creature'))
             creatureCount++;
           yield* moveObject(ctx, top, { zone: 'graveyard' });
@@ -7461,7 +7489,7 @@ function* executeAbilityEffects(
             : effect.round === 'up'
               ? Math.ceil(target.library.length / 2)
               : Math.floor(target.library.length / 2);
-        for (const top of millBatch(target, count)) {
+        for (const top of millBatch(ctx, target, count)) {
           yield* moveObject(ctx, top, { zone: 'graveyard' });
           emit(
             ctx,
@@ -7474,7 +7502,7 @@ function* executeAbilityEffects(
       }
       case 'millAndChooseArtifact': {
         const milled: (EngineCardObject | EnginePermanent)[] = [];
-        for (const top of millBatch(controller, 3)) {
+        for (const top of millBatch(ctx, controller, 3)) {
           const moved = yield* moveObject(ctx, top, { zone: 'graveyard' });
           // CR 701.17c: follow the milled card into its public replacement destination.
           // Retain the new object, never another incarnation of the same physical card.
@@ -7509,7 +7537,7 @@ function* executeAbilityEffects(
       }
       case 'millThenReturnMilledCard': {
         const milled: (EngineCardObject | EnginePermanent)[] = [];
-        for (const top of millBatch(controller, effect.count)) {
+        for (const top of millBatch(ctx, controller, effect.count)) {
           const moved = yield* moveObject(ctx, top, { zone: 'graveyard' });
           // CR 701.13c: a milled card is found in the public zone it moved to, as the new object.
           if (moved !== null && moved.zone !== 'library' && moved.zone !== 'hand')
@@ -8697,6 +8725,15 @@ function* executeAbilityEffects(
         };
         const host = hosts[outcome.index];
         if (host !== undefined) attachPermanent(ctx, attachment, host);
+        break;
+      }
+      case 'attachTarget': {
+        const first = ref(effect.first);
+        const second = ref(effect.second);
+        const attachment = first === null ? undefined : findPermanent(ctx, first);
+        const host = second === null ? undefined : findPermanent(ctx, second);
+        if (attachment !== undefined && host !== undefined && canAttach(ctx, attachment, host))
+          attachPermanent(ctx, attachment, host);
         break;
       }
       case 'createTokenAttacking': {
@@ -10525,7 +10562,7 @@ function* executeAbilityEffects(
           yield* drawCards(ctx, controller, effect.drawCount);
         } else {
           let damage = 0;
-          for (const top of millBatch(controller, effect.millCount)) {
+          for (const top of millBatch(ctx, controller, effect.millCount)) {
             damage += spellManaValue(getDefByOracleId(ctx, top.oracleId, top.name), undefined);
             yield* moveObject(ctx, top, { zone: 'graveyard' });
           }
@@ -15336,6 +15373,7 @@ export function combatDamageTraits(
   toxic: number;
   colors: Color[];
   types: string[];
+  subtypes: string[];
 } {
   const chars = computeCharacteristics(ctx, perm);
   return {
@@ -15346,6 +15384,7 @@ export function combatDamageTraits(
     // Protection reads the source's colors and card types (CR 702.16a).
     colors: [...chars.colors],
     types: [...chars.types],
+    subtypes: [...chars.subtypes],
   };
 }
 

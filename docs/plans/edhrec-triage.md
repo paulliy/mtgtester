@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2188 | 11.71% |
-| subject | 1518 | 6.92% |
-| effect | 1462 | 6.50% |
+| line | 2258 | 12.25% |
+| subject | 1486 | 6.71% |
+| effect | 1425 | 6.19% |
 | trigger event | 180 | 0.77% |
 | cost | 177 | 0.74% |
-| target | 146 | 0.64% |
-| condition | 120 | 0.50% |
+| target | 148 | 0.62% |
+| condition | 118 | 0.50% |
 | amount | 93 | 0.34% |
-| card filter | 22 | 0.08% |
+| card filter | 21 | 0.08% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2188)
+## line (2258)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1518)
+## subject (1486)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 28 × `target creature` (Fists of Flame, Basilisk Gate, Renegade Tactics)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `players` (Everybody Lives!, Winter Moon, Winter Orb)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
 
-## effect (1462)
+## effect (1425)
 
 - 22 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -65,13 +65,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `discover n` (Hidden Nursery, Hidden Volcano, Hidden Cataract)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
-- 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 - 5 × `choose target creature you control` (Nibelheim Aflame, Mandate of Abaddon, Gatta and Luzzu)
 - 5 × `exile it` (Patron of the Vein, Nightmare Shepherd, Moldgraf Monstrosity)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
+- 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
 
 ## trigger event (180)
 
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (146)
+## target (148)
 
 - 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 
-## condition (120)
+## condition (118)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -163,13 +163,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
-## card filter (22)
+## card filter (21)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `nonlegendary creature` (Persist)
-- 1 × `bat, lizard, rat,` (Mudflat Village)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
 - 1 × `creature card with mana value equal to the number of charge counters on this artifact` (Aether Vial)
 - 1 × `artifact card, up to n target enchantment card, up to n target instant card, up to n target sorcery card, and up to n target planeswalker` (Reconstruct History)
@@ -180,6 +179,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `historic permanent card` (Thran Temporal Gateway)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)
+- 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
 
 ## spell filter (11)
 

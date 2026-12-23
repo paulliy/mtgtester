@@ -48,7 +48,7 @@ describe('PR10.13 Duplicant', () => {
     token.isToken = true;
     const spec = pinnedDefinition('Duplicant').triggers[0]!.targets[0]!;
     const legal = computeTargetOptions(ctx, spec, 'P1', {
-      traits: { colors: [], types: ['Artifact', 'Creature'] },
+      traits: { colors: [], types: ['Artifact', 'Creature'], subtypes: [] },
       kind: 'ability',
     });
     expect(legal).toContain(card.id);

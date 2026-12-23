@@ -99,7 +99,7 @@ describe('PR10.24 Annie Joins Up', () => {
     const theirs = spawn(ctx, 'P2', bear('Annie Foe', { power: '5', toughness: '5' }));
     const spec = pinnedDefinition('Annie Joins Up').triggers[0]!.targets[0]!;
     const legal = computeTargetOptions(ctx, spec, 'P1', {
-      traits: { colors: ['R', 'G', 'W'], types: ['Enchantment'] },
+      traits: { colors: ['R', 'G', 'W'], types: ['Enchantment'], subtypes: [] },
       kind: 'ability',
     });
     expect(legal).toContain(theirs.id);

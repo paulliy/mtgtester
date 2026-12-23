@@ -5565,14 +5565,14 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "uniqueOracleIds": 21,
+      "uniqueOracleIds": 20,
       "reviewedOracleIds": 32,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 46,
+      "uniqueOracleIds": 45,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5621,7 +5621,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "uniqueOracleIds": 15,
+      "uniqueOracleIds": 14,
       "reviewedOracleIds": 31,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7243,6 +7243,27 @@
       "sourceFile": "packages/engine/src/cards/overrides/silverquill-influence.ts",
       "restoredIn": "coverage-batch50",
       "note": "Registration deleted: the interpreter reads the attack trigger's \"its controller\" as the enchanted creature's controller, last known once it has left."
+    },
+    {
+      "oracleId": "55eb9310-f24b-410b-850b-a7d0d5117946",
+      "name": "Leafkin Druid",
+      "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
+      "restoredIn": "coverage-lane2-batch7",
+      "note": "Registration deleted: the interpreter reads 'If you control four or more creatures, add {G}{G} instead.' as the conditional units of the same {T}: Add {G} mana ability."
+    },
+    {
+      "oracleId": "086b2564-9114-4ba2-94fd-b490f98f38a7",
+      "name": "Chain Reaction",
+      "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
+      "restoredIn": "coverage-lane2-batch7",
+      "note": "Registration deleted: the interpreter reads 'deals X damage to each creature, where X is the number of creatures on the battlefield' as the same IR the override authored."
+    },
+    {
+      "oracleId": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
+      "name": "Blasphemous Act",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "coverage-lane2-batch7",
+      "note": "Registration deleted: the interpreter reads 'costs {1} less to cast for each creature on the battlefield' as the same cost reduction the override authored."
     }
   ]
 }

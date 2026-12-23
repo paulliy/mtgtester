@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Brass Squire",
+  "supportCards": [
+    {
+      "name": "Scenario Strap",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature has vigilance.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brass-squire-attaches-equipment",
+      "title": "Brass Squire: attaches Equipment to a creature for free",
+      "clauses": [1],
+      "instructions": [
+        "With no lands, activate Brass Squire for Scenario Strap and Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Strap is attached to Scenario Bear, which has vigilance.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Brass Squire", "Scenario Strap", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Brass Squire: /",
+          "targets": ["Scenario Strap", "Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Brass Squire",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4341,7 +4341,6 @@
     "ruleStatics": [],
     "scryfallId": "6f34d11e-8452-448f-be4f-838e0ace9904",
     "spellAbility": {
-      "description": "Deal damage to each creature equal to creatures on the battlefield",
       "effects": [
         {
           "amount": {
@@ -30687,17 +30686,8 @@
             "n": 4,
             "scope": "you",
             "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                }
-              ]
+              "kind": "type",
+              "value": "Creature"
             }
           },
           "units": [
@@ -30709,11 +30699,6 @@
             ]
           ]
         },
-        "costs": [
-          {
-            "kind": "tap"
-          }
-        ],
         "units": [
           [
             "G"

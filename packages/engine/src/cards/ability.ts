@@ -1894,6 +1894,11 @@ export type Effect =
       requireAura?: true;
       optional?: true;
     }
+  /**
+   * "Attach target Equipment you control to target creature you control" (Brass Squire): `first` is
+   * attached to `second` (CR 701.3). Nothing happens if either is illegal (CR 608.2b).
+   */
+  | { op: 'attachTarget'; first: EffectRef; second: EffectRef }
   /** "Create a 1/1 black and green Pest creature token …" (CR 111.1). */
   | {
       op: 'createToken';

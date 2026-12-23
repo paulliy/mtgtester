@@ -351,7 +351,7 @@ describe('Imp’s Mischief and Restoration Magic — pinned Oracle behavior', ()
       targetIsLegal(game, spell.ability!.targets![0]!, old.id, {
         controllerId: 'P2',
         sourceCardId: spell.sourceCardId,
-        sourceTraits: { colors: ['R'], types: ['Instant'] },
+        sourceTraits: { colors: ['R'], types: ['Instant'], subtypes: [] },
         sourceKind: 'spell',
       }),
     ).toBe(false);
@@ -397,7 +397,7 @@ describe('Imp’s Mischief and Restoration Magic — pinned Oracle behavior', ()
       targetIsLegal(game, secondSpell.ability!.targets![0]!, blackProtected.id, {
         controllerId: 'P2',
         sourceCardId: secondSpell.sourceCardId,
-        sourceTraits: { colors: ['R'], types: ['Instant'] },
+        sourceTraits: { colors: ['R'], types: ['Instant'], subtypes: [] },
         sourceKind: 'spell',
       }),
     ).toBe(true);
@@ -405,7 +405,7 @@ describe('Imp’s Mischief and Restoration Magic — pinned Oracle behavior', ()
       targetIsLegal(game, secondSpell.ability!.targets![0]!, blackProtected.id, {
         controllerId: 'P1',
         sourceCardId: 'imp-source',
-        sourceTraits: { colors: ['B'], types: ['Instant'] },
+        sourceTraits: { colors: ['B'], types: ['Instant'], subtypes: [] },
         sourceKind: 'spell',
       }),
     ).toBe(false);

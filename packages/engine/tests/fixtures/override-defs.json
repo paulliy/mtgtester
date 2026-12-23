@@ -1941,37 +1941,6 @@
     }
   },
   {
-    "oracleId": "086b2564-9114-4ba2-94fd-b490f98f38a7",
-    "name": "Chain Reaction",
-    "handledLines": [
-      "~ deals X damage to each creature, where X is the number of creatures on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Deal damage to each creature equal to creatures on the battlefield",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "087f9ad7-e74f-40e2-8102-1ed2925d0418",
     "name": "Rest in Peace",
     "handledLines": [
@@ -2113,37 +2082,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "08e90e85-4103-4acb-a8a7-e1329b460aa7",
-    "name": "Brightstone Ritual",
-    "handledLines": [
-      "Add {R} for each Goblin on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Add {R} for each Goblin on the battlefield.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "subtype",
-                "value": "Goblin"
-              }
-            },
-            "colors": [
-              "R"
-            ],
-            "op": "addMana"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -4088,45 +4026,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1005bc16-8a6a-476a-a647-4ed40d2e96de",
-    "name": "Goblin Tunneler",
-    "handledLines": [
-      "{T}: Target creature with power 2 or less can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target creature with power 2 or less can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "powerAtMost",
-                  "n": 2
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "106ae855-574b-411d-8689-cbb9eeb4f602",
     "name": "Energy Tap",
     "handledLines": [
@@ -4808,49 +4707,6 @@
           },
           {
             "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "135cb4af-f4b6-455b-8fea-84fcef78ee03",
-    "name": "Deploy to the Front",
-    "handledLines": [
-      "Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "name": "Soldier",
-              "power": 1,
-              "subtypes": [
-                "Soldier"
-              ],
-              "toughness": 1,
-              "typeLine": "Creature — Soldier",
-              "types": [
-                "Creature"
-              ]
-            }
           }
         ],
         "kind": "spell",
@@ -10669,50 +10525,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "29f4c69a-ca59-4e9f-a808-87ba85b34f2f",
-    "name": "Dark Privilege",
-    "handledLines": [
-      "Sacrifice a creature: Regenerate enchanted creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a creature: Regenerate enchanted creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": "attachedToSource"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2a838818-d590-4374-9a63-d9e6381a0f0d",
     "name": "Cloud Key",
     "handledLines": [
@@ -12105,59 +11917,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "309a57cb-cc08-4892-bc63-c424ca9c5b43",
-    "name": "Savage Thallid",
-    "handledLines": [
-      "Sacrifice a Saproling: Regenerate target Fungus."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Saproling: Regenerate target Fungus.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Fungus"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Saproling"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "30ac68e6-160a-41f9-9f0f-0e0eef383150",
     "name": "Arcane Lighthouse",
     "handledLines": [
@@ -12891,81 +12650,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "32fbb638-ab14-4e8b-a07a-d4c44e3496f2",
-    "name": "Urza's Tower",
-    "handledLines": [
-      "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "conditionalUnits": {
-            "condition": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Urza's"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Mine"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Urza's"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Power-Plant"
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "units": [
-              [
-                "C"
-              ],
-              [
-                "C"
-              ],
-              [
-                "C"
-              ]
-            ]
-          },
-          "units": [
-            [
-              "C"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "333745d9-e930-439b-94d6-3aeea2877f69",
     "name": "Illusionist's Gambit",
     "handledLines": [
@@ -13592,55 +13276,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "34e56412-4649-481d-be51-357b331d0b75",
-    "name": "Fanatical Devotion",
-    "handledLines": [
-      "Sacrifice a creature: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a creature: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "355603d1-f62d-407a-8fa9-74e7dca8ecf9",
@@ -14886,33 +14521,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "3a198a16-17b9-481e-b516-5bc945c7e247",
-    "name": "Priest of Titania",
-    "handledLines": [
-      "{T}: Add {G} for each Elf on the battlefield."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "all",
-            "selector": {
-              "kind": "subtype",
-              "value": "Elf"
-            }
-          },
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "3a1efa7e-21d5-47a1-bcd8-7d4616be0d58",
@@ -16998,67 +16606,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "451486df-6160-4ff7-b47c-dd3760417a31",
-    "name": "Squirrel Mob",
-    "handledLines": [
-      "~ gets +1/+1 for each other Squirrel on the battlefield."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    }
-                  ]
-                }
-              }
-            },
-            "sublayer": "d",
-            "toughness": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4573f044-7011-412e-81bd-ae8d0c21283b",
     "name": "Voyager Staff",
     "handledLines": [
@@ -18173,88 +17720,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "48edc348-93f6-4dce-9cc4-7244d76b6f4a",
-    "name": "Accursed Duneyard",
-    "handledLines": [
-      "{2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie. (The next time it would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Shade"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Skeleton"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Specter"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Spirit"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Vampire"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Wraith"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Zombie"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "49815e6d-b9c5-4e45-949e-34d34b3543e8",
     "name": "Fleshwrither",
     "handledLines": [
@@ -18511,55 +17976,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4a8e1f8e-3740-4ff3-b7fa-390ea278fb95",
-    "name": "Herbal Poultice",
-    "handledLines": [
-      "{3}, Sacrifice this artifact: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, Sacrifice this artifact: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4ac8c118-3942-4c92-856c-20d764283650",
     "name": "Slick Sequence",
     "handledLines": [
@@ -18805,62 +18221,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "4b508087-99da-4eb1-8b12-29162f2ec85d",
-    "name": "Swarmyard",
-    "handledLines": [
-      "{T}: Regenerate target Insect, Rat, Spider, or Squirrel."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Regenerate target Insect, Rat, Spider, or Squirrel.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Insect"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Rat"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Spider"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -20255,57 +19615,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "50cee3ac-cba0-4abb-babf-de1928b1590e",
-    "name": "Timberwatch Elf",
-    "handledLines": [
-      "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "countPermanents",
-                  "scope": "all",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Elf"
-                  }
-                },
-                "target": 0,
-                "toughness": {
-                  "kind": "countPermanents",
-                  "scope": "all",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Elf"
-                  }
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "50e7ae38-2a66-4e32-bfb3-fefbae0caa61",
     "name": "Swarmyard Massacre",
     "handledLines": [
@@ -21271,58 +20580,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "55eb9310-f24b-410b-850b-a7d0d5117946",
-    "name": "Leafkin Druid",
-    "handledLines": [
-      "{T}: Add {G}. If you control four or more creatures, add {G}{G} instead."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "conditionalUnits": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 4,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "units": [
-              [
-                "G"
-              ],
-              [
-                "G"
-              ]
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    }
   },
   {
     "oracleId": "55fe5ec3-1c81-4e9d-9e4c-f68ce6d7c2de",
@@ -22731,63 +21988,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "5be6f245-31cf-4294-ace0-ca6ce3463fed",
-    "name": "Raucous Audience",
-    "handledLines": [
-      "{T}: Add {G}. If you control a creature with power 4 or greater, add {G}{G} instead."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "conditionalUnits": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "powerAtLeast",
-                    "n": 4
-                  }
-                ]
-              }
-            },
-            "units": [
-              [
-                "G"
-              ],
-              [
-                "G"
-              ]
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "5be7a4d5-33b7-464b-8851-d4ad35302e62",
@@ -29554,52 +28754,6 @@
     }
   },
   {
-    "oracleId": "776aa036-08aa-4fa0-82bd-c09e6e3e2c5e",
-    "name": "Bessie, the Doctor's Roadster",
-    "handledLines": [
-      "Whenever ~ attacks, another target legendary creature can't be blocked this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Bessie attacks, another target legendary creature can't be blocked this turn.",
-          "effects": [
-            {
-              "op": "cantBeBlockedUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  }
-                ]
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "77807103-bcd5-479f-bedd-f5d97aa6d3d2",
     "name": "Forge of Heroes",
     "handledLines": [
@@ -30247,29 +29401,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
-    "name": "Blasphemous Act",
-    "handledLines": [
-      "This spell costs {1} less to cast for each creature on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "all",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "7a6ce270-c261-422f-845f-11c22602a274",
     "name": "Leather Armor",
     "handledLines": [
@@ -30712,34 +29843,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "7f715f72-5444-4ab3-a6ca-3d5bfd0d4851",
-    "name": "Airborne Aid",
-    "handledLines": [
-      "Draw a card for each Bird on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Draw a card for each Bird on the battlefield.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "subtype",
-                "value": "Bird"
-              }
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -32516,56 +31619,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "88350861-244c-4634-9bc9-e9a79401bd02",
-    "name": "Krosan Warchief",
-    "handledLines": [
-      "{1}{G}: Regenerate target Beast."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: Regenerate target Beast.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Beast"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -34903,48 +33956,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "923b725a-e189-4b61-b01a-c5056f1328ba",
-    "name": "Blessing of Leeches",
-    "handledLines": [
-      "{0}: Regenerate enchanted creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{0}: Regenerate enchanted creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": "attachedToSource"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9243b539-5f9e-4bb3-9973-3d48366aa7cc",
     "name": "Perilous Research",
     "handledLines": [
@@ -35232,43 +34243,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "92c9aad6-35ec-425d-be7d-393328992820",
-    "name": "Glimmerpost",
-    "handledLines": [
-      "When this land enters, you gain 1 life for each Locus on the battlefield."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this land enters, you gain 1 life for each Locus on the battlefield.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Locus"
-                }
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "92cc43e5-782f-4540-bc60-3d18f357caf3",
     "name": "Iridian Maelstrom",
     "handledLines": [
@@ -35528,52 +34502,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "9396546c-d067-4ce3-9c3d-b62cca970b4f",
-    "name": "Asceticism",
-    "handledLines": [
-      "{1}{G}: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "93a0e938-b916-47ec-9803-369e885e253c",
@@ -37981,85 +36909,6 @@
     }
   },
   {
-    "oracleId": "9bd013df-ad75-4099-940b-1765c58faf26",
-    "name": "Castle Doom",
-    "handledLines": [
-      "{3}, {T}, Sacrifice an artifact: Create a 3/3 colorless Robot Villain artifact creature token named Doombot. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}, Sacrifice an artifact: Create a 3/3 colorless Robot Villain artifact creature token named Doombot. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [],
-                  "name": "Doombot",
-                  "power": 3,
-                  "subtypes": [
-                    "Robot",
-                    "Villain"
-                  ],
-                  "toughness": 3,
-                  "typeLine": "Token Artifact Creature — Robot Villain",
-                  "types": [
-                    "Artifact",
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd",
     "name": "Pearl-Ear, Imperial Advisor",
     "handledLines": [
@@ -39493,30 +38342,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a332e80a-dc51-4dc6-bc85-e114a1c6fdb8",
-    "name": "Vanquish the Horde",
-    "handledLines": [
-      "This spell costs {1} less to cast for each creature on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "all",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
     },
     "compose": "append"
   },
@@ -42256,44 +41081,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "af18e496-fef9-4869-867b-bdac653cafd0",
-    "name": "Shepherd of Rot",
-    "handledLines": [
-      "{T}: Each player loses 1 life for each Zombie on the battlefield."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Each player loses 1 life for each Zombie on the battlefield.",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "countPermanents",
-                  "scope": "all",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Zombie"
-                  }
-                },
-                "op": "eachPlayerLosesLife"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "af20f452-5cb9-47cc-9a81-71f23204ddd0",
     "name": "Franklin Richards, Ascendant",
     "handledLines": [
@@ -42359,52 +41146,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "afe4a60c-747a-439b-bf61-cd323b8dffe7",
-    "name": "Clammy Prowler",
-    "handledLines": [
-      "Whenever this creature attacks, another target attacking creature can't be blocked this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, another target attacking creature can't be blocked this turn.",
-          "effects": [
-            {
-              "op": "cantBeBlockedUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "combatRole",
-                    "role": "attacking"
-                  }
-                ]
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -42702,54 +41443,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b0bc2d60-20d0-4ca2-be86-65b297226ac7",
-    "name": "Crypt Sliver",
-    "handledLines": [
-      "All Slivers have \"{T}: Regenerate target Sliver.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Regenerate target Sliver.",
-                "effects": [
-                  {
-                    "op": "regenerate",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "filter": {
-                      "kind": "subtype",
-                      "value": "Sliver"
-                    },
-                    "kind": "permanent"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b13f97b3-56ae-4131-a93b-b162c8ff7cca",
@@ -50636,59 +49329,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "d0732ebf-91ad-4e3c-a09a-f410d20587fc",
-    "name": "Ragged Playmate",
-    "handledLines": [
-      "{1}, {T}: Target creature with power 2 or less can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}: Target creature with power 2 or less can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "powerAtMost",
-                  "n": 2
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d09c9cba-fdd2-479b-ad5d-d05181c3e3f9",
     "name": "Fierce Guardianship",
     "handledLines": [],
@@ -51585,69 +50225,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d371031e-78be-4964-b521-b1eaa22a5480",
-    "name": "Alseid of Life's Bounty",
-    "handledLines": [
-      "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
-            "effects": [
-              {
-                "op": "grantChosenColorProtectionUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -53366,67 +51943,6 @@
     }
   },
   {
-    "oracleId": "db5380ed-ba28-4ea2-abc3-4998e2022903",
-    "name": "Ancestral Mask",
-    "handledLines": [
-      "Enchanted creature gets +2/+2 for each other enchantment on the battlefield."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "times",
-              "n": 2,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    }
-                  ]
-                }
-              }
-            },
-            "sublayer": "d",
-            "toughness": {
-              "kind": "times",
-              "n": 2,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "dbb8a3d9-6b1b-4ad1-b8b9-f92ead03d1d9",
     "name": "Coercive Impetus",
     "handledLines": [],
@@ -53728,37 +52244,6 @@
           "timing": "sorcery"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "dccd0533-fda0-41ff-b540-c4f1bb32fc95",
-    "name": "Blunt the Assault",
-    "handledLines": [
-      "You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "gainLife"
-          },
-          {
-            "op": "preventCombatDamageAll"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -55070,57 +53555,6 @@
                 "colored": {
                   "B": 0,
                   "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e1899133-635d-46ff-b90d-6f8d46a1ffe1",
-    "name": "Vital Splicer",
-    "handledLines": [
-      "{1}: Regenerate target Golem you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}: Regenerate target Golem you control.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Golem"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
                   "R": 0,
                   "U": 0,
                   "W": 0
@@ -57905,29 +56339,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e8cf80a1-6908-4adb-88e7-2015672d4905",
-    "name": "Karametra's Acolyte",
-    "handledLines": [
-      "{T}: Add an amount of {G} equal to your devotion to green."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "amount": {
-            "color": "G",
-            "kind": "devotionTo"
-          },
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e9117015-1050-44dd-a46b-e7ffe2085fae",
     "name": "Ledger Shredder",
     "handledLines": [
@@ -58423,55 +56834,6 @@
     }
   },
   {
-    "oracleId": "ea55db87-a5c3-49f7-b968-77510cdeb469",
-    "name": "Goblin Chirurgeon",
-    "handledLines": [
-      "Sacrifice a Goblin: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Goblin: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Goblin"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ea86abfa-6cab-4ef0-8463-34136fc25b59",
     "name": "Duplicant",
     "handledLines": [
@@ -58572,68 +56934,6 @@
                 "generic": 1
               },
               "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "eb002bbc-08df-4bf0-bea3-46494ad261b6",
-    "name": "Turtle Lair",
-    "handledLines": [
-      "{3}, {T}: Target Ninja or Turtle can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Target Ninja or Turtle can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Ninja"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Turtle"
-                    }
-                  ]
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
             }
           ],
           "timing": "any"
@@ -59191,59 +57491,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
-    "name": "Access Tunnel",
-    "handledLines": [
-      "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "powerAtMost",
-                  "n": 3
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "edbf1b87-2d1e-47e6-a04e-a2b1646af7d9",
@@ -61676,93 +59923,6 @@
     }
   },
   {
-    "oracleId": "f746612a-fbed-44ca-b2cc-5928e10cf4bb",
-    "name": "Grove of the Guardian",
-    "handledLines": [
-      "{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G",
-                    "W"
-                  ],
-                  "keywords": [
-                    "vigilance"
-                  ],
-                  "name": "Elemental",
-                  "power": 8,
-                  "subtypes": [
-                    "Elemental"
-                  ],
-                  "toughness": 8,
-                  "typeLine": "Token Creature — Elemental",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f75bb13b-41fc-4614-b35e-f456069ce9c6",
     "name": "Dwarven Mattock",
     "handledLines": [
@@ -63525,7 +61685,6 @@
     "oracleId": "fe83087d-c6c1-40be-9295-baaa1c6b2db1",
     "name": "Mondrak, Glory Dominus",
     "handledLines": [
-      "If one or more tokens would be created under your control, twice that many of those tokens are created instead.",
       "{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on ~."
     ],
     "def": {
@@ -63590,12 +61749,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "ruleStatics": [
-        {
-          "kind": "tokenCountMultiplier",
-          "multiplier": 2
         }
       ]
     }
@@ -64476,59 +62629,6 @@
     "def": {}
   },
   {
-    "oracleId": "oracle-access-tunnel",
-    "name": "Access Tunnel",
-    "handledLines": [
-      "{3}, {T}: Target creature with power 3 or less can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "powerAtMost",
-                  "n": 3
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-accumulate-wisdom",
     "name": "Accumulate Wisdom",
     "handledLines": [
@@ -64597,88 +62697,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-accursed-duneyard",
-    "name": "Accursed Duneyard",
-    "handledLines": [
-      "{2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie. (The next time it would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Shade"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Skeleton"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Specter"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Spirit"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Vampire"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Wraith"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Zombie"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -65424,34 +63442,6 @@
     }
   },
   {
-    "oracleId": "oracle-airborne-aid",
-    "name": "Airborne Aid",
-    "handledLines": [
-      "Draw a card for each Bird on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Draw a card for each Bird on the battlefield.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "subtype",
-                "value": "Bird"
-              }
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ajani-s-anguish",
     "name": "Ajani's Anguish",
     "handledLines": [
@@ -65919,69 +63909,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-alseid-of-life-s-bounty",
-    "name": "Alseid of Life's Bounty",
-    "handledLines": [
-      "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.",
-            "effects": [
-              {
-                "op": "grantChosenColorProtectionUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-amaranthine-wall",
     "name": "Amaranthine Wall",
     "handledLines": [
@@ -66189,67 +64116,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ancestral-mask",
-    "name": "Ancestral Mask",
-    "handledLines": [
-      "Enchanted creature gets +2/+2 for each other enchantment on the battlefield."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "times",
-              "n": 2,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    }
-                  ]
-                }
-              }
-            },
-            "sublayer": "d",
-            "toughness": {
-              "kind": "times",
-              "n": 2,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -67387,52 +65253,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-asceticism",
-    "name": "Asceticism",
-    "handledLines": [
-      "{1}{G}: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -69210,52 +67030,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-bessie-the-doctor-s-roadster",
-    "name": "Bessie, the Doctor's Roadster",
-    "handledLines": [
-      "Whenever ~ attacks, another target legendary creature can't be blocked this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Bessie attacks, another target legendary creature can't be blocked this turn.",
-          "effects": [
-            {
-              "op": "cantBeBlockedUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  }
-                ]
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-bident-of-thassa",
     "name": "Bident of Thassa",
     "handledLines": [
@@ -69557,71 +67331,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-blasphemous-act",
-    "name": "Blasphemous Act",
-    "handledLines": [
-      "This spell costs {1} less to cast for each creature on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "all",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "oracle-blessing-of-leeches",
-    "name": "Blessing of Leeches",
-    "handledLines": [
-      "{0}: Regenerate enchanted creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{0}: Regenerate enchanted creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": "attachedToSource"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-blight-mamba",
     "name": "Blight Mamba",
     "handledLines": [
@@ -69849,37 +67558,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-blunt-the-assault",
-    "name": "Blunt the Assault",
-    "handledLines": [
-      "You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "gainLife"
-          },
-          {
-            "op": "preventCombatDamageAll"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-bogardan-hellkite",
@@ -71004,37 +68682,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-brightstone-ritual",
-    "name": "Brightstone Ritual",
-    "handledLines": [
-      "Add {R} for each Goblin on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Add {R} for each Goblin on the battlefield.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "subtype",
-                "value": "Goblin"
-              }
-            },
-            "colors": [
-              "R"
-            ],
-            "op": "addMana"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -72462,85 +70109,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-castle-doom",
-    "name": "Castle Doom",
-    "handledLines": [
-      "{3}, {T}, Sacrifice an artifact: Create a 3/3 colorless Robot Villain artifact creature token named Doombot. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}, Sacrifice an artifact: Create a 3/3 colorless Robot Villain artifact creature token named Doombot. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [],
-                  "name": "Doombot",
-                  "power": 3,
-                  "subtypes": [
-                    "Robot",
-                    "Villain"
-                  ],
-                  "toughness": 3,
-                  "typeLine": "Token Artifact Creature — Robot Villain",
-                  "types": [
-                    "Artifact",
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-celebrate-the-mountain-king",
     "name": "Celebrate the Mountain-king",
     "handledLines": [
@@ -72842,37 +70410,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-chain-reaction",
-    "name": "Chain Reaction",
-    "handledLines": [
-      "~ deals X damage to each creature, where X is the number of creatures on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Deal damage to each creature equal to creatures on the battlefield",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
   },
   {
     "oracleId": "oracle-chains-of-custody",
@@ -73437,52 +70974,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-clammy-prowler",
-    "name": "Clammy Prowler",
-    "handledLines": [
-      "Whenever this creature attacks, another target attacking creature can't be blocked this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, another target attacking creature can't be blocked this turn.",
-          "effects": [
-            {
-              "op": "cantBeBlockedUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "combatRole",
-                    "role": "attacking"
-                  }
-                ]
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-clan-defiance",
@@ -75736,54 +73227,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-crypt-sliver",
-    "name": "Crypt Sliver",
-    "handledLines": [
-      "All Slivers have \"{T}: Regenerate target Sliver.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "subtype",
-            "value": "Sliver"
-          },
-          "op": {
-            "addActivatedAbility": {
-              "ability": {
-                "description": "{T}: Regenerate target Sliver.",
-                "effects": [
-                  {
-                    "op": "regenerate",
-                    "target": 0
-                  }
-                ],
-                "kind": "activated",
-                "targets": [
-                  {
-                    "filter": {
-                      "kind": "subtype",
-                      "value": "Sliver"
-                    },
-                    "kind": "permanent"
-                  }
-                ]
-              },
-              "costs": [
-                {
-                  "kind": "tap"
-                }
-              ],
-              "timing": "any"
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-cryptothrall",
     "name": "Cryptothrall",
     "handledLines": [
@@ -76522,50 +73965,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dark-privilege",
-    "name": "Dark Privilege",
-    "handledLines": [
-      "Sacrifice a creature: Regenerate enchanted creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a creature: Regenerate enchanted creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": "attachedToSource"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -77702,49 +75101,6 @@
             "kind": "creature"
           }
         ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-deploy-to-the-front",
-    "name": "Deploy to the Front",
-    "handledLines": [
-      "Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "all",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "name": "Soldier",
-              "power": 1,
-              "subtypes": [
-                "Soldier"
-              ],
-              "toughness": 1,
-              "typeLine": "Creature — Soldier",
-              "types": [
-                "Creature"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
       }
     },
     "compose": "append"
@@ -82618,55 +79974,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-fanatical-devotion",
-    "name": "Fanatical Devotion",
-    "handledLines": [
-      "Sacrifice a creature: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a creature: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-far-wanderings",
     "name": "Far Wanderings",
     "handledLines": [
@@ -86788,43 +84095,6 @@
     }
   },
   {
-    "oracleId": "oracle-glimmerpost",
-    "name": "Glimmerpost",
-    "handledLines": [
-      "When this land enters, you gain 1 life for each Locus on the battlefield."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this land enters, you gain 1 life for each Locus on the battlefield.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Locus"
-                }
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-go-for-the-throat",
     "name": "Go for the Throat",
     "handledLines": [],
@@ -86936,55 +84206,6 @@
             },
             "when": "becomesBlocked"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-goblin-chirurgeon",
-    "name": "Goblin Chirurgeon",
-    "handledLines": [
-      "Sacrifice a Goblin: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Goblin: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Goblin"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -87138,45 +84359,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-goblin-tunneler",
-    "name": "Goblin Tunneler",
-    "handledLines": [
-      "{T}: Target creature with power 2 or less can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target creature with power 2 or less can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "powerAtMost",
-                  "n": 2
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-goldspan-dragon",
@@ -88019,93 +85201,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-grove-of-the-guardian",
-    "name": "Grove of the Guardian",
-    "handledLines": [
-      "{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G",
-                    "W"
-                  ],
-                  "keywords": [
-                    "vigilance"
-                  ],
-                  "name": "Elemental",
-                  "power": 8,
-                  "subtypes": [
-                    "Elemental"
-                  ],
-                  "toughness": 8,
-                  "typeLine": "Token Creature — Elemental",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "count": 2,
-              "kind": "tapOthers",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -89286,55 +86381,6 @@
             ]
           },
           "kind": "costReduction"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-herbal-poultice",
-    "name": "Herbal Poultice",
-    "handledLines": [
-      "{3}, Sacrifice this artifact: Regenerate target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, Sacrifice this artifact: Regenerate target creature.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -93472,29 +90518,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-karametra-s-acolyte",
-    "name": "Karametra's Acolyte",
-    "handledLines": [
-      "{T}: Add an amount of {G} equal to your devotion to green."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "amount": {
-            "color": "G",
-            "kind": "devotionTo"
-          },
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-karametra-s-blessing",
     "name": "Karametra's Blessing",
     "handledLines": [
@@ -94624,56 +91647,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-krosan-warchief",
-    "name": "Krosan Warchief",
-    "handledLines": [
-      "{1}{G}: Regenerate target Beast."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: Regenerate target Beast.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Beast"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-kyoshi-battle-fan",
     "name": "Kyoshi Battle Fan",
     "handledLines": [
@@ -95203,58 +92176,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-leafkin-druid",
-    "name": "Leafkin Druid",
-    "handledLines": [
-      "{T}: Add {G}. If you control four or more creatures, add {G}{G} instead."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "conditionalUnits": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 4,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "units": [
-              [
-                "G"
-              ],
-              [
-                "G"
-              ]
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-leather-armor",
@@ -99494,7 +96415,6 @@
     "oracleId": "oracle-mondrak-glory-dominus",
     "name": "Mondrak, Glory Dominus",
     "handledLines": [
-      "If one or more tokens would be created under your control, twice that many of those tokens are created instead.",
       "{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on ~."
     ],
     "def": {
@@ -99559,12 +96479,6 @@
             }
           ],
           "timing": "any"
-        }
-      ],
-      "ruleStatics": [
-        {
-          "kind": "tokenCountMultiplier",
-          "multiplier": 2
         }
       ]
     }
@@ -105245,33 +102159,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-priest-of-titania",
-    "name": "Priest of Titania",
-    "handledLines": [
-      "{T}: Add {G} for each Elf on the battlefield."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "all",
-            "selector": {
-              "kind": "subtype",
-              "value": "Elf"
-            }
-          },
-          "units": [
-            [
-              "G"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-primal-bellow",
     "name": "Primal Bellow",
     "handledLines": [
@@ -106488,59 +103375,6 @@
     }
   },
   {
-    "oracleId": "oracle-ragged-playmate",
-    "name": "Ragged Playmate",
-    "handledLines": [
-      "{1}, {T}: Target creature with power 2 or less can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}: Target creature with power 2 or less can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "powerAtMost",
-                  "n": 2
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-raise-the-past",
     "name": "Raise the Past",
     "handledLines": [
@@ -106969,63 +103803,6 @@
             },
             "when": "dealsCombatDamageToPlayer"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-raucous-audience",
-    "name": "Raucous Audience",
-    "handledLines": [
-      "{T}: Add {G}. If you control a creature with power 4 or greater, add {G}{G} instead."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "conditionalUnits": {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "powerAtLeast",
-                    "n": 4
-                  }
-                ]
-              }
-            },
-            "units": [
-              [
-                "G"
-              ],
-              [
-                "G"
-              ]
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "units": [
-            [
-              "G"
-            ]
-          ]
         }
       ]
     },
@@ -109761,59 +106538,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-savage-thallid",
-    "name": "Savage Thallid",
-    "handledLines": [
-      "Sacrifice a Saproling: Regenerate target Fungus."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Saproling: Regenerate target Fungus.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Fungus"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Saproling"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-savage-ventmaw",
     "name": "Savage Ventmaw",
     "handledLines": [
@@ -111790,44 +108514,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-shepherd-of-rot",
-    "name": "Shepherd of Rot",
-    "handledLines": [
-      "{T}: Each player loses 1 life for each Zombie on the battlefield."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Each player loses 1 life for each Zombie on the battlefield.",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "countPermanents",
-                  "scope": "all",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Zombie"
-                  }
-                },
-                "op": "eachPlayerLosesLife"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -114913,67 +111599,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-squirrel-mob",
-    "name": "Squirrel Mob",
-    "handledLines": [
-      "~ gets +1/+1 for each other Squirrel on the battlefield."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    }
-                  ]
-                }
-              }
-            },
-            "sublayer": "d",
-            "toughness": {
-              "kind": "times",
-              "n": 1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "all",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-sram-senior-edificer",
     "name": "Sram, Senior Edificer",
     "handledLines": [],
@@ -116392,62 +113017,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-swarmyard",
-    "name": "Swarmyard",
-    "handledLines": [
-      "{T}: Regenerate target Insect, Rat, Spider, or Squirrel."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Regenerate target Insect, Rat, Spider, or Squirrel.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Insect"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Rat"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Spider"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Squirrel"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -120109,57 +116678,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-timberwatch-elf",
-    "name": "Timberwatch Elf",
-    "handledLines": [
-      "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.",
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "power": {
-                  "kind": "countPermanents",
-                  "scope": "all",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Elf"
-                  }
-                },
-                "target": 0,
-                "toughness": {
-                  "kind": "countPermanents",
-                  "scope": "all",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Elf"
-                  }
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-tinybones-joins-up",
     "name": "Tinybones Joins Up",
     "handledLines": [
@@ -122015,68 +118533,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-turtle-lair",
-    "name": "Turtle Lair",
-    "handledLines": [
-      "{3}, {T}: Target Ninja or Turtle can't be blocked this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}, {T}: Target Ninja or Turtle can't be blocked this turn.",
-            "effects": [
-              {
-                "op": "cantBeBlockedUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Ninja"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Turtle"
-                    }
-                  ]
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-twilight-diviner",
     "name": "Twilight Diviner",
     "handledLines": [
@@ -123398,81 +119854,6 @@
     }
   },
   {
-    "oracleId": "oracle-urza-s-tower",
-    "name": "Urza's Tower",
-    "handledLines": [
-      "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
-    ],
-    "def": {
-      "manaAbilities": [
-        {
-          "conditionalUnits": {
-            "condition": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Urza's"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Mine"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Urza's"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Power-Plant"
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "units": [
-              [
-                "C"
-              ],
-              [
-                "C"
-              ],
-              [
-                "C"
-              ]
-            ]
-          },
-          "units": [
-            [
-              "C"
-            ]
-          ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-uthros-titanic-godcore",
     "name": "Uthros, Titanic Godcore",
     "handledLines": [
@@ -123724,30 +120105,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-vanquish-the-horde",
-    "name": "Vanquish the Horde",
-    "handledLines": [
-      "This spell costs {1} less to cast for each creature on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "countPermanents",
-            "scope": "all",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            }
-          },
-          "kind": "costReduction",
-          "selfOnly": true
         }
       ]
     },
@@ -124554,57 +120911,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-vital-splicer",
-    "name": "Vital Splicer",
-    "handledLines": [
-      "{1}: Regenerate target Golem you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}: Regenerate target Golem you control.",
-            "effects": [
-              {
-                "op": "regenerate",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Golem"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-vodalian-wave-knight",

@@ -259,7 +259,13 @@ const conditionShapes = {
   anOpponentControls: { selector: selector, cmp: oneOf('>=', '<=', '=='), n: finite },
   playerStat: {
     who: oneOf('you', 'anOpponent'),
-    stat: oneOf('cardsInGraveyard', 'poisonCounters', 'cardsDrawnThisTurn', 'spellsCastThisTurn'),
+    stat: oneOf(
+      'cardsInGraveyard',
+      'poisonCounters',
+      'cardsDrawnThisTurn',
+      'spellsCastThisTurn',
+      'landsPlayedThisTurn',
+    ),
     cmp: oneOf('>=', '<=', '=='),
     n: finite,
   },
@@ -899,6 +905,7 @@ const effectExpressions = {
   returnRememberedGraveyardCard: {},
   returnDepartedSourceToBattlefield: {},
   attach: {},
+  attachTarget: {},
   reflexiveOnCreatedToken: {},
   returnChosenCardsAttachedTo: {},
   reanimateEachChosenTapped: {},
