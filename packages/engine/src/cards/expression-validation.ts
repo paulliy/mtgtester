@@ -329,6 +329,7 @@ const conditionShapes = {
   createdTokenThisTurn: {},
   putCounterOnCreatureThisTurn: {},
   triggerObjectWasNotCast: {},
+  triggerObjectWasCast: { fromZone: optional(oneOf('hand')) },
   exiledWithSourceAtLeast: { n: finite, cardType: text },
   hadToAttackThisCombat: {},
   triggerObjectHadToAttackThisCombat: {},

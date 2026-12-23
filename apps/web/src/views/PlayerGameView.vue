@@ -5412,6 +5412,10 @@ button.selected,
     flex-shrink: 0;
     min-height: 24rem;
   }
+}
+
+/* Below this the full ruler and the links beside it no longer share a line. */
+@media (max-width: 1120px) {
   .turn-ruler {
     --stop-w: 3.6rem;
   }

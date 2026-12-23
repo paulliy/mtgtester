@@ -1326,6 +1326,7 @@
     "The Reaver Cleaver": "7642adba4906643ce49b640c1aecef6660c0f844cf97b5beb0d12f67054d1325",
     "The Ring Goes South": "f0ecf6144c5c4d376bbdf40a779bb06ead528f3897a07f3af7ac2a45b2a5a212",
     "The Seedcore": "7ead2b3c4d750e3aa308093eec668859fb1ad229d5dd1aa2822b6673bec0a47f",
+    "The Sibsig Ceremony": "d6d2699b51beaf9ce405ec2d81ecf59e339746c31da1aac9d6cd3c8eb01747f5",
     "The Thing": "dec568f46ce9c8621a6b2415d420f8b28d7a761f7a8d2c118642fc04c78b2792",
     "The Wandering Rescuer": "9a28b5df72ddb2df413975d5ec8e0f998aa37eb549fd914a2ba34f6d8e19eb68",
     "The War in Heaven": "34c80ebeb69c7ccffe0143a205a1e08d8fd70ccd80065988f57c57a202a77f26",
@@ -41486,6 +41487,36 @@
         "Manifest",
         "Manifest dread"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d6d2699b51beaf9ce405ec2d81ecf59e339746c31da1aac9d6cd3c8eb01747f5": {
+      "oracleId": "bbdb731d-c533-48ef-b82a-cf1a8ba36208",
+      "scryfallId": "5a9f2a62-1c61-4d2e-86d9-18cd84c31748",
+      "name": "The Sibsig Ceremony",
+      "manaCost": "{B}{B}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Legendary Enchantment",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Creature spells you cast cost {2} less to cast.\nWhenever a creature you control enters, if you cast it, destroy that creature, then create a 2/2 black Zombie Druid creature token.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

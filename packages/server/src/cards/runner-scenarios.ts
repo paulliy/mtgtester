@@ -6855,6 +6855,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'the-sibsig-ceremony.json',
+    file: scenarioFile(
+      'the-sibsig-ceremony.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/the-sibsig-ceremony.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'the-world-tree.json',
     file: scenarioFile(
       'the-world-tree.json',

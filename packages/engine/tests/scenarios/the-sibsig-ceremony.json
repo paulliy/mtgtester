@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "The Sibsig Ceremony",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Raise",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Return target creature card from your graveyard to the battlefield."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sibsig-ceremony-destroys-a-cast-creature",
+      "title": "The Sibsig Ceremony: a creature you cast becomes one Zombie Druid",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Ogre with one Mountain: the Ceremony makes it cost {2} less.",
+        "Let the Ceremony's ability resolve."
+      ],
+      "expectedOutcome": "Scenario Ogre is in the graveyard and P1 has one 2/2 Zombie Druid, which does not trigger the Ceremony again.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ogre"],
+          "battlefield": ["The Sibsig Ceremony", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Zombie Druid",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sibsig-ceremony-ignores-a-reanimated-creature",
+      "title": "The Sibsig Ceremony: a creature that wasn't cast is left alone",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Raise on Scenario Ogre in your graveyard."],
+      "expectedOutcome": "Scenario Ogre stays on the battlefield, a 3/3, and there is no Zombie Druid.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raise"],
+          "battlefield": ["The Sibsig Ceremony", "Swamp"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raise/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

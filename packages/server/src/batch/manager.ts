@@ -13,7 +13,7 @@ import type { GameStore } from '../db';
 import { testerPolicy } from '../match/disclosure';
 import { MatchSession } from '../match/session';
 import { sessionAi } from '../match/session-ai';
-import { setupSeats } from '../match/setup';
+import { setupSeats, type SeatProblem } from '../match/setup';
 
 export const MAX_BATCH_SCENARIOS = 20;
 export const MAX_BATCH_GAMES = 100;
@@ -24,6 +24,30 @@ export interface BatchManagerDeps {
   banned: BannedList;
   store: GameStore;
 }
+/** Most details one seat's line lists before it says how many more there are. */
+const MAX_SETUP_DETAILS = 10;
+
+function firstDetails(details: readonly string[], separator: string): string {
+  const more = details.length - MAX_SETUP_DETAILS;
+  const shown = details.slice(0, MAX_SETUP_DETAILS);
+  return (more > 0 ? [...shown, `and ${more} more`] : shown).join(separator);
+}
+
+/**
+ * One seat's setup problem as the batch page shows it: the seat by the letter the batch form gives
+ * it, the message, and the cards or deck rules behind it, so the list can be corrected.
+ */
+export function setupProblemText(problem: SeatProblem): string {
+  const seat = `Seat ${'ABCD'[Number(problem.seat.slice(1)) - 1] ?? problem.seat}`;
+  const names = [...problem.unresolvedNames, ...problem.unmodeledCards];
+  const rules = problem.issues.map((issue) => issue.message);
+  return [
+    `${seat}: ${problem.message}`,
+    ...(names.length > 0 ? [`${firstDetails(names, ', ')}.`] : []),
+    ...(rules.length > 0 ? [firstDetails(rules, ' ')] : []),
+  ].join(' ');
+}
+
 export type BatchValidation = { ok: true; spec: BatchSpec } | { ok: false; message: string };
 
 function validSeatSource(value: unknown): boolean {
@@ -190,9 +214,7 @@ export class BatchManager {
           const failure: BatchFailure = {
             scenarioId: scenario.id,
             gameIndex: null,
-            reason: setup.problems
-              .map((problem) => `${problem.seat}: ${problem.message}`)
-              .join('\n'),
+            reason: setup.problems.map(setupProblemText).join('\n'),
             kind: 'setup',
           };
           repo.markFinished(batchId, 'failed', failure);

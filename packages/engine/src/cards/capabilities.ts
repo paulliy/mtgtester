@@ -1854,6 +1854,7 @@ const families = {
       createdTokenThisTurn: true,
       putCounterOnCreatureThisTurn: true,
       triggerObjectWasNotCast: true,
+      triggerObjectWasCast: true,
       exiledWithSourceAtLeast: true,
       hadToAttackThisCombat: true,
       triggerObjectHadToAttackThisCombat: true,

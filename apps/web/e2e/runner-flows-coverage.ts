@@ -5410,6 +5410,23 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await settled(page);
       await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
     },
+    'sibsig-ceremony-destroys-a-cast-creature': async (page) => {
+      await castOnly(page, 'Scenario Ogre');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Zombie Druid', '2/2'));
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Zombie Druid')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'sibsig-ceremony-ignores-a-reanimated-creature': async (page) => {
+      await startCast(page, 'Scenario Raise');
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Ogre').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await settled(page);
+      await expect(powerToughness(page, 'P1', 'Scenario Ogre', '3/3')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Zombie Druid')).toHaveCount(0);
+    },
     'vaultborn-tyrant-dies-once': async (page) => {
       await castTargeting(page, 'Scenario Doom', ['P1', 'Vaultborn Tyrant']);
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
