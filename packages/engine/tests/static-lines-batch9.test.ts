@@ -50,6 +50,14 @@ const support = [
   card('Scenario Purge', 'Instant', '{W}', 'Destroy target creature.'),
   card('Scenario Wish', 'Artifact', '{2}', '{T}: Add one mana of any color.'),
   card('Scenario Altar', 'Artifact', '{2}', 'Sacrifice a creature: Add {C}{C}.'),
+  card('Scenario Prism Dragon', 'Creature — Dragon', '{10}{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}', '', [
+    '5',
+    '5',
+  ]),
+  card('Scenario Vast Dragon', 'Creature — Dragon', '{11}{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}', '', [
+    '5',
+    '5',
+  ]),
   card('Scenario Cradle', 'Land', '', '{T}: Add {G} for each creature you control.'),
   card(
     'Scenario Orchard',
@@ -198,6 +206,23 @@ describe('mana multipliers', () => {
     expect(castable('Scenario Four', [...board, 'Mana Reflection'])).toBe(false);
     // With no creature the land makes no mana, so nothing is added (CR 106.12a).
     expect(castable('Scenario Bear', ['Scenario Shrine', 'Scenario Cradle'])).toBe(false);
+  });
+
+  it('Mana Reflection doubles ten storage counters in any combination of colors', () => {
+    // 1,001 sets of colors for ten counters alone; trying every way to assign them never ended.
+    const cast = (spell: string) =>
+      play('Mana Reflection', {
+        seats: {
+          P1: {
+            battlefield: ['Mana Reflection', stored('Crucible of the Spirit Dragon', 10)],
+            hand: [spell],
+          },
+        },
+        script: [p1(`/^Cast ${spell}/`)],
+        expect: [battlefield({ has: [spell] })],
+      });
+    expect(cast('Scenario Prism Dragon')).toEqual([]);
+    expect(() => cast('Scenario Vast Dragon')).toThrow(/unused step/);
   });
 
   it('Mana Reflection leaves a triggered bonus and an ability without a tap alone', () => {

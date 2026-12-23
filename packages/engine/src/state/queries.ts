@@ -935,6 +935,25 @@ interface Production {
 }
 
 /**
+ * Every different set of mana that independent choices can come to. Which unit made which color
+ * does not matter, so partial sets are merged as they grow: ten units of any color are 1,001 sets,
+ * not the ten million ways to assign them.
+ */
+function colorOutcomes(units: readonly ManaUnit[]): ManaUnit[][] {
+  let outcomes = new Map<string, ManaUnit>([['', []]]);
+  for (const unit of units) {
+    const next = new Map<string, ManaUnit>();
+    for (const chosen of outcomes.values())
+      for (const symbol of unit) {
+        const sorted = [...chosen, symbol].sort();
+        next.set(sorted.join(''), sorted);
+      }
+    outcomes = next;
+  }
+  return [...outcomes.values()].map((chosen) => chosen.map((symbol) => [symbol]));
+}
+
+/**
  * `made` after one rider. A result that follows the ability's own choice of mana becomes one
  * alternative per outcome (one {T}, so only one is ever used), in an order that depends only on
  * the units, so a payment can find the same alternative again when it replays the activation.
@@ -952,18 +971,7 @@ function productionAlternatives(made: Production, step: ProductionStep): Product
     };
     if (units.every((unit) => unit.length === 1)) return [repeat(units, false)];
     if (made.linked === true || units.length === 1) return [repeat(units, true)];
-    const outcomes = new Map<string, ManaUnit[]>();
-    const visit = (index: number, prefix: ManaUnit[]): void => {
-      const unit = units[index];
-      if (unit === undefined) {
-        const sorted = [...prefix].sort();
-        outcomes.set(sorted.join(''), sorted);
-        return;
-      }
-      for (const symbol of unit) visit(index + 1, [...prefix, [symbol]]);
-    };
-    visit(0, []);
-    return [...outcomes.values()].map((outcome) => repeat(outcome, false));
+    return colorOutcomes(units).map((outcome) => repeat(outcome, false));
   }
   if (step.kind === 'chosenColor') {
     // The bonus depends on the color actually produced, so a source that can make the chosen
@@ -1004,11 +1012,7 @@ function productionAlternatives(made: Production, step: ProductionStep): Product
   const outcomes: ManaUnit[][] =
     made.linked === true || own.length === 1
       ? [...new Set(own.flat())].map((symbol) => own.map(() => [symbol]))
-      : own.reduce<ManaUnit[][]>(
-          (partial, unit) =>
-            partial.flatMap((prefix) => unit.map((symbol) => [...prefix, [symbol]])),
-          [[]],
-        );
+      : colorOutcomes(own);
   return outcomes.map((outcome) => ({
     units: [...outcome, ...added, [...new Set(outcome.flat())]],
     base,
