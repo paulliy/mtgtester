@@ -528,14 +528,13 @@ export interface EffectSource {
 export function effectSourceTraits(ctx: GameContext, source: EffectSource): ProtectionSource {
   return sourceTraitsOf(ctx, source.cardId, source.oracleId, {
     ...(source.lastKnownColors === undefined ? {} : { colors: source.lastKnownColors }),
-    ...(source.lastKnownTypes !== undefined
-      ? { types: source.lastKnownTypes }
-      : source.lastKnownFacts !== undefined
-        ? {
-            types: source.lastKnownFacts.candidate.types,
-            subtypes: source.lastKnownFacts.candidate.subtypes,
-          }
-        : {}),
+    ...(source.lastKnownFacts === undefined
+      ? {}
+      : {
+          types: source.lastKnownFacts.candidate.types,
+          subtypes: source.lastKnownFacts.candidate.subtypes,
+        }),
+    ...(source.lastKnownTypes === undefined ? {} : { types: source.lastKnownTypes }),
   });
 }
 
