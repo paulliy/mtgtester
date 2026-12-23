@@ -6,7 +6,12 @@ import { readFileSync } from 'node:fs';
 import type { OracleCard } from '@mtg/shared';
 import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
+import { canPay } from '../src/mana/cost';
+import { manaCost } from '../src/cards/templates';
+import { createGame } from '../src/state/game';
+import { manaSourcesFor } from '../src/state/queries';
 import { parseCardScenarioFile } from '../src/testing/card-scenario';
+import { copies, forest, gameConfig, oracle, spawn } from './fixtures';
 import { runScenario, scenarioFailures } from './scenario/runner';
 
 const fixture = JSON.parse(
@@ -301,6 +306,32 @@ describe('storage lands', () => {
 });
 
 describe('mill as a mana cost', () => {
+  it('counts the extra cards Bruvac mills against the library', () => {
+    const bruvacLike = oracle({
+      name: 'Scenario Bruvac',
+      typeLine: 'Creature — Human',
+      oracleText:
+        'If an opponent would mill one or more cards, they mill twice that many cards instead.',
+    });
+    const makes = (library: number, bruvac: boolean) => {
+      const ctx = createGame(
+        gameConfig([{ cards: copies(20, forest) }, { cards: copies(20, forest) }]),
+      );
+      for (const name of ['Millikin', 'Deranged Assistant']) spawn(ctx, 'P1', pinned(name));
+      if (bruvac) spawn(ctx, 'P2', bruvacLike);
+      ctx.state.players[0]!.library.splice(library);
+      const sources = manaSourcesFor(ctx, 'P1');
+      return [1, 2].filter((amount) => canPay(manaCost(`{${amount}}`), [], sources));
+    };
+    expect(makes(2, false)).toEqual([1, 2]);
+    expect(makes(1, false)).toEqual([1]);
+    // The first mills two of three, and one card is enough to pay for the second (CR 701.17b).
+    expect(makes(3, true)).toEqual([1, 2]);
+    expect(makes(2, true)).toEqual([1]);
+    expect(makes(1, true)).toEqual([1]);
+    expect(makes(0, true)).toEqual([]);
+  });
+
   it('Deranged Assistant mills one card for one mana', () => {
     expect(
       play('Deranged Assistant', {

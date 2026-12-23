@@ -1650,8 +1650,12 @@ function manaSources(
         if (amount > 0) limit = Math.min(limit, Math.floor(player.life / amount));
       }
       if (cost.kind === 'mill') {
-        resources.push({ key: 'library', amount: cost.count, available: player.library.length });
-        limit = Math.min(limit, Math.floor(player.library.length / cost.count));
+        // A replacement can mill more than the cost asks for (Bruvac), but the cost itself still
+        // needs only its own count (CR 701.17b), so the last activation may run the library out.
+        const amount = cost.count * lossFactor(ctx, playerId, 'mill');
+        const available = player.library.length + amount - cost.count;
+        resources.push({ key: 'library', amount, available });
+        limit = Math.min(limit, Math.floor(available / amount));
       }
       if (cost.kind === 'payEnergy') {
         resources.push({ key: 'energy', amount: cost.amount, available: player.energy });
