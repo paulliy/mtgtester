@@ -1024,6 +1024,7 @@ export function searchPayment(
               'payLife',
               'payLifeValue',
               'payEnergy',
+              'mill',
               'removeCounters',
               'sacrificeSelf',
               'exileSelf',

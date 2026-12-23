@@ -3927,6 +3927,27 @@ function parseEffectSentenceUntraced(
     if (card.types.includes('Instant') || card.types.includes('Sorcery')) return null;
     return [{ op: 'cantBeBlockedUntilEot', target: 'source' }];
   }
+  if (s === "target spell can't be countered")
+    return [{ op: 'spellCantBeCountered', target: alloc('spell') }];
+  if (s === "the next spell you cast this turn can't be countered")
+    return [{ op: 'nextSpellCantBeCountered' }];
+  // "Enchanted creature phases out" (Vanishing), "Equipped creature phases out" (Robe of Stars).
+  if (/^(?:enchanted|equipped) (?:creature|permanent) phases out$/.test(s)) {
+    if (!card.subtypes.includes('Aura') && !card.subtypes.includes('Equipment')) return null;
+    return [{ op: 'phaseOutTarget', target: 'attachedToSource' }];
+  }
+  // "~ can't be blocked this turn except by creatures with haste" (Gingerbrute).
+  {
+    const m = s.match(
+      /^(~|this creature|target creature) can't be blocked this turn except by (.+)$/,
+    );
+    const onlyBy = m === null ? null : parseSubject(m[2] as string, card);
+    if (m !== null && onlyBy !== null) {
+      if (m[1] !== 'target creature' && !card.types.includes('Creature')) return null;
+      const target = m[1] === 'target creature' ? alloc('creature') : 'source';
+      return [{ op: 'cantBeBlockedExceptByThisTurn', target, onlyBy }];
+    }
+  }
   if (s === "target creature can't be blocked this turn") {
     return [{ op: 'cantBeBlockedUntilEot', target: alloc('creature') }];
   }

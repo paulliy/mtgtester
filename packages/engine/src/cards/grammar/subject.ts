@@ -1467,6 +1467,26 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
  * reads, tried only after the subject parser failed.
  */
 function parseOtherSubject(phrase: string, card: OracleCard): Selector | null {
+  // "Nonblack creatures" (Ascendant Evincar): the color is what the rest of the subject lacks.
+  const without = phrase.match(/^(?:each )?non(white|blue|black|red|green) (.+)$/);
+  if (without !== null) {
+    const rest = parseSubjectUntraced(without[2] as string, card);
+    const color = COLOR_WORDS[without[1] as string];
+    return rest === null || color === undefined ? null : allOf(not(ofColor(color)), rest);
+  }
+  // "Each other creature you control that's a Fungus or Saproling" (Sporecrown Thallid).
+  const tribes = phrase.match(
+    /^((?:each )?(?:other )?creatures? you control) that(?:'s| are) (?:an? )?([a-z]+) or (?:an? )?([a-z]+)$/,
+  );
+  if (tribes !== null) {
+    const rest = parseSubject(tribes[1] as string, card);
+    const [a, b] = [tribes[2] as string, tribes[3] as string].map((word) =>
+      CREATURE_TYPE_BY_LOWER.get(word),
+    );
+    return rest === null || a === undefined || b === undefined
+      ? null
+      : allOf(rest, anyOf(ofSubtype(a), ofSubtype(b)));
+  }
   const m = phrase.match(/^(?:each )?other (.+)$/);
   if (m === null) return null;
   const rest = parseSubjectUntraced(m[1] as string, card);

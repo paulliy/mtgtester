@@ -1052,6 +1052,11 @@ export function canPayNonManaCosts(
       case 'exileCardsFromGraveyard':
         if (graveyardCostCards(ctx, perm, cost.selector).length < cost.count) return false;
         break;
+      case 'mill': {
+        const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
+        if (controller === undefined || controller.library.length < cost.count) return false;
+        break;
+      }
       case 'payLife': {
         // CR 119.4 / 119.4b: positive life payments need enough life; zero is always payable.
         const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
@@ -1531,6 +1536,10 @@ function manaSources(
             : evaluateValue(ctx, cost.amount, { controllerId: playerId });
         resources.push({ key: 'life', amount, available: Math.max(0, player.life) });
         if (amount > 0) limit = Math.min(limit, Math.floor(player.life / amount));
+      }
+      if (cost.kind === 'mill') {
+        resources.push({ key: 'library', amount: cost.count, available: player.library.length });
+        limit = Math.min(limit, Math.floor(player.library.length / cost.count));
       }
       if (cost.kind === 'payEnergy') {
         resources.push({ key: 'energy', amount: cost.amount, available: player.energy });
@@ -2235,8 +2244,8 @@ export function spellProtectedFromCounter(
   const source: SelectorSource = { cardId: '', controllerId: casterId };
   return gatherRuleStatics(ctx).some((entry) => {
     if (entry.static.kind !== 'cantBeCountered') return false;
-    // Only the CASTER's own such statics apply — every printed template here reads "you control".
-    if (entry.controllerId !== casterId) return false;
+    // "Creature spells YOU CONTROL can't be countered" is only its controller's.
+    if (entry.static.allPlayers !== true && entry.controllerId !== casterId) return false;
     return (
       entry.static.filter === undefined || selectMatches(candidate, entry.static.filter, source)
     );

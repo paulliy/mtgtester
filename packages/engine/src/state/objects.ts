@@ -4772,6 +4772,11 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     if (prepared !== undefined) delete prepared.prepared;
   }
   caster.spellsCastThisTurn += 1;
+  // "The next spell you cast this turn can't be countered" (Mistrise Village) is this one.
+  if (ctx.state.nextSpellUncounterable?.[caster.id] === ctx.state.turnNumber) {
+    delete ctx.state.nextSpellUncounterable[caster.id];
+    spell.cantBeCountered = true;
+  }
   // Addendum: "if you cast this spell during your main phase" is a fact of the cast itself.
   if (
     ctx.state.currentTurnPlayer === caster.id &&

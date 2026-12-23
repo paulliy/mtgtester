@@ -1798,7 +1798,7 @@ export function isTargetStillLegal(
  *   triggered ability is never a "spell" the printed template could mean.
  */
 function protectedFromCounter(ctx: GameContext, entry: EngineStackObject): boolean {
-  if (entry.ability?.cantBeCountered === true) return true;
+  if (entry.cantBeCountered === true || entry.ability?.cantBeCountered === true) return true;
   if (entry.kind !== 'spell') return false;
   return spellProtectedFromCounter(
     ctx,
@@ -10137,6 +10137,40 @@ function* executeAbilityEffects(
         if (effect.untap === true) untapPermanent(ctx, permanent);
         break;
       }
+      case 'cantBeBlockedExceptByThisTurn': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent === undefined) break;
+        (ctx.state.blockRestrictions ??= []).push({
+          id: `br-${ctx.state.nextObjectNum++}`,
+          controllerId: controller.id,
+          objectIds: [],
+          attackerIds: [permanent.id],
+          onlyBy: effect.onlyBy,
+          sourceCardId: source.cardId,
+          expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
+        });
+        emit(ctx, 'cantBeBlockedExceptBy', { source: source.name, target: permanent.name });
+        break;
+      }
+      case 'spellCantBeCountered': {
+        const entry = ctx.state.stack.find((candidate) => candidate.id === ref(effect.target));
+        if (entry === undefined) break;
+        entry.cantBeCountered = true;
+        emit(ctx, 'cantBeCountered', { source: source.name, target: entry.description });
+        break;
+      }
+      case 'nextSpellCantBeCountered':
+        (ctx.state.nextSpellUncounterable ??= {})[controller.id] = ctx.state.turnNumber;
+        emit(ctx, 'nextSpellCantBeCountered', { source: source.name }, controller.id);
+        break;
+      case 'phaseOutTarget': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent !== undefined)
+          phaseOutPermanents(ctx, [permanent.id], permanent.controllerId);
+        break;
+      }
       case 'cantBlockEach': {
         const objectIds = selectPermanents(ctx, effect.selector, {
           cardId: source.cardId,
@@ -13604,7 +13638,25 @@ function* counterUnlessPays(
   // A ward tax is neither casting nor activating (CR 106.6), so restricted mana cannot pay it —
   // which the default `ManaAllowance` expresses by refusing every restriction.
   const costDescription =
-    cost.kind === 'mana' ? `pay ${describeManaCost(cost.cost)}` : `pay ${cost.amount} life`;
+    cost.kind === 'mana'
+      ? `pay ${describeManaCost(cost.cost)}`
+      : cost.kind === 'life'
+        ? `pay ${cost.amount} life`
+        : cost.kind === 'sacrifice'
+          ? `sacrifice ${cost.noun}`
+          : 'discard a card';
+  const sacrifices =
+    cost.kind === 'sacrifice'
+      ? ctx.state.battlefield.filter(
+          (perm) =>
+            perm.controllerId === controller.id &&
+            matchesSelector(ctx, perm, cost.filter, {
+              cardId: source.cardId,
+              controllerId: controller.id,
+            }) &&
+            canBeSacrificed(ctx, perm),
+        )
+      : [];
   const canAfford =
     cost.kind === 'mana'
       ? canPay(
@@ -13612,22 +13664,42 @@ function* counterUnlessPays(
           controller.manaEntries,
           manaSourcesFor(ctx, controller.id),
           undefined,
-          controller.life,
+          lifeBudget(ctx, controller),
         )
-      : controller.life >= cost.amount;
+      : cost.kind === 'life'
+        ? controller.life >= cost.amount && !playerLifeLocked(ctx, controller.id)
+        : cost.kind === 'sacrifice'
+          ? sacrifices.length > 0
+          : controller.hand.length > 0;
   if (canAfford) {
     const outcome = yield {
       decisionType: 'general',
       player: controller.id,
       prompt: `${source.name}: ${costDescription} or ${entry.description} is countered.`,
       options: [
-        { type: 'payCost', description: costDescription.replace(/^pay/, 'Pay') },
+        {
+          type: 'payCost',
+          description: costDescription.replace(/^[a-z]/, (letter) => letter.toUpperCase()),
+        },
         { type: 'decline', description: `Let ${entry.description} be countered` },
       ],
     };
     if (outcome.index === 0) {
       if (cost.kind === 'mana') yield* payManaCost(ctx, controller, cost.cost);
-      else payLife(ctx, controller, cost.amount);
+      else if (cost.kind === 'life') payLife(ctx, controller, cost.amount);
+      else if (cost.kind === 'discard')
+        yield* discardCards(ctx, controller, 1, undefined, undefined, 'cost');
+      else {
+        const chosen = yield* chooseCard(ctx, {
+          player: controller.id,
+          prompt: `${source.name}: choose ${cost.noun} to sacrifice`,
+          cards: sacrifices,
+          type: 'sacrifice',
+          verb: 'Sacrifice',
+        });
+        if (chosen === null) throw new Error('engine bug: a ward sacrifice became unpayable');
+        yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
+      }
       emit(ctx, 'wardPaid', { source: source.name, spell: entry.description }, controller.id);
       return true;
     }
@@ -14519,6 +14591,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.spellsProhibitedPlayers;
+  delete ctx.state.nextSpellUncounterable;
   const expiring = ctx.state.effects.filter((effect) => effect.duration === undefined);
   if (expiring.length > 0) {
     debug(ctx, 'effect', `ending ${expiring.length} until-end-of-turn effect(s)`);
@@ -15296,6 +15369,12 @@ function* payAbilityCostsNow(
         }
         break;
       }
+      case 'mill':
+        for (const card of millBatch(ctx, player, cost.count)) {
+          yield* moveObject(ctx, card, { zone: 'graveyard' });
+          emit(ctx, 'mill', { player: player.id, cardId: card.cardId, name: card.name }, player.id);
+        }
+        break;
       case 'payLife':
         // CR 119.4: positive life payments need a life total ≥ the amount, and payment is not
         // damage — nothing replaces or prevents it.
