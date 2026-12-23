@@ -22,7 +22,13 @@ import { enforceInterpretedDefinition } from './overload';
 import { offsetEffectSlots } from './effect-reference-contracts';
 import { colorsOfManaCost, combinedManaCost, emptyCost, parseManaCost } from '../mana/cost';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
-import type { AbilityCost, ActivatedAbility, AlternativeCast, MdfcLandFace } from './ability';
+import type {
+  AbilityCost,
+  ActivatedAbility,
+  AlternativeCast,
+  MdfcLandFace,
+  WardCost,
+} from './ability';
 import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
 import { SELF_SUBJECT } from './ability';
@@ -122,6 +128,7 @@ import {
   manaValueAtLeast,
   manaValueAtMost,
   powerAtLeast,
+  powerAtMost,
   selectorIsEventOnlyInLayer,
 } from './selector';
 import type { Value } from './value';
@@ -1373,9 +1380,55 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
  * refused, one layer down in `manaSourcesFor`: nobody announces X for an ability the payment
  * solver activates on its own.
  */
+/**
+ * The storage lands: "{1}, Remove X storage counters from this land: Add X mana in any
+ * combination of {U} and/or {B}" (Dreadship Reef), and "{T}, Remove any number of storage counters
+ * from this land: Add {C} for each storage counter removed this way" (Mage-Ring Network).
+ */
+function parseManaPerRemovedCounter(
+  split: { costText: string; effectText: string },
+  card: OracleCard,
+): ManaAbilitySpec | null {
+  const cost = split.costText.match(/^(.*?)remove (x|any number of) (\w+) counters from (.+)$/);
+  if (cost === null) return null;
+  const counter = cost[3] as string;
+  const spend = split.effectText.match(MANA_SPEND_ONLY_RE);
+  const made = (spend === null ? split.effectText : (spend[1] as string)).trim();
+  let unit: ManaUnit;
+  if (cost[2] === 'x') {
+    const pair = made.match(
+      /^add x mana in any combination of \{([wubrg])\} and\/or \{([wubrg])\}$/,
+    );
+    if (pair !== null)
+      unit = [pair[1], pair[2]].map((symbol) => (symbol as string).toUpperCase() as Color);
+    else if (made === 'add x mana in any combination of colors') unit = ALL_COLORS;
+    else return null;
+  } else {
+    const each = made.match(/^add \{([wubrgc])\} for each (\w+) counter removed this way$/);
+    if (each === null || each[2] !== counter) return null;
+    unit = [(each[1] as string).toUpperCase() as Color | 'C'];
+  }
+  // One counter stands for X here: `amountFromCountersRemoved` sets the count of each alternative.
+  const costs = parseActivationCosts(
+    `${cost[1] as string}remove one ${counter} counter from ${cost[4] as string}`,
+    card,
+  );
+  if (costs === null || hasPermanentOnlyCost(costs)) return null;
+  const restriction = spend === null ? undefined : parseManaSpendClause(spend[2] as string, card);
+  if (restriction === null) return null;
+  return {
+    units: [unit],
+    costs,
+    amountFromCountersRemoved: true,
+    ...(restriction === undefined ? {} : { restriction }),
+  };
+}
+
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
   const split = splitActivation(lower);
   if (split === null) return null;
+  const perCounter = parseManaPerRemovedCounter(split, card);
+  if (perCounter !== null) return [perCounter];
   const costs = parseActivationCosts(split.costText, card);
   if (costs === null) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
@@ -2451,7 +2504,7 @@ const DYNAMIC_COST_REDUCTION_RE =
   /^during your turn, spells you cast cost \{(\d+)\} less to cast for each (.+)$/;
 
 /** "Creature spells you control can't be countered" (Rhythm of the Wild). */
-const CANT_BE_COUNTERED_RE = /^(.+ spells?) you control( with .+)? can't be countered$/;
+const CANT_BE_COUNTERED_RE = /^(.+ spells?) you control( with (?!power ).+)? can't be countered$/;
 
 /** "Your opponents can't cast spells during your turn" (Dragonlord Dromoka). */
 const CANT_CAST_SPELLS_RE = /^your opponents can't cast spells during your turn$/;
@@ -2803,6 +2856,19 @@ function parseBlockRestrictionLine(
   lower: string,
   card: OracleCard,
 ): { statics: StaticEffect[]; rules: RuleStatic[] } | null {
+  // "Creatures you control with power or toughness 1 or less can't be blocked" (Tetsuko): read as
+  // blocks are declared, after every power and toughness change, so a rule and not a layer 6 effect.
+  const small = lower.match(/^(.+) with power or toughness (\d+) or less can't be blocked$/);
+  if (small !== null) {
+    const base = parseSubject(small[1] as string, card);
+    const n = Number(small[2]);
+    if (base === null) return null;
+    const attackers = allOf(base, anyOf(powerAtMost(n), { kind: 'toughnessAtMost', n }));
+    return {
+      statics: [],
+      rules: [{ kind: 'blockRestriction', attackers, onlyBy: not(ofType('Creature')) }],
+    };
+  }
   const m = lower.match(
     /^(.+?) (?:(has|have) ([a-z ,]+) and )?can't be blocked (except )?by (.+)$/,
   );
@@ -3617,6 +3683,19 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       if (filter === null) return null;
       return [{ kind: 'cantBeCountered', ...(filter !== ANY_SPELL ? { filter } : {}) }];
     }
+    // "Creature spells can't be countered" (Gaea's Herald), "Sliver spells can't be countered"
+    // (Root Sliver): every player's. "Creature spells you control with power 5 or greater"
+    // (Spellbreaker Behemoth) adds the power the spell has as printed.
+    const all = lower.match(
+      /^(.+ spells?)( you control)?(?: with power (\d+) or greater)? can't be countered$/,
+    );
+    if (all !== null && (all[2] === undefined) === (all[3] === undefined)) {
+      const spells = parseSpellFilter(all[1] as string, card);
+      if (spells === null || spells === ANY_SPELL) return null;
+      if (all[2] === undefined)
+        return [{ kind: 'cantBeCountered', filter: spells, allPlayers: true }];
+      return [{ kind: 'cantBeCountered', filter: allOf(spells, powerAtLeast(Number(all[3]))) }];
+    }
   }
   // "You have hexproof" (Aegis of the Gods, Teyo, the Shieldmage), CR 702.11b.
   if (lower === 'you have hexproof') return [{ kind: 'controllerHexproof' }];
@@ -3780,6 +3859,24 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           kind: 'manaActivationRider',
           source: allOf(ofType('Land'), YOURS, ...(subtype === null ? [] : [ofSubtype(subtype)])),
           add: { kind: 'fixed', units: manaSymbols(m[2] as string).map((symbol) => [symbol]) },
+        },
+      ];
+    }
+  }
+  // "If you tap a permanent for mana, it produces twice as much of that mana instead" (Mana
+  // Reflection, Nyxbloom Ancient, Virtue of Strength's basic lands).
+  {
+    const m = lower.match(
+      /^if you tap an? (.+?) for mana, it produces (twice|three times) as much of that mana instead$/,
+    );
+    if (m !== null) {
+      const noun = m[1] === 'permanent' ? null : parseSubject(`${m[1] as string}s`, card);
+      if (m[1] !== 'permanent' && noun === null) return null;
+      return [
+        {
+          kind: 'manaActivationRider',
+          source: noun === null ? YOURS : allOf(noun, YOURS),
+          add: { kind: 'multiply', factor: m[2] === 'twice' ? 2 : 3 },
         },
       ];
     }
@@ -4392,6 +4489,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let chosenCreatureType = false;
   let ward: ParsedManaCost | undefined;
   let wardLife: number | undefined;
+  let wardOther: WardCost | undefined;
   let protectionFrom: ProtectionQuality[] | undefined;
   let spellCantBeCountered = false;
   const spellAdditionalCosts: AbilityCost[] = [];
@@ -5589,6 +5687,16 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // "Ward—Sacrifice a creature" (Vein Ripper), "Ward—Discard a card" (Scavenger Regent).
+    {
+      const m = lower.match(/^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+))|(discard a card))$/);
+      if (m !== null && ward === undefined && wardLife === undefined && wardOther === undefined) {
+        const filter = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
+        if (m[3] !== undefined) wardOther = { kind: 'discard' };
+        else if (filter !== null) wardOther = { kind: 'sacrifice', filter, noun: m[1] as string };
+        if (wardOther !== undefined) continue;
+      }
+    }
     // 1. A pure keyword list ("Flying, vigilance", "Flying, ward {3}").
     {
       const parsed = parseKeywordLine(lower.replace(/;/g, ','));
@@ -5863,7 +5971,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     {
       const m = lower.match(/^~ can't (attack or block|attack|block) unless (.+)$/);
       if (m !== null && !/defending player/.test(m[2] as string)) {
-        const unless = parseConditionClause(m[2] as string, card);
+        // Here "other" is other than this permanent, so "at least three other creatures" (Oketra)
+        // reads as "three or more other creatures".
+        const clause = (m[2] as string).replace(/\bat least (\w+) other /, '$1 or more other ');
+        const itsPower = clause.match(/^its power is (\d+) or greater$/);
+        const unless: Condition | null =
+          itsPower !== null
+            ? {
+                kind: 'compareValues',
+                left: { kind: 'powerOfSource' },
+                cmp: '>=',
+                right: constant(Number(itsPower[1])),
+              }
+            : parseConditionClause(clause, card);
         if (unless !== null) {
           ruleStatics.push({
             kind: 'cantAttackOrBlockUnless',
@@ -6950,7 +7070,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         ? { ward: { kind: 'mana' as const, cost: ward } }
         : wardLife !== undefined
           ? { ward: { kind: 'life' as const, amount: wardLife } }
-          : {}),
+          : wardOther !== undefined
+            ? { ward: wardOther }
+            : {}),
       ...(protectionFrom !== undefined ? { protectionFrom } : {}),
       manaAbilities,
       activatedAbilities: withPrintedDescriptions(activatedAbilities, printedFragments),

@@ -418,6 +418,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'tapOthers':
     case 'exileOtherCardsFromGraveyard':
     case 'exileCardsFromGraveyard':
+    case 'mill':
     case 'removeCountersFromAmong':
       amount = cost.count;
       break;

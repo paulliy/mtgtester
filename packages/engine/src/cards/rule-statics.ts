@@ -229,7 +229,12 @@ export type RuleStatic =
    * this one exists only while the source is on the battlefield and can stop applying if it
    * leaves before the spell resolves.
    */
-  | { kind: 'cantBeCountered'; filter?: Selector }
+  | {
+      kind: 'cantBeCountered';
+      filter?: Selector;
+      /** "Creature spells can't be countered" (Gaea's Herald): every player's spells. */
+      allPlayers?: true;
+    }
   /**
    * "Your opponents can't cast spells during your turn" (Dragonlord Dromoka). `who: 'you'` binds
    * only the source's controller ("You can't cast creature spells", Steel Golem), and
@@ -289,7 +294,13 @@ export type RuleStatic =
         | { kind: 'fixed'; units: ManaUnit[] }
         | { kind: 'oneOfProducedTypes' }
         /** Caged Sun: one more mana of the source's chosen color, when that color is produced. */
-        | { kind: 'chosenColorIfProduced' };
+        | { kind: 'chosenColorIfProduced' }
+        /**
+         * "If you tap a permanent for mana, it produces twice as much of that mana instead"
+         * (Mana Reflection): a replacement of the ability's own mana (CR 614.1a), so it never
+         * multiplies what a triggered mana ability adds on top.
+         */
+        | { kind: 'multiply'; factor: number };
     }
   /** "Play with the top card of your library revealed." */
   | { kind: 'revealTopLibrary' }

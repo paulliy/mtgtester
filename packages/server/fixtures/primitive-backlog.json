@@ -1560,14 +1560,6 @@
       "reason": "The second half needs the returned card's power after it has left the graveyard, and no value reads a targeted graveyard card's last-known power after it moves to hand."
     },
     {
-      "name": "Vexing Shusher",
-      "rank": 5635,
-      "decks": 27551,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no effect that makes a target spell uncounterable when an activated ability resolves."
-    },
-    {
       "name": "Waltz of Rage",
       "rank": 6547,
       "decks": 22992,
@@ -1646,14 +1638,6 @@
       "xmageBucket": "xmage-known-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "No effect makes its controller control an opponent during their next turn, and the activation cost reduction by the equipped creature's power cannot be expressed."
-    },
-    {
-      "name": "Technodrome",
-      "rank": 9813,
-      "decks": 12602,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no restriction that stops this creature from attacking or blocking unless its own power is 6 or greater."
     },
     {
       "name": "Island Sanctuary",
@@ -1995,6 +1979,10 @@
       "by": "modeled"
     },
     {
+      "name": "Technodrome",
+      "by": "modeled"
+    },
+    {
       "name": "Tempest Caller",
       "by": "modeled"
     },
@@ -2024,6 +2012,10 @@
     },
     {
       "name": "Umbra Mystic",
+      "by": "modeled"
+    },
+    {
+      "name": "Vexing Shusher",
       "by": "modeled"
     }
   ],

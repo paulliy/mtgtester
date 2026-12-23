@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Mistrise Village",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Denial",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Counter target spell."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mistrise-village-enters-tapped",
+      "title": "Mistrise Village: enters tapped without a Mountain or a Forest",
+      "clauses": [1],
+      "instructions": ["Play Mistrise Village with only an Island."],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island"],
+          "hand": ["Mistrise Village"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Mistrise Village/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Mistrise Village",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistrise-village-protects-the-next-spell",
+      "title": "Mistrise Village: the next spell can't be countered",
+      "clauses": [1, 3],
+      "instructions": [
+        "Play Mistrise Village with a Forest and activate it.",
+        "Cast Scenario Bear. P2 answers with Scenario Denial, a counterspell."
+      ],
+      "expectedOutcome": "Scenario Bear resolves anyway.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Forest"],
+          "hand": ["Mistrise Village", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Island"],
+          "hand": ["Scenario Denial"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Mistrise Village/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Mistrise Village: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Denial/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Denial"]
+          }
+        }
+      ]
+    }
+  ]
+}

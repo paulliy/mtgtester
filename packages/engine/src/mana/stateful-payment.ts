@@ -19,12 +19,7 @@ import { battlefieldCharacteristics } from '../effects/continuous';
 import type { AbilityCost, ManaAbilitySpec, ManaEntry } from '../cards/ability';
 import { activationInvariantProduction } from '../cards/mana-production';
 import { totalPips } from './cost';
-import {
-  resolveConditionalUnits,
-  resolveDynamicAmount,
-  resolveDynamicUnits,
-  lifeBudget,
-} from '../state/queries';
+import { resolveProduction, lifeBudget } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
   countFixedWhileNothingLeaves,
@@ -93,10 +88,10 @@ function ceilingUnits(
   cannotStart: (condition: Condition) => boolean,
 ): ManaUnit[] | null {
   if (source.stateDependentProduction !== true) return source.units;
-  // A payment puts nothing onto the battlefield, so the additions can only shrink from here.
-  if (source.riderOnFixed === true) return source.units;
   const spec = source.productionSpec;
   if (spec === undefined) return null;
+  // A rider's own bonus or multiple is fixed, but it applies to whichever alternative holds.
+  if (spec.riders !== undefined && spec.conditionalUnits !== undefined) return null;
   if (spec.conditionalUnits !== undefined && !fixedCondition(spec.conditionalUnits.condition)) {
     // "Add one mana of any color; two of any one color if you control a power 4+ creature"
     // (Ilysian Caryatid) where the gate can change during the payment (a Treasure sacrificed for
@@ -123,7 +118,8 @@ function ceilingUnits(
   if (
     spec.amount === undefined &&
     spec.conditionalUnits === undefined &&
-    spec.dynamic === undefined
+    spec.dynamic === undefined &&
+    spec.riders === undefined
   )
     return null;
   return source.units;
@@ -1043,9 +1039,7 @@ export function searchPayment(
         deduplicated.add(classKey);
       }
       if (
-        (candidate.stateDependentProduction &&
-          candidate.productionSpec === undefined &&
-          candidate.riderOnFixed !== true) ||
+        (candidate.stateDependentProduction && candidate.productionSpec === undefined) ||
         candidate.costs.some(
           (c) =>
             ![
@@ -1054,6 +1048,7 @@ export function searchPayment(
               'payLife',
               'payLifeValue',
               'payEnergy',
+              'mill',
               'removeCounters',
               'sacrificeSelf',
               'exileSelf',
@@ -1344,11 +1339,7 @@ export function searchPayment(
           return true;
         const perm = permanentOf.get(source.cardId);
         if (perm === undefined) return true;
-        const production = resolveDynamicAmount(
-          ctx,
-          resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, source.productionSpec, perm), perm),
-          perm,
-        );
+        const production = resolveProduction(ctx, source.productionSpec, perm);
         if (
           JSON.stringify(production.units) !== JSON.stringify(source.units) ||
           (production.linked === true) !== (source.linked === true)

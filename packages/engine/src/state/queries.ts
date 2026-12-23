@@ -40,7 +40,15 @@ import {
 } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import { UnmodeledCardError } from '../errors';
-import type { LifeBudget, ManaAllowance, ManaSource, ManaUnit, ParsedManaCost } from '../mana/cost';
+import type {
+  LifeBudget,
+  ManaAllowance,
+  ManaSource,
+  ManaUnit,
+  ParsedManaCost,
+  ProductionSpec,
+  ProductionStep,
+} from '../mana/cost';
 import { manaCostComponent, manaCostTextOf, subtractGeneric, totalPips } from '../mana/cost';
 import { orderByKeepValue } from '../mana/tap-preference';
 import type {
@@ -919,6 +927,153 @@ function expandSacrificedManaValue<T extends ManaAbilitySpec>(
     });
 }
 
+/** Mana an ability makes: `base` counts the ability's own units, before any added by a rider. */
+interface Production {
+  units: ManaUnit[];
+  linked?: true;
+  base: number;
+}
+
+/**
+ * Every different set of mana that independent choices can come to. Which unit made which color
+ * does not matter, so partial sets are merged as they grow: ten units of any color are 1,001 sets,
+ * not the ten million ways to assign them.
+ */
+function colorOutcomes(units: readonly ManaUnit[]): ManaUnit[][] {
+  let outcomes = new Map<string, ManaUnit>([['', []]]);
+  for (const unit of units) {
+    const next = new Map<string, ManaUnit>();
+    for (const chosen of outcomes.values())
+      for (const symbol of unit) {
+        const sorted = [...chosen, symbol].sort();
+        next.set(sorted.join(''), sorted);
+      }
+    outcomes = next;
+  }
+  return [...outcomes.values()].map((chosen) => chosen.map((symbol) => [symbol]));
+}
+
+/**
+ * `made` after one rider. A result that follows the ability's own choice of mana becomes one
+ * alternative per outcome (one {T}, so only one is ever used), in an order that depends only on
+ * the units, so a payment can find the same alternative again when it replays the activation.
+ */
+function productionAlternatives(made: Production, step: ProductionStep): Production[] {
+  const { units, base } = made;
+  // An ability that made no mana gives a rider nothing to multiply or answer (CR 106.12a).
+  if (units.length === 0) return [made];
+  if (step.kind === 'multiply') {
+    // A unit that offers a choice keeps one choice for all its copies: "one mana of any color"
+    // becomes two mana of the same color.
+    const repeat = (chosen: readonly ManaUnit[], linked: boolean): Production => {
+      const next = chosen.flatMap((unit) => Array.from({ length: step.factor }, () => unit));
+      return { units: next, base: next.length, ...(linked ? { linked: true as const } : {}) };
+    };
+    if (units.every((unit) => unit.length === 1)) return [repeat(units, false)];
+    if (made.linked === true || units.length === 1) return [repeat(units, true)];
+    return colorOutcomes(units).map((outcome) => repeat(outcome, false));
+  }
+  if (step.kind === 'chosenColor') {
+    // The bonus depends on the color actually produced, so a source that can make the chosen
+    // color splits into two alternatives: make that color and get one more, or make only other
+    // colors and get nothing.
+    const { color } = step;
+    const first = units.findIndex((unit) => unit.includes(color));
+    if (first < 0) return [made];
+    const withColor = units.map((unit, index) =>
+      made.linked === true || index === first ? [color] : unit,
+    );
+    const without = units.map((unit) => unit.filter((symbol) => symbol !== color));
+    return [
+      { ...made, units: [...withColor, [color]] },
+      ...(without.every((unit) => unit.length > 0) ? [{ ...made, units: without }] : []),
+    ];
+  }
+  const own = units.slice(0, base);
+  const added = units.slice(base);
+  if (step.kind === 'fixed') {
+    // An independent bonus: its own units, chosen apart from the land's. A land whose own mana is
+    // linked ("two mana of any one color") keeps that link to its own units only, so each color
+    // it can make becomes a fixed alternative and the bonus stays free.
+    if (made.linked === true && units.some((unit) => unit.length > 1))
+      return [...new Set(own.flat())]
+        .filter((symbol) => own.every((unit) => unit.includes(symbol)))
+        .map((symbol) => ({
+          units: [...own.map((): ManaUnit => [symbol]), ...added, ...step.units],
+          base,
+        }));
+    return [{ ...made, units: [...units, ...step.units] }];
+  }
+  // "One mana of any type that land produced". Its own mana may be fixed: the bonus is any one of
+  // the types it made. When it is a choice, the bonus follows the choice, so each outcome is an
+  // alternative with its mana fixed, and any other bonus keeps its own independent choice.
+  if (own.every((unit) => unit.length === 1))
+    return [{ ...made, units: [...units, [...new Set(own.flat())]] }];
+  const outcomes: ManaUnit[][] =
+    made.linked === true || own.length === 1
+      ? [...new Set(own.flat())].map((symbol) => own.map(() => [symbol]))
+      : colorOutcomes(own);
+  return outcomes.map((outcome) => ({
+    units: [...outcome, ...added, [...new Set(outcome.flat())]],
+    base,
+  }));
+}
+
+/**
+ * What a source with a `productionSpec` makes as its activation resolves: the ability's own amount
+ * and symbols read from the board as it is now, then each rider whose permanent is still there.
+ * A rider alternative that no longer exists (the amount changed under a free choice of colors)
+ * makes nothing, so a payment never relies on it.
+ */
+export function resolveProduction(
+  ctx: GameContext,
+  spec: ProductionSpec,
+  perm: ManaAbilityContext,
+): Pick<ManaAbilitySpec, 'units' | 'linked'> {
+  const { riders, ...ability } = spec;
+  const own = resolveDynamicAmount(
+    ctx,
+    resolveDynamicUnits(ctx, resolveConditionalUnits(ctx, ability, perm), perm),
+    perm,
+  );
+  if (riders === undefined) return own;
+  let made: Production = {
+    units: own.units,
+    base: own.units.length,
+    ...(own.linked === true ? { linked: true as const } : {}),
+  };
+  for (const { sourceCardId, step, alternative, of } of riders) {
+    if (!ctx.state.battlefield.some((candidate) => candidate.cardId === sourceCardId)) continue;
+    if (made.units.length === 0) break;
+    const alternatives = productionAlternatives(made, step);
+    const next = alternatives.length === of ? alternatives[alternative] : undefined;
+    if (next === undefined) return { units: [] };
+    made = next;
+  }
+  return { units: made.units, ...(made.linked === true ? { linked: true as const } : {}) };
+}
+
+/**
+ * "Remove X storage counters from this land: Add X mana …" as one alternative per X the land can
+ * pay, one counter up to all of them. X = 0 makes no mana, so it is never worth offering.
+ */
+function expandRemovedCounters<T extends ManaAbilitySpec>(perm: EnginePermanent, ability: T): T[] {
+  if (ability.amountFromCountersRemoved !== true) return [ability];
+  const costs = ability.costs ?? TAP_COST;
+  const removal = costs.find((cost) => cost.kind === 'removeCounters');
+  const unit = ability.units[0];
+  if (removal === undefined || removal.kind !== 'removeCounters' || unit === undefined) return [];
+  return Array.from(
+    { length: counterCount(perm.counters, removal.counter) },
+    (_, index) =>
+      ({
+        ...ability,
+        units: Array.from({ length: index + 1 }, () => unit),
+        costs: costs.map((cost) => (cost === removal ? { ...removal, count: index + 1 } : cost)),
+      }) as T,
+  );
+}
+
 /**
  * May a "tap an untapped … you control" cost tap the ability's own source? Only when the cost says
  * so (`allowSelf`) and the same ability does not also tap the source with {T}: a permanent tapped
@@ -1069,6 +1224,11 @@ export function canPayNonManaCosts(
       case 'exileCardsFromGraveyard':
         if (graveyardCostCards(ctx, perm, cost.selector).length < cost.count) return false;
         break;
+      case 'mill': {
+        const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
+        if (controller === undefined || controller.library.length < cost.count) return false;
+        break;
+      }
       case 'payLife': {
         // CR 119.4 / 119.4b: positive life payments need enough life; zero is always payable.
         const controller = ctx.state.players.find((p) => p.id === perm.controllerId);
@@ -1189,23 +1349,6 @@ function interchangeableSignature(ability: ManaAbilitySpec): string {
 }
 
 /**
- * The marks of an ability whose mana another permanent adds to (Overgrowth, Mirari's Wake). The
- * total can change when that permanent leaves, but on any one board it is known, unless the
- * ability's own amount is computed too (`riderOnFixed`).
- */
-function ridden(ability: { stateDependentProduction?: true; riderOnFixed?: true }): {
-  stateDependentProduction: true;
-  riderOnFixed?: true;
-} {
-  return {
-    stateDependentProduction: true,
-    ...(ability.stateDependentProduction !== true || ability.riderOnFixed === true
-      ? { riderOnFixed: true as const }
-      : {}),
-  };
-}
-
-/**
  * Untapped mana sources `playerId` could activate right now. A creature's {T} mana
  * ability is unavailable while summoning-sick without haste (CR 302.6).
  *
@@ -1313,10 +1456,11 @@ function manaSources(
           perm,
         ),
         ...(!activationInvariantProduction(a)
-          ? { stateDependentProduction: true as const, productionSpec: a }
+          ? { stateDependentProduction: true as const, productionSpec: a as ProductionSpec }
           : {}),
       }))
       .flatMap((a) => expandSacrificedManaValue(ctx, perm, a))
+      .flatMap((a) => expandRemovedCounters(perm, a))
       // A dynamic source can resolve to nothing at all — Fellwar Stone with no opposing
       // lands taps for no mana, so it must not be offered as a payment source.
       .filter(
@@ -1328,9 +1472,18 @@ function manaSources(
 
     // Riders that read what the land produced go first, then independent fixed bonuses, so the
     // order of the permanents on the battlefield never changes what a payment may make.
+    // A replacement ("it produces twice as much of that mana instead") changes the ability's own
+    // mana, so it goes before all of them.
     const riderOrder = [
       ...statics.filter(
-        (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind !== 'fixed',
+        (entry) =>
+          entry.static.kind === 'manaActivationRider' && entry.static.add.kind === 'multiply',
+      ),
+      ...statics.filter(
+        (entry) =>
+          entry.static.kind === 'manaActivationRider' &&
+          entry.static.add.kind !== 'fixed' &&
+          entry.static.add.kind !== 'multiply',
       ),
       ...statics.filter(
         (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind === 'fixed',
@@ -1366,115 +1519,43 @@ function manaSources(
         rider.anyManaAbility === true ||
         (ability.costs ?? TAP_COST).some((cost) => cost.kind === 'tap');
 
+      let step: ProductionStep;
       if (rider.add.kind === 'chosenColorIfProduced') {
         const chosen = riderSource?.chosenOption;
         const color = (['W', 'U', 'B', 'R', 'G'] as const).find((symbol) => symbol === chosen);
         if (color === undefined) continue;
-        // The bonus depends on the color actually produced, so a source that can make the chosen
-        // color splits into two alternatives (one {T}, so only one is ever used): make that color
-        // and get one more, or make only other colors and get nothing.
-        abilities = abilities.flatMap((ability) => {
-          if (!riderApplies(ability)) return [ability];
-          const first = ability.units.findIndex((unit) => unit.includes(color));
-          if (first < 0) return [ability];
-          const { productionSpec: _productionSpec, ...fixedProduction } = ability;
-          const withColor = ability.units.map((unit, index) =>
-            ability.linked === true || index === first ? [color] : unit,
-          );
-          const without = ability.units.map((unit) => unit.filter((symbol) => symbol !== color));
-          const base = baseOf(ability);
-          const withBonus = {
-            ...fixedProduction,
-            ...ridden(ability),
-            units: [...withColor, [color]],
-          };
-          baseUnits.set(withBonus, base);
-          return [
-            withBonus,
-            ...(without.every((unit) => unit.length > 0)
-              ? [
-                  ((next) => {
-                    baseUnits.set(next, base);
-                    return next;
-                  })({
-                    ...fixedProduction,
-                    ...ridden(ability),
-                    units: without,
-                  }),
-                ]
-              : []),
-          ];
-        });
-        continue;
-      }
-      const add = rider.add;
+        step = { kind: 'chosenColor', color };
+      } else step = rider.add;
       abilities = abilities.flatMap((ability) => {
         if (!riderApplies(ability)) return [ability];
-        const { productionSpec: _productionSpec, ...fixedProduction } = ability;
-        const base = baseOf(ability);
-        const keep = <T extends { units: ManaUnit[] }>(next: T): T => {
-          baseUnits.set(next, base);
-          return next;
+        const { linked, productionSpec, ...rest } = ability;
+        const before: Production = {
+          units: ability.units,
+          base: baseOf(ability),
+          ...(linked === true ? { linked: true as const } : {}),
         };
-        if (add.kind === 'fixed') {
-          // An independent bonus: its own units, chosen apart from the land's. A land whose own
-          // mana is linked ("two mana of any one color") keeps that link to its own units only,
-          // so each color it can make becomes a fixed alternative (one {T}, so only one is ever
-          // used) and the bonus stays free.
-          if (ability.linked === true && ability.units.some((unit) => unit.length > 1)) {
-            const { linked: _linked, ...unlinked } = fixedProduction;
-            const own = ability.units.slice(0, base);
-            const added = ability.units.slice(base);
-            const symbols = [...new Set(own.flat())].filter((symbol) =>
-              own.every((unit) => unit.includes(symbol)),
-            );
-            return symbols.map((symbol) =>
-              keep({
-                ...unlinked,
-                ...ridden(ability),
-                units: [...own.map(() => [symbol]), ...added, ...add.units],
-              }),
-            );
-          }
-          return [
-            keep({
-              ...fixedProduction,
-              ...ridden(ability),
-              units: [...ability.units, ...add.units],
-            }),
-          ];
-        }
-        const own = ability.units.slice(0, base);
-        const added = ability.units.slice(base);
-        if (own.length === 0) return [keep({ ...fixedProduction, ...ridden(ability) })];
-        // The land's own mana is fixed: the bonus is any one of the types it made.
-        if (own.every((unit) => unit.length === 1))
-          return [
-            keep({
-              ...fixedProduction,
-              ...ridden(ability),
-              units: [...ability.units, [...new Set(own.flat())]],
-            }),
-          ];
-        // The land's own mana is a choice: the bonus follows the choice, so each outcome is an
-        // alternative (one {T}, so only one is ever used) with its mana fixed, and any other
-        // bonus keeps its own independent choice.
-        const outcomes: ManaUnit[][] =
-          ability.linked === true || own.length === 1
-            ? [...new Set(own.flat())].map((symbol) => own.map(() => [symbol]))
-            : own.reduce<ManaUnit[][]>(
-                (partial, unit) =>
-                  partial.flatMap((prefix) => unit.map((symbol) => [...prefix, [symbol]])),
-                [[]],
-              );
-        const { linked: _linked, ...unlinked } = fixedProduction;
-        return outcomes.map((outcome) =>
-          keep({
-            ...unlinked,
-            ...ridden(ability),
-            units: [...outcome, ...added, [...new Set(outcome.flat())]],
-          }),
-        );
+        const alternatives = productionAlternatives(before, step);
+        if (alternatives[0] === before) return [ability];
+        // The payment search replays an activation, so it needs the ability itself and what each
+        // rider did to it, not only the units they come to now.
+        const spec: ProductionSpec = productionSpec ?? ability;
+        return alternatives.map((made, alternative) => {
+          const next = {
+            ...rest,
+            units: made.units,
+            ...(made.linked === true ? { linked: true as const } : {}),
+            stateDependentProduction: true as const,
+            productionSpec: {
+              ...spec,
+              riders: [
+                ...(spec.riders ?? []),
+                { sourceCardId: entry.sourceCardId, step, alternative, of: alternatives.length },
+              ],
+            },
+          };
+          baseUnits.set(next, made.base);
+          return next;
+        });
       });
     }
     if (abilities.length === 0) continue;
@@ -1482,11 +1563,7 @@ function manaSources(
     // Group interchangeable abilities, preserving first-seen order for determinism.
     const groups = new Map<
       string,
-      (ManaAbilitySpec & {
-        stateDependentProduction?: true;
-        riderOnFixed?: true;
-        productionSpec?: ManaAbilitySpec;
-      })[]
+      (ManaAbilitySpec & { stateDependentProduction?: true; productionSpec?: ProductionSpec })[]
     >();
     for (const ability of abilities) {
       const key =
@@ -1505,7 +1582,6 @@ function manaSources(
         ...(group.some((a) => a.stateDependentProduction)
           ? { stateDependentProduction: true as const }
           : {}),
-        ...(group.every((a) => a.riderOnFixed === true) ? { riderOnFixed: true as const } : {}),
         ...(first.productionSpec === undefined ? {} : { productionSpec: first.productionSpec }),
         // Lifted out of `costs` so the payment solver can see it without knowing what an
         // `AbilityCost` is — a filter land's `{W/B}`, Cabal Coffers' `{2}`.
@@ -1521,6 +1597,9 @@ function manaSources(
         ...(first.uncounterableSpell === true ? { uncounterableSpell: true as const } : {}),
         ...(first.persistent === true ? { persistent: true } : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
+        ...(first.amountFromCountersRemoved === true
+          ? { countersRemovedForMana: true as const }
+          : {}),
         ...(first.onActivate !== undefined ? { onActivate: first.onActivate } : {}),
       };
       // Collapse only when every member makes exactly one mana; otherwise the members differ in
@@ -1570,6 +1649,14 @@ function manaSources(
         resources.push({ key: 'life', amount, available: Math.max(0, player.life) });
         if (amount > 0) limit = Math.min(limit, Math.floor(player.life / amount));
       }
+      if (cost.kind === 'mill') {
+        // A replacement can mill more than the cost asks for (Bruvac), but the cost itself still
+        // needs only its own count (CR 701.17b), so the last activation may run the library out.
+        const amount = cost.count * lossFactor(ctx, playerId, 'mill');
+        const available = player.library.length + amount - cost.count;
+        resources.push({ key: 'library', amount, available });
+        limit = Math.min(limit, Math.floor(available / amount));
+      }
       if (cost.kind === 'payEnergy') {
         resources.push({ key: 'energy', amount: cost.amount, available: player.energy });
         if (cost.amount > 0) limit = Math.min(limit, Math.floor(player.energy / cost.amount));
@@ -1615,6 +1702,17 @@ function manaSources(
       ...(sacrifices.length > 0 ? { sacrifices } : {}),
       ...(taps.length > 0 ? { taps } : {}),
     };
+    // One activation removing X counters does all that several removing fewer would, so a payment
+    // is offered one. Without {T} in its cost it is separate from the permanent's {T} abilities:
+    // Dreadship Reef's own {C} may pay the {1}.
+    if (source.countersRemovedForMana === true)
+      return [
+        {
+          ...source,
+          ...shared,
+          ...(source.costs.some((cost) => cost.kind === 'tap') ? {} : { activation: 0 }),
+        },
+      ];
     if (!Number.isFinite(limit) || limit <= 1) return [{ ...source, ...shared }];
     return Array.from({ length: limit }, (_, activation) => ({ ...source, ...shared, activation }));
   });
@@ -2248,6 +2346,18 @@ export function activatingAbilitiesBlockedFor(
   });
 }
 
+/**
+ * The power a creature spell has on the stack: printed, or what its characteristic-defining
+ * ability says, which works in every zone (CR 604.3). "You" there is the spell's controller.
+ */
+function spellPower(ctx: GameContext, def: CardDefinition, casterId: PlayerId): number {
+  if (def.power !== null) return def.power;
+  for (const { affects, condition, op } of def.staticEffects)
+    if (affects.kind === 'self' && condition === undefined && op.layer === 7 && op.sublayer === 'a')
+      return evaluateValueIn(ctx, op.power, { controllerId: casterId });
+  return 0;
+}
+
 export function spellProtectedFromCounter(
   ctx: GameContext,
   casterId: PlayerId,
@@ -2264,7 +2374,7 @@ export function spellProtectedFromCounter(
     supertypes: def.supertypes,
     subtypes: def.subtypes,
     colors: def.colors,
-    power: def.power ?? 0,
+    power: spellPower(ctx, def, casterId),
     keywords: def.keywords,
     manaValue: spellManaValue(def, x),
     isToken: false,
@@ -2273,8 +2383,8 @@ export function spellProtectedFromCounter(
   const source: SelectorSource = { cardId: '', controllerId: casterId };
   return gatherRuleStatics(ctx).some((entry) => {
     if (entry.static.kind !== 'cantBeCountered') return false;
-    // Only the CASTER's own such statics apply — every printed template here reads "you control".
-    if (entry.controllerId !== casterId) return false;
+    // "Creature spells YOU CONTROL can't be countered" is only its controller's.
+    if (entry.static.allPlayers !== true && entry.controllerId !== casterId) return false;
     return (
       entry.static.filter === undefined || selectMatches(candidate, entry.static.filter, source)
     );

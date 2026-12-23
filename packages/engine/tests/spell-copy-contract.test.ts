@@ -72,6 +72,16 @@ describe('independent spell copy object contract', () => {
     expect(ctx.state.eventLog).toEqual(events);
   });
 
+  it("leaves an effect's protection from counterspells on the original only (CR 707.2)", () => {
+    const { ctx, original } = setup();
+    original.cantBeCountered = true;
+    expect(queueSpellCopy(ctx, original, 'P2').cantBeCountered).toBeUndefined();
+    expect(original.cantBeCountered).toBe(true);
+    // Printed on the spell, it is part of what is copied.
+    original.ability = { ...original.ability!, cantBeCountered: true };
+    expect(queueSpellCopy(ctx, original, 'P2').ability?.cantBeCountered).toBe(true);
+  });
+
   it.each([
     'activatedAbility',
     'triggeredAbility',
