@@ -1413,16 +1413,18 @@ function* applyDrawReplacement(
     return 0;
   }
   debug(ctx, 'effect', `${permanent.name} replaces ${player.id}'s draw`);
-  let drawn = 0;
+  // Read off the player's own tally: a draw can be sent back to them by another replacement (two
+  // opponents who each have Notion Thief).
+  const before = player.cardsDrawnThisTurn;
   // Players who draw together do so in turn order from the active player (CR 121.2b).
   for (const drawer of playersInApnapOrder(ctx)) {
     if (drawer.hasLost) continue;
     if (drawer.id === player.id && rule.drawerDraws > 0)
-      drawn += yield* drawCards(ctx, drawer, rule.drawerDraws, next);
+      yield* drawCards(ctx, drawer, rule.drawerDraws, next);
     else if (drawer.id === replacement.controllerId && rule.controllerDraws > 0)
       yield* drawCards(ctx, drawer, rule.controllerDraws, next);
   }
-  return drawn;
+  return player.cardsDrawnThisTurn - before;
 }
 
 /**

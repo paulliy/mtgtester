@@ -232,6 +232,29 @@ describe('draw replacements', () => {
     ).toEqual([]);
   });
 
+  it('two Notion Thieves: a draw sent back to its player still counts as drawn', () => {
+    // Cut a Deal: P2 and P3 each lose their draw to the other's thief and get it straight back, so
+    // P1 draws for both. Those two draws and P4's all pass from P2's thief to P3's.
+    const thief = { battlefield: ['Notion Thief'], libraryTop: deck };
+    expect(
+      play('Notion Thief', {
+        seats: {
+          P1: { battlefield: n('Plains', 3), hand: ['Cut a Deal'] },
+          P2: thief,
+          P3: thief,
+        },
+        script: [
+          p1('/^Cast Cut a Deal/'),
+          ...['P4', 'P1', 'P1'].map((player) => step(player)('/Notion Thief/')),
+        ],
+        expect: [
+          zone('hand', { has: deck.slice(0, 1), lacks: deck.slice(1) }, 'P2'),
+          zone('hand', { has: deck.slice(0, 4), lacks: deck.slice(4) }, 'P3'),
+        ],
+      }),
+    ).toEqual([]);
+  });
+
   it('Laboratory Maniac does nothing for an opponent with an empty library', () => {
     expect(
       play('Laboratory Maniac', {
