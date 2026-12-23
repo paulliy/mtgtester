@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Aerial Surveyor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aerial-surveyor-behind-on-lands",
+      "title": "Aerial Surveyor: the defending player controls more lands",
+      "clauses": [2, 3],
+      "instructions": [
+        "Crew Aerial Surveyor with Scenario Bear and attack P2, who controls a land."
+      ],
+      "expectedOutcome": "P1 finds a basic Plains and puts it onto the battlefield tapped.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Aerial Surveyor", "Scenario Bear"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crew 2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

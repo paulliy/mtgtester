@@ -5565,7 +5565,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "uniqueOracleIds": 19,
+      "uniqueOracleIds": 18,
       "reviewedOracleIds": 32,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "58d7b8b3-ac47-4805-8259-4ba8e70d7dc3",
+      "name": "Primal Might",
+      "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
+      "restoredIn": "coverage-batch60",
+      "note": "Registration deleted: the interpreter reads the sentence after 'Then', with the same pump and up-to-one fight the override authored."
+    },
     {
       "oracleId": "6f4ac4a4-53ec-4bc9-8f5c-d4b801d867b2",
       "name": "Grave Pact",

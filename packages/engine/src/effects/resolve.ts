@@ -127,6 +127,7 @@ import {
   ofSupertype,
   ofType,
   selectMatches,
+  type SelectorSource,
   YOURS,
 } from '../cards/selector';
 import type { GameGen } from '../decisions';
@@ -180,6 +181,7 @@ import {
   chooseTokenReplacementOrder,
   planTokenCreation,
   attachPermanent,
+  forgetLibraryTop,
   replaceDestruction,
   removeFromCombat,
   createToken,
@@ -696,19 +698,22 @@ export function* dealDamageToCreature(
      * creature with the total after every assignment. Omitted ⇒ this hit queues its own trigger.
      */
     dealtTotals?: Map<EnginePermanent, number>;
+    /** Redirected damage (Pariah): every modifier already applied, this creature's included. */
+    preparedAmount?: true;
   },
 ): GameGen<void> {
   if (amount <= 0) return;
   // Replacement and prevention effects (CR 616.1): the combat shield, protection (CR 702.16 — the
   // D in DEBT, so no damage is marked and no lifelink is gained), Guard Gomazoa, and the damage
   // doublers and halvers, ordered by the damaged permanent's controller when the order matters.
-  amount = (yield* applyDamageModifiers(ctx, {
-    source,
-    recipient: { kind: 'permanent', permanent: target },
-    amount,
-    combat: opts.combat,
-    ...(opts.sourceTraits !== undefined ? { sourceTraits: opts.sourceTraits } : {}),
-  })).amount;
+  if (opts.preparedAmount !== true)
+    amount = (yield* applyDamageModifiers(ctx, {
+      source,
+      recipient: { kind: 'permanent', permanent: target },
+      amount,
+      combat: opts.combat,
+      ...(opts.sourceTraits !== undefined ? { sourceTraits: opts.sourceTraits } : {}),
+    })).amount;
   if (amount <= 0) return;
   // Excess damage this turn (Rith, Liberated Primeval) — the amount by which this single hit
   // exceeded what was needed to reduce the target to 0 toughness, accounting for damage already
@@ -724,6 +729,8 @@ export function* dealDamageToCreature(
     if (!opts.combat) noteExcessDamageDealt(ctx, amount - neededToKill);
   }
   target.dealtDamageTurn = ctx.state.turnNumber;
+  if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
+    (target.damagedByThisTurn ??= []).push(source.id);
   if (opts.sourceHasInfect === true) yield* addCounters(ctx, source, target, '-1/-1', amount);
   else target.damageMarked += amount;
   if (opts.sourceHasDeathtouch) target.damagedByDeathtouch = true;
@@ -732,7 +739,10 @@ export function* dealDamageToCreature(
   // -1/-1 counters instead of damage.
   if (opts.dealtTotals !== undefined)
     opts.dealtTotals.set(target, (opts.dealtTotals.get(target) ?? 0) + amount);
-  else queueTriggersForEvent(ctx, 'dealtDamage', [{ permanent: target, amount }]);
+  else
+    queueTriggersForEvent(ctx, 'dealtDamage', [
+      { permanent: target, amount, ...(opts.combat ? {} : { noncombat: true as const }) },
+    ]);
   if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   emit(ctx, 'damage', {
     source: source.name,
@@ -763,18 +773,35 @@ export function* dealDamageToPlayer(
     /** Internal simultaneous player-damage batch: modifiers were planned before any life changed. */
     preparedAmount?: true;
     deferredObservations?: (() => GameGen<void>)[];
+    /** Combat only, for damage redirected to a creature: see `dealDamageToCreature`. */
+    dealtTotals?: Map<EnginePermanent, number>;
+    /** Combat only: told how much redirected damage was dealt, for the source's own totals. */
+    onRedirected?: (dealt: number) => void;
   },
 ): GameGen<number> {
   if (amount <= 0) return 0;
   // Replacement and prevention effects (CR 616.1): the combat shield, the damage doublers and
   // halvers, ordered by the damaged player when the order matters.
-  if (opts.preparedAmount !== true)
-    amount = (yield* applyDamageModifiers(ctx, {
+  if (opts.preparedAmount !== true) {
+    const adjusted = yield* applyDamageModifiers(ctx, {
       source,
       recipient: { kind: 'player', player: target },
       amount,
       combat: opts.combat,
-    })).amount;
+      // Read only if the damage is redirected to a permanent with protection.
+      sourceTraits: effectSourceTraits(ctx, source),
+    });
+    amount = adjusted.amount;
+    if (adjusted.redirectedTo !== undefined) {
+      const dealt = yield* dealRedirectedDamage(ctx, source, adjusted.redirectedTo, amount, {
+        combat: opts.combat,
+        sourceHasLifelink: opts.sourceHasLifelink,
+        ...(opts.dealtTotals === undefined ? {} : { dealtTotals: opts.dealtTotals }),
+      });
+      opts.onRedirected?.(dealt);
+      return 0;
+    }
+  }
   if (amount <= 0) return 0;
   if (opts.sourceHasInfect === true) {
     target.poisonCounters += amount;
@@ -898,13 +925,49 @@ export function* dealDamageToPlayer(
   return amount;
 }
 
+/**
+ * Damage that would have been dealt to a player and is dealt to `target` instead (Pariah, CR
+ * 614.9), after every modifier. The source's abilities apply as they would to any damage it deals
+ * to that permanent. Returns the damage dealt.
+ */
+function* dealRedirectedDamage(
+  ctx: GameContext,
+  source: EffectSource,
+  target: EnginePermanent,
+  amount: number,
+  opts: {
+    combat: boolean;
+    sourceHasLifelink: boolean;
+    dealtTotals?: Map<EnginePermanent, number>;
+  },
+): GameGen<number> {
+  if (amount <= 0) return 0;
+  const permanent = ctx.state.battlefield.find(
+    (entry) =>
+      entry.cardId === source.cardId && (source.id === undefined || entry.id === source.id),
+  );
+  const sourceHas = (keyword: DamageKeyword): boolean =>
+    permanent === undefined
+      ? source.lastKnownDamageKeywords?.includes(keyword) === true
+      : hasKeyword(ctx, permanent, keyword);
+  yield* dealDamageToCreature(ctx, source, target, amount, {
+    combat: opts.combat,
+    sourceHasDeathtouch: sourceHas('deathtouch'),
+    sourceHasLifelink: opts.sourceHasLifelink,
+    sourceHasInfect: sourceHas('infect'),
+    preparedAmount: true,
+    ...(opts.dealtTotals === undefined ? {} : { dealtTotals: opts.dealtTotals }),
+  });
+  return amount;
+}
+
 /** One source deals varying amounts to several players as a single damage event. */
 function* dealDamageToPlayersTogether(
   ctx: GameContext,
   source: EffectSource,
   hits: { player: EnginePlayerState; amount: number }[],
 ): GameGen<void> {
-  const plans: { player: EnginePlayerState; amount: number }[] = [];
+  const plans: { player: EnginePlayerState; amount: number; redirectedTo?: EnginePermanent }[] = [];
   for (const hit of hits) {
     if (hit.amount <= 0 || hit.player.hasLost) continue;
     const adjusted = yield* applyDamageModifiers(ctx, {
@@ -912,8 +975,9 @@ function* dealDamageToPlayersTogether(
       recipient: { kind: 'player', player: hit.player },
       amount: hit.amount,
       combat: false,
+      sourceTraits: effectSourceTraits(ctx, source),
     });
-    plans.push({ player: hit.player, amount: adjusted.amount });
+    plans.push({ ...adjusted, player: hit.player });
   }
   const observations: (() => GameGen<void>)[] = [];
   // The source on the battlefield, found as dealDamageToObject finds it: by card, and by object
@@ -932,14 +996,20 @@ function* dealDamageToPlayersTogether(
       : hasKeyword(ctx, permanent, 'infect');
   let total = 0;
   for (const plan of plans)
-    total += yield* dealDamageToPlayer(ctx, source, plan.player, plan.amount, {
-      combat: false,
-      sourceIsCommander: false,
-      sourceHasLifelink: false,
-      sourceHasInfect: infect,
-      preparedAmount: true,
-      deferredObservations: observations,
-    });
+    total +=
+      plan.redirectedTo !== undefined
+        ? yield* dealRedirectedDamage(ctx, source, plan.redirectedTo, plan.amount, {
+            combat: false,
+            sourceHasLifelink: false,
+          })
+        : yield* dealDamageToPlayer(ctx, source, plan.player, plan.amount, {
+            combat: false,
+            sourceIsCommander: false,
+            sourceHasLifelink: false,
+            sourceHasInfect: infect,
+            preparedAmount: true,
+            deferredObservations: observations,
+          });
   if (lifelink) yield* gainLifeFromLifelink(ctx, source, total);
   for (const observe of observations) yield* observe();
 }
@@ -4066,6 +4136,22 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'grantAbilityEachChosenUntilEot': {
+        const chosen = legalChosenPermanents(effect.targetSlot);
+        if (chosen.length > 0)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: describeMassEffect(chosen, 'gain an ability'),
+            targetCardIds: chosen.map((permanent) => permanent.cardId),
+            // Only these objects have it: a card that returns is a new object (CR 400.7).
+            targetObjectIds: chosen.map((permanent) => permanent.id),
+            kind: 'grantAbility',
+            ability: effect.ability,
+            timestamp: ctx.state.nextTimestamp++,
+          });
+        break;
+      }
       case 'cantBlockEachChosenThisTurn': {
         const chosen = legalChosenPermanents(effect.targetSlot);
         if (chosen.length > 0)
@@ -4634,11 +4720,14 @@ function* executeAbilityEffects(
         yield* destroyPermanent(ctx, source, perm, effect.cantRegenerate === true);
         break;
       }
-      case 'regenerate': {
-        const t = ref(effect.target);
-        if (t === null) break;
-        const perm = findPermanent(ctx, t);
-        if (perm !== undefined) {
+      case 'regenerate':
+      case 'regenerateEach': {
+        const t = effect.op === 'regenerate' ? ref(effect.target) : null;
+        const perms =
+          effect.op === 'regenerateEach'
+            ? affectedBy(ctx, source, effect.selector)
+            : [t === null ? undefined : findPermanent(ctx, t)].filter((p) => p !== undefined);
+        for (const perm of perms) {
           perm.regenerationShields++;
           emit(
             ctx,
@@ -4719,6 +4808,17 @@ function* executeAbilityEffects(
         if (targetId === null) break;
         const player = ctx.state.players.find((candidate) => candidate.id === targetId);
         if (player === undefined) break;
+        removedThisWay = {
+          how: 'exiled',
+          objects: player.graveyard.map((card) => ({
+            controllerId: player.id,
+            creature: offBattlefieldTypes(
+              ctx,
+              getDefByOracleId(ctx, card.oracleId, card.name).types,
+              card.ownerId,
+            ).includes('Creature'),
+          })),
+        };
         yield* moveObjects(ctx, [...player.graveyard], { zone: 'exile' });
         break;
       }
@@ -5866,6 +5966,9 @@ function* executeAbilityEffects(
         }
         if (nonland > 0 && conniver !== undefined && findPermanent(ctx, conniver.id) !== undefined)
           yield* addCounters(ctx, source, conniver, '+1/+1', nonland);
+        // Connived once the whole process is complete, whatever parts of it were impossible
+        // (CR 701.50f), and as it last existed if it has left (CR 701.50b).
+        if (conniver !== undefined) queueTriggersForObject(ctx, 'connives', conniver);
         break;
       }
       case 'putAnyFromHandOnBottomThenDraw':
@@ -6037,16 +6140,88 @@ function* executeAbilityEffects(
         const known = (controller.knownHandCards ?? []).filter(
           (entry) => entry.owner !== player.id && liveKnownHandCard(ctx, entry) !== undefined,
         );
-        for (const card of player.hand) known.push({ owner: player.id, objectId: card.id });
+        if (effect.atRandom === true) {
+          // What it already knew of that hand it still knows.
+          known.push(
+            ...(controller.knownHandCards ?? []).filter((entry) => entry.owner === player.id),
+          );
+          const card = player.hand[ctx.rng.nextInt(Math.max(1, player.hand.length))];
+          if (card !== undefined) known.push({ owner: player.id, objectId: card.id });
+        } else for (const card of player.hand) known.push({ owner: player.id, objectId: card.id });
         controller.knownHandCards = known;
         // The event names no cards: the shared log, replays and spectators learn only that it
         // happened (CR 701.20a: looking is not revealing).
         emit(
           ctx,
           'lookAtHand',
-          { player: controller.id, target: player.id, count: player.hand.length },
+          {
+            player: controller.id,
+            target: player.id,
+            count: effect.atRandom === true ? Math.min(1, player.hand.length) : player.hand.length,
+          },
           controller.id,
         );
+        break;
+      }
+      case 'lookAtTopCardOf': {
+        const player = ctx.state.players.find((candidate) => candidate.id === ref(effect.target));
+        const top = player?.library[0];
+        if (player === undefined || player.hasLost || top === undefined) break;
+        controller.knownLibraryTops = [
+          ...(controller.knownLibraryTops ?? []).filter((entry) => entry.owner !== player.id),
+          { owner: player.id, objectId: top.id },
+        ];
+        // The look is private (CR 701.20a): the event names no card.
+        emit(ctx, 'lookAtLibraryTop', { player: controller.id, target: player.id }, controller.id);
+        break;
+      }
+      case 'returnRandomFromGraveyard': {
+        const from: SelectorSource = { cardId: source.cardId, controllerId: controller.id };
+        const matching = controller.graveyard.filter((card) =>
+          selectMatches(offBattlefieldCandidate(ctx, card, controller.id), effect.filter, from),
+        );
+        ctx.rng.shuffle(matching);
+        const chosen = matching.slice(0, effect.count);
+        if (chosen.length === 0) {
+          noop(ctx, 'returnRandomFromGraveyard', 'nothingQualifies');
+          break;
+        }
+        yield* moveObjects(
+          ctx,
+          chosen,
+          effect.to === 'hand'
+            ? { zone: 'hand' }
+            : { zone: 'battlefield', controllerId: controller.id },
+        );
+        break;
+      }
+      case 'nextSpellHasPaymentAid': {
+        const turn = (ctx.state.nextSpellPaymentAids ??= {});
+        turn[controller.id] = [...new Set([...(turn[controller.id] ?? []), effect.aid])];
+        emit(
+          ctx,
+          'nextSpellHasPaymentAid',
+          { source: source.name, aid: effect.aid },
+          controller.id,
+        );
+        break;
+      }
+      case 'attachFoundTo': {
+        for (const cardId of effectBindings.get(effect.bind) ?? []) {
+          const attachment = ctx.state.battlefield.find((perm) => perm.cardId === cardId);
+          if (attachment === undefined) continue;
+          const hosts = affectedBy(ctx, source, effect.selector).filter(
+            (host) => host.id !== attachment.id && canAttach(ctx, attachment, host),
+          );
+          const host = yield* chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: attach ${attachment.name} to a creature you control`,
+            cards: hosts,
+            type: 'attach',
+            verb: 'Attach',
+          });
+          if (host !== null) attachPermanent(ctx, attachment, host as EnginePermanent);
+        }
         break;
       }
       case 'revealHandAndDiscard': {
@@ -6413,8 +6588,12 @@ function* executeAbilityEffects(
         const creatures = ctx.state.battlefield.filter((perm) =>
           computeCharacteristics(ctx, perm).types.includes('Creature'),
         );
-        const plans: { creature: EnginePermanent; player: EnginePlayerState; amount: number }[] =
-          [];
+        const plans: {
+          creature: EnginePermanent;
+          player: EnginePlayerState;
+          amount: number;
+          redirectedTo?: EnginePermanent;
+        }[] = [];
         for (const creature of creatures) {
           const player = playerById(ctx, creature.controllerId);
           if (player.hasLost) continue;
@@ -6423,11 +6602,22 @@ function* executeAbilityEffects(
             recipient: { kind: 'player', player },
             amount,
             combat: false,
+            sourceTraits: effectSourceTraits(ctx, permanentSource(creature)),
           });
-          plans.push({ creature, player, amount: adjusted.amount });
+          plans.push({ ...adjusted, creature, player });
         }
         const observations: (() => GameGen<void>)[] = [];
-        for (const plan of plans)
+        for (const plan of plans) {
+          if (plan.redirectedTo !== undefined) {
+            yield* dealRedirectedDamage(
+              ctx,
+              permanentSource(plan.creature),
+              plan.redirectedTo,
+              plan.amount,
+              { combat: false, sourceHasLifelink: hasKeyword(ctx, plan.creature, 'lifelink') },
+            );
+            continue;
+          }
           yield* dealDamageToPlayer(ctx, permanentSource(plan.creature), plan.player, plan.amount, {
             combat: false,
             sourceIsCommander: false,
@@ -6436,6 +6626,7 @@ function* executeAbilityEffects(
             preparedAmount: true,
             deferredObservations: observations,
           });
+        }
         for (const observe of observations) yield* observe();
         break;
       }
@@ -11076,6 +11267,7 @@ function* executeAbilityEffects(
         const owner = playerById(ctx, target.ownerId);
         yield* moveObject(ctx, target, { zone: 'library', libraryPosition: 'bottom' });
         ctx.rng.shuffle(owner.library);
+        forgetLibraryTop(ctx, owner);
         const revealed = owner.library[0];
         if (revealed !== undefined) {
           emit(
@@ -12766,6 +12958,7 @@ function* executeAbilityEffects(
         });
         yield* moveObjects(ctx, chosen, { zone: 'library', libraryPosition: 'bottom' });
         ctx.rng.shuffle(target.library);
+        forgetLibraryTop(ctx, target);
         emit(ctx, 'shuffle', { player: target.id }, target.id);
         break;
       }
@@ -13633,6 +13826,11 @@ function* executeAbilityEffects(
           ),
           type: 'returnToHand',
           verb: 'Return',
+          ...(effect.optional === true
+            ? {
+                decline: { type: 'decline', description: "Don't return a card", verb: 'Decline' },
+              }
+            : {}),
         });
         if (chosen !== null) yield* moveObject(ctx, chosen, { zone: 'hand' });
         break;
@@ -14449,7 +14647,10 @@ function* lookAtTopN(
         }),
       ],
     };
-    if (outcome.index === 0) ctx.rng.shuffle(player.library);
+    if (outcome.index === 0) {
+      ctx.rng.shuffle(player.library);
+      forgetLibraryTop(ctx, player);
+    }
   }
 }
 
@@ -14625,6 +14826,7 @@ function noteSpellCountered(
 /** Shuffle a library with the game's seeded PRNG — never `Math.random` (brief §4/§5.9). */
 export function shuffleLibrary(ctx: GameContext, player: EnginePlayerState): void {
   ctx.rng.shuffle(player.library);
+  forgetLibraryTop(ctx, player);
   emit(ctx, 'shuffle', { player: player.id }, player.id);
 }
 
@@ -15200,6 +15402,7 @@ function* orderForLibrary(
   destination: 'top' | 'bottom',
 ): GameGen<EngineCardObject[]> {
   if (cards.length < 2) return cards;
+  forgetLibraryTop(ctx, player);
   const initial = yield {
     decisionType: 'general',
     player: player.id,
@@ -15249,6 +15452,8 @@ function* scry(
   count: number,
 ): GameGen<void> {
   const looked = player.library.splice(0, count);
+  // Which of several cards stayed on top is hidden from everyone else.
+  if (count > 1) forgetLibraryTop(ctx, player);
   const keep: EngineCardObject[] = [];
   const bottom: EngineCardObject[] = [];
   for (const card of looked) {
@@ -15477,6 +15682,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.spellsProhibitedPlayers;
   delete ctx.state.nextSpellUncounterable;
+  delete ctx.state.nextSpellPaymentAids;
   const expiring = ctx.state.effects.filter((effect) => effect.duration === undefined);
   if (expiring.length > 0) {
     debug(ctx, 'effect', `ending ${expiring.length} until-end-of-turn effect(s)`);

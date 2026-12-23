@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Cerebral Vortex",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "cerebral-vortex-draw-then-burn",
+      "title": "Cerebral Vortex: the draw counts toward the damage",
+      "clauses": [1],
+      "instructions": ["Cast Cerebral Vortex on P2."],
+      "expectedOutcome": "P2 draws two cards and takes 2 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Cerebral Vortex"],
+          "battlefield": ["Island", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cerebral Vortex/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

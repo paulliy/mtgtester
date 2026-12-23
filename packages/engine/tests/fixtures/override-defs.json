@@ -1813,79 +1813,6 @@
     }
   },
   {
-    "oracleId": "088166b8-5b0b-4ba9-9b0d-358ae523f336",
-    "name": "General Leo Cristophe",
-    "handledLines": [
-      "When ~ enters, return up to one target creature card with mana value 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on ~ for each creature you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When General Leo Cristophe enters, return up to one target creature card with mana value 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on General Leo Cristophe for each creature you control.",
-          "effects": [
-            {
-              "op": "reanimateEachChosen",
-              "targetSlot": 0
-            },
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 3
-                  }
-                ]
-              },
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "08afc0d7-192f-4ab6-b6a0-c4265cf5e225",
     "name": "Trophy Mage",
     "handledLines": [
@@ -4029,59 +3956,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "127bc05b-2945-434c-bc6a-283a267cc72a",
-    "name": "Smellerbee, Rebel Fighter",
-    "handledLines": [
-      "Whenever ~ attacks, you may discard your hand. If you do, draw cards equal to the number of attacking creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Smellerbee attacks, you may discard your hand. If you do, draw cards equal to the number of attacking creatures.",
-          "effects": [
-            {
-              "op": "discardHand"
-            },
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    }
-                  ]
-                }
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "12be58f4-1c12-4bca-8069-1f049cd8a90c",
     "name": "Terror Tide",
     "handledLines": [
@@ -4226,129 +4100,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1313da2f-92bb-4862-9153-373972cc1520",
-    "name": "Descent into Avernus",
-    "handledLines": [
-      "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "counter": "descent",
-              "op": "putCounters",
-              "target": "source"
-            },
-            {
-              "count": {
-                "counter": "descent",
-                "kind": "countersOnSelf"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            },
-            {
-              "count": {
-                "counter": "descent",
-                "kind": "countersOnSelf"
-              },
-              "op": "eachOpponentCreatesTokens",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            },
-            {
-              "amount": {
-                "counter": "descent",
-                "kind": "countersOnSelf"
-              },
-              "op": "damageEachPlayer",
-              "source": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "133c99c0-3652-410f-8100-68015a47af9f",
     "name": "Dispatch",
     "handledLines": [
@@ -4424,79 +4175,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "135cc078-1c45-465e-b0b9-7168c89f56f4",
-    "name": "Lotho, Corrupt Shirriff",
-    "handledLines": [
-      "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "each",
-            "ordinal": 2,
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -14375,63 +14053,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "3eb5ae68-7f76-4874-80a4-80058b10fc7a",
-    "name": "Caldera Pyremaw",
-    "handledLines": [
-      "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. Then this creature deals damage equal to its power to target opponent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. Then this creature deals damage equal to its power to target opponent.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            },
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3ed41d2d-211b-4013-8562-8c64d54cc43a",
     "name": "Ramos, Dragon Engine",
     "handledLines": [
@@ -19679,50 +19300,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "58d7b8b3-ac47-4805-8259-4ba8e70d7dc3",
-    "name": "Primal Might",
-    "handledLines": [
-      "Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +X/+X until end of turn, then fights up to one target creature you don't control",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "xValue"
-            }
-          },
-          {
-            "a": 0,
-            "bSlot": 1,
-            "op": "fightUpToOneChosen"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "5924cbb0-19b5-449c-a7c5-722e744a54f8",
     "name": "The War in Heaven",
     "handledLines": [
@@ -24516,62 +24093,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "6f81bef3-6ca0-4cf4-aa99-7b2813eeef04",
-    "name": "Assemble the Legion",
-    "handledLines": [
-      "At the beginning of your upkeep, put a muster counter on this enchantment. Then create a 1/1 red and white Soldier creature token with haste for each muster counter on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, put a muster counter on this enchantment. Then create a 1/1 red and white Soldier creature token with haste for each muster counter on this enchantment.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "muster",
-              "op": "putCounters",
-              "target": "source"
-            },
-            {
-              "count": {
-                "counter": "muster",
-                "kind": "countersOnSelf"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "R",
-                  "W"
-                ],
-                "keywords": [
-                  "haste"
-                ],
-                "name": "Soldier",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Soldier",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7060f2c8-fca0-4b7a-bddf-37682f434596",
     "name": "Whirler Rogue",
     "handledLines": [
@@ -25054,132 +24575,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "71982b17-1d9a-4f98-b8b5-d232e3a8cf1d",
-    "name": "Scrounge for Eternity",
-    "handledLines": [
-      "Return target creature or Spacecraft card with mana value 5 or less from your graveyard to the battlefield. Then create a Lander token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return target creature or Spacecraft card with mana value 5 or less from your graveyard to the battlefield. Then create a Lander token.",
-        "effects": [
-          {
-            "op": "graveyardToBattlefield",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-                    "effects": [
-                      {
-                        "destinations": [
-                          {
-                            "tapped": true,
-                            "zone": "battlefield"
-                          }
-                        ],
-                        "filter": {
-                          "kind": "allOf",
-                          "of": [
-                            {
-                              "kind": "supertype",
-                              "value": "Basic"
-                            },
-                            {
-                              "kind": "type",
-                              "value": "Land"
-                            }
-                          ]
-                        },
-                        "op": "searchLibrary"
-                      },
-                      {
-                        "op": "shuffle"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Lander",
-              "power": null,
-              "subtypes": [
-                "Lander"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Lander",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Spacecraft"
-                    }
-                  ]
-                },
-                {
-                  "kind": "manaValueAtMost",
-                  "n": 5
-                }
-              ]
-            },
-            "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "71c52bf5-2a5d-488e-8b15-7ef290e4b77d",
@@ -26152,33 +25547,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "75b73eb2-dafd-43db-9e96-7e1995d9849f",
-    "name": "Song of Creation",
-    "handledLines": [
-      "At the beginning of your end step, discard your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, discard your hand.",
-          "effects": [
-            {
-              "op": "discardHand"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "75d667ec-86f4-4850-a3b6-e7a9fc7053b0",
@@ -34345,43 +33713,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9e3f5d0b-103f-40e2-beb5-26b1fcb136f3",
-    "name": "Shrieking Affliction",
-    "handledLines": [
-      "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 3 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 3 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": "<=",
-              "kind": "eventPlayerHandSize",
-              "n": 1
-            },
-            "player": "opponent",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9ee50bae-47c4-4ae7-a82b-f2a0b366df35",
     "name": "Nymris, Oona's Trickster",
     "handledLines": [
@@ -36345,113 +35676,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "a94c191d-a938-458e-bc1b-2f44fd8873a3",
-    "name": "The Battle of Bywater",
-    "handledLines": [
-      "Destroy all creatures with power 3 or greater. Then create a Food token for each creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy all creatures with power 3 or greater. Then create a Food token for each creature you control.",
-        "effects": [
-          {
-            "op": "destroyEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "powerAtLeast",
-                  "n": 3
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                    "effects": [
-                      {
-                        "amount": {
-                          "kind": "const",
-                          "n": 3
-                        },
-                        "op": "gainLife"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Food",
-              "power": null,
-              "subtypes": [
-                "Food"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Food",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "a97e760a-99c8-47ea-a875-451aca913ee7",
     "name": "Collective Effort",
     "handledLines": [
@@ -36754,8 +35978,7 @@
     "oracleId": "ab1cc360-b9de-48d9-9983-4dfe4a7d2a37",
     "name": "Arcane Denial",
     "handledLines": [
-      "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.",
-      "You draw a card at the beginning of the next turn's upkeep."
+      "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep."
     ],
     "def": {
       "spellAbility": {
@@ -40972,7 +40195,6 @@
     "oracleId": "bcbe879a-4609-4493-bd7d-47c26d27e83c",
     "name": "Bandit's Talent",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life.\"",
       "unrecognized rules text: \"At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.\"",
       "unrecognized rules text: \"When this Class enters, each opponent discards two cards unless they discard a nonland card.\"",
       "unrecognized rules text: \"{3}{B}: Level 3\"",
@@ -41779,44 +41001,6 @@
             "power": 2,
             "sublayer": "d",
             "toughness": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "beb02f49-95a6-49bf-b176-4e4b2ab5b651",
-    "name": "Hearthborn Battler",
-    "handledLines": [
-      "Whenever a player casts their second spell each turn, this creature deals 2 damage to target opponent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts their second spell each turn, this creature deals 2 damage to target opponent.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "caster": "each",
-            "ordinal": 2,
-            "when": "castsSpell"
           }
         }
       ]
@@ -48691,61 +47875,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "df4ef2f8-2591-4be3-b905-4f9ff9c538ea",
-    "name": "The Crystal's Chosen",
-    "handledLines": [
-      "Create four 1/1 colorless Hero creature tokens. Then put a +1/+1 counter on each creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create four 1/1 colorless Hero creature tokens. Then put a +1/+1 counter on each creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 4
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "name": "Hero",
-              "power": 1,
-              "subtypes": [
-                "Hero"
-              ],
-              "toughness": 1,
-              "typeLine": "Token Creature — Hero",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "df9409e6-bd6d-4b5b-b807-fcf347ee940a",
     "name": "Glarb, Calamity's Augur",
     "handledLines": [
@@ -51733,34 +50862,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e9117015-1050-44dd-a46b-e7ffe2085fae",
-    "name": "Ledger Shredder",
-    "handledLines": [
-      "Whenever a player casts their second spell each turn, this creature connives."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts their second spell each turn, this creature connives.",
-          "effects": [
-            {
-              "op": "connive"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "each",
-            "ordinal": 2,
-            "when": "castsSpell"
-          }
         }
       ]
     },
@@ -59496,8 +58597,7 @@
     "oracleId": "oracle-arcane-denial",
     "name": "Arcane Denial",
     "handledLines": [
-      "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.",
-      "You draw a card at the beginning of the next turn's upkeep."
+      "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep."
     ],
     "def": {
       "spellAbility": {
@@ -60197,62 +59297,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-assemble-the-legion",
-    "name": "Assemble the Legion",
-    "handledLines": [
-      "At the beginning of your upkeep, put a muster counter on this enchantment. Then create a 1/1 red and white Soldier creature token with haste for each muster counter on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, put a muster counter on this enchantment. Then create a 1/1 red and white Soldier creature token with haste for each muster counter on this enchantment.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "muster",
-              "op": "putCounters",
-              "target": "source"
-            },
-            {
-              "count": {
-                "counter": "muster",
-                "kind": "countersOnSelf"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "R",
-                  "W"
-                ],
-                "keywords": [
-                  "haste"
-                ],
-                "name": "Soldier",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Soldier",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-attune-with-aether",
     "name": "Attune with Aether",
     "handledLines": [
@@ -60638,7 +59682,6 @@
     "oracleId": "oracle-bandit-s-talent",
     "name": "Bandit's Talent",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life.\"",
       "unrecognized rules text: \"At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.\"",
       "unrecognized rules text: \"When this Class enters, each opponent discards two cards unless they discard a nonland card.\"",
       "unrecognized rules text: \"{3}{B}: Level 3\"",
@@ -63394,63 +62437,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-caldera-pyremaw",
-    "name": "Caldera Pyremaw",
-    "handledLines": [
-      "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. Then this creature deals damage equal to its power to target opponent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. Then this creature deals damage equal to its power to target opponent.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            },
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-call-the-spirit-dragons",
@@ -68623,129 +67609,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-descent-into-avernus",
-    "name": "Descent into Avernus",
-    "handledLines": [
-      "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 2
-              },
-              "counter": "descent",
-              "op": "putCounters",
-              "target": "source"
-            },
-            {
-              "count": {
-                "counter": "descent",
-                "kind": "countersOnSelf"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            },
-            {
-              "count": {
-                "counter": "descent",
-                "kind": "countersOnSelf"
-              },
-              "op": "eachOpponentCreatesTokens",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            },
-            {
-              "amount": {
-                "counter": "descent",
-                "kind": "countersOnSelf"
-              },
-              "op": "damageEachPlayer",
-              "source": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -76118,79 +74981,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-general-leo-cristophe",
-    "name": "General Leo Cristophe",
-    "handledLines": [
-      "When ~ enters, return up to one target creature card with mana value 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on ~ for each creature you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When General Leo Cristophe enters, return up to one target creature card with mana value 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on General Leo Cristophe for each creature you control.",
-          "effects": [
-            {
-              "op": "reanimateEachChosen",
-              "targetSlot": 0
-            },
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "manaValueAtMost",
-                    "n": 3
-                  }
-                ]
-              },
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-generous-gift",
     "name": "Generous Gift",
     "handledLines": [],
@@ -78858,44 +77648,6 @@
               "kind": "self"
             },
             "when": "sacrificed"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hearthborn-battler",
-    "name": "Hearthborn Battler",
-    "handledLines": [
-      "Whenever a player casts their second spell each turn, this creature deals 2 damage to target opponent."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts their second spell each turn, this creature deals 2 damage to target opponent.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "kind": "player"
-            }
-          ],
-          "trigger": {
-            "caster": "each",
-            "ordinal": 2,
-            "when": "castsSpell"
           }
         }
       ]
@@ -84414,34 +83166,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-ledger-shredder",
-    "name": "Ledger Shredder",
-    "handledLines": [
-      "Whenever a player casts their second spell each turn, this creature connives."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts their second spell each turn, this creature connives.",
-          "effects": [
-            {
-              "op": "connive"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "each",
-            "ordinal": 2,
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-legion-s-landing-adanto-the-first-fort",
     "name": "Legion's Landing // Adanto, the First Fort",
     "handledLines": [
@@ -85414,79 +84138,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-lotho-corrupt-shirriff",
-    "name": "Lotho, Corrupt Shirriff",
-    "handledLines": [
-      "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "each",
-            "ordinal": 2,
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -93631,50 +92282,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-primal-might",
-    "name": "Primal Might",
-    "handledLines": [
-      "Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +X/+X until end of turn, then fights up to one target creature you don't control",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "xValue"
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "xValue"
-            }
-          },
-          {
-            "a": 0,
-            "bSlot": 1,
-            "op": "fightUpToOneChosen"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "controller": "opponent",
-            "count": {
-              "max": 1,
-              "min": 0
-            },
-            "kind": "creature"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "oracle-prismari-pianist",
     "name": "Prismari Pianist",
     "handledLines": [
@@ -98251,132 +96858,6 @@
     }
   },
   {
-    "oracleId": "oracle-scrounge-for-eternity",
-    "name": "Scrounge for Eternity",
-    "handledLines": [
-      "Return target creature or Spacecraft card with mana value 5 or less from your graveyard to the battlefield. Then create a Lander token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return target creature or Spacecraft card with mana value 5 or less from your graveyard to the battlefield. Then create a Lander token.",
-        "effects": [
-          {
-            "op": "graveyardToBattlefield",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-                    "effects": [
-                      {
-                        "destinations": [
-                          {
-                            "tapped": true,
-                            "zone": "battlefield"
-                          }
-                        ],
-                        "filter": {
-                          "kind": "allOf",
-                          "of": [
-                            {
-                              "kind": "supertype",
-                              "value": "Basic"
-                            },
-                            {
-                              "kind": "type",
-                              "value": "Land"
-                            }
-                          ]
-                        },
-                        "op": "searchLibrary"
-                      },
-                      {
-                        "op": "shuffle"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Lander",
-              "power": null,
-              "subtypes": [
-                "Lander"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Lander",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Spacecraft"
-                    }
-                  ]
-                },
-                {
-                  "kind": "manaValueAtMost",
-                  "n": 5
-                }
-              ]
-            },
-            "kind": "cardInGraveyard"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-scute-swarm",
     "name": "Scute Swarm",
     "handledLines": [
@@ -99743,43 +98224,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-shrieking-affliction",
-    "name": "Shrieking Affliction",
-    "handledLines": [
-      "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 3 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 3 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "cmp": "<=",
-              "kind": "eventPlayerHandSize",
-              "n": 1
-            },
-            "player": "opponent",
-            "when": "upkeep"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -101159,59 +99603,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-smellerbee-rebel-fighter",
-    "name": "Smellerbee, Rebel Fighter",
-    "handledLines": [
-      "Whenever ~ attacks, you may discard your hand. If you do, draw cards equal to the number of attacking creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Smellerbee attacks, you may discard your hand. If you do, draw cards equal to the number of attacking creatures.",
-          "effects": [
-            {
-              "op": "discardHand"
-            },
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    }
-                  ]
-                }
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-smokestack",
     "name": "Smokestack",
     "handledLines": [
@@ -101601,33 +99992,6 @@
               "B"
             ]
           ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-song-of-creation",
-    "name": "Song of Creation",
-    "handledLines": [
-      "At the beginning of your end step, discard your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, discard your hand.",
-          "effects": [
-            {
-              "op": "discardHand"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
         }
       ]
     },
@@ -105226,168 +103590,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-the-battle-of-bywater",
-    "name": "The Battle of Bywater",
-    "handledLines": [
-      "Destroy all creatures with power 3 or greater. Then create a Food token for each creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy all creatures with power 3 or greater. Then create a Food token for each creature you control.",
-        "effects": [
-          {
-            "op": "destroyEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "powerAtLeast",
-                  "n": 3
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          },
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                    "effects": [
-                      {
-                        "amount": {
-                          "kind": "const",
-                          "n": 3
-                        },
-                        "op": "gainLife"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "cost": {
-                        "colored": {
-                          "B": 0,
-                          "G": 0,
-                          "R": 0,
-                          "U": 0,
-                          "W": 0
-                        },
-                        "colorless": 0,
-                        "generic": 2
-                      },
-                      "kind": "mana"
-                    },
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "any"
-                }
-              ],
-              "colors": [],
-              "name": "Food",
-              "power": null,
-              "subtypes": [
-                "Food"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Food",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-the-crystal-s-chosen",
-    "name": "The Crystal's Chosen",
-    "handledLines": [
-      "Create four 1/1 colorless Hero creature tokens. Then put a +1/+1 counter on each creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create four 1/1 colorless Hero creature tokens. Then put a +1/+1 counter on each creature you control.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 4
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [],
-              "name": "Hero",
-              "power": 1,
-              "subtypes": [
-                "Hero"
-              ],
-              "toughness": 1,
-              "typeLine": "Token Creature — Hero",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "count": 1,
-            "counter": "+1/+1",
-            "op": "putCountersEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-the-earth-king",

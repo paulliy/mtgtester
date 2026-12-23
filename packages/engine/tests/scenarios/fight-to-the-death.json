@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Fight to the Death",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "3",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fight-to-the-death-blocked-and-blocking",
+      "title": "Fight to the Death: blocking and blocked creatures",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Ogre and Scenario Bear. P2 blocks Scenario Ogre. Then cast Fight to the Death."
+      ],
+      "expectedOutcome": "The blocker and Scenario Ogre are destroyed. The unblocked Scenario Bear survives.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Fight to the Death"],
+          "battlefield": ["Scenario Ogre", "Scenario Bear", "Mountain", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Fight to the Death/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

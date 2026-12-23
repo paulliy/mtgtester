@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "card": "Undying Evil",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Zap",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "undying-evil-returns-the-bear",
+      "title": "Undying Evil: the creature comes back",
+      "clauses": [1],
+      "instructions": [
+        "Cast Undying Evil on Scenario Bear, then destroy the Bear with Scenario Zap."
+      ],
+      "expectedOutcome": "Scenario Bear is back on the battlefield as a 3/3 with a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Scenario Bear"],
+          "hand": ["Undying Evil", "Scenario Zap"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Undying Evil/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zap/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "undying-evil-with-a-counter",
+      "title": "Undying Evil: a creature with a +1/+1 counter",
+      "clauses": [1],
+      "instructions": [
+        "Cast Undying Evil on Scenario Bear, which has a +1/+1 counter, then destroy it."
+      ],
+      "expectedOutcome": "Scenario Bear stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ],
+          "hand": ["Undying Evil", "Scenario Zap"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Undying Evil/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zap/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

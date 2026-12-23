@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2636 | 14.27% |
-| subject | 1370 | 6.19% |
-| effect | 1250 | 5.22% |
+| line | 2701 | 14.59% |
+| subject | 1361 | 6.16% |
+| effect | 1224 | 5.09% |
 | cost | 160 | 0.63% |
-| target | 137 | 0.55% |
-| trigger event | 129 | 0.48% |
-| condition | 117 | 0.47% |
+| target | 134 | 0.54% |
+| trigger event | 126 | 0.48% |
+| condition | 98 | 0.40% |
 | amount | 90 | 0.33% |
 | card filter | 18 | 0.05% |
-| spell filter | 10 | 0.09% |
+| spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2636)
+## line (2701)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,11 +37,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1370)
+## subject (1361)
 
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 27 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
-- 26 × `target creature` (Fists of Flame, Basilisk Gate, Renegade Tactics)
+- 25 × `target creature` (Basilisk Gate, Renegade Tactics, Monstrous Rage)
 - 15 × `you may` (Sakashima the Impostor, Imposter Mech, Flesh Duplicate)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
 - 6 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
 
-## effect (1250)
+## effect (1224)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -69,9 +69,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
 - 5 × `choose target creature you control` (Nibelheim Aflame, Mandate of Abaddon, Gatta and Luzzu)
 - 5 × `exile it` (Patron of the Vein, Nightmare Shepherd, Moldgraf Monstrosity)
-- 5 × `discard your hand` (Song of Creation, Jackdaw, Smellerbee, Rebel Fighter)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
+- 4 × `reveal the top card of your library` (Ad Nauseam, Rashmi, Eternities Crafter, Dark Tutelage)
 
 ## cost (160)
 
@@ -91,10 +91,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
 - 1 × `{m}{m}{m}, {m}, sacrifice ~ and a legendary artifact` (Mount Doom)
 
-## target (137)
+## target (134)
 
-- 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
-- 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
+- 9 × `creatures` (Protection Magic, Cauldron of Souls, Armaggon, Future Shark)
+- 4 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
 - 4 × `creature, then proliferate` (Grim Affliction, Courage in Crisis, Spread the Sickness)
 - 3 × `creature you own` (Sword of Hearth and Home, Slip On the Ring, Meneldor, Swift Savior)
 - 3 × `creature defending player controls` (Conformer Shuriken, Warkite Marauder, Sensational Spider-Man)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `card that's an instant or sorcery from your graveyard` (Mizzix's Mastery)
 - 1 × `creatures you control` (Eerie Interlude)
 
-## trigger event (129)
+## trigger event (126)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
@@ -127,27 +127,27 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}{m}: target player searches their library for a card, then shuffles and puts that card on top` (Varragoth, Bloodsky Sire)
 - 1 × `{m}: each player reveals the top card of their library. for each nonland card revealed this way, add {m} and you gain n life. then each player draws a card` (Selvala, Explorer Returned)
 
-## condition (117)
+## condition (98)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
-- 2 × `it's the first combat phase of the turn` (Genji Glove, Raph & Leo, Sibling Rivals)
 - 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
 - 2 × `this creature remains on the battlefield` (Tishana's Tidebinder, Sower of Temptation)
-- 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `it remains exiled` (Ramirez DePietro, Pillager, Kheru Spellsnatcher)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
-- 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
 - 1 × `no mana was spent to cast it` (Vexing Bauble)
+- 1 × `it's blocking or blocked by a goblin or orc` (Sting, the Glinting Dagger)
+- 1 × `it remains exiled, and mana of any type can be spent to cast that spell` (Hostage Taker)
+- 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 
 ## amount (90)
 
-- 16 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
+- 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Itzquinth, Firstborn of Gishath)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Shadow of Mortality)
@@ -181,11 +181,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
 - 1 × `green` (Revive)
 
-## spell filter (10)
+## spell filter (5)
 
-- 3 × `their second spell each turn` (Lotho, Corrupt Shirriff, Ledger Shredder, Hearthborn Battler)
 - 3 × `your first spell during each opponent's turn` (Wavebreak Hippocamp, Nymris, Oona's Trickster, Blightwing Bandit)
-- 1 × `their first multicolored spell each turn` (Zenith Chronicler)
-- 1 × `their first spell each turn` (Pain Distributor)
 - 1 × `spell with {m} in its mana cost` (Owlin Spiralmancer)
 - 1 × `your first spell with {m} in its mana cost each turn` (Lattice Library)

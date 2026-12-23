@@ -11,7 +11,6 @@ export function registerWhiteBlackControlBanditOverrides(): void {
       'unsupported layout "class"',
       'unrecognized rules text: "When this Class enters, each opponent discards two cards unless they discard a nonland card."',
       'unrecognized rules text: "{B}: Level 2"',
-      'unrecognized rules text: "At the beginning of each opponent\'s upkeep, if that player has one or fewer cards in hand, they lose 2 life."',
       'unrecognized rules text: "{3}{B}: Level 3"',
       'unrecognized rules text: "At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand."',
     ],

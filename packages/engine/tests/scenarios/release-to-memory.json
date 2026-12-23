@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Release to Memory",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "release-to-memory-spirits",
+      "title": "Release to Memory: a Spirit for each creature card",
+      "clauses": [1],
+      "instructions": [
+        "Cast Release to Memory on P2, whose graveyard has two creature cards and a land."
+      ],
+      "expectedOutcome": "P2's graveyard is exiled and P1 creates two Spirit tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Release to Memory"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Release to Memory/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spirit", "Spirit"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Ogre", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

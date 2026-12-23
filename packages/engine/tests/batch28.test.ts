@@ -62,8 +62,8 @@ describe('batch 28', () => {
         'Whenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.',
         'Land',
         ['Land'],
-      ).modeled,
-    ).toBe(false);
+      ).triggers[0]?.trigger?.condition,
+    ).toMatchObject({ kind: 'countPermanents', n: 5, exceptTriggerObject: true });
     // A condition about whom it attacks is a different rule.
     expect(probe("~ can't attack unless defending player controls an Island.").modeled).toBe(false);
     // The follow-up reads the sacrificed creature, which "if you do" doesn't bind here.

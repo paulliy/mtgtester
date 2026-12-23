@@ -2705,6 +2705,7 @@ function spellIsGranted(
   def: CardDefinition,
   aid: 'convoke' | 'improvise',
 ): boolean {
+  if (ctx.state.nextSpellPaymentAids?.[playerId]?.includes(aid) === true) return true;
   return gatherRuleStatics(ctx).some(({ static: rule, controllerId, sourceCardId }) => {
     if (rule.kind !== 'spellsHavePaymentAid' || rule.aid !== aid) return false;
     if (controllerId !== playerId) return false;

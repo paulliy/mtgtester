@@ -56,6 +56,7 @@ import {
   playerById,
   queueAttackDeclarationTriggers,
   queueTriggersForEvent,
+  type TriggerEventSubject,
   queueTriggersForObject,
   retainAttackDefender,
 } from '../state/objects';
@@ -778,6 +779,14 @@ export function canBlock(
       matchesSelector(ctx, blocker, entry.static.filter, ruleStaticView(ctx, entry))
     )
       return false;
+    if (entry.static.kind === 'canBlockOnly') {
+      const view = ruleStaticView(ctx, entry);
+      if (
+        matchesSelector(ctx, blocker, entry.static.blockers, view) &&
+        !matchesSelector(ctx, attacker, entry.static.attackers, view)
+      )
+        return false;
+    }
     if (entry.static.kind !== 'cantBlockCreatures') continue;
     const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
     if (source === undefined) continue;
@@ -2152,6 +2161,12 @@ function applyBlockDeclaration(
     // Bushido and similar abilities trigger once when an attacker becomes blocked, regardless
     // of how many creatures block it (CR 509.1h).
     queueTriggersForObject(ctx, 'becomesBlocked', attacker);
+    // "Becomes blocked by a creature" is one event for each of them (CR 509.3d).
+    queueTriggersForEvent(
+      ctx,
+      'blockedByCreature',
+      blockers.map(() => ({ permanent: attacker })),
+    );
     queueRingBlockedTriggers(ctx, attacker, blockers);
   }
 }
@@ -2805,6 +2820,8 @@ function* dealCombatDamage(
       lifelinkTotals.set(source, (lifelinkTotals.get(source) ?? 0) + dealt);
   };
 
+  /** Each creature one source damaged in this step, for "deals combat damage to a creature". */
+  const damageToOneCreature: TriggerEventSubject[] = [];
   for (const a of assignments) {
     const traits = combatDamageTraits(ctx, a.source);
     if (a.targetCreature !== null) {
@@ -2817,11 +2834,9 @@ function* dealCombatDamage(
         sourceTraits: traits,
         dealtTotals: damageToCreatures,
       });
-      noteLifelink(
-        a.source,
-        traits.lifelink,
-        (damageToCreatures.get(a.targetCreature) ?? 0) - before,
-      );
+      const dealt = (damageToCreatures.get(a.targetCreature) ?? 0) - before;
+      if (dealt > 0) damageToOneCreature.push({ permanent: a.source, amount: dealt });
+      noteLifelink(a.source, traits.lifelink, dealt);
     } else if (a.targetPlaneswalker !== null) {
       // Damage to a planeswalker is not damage to a player: no commander damage, no "deals combat
       // damage to a player" trigger, no monarch steal — it only removes loyalty (CR 120.3c).
@@ -2846,6 +2861,8 @@ function* dealCombatDamage(
           sourceHasLifelink: false,
           sourceHasInfect: traits.infect,
           sourceToxic: traits.toxic,
+          dealtTotals: damageToCreatures,
+          onRedirected: (dealt) => noteLifelink(a.source, traits.lifelink, dealt),
         },
       );
       noteLifelink(a.source, traits.lifelink, dealt);
@@ -2906,6 +2923,7 @@ function* dealCombatDamage(
     }));
     queueTriggersForEvent(ctx, 'dealsDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamage', dealt);
+    queueTriggersForEvent(ctx, 'dealsCombatDamageToCreature', damageToOneCreature);
   });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());
 }

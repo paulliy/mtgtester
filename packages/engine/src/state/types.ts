@@ -365,6 +365,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   dealtDamageTurn?: number;
   /** True once a deathtouch source has damaged this creature this turn (CR 704.5h). */
   damagedByDeathtouch: boolean;
+  /** The objects that dealt this permanent damage this turn ("dealt damage by this creature this turn"). */
+  damagedByThisTurn?: ObjectId[];
   /** One-shot "next time this would be destroyed this turn" regeneration shields (CR 701.19a). */
   regenerationShields: number;
   /**
@@ -785,6 +787,11 @@ export interface EnginePlayerState extends PlayerState {
    * it was at the look, never later draws. Created on the first look, so it is absent otherwise.
    */
   knownHandCards?: { owner: PlayerId; objectId: ObjectId }[];
+  /**
+   * Library cards this player looked at with "look at the top card of target player's library":
+   * each is known only while it is still that library's top card, and forgotten in a shuffle.
+   */
+  knownLibraryTops?: { owner: PlayerId; objectId: ObjectId }[];
   hand: EngineCardObject[];
   library: EngineCardObject[];
   graveyard: EngineCardObject[];
@@ -1125,6 +1132,10 @@ export interface EngineState extends GameState {
    * (CR 120.3). A player with no entry lost none. Reset at the untap step.
    */
   lifeLostThisTurn: Record<PlayerId, number>;
+  /** What `lifeLostThisTurn` held as the previous turn ended ("lost life last turn"). */
+  lifeLostLastTurn?: Record<PlayerId, number>;
+  /** How many combat phases have begun this turn. */
+  combatPhasesThisTurn?: number;
   /** Life each player gained this turn, summed over every gain event (CR 119.10). */
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
@@ -1187,6 +1198,11 @@ export interface EngineState extends GameState {
   spellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
+  /**
+   * "The next spell you cast this turn has convoke" (Wand of the Worldsoul): what each player's
+   * next spell has. Used up as that spell becomes cast, and cleared at cleanup.
+   */
+  nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
   /**
    * The turn number during which each player may cast spells as though they had flash (Borne
@@ -1468,9 +1484,15 @@ export interface TurnHistory {
   cardLeftGraveyard?: Record<PlayerId, true>;
   /** Players an enchantment was put into the graveyard of from the battlefield (by owner). */
   enchantmentToGraveyard?: Record<PlayerId, true>;
+  /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */
+  creatureCardToGraveyard?: Record<PlayerId, true>;
   /**
    * Players who controlled an Assassin creature or a commander as it dealt combat damage to a
    * player (freerunning, CR 702.173a).
    */
   assassinOrCommanderDamagedPlayer?: Record<PlayerId, true>;
+  /** Players a permanent was put into the hand of from the battlefield (by owner). */
+  permanentToHand?: Record<PlayerId, true>;
+  /** Players who committed a crime (CR 700.13). */
+  committedCrime?: Record<PlayerId, true>;
 }

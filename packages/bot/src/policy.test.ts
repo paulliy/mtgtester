@@ -1129,6 +1129,35 @@ describe('resolution-time card choices', () => {
 });
 
 describe('review fixes', () => {
+  it('stops tapping for crew once it is paid, and still pays when it is not', () => {
+    const tap: LegalAction = {
+      id: 0,
+      type: 'tapCost',
+      description: 'Tap Grizzly Bears (2 power)',
+      interaction: { subjectId: 'b1' },
+    } as LegalAction;
+    const stop: LegalAction = { id: 1, type: 'decline', description: 'Stop tapping creatures' };
+    const board = view({
+      battlefield: [
+        {
+          id: 'b1',
+          controller: 'P1',
+          name: 'Grizzly Bears',
+          typeLine: 'Creature — Bear',
+          power: 2,
+          toughness: 2,
+          tapped: false,
+          status: [],
+        },
+      ],
+    });
+    const options = { fixes: ['crewStop' as const] };
+    expect(decide(request([tap, stop]), board, new Rng('a'), options).actionId).toBe(1);
+    expect(decide(request([tap]), board, new Rng('a'), options).actionId).toBe(0);
+    // Without the fix the tap wins: a cheap creature scores above the decline.
+    expect(decide(request([tap, stop]), board, new Rng('a'), { fixes: [] }).actionId).toBe(0);
+  });
+
   it('counters a counterspell aimed at its own spell (the top of the stack is the last entry)', () => {
     const counter: LegalAction = {
       id: 1,

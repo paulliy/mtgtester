@@ -617,6 +617,11 @@ export interface TargetSpec {
    */
   orSpell?: Selector;
   /**
+   * An ability's source must match: "target activated or triggered ability you control from an
+   * enchantment source" (Weaver of Harmony). Read from its last known information once it left.
+   */
+  stackSource?: Selector;
+  /**
    * "Target spell that targets a creature" (Confound) / "… that targets you or a permanent you
    * control" (Hindering Light): read as it is chosen and again on resolution (CR 608.2b).
    */
@@ -943,7 +948,12 @@ export type Effect =
    * puts it into their hand. Not a target (CR 115.10), so it may be a card an earlier effect of the
    * same ability just put there; mandatory whenever one exists.
    */
-  | { op: 'returnCardFromGraveyardToHand'; filter: Selector }
+  | {
+      op: 'returnCardFromGraveyardToHand';
+      filter: Selector;
+      /** "You may return …" (Grapple with the Past): asked as it resolves. */
+      optional?: true;
+    }
   | {
       op: 'pumpUntilEot';
       target: EffectRef;
@@ -1120,6 +1130,8 @@ export type Effect =
     }
   /** Create one "next destruction this turn" replacement shield (CR 701.19a). */
   | { op: 'regenerate'; target: EffectRef }
+  /** "Regenerate each creature you control" (Wrap in Vigor): fixed as it resolves (CR 611.2c). */
+  | { op: 'regenerateEach'; selector: Selector }
   | { op: 'destroyAndCreateTokenForController'; target: EffectRef; spec: TokenSpec; count: Value }
   | { op: 'exileAndGainLifeTargetController'; target: EffectRef }
   | { op: 'damageEachCreatureController'; amount: Value }
@@ -1868,7 +1880,30 @@ export type Effect =
    * "Look at target player's hand" (CR 402.3): only the controller learns the cards, as they are
    * now. Nothing is revealed, so no other player learns anything (CR 701.20a).
    */
-  | { op: 'lookAtHand'; target: EffectRef }
+  /** `atRandom`: "look at a card at random in target player's hand" (Urza's Bauble). */
+  | { op: 'lookAtHand'; target: EffectRef; atRandom?: true }
+  /**
+   * "Look at the top card of target player's library" (Mishra's Bauble): the controller keeps
+   * knowing it while it stays on top and nothing shuffles that library.
+   */
+  | { op: 'lookAtTopCardOf'; target: EffectRef }
+  /**
+   * "Return a creature card at random from your graveyard to your hand" (Haunted Fengraf): `count`
+   * different matching cards, or as many as there are, picked by the game's seeded PRNG.
+   */
+  | {
+      op: 'returnRandomFromGraveyard';
+      filter: Selector;
+      count: number;
+      to: 'hand' | 'battlefield';
+    }
+  /** "The next spell you cast this turn has convoke" (Wand of the Worldsoul). */
+  | { op: 'nextSpellHasPaymentAid'; aid: 'convoke' | 'improvise' }
+  /**
+   * "…, attach it to a creature you control" about a card `searchLibrary` just bound (Stonehewer
+   * Giant): the controller chooses among the matching permanents it can be attached to.
+   */
+  | { op: 'attachFoundTo'; bind: string; selector: Selector }
   /** Players choose hidden cards in APNAP order before any chosen cards are discarded. */
   | {
       op: 'discardEachPlayer';
@@ -2566,6 +2601,8 @@ export type Effect =
   | { op: 'selfToLibraryTop' }
   | { op: 'putCountersEachChosen'; targetSlot: number; counter: string; count: Value | number }
   | { op: 'grantKeywordEachChosenUntilEot'; targetSlot: number; keyword: KeywordAbility }
+  /** "Each of those creatures gains persist until end of turn" (Cauldron of Souls). */
+  | { op: 'grantAbilityEachChosenUntilEot'; targetSlot: number; ability: Ability }
   /** "Up to two target creatures each get +2/+2 until end of turn" (Quickbeam). */
   | {
       op: 'pumpEachChosenUntilEot';
@@ -3494,6 +3531,12 @@ export type ObjectTriggerWhen =
   | 'attacks'
   | 'blocks'
   | 'becomesBlocked'
+  /** "Becomes blocked by a creature": once for each creature that blocks it (CR 509.3d). */
+  | 'blockedByCreature'
+  /** "Connives" (CR 701.50f): once the whole process is complete; conniving 0 is no event. */
+  | 'connives'
+  /** "Deals combat damage to a creature": once for each creature it damages in a damage step. */
+  | 'dealsCombatDamageToCreature'
   | 'dealsCombatDamageToPlayer'
   /**
    * "Whenever this creature deals combat damage to a player or planeswalker" (Grateful
@@ -3686,6 +3729,12 @@ export type TriggerHead =
        * event player.
        */
       forMana?: true;
+      /** `dealtDamage`: noncombat damage only (Smaug the Impenetrable). */
+      noncombat?: true;
+      /** `dies`: it was dealt damage this turn by the watching permanent (Predator Ooze). */
+      damagedBySourceThisTurn?: true;
+      /** `putIntoGraveyardFromAnywhere`: only cards that came from this zone (Dreadhound). */
+      cardFrom?: 'library';
       /** "This ability triggers only once each turn." */
       oncePerTurn?: true;
     }

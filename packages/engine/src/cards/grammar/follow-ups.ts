@@ -23,18 +23,20 @@ import { constant, type Value } from '../value';
 import { parseConditionClause } from './condition';
 import { parseCreateTokenSentence } from './effect';
 import { knowsX, parseScope, type PlayerVerbOptions } from './player-verb';
+import { parseSpellSentence } from './spell-sentences';
 import { parseMassSubject, parseSearchFilter, type SlotAllocator } from './subject';
 
 /** What the last effect so far did, for the sentence after it. */
 export interface EarlierEffects {
   /** It destroyed or exiled permanents; `chosen` when they were chosen targets. */
-  lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean };
+  lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean; cards?: true };
   /** It moved or countered this one targeted card or spell. */
   lastCardTarget?: number;
   lastSpellTarget?: number;
 }
 
-const REMOVALS: Partial<Record<Effect['op'], { how: 'destroyed' | 'exiled'; chosen: boolean }>> = {
+const REMOVALS: Partial<Record<Effect['op'], NonNullable<EarlierEffects['lastRemoval']>>> = {
+  exileTargetPlayerGraveyard: { how: 'exiled', chosen: false, cards: true },
   destroyEach: { how: 'destroyed', chosen: false },
   exileEach: { how: 'exiled', chosen: false },
   destroyEachChosen: { how: 'destroyed', chosen: true },
@@ -91,8 +93,20 @@ export function parseFollowUpSentence(
     parseIfItWas(s, card, opts, sentence) ??
     parseTopCard(s, card, opts, sentence) ??
     parseDiscardUnless(s, card) ??
-    parseCopyOfTarget(s, opts)
+    parseCopyOfTarget(s, opts) ??
+    parseSpellSentence(s, alloc, card, opts) ??
+    parseThen(s, sentence)
   );
+}
+
+/**
+ * "Discard your hand. Then draw X cards, …" (Peer Past the Veil): effects run in the order written
+ * (CR 608.2c), so a leading "then" adds nothing. A condition or a choice after it is left to the
+ * readings that own those shapes.
+ */
+function parseThen(s: string, sentence: Sentence): Effect[] | null {
+  const m = s.match(/^then (?!if |when |you may |for each )(.+)$/);
+  return m === null ? null : sentence(m[1] as string);
 }
 
 /** "Then discard a card unless you attacked this turn." (Chart a Course): checked as it is reached. */
@@ -180,16 +194,18 @@ function parseReturnExiled(s: string, opts: FollowUpOptions): Effect[] | null {
 /** "For each creature destroyed this way, its controller creates …" (Descent of the Dragons). */
 function parseForEachRemoved(s: string, card: OracleCard, opts: FollowUpOptions): Effect[] | null {
   const m = s.match(
-    /^for each (creature|permanent) (destroyed|exiled) this way, (its controller creates|you create|create) (.+)$/,
+    /^for each (creature(?: card)?|permanent) (destroyed|exiled) this way, (its controller creates|you create|create) (.+)$/,
   );
-  if (m === null || opts.lastRemoval?.how !== m[2]) return null;
+  if (m === null || opts.lastRemoval === undefined || opts.lastRemoval.how !== m[2]) return null;
+  // Only cards from a graveyard are "creature cards"; permanents are "creatures".
+  if ((m[1] === 'creature card') !== (opts.lastRemoval.cards === true)) return null;
   const token = plainToken(`create ${m[4] as string}`, card, {});
   if (token === null || token.count.kind !== 'const' || token.count.n !== 1) return null;
   return [
     {
       op: 'createTokensForRemoved',
       how: m[2] as 'destroyed' | 'exiled',
-      ...(m[1] === 'creature' ? { creature: true as const } : {}),
+      ...(m[1] !== 'permanent' ? { creature: true as const } : {}),
       spec: token.spec,
       creator: m[3] === 'its controller creates' ? 'controller' : 'you',
     },

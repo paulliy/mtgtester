@@ -8,6 +8,7 @@ import type { OracleCard } from '@mtg/shared';
 import {
   CARD_TYPE_SINGULARS,
   LAND_SUBTYPES,
+  COLOR_WORDS,
   parseAmount,
   resolveSubtype,
   titleCase,
@@ -52,6 +53,8 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
     text === 'a permanent you controlled left the battlefield this turn'
   )
     return { kind: 'turnHistoryHappened', event: 'permanentLeftBattlefield' };
+  if (text === 'a creature card was put into your graveyard from anywhere this turn')
+    return { kind: 'turnHistoryHappened', event: 'creatureCardToGraveyard' };
   if (text === 'you descended this turn')
     return { kind: 'turnHistoryHappened', event: 'descended' };
   if (text === 'a card left your graveyard this turn')
@@ -428,6 +431,59 @@ const atLeast = (left: Value, n: number): Condition => ({
 function parseMoreConditions(clause: string, card: OracleCard): Condition | null {
   if (clause === "it's your turn") return { kind: 'yourTurn' };
   if (clause === "it's not your turn") return { kind: 'notYourTurn' };
+  if (clause === "it's the first combat phase of the turn")
+    return { kind: 'firstCombatPhaseThisTurn' };
+  if (clause === 'an opponent lost life last turn') return { kind: 'opponentLostLifeLastTurn' };
+  if (
+    clause === "you've committed a crime this turn" ||
+    clause === 'you committed a crime this turn'
+  )
+    return { kind: 'turnHistoryHappened', event: 'committedCrime' };
+  if (clause === 'a permanent was put into your hand from the battlefield this turn')
+    return { kind: 'turnHistoryHappened', event: 'permanentToHand' };
+  if (clause === "you've drawn more than one card this turn")
+    return { kind: 'playerStat', who: 'you', stat: 'cardsDrawnThisTurn', cmp: '>=', n: 2 };
+  if (clause === '~ is tapped') return { kind: 'not', of: { kind: 'isUntapped' } };
+  // "your devotion to white and black is seven or greater" (March of the Canonized): a hybrid
+  // symbol of both counts once (CR 700.5b).
+  {
+    const m = clause.match(
+      /^your devotion to (white|blue|black|red|green)(?: and (white|blue|black|red|green))? is (\w+) or greater$/,
+    );
+    const n = m === null ? null : parseAmount(m[3] as string);
+    if (m !== null && n !== null)
+      return atLeast(
+        {
+          kind: 'devotionTo',
+          color: COLOR_WORDS[m[1] as string]!,
+          ...(m[2] === undefined ? {} : { and: COLOR_WORDS[m[2]]! }),
+        },
+        n,
+      );
+  }
+  // "you control no Thopters other than this creature" (Thopter Assembly).
+  {
+    const m = clause.match(/^you control no (.+) other than (?:~|this creature)$/);
+    const selector = m === null ? null : parseSubject(m[1] as string, card);
+    if (selector !== null)
+      return countPermanents(allOf(selector, { kind: 'other' }), 'you', '<=', 0);
+  }
+  // "you cast it from your hand and there are five or more other creatures on the battlefield"
+  // (Deathbringer Regent).
+  {
+    const m = clause.match(
+      /^you cast it from your hand and there are (\w+) or more other creatures on the battlefield$/,
+    );
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null)
+      return {
+        kind: 'allOf',
+        of: [
+          { kind: 'sourceWasCast', fromZone: 'hand' },
+          countPermanents(allOf(ofType('Creature'), { kind: 'other' }), 'all', '>=', n),
+        ],
+      };
+  }
   // "a player has no cards in hand" (Lupine Prototype): any one player, you included.
   if (clause === 'a player has no cards in hand')
     return anyOfConditions(
@@ -585,15 +641,15 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
   // graveyard" (Fire Nation Cadets): cards of one type or subtype.
   {
     const m = clause.match(
-      /^there(?: are (\w+) or more|'s an?| is an?) ([a-z]+) cards? in your graveyard$/,
+      /^there(?: are (\w+) or more|'s an?| is an?) ([a-z]+?)( creature)? cards? in your graveyard$/,
     );
     const n = m === null ? null : m[1] === undefined ? 1 : parseAmount(m[1]);
     if (m !== null && n !== null) {
       const word = m[2] as string;
       const type = CARD_TYPE_SINGULARS[word];
       const subtype = type === undefined ? resolveSubtype(titleCase(word), card) : null;
-      const selector =
-        type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      const kind = type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      const selector = kind === null || m[3] === undefined ? kind : allOf(kind, ofType('Creature'));
       if (selector !== null)
         return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);
     }

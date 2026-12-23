@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Cloakwood Hermit",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cloakwood-hermit-after-a-death",
+      "title": "Cloakwood Hermit: a creature card went to the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Destroy your own Scenario Bear with Scenario Rite, then go to your end step."
+      ],
+      "expectedOutcome": "P1 has two 1/1 green Squirrel tokens.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cloakwood Hermit", "Scenario Captain", "Swamp", "Scenario Bear"],
+          "hand": ["Scenario Rite"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rite/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Squirrel", "Squirrel"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloakwood-hermit-no-death",
+      "title": "Cloakwood Hermit: no creature card this turn",
+      "clauses": [1],
+      "instructions": ["Go to your end step."],
+      "expectedOutcome": "No Squirrel is created.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cloakwood Hermit", "Scenario Captain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Squirrel"]
+          }
+        }
+      ]
+    }
+  ]
+}

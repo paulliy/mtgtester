@@ -247,19 +247,27 @@ function parseDynamicCountValueUntraced(
   }
   // "For each counter on Kyler", "the number of counters on Hancock": every kind counts.
   if (/^the number of counters? on ~$/.test(text)) return { kind: 'allCountersOnSelf' };
-  // "The number of cards you've drawn this turn" (Knowledge Is Power).
-  if (text === "the number of cards you've drawn this turn") return { kind: 'cardsDrawnThisTurn' };
   if (
     text === 'the amount of life you gained this turn' ||
     text === 'the life you gained this turn'
   )
     return { kind: 'lifeGainedThisTurn' };
+  if (/^the number of cards you(?:'ve| have) drawn this turn$/.test(text))
+    return { kind: 'cardsDrawnThisTurn' };
   // "The life you've lost this turn" (Children of Korlis): every loss, whatever was gained since.
   if (/^the (?:amount of )?life you(?:'ve)? lost this turn$/.test(text))
     return { kind: 'mostLifeLostThisTurn', who: 'you' };
   if (text === 'the number of opponents who lost life this turn')
     return { kind: 'opponentsLostLifeThisTurn' };
   // EDHREC plan Phase 4 batch 5: value phrases the amount forms reach most often.
+  // "The number of differently named lands you control" (All-Fates Scroll).
+  const named = text.match(/^the number of differently named (.+) you control$/);
+  if (named !== null) {
+    const selector = parseMassSubject(named[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'differentAmong', by: 'name', selector, scope: 'you' };
+  }
   if (text === 'the number of opponents you have') return { kind: 'countOpponents' };
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')

@@ -11,6 +11,7 @@
  */
 import { assertNever } from '../utils/assert-never';
 import { KEYWORD_COUNTERS } from '../state/counters';
+import { persistAbility } from './grammar/activated-sentences';
 import { createsTokens } from './grammar/follow-ups';
 import { parseCumulativeUpkeep, parseEcho, parseFirebending } from './grammar/set-mechanics';
 import {
@@ -3155,6 +3156,12 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
         ...(both[1] === 'noncombat ' ? { noncombatOnly: true as const } : {}),
       },
     ];
+  if (
+    /^all damage that would be dealt to you is dealt to (?:enchanted|equipped) creature instead$/.test(
+      lower,
+    )
+  )
+    return [{ kind: 'redirectDamageToYou', to: { kind: 'attachedToSource' } }];
   // "If a source would deal damage to a planeswalker you control, prevent 1 of that damage."
   const partly = lower.match(
     /^if a source would deal damage to (.+ you control), prevent (all but )?(\d+) of that damage$/,
@@ -5471,7 +5478,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "Copy it. You may choose new targets for the copy." (Double Vision, Strionic Resonator): the
     // second sentence only says the one copy's targets may change (CR 707.10c).
     .replace(
-      /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?))\. You may choose new targets for the copy(?=\.|$)/g,
+      /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?(?: from an?(?:other)? [a-z' ]*?source(?: that's not a commander)?)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
     )
     // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
@@ -5955,14 +5962,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // Persist and undying (CR 702.79a, 702.93a): each is a dies trigger with an intervening-if
     // read from the permanent's last-known counters, returning the card it became.
     if (lower === 'persist' || lower === 'undying') {
-      const counter = lower === 'persist' ? '-1/-1' : '+1/+1';
-      triggers.push(
-        triggered(onDies(), {
-          condition: { kind: 'sourceHasCounters', counter, cmp: '<=', n: 0 },
-          effects: [{ op: 'returnDiedSourceToBattlefield', counter }],
-          description: lower === 'persist' ? 'Persist' : 'Undying',
-        }),
-      );
+      triggers.push(persistAbility(lower));
       continue;
     }
     // Graft N (CR 702.58a): "This permanent enters with N +1/+1 counters on it" and "Whenever
@@ -6759,6 +6759,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // "~ can't block." — the printed characteristic `combat.ts` checks on the permanent.
     if (lower === "~ can't block") {
       cantBlock = true;
+      continue;
+    }
+    // "~ can block only creatures with flying" (Brazen Borrower).
+    if (/^(?:~|this creature) can block only creatures with flying$/.test(lower)) {
+      ruleStatics.push({
+        kind: 'canBlockOnly',
+        blockers: SELF,
+        attackers: allOf(ofType('Creature'), { kind: 'hasKeyword', keyword: 'flying' }),
+      });
       continue;
     }
     // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A

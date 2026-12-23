@@ -38,11 +38,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "a6a33683752a292312e5c4795250a0c2c16c1751512920965d377ea3825d8d02",
-      "description": "PRIMAL_MIGHT_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "191af6a55509c2304e1ad16e2d687d2f7cba1060221beb6379336ee0e050a956",
       "description": "RUNEHORN_HELLKITE_DEF"
     },
@@ -108,7 +103,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "9c3e55b556f5563db305e58548f64a31c49f5fa96d06f2b372c368784f70f47e",
+      "sha256": "193334aa880d33c9c2f1ea9795f349ffcb359baedf402a3822069451b4ffb6bc",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -130,11 +125,6 @@
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "af5011a4d64d25eba999f7432e1f3dc37bafca88cf85550e8ce48deea35709eb",
       "description": "Loaming Shaman"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "ba893dbf1f39ba3eded0e47ef98b251a56c5e97c790caf3b597f4844fc522782",
-      "description": "Primal Might"
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
@@ -278,7 +268,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "b48976b8078981c22399a39a29ab2418149d378a64ad3d8952304927b275d09c",
+      "sha256": "844befed1dafe7f515fd3d7c71f370a8ca45c2bcbde9e38f7e66177e814f85fd",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -313,7 +303,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "80b3fb7c738286fcd0ac7036c661922085922e365d4179d597d6e3ebf4043da7",
+      "sha256": "2fde0b7c4954bc71ba0dbbad52dee825889b35784667257e7a65afdfba603e87",
       "description": "Arcane Denial"
     },
     {

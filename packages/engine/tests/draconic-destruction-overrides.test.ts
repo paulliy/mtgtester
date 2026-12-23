@@ -52,6 +52,8 @@ describe('Primal Might', () => {
         name: 'Primal Might',
         typeLine: 'Sorcery',
         manaCost: '{X}{G}',
+        oracleText:
+          "Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control.",
       }),
     );
     const def = getDefByOracleId(ctx, '58d7b8b3-ac47-4805-8259-4ba8e70d7dc3', 'Primal Might');

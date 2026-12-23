@@ -29,27 +29,6 @@ const LOAMING_SHAMAN_DEF = {
   ],
 };
 
-const PRIMAL_MIGHT_DEF = {
-  spellAbility: {
-    kind: 'spell' as const,
-    targets: [
-      { kind: 'creature' as const, controller: 'you' as const },
-      { kind: 'creature' as const, controller: 'opponent' as const, count: { min: 0, max: 1 } },
-    ],
-    effects: [
-      {
-        op: 'pumpUntilEot' as const,
-        target: 0,
-        power: { kind: 'xValue' as const },
-        toughness: { kind: 'xValue' as const },
-      },
-      { op: 'fightUpToOneChosen' as const, a: 0, bSlot: 1 },
-    ],
-    description:
-      "Target creature you control gets +X/+X until end of turn, then fights up to one target creature you don't control",
-  },
-};
-
 const RUNEHORN_HELLKITE_DEF = {
   activatedAbilities: [
     {
@@ -473,15 +452,6 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
         description: 'Deal X damage to each nonflying creature and planeswalker',
       },
     },
-  );
-
-  defineCard(
-    '58d7b8b3-ac47-4805-8259-4ba8e70d7dc3',
-    'Primal Might',
-    [
-      "Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control.",
-    ],
-    PRIMAL_MIGHT_DEF,
   );
 
   defineCard(

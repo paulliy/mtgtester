@@ -1,0 +1,1757 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "5e799ccfd684af5e39d8f4cdee79ac9835517e42fb4d5f6fecc725c95127993f",
+      "card": {
+        "oracleId": "8242cd78-6675-43b5-8924-0a88c3aa6f76",
+        "scryfallId": "f724dde1-84b0-4e3b-a9b8-44cd22bb9f79",
+        "name": "Genji Glove",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ca2bbbe3868c89d28316e31f87b6bf6dacfeb460eb7c02d05886fa4809a8138d",
+      "card": {
+        "oracleId": "97a84e9d-bfc4-4ca2-b1e8-908dba56ccdb",
+        "scryfallId": "ae4f3aaf-3960-48cd-b34b-32e4ae5ae088",
+        "name": "Lumra, Bellow of the Woods",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Elemental Bear",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Bear"
+        ],
+        "oracleText": "Reach, vigilance\nLumra's power and toughness are each equal to the number of lands you control.\nWhen Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.",
+        "power": "*",
+        "toughness": "*",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach",
+          "Vigilance",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bbe4c863ebad4e3d48b11d71df32f8008d0e5ac7a339a60f20e0f3046eb90caf",
+      "card": {
+        "oracleId": "1bc44216-4e06-4f66-89b7-5c327004604e",
+        "scryfallId": "37bce60d-2cb0-4772-9f5c-122a7ed426a0",
+        "name": "Valakut, the Molten Pinnacle",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.\n{T}: Add {R}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "913b037184d06d9508d208891520e2cd2dbbe03989d771273075ebc7ae57ad15",
+      "card": {
+        "oracleId": "b749e9e4-0f2a-4157-8cca-facd6b48157f",
+        "scryfallId": "af5b29b3-974c-4200-8df8-b072c11e1600",
+        "name": "Proft's Eidetic Memory",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When Proft's Eidetic Memory enters, draw a card.\nYou have no maximum hand size.\nAt the beginning of combat on your turn, if you've drawn more than one card this turn, put X +1/+1 counters on target creature you control, where X is the number of cards you've drawn this turn minus one.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3d90b4c898bcb8abc98af69bec7c2d8dd63c8fb987774a6e92d13959bcb03a03",
+      "card": {
+        "oracleId": "e05abb6b-e9f4-4d9e-ad1e-7805ebc09914",
+        "scryfallId": "c06d88b3-d882-4c98-8f70-fed67b772386",
+        "name": "Fists of Flame",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw a card. Until end of turn, target creature gains trample and gets +1/+0 for each card you've drawn this turn. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b7b77a6061f4fbb4a9f4b49581010abab92f3b6010c7993dea63e59c1048f39f",
+      "card": {
+        "oracleId": "d14c633d-977a-4f78-85c2-88582b3c3670",
+        "scryfallId": "76c25c9a-245b-41c7-a75d-8061eb231389",
+        "name": "Grapple with the Past",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Mill three cards, then you may return a creature or land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a7f42c9e1f86772bb48b41e30d11986fc44532ac91d5f78d5b0d586b27a792f8",
+      "card": {
+        "oracleId": "39da2aa8-f4d9-44f6-a446-488beaec821f",
+        "scryfallId": "92d53533-b10e-430a-a6f6-58ecb508be77",
+        "name": "Wrap in Vigor",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Regenerate each creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Regenerate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fd1e315fd792f7313053a0030387604932d5d678ab4f1c56dce20ff4e705df7d",
+      "card": {
+        "oracleId": "e699d140-eb13-4f15-aecb-85c76e8b1b14",
+        "scryfallId": "a65c81ff-fc5d-4191-93fb-52eb806457b7",
+        "name": "Crimson Wisps",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature becomes red and gains haste until end of turn. (It can attack and {T} this turn.)\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0eacee1fb9da4a70af438bbc8e8c93d370e122afc460519c3a46a6b54641a736",
+      "card": {
+        "oracleId": "72dfd729-ebba-4bb1-83eb-54c2051fea3b",
+        "scryfallId": "1baa10da-2733-4657-a1ea-74eb5a5a82b1",
+        "name": "Infiltration Lens",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever equipped creature becomes blocked by a creature, you may draw two cards.\nEquip {1}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ffb254a2c3523a4234fb61daac47188ca6c13d3e6cdc4329340145e061864548",
+      "card": {
+        "oracleId": "30f3c3be-0fe9-463d-a245-e44701aec7f2",
+        "scryfallId": "764054f1-e848-4cee-b623-4861ce15c370",
+        "name": "Blossoming Bogbeast",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast"
+        ],
+        "oracleText": "Whenever this creature attacks, you gain 2 life. Then creatures you control gain trample and get +X/+X until end of turn, where X is the amount of life you gained this turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "41fc920280c44beec1867a64909c1a48ccfcf13acd1da9949079028755c3f0f4",
+      "card": {
+        "oracleId": "a6605c50-558e-417c-8c75-6c45b06d6e13",
+        "scryfallId": "0dca4f46-0aad-484f-b4ea-ed61a4fc1a89",
+        "name": "Cerulean Wisps",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature becomes blue until end of turn. Untap that creature.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1a056f64e229fb719b8e4d149429ff4150f9140c0adc031217921076bd9acd11",
+      "card": {
+        "oracleId": "92c9b2fd-95d6-4937-aee2-67b4bb8ca29d",
+        "scryfallId": "7c474f31-336d-44df-a7da-27aefd220e22",
+        "name": "Aerial Surveyor",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flying\nWhenever this Vehicle attacks, if defending player controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.\nCrew 2",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c0aede2f182674edd2f9c3690a38f79a2484a2f85f46abd79f74a87be515b8f1",
+      "card": {
+        "oracleId": "e74c4001-d958-4d2b-b57d-c3601f01580c",
+        "scryfallId": "9766a427-2bb3-4028-a502-d1194cdc93aa",
+        "name": "Battle Cry Goblin",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin"
+        ],
+        "oracleText": "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn.\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Pack tactics"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1bbdd053a1d70b615e647be9aa5ff79a42e191dd8a2fd50ca2f8b32b086ed65c",
+      "card": {
+        "oracleId": "9eb427ab-1483-4c40-8cb2-fd463e1e5fe0",
+        "scryfallId": "547581d0-025a-435a-8016-ee7c6b890e53",
+        "name": "March of the Canonized",
+        "manaCost": "{X}{W}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, create X 1/1 white Vampire creature tokens with lifelink.\nAt the beginning of your upkeep, if your devotion to white and black is seven or greater, create a 4/3 white and black Vampire Demon creature token with flying.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "11623799d8e2a82c6eac7deb0c634b98b2fca8840d5b279dbbbb1169d8fc2300",
+      "card": {
+        "oracleId": "007c110d-4364-41e5-a8bc-6ac05ecbbd00",
+        "scryfallId": "efc9db16-53d3-4d27-ba42-c3c445f2f92f",
+        "name": "Thopter Assembly",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Thopter",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Thopter"
+        ],
+        "oracleText": "Flying\nAt the beginning of your upkeep, if you control no Thopters other than this creature, return this creature to its owner's hand and create five 1/1 colorless Thopter artifact creature tokens with flying.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "22d38a33cd04490793f23e3bedf6de9d26bf73564bb1c0945593843cfa868369",
+      "card": {
+        "oracleId": "5ed533a7-82b0-4a71-a9e9-4dffe9d18851",
+        "scryfallId": "27fd571b-8316-4c60-a042-8bcf4816b126",
+        "name": "Dreadhound",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon Dog",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon",
+          "Dog"
+        ],
+        "oracleText": "When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\nWhenever a creature dies or a creature card is put into a graveyard from a library, each opponent loses 1 life.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab7bff6fd60d2f12acb2144a3345cdb67de364436d44b77e1dac9bbdfb26411c",
+      "card": {
+        "oracleId": "e5fcbbaf-9431-4fa8-ac11-12ace1f2054c",
+        "scryfallId": "f49b7b11-ce78-44c4-98c2-dc8e2332c667",
+        "name": "Become the Avalanche",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw a card for each creature you control with power 4 or greater. Then creatures you control get +X/+X until end of turn, where X is the number of cards in your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f146cd11a02d86cf15511c75b6f7665d89ba2630b0674578bf293380715c4eb3",
+      "card": {
+        "oracleId": "a51ec70d-1356-4403-a858-b99445bac54a",
+        "scryfallId": "333b3cca-ebbf-4ceb-a6a5-3d49cb2e143a",
+        "name": "Predator Ooze",
+        "manaCost": "{G}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Ooze",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ooze"
+        ],
+        "oracleText": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature.)\nWhenever this creature attacks, put a +1/+1 counter on it.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Indestructible"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c7491c94623e48e6b9f4f2d03cf20f84211d9341d9ed25d0e2204a94bb6644d",
+      "card": {
+        "oracleId": "4a3a25ae-61f5-4bcd-ae3d-4b31feaa83d8",
+        "scryfallId": "d44935ea-e8f4-45b1-8bce-e8665317d801",
+        "name": "Inquisitorial Rosette",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Inquisition Agents — Whenever equipped creature attacks, create a 2/2 white Astartes Warrior creature token with vigilance that's attacking. Then attacking creatures gain menace until end of turn.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip",
+          "Inquisition Agents"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "13f9ac76e417ec8356591a2e99f016583a279447d9e71ed4111f1895bc5a0026",
+      "card": {
+        "oracleId": "ac161100-46b7-4f0f-a72b-84aaa45980ad",
+        "scryfallId": "63056bb9-e825-418a-a8ff-692980aa65fe",
+        "name": "Jackdaw",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Whenever Jackdaw deals combat damage to a player, you may discard your hand. If you do, draw a card for each artifact you control.\nCrew 3",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20c9cf9ec344744385a8b97e77c1d466da09c94fb6a232f90bd97b3dda135a76",
+      "card": {
+        "oracleId": "e2aeac0b-af74-4c47-9ac1-51fbf869c95f",
+        "scryfallId": "c151c2e9-a7d1-42ee-a68c-885df78db53e",
+        "name": "Corpse Churn",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Mill three cards, then you may return a creature card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f2b301b7609b9221ada9eda92edea8889b2904fc9a80889ae1ebb05260781183",
+      "card": {
+        "oracleId": "178b3fdf-dbee-4245-a811-b21ff8a24f66",
+        "scryfallId": "a0f3fdb0-47ad-4df6-a95c-a2c81aaf7af5",
+        "name": "Samut, Vizier of Naktamun",
+        "manaCost": "{1}{R}{G}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior Cleric",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior",
+          "Cleric"
+        ],
+        "oracleText": "First strike, vigilance, haste\nWhenever a creature you control deals combat damage to a player, if that creature entered this turn, draw a card.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "First strike",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e7645fa53b229a083e8a738e569c927e589bab5a6c36f4aa895ea7f3aaf65d3",
+      "card": {
+        "oracleId": "3ae456e4-cb35-47be-b654-051e288622fe",
+        "scryfallId": "b45c4bbf-2c61-4d49-96c8-34a0fb0d6d02",
+        "name": "Release to Memory",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile target opponent's graveyard. For each creature card exiled this way, create a 1/1 colorless Spirit creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f15c2e94543edd41cc8b042ff03b110df00bb86f69b97d1d3a5c68c4e20a9ee",
+      "card": {
+        "oracleId": "71b5fdf2-4475-4102-85eb-9be164a9ae29",
+        "scryfallId": "8006515a-69de-4713-8318-79c0ef78a6d1",
+        "name": "Deathbringer Regent",
+        "manaCost": "{5}{B}{B}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, if you cast it from your hand and there are five or more other creatures on the battlefield, destroy all other creatures.",
+        "power": "5",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "751beba19722ba56f85ac4fa3cdf26a04302974bb796e3a4758176dbce523e35",
+      "card": {
+        "oracleId": "8806ee05-10d5-4492-b672-2f6bcab94be0",
+        "scryfallId": "1afe55c3-53c3-4257-afb6-32a553639f50",
+        "name": "Knowledge Is Power",
+        "manaCost": "{3}{W}{U}",
+        "cmc": 5,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e8935f21948695bda0dfaa63bdab4696434fb9e1df03dca321082d413205abb",
+      "card": {
+        "oracleId": "db951ec2-d751-479d-af1f-885d3cf50027",
+        "scryfallId": "52fd47e7-02c5-4f91-bb3b-697c4c53232a",
+        "name": "Aphotic Wisps",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature becomes black and gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb27a43324a85d19be64e02c5810c2ceeae8d508e26007a824c8ad7468341d2c",
+      "card": {
+        "oracleId": "f98f7cb7-90ca-41e7-9f1d-8054931ecf0e",
+        "scryfallId": "cb078fbb-beb9-4c0b-be93-ed1e73e6f8d8",
+        "name": "Barrin, Tolarian Archmage",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "When Barrin enters, return up to one other target creature or planeswalker to its owner's hand.\nAt the beginning of your end step, if a permanent was put into your hand from the battlefield this turn, draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "efbc27a2880a856db6d99b8b5a6e634928579e0941b99e97ca6b6577dd2be066",
+      "card": {
+        "oracleId": "7324d8c0-3a30-452b-b05d-ec7b6a98666c",
+        "scryfallId": "799554d1-d1fb-4206-af9a-80d3582bedc0",
+        "name": "Iron Monger, Sadistic Tycoon",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Artifact Creature — Human Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Villain"
+        ],
+        "oracleText": "Flying\nWhenever a creature you control connives, put a +1/+1 counter on each Villain you control.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Connive"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a27ea84211b52628bcae65143ad983e26d4b34fd69b6052aacb26f40822f264e",
+      "card": {
+        "oracleId": "4681bcc2-8a46-44cd-8b04-6ab140904dea",
+        "scryfallId": "91fc8eca-7549-45b5-b3db-89a58d7d2a4a",
+        "name": "Compost",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a black card is put into an opponent's graveyard from anywhere, you may draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e49476ecb37947775c9c2bc2ff07bc5824b77d187345ab4e2469ec15ed38a2ec",
+      "card": {
+        "oracleId": "ddc12487-f577-4def-acdb-491f7ba6dc51",
+        "scryfallId": "c8bd408c-9e6d-436d-9c4f-9ef3203aeb64",
+        "name": "Legolas, Counter of Kills",
+        "manaCost": "{2}{G}{U}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elf Archer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Archer"
+        ],
+        "oracleText": "Reach\nWhenever you scry, if Legolas is tapped, you may untap it. Do this only once each turn.\nWhenever a creature an opponent controls dies, put a +1/+1 counter on Legolas.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "08c453d337e5d4e52cc3cb07aa818ddbf9697c3312a34436ea36bdf2dd0278d4",
+      "card": {
+        "oracleId": "a127d62a-8709-46bb-9301-96f09e7924a1",
+        "scryfallId": "541151af-f1a3-494f-858e-2c3fe447e036",
+        "name": "Netherborn Altar",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Put a soul counter on this artifact: Put your commander into your hand from the command zone. Then you lose 3 life for each soul counter on this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dfca38409c3881f45ac0d6e1609d10ebd5d8f2c62d1992b7cf2473cfa85a0825",
+      "card": {
+        "oracleId": "19d6a20b-4641-4c79-ae70-ed1ad5085472",
+        "scryfallId": "24c1706d-2faa-452b-a192-204386df29f6",
+        "name": "Mirri the Cursed",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Vampire Cat",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Cat"
+        ],
+        "oracleText": "Flying, first strike, haste\nWhenever Mirri deals combat damage to a creature, put a +1/+1 counter on Mirri.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "First strike",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d9d7cf9b6a05d85269d725cdb7b08851e012b870c3ba47d7c8a16d572036d282",
+      "card": {
+        "oracleId": "2fff8441-1f5a-423b-ab98-93016266f5c5",
+        "scryfallId": "b1116eb3-4d16-4404-b29d-7d96d7eaa703",
+        "name": "Paradox Zone",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "This enchantment enters with a growth counter on it.\nAt the beginning of your end step, double the number of growth counters on this enchantment. Then create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of growth counters on this enchantment.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7cd95fa86fe8b25dce61e264d8fbd79d84b893985b39df60428db8d187b61fc4",
+      "card": {
+        "oracleId": "c7335845-ace9-402d-a5be-3bfe3fe9b089",
+        "scryfallId": "8e7915d9-b941-4675-9a1b-18e579977144",
+        "name": "Septic Rats",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Phyrexian Rat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Rat"
+        ],
+        "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nWhenever this creature attacks, if defending player is poisoned, it gets +1/+1 until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Infect"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c60fce2b43da70cad243ca283c058a4b3c755f09c457f8734b69df6ec71be795",
+      "card": {
+        "oracleId": "c6e87760-4cd0-4281-82d4-7a377ea960ad",
+        "scryfallId": "db61361b-bd12-453e-abc2-bbe09b66e3d9",
+        "name": "Roiling Canopy",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\nWhenever a Forest you control enters, if you control at least five other Forests, target creature you control gets +3/+3 until end of turn.\n{T}: Add {G}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2a760107d58f693a92de696a472d62dae5e7ab7b64357570ec6bc82a30368d70",
+      "card": {
+        "oracleId": "0c9ec9a1-738a-4f69-b367-5dbf3d046bf1",
+        "scryfallId": "b5c98650-b195-4071-8e02-4df35fddddc7",
+        "name": "Servant of the Stinger",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "Deathtouch\nWhenever this creature deals combat damage to a player, if you've committed a crime this turn, you may sacrifice this creature. If you do, search your library for a card, put it into your hand, then shuffle. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c68ad1c84fbe17879e4ae1975d09df4fc887c8570dbb7417d65f49679ac4451b",
+      "card": {
+        "oracleId": "d5b446a4-a761-42f0-acf0-ea0a1a9538d6",
+        "scryfallId": "a4b9f8f4-d704-4f16-8495-cf8185285859",
+        "name": "Pulse of Murasa",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target creature or land card from a graveyard to its owner's hand. You gain 6 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "96a4e7232949d39c6899f737b338d0e550f10f904cc75c5bb5a93a3a14a084d9",
+      "card": {
+        "oracleId": "2f109125-b743-4ecf-84da-690d8e8ddf9c",
+        "scryfallId": "a0e18f74-7fa6-4e3a-bc80-390a25055205",
+        "name": "Ceaseless Conflict",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all creatures. Then create a 3/2 red and white Spirit creature token for each nontoken creature you controlled that was destroyed this way.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4723f93dedaf30c3c400e809d2dd53d52b2324e02ab41e7c5ab337ffc885f83f",
+      "card": {
+        "oracleId": "3bc8a406-3ae7-4f56-a33c-b4a2c115b917",
+        "scryfallId": "b2dee261-e02f-47ab-8468-3ef055004c8c",
+        "name": "Stern Scolding",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target creature spell with power or toughness 2 or less.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d71c94592056994b55cfbe58c7b09bf9926daa53ad168c546cb7e2cbdc2fa158",
+      "card": {
+        "oracleId": "8ce9afd9-0c96-42a2-a534-d92ae04f0151",
+        "scryfallId": "d96a9227-14ce-4d35-b5e6-0d0c657207c0",
+        "name": "Feast on the Fallen",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each upkeep, if an opponent lost life last turn, put a +1/+1 counter on target creature you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b671435872252aa33b1e6ab34f12dbce9841f1c238dfaf5de209a6aebdbd8d82",
+      "card": {
+        "oracleId": "7ed9a887-9942-4482-942e-b3b05feb6342",
+        "scryfallId": "f67e7a16-ff30-4fb9-9fcb-6561eec50caf",
+        "name": "Vindictive Flamestoker",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Phyrexian Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Wizard"
+        ],
+        "oracleText": "Whenever you cast a noncreature spell, put an oil counter on this creature.\n{6}{R}, Sacrifice this creature: Discard your hand, then draw four cards. This ability costs {1} less to activate for each oil counter on this creature.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "34e6057a551f6681a9fdf2edf07952b77847bf04b3aa80be7dd4b7a61e41a466",
+      "card": {
+        "oracleId": "a864b032-6e1a-4211-ad6e-54a5a5c7321b",
+        "scryfallId": "f41fc718-641b-4f32-a8c1-3e5591a05bf8",
+        "name": "Byway Barterer",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Raccoon Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Raccoon",
+          "Rogue"
+        ],
+        "oracleText": "Menace\nWhenever you expend 4, you may discard your hand. If you do, draw two cards. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "287f5a3085bdd0b560db2f9bd55bb9685fdd8dc5fa63ab5f7c2636df1d0cb4f5",
+      "card": {
+        "oracleId": "fcae4f9d-8f81-42f9-93a3-82a482851bdd",
+        "scryfallId": "59e4aa8d-1d06-48db-b205-aa2f1392bbcb",
+        "name": "Moonstone Harbinger",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Bat Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bat",
+          "Warrior"
+        ],
+        "oracleText": "Flying, deathtouch\nWhenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Deathtouch",
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3051347ba410fd6a7bf88828e2b60a33daf092fa75c1580be6a1c79c19af6143",
+      "card": {
+        "oracleId": "ce2fc562-7a71-4846-bfef-0a7c5f6c1ff3",
+        "scryfallId": "55872bce-08ce-4d4f-8951-9fa230f3e160",
+        "name": "Smaug the Impenetrable",
+        "manaCost": "{5}{B}{R}",
+        "cmc": 7,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Dragon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying, indestructible, haste\nWhenever Smaug is dealt noncombat damage, create that many Treasure tokens.",
+        "power": "8",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Indestructible",
+          "Treasure",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7d888190da7958e6eeaeaec1532d1654c2115973e2a7c0d9b00c1d5fb8e72818",
+      "card": {
+        "oracleId": "c68b4003-e539-4b88-acc9-e95c100173c0",
+        "scryfallId": "779cdad3-9d90-4de1-8071-f772fb85142b",
+        "name": "Cerebral Vortex",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target player draws two cards, then Cerebral Vortex deals damage to that player equal to the number of cards they've drawn this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "525db0c328c87f442ba7225c3061f5d03b87961afa4d41a8fa9f8415c9623888",
+      "card": {
+        "oracleId": "8fb7ad08-9bb2-49f1-8ed0-8cc8abca4fe0",
+        "scryfallId": "874eadb6-602e-47dc-8094-82e37ac89c94",
+        "name": "Peer Past the Veil",
+        "manaCost": "{2}{R}{G}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Discard your hand. Then draw X cards, where X is the number of card types among cards in your graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c981b9467b4167cb3c5e941d263b5bcbf0c222003ae6d6bf528518c26b17b211",
+      "card": {
+        "oracleId": "7f885ffc-7245-4f00-a903-6e088007c635",
+        "scryfallId": "5552ca9b-0245-4f91-9646-a5b5443863a2",
+        "name": "Fight to the Death",
+        "manaCost": "{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy all blocking creatures and all blocked creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "95fdaff9bc8eb4dfe9ddca5f870753875ec072d5d676eb4ffacc4a6a78fe950e",
+      "card": {
+        "oracleId": "e4ecd56c-216d-4c3a-9dfa-09ae1be03e4f",
+        "scryfallId": "bea1e2c4-1671-4322-b8ba-e4e1a879cf37",
+        "name": "Niveous Wisps",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature becomes white until end of turn. Tap that creature.\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "154f46f745c46f925be9d80033406f61705c56657b2f98fa381655dcafdccb39",
+      "card": {
+        "oracleId": "dcacb717-4ca4-47c0-9b23-26e4eb4ffdc8",
+        "scryfallId": "39e0c24f-2312-4b40-9cd1-2b83d501e485",
+        "name": "Ebony Owl Netsuke",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, this artifact deals 4 damage to that player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a61aceae064f4331e0468ff683bd29fb6af9a7fa8d6ec35df68d892182fc6b4f",
+      "card": {
+        "oracleId": "9285cdf1-ad25-4aee-a865-1bf0cc905183",
+        "scryfallId": "8700eb8d-1cc0-45ff-b769-c875ee6500ea",
+        "name": "Fear of the Dark",
+        "manaCost": "{4}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment Creature — Nightmare",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Nightmare"
+        ],
+        "oracleText": "Whenever this creature attacks, if defending player controls no Glimmer creatures, it gains menace and deathtouch until end of turn. (A creature with menace can't be blocked except by two or more creatures.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20668e6a0567b522e17d9b7cbb277651afed892b6ba62e0f2888b327c15a1c61",
+      "card": {
+        "oracleId": "db070312-9a27-435f-8b23-e538441103ec",
+        "scryfallId": "1bdbdfa8-aa28-4b3d-95e7-3d0e7e37f982",
+        "name": "Seize the Secrets",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "This spell costs {1} less to cast if you've committed a crime this turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)\nDraw two cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "22a6e24ae793619e810ce6aaa1e43dc55edc51f4a0a24115921b823e4ca6214b",
+      "card": {
+        "oracleId": "c1177f22-a1cf-4da3-a68d-ff954e878403",
+        "scryfallId": "fa4bf664-3b92-4598-b905-2bc090958c8b",
+        "name": "Goblin Arsonist",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Shaman"
+        ],
+        "oracleText": "When this creature dies, you may have it deal 1 damage to any target.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

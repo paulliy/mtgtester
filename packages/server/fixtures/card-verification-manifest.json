@@ -36871,6 +36871,684 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "3ceaeb1b-8b25-453d-ac09-e466cfdd9c77": {
+      "name": "Undying Evil",
+      "oracleSha256": "e85d22daba594e2bf861ff3a8ca6639051e0b13b640feff67a743e46284d1762",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature gains undying until end of turn. (When it dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+          "implementation": [
+            "interpreter: a target creature gains undying until end of turn (CR 702.93a, 613.1f)"
+          ],
+          "engineTestIds": [
+            "cards/undying-evil.test.ts::undying-evil-returns-the-bear",
+            "cards/undying-evil.test.ts::undying-evil-with-a-counter"
+          ],
+          "viewerScenarioIds": ["undying-evil-returns-the-bear", "undying-evil-with-a-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c6143f3-ad2c-4d7f-9041-aa59f01d8fb7": {
+      "name": "Haunted Fengraf",
+      "oracleSha256": "b9fcfbd26f0b387202b1ae89184f7417e23ae740bc7c0d3a53fce624f0ab73be",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/haunted-fengraf.test.ts::haunted-fengraf-makes-mana"],
+          "viewerScenarioIds": ["haunted-fengraf-makes-mana"]
+        },
+        {
+          "oracleText": "{3}, {T}, Sacrifice this land: Return a creature card at random from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: sacrifice this land to return a creature card at random"
+          ],
+          "engineTestIds": ["cards/haunted-fengraf.test.ts::haunted-fengraf-returns-a-creature"],
+          "viewerScenarioIds": ["haunted-fengraf-returns-a-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63afc3d1-7653-476e-838f-fc18d4a62a21": {
+      "name": "Mishra's Bauble",
+      "oracleSha256": "67e995d24d969af41fe8b237fbc9f5a4b5a78c7db9d74f0ad53b681dfa4ea5ec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+          "implementation": [
+            "interpreter: look at the top card of target player's library, then draw at the next upkeep (CR 701.20a, 603.7)"
+          ],
+          "engineTestIds": [
+            "cards/mishras-bauble.test.ts::mishras-bauble-looks-then-draws",
+            "cards/mishras-bauble.test.ts::mishras-bauble-no-draw-yet",
+            "static-lines-batch16.test.ts::Mishra's Bauble: only its controller sees the card, until it moves"
+          ],
+          "viewerScenarioIds": ["mishras-bauble-looks-then-draws", "mishras-bauble-no-draw-yet"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "494b31b2-27ef-4ca1-ac72-c2fcfc8a23a1": {
+      "name": "Weaver of Harmony",
+      "oracleSha256": "ab413afe566a37a04cb9faba0963d5142cf1106b6dc1d58d55fcefdc1c5f6c4e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other enchantment creatures you control get +1/+1.",
+          "implementation": ["interpreter: an anthem for your other enchantment creatures"],
+          "engineTestIds": [
+            "cards/weaver-of-harmony.test.ts::weaver-of-harmony-pumps-enchantment-creatures"
+          ],
+          "viewerScenarioIds": ["weaver-of-harmony-pumps-enchantment-creatures"]
+        },
+        {
+          "oracleText": "{G}, {T}: Copy target activated or triggered ability you control from an enchantment source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+          "implementation": [
+            "interpreter: copy an activated or triggered ability from an enchantment source (CR 707.10, 113.7)"
+          ],
+          "engineTestIds": ["cards/weaver-of-harmony.test.ts::weaver-of-harmony-copies-the-fount"],
+          "viewerScenarioIds": ["weaver-of-harmony-copies-the-fount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3d175a59-c1b4-43b8-8a1f-f7cbcefe130e": {
+      "name": "Wand of the Worldsoul",
+      "oracleSha256": "3da52f0e320b38616471c652374ecc0a38f59f18a6188177458b14c06a537ef9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/wand-of-the-worldsoul.test.ts::wand-of-the-worldsoul-enters-tapped"
+          ],
+          "viewerScenarioIds": ["wand-of-the-worldsoul-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Add {W}.",
+          "implementation": ["interpreter: {T}: Add {W}"],
+          "engineTestIds": [
+            "cards/wand-of-the-worldsoul.test.ts::wand-of-the-worldsoul-enters-tapped"
+          ],
+          "viewerScenarioIds": ["wand-of-the-worldsoul-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: The next spell you cast this turn has convoke.",
+          "implementation": [
+            "interpreter: the next spell you cast this turn has convoke (CR 702.51)"
+          ],
+          "engineTestIds": ["cards/wand-of-the-worldsoul.test.ts::wand-of-the-worldsoul-convokes"],
+          "viewerScenarioIds": ["wand-of-the-worldsoul-convokes"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2c5c8250-1860-42a1-a335-071f54830d37": {
+      "name": "Pariah",
+      "oracleSha256": "fc5a8038eb663338dd281da6aef1af2f0014d5888c342fff2f4f6c5676eef729",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/pariah.test.ts::pariah-takes-the-damage"],
+          "viewerScenarioIds": ["pariah-takes-the-damage"]
+        },
+        {
+          "oracleText": "All damage that would be dealt to you is dealt to enchanted creature instead.",
+          "implementation": [
+            "interpreter: damage that would be dealt to you is dealt to the enchanted creature instead (CR 614.9)"
+          ],
+          "engineTestIds": [
+            "cards/pariah.test.ts::pariah-takes-the-damage",
+            "cards/pariah.test.ts::pariah-the-creature-dies",
+            "static-lines-batch16.test.ts::Pariah: the redirected damage keeps its source and its abilities"
+          ],
+          "viewerScenarioIds": ["pariah-takes-the-damage", "pariah-the-creature-dies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b3d99ea0-d61f-4394-8913-b4057c38ff3e": {
+      "name": "Stonehewer Giant",
+      "oracleSha256": "31236f7ba075b6e18cf537ad794f9de02fdc52bff5a243abc76c2bc9dede6e85",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": ["cards/stonehewer-giant.test.ts::stonehewer-giant-vigilance"],
+          "viewerScenarioIds": ["stonehewer-giant-vigilance"]
+        },
+        {
+          "oracleText": "{1}{W}, {T}: Search your library for an Equipment card, put it onto the battlefield, attach it to a creature you control, then shuffle.",
+          "implementation": [
+            "interpreter: search for an Equipment card and attach it to a creature you control (CR 701.19, 301.5c)"
+          ],
+          "engineTestIds": ["cards/stonehewer-giant.test.ts::stonehewer-giant-arms-the-bear"],
+          "viewerScenarioIds": ["stonehewer-giant-arms-the-bear"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c7b044c3-3cfa-407e-bf20-2875e8e04b7b": {
+      "name": "Brazen Borrower // Petty Theft",
+      "oracleSha256": "62efb96494fc527e2143cfaebe8bed08f63c55126dd6e23fc1f92ad7206a7f08",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [
+            "cards/brazen-borrower-petty-theft.test.ts::brazen-borrower-flash-block"
+          ],
+          "viewerScenarioIds": ["brazen-borrower-flash-block"]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [
+            "cards/brazen-borrower-petty-theft.test.ts::brazen-borrower-flash-block"
+          ],
+          "viewerScenarioIds": ["brazen-borrower-flash-block"]
+        },
+        {
+          "oracleText": "This creature can block only creatures with flying.",
+          "implementation": ["interpreter: can block only creatures with flying (CR 509.1b)"],
+          "engineTestIds": [
+            "cards/brazen-borrower-petty-theft.test.ts::brazen-borrower-flash-block",
+            "cards/brazen-borrower-petty-theft.test.ts::brazen-borrower-cant-block-the-bear",
+            "static-lines-batch16.test.ts::Brazen Borrower: which attackers it can block"
+          ],
+          "viewerScenarioIds": [
+            "brazen-borrower-flash-block",
+            "brazen-borrower-cant-block-the-bear"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f898bf43-6a9c-46eb-b805-63cb12bab273": {
+      "name": "Cloakwood Hermit",
+      "oracleSha256": "0e99ba0d2f894875d2fffc50d2b3d283d57474657a248922799159ab439e89f5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"At the beginning of your end step, if a creature card was put into your graveyard from anywhere this turn, create two tapped 1/1 green Squirrel creature tokens.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have a quoted end-step ability with an intervening-if (CR 603.4)"
+          ],
+          "engineTestIds": [
+            "cards/cloakwood-hermit.test.ts::cloakwood-hermit-after-a-death",
+            "cards/cloakwood-hermit.test.ts::cloakwood-hermit-no-death",
+            "static-lines-batch16.test.ts::Cloakwood Hermit: the Squirrels enter tapped"
+          ],
+          "viewerScenarioIds": ["cloakwood-hermit-after-a-death", "cloakwood-hermit-no-death"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c45e96cb-2539-4e00-9fff-782a182c2f4b": {
+      "name": "Nezahal, Primal Tide",
+      "oracleSha256": "9a666627bdc5f6a220928ab7777a9f027b80270e7759d4e1ad9eeea83f88a627",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: can't be countered"],
+          "engineTestIds": [
+            "cards/nezahal-primal-tide.test.ts::nezahal-primal-tide-cant-be-countered"
+          ],
+          "viewerScenarioIds": ["nezahal-primal-tide-cant-be-countered"]
+        },
+        {
+          "oracleText": "You have no maximum hand size.",
+          "implementation": ["interpreter: no maximum hand size"],
+          "engineTestIds": [
+            "static-lines-batch16.test.ts::Nezahal, Primal Tide: no maximum hand size"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever an opponent casts a noncreature spell, draw a card.",
+          "implementation": ["interpreter: draws when an opponent casts a noncreature spell"],
+          "engineTestIds": ["cards/nezahal-primal-tide.test.ts::nezahal-primal-tide-draws"],
+          "viewerScenarioIds": ["nezahal-primal-tide-draws"]
+        },
+        {
+          "oracleText": "Discard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: discard three cards to exile it and return it tapped at the next end step (CR 603.7, 118.8)"
+          ],
+          "engineTestIds": ["cards/nezahal-primal-tide.test.ts::nezahal-primal-tide-blinks-tapped"],
+          "viewerScenarioIds": ["nezahal-primal-tide-blinks-tapped"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cef5361a-a189-4e05-a8b8-fc764aed73b9": {
+      "name": "All-Fates Scroll",
+      "oracleSha256": "8a9c70d1e942ccf64f39a1f1f456be6215317e2602b3d6ab070b86ef2890bdd9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: {T}: Add one mana of any color"],
+          "engineTestIds": ["cards/all-fates-scroll.test.ts::all-fates-scroll-makes-mana"],
+          "viewerScenarioIds": ["all-fates-scroll-makes-mana"]
+        },
+        {
+          "oracleText": "{7}, {T}, Sacrifice this artifact: Draw X cards, where X is the number of differently named lands you control.",
+          "implementation": [
+            "interpreter: draw a card for each differently named land you control"
+          ],
+          "engineTestIds": ["cards/all-fates-scroll.test.ts::all-fates-scroll-counts-names"],
+          "viewerScenarioIds": ["all-fates-scroll-counts-names"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "72dfd729-ebba-4bb1-83eb-54c2051fea3b": {
+      "name": "Infiltration Lens",
+      "oracleSha256": "0eacee1fb9da4a70af438bbc8e8c93d370e122afc460519c3a46a6b54641a736",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever equipped creature becomes blocked by a creature, you may draw two cards.",
+          "implementation": ["interpreter: blockedByCreature head; optional draw two"],
+          "engineTestIds": [
+            "cards/infiltration-lens.test.ts::infiltration-lens-blocked-draws",
+            "batch60.test.ts::infiltration-lens-unblocked"
+          ],
+          "viewerScenarioIds": ["infiltration-lens-blocked-draws"]
+        },
+        {
+          "oracleText": "Equip {1}",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "19d6a20b-4641-4c79-ae70-ed1ad5085472": {
+      "name": "Mirri the Cursed",
+      "oracleSha256": "dfca38409c3881f45ac0d6e1609d10ebd5d8f2c62d1992b7cf2473cfa85a0825",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, first strike, haste",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Mirri deals combat damage to a creature, put a +1/+1 counter on Mirri.",
+          "implementation": ["interpreter: dealsCombatDamageToCreature head; +1/+1 counter"],
+          "engineTestIds": ["cards/mirri-the-cursed.test.ts::mirri-the-cursed-grows-in-combat"],
+          "viewerScenarioIds": ["mirri-the-cursed-grows-in-combat"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce2fc562-7a71-4846-bfef-0a7c5f6c1ff3": {
+      "name": "Smaug the Impenetrable",
+      "oracleSha256": "3051347ba410fd6a7bf88828e2b60a33daf092fa75c1580be6a1c79c19af6143",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, indestructible, haste",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Smaug is dealt noncombat damage, create that many Treasure tokens.",
+          "implementation": [
+            "interpreter: dealtDamage head limited to noncombat; that many Treasure tokens"
+          ],
+          "engineTestIds": [
+            "cards/smaug-the-impenetrable.test.ts::smaug-the-impenetrable-treasures"
+          ],
+          "viewerScenarioIds": ["smaug-the-impenetrable-treasures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a51ec70d-1356-4403-a858-b99445bac54a": {
+      "name": "Predator Ooze",
+      "oracleSha256": "f146cd11a02d86cf15511c75b6f7665d89ba2630b0674578bf293380715c4eb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature.)",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, put a +1/+1 counter on it.",
+          "implementation": ["interpreter: attacks head; +1/+1 counter"],
+          "engineTestIds": ["cards/predator-ooze.test.ts::predator-ooze-eats-blocker"],
+          "viewerScenarioIds": ["predator-ooze-eats-blocker"]
+        },
+        {
+          "oracleText": "Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+          "implementation": [
+            "interpreter: dies head for a creature this one damaged this turn; +1/+1 counter"
+          ],
+          "engineTestIds": ["cards/predator-ooze.test.ts::predator-ooze-eats-blocker"],
+          "viewerScenarioIds": ["predator-ooze-eats-blocker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4681bcc2-8a46-44cd-8b04-6ab140904dea": {
+      "name": "Compost",
+      "oracleSha256": "a27ea84211b52628bcae65143ad983e26d4b34fd69b6052aacb26f40822f264e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a black card is put into an opponent's graveyard from anywhere, you may draw a card.",
+          "implementation": [
+            "interpreter: putIntoGraveyardFromAnywhere head for black cards; optional draw"
+          ],
+          "engineTestIds": [
+            "cards/compost.test.ts::compost-black-card",
+            "batch60.test.ts::compost-other-color"
+          ],
+          "viewerScenarioIds": ["compost-black-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "92c9b2fd-95d6-4937-aee2-67b4bb8ca29d": {
+      "name": "Aerial Surveyor",
+      "oracleSha256": "1a056f64e229fb719b8e4d149429ff4150f9140c0adc031217921076bd9acd11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this Vehicle attacks, if defending player controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: attacks head; defending player controls more lands; fetch a basic Plains tapped"
+          ],
+          "engineTestIds": [
+            "cards/aerial-surveyor.test.ts::aerial-surveyor-behind-on-lands",
+            "batch60.test.ts::aerial-surveyor-level"
+          ],
+          "viewerScenarioIds": ["aerial-surveyor-behind-on-lands"]
+        },
+        {
+          "oracleText": "Crew 2",
+          "implementation": ["interpreter: crew"],
+          "engineTestIds": ["cards/aerial-surveyor.test.ts::aerial-surveyor-behind-on-lands"],
+          "viewerScenarioIds": ["aerial-surveyor-behind-on-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8242cd78-6675-43b5-8924-0a88c3aa6f76": {
+      "name": "Genji Glove",
+      "oracleSha256": "5e799ccfd684af5e39d8f4cdee79ac9835517e42fb4d5f6fecc725c95127993f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature has double strike.",
+          "implementation": ["interpreter: equipped creature has double strike"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.",
+          "implementation": [
+            "interpreter: attacks head; first combat phase of the turn; untap and an additional combat phase"
+          ],
+          "engineTestIds": ["cards/genji-glove.test.ts::genji-glove-two-combats"],
+          "viewerScenarioIds": ["genji-glove-two-combats"]
+        },
+        {
+          "oracleText": "Equip {3}",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "178b3fdf-dbee-4245-a811-b21ff8a24f66": {
+      "name": "Samut, Vizier of Naktamun",
+      "oracleSha256": "f2b301b7609b9221ada9eda92edea8889b2904fc9a80889ae1ebb05260781183",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike, vigilance, haste",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control deals combat damage to a player, if that creature entered this turn, draw a card.",
+          "implementation": [
+            "interpreter: combat damage to a player; that creature entered this turn; draw"
+          ],
+          "engineTestIds": [
+            "cards/samut-vizier-of-naktamun.test.ts::samut-vizier-of-naktamun-new-attacker",
+            "batch60.test.ts::samut-old-creature"
+          ],
+          "viewerScenarioIds": ["samut-vizier-of-naktamun-new-attacker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1bc44216-4e06-4f66-89b7-5c327004604e": {
+      "name": "Valakut, the Molten Pinnacle",
+      "oracleSha256": "bbe4c863ebad4e3d48b11d71df32f8008d0e5ac7a339a60f20e0f3046eb90caf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.",
+          "implementation": [
+            "interpreter: Mountain enters head; five others besides the one that entered; optional 3 damage"
+          ],
+          "engineTestIds": [
+            "cards/valakut-the-molten-pinnacle.test.ts::valakut-the-molten-pinnacle-sixth-mountain",
+            "batch60.test.ts::valakut-fifth-mountain"
+          ],
+          "viewerScenarioIds": ["valakut-the-molten-pinnacle-sixth-mountain"]
+        },
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fcae4f9d-8f81-42f9-93a3-82a482851bdd": {
+      "name": "Moonstone Harbinger",
+      "oracleSha256": "287f5a3085bdd0b560db2f9bd55bb9685fdd8dc5fa63ab5f7c2636df1d0cb4f5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, deathtouch",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn.",
+          "implementation": [
+            "interpreter: gainsLife and losesLife heads during your turn, once each turn; Bats get +1/+0 and deathtouch"
+          ],
+          "engineTestIds": [
+            "cards/moonstone-harbinger.test.ts::moonstone-harbinger-gains-life",
+            "batch60.test.ts::moonstone-harbinger-once"
+          ],
+          "viewerScenarioIds": ["moonstone-harbinger-gains-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0c9ec9a1-738a-4f69-b367-5dbf3d046bf1": {
+      "name": "Servant of the Stinger",
+      "oracleSha256": "2a760107d58f693a92de696a472d62dae5e7ab7b64357570ec6bc82a30368d70",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, if you've committed a crime this turn, you may sacrifice this creature. If you do, search your library for a card, put it into your hand, then shuffle. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+          "implementation": [
+            "interpreter: combat damage to a player; committed a crime this turn; sacrifice to search"
+          ],
+          "engineTestIds": [
+            "cards/servant-of-the-stinger.test.ts::servant-of-the-stinger-after-a-crime",
+            "batch60.test.ts::servant-of-the-stinger-no-crime"
+          ],
+          "viewerScenarioIds": ["servant-of-the-stinger-after-a-crime"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a6605c50-558e-417c-8c75-6c45b06d6e13": {
+      "name": "Cerulean Wisps",
+      "oracleSha256": "41fc920280c44beec1867a64909c1a48ccfcf13acd1da9949079028755c3f0f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature becomes blue until end of turn. Untap that creature.",
+          "implementation": ["interpreter: color set until end of turn; untap that creature"],
+          "engineTestIds": [
+            "cards/cerulean-wisps.test.ts::cerulean-wisps-turns-blue",
+            "batch60.test.ts::wisps"
+          ],
+          "viewerScenarioIds": ["cerulean-wisps-turns-blue"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/cerulean-wisps.test.ts::cerulean-wisps-turns-blue"],
+          "viewerScenarioIds": ["cerulean-wisps-turns-blue"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d14c633d-977a-4f78-85c2-88582b3c3670": {
+      "name": "Grapple with the Past",
+      "oracleSha256": "b7b77a6061f4fbb4a9f4b49581010abab92f3b6010c7993dea63e59c1048f39f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Mill three cards, then you may return a creature or land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
+          "implementation": [
+            "interpreter: mill three; optional return of a creature or land card from the graveyard"
+          ],
+          "engineTestIds": ["cards/grapple-with-the-past.test.ts::grapple-with-the-past-returns"],
+          "viewerScenarioIds": ["grapple-with-the-past-returns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "39da2aa8-f4d9-44f6-a446-488beaec821f": {
+      "name": "Wrap in Vigor",
+      "oracleSha256": "a7f42c9e1f86772bb48b41e30d11986fc44532ac91d5f78d5b0d586b27a792f8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Regenerate each creature you control.",
+          "implementation": ["interpreter: regenerateEach creature you control"],
+          "engineTestIds": ["cards/wrap-in-vigor.test.ts::wrap-in-vigor-saves-team"],
+          "viewerScenarioIds": ["wrap-in-vigor-saves-team"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f885ffc-7245-4f00-a903-6e088007c635": {
+      "name": "Fight to the Death",
+      "oracleSha256": "c981b9467b4167cb3c5e941d263b5bcbf0c222003ae6d6bf528518c26b17b211",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all blocking creatures and all blocked creatures.",
+          "implementation": ["interpreter: destroyEach blocking or blocked creature"],
+          "engineTestIds": [
+            "cards/fight-to-the-death.test.ts::fight-to-the-death-blocked-and-blocking"
+          ],
+          "viewerScenarioIds": ["fight-to-the-death-blocked-and-blocking"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3ae456e4-cb35-47be-b654-051e288622fe": {
+      "name": "Release to Memory",
+      "oracleSha256": "8e7645fa53b229a083e8a738e569c927e589bab5a6c36f4aa895ea7f3aaf65d3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target opponent's graveyard. For each creature card exiled this way, create a 1/1 colorless Spirit creature token.",
+          "implementation": [
+            "interpreter: exile the graveyard; a Spirit for each creature card exiled"
+          ],
+          "engineTestIds": ["cards/release-to-memory.test.ts::release-to-memory-spirits"],
+          "viewerScenarioIds": ["release-to-memory-spirits"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c68b4003-e539-4b88-acc9-e95c100173c0": {
+      "name": "Cerebral Vortex",
+      "oracleSha256": "7d888190da7958e6eeaeaec1532d1654c2115973e2a7c0d9b00c1d5fb8e72818",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws two cards, then Cerebral Vortex deals damage to that player equal to the number of cards they've drawn this turn.",
+          "implementation": [
+            "interpreter: target player draws two; damage from cardsDrawnThisTurnByTarget"
+          ],
+          "engineTestIds": ["cards/cerebral-vortex.test.ts::cerebral-vortex-draw-then-burn"],
+          "viewerScenarioIds": ["cerebral-vortex-draw-then-burn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8ce9afd9-0c96-42a2-a534-d92ae04f0151": {
+      "name": "Feast on the Fallen",
+      "oracleSha256": "d71c94592056994b55cfbe58c7b09bf9926daa53ad168c546cb7e2cbdc2fa158",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each upkeep, if an opponent lost life last turn, put a +1/+1 counter on target creature you control.",
+          "implementation": [
+            "interpreter: each upkeep; an opponent lost life last turn; +1/+1 counter"
+          ],
+          "engineTestIds": ["cards/feast-on-the-fallen.test.ts::feast-on-the-fallen-after-damage"],
+          "viewerScenarioIds": ["feast-on-the-fallen-after-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -63,6 +63,7 @@ import {
 import type { CountSlotAllocator, SlotAllocator } from './subject';
 import { parseCountPhrase, parseDamageAmount, parseDynamicCountValue } from './amount';
 import { INTERVENING_IF_RE, parseConditionClause } from './condition';
+import { parseEventCondition } from './event-conditions';
 import { parseTriggerHead } from './trigger-event';
 import type { Condition } from '../condition';
 import type { ProtectedCardType, ProtectionQuality, StaticEffect } from '../continuous-types';
@@ -115,6 +116,7 @@ import { parseEachPlayerSentence } from './each-player';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
+import { parseActivatedSentence } from './activated-sentences';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { parseDoublePower } from './double-power';
@@ -158,6 +160,7 @@ const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
   'grantProtectionUntilEot',
   'grantChosenColorProtectionUntilEot',
   'changeCharacteristics',
+  'rewriteUntilEot',
 ]);
 
 /** Whether every effect so far that names `target` left that permanent on the battlefield. */
@@ -212,7 +215,7 @@ const STEALABLE_TARGET_KINDS: ReadonlySet<TargetKind> = new Set<TargetKind>([
  * "trample and haste", "flying, vigilance, and lifelink": plain implemented keywords only. A
  * quoted ability, protection or ward in the list is refused rather than dropped.
  */
-function parseGrantedKeywordList(text: string): KeywordAbility[] | null {
+export function parseGrantedKeywordList(text: string): KeywordAbility[] | null {
   if (/["{]|protection|ward/.test(text)) return null;
   const words = text
     .split(/,\s*(?:and\s+)?|\s+and\s+/)
@@ -264,6 +267,12 @@ export function splitSentences(line: string): string[] {
     line
       // A sentence that ends inside its quotation: `… with "~ can't block." Creatures you control …`.
       .replace(/("(?:~|this token) can't block)\."(?=\s|$)/gi, '$1".')
+      // "Choose any number of target creatures. Each of those creatures gains persist …" (Cauldron
+      // of Souls) is one instruction to the creatures chosen.
+      .replace(
+        /\bchoose (any number of target creatures)\. each of those creatures (gains?) /i,
+        '$1 each gain ',
+      )
       .split(/(?<=\.)\s+/)
       .map((s) => s.trim().replace(/\.$/, ''))
       .filter((s) => s.length > 0)
@@ -2133,6 +2142,22 @@ export function parseExileReturnAtNextEndStepBlock(
     .match(
       /^exile (another )?target (permanent|creature|nonland permanent|attacking creature an opponent controls)( you own| you control)?\. (?:return (?:that card|it) to the battlefield under (its owner's|your) control at the beginning of the next end step|at the beginning of the next end step, return (?:that card|it) to the battlefield( tapped)? under (its owner's|your) control( with a \+1\/\+1 counter on it)?)$/,
     );
+  // "Exile ~. Return it to the battlefield tapped under its owner's control at the beginning of the
+  // next end step." (Nezahal).
+  const self = body
+    .trim()
+    .match(
+      /^exile (?:~|this creature)\. return it to the battlefield( tapped)? under its owner's control at the beginning of the next end step\.?$/,
+    );
+  if (self !== null)
+    return [
+      {
+        op: 'exileTargetReturnAtNextEndStep',
+        target: 'source',
+        returnUnder: 'owner',
+        ...(self[1] === undefined ? {} : { tapped: true as const }),
+      },
+    ];
   if (m === null) return null;
   const under = m[4] ?? m[6];
   const parts: Selector[] = [];
@@ -2408,7 +2433,7 @@ function parseEffectSentenceUntraced(
     /** The previous sentence's counter group (`lastMassCounterSelector`). */
     lastMassSelector?: Selector;
     /** What the previous sentence destroyed, exiled or moved (`earlierEffects`). */
-    lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean };
+    lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean; cards?: true };
     lastCardTarget?: number;
     triggerObject?: boolean;
     /** Every head's subject is the source itself ("Whenever ~ attacks"): a bare "it" is the source. */
@@ -3016,6 +3041,8 @@ function parseEffectSentenceUntraced(
     const target = opts.lastTarget;
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
       return [{ op: 'untapTarget', target }];
+    // "Target creature becomes white until end of turn. Tap that creature." (Niveous Wisps)
+    if (/^tap (?:that creature|that permanent|it)$/.test(s)) return [{ op: 'tapTarget', target }];
     // "Tap target creature an opponent controls. That creature doesn't untap during its
     // controller's next untap step." (Abominable Treefolk). In a trigger, "that creature" could
     // name the trigger's own object, so only "it" is read there.
@@ -3758,6 +3785,8 @@ function parseEffectSentenceUntraced(
   if (s === "exile target player's graveyard") {
     return [{ op: 'exileTargetPlayerGraveyard', target: alloc('player') }];
   }
+  if (s === "exile target opponent's graveyard")
+    return [{ op: 'exileTargetPlayerGraveyard', target: alloc('player', undefined, 'opponent') }];
   if (s === 'exile target attacking or blocking creature') {
     return [{ op: 'exile', target: alloc('creature', { kind: 'inCombat' }) }];
   }
@@ -6167,7 +6196,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   let triggersOncePerTurn = false;
   let doOnceEachTurn = false;
   const implicitCondition = head.implicitCondition;
-  const eventCondition = head.eventCondition;
+  let eventCondition = head.eventCondition;
 
   if (continuation.length > 0) body += '\n' + continuation;
 
@@ -6296,9 +6325,25 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       return null;
     condition = { kind: 'sourceMatches', selector: { kind: 'hasAnyCounter' } };
     body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    heads.every((head) => head.when === 'attacks') &&
+    /^you attacked with creatures with total power \d+ or greater this combat$/.test(iff[1]!)
+  ) {
+    // Pack tactics (Battle Cry Goblin): fixed as attackers are declared, so it is part of the
+    // event and what the attackers' power is later doesn't matter (card ruling).
+    eventCondition = {
+      kind: 'compareValues',
+      left: { kind: 'totalPowerOfAttackers' },
+      cmp: '>=',
+      right: { kind: 'const', n: Number(/\d+/.exec(iff[1]!)![0]) },
+    };
+    body = iff[2] as string;
   } else if (iff !== null) {
-    const parsed = parseConditionClause(iff[1] as string, card);
+    const event = parseEventCondition(iff[1] as string, heads, card);
+    const parsed = event?.condition ?? parseConditionClause(iff[1] as string, card);
     if (parsed === null) return null;
+    if (event !== null) heads = event.heads;
     condition = parsed;
     body = iff[2] as string;
   }
@@ -7226,6 +7271,9 @@ export function parseEffectSentence(
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
     parseMassEffect(plainLower, args[1], args[2], args[3] ?? {}) ??
     parseStackTargetSentence(plainLower, args[1], args[2]) ??
+    parseActivatedSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
+    ) ??
     parseSetMechanicSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseReflexiveAbility(text, args[2]),
     ) ??
