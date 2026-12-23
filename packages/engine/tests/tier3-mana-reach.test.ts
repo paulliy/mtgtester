@@ -173,7 +173,9 @@ describe('Tier 3 mana-system reach', () => {
       }),
     );
     const stackSpell = ctx.state.stack.at(-1)!;
-    expect(stackSpell.ability?.cantBeCountered).toBe(true);
+    // On this spell, not on what a copy of it would carry.
+    expect(stackSpell.cantBeCountered).toBe(true);
+    expect(stackSpell.ability?.cantBeCountered).toBeUndefined();
 
     pump(
       executeAbility(

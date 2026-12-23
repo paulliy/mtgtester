@@ -1056,7 +1056,7 @@ function* proposeCast(
   castingAdditionalCosts.push(
     ...additionalCostChoiceCosts(abilityDef, payload.additionalCostChoice),
   );
-  let ability = resolveCastAbility(
+  const ability = resolveCastAbility(
     abilityDef,
     selectedModes,
     obj.name,
@@ -1214,7 +1214,8 @@ function* proposeCast(
     player.energy -= energyAlternativeCostToPay;
     emit(ctx, 'energy', { amount: -energyAlternativeCostToPay, total: player.energy }, player.id);
   }
-  if (manaPayment.spellCantBeCountered) ability = { ...ability, cantBeCountered: true };
+  // On the spell, not its ability: a copy was not cast with that mana (Cavern of Souls).
+  if (manaPayment.spellCantBeCountered) spellEntry.cantBeCountered = true;
   const costFacts = yield* paySpellAdditionalCosts(
     ctx,
     player,
