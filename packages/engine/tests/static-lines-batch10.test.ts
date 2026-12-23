@@ -54,6 +54,7 @@ const support = [
     'Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)',
     ['1', '1'],
   ),
+  card('Scenario Hush', 'Enchantment', '{G}', 'Flash\nCreatures lose all abilities.'),
   card('Scenario Taunt', 'Instant', '{R}', "Goad all creatures you don't control."),
   card('Scenario Flood', 'Sorcery', '{U}', 'Target player mills ten cards.'),
   card('Scenario Pact', 'Sorcery', '{1}', 'You gain 5 life.'),
@@ -551,6 +552,22 @@ describe('land abilities', () => {
         ],
       }),
     ).toEqual([]);
+  });
+
+  it('Hall of the Bandit Lord: haste starts as the mana is spent (CR 613.7)', () => {
+    const run = (first: string, second: string, rule: Record<string, unknown>) =>
+      play('Hall of the Bandit Lord', {
+        seats: {
+          P1: {
+            battlefield: ['Hall of the Bandit Lord', 'Forest'],
+            hand: ['Scenario Ambusher', 'Scenario Hush'],
+          },
+        },
+        script: [p1(`/^Cast ${first}/`), p1(`/^Cast ${second}/`)],
+        expect: [life('P1', 37), { keywords: { card: 'Scenario Ambusher', ...rule } }],
+      });
+    // Scenario Hush resolves while the creature spell waits, so its ability loss is newer.
+    expect(run('Scenario Ambusher', 'Scenario Hush', { lacks: ['haste'] })).toEqual([]);
   });
 
   it("Thousand-Year Elixir does nothing for an opponent's creatures", () => {
