@@ -17,6 +17,7 @@ import type {
   ManaRider,
   ManaEntry,
   ManaRestriction,
+  ManaHasteGrant,
   ManaSpendTrigger,
   ManaAbilitySpec,
 } from '../cards/ability';
@@ -276,6 +277,9 @@ export interface ManaSource {
   spendTrigger?: ManaSpendTrigger;
   /** If this mana is spent to cast a spell, that spell becomes uncounterable. */
   uncounterableSpell?: true;
+  uncounterableWhen?: ManaRestriction;
+  /** If this mana is spent on such a spell, that spell gains haste. */
+  hasteWhen?: ManaHasteGrant;
   /** Rides onto the mana produced — it survives the end-of-step drain (Klauth). */
   persistent?: boolean;
   /**

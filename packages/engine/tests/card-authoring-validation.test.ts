@@ -190,15 +190,17 @@ describe('card authoring validation', () => {
       ]);
       expect(messages(destroyFirst(3))).toEqual([]);
       // A token spec outside an effect is read with no scope at all.
-      expect(messages({ tokenCreationReplacement: spirit(scoped) })).toEqual([
-        `override.def.tokenCreationReplacement.power: ${FIXED}`,
-        `override.def.tokenCreationReplacement.toughness: ${FIXED}`,
+      const replacementMaking = (power: unknown) => ({
+        ruleStatics: [
+          { kind: 'tokenCreationReplacement', when: 'token', how: 'plusOne', token: spirit(power) },
+        ],
+      });
+      expect(messages(replacementMaking(scoped))).toEqual([
+        `override.def.ruleStatics[0].token.power: ${FIXED}`,
+        `override.def.ruleStatics[0].token.toughness: ${FIXED}`,
       ]);
       for (const power of [1, { kind: 'cardTypesInAllGraveyards' }])
-        expect(
-          messages({ tokenCreationReplacement: spirit(power) }),
-          JSON.stringify(power),
-        ).toEqual([]);
+        expect(messages(replacementMaking(power)), JSON.stringify(power)).toEqual([]);
       // A layer-only value throws when a resolving ability reads it.
       expect(messages(tokenOn(spirit({ kind: 'timesAttackedThisTurn' })))).toEqual([
         'override.def.spellAbility.effects[0].spec.power: a token power and toughness cannot read a value that exists only in a layer',

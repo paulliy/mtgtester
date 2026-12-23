@@ -2047,7 +2047,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn",
+          "description": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.",
           "effects": [
             {
               "count": {
@@ -2062,6 +2062,7 @@
         },
         "costs": [
           {
+            "allowSelf": true,
             "kind": "sacrificeOther",
             "selector": {
               "kind": "allOf",
@@ -33943,7 +33944,28 @@
     "name": "Queen Allenal of Ruadach",
     "oracleId": "5f04d4b0-2c75-4f2d-97d5-96220b624b17",
     "power": null,
-    "ruleStatics": [],
+    "ruleStatics": [
+      {
+        "how": "plusOne",
+        "kind": "tokenCreationReplacement",
+        "token": {
+          "colors": [
+            "W"
+          ],
+          "name": "Soldier",
+          "power": 1,
+          "subtypes": [
+            "Soldier"
+          ],
+          "toughness": 1,
+          "typeLine": "Token Creature — Soldier",
+          "types": [
+            "Creature"
+          ]
+        },
+        "when": "Creature"
+      }
+    ],
     "scryfallId": "b44b4e8b-7675-4c6a-a16a-92f8b6a0259f",
     "spellAbility": null,
     "staticEffects": [
@@ -33998,21 +34020,6 @@
     "supertypes": [
       "Legendary"
     ],
-    "tokenCreationReplacement": {
-      "colors": [
-        "W"
-      ],
-      "name": "Soldier",
-      "power": 1,
-      "subtypes": [
-        "Soldier"
-      ],
-      "toughness": 1,
-      "typeLine": "Creature — Soldier",
-      "types": [
-        "Creature"
-      ]
-    },
     "toughness": null,
     "triggers": [],
     "typeLine": "Legendary Creature — Elf Noble",
@@ -35738,17 +35745,7 @@
     "loyalty": null,
     "manaAbilities": [
       {
-        "spendTrigger": {
-          "ability": {
-            "description": "it gains haste until end of turn",
-            "effects": [
-              {
-                "op": "grantHasteToResolvingSpell"
-              }
-            ],
-            "kind": "triggered",
-            "targets": []
-          },
+        "hasteWhen": {
           "when": {
             "description": "a dragon creature spell",
             "filter": {
@@ -51792,7 +51789,26 @@
     "power": 1,
     "ruleStatics": [
       {
-        "kind": "artifactTokenCreatesThopter"
+        "how": "plusOne",
+        "kind": "tokenCreationReplacement",
+        "token": {
+          "colors": [],
+          "keywords": [
+            "flying"
+          ],
+          "name": "Thopter",
+          "power": 1,
+          "subtypes": [
+            "Thopter"
+          ],
+          "toughness": 1,
+          "typeLine": "Artifact Creature — Thopter",
+          "types": [
+            "Artifact",
+            "Creature"
+          ]
+        },
+        "when": "Artifact"
       }
     ],
     "scryfallId": "4c398d11-a2fc-43e2-96e9-7f3383e1a43c",

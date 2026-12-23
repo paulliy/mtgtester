@@ -1,9 +1,9 @@
 import { withReadScope } from '../effects/layer-cache';
 import { copyData } from './copy-data';
 import { EngineBudgetError } from '../errors';
-import { CLUE, FOOD, THOPTER_1_1_FLYING, TREASURE } from '../cards/tokens';
+import { CLUE, FOOD, TREASURE } from '../cards/tokens';
 import { counterCount, expireCounterBoundAttackRestrictions, setCounterCount } from './counters';
-import { offBattlefieldTypes } from './off-battlefield-types';
+import { offBattlefieldSubtypes, offBattlefieldTypes } from './off-battlefield-types';
 import { playerProtectedFromEverything } from './phasing';
 import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
 import type { RoomDoor } from '../cards/spell-faces';
@@ -2349,33 +2349,6 @@ function registerTokenDef(ctx: GameContext, spec: TokenSpec): OracleId {
   return oracleId;
 }
 
-/**
- * The tokens `controllerId` creates when an effect makes `count` of `spec`, after "if you would
- * create a Clue, Food, or Treasure token, instead create one of each" (Academy Manufactor, CR
- * 614.1a). Each such replacement applies to every token the others made, so with `m` of them
- * `count` becomes `count * 3^(m-1)` of each kind. Only the kind the effect named keeps its own
- * spec and enters tapped if it was to; the other two are plain.
- */
-function clueFoodTreasurePlan(
-  ctx: GameContext,
-  spec: TokenSpec,
-  count: number,
-  controllerId: PlayerId,
-): Array<{ spec: TokenSpec; count: number; named: boolean }> {
-  const kinds = [CLUE, FOOD, TREASURE];
-  const named = kinds.find((kind) => spec.subtypes.includes(kind.subtypes[0]!));
-  const replacements = gatherRuleStatics(ctx).filter(
-    (entry) =>
-      entry.static.kind === 'createClueFoodAndTreasure' && entry.controllerId === controllerId,
-  ).length;
-  if (named === undefined || replacements === 0 || count <= 0)
-    return [{ spec, count, named: true }];
-  const each = count * 3 ** (replacements - 1);
-  // "Instead create one of each" creates the predefined tokens (CR 111.10), even in place of a
-  // token copy that is a Clue (Parcel Myr); `named` marks the kind the caller asked for.
-  return kinds.map((kind) => ({ spec: kind, count: each, named: kind === named }));
-}
-
 /** The object a token enters as, and the definition id its permanent keeps. */
 function tokenObject(
   ctx: GameContext,
@@ -2509,14 +2482,27 @@ export function createToken(
 
 /**
  * One replacement that modifies a token-creation event under its controller (CR 614.1a):
- * "twice that many" (Doubling Season, Parallel Lives) or "those tokens plus an additional
- * <token>" (Queen Allenal of Ruadach for creature tokens, Stridehangar Automaton for artifact
- * tokens). `id` is unique per source instance, so two Stridehangars are two replacements.
+ * "twice that many" (Doubling Season, Parallel Lives); "those tokens plus an additional <token>"
+ * (Queen Allenal of Ruadach for creature tokens, Stridehangar Automaton for artifact tokens), or
+ * one for `each` token watched (Bilbo, Fellow Conspirator); "that many <token>s are created
+ * instead" (Divine Visitation); "instead create one of each" (Academy Manufactor). `id` is unique
+ * per source instance, so two Stridehangars are two replacements.
  */
 export type TokenReplacement = { id: string; sourceCardId: string } & (
   | { kind: 'multiply'; multiplier: number }
-  | { kind: 'add'; extra: TokenSpec; requires: 'Creature' | 'Artifact' }
+  | { kind: 'add'; extra: TokenSpec; requires: WatchedToken; each?: true }
+  | { kind: 'instead'; spec: TokenSpec; requires: WatchedToken }
+  | { kind: 'oneOfEach' }
 );
+
+type WatchedToken = Extract<RuleStatic, { kind: 'tokenCreationReplacement' }>['when'];
+
+/** The kinds Academy Manufactor watches and makes. */
+const CLUE_FOOD_TREASURE: readonly TokenSpec[] = [CLUE, FOOD, TREASURE];
+
+function tokenIs(spec: TokenSpec, kind: WatchedToken): boolean {
+  return kind === 'token' || spec.types.includes(kind) || spec.subtypes.includes(kind);
+}
 
 /** The tokens of one creation event after its replacements, grouped by spec. */
 export interface TokenGroup {
@@ -2549,54 +2535,138 @@ export function tokenReplacementsFor(ctx: GameContext, controllerId: PlayerId): 
         kind: 'multiply',
         multiplier: entry.static.multiplier,
       });
-    else if (entry.static.kind === 'artifactTokenCreatesThopter')
+    else if (entry.static.kind === 'createClueFoodAndTreasure')
       replacements.push({
         id: nextId(entry.sourceCardId),
         sourceCardId: entry.sourceCardId,
-        kind: 'add',
-        extra: THOPTER_1_1_FLYING,
-        requires: 'Artifact',
+        kind: 'oneOfEach',
       });
-  }
-  for (const candidate of ctx.state.battlefield) {
-    if (candidate.controllerId !== controllerId) continue;
-    const extra = ctx.defs.get(candidate.oracleId)?.tokenCreationReplacement;
-    if (extra !== undefined)
-      replacements.push({
-        id: nextId(candidate.cardId),
-        sourceCardId: candidate.cardId,
-        kind: 'add',
-        extra,
-        requires: 'Creature',
-      });
+    else if (entry.static.kind === 'tokenCreationReplacement') {
+      const { how, when, token } = entry.static;
+      const source = { id: nextId(entry.sourceCardId), sourceCardId: entry.sourceCardId };
+      replacements.push(
+        how === 'instead'
+          ? { ...source, kind: 'instead', spec: token, requires: when }
+          : {
+              ...source,
+              kind: 'add',
+              extra: token,
+              requires: when,
+              ...(how === 'plusEach' ? { each: true as const } : {}),
+            },
+      );
+    }
   }
   return replacements;
 }
 
+/** Does this replacement change these tokens of the event? */
+function tokenReplacementWatches(group: TokenGroup, replacement: TokenReplacement): boolean {
+  if (group.count <= 0) return false;
+  switch (replacement.kind) {
+    case 'multiply':
+      return true;
+    case 'oneOfEach':
+      return CLUE_FOOD_TREASURE.some((kind) => group.spec.subtypes.includes(kind.subtypes[0]!));
+    case 'add':
+    case 'instead':
+      return tokenIs(group.spec, replacement.requires);
+  }
+}
+
 function tokenReplacementApplies(groups: readonly TokenGroup[], replacement: TokenReplacement) {
-  if (replacement.kind === 'multiply') return groups.some((group) => group.count > 0);
-  return groups.some((group) => group.count > 0 && group.spec.types.includes(replacement.requires));
+  return groups.some((group) => tokenReplacementWatches(group, replacement));
 }
 
 function applyTokenReplacement(
   groups: readonly TokenGroup[],
   replacement: TokenReplacement,
 ): TokenGroup[] {
-  return replacement.kind === 'multiply'
-    ? groups.map((group) =>
+  switch (replacement.kind) {
+    case 'multiply':
+      return groups.map((group) =>
         group.multiplied === true
           ? group
           : { ...group, count: group.count * replacement.multiplier },
-      )
-    : [...groups, { spec: replacement.extra, count: 1, named: false, added: true }];
+      );
+    case 'add': {
+      const count =
+        replacement.each === true
+          ? groups
+              .filter((group) => tokenReplacementWatches(group, replacement))
+              .reduce((total, group) => total + group.count, 0)
+          : 1;
+      // "Instead create a Food token and a Treasure token" (Bilbo) makes the predefined Food
+      // (CR 111.10) even in place of a token copy that is a Food (Gingerbrute).
+      const kind =
+        replacement.each === true
+          ? CLUE_FOOD_TREASURE.find((token) => token.name === replacement.requires)
+          : undefined;
+      const kept =
+        kind === undefined
+          ? groups
+          : groups.map((group) =>
+              tokenReplacementWatches(group, replacement)
+                ? { ...group, spec: tokenMadeInstead(group.spec, kind) }
+                : group,
+            );
+      return [...kept, { spec: replacement.extra, count, named: false, added: true }];
+    }
+    case 'instead':
+      return groups.map((group) =>
+        tokenReplacementWatches(group, replacement)
+          ? { ...group, spec: tokenMadeInstead(group.spec, replacement.spec) }
+          : group,
+      );
+    case 'oneOfEach': {
+      const out: TokenGroup[] = [];
+      for (const group of groups) {
+        if (!tokenReplacementWatches(group, replacement)) {
+          out.push(group);
+          continue;
+        }
+        // "Instead create one of each" creates the predefined tokens (CR 111.10), even in place of
+        // a token copy that is a Clue (Parcel Myr); `named` marks the kind the caller asked for.
+        for (const kind of CLUE_FOOD_TREASURE) {
+          const named = group.named && group.spec.subtypes.includes(kind.subtypes[0]!);
+          const same = out.find(
+            (other) =>
+              other.spec === kind &&
+              other.added === group.added &&
+              other.multiplied === group.multiplied &&
+              other.withCounters === group.withCounters,
+          );
+          if (same === undefined) out.push({ ...group, spec: kind, named });
+          else {
+            same.count += group.count;
+            same.named ||= named;
+          }
+        }
+      }
+      return out;
+    }
+  }
 }
 
 /**
- * The order applied where the controller is not asked: additions before doublers, the most
- * tokens (what a player picks in practice). `chooseTokenReplacementOrder` asks instead.
+ * A token whose characteristics a replacement replaced entirely (Divine Visitation): what else the
+ * effect said about it ("it gains haste until end of turn") still applies.
+ */
+function tokenMadeInstead(original: TokenSpec, spec: TokenSpec): TokenSpec {
+  return original.grantHasteUntilEot === true ? { ...spec, grantHasteUntilEot: true } : spec;
+}
+
+/**
+ * The order applied where the controller is not asked, the most tokens (what a player picks in
+ * practice): additions, then "one of each", then doublers, and other tokens instead last.
+ * `chooseTokenReplacementOrder` asks instead.
  */
 function defaultTokenReplacement(applicable: readonly TokenReplacement[]): TokenReplacement {
-  return applicable.find((replacement) => replacement.kind === 'add') ?? applicable[0]!;
+  for (const kind of ['add', 'oneOfEach', 'multiply'] as const) {
+    const found = applicable.find((replacement) => replacement.kind === kind);
+    if (found !== undefined) return found;
+  }
+  return applicable[0]!;
 }
 
 /**
@@ -2625,6 +2695,21 @@ function replaceTokenEvent(
   }
 }
 
+function describeTokenReplacement(replacement: TokenReplacement): string {
+  switch (replacement.kind) {
+    case 'multiply':
+      return `${replacement.multiplier === 2 ? 'twice' : `${replacement.multiplier} times`} that many tokens`;
+    case 'add':
+      return replacement.each === true
+        ? `a ${replacement.extra.name} token for each ${replacement.requires} token too`
+        : `those tokens plus a ${replacement.extra.name} token`;
+    case 'instead':
+      return `${replacement.spec.name} tokens instead`;
+    case 'oneOfEach':
+      return 'a Clue, a Food and a Treasure instead';
+  }
+}
+
 /** A tally of an outcome, to tell orders apart: how many tokens of each spec. */
 function tokenOutcomeKey(groups: readonly TokenGroup[]): string {
   const tally = new Map<string, number>();
@@ -2639,7 +2724,7 @@ function tokenOutcomeKey(groups: readonly TokenGroup[]): string {
 /**
  * The tokens `controllerId` creates when an effect would create `count` `spec` tokens, after
  * every replacement: `order` is the order its controller chose (replacement ids); absent, the
- * default order. Academy Manufactor applies last; it commutes with every other replacement here.
+ * default order.
  */
 export function planTokenCreation(
   ctx: GameContext,
@@ -2661,26 +2746,13 @@ function planTokenCreationIn(
   controllerId: PlayerId,
   order?: readonly string[],
 ): TokenGroup[] {
-  const groups = replaceTokenEvent(
-    initial,
-    tokenReplacementsFor(ctx, controllerId),
-    (applicable) => {
-      for (const id of order ?? []) {
-        const chosen = applicable.find((replacement) => replacement.id === id);
-        if (chosen !== undefined) return chosen;
-      }
-      return defaultTokenReplacement(applicable);
-    },
-  );
-  return groups.flatMap((group) =>
-    clueFoodTreasurePlan(ctx, group.spec, group.count, controllerId).map((plan) => ({
-      spec: plan.spec,
-      count: plan.count,
-      named: group.named && plan.named,
-      ...(group.added === true ? { added: true as const } : {}),
-      ...(group.withCounters !== undefined ? { withCounters: group.withCounters } : {}),
-    })),
-  );
+  return replaceTokenEvent(initial, tokenReplacementsFor(ctx, controllerId), (applicable) => {
+    for (const id of order ?? []) {
+      const chosen = applicable.find((replacement) => replacement.id === id);
+      if (chosen !== undefined) return chosen;
+    }
+    return defaultTokenReplacement(applicable);
+  });
 }
 
 /**
@@ -2712,7 +2784,8 @@ function* chooseTokenEventOrder(
     ? `${total} ${first.spec.name} token${total === 1 ? '' : 's'}`
     : `${total} tokens`;
   const all = withReadScope(ctx, () => tokenReplacementsFor(ctx, controllerId));
-  if (!all.some((r) => r.kind === 'add') || !all.some((r) => r.kind === 'multiply')) return chosen;
+  // Doublers and "one of each" give the same tokens in any order.
+  if (all.length < 2 || !all.some((r) => r.kind === 'add' || r.kind === 'instead')) return chosen;
   const outcomeAfter = (groups: readonly TokenGroup[], first: TokenReplacement): string => {
     const rest = all.filter((r) => r !== first && !chosen.includes(r.id));
     let next = applyTokenReplacement(groups, first);
@@ -2741,10 +2814,7 @@ function* chooseTokenEventOrder(
           (perm) => perm.cardId === replacement.sourceCardId,
         );
         const name = source?.name ?? replacement.sourceCardId;
-        const description =
-          replacement.kind === 'multiply'
-            ? `${name}: ${replacement.multiplier === 2 ? 'twice' : `${replacement.multiplier} times`} that many tokens`
-            : `${name}: those tokens plus a ${replacement.extra.name} token`;
+        const description = `${name}: ${describeTokenReplacement(replacement)}`;
         return plainOption({ type: 'tokenReplacement', description, verb: description });
       }),
     };
@@ -2809,40 +2879,6 @@ function createPlannedTokens(
     else ctx.enteringTogether = outer;
   }
   return { created, named, effects };
-}
-
-/**
- * Add the extra tokens of the "those tokens plus an additional <token>" replacements (Queen
- * Allenal, Stridehangar Automaton) to a creation event whose doublers the caller already applied
- * itself. Only the few creation paths that build their own tokens use this; they apply doublers
- * first. Each replacement source adds its own token (CR 616.1f), and the extras enter tapped
- * when the others did.
- */
-export function applyTokenCreationReplacements(
-  ctx: GameContext,
-  spec: TokenSpec,
-  controllerId: PlayerId,
-  deferredEvents?: EnginePermanent[],
-  entersTapped = false,
-): void {
-  let groups: TokenGroup[] = [{ spec, count: 1, named: true }];
-  for (const replacement of tokenReplacementsFor(ctx, controllerId)) {
-    if (replacement.kind !== 'add' || !tokenReplacementApplies(groups, replacement)) continue;
-    groups = applyTokenReplacement(groups, replacement);
-  }
-  for (const group of groups) {
-    if (group.named) continue;
-    const token = createToken(
-      ctx,
-      group.spec,
-      controllerId,
-      false,
-      deferredEvents === undefined,
-      deferredEvents === undefined,
-      entersTapped,
-    );
-    deferredEvents?.push(token);
-  }
 }
 
 /**
@@ -2948,11 +2984,16 @@ export function createTokens(
   if (countIncludesMultiplier) {
     ({ created, effects } = createPlannedTokens(
       ctx,
-      clueFoodTreasurePlan(ctx, spec, count, controllerId),
+      withReadScope(ctx, () =>
+        replaceTokenEvent(
+          [{ spec, count, named: true }],
+          tokenReplacementsFor(ctx, controllerId).filter(({ kind }) => kind !== 'multiply'),
+          defaultTokenReplacement,
+        ),
+      ),
       controllerId,
       entersTapped,
     ));
-    applyTokenCreationReplacements(ctx, spec, controllerId, created, entersTapped);
   } else {
     ({ created, effects } = createPlannedTokens(
       ctx,
@@ -4669,7 +4710,7 @@ function stackSpellCandidate(
     controllerId: spell.controllerId,
     types: offBattlefieldTypes(ctx, def.types, spell.controllerId),
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes: offBattlefieldSubtypes(ctx, def, spell.controllerId),
     colors: def.colors,
     power: castSpellPower(ctx, spell),
     manaValue: spellManaValue(def, spell.announcedX),

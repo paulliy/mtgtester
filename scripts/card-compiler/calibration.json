@@ -1614,170 +1614,6 @@
       }
     },
     {
-      "id": "demolition-field",
-      "name": "Demolition Field",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 2,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "not",
-                    "of": {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    }
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "removeTargetAndControllerMaySearchBasicLand",
-                  "target": 0,
-                  "action": "destroy",
-                  "entersTapped": false
-                },
-                {
-                  "op": "searchLibrary",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "supertype",
-                        "value": "Basic"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    ]
-                  },
-                  "destinations": [
-                    {
-                      "zone": "battlefield",
-                      "tapped": false
-                    }
-                  ]
-                },
-                {
-                  "op": "shuffle"
-                }
-              ],
-              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "demolition-field~drop-effect-n",
-      "name": "Demolition Field",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: drop effect 0",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 2,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "not",
-                    "of": {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    }
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "searchLibrary",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "supertype",
-                        "value": "Basic"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    ]
-                  },
-                  "destinations": [
-                    {
-                      "zone": "battlefield",
-                      "tapped": false
-                    }
-                  ]
-                },
-                {
-                  "op": "shuffle"
-                }
-              ],
-              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "leyline-axe",
       "name": "Leyline Axe",
       "expected": "same",
@@ -2129,10 +1965,10 @@
       }
     },
     {
-      "id": "alandra-sky-dreamer~flip-optional-to-true",
+      "id": "alandra-sky-dreamer~drop-effect-n",
       "name": "Alandra, Sky Dreamer",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2142,118 +1978,9 @@
               "player": "you",
               "ordinalThisTurn": 5
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "pumpEachUntilEot",
-                "selector": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "self"
-                    },
-                    {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "subtype",
-                          "value": "Drake"
-                        },
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "power": {
-                  "kind": "countCardsInZone",
-                  "zone": "hand",
-                  "selector": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Battle"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Planeswalker"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  "owner": "you"
-                },
-                "toughness": {
-                  "kind": "countCardsInZone",
-                  "zone": "hand",
-                  "selector": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Battle"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Planeswalker"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  "owner": "you"
-                }
-              }
-            ],
+            "effects": [],
             "description": "Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand."
           }
         ]
@@ -2338,10 +2065,10 @@
       }
     },
     {
-      "id": "reyav-master-smith~widen-trigger-subject-drop-condition-n-",
+      "id": "reyav-master-smith~flip-optional-to-true",
       "name": "Reyav, Master Smith",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -2353,6 +2080,10 @@
                 "selector": {
                   "kind": "allOf",
                   "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
                     {
                       "kind": "type",
                       "value": "Creature"
@@ -2372,7 +2103,7 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -2387,8 +2118,8 @@
       }
     },
     {
-      "id": "samwise-gamgee",
-      "name": "Samwise Gamgee",
+      "id": "ob-nixilis-reignited",
+      "name": "Ob Nixilis Reignited",
       "expected": "same",
       "origin": "pilot chunk audit: correct",
       "def": {
@@ -2396,281 +2127,1292 @@
           {
             "costs": [
               {
-                "kind": "sacrificeOther",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Food"
-                },
-                "count": 3
+                "kind": "loyalty",
+                "delta": -8
               }
             ],
-            "timing": "any",
+            "timing": "sorcery",
+            "oncePerTurn": true,
             "ability": {
               "kind": "activated",
               "targets": [
                 {
-                  "kind": "cardInGraveyard",
-                  "filter": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "supertype",
-                        "value": "Legendary"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Saga"
-                      }
-                    ]
-                  }
+                  "kind": "player",
+                  "controller": "opponent"
                 }
               ],
               "effects": [
                 {
-                  "op": "graveyardToHand",
-                  "target": 0
+                  "op": "createEmblem",
+                  "name": "Ob Nixilis Reignited",
+                  "abilities": [
+                    {
+                      "kind": "triggered",
+                      "trigger": {
+                        "when": "drawsCard",
+                        "player": "each"
+                      },
+                      "optional": false,
+                      "targets": [],
+                      "effects": [
+                        {
+                          "op": "loseLife",
+                          "amount": {
+                            "kind": "const",
+                            "n": 2
+                          }
+                        }
+                      ],
+                      "description": "Whenever a player draws a card, you lose 2 life."
+                    }
+                  ],
+                  "forPlayer": 0
                 }
               ],
-              "description": "Sacrifice three Foods: Return target historic card from your graveyard to your hand."
+              "description": "−8: Target opponent gets an emblem with \"Whenever a player draws a card, you lose 2 life.\""
             }
           }
         ]
       }
     },
     {
-      "id": "samwise-gamgee~widen-target-n-to-its-kind-drop-filter-",
-      "name": "Samwise Gamgee",
+      "id": "ob-nixilis-reignited~widen-target-n-to-its-kind-drop-controller-",
+      "name": "Ob Nixilis Reignited",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: widen target 0 to its kind (drop filter)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: widen target 0 to its kind (drop controller)",
       "def": {
         "activatedAbilities": [
           {
             "costs": [
               {
-                "kind": "sacrificeOther",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Food"
-                },
-                "count": 3
+                "kind": "loyalty",
+                "delta": -8
               }
             ],
-            "timing": "any",
+            "timing": "sorcery",
+            "oncePerTurn": true,
             "ability": {
               "kind": "activated",
               "targets": [
                 {
-                  "kind": "cardInGraveyard"
+                  "kind": "player"
                 }
               ],
               "effects": [
                 {
-                  "op": "graveyardToHand",
-                  "target": 0
+                  "op": "createEmblem",
+                  "name": "Ob Nixilis Reignited",
+                  "abilities": [
+                    {
+                      "kind": "triggered",
+                      "trigger": {
+                        "when": "drawsCard",
+                        "player": "each"
+                      },
+                      "optional": false,
+                      "targets": [],
+                      "effects": [
+                        {
+                          "op": "loseLife",
+                          "amount": {
+                            "kind": "const",
+                            "n": 2
+                          }
+                        }
+                      ],
+                      "description": "Whenever a player draws a card, you lose 2 life."
+                    }
+                  ],
+                  "forPlayer": 0
                 }
               ],
-              "description": "Sacrifice three Foods: Return target historic card from your graveyard to your hand."
+              "description": "−8: Target opponent gets an emblem with \"Whenever a player draws a card, you lose 2 life.\""
             }
           }
         ]
       }
     },
     {
-      "id": "volatile-fault",
-      "name": "Volatile Fault",
+      "id": "march-of-the-canonized",
+      "name": "March of the Canonized",
       "expected": "same",
       "origin": "pilot chunk audit: correct",
       "def": {
-        "activatedAbilities": [
+        "triggers": [
           {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 1,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you",
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "devotionTo",
+                  "color": "W",
+                  "and": "B"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 7
                 }
-              },
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
               {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
+                "op": "createToken",
+                "spec": {
+                  "name": "Vampire Demon",
+                  "typeLine": "Token Creature — Vampire Demon",
+                  "types": ["Creature"],
+                  "subtypes": ["Vampire", "Demon"],
+                  "colors": ["W", "B"],
+                  "power": 4,
+                  "toughness": 3,
+                  "keywords": ["flying"]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
               }
             ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "not",
-                        "of": {
-                          "kind": "supertype",
-                          "value": "Basic"
-                        }
-                      }
-                    ]
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "removeTargetAndControllerMaySearchBasicLand",
-                  "target": 0,
-                  "action": "destroy",
-                  "entersTapped": false
+            "description": "At the beginning of your upkeep, if your devotion to white and black is seven or greater, create a 4/3 white and black Vampire Demon creature token with flying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "march-of-the-canonized~drop-trigger-condition",
+      "name": "March of the Canonized",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you"
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Vampire Demon",
+                  "typeLine": "Token Creature — Vampire Demon",
+                  "types": ["Creature"],
+                  "subtypes": ["Vampire", "Demon"],
+                  "colors": ["W", "B"],
+                  "power": 4,
+                  "toughness": 3,
+                  "keywords": ["flying"]
                 },
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Treasure",
-                    "typeLine": "Artifact — Treasure",
-                    "types": ["Artifact"],
-                    "subtypes": ["Treasure"],
-                    "colors": [],
-                    "power": null,
-                    "toughness": null,
-                    "manaAbilities": [
-                      {
-                        "units": [["W", "U", "B", "R", "G"]],
-                        "costs": [
-                          {
-                            "kind": "tap"
-                          },
-                          {
-                            "kind": "sacrificeSelf"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
+                "count": {
+                  "kind": "const",
+                  "n": 1
                 }
-              ],
-              "description": "{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token."
+              }
+            ],
+            "description": "At the beginning of your upkeep, if your devotion to white and black is seven or greater, create a 4/3 white and black Vampire Demon creature token with flying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "thopter-assembly",
+      "name": "Thopter Assembly",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you",
+              "condition": {
+                "kind": "countPermanents",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "subtype",
+                      "value": "Thopter"
+                    },
+                    {
+                      "kind": "other"
+                    }
+                  ]
+                },
+                "scope": "you",
+                "cmp": "<=",
+                "n": 0
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "returnToHand",
+                "target": "source"
+              },
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Thopter",
+                  "typeLine": "Artifact Creature — Thopter",
+                  "types": ["Artifact", "Creature"],
+                  "subtypes": ["Thopter"],
+                  "colors": [],
+                  "power": 1,
+                  "toughness": 1,
+                  "keywords": ["flying"]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 5
+                }
+              }
+            ],
+            "description": "At the beginning of your upkeep, if you control no Thopters other than this creature, return this creature to its owner's hand and create five 1/1 colorless Thopter artifact creature tokens with flying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "thopter-assembly~drop-trigger-condition",
+      "name": "Thopter Assembly",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you"
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "returnToHand",
+                "target": "source"
+              },
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Thopter",
+                  "typeLine": "Artifact Creature — Thopter",
+                  "types": ["Artifact", "Creature"],
+                  "subtypes": ["Thopter"],
+                  "colors": [],
+                  "power": 1,
+                  "toughness": 1,
+                  "keywords": ["flying"]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 5
+                }
+              }
+            ],
+            "description": "At the beginning of your upkeep, if you control no Thopters other than this creature, return this creature to its owner's hand and create five 1/1 colorless Thopter artifact creature tokens with flying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mary-read-and-anne-bonny",
+      "name": "Mary Read and Anne Bonny",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "discardsCard",
+              "player": "you",
+              "filter": {
+                "kind": "anyOf",
+                "of": [
+                  {
+                    "kind": "subtype",
+                    "value": "Island"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Pirate"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Vehicle"
+                  }
+                ]
+              }
+            },
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Treasure",
+                  "typeLine": "Artifact — Treasure",
+                  "types": ["Artifact"],
+                  "subtypes": ["Treasure"],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "manaAbilities": [
+                    {
+                      "units": [["W", "U", "B", "R", "G"]],
+                      "costs": [
+                        {
+                          "kind": "tap"
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "tapped": true
+              }
+            ],
+            "description": "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mary-read-and-anne-bonny~const-n-n",
+      "name": "Mary Read and Anne Bonny",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "discardsCard",
+              "player": "you",
+              "filter": {
+                "kind": "anyOf",
+                "of": [
+                  {
+                    "kind": "subtype",
+                    "value": "Island"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Pirate"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Vehicle"
+                  }
+                ]
+              }
+            },
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Treasure",
+                  "typeLine": "Artifact — Treasure",
+                  "types": ["Artifact"],
+                  "subtypes": ["Treasure"],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "manaAbilities": [
+                    {
+                      "units": [["W", "U", "B", "R", "G"]],
+                      "costs": [
+                        {
+                          "kind": "tap"
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 0
+                },
+                "tapped": true
+              }
+            ],
+            "description": "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cryptic-trilobite",
+      "name": "Cryptic Trilobite",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "manaAbilities": [
+          {
+            "units": [["C"], ["C"]],
+            "costs": [
+              {
+                "kind": "removeCounters",
+                "counter": "+1/+1",
+                "count": 1
+              }
+            ],
+            "restriction": {
+              "purposes": ["activateAbility"],
+              "description": "Spend this mana only to activate abilities."
             }
           }
         ]
       }
     },
     {
-      "id": "volatile-fault~const-n-n",
-      "name": "Volatile Fault",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[1].count: const 1 - 1",
+      "id": "host-of-the-hereafter",
+      "name": "Host of the Hereafter",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
       "def": {
-        "activatedAbilities": [
+        "triggers": [
           {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 1,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "self"
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "other"
+                        },
+                        {
+                          "kind": "controller",
+                          "who": "you"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
+              "condition": {
+                "kind": "triggerObjectMatches",
+                "selector": {
+                  "kind": "hasAnyCounter"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [
               {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                },
+                "controller": "you"
               }
             ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "not",
-                        "of": {
-                          "kind": "supertype",
-                          "value": "Basic"
+            "effects": [
+              {
+                "op": "transferCountersFromTriggerObjectToChosenCreatures",
+                "targetSlot": 0
+              }
+            ],
+            "description": "Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control."
+          }
+        ]
+      }
+    },
+    {
+      "id": "host-of-the-hereafter~widen-target-n-to-its-kind-drop-controller-",
+      "name": "Host of the Hereafter",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "self"
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "other"
+                        },
+                        {
+                          "kind": "controller",
+                          "who": "you"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Creature"
                         }
-                      }
-                    ]
-                  }
+                      ]
+                    }
+                  ]
                 }
-              ],
-              "effects": [
-                {
-                  "op": "removeTargetAndControllerMaySearchBasicLand",
-                  "target": 0,
-                  "action": "destroy",
-                  "entersTapped": false
+              },
+              "condition": {
+                "kind": "triggerObjectMatches",
+                "selector": {
+                  "kind": "hasAnyCounter"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "transferCountersFromTriggerObjectToChosenCreatures",
+                "targetSlot": 0
+              }
+            ],
+            "description": "Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control."
+          }
+        ]
+      }
+    },
+    {
+      "id": "doc-ock-s-tentacles",
+      "name": "Doc Ock's Tentacles",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "manaValueAtLeast",
+                      "n": 5
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "attach",
+                "what": "source",
+                "to": "triggerObject"
+              }
+            ],
+            "description": "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "doc-ock-s-tentacles~flip-optional-to-false",
+      "name": "Doc Ock's Tentacles",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "manaValueAtLeast",
+                      "n": 5
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    }
+                  ]
+                }
+              }
+            },
+            "targets": [],
+            "effects": [
+              {
+                "op": "attach",
+                "what": "source",
+                "to": "triggerObject"
+              }
+            ],
+            "description": "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gatewatch-beacon",
+      "name": "Gatewatch Beacon",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Planeswalker"
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "kind": "sourceHasCounters",
+                "counter": "loyalty",
+                "cmp": ">=",
+                "n": 1
+              }
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "moveCounters",
+                "from": "source",
+                "to": "triggerObject",
+                "counter": "loyalty",
+                "count": 1
+              }
+            ],
+            "description": "Whenever a planeswalker you control enters, if this artifact has loyalty counters on it, you may move a loyalty counter from this artifact onto that planeswalker."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gatewatch-beacon~flip-optional-to-false",
+      "name": "Gatewatch Beacon",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Planeswalker"
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "kind": "sourceHasCounters",
+                "counter": "loyalty",
+                "cmp": ">=",
+                "n": 1
+              }
+            },
+            "targets": [],
+            "effects": [
+              {
+                "op": "moveCounters",
+                "from": "source",
+                "to": "triggerObject",
+                "counter": "loyalty",
+                "count": 1
+              }
+            ],
+            "description": "Whenever a planeswalker you control enters, if this artifact has loyalty counters on it, you may move a loyalty counter from this artifact onto that planeswalker."
+          }
+        ]
+      }
+    },
+    {
+      "id": "prompto-argentum",
+      "name": "Prompto Argentum",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "castsSpell",
+              "caster": "you",
+              "filter": {
+                "kind": "not",
+                "of": {
+                  "kind": "type",
+                  "value": "Creature"
+                }
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "manaSpent"
                 },
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Treasure",
-                    "typeLine": "Artifact — Treasure",
-                    "types": ["Artifact"],
-                    "subtypes": ["Treasure"],
-                    "colors": [],
-                    "power": null,
-                    "toughness": null,
-                    "manaAbilities": [
-                      {
-                        "units": [["W", "U", "B", "R", "G"]],
-                        "costs": [
-                          {
-                            "kind": "tap"
-                          },
-                          {
-                            "kind": "sacrificeSelf"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 0
-                  }
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 4
                 }
-              ],
-              "description": "{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token."
-            }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Treasure",
+                  "typeLine": "Artifact — Treasure",
+                  "types": ["Artifact"],
+                  "subtypes": ["Treasure"],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "manaAbilities": [
+                    {
+                      "units": [["W", "U", "B", "R", "G"]],
+                      "costs": [
+                        {
+                          "kind": "tap"
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "prompto-argentum~drop-trigger-condition",
+      "name": "Prompto Argentum",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "castsSpell",
+              "caster": "you",
+              "filter": {
+                "kind": "not",
+                "of": {
+                  "kind": "type",
+                  "value": "Creature"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Treasure",
+                  "typeLine": "Artifact — Treasure",
+                  "types": ["Artifact"],
+                  "subtypes": ["Treasure"],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "manaAbilities": [
+                    {
+                      "units": [["W", "U", "B", "R", "G"]],
+                      "costs": [
+                        {
+                          "kind": "tap"
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "termination-facilitator",
+      "name": "Termination Facilitator",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealtDamage",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "opponents"
+                    },
+                    {
+                      "kind": "anyOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Planeswalker"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "hasCounter",
+                      "counter": "bounty"
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "destroy",
+                "target": "triggerObject"
+              }
+            ],
+            "description": "Whenever a creature or planeswalker an opponent controls with a bounty counter on it is dealt damage, destroy it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "termination-facilitator~widen-trigger-subject-drop-condition-n-",
+      "name": "Termination Facilitator",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealtDamage",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "anyOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Planeswalker"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "hasCounter",
+                      "counter": "bounty"
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "destroy",
+                "target": "triggerObject"
+              }
+            ],
+            "description": "Whenever a creature or planeswalker an opponent controls with a bounty counter on it is dealt damage, destroy it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "goblin-kaboomist",
+      "name": "Goblin Kaboomist",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you"
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "spec": {
+                  "name": "Land Mine",
+                  "typeLine": "Token Artifact",
+                  "types": ["Artifact"],
+                  "subtypes": [],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "activatedAbilities": [
+                    {
+                      "costs": [
+                        {
+                          "kind": "mana",
+                          "cost": {
+                            "generic": 0,
+                            "colored": {
+                              "W": 0,
+                              "U": 0,
+                              "B": 0,
+                              "R": 1,
+                              "G": 0
+                            },
+                            "colorless": 0
+                          }
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ],
+                      "timing": "any",
+                      "ability": {
+                        "kind": "activated",
+                        "targets": [
+                          {
+                            "kind": "creature",
+                            "filter": {
+                              "kind": "allOf",
+                              "of": [
+                                {
+                                  "kind": "combatRole",
+                                  "role": "attacking"
+                                },
+                                {
+                                  "kind": "not",
+                                  "of": {
+                                    "kind": "hasKeyword",
+                                    "keyword": "flying"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "effects": [
+                          {
+                            "op": "dealDamage",
+                            "target": 0,
+                            "amount": {
+                              "kind": "const",
+                              "n": 2
+                            }
+                          }
+                        ],
+                        "description": "{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying."
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "flipCoin",
+                "onWin": [],
+                "onLose": [
+                  {
+                    "op": "dealDamage",
+                    "target": "source",
+                    "amount": {
+                      "kind": "const",
+                      "n": 2
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "At the beginning of your upkeep, create a colorless artifact token named Land Mine with \"{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying.\" Then flip a coin. If you lose the flip, this creature deals 2 damage to itself."
+          }
+        ]
+      }
+    },
+    {
+      "id": "goblin-kaboomist~widen-target-n-to-its-kind-drop-filter-",
+      "name": "Goblin Kaboomist",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].spec.activatedAbilities[0].ability: widen target 0 to its kind (drop filter)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "you"
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                },
+                "spec": {
+                  "name": "Land Mine",
+                  "typeLine": "Token Artifact",
+                  "types": ["Artifact"],
+                  "subtypes": [],
+                  "colors": [],
+                  "power": null,
+                  "toughness": null,
+                  "activatedAbilities": [
+                    {
+                      "costs": [
+                        {
+                          "kind": "mana",
+                          "cost": {
+                            "generic": 0,
+                            "colored": {
+                              "W": 0,
+                              "U": 0,
+                              "B": 0,
+                              "R": 1,
+                              "G": 0
+                            },
+                            "colorless": 0
+                          }
+                        },
+                        {
+                          "kind": "sacrificeSelf"
+                        }
+                      ],
+                      "timing": "any",
+                      "ability": {
+                        "kind": "activated",
+                        "targets": [
+                          {
+                            "kind": "creature"
+                          }
+                        ],
+                        "effects": [
+                          {
+                            "op": "dealDamage",
+                            "target": 0,
+                            "amount": {
+                              "kind": "const",
+                              "n": 2
+                            }
+                          }
+                        ],
+                        "description": "{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying."
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "flipCoin",
+                "onWin": [],
+                "onLose": [
+                  {
+                    "op": "dealDamage",
+                    "target": "source",
+                    "amount": {
+                      "kind": "const",
+                      "n": 2
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "At the beginning of your upkeep, create a colorless artifact token named Land Mine with \"{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying.\" Then flip a coin. If you lose the flip, this creature deals 2 damage to itself."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ebony-owl-netsuke",
+      "name": "Ebony Owl Netsuke",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "opponent",
+              "condition": {
+                "kind": "eventPlayerHandSize",
+                "cmp": ">=",
+                "n": 7
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "dealDamage",
+                "target": "eventPlayer",
+                "amount": {
+                  "kind": "const",
+                  "n": 4
+                }
+              }
+            ],
+            "description": "At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, this artifact deals 4 damage to that player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ebony-owl-netsuke~const-n-n",
+      "name": "Ebony Owl Netsuke",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 4 + 1",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "upkeep",
+              "player": "opponent",
+              "condition": {
+                "kind": "eventPlayerHandSize",
+                "cmp": ">=",
+                "n": 7
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "dealDamage",
+                "target": "eventPlayer",
+                "amount": {
+                  "kind": "const",
+                  "n": 5
+                }
+              }
+            ],
+            "description": "At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, this artifact deals 4 damage to that player."
           }
         ]
       }

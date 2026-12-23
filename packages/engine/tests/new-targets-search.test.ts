@@ -23,7 +23,7 @@ function concealmentCopy(seed: string, owned = 8, aimed = 6) {
     name: 'Clever Concealment',
     subject: 'copy 1 of 1',
     ability,
-    source: targetingFromDefinition(def, 'spell'),
+    source: targetingFromDefinition(ctx, def, 'P1', 'spell'),
     sourceCardId: '',
     originalTargets: [],
     originalCounted: { 0: targeted },

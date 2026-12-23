@@ -171,6 +171,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   halfLifeDrainTargetOpponent: {},
   loseHalfLifeTarget: { target: player },
   exchangeLifeTotals: { target: player },
+  exchangeLifeWithToughness: { target: optionalRef(player) },
   exchangeChosenLifeTotals: { targetSlot: many(player) },
   doubleLifeTotal: { target: player },
   setLifeTotal: { target: optionalRef(player) },

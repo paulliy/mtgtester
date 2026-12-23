@@ -12,6 +12,7 @@
 
 import type { Color } from '@mtg/shared';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
+import type { TokenSpec } from './ability';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
@@ -93,6 +94,32 @@ export type RuleStatic =
       factor: number;
       yourTurnOnly?: true;
     }
+  /**
+   * A replacement of a card draw (CR 614.11). `who` is whose draw, from the source's controller's
+   * point of view, and `exceptFirstInDrawStep` leaves alone "the first one they draw in each of
+   * their draw steps". The drawing player then draws `drawerDraws` cards instead (0 skips the draw)
+   * and the source's controller draws `controllerDraws`.
+   * - `minimum`: the event is an instruction to draw that many cards or more (Alms Collector, "if
+   *   an opponent would draw two or more cards"), replaced as a whole before any card is drawn.
+   * - `emptyLibraryWins`: "while your library has no cards in it, you win the game instead"
+   *   (Laboratory Maniac).
+   */
+  | {
+      kind: 'drawReplacement';
+      who: 'you' | 'opponent';
+      exceptFirstInDrawStep?: true;
+      minimum?: number;
+      emptyLibraryWins?: true;
+      drawerDraws: number;
+      controllerDraws: number;
+    }
+  /** "No more than two creatures can attack you each combat" (Crawlspace). */
+  | { kind: 'attackerLimit'; max: number }
+  /**
+   * "You may activate abilities of creatures you control as though those creatures had haste"
+   * (Thousand-Year Elixir): {T} and {Q} costs ignore CR 302.6, and nothing else does.
+   */
+  | { kind: 'activateAsThoughHaste' }
   /** "Combat damage can't be prevented" (Frenzied Baloth, CR 615.12). */
   | { kind: 'combatDamageCantBePrevented' }
   | { kind: 'opponentNonHandSpellCostIncrease'; amount: number }
@@ -119,16 +146,38 @@ export type RuleStatic =
    * no cost, and never lets a land be played. `filter` is read against the spell as it would be
    * cast; `allPlayers` extends it to every player.
    */
-  | { kind: 'castAsThoughFlash'; filter?: Selector; allPlayers?: true }
+  | {
+      kind: 'castAsThoughFlash';
+      filter?: Selector;
+      allPlayers?: true;
+      /** "The first creature spell you cast each turn" (Radagast): only until one was cast. */
+      firstMatchingSpellOfTurn?: true;
+    }
   /**
-   * "You may cast Dragon spells without paying their mana costs" (Dracogenesis): its controller
-   * may cast a matching spell for the alternative cost of nothing (CR 118.9). It is a cost
-   * permission only: it never lets a card be cast from another zone or at another time, it
+   * "You may cast Dragon spells without paying their mana costs" (Dracogenesis), "you may pay
+   * {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast" (Fist of Suns): its
+   * controller may cast a matching spell for the alternative cost `cost`, nothing by default (CR
+   * 118.9). It is a cost permission only: it never lets a card be cast from another zone, it
    * cannot combine with another alternative cost (CR 118.9a), additional costs and commander tax
    * are still paid (CR 118.9d, 903.8), and an {X} in the mana cost is 0 (CR 107.3b). `filter` is
-   * read against the spell as it would be cast.
+   * read against the spell face as it would be cast (CR 709.3b, 715.3c); without one it covers
+   * every spell.
    */
-  | { kind: 'castWithoutPayingManaCost'; filter: Selector }
+  | {
+      kind: 'castWithoutPayingManaCost';
+      filter?: Selector;
+      cost?: ParsedManaCost;
+      /** "from your hand" (Omniscience), "from exile" (Tlincalli Hunter): only from there. */
+      from?: 'hand' | 'exile';
+      /** "Once each turn" (As Foretold): one spell a turn for each object with this ability. */
+      oncePerTurn?: true;
+      /** "with mana value X or less, where X is …" (As Foretold), read as the spell is cast. */
+      maxManaValue?: Value;
+      /** "Any player may cast …" (Aluren). */
+      allPlayers?: true;
+      /** "… and as though they had flash" (Aluren): only when cast for this cost. */
+      asThoughFlash?: true;
+    }
   /**
    * CR 103.6a: a Leyline begins the game on the battlefield. Gemstone Caverns adds conditions and
    * a cost: only for a player who isn't the starting player, with one counter of `withCounter`,
@@ -174,6 +223,11 @@ export type RuleStatic =
        * (CR 601.2i), after its total cost was determined (CR 601.2f).
        */
       nthSpellOfTurn?: number;
+      /**
+       * "The first creature spell you cast each turn" (Shadow in the Warp): only while the caster
+       * has cast no spell matching `filter` this turn.
+       */
+      firstMatchingSpellOfTurn?: true;
       /** Eminence (CR 702.114): active from the command zone too, not just the battlefield. */
       alsoFromCommandZone?: boolean;
       /** Affinity-style reduction printed on the spell itself, not granted from the battlefield. */
@@ -308,9 +362,17 @@ export type RuleStatic =
    * "The same is true for creature spells you control and creature cards you own that aren't on
    * the battlefield" (Biotransference): an object of `ifType` gains `addTypes` on the stack (if
    * this permanent's controller controls it) and in every other zone but the battlefield (if they
-   * own it). The battlefield half is an ordinary layer 4 static.
+   * own it). The battlefield half is an ordinary layer 4 static. `unlessType` leaves out objects
+   * of that type ("nonland permanent cards", Encroaching Mycosynth); `creatureTypes` adds every
+   * creature type (Maskwood Nexus) or the one chosen as this permanent entered (Arcane Adaptation).
    */
-  | { kind: 'alsoTypesOffBattlefield'; ifType: string; addTypes: string[] }
+  | {
+      kind: 'alsoTypesOffBattlefield';
+      ifType: string;
+      unlessType?: string;
+      addTypes: string[];
+      creatureTypes?: 'all' | 'chosen';
+    }
   /**
    * "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to
    * its mana cost reduced by {2}." (Dream Devourer, CR 702.143a): the foretell special action
@@ -390,6 +452,20 @@ export type RuleStatic =
     }
   /** "If an effect would create one or more tokens under your control, it creates twice that many instead." */
   | { kind: 'tokenCountMultiplier'; multiplier: number }
+  /**
+   * "If you would create one or more Treasure tokens, instead create those tokens plus an
+   * additional Treasure token" (Xorn), "if one or more creature tokens would be created under your
+   * control, that many 4/4 white Angel creature tokens … are created instead" (Divine Visitation),
+   * CR 614.1a. `when` is the kind of token watched: a card type, a subtype, or any token. `how`
+   * adds one `token` to the event, adds one for each watched token (Bilbo's Food and Treasure), or
+   * replaces the characteristics of each watched token.
+   */
+  | {
+      kind: 'tokenCreationReplacement';
+      when: 'token' | 'Creature' | 'Artifact' | 'Treasure' | 'Food' | 'Clue';
+      how: 'plusOne' | 'plusEach' | 'instead';
+      token: TokenSpec;
+    }
   /** A CR 616 replacement for counters placed on a matching permanent. */
   | {
       kind: 'counterPlacementReplacement';
@@ -408,7 +484,14 @@ export type RuleStatic =
    * taxes attacks on this permanent's controller only. `includePlaneswalkers` also taxes attacks
    * on planeswalkers they control ("you or planeswalkers you control", Norn's Annex).
    */
-  | { kind: 'attackTax'; amount: number; phyrexianColor?: Color; includePlaneswalkers?: boolean }
+  | {
+      kind: 'attackTax';
+      amount: number;
+      /** "{X} …, where X is the number of enchantments you control" (Sphere of Safety), in addition. */
+      count?: Value;
+      phyrexianColor?: Color;
+      includePlaneswalkers?: boolean;
+    }
   /**
    * "Creatures matching `filter` can't attack you or planeswalkers you control" (Combat
    * Calligrapher, Eriette, Rite of the Raging Storm), or, with `cost`, "… unless their controller
@@ -562,7 +645,6 @@ export type RuleStatic =
    * ignores its controller's permanents that match `filter` from this permanent's view.
    */
   | { kind: 'legendRuleDoesntApply'; filter: Selector }
-  | { kind: 'artifactTokenCreatesThopter' }
   /**
    * "If you would create a Clue, Food, or Treasure token, instead create one of each" (Academy
    * Manufactor): a replacement on its controller's token creation (CR 614.1a). Each one applies

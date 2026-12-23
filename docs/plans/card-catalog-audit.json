@@ -5572,14 +5572,14 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 45,
+      "uniqueOracleIds": 44,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
-      "uniqueOracleIds": 18,
+      "uniqueOracleIds": 17,
       "reviewedOracleIds": 42,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -7313,6 +7313,20 @@
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
       "restoredIn": "coverage-lane2-batch7",
       "note": "Registration deleted: the interpreter reads 'costs {1} less to cast for each creature on the battlefield' as the same cost reduction the override authored."
+    },
+    {
+      "oracleId": "5443557e-440f-4fdd-a29b-7740d7cec085",
+      "name": "Biotransference",
+      "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
+      "restoredIn": "coverage-lane2-batch11",
+      "note": "Registration deleted: the interpreter reads the artifact types its creatures, creature spells and creature cards have in every zone."
+    },
+    {
+      "oracleId": "9070c98b-fd01-4eeb-a4ec-fc464946c7c0",
+      "name": "Stridehangar Automaton",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "coverage-lane2-batch11",
+      "note": "Registration deleted: the interpreter reads 'those tokens plus an additional Thopter are created instead' as the same token-creation replacement."
     }
   ]
 }

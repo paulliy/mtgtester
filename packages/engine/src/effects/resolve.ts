@@ -89,6 +89,7 @@ import { CREATURE_TYPES } from '../cards/creature-types';
 import type { Color, ObjectId, PlayerId } from '@mtg/shared';
 import { ALL_COLORS } from '@mtg/shared';
 import { abilityModeSelections } from '../actions/ability-modes';
+import type { RuleStatic } from '../cards/rule-statics';
 import type {
   AttackRequirementSpec,
   CharacteristicChange,
@@ -173,7 +174,6 @@ import {
   applyCopyOfCard,
   restoreCopyBeneath,
   type ApplyCopyOptions,
-  applyTokenCreationReplacements,
   chooseTokenReplacementOrder,
   planTokenCreation,
   attachPermanent,
@@ -1254,37 +1254,27 @@ export function* drawCards(
   ctx: GameContext,
   player: EnginePlayerState,
   count: number,
+  /** Draw replacements that already modified this event; none applies to it twice (CR 614.5). */
+  applied: ReadonlySet<string> = new Set(),
 ): GameGen<number> {
   let drawnCount = 0;
+  if (count >= 2) {
+    const whole = yield* chooseDrawReplacement(ctx, player, count, applied);
+    if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
+  }
   for (let i = 0; i < count; i++) {
     // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
     // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
+    // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
+    // offered before an effect that would double the draw or take it away (Notion Thief).
     if (yield* replaceDrawWithDredge(ctx, player)) continue;
+    const replacement = yield* chooseDrawReplacement(ctx, player, 1, applied);
+    if (replacement !== null) {
+      drawnCount += yield* applyDrawReplacement(ctx, player, replacement, applied);
+      continue;
+    }
     const top = player.library[0];
     if (top === undefined) {
-      const replacement = ctx.state.battlefield.find(
-        (perm) =>
-          perm.controllerId === player.id &&
-          ctx.defs.get(perm.oracleId)?.emptyLibraryCreatureReplacement === true,
-      );
-      if (replacement !== undefined) {
-        const creatures = player.graveyard.filter((card) =>
-          getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature'),
-        );
-        const chosen = yield* chooseCard(ctx, {
-          player: player.id,
-          prompt: `${replacement.name}: return a creature from your graveyard instead of drawing`,
-          cards: creatures,
-          type: 'returnToBattlefield',
-          verb: 'Return',
-        });
-        // "If you can't, you lose the game": a creature card must be returned when there is one.
-        if (chosen === null) {
-          if (!playerCantLose(ctx, player.id)) player.hasLost = true;
-        } else yield* moveObject(ctx, chosen, { zone: 'battlefield', controllerId: player.id });
-        // The reanimation AS A DRAW REPLACEMENT is not a draw: no card reached the hand.
-        continue;
-      }
       player.attemptedDrawFromEmptyLibrary = true;
       emit(ctx, 'drawFromEmptyLibrary', { player: player.id });
       debug(ctx, 'engine', `${player.id} attempted to draw from an empty library`);
@@ -1318,6 +1308,136 @@ export function* drawCards(
       yield* offerMiracleReveal(ctx, player, drawn);
   }
   return drawnCount;
+}
+
+interface DrawReplacement {
+  /** The static's own permanent and kind, stable while one draw event is being replaced. */
+  id: string;
+  permanent: EnginePermanent;
+  controllerId: PlayerId;
+  /** Absent for Out of the Tombs, which returns a creature card instead of drawing. */
+  rule?: Extract<RuleStatic, { kind: 'drawReplacement' }>;
+}
+
+/** The replacements that apply to `player` drawing `count` cards (one instruction) or one card. */
+function drawReplacementsFor(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  count: number,
+  applied: ReadonlySet<string>,
+): DrawReplacement[] {
+  // "The first one they draw in each of their draw steps" is not replaced.
+  const firstInDrawStep =
+    ctx.state.step === 'draw' &&
+    ctx.state.currentTurnPlayer === player.id &&
+    player.cardsDrawnThisDrawStep === 0;
+  const replacements = gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
+    const rule = entry.static;
+    if (rule.kind !== 'drawReplacement') return [];
+    if ((rule.who === 'you') !== (entry.controllerId === player.id)) return [];
+    if (
+      count >= 2 ? rule.minimum === undefined || count < rule.minimum : rule.minimum !== undefined
+    )
+      return [];
+    if (rule.exceptFirstInDrawStep === true && firstInDrawStep) return [];
+    if (rule.emptyLibraryWins === true && player.library.length > 0) return [];
+    const permanent = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+    if (permanent === undefined) return [];
+    const id = `${permanent.id}|${JSON.stringify(rule)}`;
+    return applied.has(id) ? [] : [{ id, permanent, controllerId: entry.controllerId, rule }];
+  });
+  // "If you would draw a card while your library has no cards in it" (Out of the Tombs).
+  if (count === 1 && player.library.length === 0)
+    for (const permanent of ctx.state.battlefield)
+      if (
+        permanent.controllerId === player.id &&
+        ctx.defs.get(permanent.oracleId)?.emptyLibraryCreatureReplacement === true &&
+        !applied.has(permanent.id)
+      )
+        replacements.push({ id: permanent.id, permanent, controllerId: player.id });
+  return replacements;
+}
+
+/**
+ * The replacement `player` applies to drawing `count` cards or a single card, or null with none.
+ * When several apply, the drawing player picks the order (CR 616.1).
+ */
+function* chooseDrawReplacement(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  count: number,
+  applied: ReadonlySet<string>,
+): GameGen<DrawReplacement | null> {
+  const options = drawReplacementsFor(ctx, player, count, applied);
+  if (options.length <= 1) return options[0] ?? null;
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: player.id,
+    prompt: 'You would draw a card: choose the replacement to apply first',
+    options: options.map(({ permanent }) => ({
+      type: 'drawReplacement',
+      description: `Apply ${permanent.name}`,
+      payload: permanent.id,
+      verb: 'Apply',
+    })),
+  };
+  return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
+}
+
+/** Out of the Tombs: "instead return a creature card … If you can't, you lose the game." */
+function* returnCreatureInsteadOfDrawing(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  permanent: EnginePermanent,
+): GameGen<void> {
+  const creatures = player.graveyard.filter((card) =>
+    getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature'),
+  );
+  const chosen = yield* chooseCard(ctx, {
+    player: player.id,
+    prompt: `${permanent.name}: return a creature from your graveyard instead of drawing`,
+    cards: creatures,
+    type: 'returnToBattlefield',
+    verb: 'Return',
+  });
+  // "If you can't, you lose the game": a creature card must be returned when there is one.
+  if (chosen === null) {
+    if (!playerCantLose(ctx, player.id)) player.hasLost = true;
+  } else yield* moveObject(ctx, chosen, { zone: 'battlefield', controllerId: player.id });
+}
+
+/** Carry out a replaced draw; returns how many cards `player` drew. */
+function* applyDrawReplacement(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  replacement: DrawReplacement,
+  applied: ReadonlySet<string>,
+): GameGen<number> {
+  const { rule, permanent } = replacement;
+  if (rule === undefined) {
+    // Out of the Tombs: the card returned to the battlefield is not a draw, so nothing was drawn.
+    yield* returnCreatureInsteadOfDrawing(ctx, player, permanent);
+    return 0;
+  }
+  const next = new Set([...applied, replacement.id]);
+  if (rule.emptyLibraryWins === true) {
+    // The draw is replaced even when the player can't win, so an empty library costs nothing.
+    winTheGame(ctx, player, permanent);
+    return 0;
+  }
+  debug(ctx, 'effect', `${permanent.name} replaces ${player.id}'s draw`);
+  // Read off the player's own tally: a draw can be sent back to them by another replacement (two
+  // opponents who each have Notion Thief).
+  const before = player.cardsDrawnThisTurn;
+  // Players who draw together do so in turn order from the active player (CR 121.2b).
+  for (const drawer of playersInApnapOrder(ctx)) {
+    if (drawer.hasLost) continue;
+    if (drawer.id === player.id && rule.drawerDraws > 0)
+      yield* drawCards(ctx, drawer, rule.drawerDraws, next);
+    else if (drawer.id === replacement.controllerId && rule.controllerDraws > 0)
+      yield* drawCards(ctx, drawer, rule.controllerDraws, next);
+  }
+  return player.cardsDrawnThisTurn - before;
 }
 
 /**
@@ -5959,6 +6079,42 @@ function* executeAbilityEffects(
         yield* gainLife(ctx, low, difference);
         break;
       }
+      case 'exchangeLifeWithToughness': {
+        const playerId = effect.target === undefined ? controller.id : ref(effect.target);
+        const player = ctx.state.players.find((p) => p.id === playerId && !p.hasLost);
+        const selfId = ref('source');
+        const creature = selfId === null ? undefined : findPermanent(ctx, selfId);
+        if (
+          player === undefined ||
+          creature === undefined ||
+          !computeCharacteristics(ctx, creature).types.includes('Creature')
+        )
+          break;
+        const former = player.life;
+        const difference = effectivePT(ctx, creature).toughness - former;
+        // CR 701.12a, 119.7-8: no exchange if the player couldn't gain or lose their part of it.
+        if (
+          difference !== 0 &&
+          (playerLifeLocked(ctx, player.id) ||
+            (difference > 0 && lifeGainProhibited(ctx, player.id)))
+        )
+          break;
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: `${creature.name}'s toughness is ${former}`,
+          targetCardIds: [creature.cardId],
+          targetObjectIds: [creature.id],
+          kind: 'changeCharacteristics',
+          changes: [{ op: { layer: 7, sublayer: 'b', setToughness: former } }],
+          duration: 'permanent',
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        emit(ctx, 'changeCharacteristics', { source: source.name, target: creature.name });
+        if (difference < 0) loseLife(ctx, player, -difference);
+        else yield* gainLife(ctx, player, difference);
+        break;
+      }
       case 'setLifeTotal': {
         const targetId = effect.target === undefined ? null : ref(effect.target);
         const players = (
@@ -9004,14 +9160,14 @@ function* executeAbilityEffects(
         // Its creator orders a doubler and a "those tokens plus" replacement (CR 616.1).
         const order = yield* chooseTokenReplacementOrder(ctx, spec, count, owner.id);
         const groups = planTokenCreation(ctx, spec, count, owner.id, order);
-        const madeCount = groups
-          .filter((group) => group.added !== true)
-          .reduce((total, group) => total + group.count, 0);
-        for (let i = 0; i < madeCount; i++) {
+        const madeSpecs = groups.flatMap((group) =>
+          group.added === true ? [] : Array<TokenSpec>(group.count).fill(group.spec),
+        );
+        for (const madeSpec of madeSpecs) {
           // "Create a tapped … token that's attacking" enters tapped; "a token that's attacking"
           // without "tapped" (Inquisitorial Rosette) enters untapped. Either way it enters that
           // way and never becomes tapped (CR 508.4).
-          const token = createToken(ctx, spec, owner.id, false, false, false, !effect.untapped);
+          const token = createToken(ctx, madeSpec, owner.id, false, false, false, !effect.untapped);
           if (defenders.length > 0) {
             const choice =
               effect.defender === 'attackedPlayer'
@@ -9067,13 +9223,16 @@ function* executeAbilityEffects(
         const attachedTo = targetId === null ? undefined : findPermanent(ctx, targetId);
         if (attachedTo === undefined) break;
         const created: EnginePermanent[] = [];
-        const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
-        for (let i = 0; i < multiplier; i++) {
-          const token = createToken(ctx, effect.spec, controller.id, false, false, false);
-          token.attachedTo = attachedTo.id;
-          created.push(token);
-          emit(ctx, 'attach', { equipment: token.name, to: attachedTo.name });
-        }
+        const order = yield* chooseTokenReplacementOrder(ctx, effect.spec, 1, controller.id);
+        for (const group of planTokenCreation(ctx, effect.spec, 1, controller.id, order))
+          for (let i = 0; i < group.count; i++) {
+            const token = createToken(ctx, group.spec, controller.id, false, false, false);
+            created.push(token);
+            // Only the effect's own token is attached; a replacement's addition is a token beside it.
+            if (group.added === true) continue;
+            token.attachedTo = attachedTo.id;
+            emit(ctx, 'attach', { equipment: token.name, to: attachedTo.name });
+          }
         queueTriggersForEvent(
           ctx,
           'tokenCreated',
@@ -9084,7 +9243,6 @@ function* executeAbilityEffects(
           'enters',
           created.map((permanent) => ({ permanent })),
         );
-        applyTokenCreationReplacements(ctx, effect.spec, controller.id);
         break;
       }
       case 'createTokenForPlayer': {
@@ -9365,10 +9523,15 @@ function* executeAbilityEffects(
         break;
       }
       case 'createTokenForEachOpponent': {
-        // "For each opponent, create a token" is one creation event, so the replacements run
-        // once at the end rather than once per opponent.
+        // "For each opponent, create a token" is one creation event, so its controller orders the
+        // replacements to all of it once (CR 616.1), and a replacement keeps each token's opponent.
         const opponents = opponentsOf(ctx, controller.id);
-        const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
+        const count = opponents.length;
+        const order = yield* chooseTokenReplacementOrder(ctx, effect.spec, count, controller.id);
+        const groups = planTokenCreation(ctx, effect.spec, count, controller.id, order);
+        const madeForEach = groups.flatMap((group) =>
+          group.added === true ? [] : Array<TokenSpec>(group.count / count).fill(group.spec),
+        );
         const created: EnginePermanent[] = [];
         for (const opponent of opponents) {
           // Adeline: "attacking that player or a planeswalker they control" — one choice per
@@ -9377,8 +9540,8 @@ function* executeAbilityEffects(
             effect.attacking === true && effect.orPlaneswalker === true
               ? yield* chooseEnteringAttackTarget(ctx, controller, source.name, [opponent.id], true)
               : { defenderId: opponent.id, planeswalkerId: null };
-          for (let i = 0; i < multiplier; i++) {
-            const token = createToken(ctx, effect.spec, controller.id, false, false);
+          for (const made of madeForEach) {
+            const token = createToken(ctx, made, controller.id, false, false);
             created.push(token);
             if (effect.attacking === true) {
               // Adeline / Ainok Strike Leader: "tapped AND attacking that player". The token is
@@ -9398,14 +9561,28 @@ function* executeAbilityEffects(
             }
           }
         }
-        if (created.length > 0) {
+        // A replacement's additional token joins the same creation event (CR 614.1c).
+        const extras: EnginePermanent[] = [];
+        for (const group of groups) {
+          if (group.added !== true) continue;
+          for (let i = 0; i < group.count; i++)
+            extras.push(createToken(ctx, group.spec, controller.id, false, false));
+        }
+        if (effect.attacking === true)
+          yield* enterExtrasAttacking(
+            ctx,
+            controller,
+            source.name,
+            extras,
+            opponents.map(({ id }) => id),
+            true,
+          );
+        if (created.length > 0)
           queueTriggersForEvent(
             ctx,
             'tokenCreated',
-            created.map((permanent) => ({ permanent })),
+            [...created, ...extras].map((permanent) => ({ permanent })),
           );
-          applyTokenCreationReplacements(ctx, effect.spec, controller.id);
-        }
         break;
       }
       case 'mayReturnEventGroupMemberToHand': {
@@ -10742,8 +10919,17 @@ function* executeAbilityEffects(
         if (shufflerId === null) break;
         const shuffler = playerById(ctx, shufflerId);
         if (shuffler.hasLost) break;
-        yield* moveObjects(ctx, [...shuffler.graveyard], { zone: 'library' });
+        // The source only if it is the same object still (CR 400.7).
+        const self =
+          effect.withSource === true
+            ? ctx.state.battlefield.find((permanent) => permanent.id === source.id)
+            : undefined;
+        yield* moveObjects(ctx, [...(self === undefined ? [] : [self]), ...shuffler.graveyard], {
+          zone: 'library',
+        });
         shuffleLibrary(ctx, shuffler);
+        if (self !== undefined && self.ownerId !== shuffler.id)
+          shuffleLibrary(ctx, playerById(ctx, self.ownerId));
         break;
       }
       case 'chaosWarp': {
@@ -11698,7 +11884,7 @@ function* executeAbilityEffects(
         });
         const changes = effect.changes.map((change): CharacteristicChange => {
           const op = change.op;
-          return change.live === true || op.layer !== 7
+          return change.live === true || op.layer !== 7 || 'setToughness' in op
             ? change
             : { op: { ...op, power: fixed(op.power), toughness: fixed(op.toughness) } };
         });
@@ -14727,7 +14913,7 @@ function* replicateCopies(
             copyIndex,
             effect.count,
             ability,
-            targetingFromDefinition(def, 'spell'),
+            targetingFromDefinition(ctx, def, controllerId, 'spell'),
             // The copy is a new object (its id comes later), so the original spell is a legal
             // target for it; only a spell targeting itself is barred (CR 115.5).
             '',
@@ -15222,7 +15408,13 @@ export function* payManaCost(
   inspectProduction?: (
     production: Pick<import('../cards/ability').ManaAbilitySpec, 'units' | 'linked'>,
   ) => void,
-): GameGen<{ spellCantBeCountered: boolean; treasureManaSpent: number; manaSpent: number }> {
+): GameGen<{
+  spellCantBeCountered: boolean;
+  /** Haste the mana gives the spell it paid for, for a turn or for good. */
+  spellHaste?: true | 'permanent';
+  treasureManaSpent: number;
+  manaSpent: number;
+}> {
   const excluded = new Set(excludedSourceCardIds);
   const allows = allowanceFor(ctx, player.id, purpose);
   // Convoke (CR 702.51): the spell's controller may tap creatures to help pay for it.
@@ -15410,6 +15602,10 @@ export function* payManaCost(
       ...(source.restriction !== undefined ? { restriction: source.restriction } : {}),
       ...(source.spendTrigger !== undefined ? { spendTrigger: source.spendTrigger } : {}),
       ...(source.uncounterableSpell === true ? { uncounterableSpell: true as const } : {}),
+      ...(source.uncounterableWhen === undefined
+        ? {}
+        : { uncounterableWhen: source.uncounterableWhen }),
+      ...(source.hasteWhen === undefined ? {} : { hasteWhen: source.hasteWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
       ...(source.persistent === true ? { persistent: true } : {}),
       ...(source.convoke === true ? { convoked: true as const } : {}),
@@ -15466,13 +15662,34 @@ export function* payManaCost(
     });
     debug(ctx, 'stack', `mana spend trigger queued: ${trigger.when.description}`);
   }
+  const hasteGrants =
+    purpose.kind === 'castSpell'
+      ? spent.flatMap(({ hasteWhen }) =>
+          hasteWhen !== undefined && manaRestrictionAllows(ctx, hasteWhen.when, purpose, player.id)
+            ? [hasteWhen]
+            : [],
+        )
+      : [];
   // Creatures tapped for convoke paid part of the cost without spending mana (CR 702.51b).
   const manaSpent =
     totalPips(paidManaCost) - spent.filter((entry) => entry.convoked === true).length;
   if (purpose.kind === 'castSpell') noteManaSpent(ctx, player.id, manaSpent);
   return {
+    ...(hasteGrants.length === 0
+      ? {}
+      : {
+          spellHaste: hasteGrants.some((grant) => grant.permanent === true)
+            ? ('permanent' as const)
+            : (true as const),
+        }),
     spellCantBeCountered:
-      purpose.kind === 'castSpell' && spent.some((entry) => entry.uncounterableSpell === true),
+      purpose.kind === 'castSpell' &&
+      spent.some(
+        (entry) =>
+          entry.uncounterableSpell === true ||
+          (entry.uncounterableWhen !== undefined &&
+            manaRestrictionAllows(ctx, entry.uncounterableWhen, purpose, player.id)),
+      ),
     treasureManaSpent:
       purpose.kind === 'castSpell'
         ? spent.filter((entry) => entry.fromTreasure === true).length
