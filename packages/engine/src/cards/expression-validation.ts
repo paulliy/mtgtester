@@ -517,6 +517,7 @@ const effectExpressions = {
   halfLifeDrainTargetOpponent: {},
   loseHalfLifeTarget: {},
   exchangeLifeTotals: {},
+  exchangeLifeWithToughness: {},
   exchangeChosenLifeTotals: {},
   doubleLifeTotal: {},
   setLifeTotal: {

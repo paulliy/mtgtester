@@ -140,7 +140,7 @@ interface ReadableEffect {
 /** The kinds an effect's existence, affected set and action can read. */
 export function readsOf(effect: ReadableEffect): number {
   const op = effect.op;
-  const opReads = op.layer === 7 ? valueReads(op.power) | valueReads(op.toughness) : 0;
+  const opReads = op.layer === 7 && !('setToughness' in op) ? valueReads(op.power) | valueReads(op.toughness) : 0;
   // A fixed effect (CR 611.2c) exists whatever its source does and applies to named objects.
   if (effect.applies.kind === 'fixed') return opReads;
   return (

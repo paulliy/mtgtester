@@ -88,6 +88,7 @@ import { CREATURE_TYPES } from '../cards/creature-types';
 import type { Color, ObjectId, PlayerId } from '@mtg/shared';
 import { ALL_COLORS } from '@mtg/shared';
 import { abilityModeSelections } from '../actions/ability-modes';
+import type { RuleStatic } from '../cards/rule-statics';
 import type {
   AttackRequirementSpec,
   CharacteristicChange,
@@ -1252,9 +1253,20 @@ export function* drawCards(
   ctx: GameContext,
   player: EnginePlayerState,
   count: number,
+  /** Draw replacements that already modified this event; none applies to it twice (CR 614.5). */
+  applied: ReadonlySet<string> = new Set(),
 ): GameGen<number> {
   let drawnCount = 0;
+  if (count >= 2) {
+    const whole = yield* chooseDrawReplacement(ctx, player, count, applied);
+    if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
+  }
   for (let i = 0; i < count; i++) {
+    const replacement = yield* chooseDrawReplacement(ctx, player, 1, applied);
+    if (replacement !== null) {
+      drawnCount += yield* applyDrawReplacement(ctx, player, replacement, applied);
+      continue;
+    }
     // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
     // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
     if (yield* replaceDrawWithDredge(ctx, player)) continue;
@@ -1316,6 +1328,84 @@ export function* drawCards(
       yield* offerMiracleReveal(ctx, player, drawn);
   }
   return drawnCount;
+}
+
+interface DrawReplacement {
+  /** The static's own permanent and kind, stable while one draw event is being replaced. */
+  id: string;
+  permanent: EnginePermanent;
+  controllerId: PlayerId;
+  rule: Extract<RuleStatic, { kind: 'drawReplacement' }>;
+}
+
+/**
+ * The replacement `player` applies to drawing `count` cards (one instruction) or a single card, or
+ * null with none. When several apply, the drawing player picks the order (CR 616.1).
+ */
+function* chooseDrawReplacement(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  count: number,
+  applied: ReadonlySet<string>,
+): GameGen<DrawReplacement | null> {
+  // "The first one they draw in each of their draw steps" is not replaced.
+  const firstInDrawStep =
+    ctx.state.step === 'draw' &&
+    ctx.state.currentTurnPlayer === player.id &&
+    player.cardsDrawnThisDrawStep === 0;
+  const options = gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
+    const rule = entry.static;
+    if (rule.kind !== 'drawReplacement') return [];
+    if ((rule.who === 'you') !== (entry.controllerId === player.id)) return [];
+    if (count >= 2 ? rule.minimum === undefined || count < rule.minimum : rule.minimum !== undefined)
+      return [];
+    if (rule.exceptFirstInDrawStep === true && firstInDrawStep) return [];
+    if (rule.emptyLibraryWins === true && player.library.length > 0) return [];
+    const permanent = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+    if (permanent === undefined) return [];
+    const id = `${permanent.id}|${JSON.stringify(rule)}`;
+    return applied.has(id) ? [] : [{ id, permanent, controllerId: entry.controllerId, rule }];
+  });
+  if (options.length <= 1) return options[0] ?? null;
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: player.id,
+    prompt: 'You would draw a card: choose the replacement to apply first',
+    options: options.map(({ permanent }) => ({
+      type: 'drawReplacement',
+      description: `Apply ${permanent.name}`,
+      payload: permanent.id,
+      verb: 'Apply',
+    })),
+  };
+  return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
+}
+
+/** Carry out a replaced draw; returns how many cards `player` drew. */
+function* applyDrawReplacement(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  replacement: DrawReplacement,
+  applied: ReadonlySet<string>,
+): GameGen<number> {
+  const { rule, permanent } = replacement;
+  const next = new Set([...applied, replacement.id]);
+  if (rule.emptyLibraryWins === true) {
+    // The draw is replaced even when the player can't win, so an empty library costs nothing.
+    winTheGame(ctx, player, permanent);
+    return 0;
+  }
+  debug(ctx, 'effect', `${permanent.name} replaces ${player.id}'s draw`);
+  let drawn = 0;
+  // Players who draw together do so in turn order from the active player (CR 121.2b).
+  for (const drawer of playersInApnapOrder(ctx)) {
+    if (drawer.hasLost) continue;
+    if (drawer.id === player.id && rule.drawerDraws > 0)
+      drawn += yield* drawCards(ctx, drawer, rule.drawerDraws, next);
+    else if (drawer.id === replacement.controllerId && rule.controllerDraws > 0)
+      yield* drawCards(ctx, drawer, rule.controllerDraws, next);
+  }
+  return drawn;
 }
 
 /**
@@ -5879,6 +5969,42 @@ function* executeAbilityEffects(
           break;
         loseLife(ctx, high, difference);
         yield* gainLife(ctx, low, difference);
+        break;
+      }
+      case 'exchangeLifeWithToughness': {
+        const playerId = effect.target === undefined ? controller.id : ref(effect.target);
+        const player = ctx.state.players.find((p) => p.id === playerId && !p.hasLost);
+        const selfId = ref('source');
+        const creature = selfId === null ? undefined : findPermanent(ctx, selfId);
+        if (
+          player === undefined ||
+          creature === undefined ||
+          !computeCharacteristics(ctx, creature).types.includes('Creature')
+        )
+          break;
+        const former = player.life;
+        const difference = effectivePT(ctx, creature).toughness - former;
+        // CR 701.12a, 119.7-8: no exchange if the player couldn't gain or lose their part of it.
+        if (
+          difference !== 0 &&
+          (playerLifeLocked(ctx, player.id) ||
+            (difference > 0 && lifeGainProhibited(ctx, player.id)))
+        )
+          break;
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: `${creature.name}'s toughness is ${former}`,
+          targetCardIds: [creature.cardId],
+          targetObjectIds: [creature.id],
+          kind: 'changeCharacteristics',
+          changes: [{ op: { layer: 7, sublayer: 'b', setToughness: former } }],
+          duration: 'permanent',
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        emit(ctx, 'changeCharacteristics', { source: source.name, target: creature.name });
+        if (difference < 0) loseLife(ctx, player, -difference);
+        else yield* gainLife(ctx, player, difference);
         break;
       }
       case 'setLifeTotal': {
@@ -11486,7 +11612,7 @@ function* executeAbilityEffects(
         });
         const changes = effect.changes.map((change): CharacteristicChange => {
           const op = change.op;
-          return change.live === true || op.layer !== 7
+          return change.live === true || op.layer !== 7 || 'setToughness' in op
             ? change
             : { op: { ...op, power: fixed(op.power), toughness: fixed(op.toughness) } };
         });
@@ -12513,7 +12639,7 @@ function* executeAbilityEffects(
       case 'grantHasteToResolvingSpell': {
         const spell = ctx.state.stack.find((s) => s.kind === 'spell');
         if (spell) {
-          spell.grantHasteOnResolution = true;
+          spell.grantHasteOnResolution = effect.permanent === true ? 'permanent' : true;
         }
         break;
       }
@@ -14912,6 +15038,9 @@ export function* payManaCost(
       ...(source.restriction !== undefined ? { restriction: source.restriction } : {}),
       ...(source.spendTrigger !== undefined ? { spendTrigger: source.spendTrigger } : {}),
       ...(source.uncounterableSpell === true ? { uncounterableSpell: true as const } : {}),
+      ...(source.uncounterableWhen === undefined
+        ? {}
+        : { uncounterableWhen: source.uncounterableWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
       ...(source.persistent === true ? { persistent: true } : {}),
       ...(source.convoke === true ? { convoked: true as const } : {}),
@@ -14970,7 +15099,13 @@ export function* payManaCost(
   }
   return {
     spellCantBeCountered:
-      purpose.kind === 'castSpell' && spent.some((entry) => entry.uncounterableSpell === true),
+      purpose.kind === 'castSpell' &&
+      spent.some(
+        (entry) =>
+          entry.uncounterableSpell === true ||
+          (entry.uncounterableWhen !== undefined &&
+            manaRestrictionAllows(ctx, entry.uncounterableWhen, purpose, player.id)),
+      ),
     treasureManaSpent:
       purpose.kind === 'castSpell'
         ? spent.filter((entry) => entry.fromTreasure === true).length

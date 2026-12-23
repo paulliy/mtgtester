@@ -695,7 +695,7 @@ export interface EngineStackObject extends StackObject {
    * in every card this engine reads today.
    */
   divisionAmounts?: Record<ObjectId, number>;
-  grantHasteOnResolution?: boolean;
+  grantHasteOnResolution?: boolean | 'permanent';
   /**
    * A creature spell cast with suspend (CR 702.62a): the permanent it becomes has haste for as
    * long as it stays that object. (Haste ends at a control change in the rules; this engine

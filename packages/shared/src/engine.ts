@@ -226,6 +226,7 @@ export interface CombatViolation {
     | 'attackTax'
     | 'menace'
     | 'attackAlone'
+    | 'attackerLimit'
     | 'blockAlone'
     | 'minBlockers'
     | 'maxBlockers'

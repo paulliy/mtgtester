@@ -93,6 +93,32 @@ export type RuleStatic =
       factor: number;
       yourTurnOnly?: true;
     }
+  /**
+   * A replacement of a card draw (CR 614.11). `who` is whose draw, from the source's controller's
+   * point of view, and `exceptFirstInDrawStep` leaves alone "the first one they draw in each of
+   * their draw steps". The drawing player then draws `drawerDraws` cards instead (0 skips the draw)
+   * and the source's controller draws `controllerDraws`.
+   * - `minimum`: the event is an instruction to draw that many cards or more (Alms Collector, "if
+   *   an opponent would draw two or more cards"), replaced as a whole before any card is drawn.
+   * - `emptyLibraryWins`: "while your library has no cards in it, you win the game instead"
+   *   (Laboratory Maniac).
+   */
+  | {
+      kind: 'drawReplacement';
+      who: 'you' | 'opponent';
+      exceptFirstInDrawStep?: true;
+      minimum?: number;
+      emptyLibraryWins?: true;
+      drawerDraws: number;
+      controllerDraws: number;
+    }
+  /** "No more than two creatures can attack you each combat" (Crawlspace). */
+  | { kind: 'attackerLimit'; max: number }
+  /**
+   * "You may activate abilities of creatures you control as though those creatures had haste"
+   * (Thousand-Year Elixir): {T} and {Q} costs ignore CR 302.6, and nothing else does.
+   */
+  | { kind: 'activateAsThoughHaste' }
   /** "Combat damage can't be prevented" (Frenzied Baloth, CR 615.12). */
   | { kind: 'combatDamageCantBePrevented' }
   | { kind: 'opponentNonHandSpellCostIncrease'; amount: number }
@@ -119,7 +145,13 @@ export type RuleStatic =
    * no cost, and never lets a land be played. `filter` is read against the spell as it would be
    * cast; `allPlayers` extends it to every player.
    */
-  | { kind: 'castAsThoughFlash'; filter?: Selector; allPlayers?: true }
+  | {
+      kind: 'castAsThoughFlash';
+      filter?: Selector;
+      allPlayers?: true;
+      /** "The first creature spell you cast each turn" (Radagast): only until one was cast. */
+      firstMatchingSpellOfTurn?: true;
+    }
   /**
    * "You may cast Dragon spells without paying their mana costs" (Dracogenesis): its controller
    * may cast a matching spell for the alternative cost of nothing (CR 118.9). It is a cost
@@ -174,6 +206,11 @@ export type RuleStatic =
        * (CR 601.2i), after its total cost was determined (CR 601.2f).
        */
       nthSpellOfTurn?: number;
+      /**
+       * "The first creature spell you cast each turn" (Shadow in the Warp): only while the caster
+       * has cast no spell matching `filter` this turn.
+       */
+      firstMatchingSpellOfTurn?: true;
       /** Eminence (CR 702.114): active from the command zone too, not just the battlefield. */
       alsoFromCommandZone?: boolean;
       /** Affinity-style reduction printed on the spell itself, not granted from the battlefield. */
@@ -408,7 +445,14 @@ export type RuleStatic =
    * taxes attacks on this permanent's controller only. `includePlaneswalkers` also taxes attacks
    * on planeswalkers they control ("you or planeswalkers you control", Norn's Annex).
    */
-  | { kind: 'attackTax'; amount: number; phyrexianColor?: Color; includePlaneswalkers?: boolean }
+  | {
+      kind: 'attackTax';
+      amount: number;
+      /** "{X} …, where X is the number of enchantments you control" (Sphere of Safety), in addition. */
+      count?: Value;
+      phyrexianColor?: Color;
+      includePlaneswalkers?: boolean;
+    }
   /**
    * "Creatures matching `filter` can't attack you or planeswalkers you control" (Combat
    * Calligrapher, Eriette, Rite of the Raging Storm), or, with `cost`, "… unless their controller

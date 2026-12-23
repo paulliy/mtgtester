@@ -1023,6 +1023,14 @@ export function graveyardCostCards(
   );
 }
 
+/** "You may activate abilities of creatures you control as though those creatures had haste." */
+export function activatesAsThoughHaste(ctx: GameContext, playerId: PlayerId): boolean {
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'activateAsThoughHaste' && entry.controllerId === playerId,
+  );
+}
+
 export function canPayNonManaCosts(
   ctx: GameContext,
   perm: EnginePermanent,
@@ -1037,7 +1045,8 @@ export function canPayNonManaCosts(
         if (
           computeCharacteristics(ctx, perm).types.includes('Creature') &&
           perm.summoningSick &&
-          !hasKeyword(ctx, perm, 'haste')
+          !hasKeyword(ctx, perm, 'haste') &&
+          !activatesAsThoughHaste(ctx, perm.controllerId)
         ) {
           return false;
         }
@@ -1243,6 +1252,7 @@ function interchangeableSignature(ability: ManaAbilitySpec): string {
     ability.restriction ?? null,
     ability.spendTrigger ?? null,
     ability.uncounterableSpell ?? false,
+    ability.uncounterableWhen ?? null,
     ability.persistent ?? false,
     ability.linked ?? false,
     // Two abilities that differ only in their ON-ACTIVATE rider are NOT interchangeable:
@@ -1573,6 +1583,9 @@ function manaSources(
           : {}),
         ...(first.spendTrigger !== undefined ? { spendTrigger: first.spendTrigger } : {}),
         ...(first.uncounterableSpell === true ? { uncounterableSpell: true as const } : {}),
+        ...(first.uncounterableWhen === undefined
+          ? {}
+          : { uncounterableWhen: first.uncounterableWhen }),
         ...(first.persistent === true ? { persistent: true } : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
         ...(first.amountFromCountersRemoved === true
@@ -1956,6 +1969,18 @@ export function spellCostIncreaseFor(
  * makes every spell instant-speed; each `castAsThoughFlash` static adds its filter. `null` when
  * there is none, the common case, so timing checks can skip the per-spell test.
  */
+/** Has `playerId` already cast a spell matching `filter` this turn ("the first … each turn")? */
+export function castMatchingSpellThisTurn(
+  ctx: GameContext,
+  playerId: PlayerId,
+  filter: Selector | undefined,
+  source: SelectorSource,
+): boolean {
+  return (
+    ctx.state.players.find((p) => p.id === playerId)?.spellsCastThisTurnRecords ?? []
+  ).some((record) => filter === undefined || selectMatches(record.candidate, filter, source));
+}
+
 export interface FlashPermissions {
   all: boolean;
   filtered: { filter: Selector; source: SelectorSource }[];
@@ -1968,6 +1993,14 @@ export function flashPermissionsFor(ctx: GameContext, playerId: PlayerId): Flash
     const rule = entry.static;
     if (rule.kind !== 'castAsThoughFlash') continue;
     if (rule.allPlayers !== true && entry.controllerId !== playerId) continue;
+    if (
+      rule.firstMatchingSpellOfTurn === true &&
+      castMatchingSpellThisTurn(ctx, playerId, rule.filter, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      })
+    )
+      continue;
     if (rule.filter === undefined) all = true;
     else
       filtered.push({

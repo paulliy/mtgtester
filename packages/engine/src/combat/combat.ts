@@ -45,6 +45,7 @@ import {
 } from '../effects/resolve';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
+import { evaluateValueIn } from '../effects/values';
 import { payLife, payManaCost } from '../effects/resolve';
 import { canPay, emptyCost, totalPips } from '../mana/cost';
 import type { ManaSource, ParsedManaCost } from '../mana/cost';
@@ -357,8 +358,30 @@ function attackTax(
       );
     }
     if (!attackTaxApplies(entry, defendingPlayerId, atPlaneswalker)) return total;
-    return entry.static.kind === 'attackTax' ? total + entry.static.amount : total;
+    if (entry.static.kind !== 'attackTax') return total;
+    const counted =
+      entry.static.count === undefined
+        ? 0
+        : Math.max(
+            0,
+            evaluateValueIn(ctx, entry.static.count, {
+              controllerId: entry.controllerId,
+              sourceCardId: entry.sourceCardId,
+            }),
+          );
+    return total + entry.static.amount + counted;
   }, 0);
+}
+
+/** How many creatures may attack this player in one combat (Crawlspace); no limit is Infinity. */
+function attackerLimitFor(ctx: GameContext, defendingPlayerId: PlayerId): number {
+  return gatherRuleStatics(ctx).reduce(
+    (least, entry) =>
+      entry.static.kind === 'attackerLimit' && entry.controllerId === defendingPlayerId
+        ? Math.min(least, entry.static.max)
+        : least,
+    Infinity,
+  );
 }
 
 /** The joint cost of these creatures all attacking the same defender (CR 508.1g-h). */
@@ -1117,6 +1140,17 @@ function validateAttackDeclarationIn(
   }
   if (!costs) return [];
   const groups = groupByDefender(eligible, assignment);
+  // "No more than two creatures can attack you each combat" (Crawlspace): a restriction, so it
+  // holds over any requirement to attack (CR 508.1c-d). Attacks on planeswalkers don't count.
+  for (const group of groups) {
+    const limit = attackerLimitFor(ctx, group.defenderId);
+    if (!group.atPlaneswalker && group.creatures.length > limit)
+      return group.creatures.map((creature) => ({
+        subjectId: creature.id,
+        kind: 'attackerLimit' as const,
+        message: `No more than ${limit} creature${limit === 1 ? '' : 's'} can attack ${group.defenderId} each combat`,
+      }));
+  }
   const { mana: totalCost, life: totalLife } = totalAttackCost(ctx, groups);
   if (totalPips(totalCost) === 0 && totalLife === 0) return [];
   const attacking = groups.flatMap((group) => group.creatures);
@@ -1231,6 +1265,47 @@ function repairAttackDeclarationIn(
       continue;
     }
     const violatedIds = new Set(violations.map((v) => v.subjectId));
+    // Too many creatures attack one player: the weakest that doesn't have to attack stands down,
+    // or, when every one of them has to, the weakest attacks someone else or stands down.
+    if (violations.some((v) => v.kind === 'attackerLimit')) {
+      const over = eligible
+        .filter((c) => violatedIds.has(c.id))
+        .map((creature) => ({
+          creature,
+          required: mustAttackNow(ctx, creature, eligible, opponents),
+          power: effectivePT(ctx, creature).power,
+        }))
+        .sort(
+          (a, b) =>
+            Number(a.required) - Number(b.required) ||
+            a.power - b.power ||
+            a.creature.id.localeCompare(b.creature.id),
+        )[0];
+      if (over === undefined) break; // unreachable: every violation names an eligible subject
+      const elsewhere = over.required
+        ? freeAttackTargetsFor(ctx, over.creature, opponents).find((target) => {
+            if (target.planeswalker !== null) return true;
+            const attackers = [...repaired.values()].filter(
+              (choice) =>
+                choice !== null &&
+                choice.planeswalkerId === null &&
+                choice.defenderId === target.player.id,
+            ).length;
+            return attackers < attackerLimitFor(ctx, target.player.id);
+          })
+        : undefined;
+      repaired.set(
+        over.creature.id,
+        elsewhere === undefined
+          ? null
+          : {
+              defenderId: elsewhere.player.id,
+              planeswalkerId: elsewhere.planeswalker?.id ?? null,
+            },
+      );
+      violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
+      continue;
+    }
     const candidates = eligible
       .filter((c) => violatedIds.has(c.id))
       .sort(

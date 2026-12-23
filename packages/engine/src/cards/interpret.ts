@@ -487,7 +487,7 @@ function parseRemoveAndControllerSearchBlock(
 ): { targets: TargetSpec[]; effects: Effect[] } | null {
   const norm = stripReminderText(text).trim();
   const m = norm.match(
-    /^(destroy|exile) target (.+?)\. its controller may search their library for a basic land card, put (?:that card|it) onto the battlefield( tapped)?, then shuffle\.?$/i,
+    /^(destroy|exile) target (.+?)\. (?:its controller|that land's controller|that player) may search their library for a basic land card, put (?:that card|it) onto the battlefield( tapped)?, then shuffle\.?$/i,
   );
   if (m === null) {
     const winds = norm.match(
@@ -1194,6 +1194,18 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       return { ...base, restriction };
     }
   }
+  // "If that mana is spent on an instant or sorcery spell, that spell can't be countered"
+  // (Boseiju, Who Shelters All): the mana itself is unrestricted.
+  {
+    const m = effectText.match(
+      /^(add [^.]+)\. if that mana is spent on (an? .+? spell), that spell can't be countered$/,
+    );
+    if (m !== null) {
+      const base = parseManaProduction(m[1] as string, card);
+      const uncounterableWhen = parseManaSpendClause(m[2] as string, card);
+      return base === null || uncounterableWhen === null ? null : { ...base, uncounterableWhen };
+    }
+  }
   // "â€¦ When you spend this mana to cast a Dragon creature spell, you gain 2 life." â€” a reflexive
   // trigger on the MANA, fired when it is consumed rather than when it is produced.
   {
@@ -1212,7 +1224,7 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       };
       const effects: Effect[] = [];
       for (const sentence of splitSentences(m[3] as string)) {
-        const parsed = parseEffectSentence(sentence, alloc, card);
+        const parsed = parseEffectSentence(sentence, alloc, card, { spentMana: true });
         if (parsed === null) return null;
         appendSentenceEffects(effects, sentence, parsed);
       }
@@ -1488,6 +1500,57 @@ const GRAVEYARD_ACTIVATION_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
   'payLife',
 ]);
 
+/**
+ * "Destroy target nonbasic land an opponent controls. That land's controller may search their
+ * library for a basic land card, put it onto the battlefield, then shuffle", followed by your own
+ * optional search (Demolition Field) or other effects (Volatile Fault's Treasure).
+ */
+function parseLandForLandEffect(
+  effectText: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+): Effect[] | null {
+  const m = effectText.match(/^(destroy target .+?\. .+?, then shuffle)(?:\. (.+))?$/);
+  const removal = m === null ? null : parseRemoveAndControllerSearchBlock(m[1] as string, card);
+  if (m === null || removal === null) return null;
+  const rest = m[2];
+  let after: Effect[] = [];
+  if (
+    rest ===
+    'you may search your library for a basic land card, put it onto the battlefield, then shuffle'
+  )
+    after = [
+      {
+        op: 'chooseOne',
+        options: [
+          {
+            description: 'Search your library for a basic land card',
+            effects: [
+              {
+                op: 'searchLibrary',
+                filter: allOf({ kind: 'supertype', value: 'Basic' }, ofType('Land')),
+                destinations: [{ zone: 'battlefield' }],
+              },
+              { op: 'shuffle' },
+            ],
+          },
+          { description: "Don't search your library", effects: [] },
+        ],
+      },
+    ];
+  else if (rest !== undefined) {
+    const refuse: SlotAllocator = () => -1;
+    for (const sentence of splitSentences(rest)) {
+      const parsed = parseEffectSentence(sentence.replace(/^you create /, 'create '), refuse, card);
+      if (parsed === null || JSON.stringify(parsed).includes('"target":')) return null;
+      after.push(...parsed);
+    }
+  }
+  const [target] = removal.targets as [TargetSpec];
+  if (alloc(target.kind, target.filter, target.controller) !== 0) return null;
+  return [...removal.effects, ...after];
+}
+
 function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | null {
   // A modal activation arrives as its header line plus the bullet lines. Its "Activate only …"
   // restrictions trail the header ("{4}, {T}: Choose one. Activate only as a sorcery." —
@@ -1652,6 +1715,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   };
   const effects: Effect[] =
     parseHerdHeirloomEffect(split.effectText, alloc, card) ??
+    parseLandForLandEffect(split.effectText, alloc, card) ??
     parseGraveyardExileCreatureRider(split.effectText, alloc) ??
     parseExileReturnAtNextEndStepBlock(split.effectText, alloc) ??
     parseDiesThisTurnReturnTappedBlock(split.effectText, alloc) ??
@@ -3388,6 +3452,112 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           ),
         ];
     }
+  }
+  {
+    // Draw replacements (CR 614.11): Laboratory Maniac, Teferi's Ageless Insight, Thought
+    // Reflection, Notion Thief and Alms Collector.
+    if (
+      lower ===
+      'if you would draw a card while your library has no cards in it, you win the game instead'
+    )
+      return [
+        {
+          kind: 'drawReplacement',
+          who: 'you',
+          emptyLibraryWins: true,
+          drawerDraws: 0,
+          controllerDraws: 0,
+        },
+      ];
+    const more = lower.match(
+      /^if you would draw a card( except the first one you draw in each of your draw steps)?, (?:you )?draw (two|three) cards instead$/,
+    );
+    if (more !== null)
+      return [
+        {
+          kind: 'drawReplacement',
+          who: 'you',
+          ...(more[1] === undefined ? {} : { exceptFirstInDrawStep: true as const }),
+          drawerDraws: parseAmount(more[2] as string) as number,
+          controllerDraws: 0,
+        },
+      ];
+    const thief = lower.match(
+      /^if an opponent would draw a card( except the first one they draw in each of their draw steps)?, instead that player skips that draw and you draw a card$/,
+    );
+    if (thief !== null)
+      return [
+        {
+          kind: 'drawReplacement',
+          who: 'opponent',
+          ...(thief[1] === undefined ? {} : { exceptFirstInDrawStep: true as const }),
+          drawerDraws: 0,
+          controllerDraws: 1,
+        },
+      ];
+    if (
+      lower ===
+      'if an opponent would draw two or more cards, instead you and that player each draw a card'
+    )
+      return [
+        {
+          kind: 'drawReplacement',
+          who: 'opponent',
+          minimum: 2,
+          drawerDraws: 1,
+          controllerDraws: 1,
+        },
+      ];
+  }
+  if (
+    lower ===
+    'you may activate abilities of creatures you control as though those creatures had haste'
+  )
+    return [{ kind: 'activateAsThoughHaste' }];
+  {
+    // Crawlspace.
+    const m = lower.match(/^no more than (\w+) creatures? can attack you each combat$/);
+    const max = m === null ? null : parseAmount(m[1] as string);
+    if (max !== null) return [{ kind: 'attackerLimit', max }];
+  }
+  {
+    // Sphere of Safety; Collective Restraint.
+    const m = lower.match(
+      /^creatures can't attack you( or planeswalkers you control)? unless their controller pays \{x\} for each (?:of those creatures|creature they control that's attacking you), where x is (.+)$/,
+    );
+    const count = m === null ? null : parseDynamicCountValue(m[2] as string, card);
+    if (m !== null && count !== null)
+      return [
+        {
+          kind: 'attackTax',
+          amount: 0,
+          count,
+          ...(m[1] === undefined ? {} : { includePlaneswalkers: true }),
+        },
+      ];
+  }
+  {
+    // Shadow in the Warp; Radagast of Rhosgobel.
+    const m = lower.match(
+      /^the first (.+ spell) you cast each turn costs \{(\d+)\} less to cast( and can be cast as though it had flash)?$/,
+    );
+    const filter = m === null ? null : parseSpellFilter(`${m[1] as string}s`, card);
+    if (m !== null && filter !== null && filter !== ANY_SPELL)
+      return [
+        {
+          ...costReductionFor(filter, Number(m[2])),
+          firstMatchingSpellOfTurn: true,
+        } as RuleStatic,
+        ...(m[3] === undefined
+          ? []
+          : [
+              {
+                kind: 'castAsThoughFlash' as const,
+                filter,
+                firstMatchingSpellOfTurn: true as const,
+              },
+            ]),
+      ];
   }
   {
     // Bloodletter of Aclazotz; Bruvac the Grandiloquent.
