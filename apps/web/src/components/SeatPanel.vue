@@ -5,7 +5,7 @@
  * toggle, the graveyard and exile.
  */
 import type { ComponentPublicInstance } from 'vue';
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
 import type {
   CommanderDamageEntry,
   SpectatorCard,
@@ -45,6 +45,19 @@ const props = defineProps<{
 }>();
 
 const zonesExpanded = ref(false);
+/**
+ * The board grows for open zones and may scroll, so an opened seat comes into view: its zones above
+ * all, when the seat is taller than the window.
+ */
+function toggleZones(event: MouseEvent): void {
+  zonesExpanded.value = !zonesExpanded.value;
+  const panel = (event.currentTarget as HTMLElement).closest('.seat');
+  if (!zonesExpanded.value) return;
+  void nextTick(() => {
+    panel?.scrollIntoView({ block: 'nearest' });
+    panel?.querySelector('.detail')?.scrollIntoView({ block: 'nearest' });
+  });
+}
 const cardPreview = useCardPreviewStore();
 
 /** The seat is labelled by its commander, so hovering the label shows that commander's card. */
@@ -180,7 +193,7 @@ onBeforeUnmount(() => unregisterAnchor(props.seat.seat));
         type="button"
         class="zones-toggle"
         :aria-expanded="zonesExpanded"
-        @click="zonesExpanded = !zonesExpanded"
+        @click="toggleZones"
       >
         {{ zonesExpanded ? '▾ zones' : '▸ zones' }}
       </button>

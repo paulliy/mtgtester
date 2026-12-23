@@ -111,6 +111,13 @@ function confirmResolve(): void {
   setTimeout(() => (resolvedNote.value = null), 6_000);
 }
 
+/** Ending the game ends it for every player, so one stray click must not. */
+const confirmingEnd = ref(false);
+function endGame(): void {
+  confirmingEnd.value = false;
+  table.abandon();
+}
+
 const myFallback = computed(() => {
   const seat = table.mySeat;
   return seat !== null && table.seatStatus[seat]?.fallback === true;
@@ -218,10 +225,19 @@ const myFallback = computed(() => {
       type="button"
       class="dt-btn small danger"
       data-testid="abandon"
-      @click="table.abandon()"
+      @click="confirmingEnd = true"
     >
       End the game
     </button>
+    <ConfirmDialog
+      v-if="confirmingEnd"
+      title="End the game?"
+      message="This ends the game for everyone at the table. It cannot be resumed."
+      confirm-label="End the game"
+      cancel-label="Keep playing"
+      @confirm="endGame"
+      @cancel="confirmingEnd = false"
+    />
   </div>
 </template>
 
