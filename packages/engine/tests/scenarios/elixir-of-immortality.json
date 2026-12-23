@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "card": "Elixir of Immortality",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elixir-of-immortality-shuffles-everything",
+      "title": "Elixir of Immortality: itself and the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Cast Elixir of Immortality and activate it with two cards in the graveyard."
+      ],
+      "expectedOutcome": "P1 has 45 life. The graveyard is empty and the Elixir is gone from the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Elixir of Immortality"],
+          "graveyard": ["Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Elixir of Immortality/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Elixir of Immortality: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear", "Forest", "Elixir of Immortality"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Elixir of Immortality"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear", "Forest", "Elixir of Immortality"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elixir-of-immortality-spares-opponents",
+      "title": "Elixir of Immortality: only your graveyard",
+      "clauses": [1],
+      "instructions": ["Activate Elixir of Immortality with a card in P2's graveyard."],
+      "expectedOutcome": "P2's Scenario Bear stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Elixir of Immortality", "Island", "Island"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Elixir of Immortality: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

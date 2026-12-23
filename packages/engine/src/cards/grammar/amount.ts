@@ -250,6 +250,9 @@ function parseDynamicCountValueUntraced(
     text === 'the life you gained this turn'
   )
     return { kind: 'lifeGainedThisTurn' };
+  // "The life you've lost this turn" (Children of Korlis): every loss, whatever was gained since.
+  if (/^the (?:amount of )?life you(?:'ve)? lost this turn$/.test(text))
+    return { kind: 'mostLifeLostThisTurn', who: 'you' };
   if (text === 'the number of opponents who lost life this turn')
     return { kind: 'opponentsLostLifeThisTurn' };
   // EDHREC plan Phase 4 batch 5: value phrases the amount forms reach most often.

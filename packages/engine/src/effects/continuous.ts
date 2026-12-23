@@ -1057,6 +1057,10 @@ function applyOpTo(
       }
       break;
     case 7:
+      if ('setToughness' in op) {
+        chars.toughness = op.setToughness;
+        break;
+      }
       if (op.sublayer === 'd') {
         const pDelta =
           typeof op.power === 'number' ? op.power : evaluateValue(ctx, op.power, scope);
@@ -1092,6 +1096,7 @@ function applyOne(
   const perObject =
     scope !== undefined &&
     op.layer === 7 &&
+    !('setToughness' in op) &&
     ((typeof op.power !== 'number' && op.power.kind === 'timesAttackedThisTurn') ||
       (typeof op.toughness !== 'number' && op.toughness.kind === 'timesAttackedThisTurn'));
   const passCandidates = PASS_CANDIDATES.get(work);
@@ -1132,7 +1137,7 @@ function fingerprint(
   const op = effect.op;
   // Resolve any `Value`s, so an effect whose *magnitude* changes counts as changed too.
   const action =
-    op.layer === 7 && op.sublayer !== 'd'
+    op.layer === 7 && op.sublayer !== 'd' && !('setToughness' in op)
       ? `7${op.sublayer}:${evaluateValue(ctx, op.power, scopeOf(ctx, work, effect))}/${evaluateValue(ctx, op.toughness, scopeOf(ctx, work, effect))}`
       : JSON.stringify(op);
   return `${targets.sort().join(',')}|${action}`;
@@ -1369,6 +1374,7 @@ function readsGameState(effects: LayerEffect[]): boolean {
     (e) =>
       e.op.layer === 7 &&
       e.op.sublayer !== 'd' &&
+      !('setToughness' in e.op) &&
       (isDynamicValue(e.op.power) || isDynamicValue(e.op.toughness)),
   );
 }

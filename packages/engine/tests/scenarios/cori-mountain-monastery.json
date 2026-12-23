@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Cori Mountain Monastery",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Goblin creatures get +1/+1."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cori-mountain-monastery-plays-from-exile",
+      "title": "Cori Mountain Monastery: a card from the top",
+      "clauses": [1, 3],
+      "instructions": [
+        "Play Cori Mountain Monastery with a Plains on the battlefield, so it enters untapped.",
+        "Activate it, then cast the Scenario Chief it exiles."
+      ],
+      "expectedOutcome": "Scenario Chief is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Cori Mountain Monastery"],
+          "libraryTop": ["Scenario Chief"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Cori Mountain Monastery/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cori Mountain Monastery: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Chief/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Chief"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cori-mountain-monastery-enters-tapped",
+      "title": "Cori Mountain Monastery: tapped without a Plains or Island",
+      "clauses": [1],
+      "instructions": ["Play Cori Mountain Monastery with only a Mountain."],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain"],
+          "hand": ["Cori Mountain Monastery"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Cori Mountain Monastery/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Cori Mountain Monastery",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cori-mountain-monastery-taps-for-red",
+      "title": "Cori Mountain Monastery: red mana",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Chief, which costs {R}, with mana from Cori Mountain Monastery."
+      ],
+      "expectedOutcome": "Scenario Chief is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Cori Mountain Monastery"],
+          "hand": ["Scenario Chief"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Chief/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Chief"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Cori Mountain Monastery",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

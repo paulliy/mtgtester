@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2500 | 13.48% |
-| subject | 1396 | 6.35% |
-| effect | 1343 | 5.73% |
+| line | 2541 | 13.86% |
+| subject | 1391 | 6.30% |
+| effect | 1312 | 5.44% |
 | cost | 165 | 0.70% |
 | target | 144 | 0.61% |
 | trigger event | 125 | 0.43% |
 | condition | 121 | 0.48% |
-| amount | 91 | 0.33% |
-| card filter | 22 | 0.07% |
+| amount | 90 | 0.33% |
+| card filter | 18 | 0.05% |
 | spell filter | 10 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2500)
+## line (2541)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1396)
+## subject (1391)
 
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 27 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
@@ -55,14 +55,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
 - 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 
-## effect (1343)
+## effect (1312)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
-- 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
+- 6 × `exile the top card of your library` (Tavern Brawler, Rundvelt Hordemaster, Primal Surge)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
 
-## amount (91)
+## amount (90)
 
 - 16 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
@@ -163,9 +163,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 
-## card filter (22)
+## card filter (18)
 
-- 3 × `historic` (Abstergo Entertainment, Samwise Gamgee, Layla Hassan)
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `permanent with mana value n` (Ulamog's Dreadsire)
@@ -176,10 +175,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
 - 1 × `activate abilities` (Cryptic Trilobite)
 - 1 × `instant, sorcery,` (Scholar of the Lost Trove)
-- 1 × `historic permanent card` (Thran Temporal Gateway)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)
+- 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
+- 1 × `green` (Revive)
 
 ## spell filter (10)
 

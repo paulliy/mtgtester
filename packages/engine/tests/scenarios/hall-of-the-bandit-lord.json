@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Hall of the Bandit Lord",
+  "supportCards": [
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hall-of-the-bandit-lord-grants-haste",
+      "title": "Hall of the Bandit Lord: attack right away",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Cub with a Forest and the Hall, which costs 3 life.",
+        "Attack P2 with it."
+      ],
+      "expectedOutcome": "P2 loses 2 life, to 38, and P1 has 37.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Hall of the Bandit Lord"],
+          "hand": ["Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Cub",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hall-of-the-bandit-lord-other-mana",
+      "title": "Hall of the Bandit Lord: other mana gives no haste",
+      "clauses": [1, 2],
+      "instructions": [
+        "Play Hall of the Bandit Lord, which enters tapped.",
+        "Cast Scenario Cub with two Forests."
+      ],
+      "expectedOutcome": "Scenario Cub has no haste.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Hall of the Bandit Lord", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Hall of the Bandit Lord/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Hall of the Bandit Lord",
+            "equals": true
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Cub",
+            "player": "P1",
+            "lacks": ["haste"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

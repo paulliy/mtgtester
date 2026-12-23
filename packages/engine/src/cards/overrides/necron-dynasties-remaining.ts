@@ -22,12 +22,6 @@ export function registerNECRON_DYNASTIES_REMAININGOverrides(): void {
   // pay-life cast from hand or graveyard (castForLifeFromZones), so no override remains.
   // Beacon of Unrest: restored in coverage batch 35. The interpreter reads the graveyard
   // reanimation and the resolving spell's shuffle, so no override remains.
-  // Catalog audit necron-remaining-batch-4: type change omits spells and other zones.
-  unsupportedCard(
-    '5443557e-440f-4fdd-a29b-7740d7cec085',
-    'Biotransference',
-    'Type change omits creature spells and off-battlefield cards.',
-  );
   // Catalog audit necron-remaining-batch-1: extra chosen-color mana is claimed, not authored.
   unsupportedCard(
     '09b895ff-e729-48d1-bfc1-ea5fd7adda6a',

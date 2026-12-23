@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "091a0e654060e573682f097d2cb7eb8676d20077d9d4ebea4a36a72a467eb62c",
+      "card": {
+        "oracleId": "d06a8026-1657-4404-8dff-64e44f1a14f8",
+        "scryfallId": "4d197866-7633-493c-80dd-ec3a09165934",
+        "name": "Abstergo Entertainment",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{3}, {T}, Exile Abstergo Entertainment: Return up to one target historic card from your graveyard to your hand, then exile all graveyards. (Artifacts, legendaries, and Sagas are historic.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ca748bcc76d7ae6eda18f581d7ef2b77e022911c4aa3393698b1a5bcbb7eedfe",
+      "card": {
+        "oracleId": "44e02e70-07ab-4795-8037-55185bd11d54",
+        "scryfallId": "03b69c39-52d8-4ee6-a3f5-60899c1fe6e6",
+        "name": "Aluren",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "411ba7c469deb44ce882225dce5cef697509e12d146b42c12a82634b5b940a01",
+      "card": {
+        "oracleId": "2188c03f-11b6-4651-914a-b4fdd59127e3",
+        "scryfallId": "bf3edaaf-cf63-4e17-94ae-9d9991d9fb5f",
+        "name": "Arcane Adaptation",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "As this enchantment enters, choose a creature type.\nCreatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "75f860eddc36c66a952a00ff5171c2d7b1b68ee26fe9e7437d82288fd52fff9a",
+      "card": {
+        "oracleId": "e4b3e0af-5caa-47c1-b5be-c56a875cbb15",
+        "scryfallId": "c468b523-84fc-4657-adef-acc1eec6ef2e",
+        "name": "As Foretold",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5bb66c119e4fdb6e1abe68c042ad3200a014a4d7b55fbdb90852c3f527a602c5",
+      "card": {
+        "oracleId": "d273f87d-1271-49d2-a628-2d1bd888f56c",
+        "scryfallId": "84a95ac5-e2f6-4cf5-bc5e-ac4410168c06",
+        "name": "Bilbo, Fellow Conspirator",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Halfling Citizen",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Citizen"
+        ],
+        "oracleText": "If you would create a Food token, instead create a Food token and a Treasure token.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4831aad80fe1aae59c5d6c3f32585b0d07553378f956338d7763102e3e2966cb",
+      "card": {
+        "oracleId": "d44a8f89-b9c0-4e8a-9179-baa0c448a3c9",
+        "scryfallId": "1a6cbece-f9d8-4c40-b72b-dfdb86430ff2",
+        "name": "Children of Korlis",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Rebel Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rebel",
+          "Cleric"
+        ],
+        "oracleText": "Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ffd5bf44147477c90912be0f99facd2b32e7de6e223642ebf2ae8f013fa5a7f8",
+      "card": {
+        "oracleId": "35c60b66-8c85-432e-90fe-99c19d21ed15",
+        "scryfallId": "9312821a-2059-4f44-9b20-c9522b827e38",
+        "name": "Cori Mountain Monastery",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {R}.\n{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2f533a9e0c060b65f6f712998314fd4d91d05b6862f57c3749a0d93f847c78e1",
+      "card": {
+        "oracleId": "ab3360e5-6a60-4806-bbc2-b7b26c119856",
+        "scryfallId": "3acc522b-6297-455e-8bb5-6187061496d0",
+        "name": "Crimson Caravaneer",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Scout"
+        ],
+        "oracleText": "Double strike, trample\nWhenever this creature deals combat damage to a player, create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample",
+          "Double strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0f845c0c4cbe1f600c974fcd2455c436f3a6ba502477cb9244b4544c8859ad6d",
+      "card": {
+        "oracleId": "fdd3482d-7bce-411b-80c4-956a12fc143d",
+        "scryfallId": "f5b7d3df-4e9b-422b-a88c-43650a67a9c6",
+        "name": "Darksteel Monolith",
+        "manaCost": "{8}",
+        "cmc": 8,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Indestructible\nOnce each turn, you may pay {0} rather than pay the mana cost for a colorless spell you cast from your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Indestructible"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a486e51a0a7c10a812a53abcb31f9dfd4474ead34f0cc6c2b1359747079b619d",
+      "card": {
+        "oracleId": "5917216f-5b42-41fa-8976-401bdbeb782e",
+        "scryfallId": "dabd95db-b4ca-446b-bb68-6f52cec9ed2a",
+        "name": "Divine Visitation",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If one or more creature tokens would be created under your control, that many 4/4 white Angel creature tokens with flying and vigilance are created instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c7d331545d179ad7905e742355d12b17e9b7bfbe770f518cd372ac78e3ea688c",
+      "card": {
+        "oracleId": "6745e850-68f6-480b-a1e0-e06180dde169",
+        "scryfallId": "112f8478-bd89-4a14-9721-8ab750613129",
+        "name": "Draconic Visitor",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nIf one or more artifact tokens would be created under your control, that many 5/5 red Dragon creature tokens with flying are created instead.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9047c5b0e0bfd5bf313ad0145944c390af384eabf1cd7f0b756f64cebce5d9ee",
+      "card": {
+        "oracleId": "204b71fc-4d5f-40dd-903d-56c733171d84",
+        "scryfallId": "6741ab27-9e1f-4aa5-96b9-b450eda7c5c2",
+        "name": "Elixir of Immortality",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2bf281c6d7b6c541d2256f62ee70f87f36bde0234b8e33ddaad700c8e04d0866",
+      "card": {
+        "oracleId": "1f0bb053-4967-4289-b2b1-f6309f2eca7d",
+        "scryfallId": "65a2fcc9-2317-48a1-a5eb-234fb3300364",
+        "name": "Encroaching Mycosynth",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7698cbf400e6a363bcf8565a9f110024af2322bb6fedb827fdb60dc2ea501839",
+      "card": {
+        "oracleId": "6fd5e591-fae8-4128-a4d3-a848c8a8ffda",
+        "scryfallId": "2a499b65-8a7e-4fbc-a09b-826b8454d857",
+        "name": "Fist of Suns",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ff45d4e005c05c1eef7ca42112aea197f74be50ebc95ac5651a964f36fc07ef5",
+      "card": {
+        "oracleId": "8be4745e-36d8-430f-945e-c8a7fde9b4f6",
+        "scryfallId": "73c18cb4-96b1-4af2-912e-974e22877ede",
+        "name": "Jodah, Archmage Eternal",
+        "manaCost": "{1}{U}{R}{W}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nYou may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2bda2c4837fa20109dae723e67076fe5c0d47a7f4afc37ec92b2779c3ec951ad",
+      "card": {
+        "oracleId": "c470a802-931f-4b63-92fd-ef9cf2e796dd",
+        "scryfallId": "5e24c687-f070-469d-a09d-acf4ac6ed374",
+        "name": "Junktown",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}{R}, {T}, Sacrifice this land: Create three Junk tokens. (They're artifacts with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d39d964ee7d32d97309a5f60c203a4ba51675d8db2cf7b3fec587013f24c1dbf",
+      "card": {
+        "oracleId": "9b2cdbed-c733-409b-b0e4-2c8960c25111",
+        "scryfallId": "1246c42d-57c0-4cba-959a-15ad89d8a50b",
+        "name": "Maskwood Nexus",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.\n{3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling. (It is every creature type.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "90477216568cc507869137c170ca0ac5f97c9b51c891abcdc5f1298d10f7983c",
+      "card": {
+        "oracleId": "730e39e6-c61d-48b5-8827-bfd952bf1be7",
+        "scryfallId": "d33d91d0-1506-45e4-9def-975bf901815e",
+        "name": "Omniscience",
+        "manaCost": "{7}{U}{U}{U}",
+        "cmc": 10,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "You may cast spells from your hand without paying their mana costs.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e44f5509cb928cada995e84b431d72d67e1bbd8acded85712130a50d861c94dd",
+      "card": {
+        "oracleId": "2acb15bd-6c89-4ff3-ab32-beac67e9c88a",
+        "scryfallId": "4f352b5e-9731-4a8e-b872-db5d3bf32211",
+        "name": "Quina, Qu Gourmet",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Qu",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Qu"
+        ],
+        "oracleText": "If one or more tokens would be created under your control, those tokens plus a 1/1 green Frog creature token are created instead.\n{2}, Sacrifice a Frog: Put a +1/+1 counter on Quina.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fe0e9ea3498a7446ba006ccb9bd0820c3d963909bfea040f631074c10698daf0",
+      "card": {
+        "oracleId": "6835bf6d-7197-481b-ac26-276ce363b4ad",
+        "scryfallId": "31146f03-cb5e-4f33-aad7-ce970b914d90",
+        "name": "Rooftop Storm",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "You may pay {0} rather than pay the mana cost for Zombie creature spells you cast.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ae955bae2d7609e83234fed8e74f624e674c8784f6f012e94a86d5f1dfbb51e1",
+      "card": {
+        "oracleId": "7ce37c26-91ea-493f-bfc3-a890d4538bc1",
+        "scryfallId": "a1b6f13e-63d0-46bf-aa57-23c2dbdf62dd",
+        "name": "Samwise Gamgee",
+        "manaCost": "{G}{W}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Halfling Peasant",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Peasant"
+        ],
+        "oracleText": "Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "51bb8b955a6030558076296ffcdee278fd353644b0efe32f955f18e91c13d590",
+      "card": {
+        "oracleId": "36282c29-a44b-4156-9441-03aa4bf386a8",
+        "scryfallId": "72806f4f-74e8-4621-92b0-5c63bb898884",
+        "name": "Thran Temporal Gateway",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{4}, {T}: You may put a historic permanent card from your hand onto the battlefield. (Artifacts, legendaries, and Sagas are historic.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "274cbf8b6a5833ae06b2888512d7945e49d7320df90ef1af71f25fd29bf92a21",
+      "card": {
+        "oracleId": "11d8fab8-93af-4291-80bd-cf9436e99f4b",
+        "scryfallId": "f73fdf76-e3a6-49d0-bfb0-4b7cdbd4271e",
+        "name": "Xorn",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

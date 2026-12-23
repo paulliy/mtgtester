@@ -124,6 +124,8 @@ export type ContinuousOp =
   | { layer: 7; sublayer: 'a'; power: Value; toughness: Value }
   // Layer 7b — set P/T to a specific value (Mutavault becomes 2/2).
   | { layer: 7; sublayer: 'b'; power: Value; toughness: Value }
+  /** Set toughness alone (Tree of Redemption's exchange with a life total); power is untouched. */
+  | { layer: 7; sublayer: 'b'; setToughness: number }
   // Layer 7d — modify (but not set) P/T (Giant Growth pump). 7c is counters, applied inline.
   | { layer: 7; sublayer: 'd'; power: number | Value; toughness: number | Value };
 
