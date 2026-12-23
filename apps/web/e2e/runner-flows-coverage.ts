@@ -6776,14 +6776,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'spirit-of-the-labyrinth-opponents-too': async (page) => {
       await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Study'));
-      await expect(logLines(page, /P2 draws/)).toHaveCount(1);
+      await expect(page.locator(`.opponent[data-seat="P2"] > header`)).toContainText(/hand 1\D/);
     },
     'aggressive-mining-trades-a-land': async (page) => {
       await passUntil(page, hand(page, 'Forest').and(actionable(page)));
       await castOnly(page, 'Aggressive Mining');
       await passStackUntil(page, permanent(page, 'P1', 'Aggressive Mining'));
       await activateOnly(page, 'Aggressive Mining');
-      await cardChoice(page, 'Plains', 'Sacrifice').click();
+      await chooseOnBoard(page, 'Plains');
       await passStackUntil(page, hand(page, 'Scenario Bear'));
       await expect(hand(page, 'Swamp')).toHaveCount(1);
       await expect(inZone(page, 'P1', 'Graveyard', 'Plains')).toHaveCount(1);
