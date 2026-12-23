@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { KEYWORD_COUNTERS } from '../state/counters';
 import { createsTokens } from './grammar/follow-ups';
 import {
   mergeLinkedSentences,
@@ -2209,9 +2210,7 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
     }
   }
   {
-    const m = lower.match(
-      /^(.+?) gets? ([+-]?x|\+0)\/([+-]?x|\+0), where x is (.+)$/,
-    );
+    const m = lower.match(/^(.+?) gets? ([+-]?x|\+0)\/([+-]?x|\+0), where x is (.+)$/);
     if (m !== null) {
       const affects =
         (m[1] as string) === '~' ? { kind: 'self' as const } : parseSubject(m[1] as string, card);
@@ -3137,10 +3136,10 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
       },
     ];
   }
-  if (lower === 'if damage would be dealt to you, prevent that damage and mill twice that many cards')
-    return [
-      { kind: 'preventDamage', toYou: true, andThen: { do: 'mill', who: 'you', times: 2 } },
-    ];
+  if (
+    lower === 'if damage would be dealt to you, prevent that damage and mill twice that many cards'
+  )
+    return [{ kind: 'preventDamage', toYou: true, andThen: { do: 'mill', who: 'you', times: 2 } }];
   if (
     lower ===
     'if a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards'
@@ -5050,6 +5049,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const additionalCountersOnEntry: { affects: Selector; counter: string; count: Value }[] = [];
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
+  let entersWithCounterOfChoice: CardDefinition['entersWithCounterOfChoice'];
+  let entersUnlessDiscard: CardDefinition['entersUnlessDiscard'];
   let cantBlock = false;
   const graveyardStatics: StaticEffect[] = [];
   let entersTapped = false;
@@ -6493,6 +6494,43 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
+      // "~ enters with a +1/+1 counter on it if you control …" (Ascendant Packleader, revolt on
+      // Narnam Renegade): the condition is read as it enters.
+      const onlyIf = lower.match(
+        /^~ enters with (\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on it if (.+)$/,
+      );
+      if (onlyIf !== null && entersWithCounters[onlyIf[2] as string] === undefined) {
+        const count = parseCountPhrase(onlyIf[1] as string);
+        const condition = parseConditionClause(onlyIf[3] as string, card);
+        if (count !== null && condition !== null) {
+          entersWithCounters[onlyIf[2] as string] = { kind: 'ifCondition', condition, of: count };
+          continue;
+        }
+      }
+      // "~ enters with your choice of a trample counter or a menace counter on it".
+      const either = lower.match(
+        /^~ enters with your choice of an? (.+) counter or an? (.+) counter on it$/,
+      );
+      if (either !== null && entersWithCounterOfChoice === undefined) {
+        const kinds = [either[1] as string, either[2] as string];
+        if (kinds.every((kind) => Object.hasOwn(KEYWORD_COUNTERS, kind))) {
+          entersWithCounterOfChoice = kinds;
+          continue;
+        }
+      }
+      // "If this land would enter, sacrifice two untapped lands instead. If you do, put this land
+      // onto the battlefield. If you don't, put it into its owner's graveyard." (Lotus Vale).
+      const pays = lower.match(
+        /^if (?:~|this land) would enter, sacrifice (\w+) (.+) instead\. if you do, put (?:~|this land) onto the battlefield\. if you don't, put it into its owner's graveyard$/,
+      );
+      if (pays !== null && entersUnlessDiscard === undefined) {
+        const count = parseAmount(pays[1] as string);
+        const filter = parseSubject(`${(pays[2] as string).replace(/s$/, '')}s`, card);
+        if (count !== null && count > 0 && filter !== null) {
+          entersUnlessDiscard = { filter, sacrifice: count };
+          continue;
+        }
+      }
       const dynamic = lower.match(
         /^~ enters (?:the battlefield )?with (?:a number of )?([+-][0-9]+[/][+-][0-9]+) counters? on it equal to (.+)$/,
       );
@@ -7680,6 +7718,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       entersTapped,
       ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
       ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
+      ...(entersWithCounterOfChoice === undefined ? {} : { entersWithCounterOfChoice }),
+      ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
       ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
       ...(pathwayLand !== null
         ? { entersChoosingOption: pathwayLand.entersChoosingOption }

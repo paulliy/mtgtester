@@ -631,7 +631,10 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       // subject grammar reads, judged on current characteristics as the condition is checked.
       const selector =
         parseSubject(noun, card) ??
-        (/ with(?:out)? [a-z ]+$/.test(noun) ? parseMassSubject(noun, card) : null);
+        (/ with(?:out)? (?:[a-z ]+|mana value \d+ or (?:greater|less))$/.test(noun)
+          ? (parseMassSubject(noun, card) ??
+            parseMassSubject(noun.replace(/ with/, 's with'), card))
+          : null);
       if (n !== null && selector !== null) return countPermanents(selector, 'you', '>=', n);
     }
   }

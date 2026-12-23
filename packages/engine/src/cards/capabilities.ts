@@ -719,7 +719,8 @@ const shapes = {
     activatedAbilities: { array: { node: 'ActivatedAbility' } },
     entersTapped: leaf,
     entersTappedUnless: { node: 'Condition' },
-    entersUnlessDiscard: { object: { filter: { node: 'Selector' } } },
+    entersUnlessDiscard: { object: { filter: { node: 'Selector' }, sacrifice: leaf } },
+    entersWithCounterOfChoice: { array: leaf },
     shuffleIntoLibraryInsteadOfGraveyard: leaf,
     handManaAbility: { object: { units: { array: { array: leaf } } } },
     entersChoosingOption: {
@@ -857,6 +858,7 @@ const shapes = {
   Value: {
     kind: leaf,
     n: leaf,
+    condition: { node: 'Condition' },
     of: { node: 'Value' },
     selector: { node: 'Selector' },
     scope: leaf,
@@ -1803,6 +1805,7 @@ const families = {
       timesAttackedThisTurn: true,
       othersSharingCreatureType: true,
       colorsOfAffected: true,
+      ifCondition: true,
       cardsDrawnThisTurn: true,
       toughnessOfSource: true,
       powerOfTarget: true,

@@ -237,6 +237,7 @@ const valueShapes = {
   timesAttackedThisTurn: {},
   othersSharingCreatureType: { scope: oneOf('you', 'all') },
   colorsOfAffected: {},
+  ifCondition: { condition: condition, of: numberValue },
   cardsDrawnThisTurn: {},
   toughnessOfSource: {},
   powerOfTarget: { target: reference },

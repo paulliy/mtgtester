@@ -155,8 +155,13 @@ export interface CardDefinition {
    * artifact onto the battlefield. If you don't, put it into its owner's graveyard." (Mox Diamond):
    * a replacement (CR 614.1c) whenever it would enter from another zone. Its controller may
    * discard a card matching `filter` from their hand; declining sends it to its owner's graveyard.
+   *
+   * With `sacrifice`, the payment is that many permanents matching `filter` they control instead:
+   * "If this land would enter, sacrifice two untapped lands instead." (Lotus Vale, Scorched Ruins).
    */
-  entersUnlessDiscard?: { filter: Selector };
+  entersUnlessDiscard?: { filter: Selector; sacrifice?: number };
+  /** "Enters with your choice of a trample counter or a menace counter on it": the kinds offered. */
+  entersWithCounterOfChoice?: string[];
   /**
    * "If this would be put into a graveyard from anywhere, reveal it and shuffle it into its
    * owner's library instead." (Darksteel Colossus, Nexus of Fate): a replacement (CR 614.1a) that

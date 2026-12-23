@@ -12,6 +12,7 @@ import type { ScopeField } from '../cards/scope-contracts';
  * layer engine keeps its own narrower evaluator. See the comment in `cards/value.ts`.
  */
 
+import { evaluateCondition } from '../cards/condition';
 import type { Value, ValueScope } from '../cards/value';
 import {
   assertNumericReference,
@@ -101,6 +102,14 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return Math.max(0, evaluateValueIn(ctx, value.of, scope) - value.n);
     case 'negate':
       return -evaluateValueIn(ctx, value.of, scope);
+    case 'ifCondition':
+      return evaluateCondition(ctx, value.condition, {
+        cardId: scope.sourceCardId ?? '',
+        controllerId: scope.controllerId,
+        ...(scope.sourceObjectId === undefined ? {} : { objectId: scope.sourceObjectId }),
+      })
+        ? evaluateValueIn(ctx, value.of, scope)
+        : 0;
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
     case 'cardTypesInAllGraveyards':

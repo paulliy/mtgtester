@@ -21,6 +21,7 @@ import { counterCount } from '../state/counters';
 import { assertNever } from '../utils/assert-never';
 import type { Color, ObjectId, PlayerId } from '@mtg/shared';
 import type { GameContext } from '../state/types';
+import type { Condition } from './condition';
 import type { Selector, SelectorCandidate } from './selector';
 import { gameStateRead } from './selector';
 import type { ObjectFacts, SourceCastState } from './source-identity';
@@ -220,6 +221,11 @@ export type Value =
   | { kind: 'negate'; of: Value }
   /** `of` multiplied — Thrakkus's "double the power of each Dragon". */
   | { kind: 'times'; of: Value; n: number }
+  /**
+   * `of` while the condition holds, else 0: "enters with a +1/+1 counter on it if you control a
+   * permanent with mana value 4 or greater" (Ascendant Packleader), read as it enters.
+   */
+  | { kind: 'ifCondition'; condition: Condition; of: Value }
   /** "the number of Dragons you control" / "the number of lands you control". */
   | { kind: 'countPermanents'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
   /**
@@ -485,6 +491,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
     case 'cardsDrawnThisTurn':
+    case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
@@ -656,6 +663,7 @@ export function needsScope(value: Value): boolean {
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
     case 'cardsDrawnThisTurn':
+    case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
@@ -891,6 +899,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
         (color) => count({ kind: 'color', value: color }, 'you') > 0,
       ).length;
     }
+    case 'ifCondition':
     case 'countTappedPermanents':
     case 'countPermanentsControlledByTarget':
     case 'colorsAmongPermanentsAndSpellsCastThisTurn':
