@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Chandra's Spitfire",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chandras-spitfire-noncombat-damage",
+      "title": "Chandra's Spitfire: noncombat damage to an opponent",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Shock on P2."],
+      "expectedOutcome": "P2 takes 2 damage and Chandra's Spitfire becomes 4/3 until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Chandra's Spitfire", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Chandra's Spitfire",
+            "power": 4,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

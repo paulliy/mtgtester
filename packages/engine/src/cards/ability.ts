@@ -313,6 +313,11 @@ export interface ManaRestriction {
   filter?: Selector;
   /** "…that shares a creature type with your commander" (Path of Ancestry). */
   sharesCreatureTypeWithCommander?: boolean;
+  /**
+   * "This mana can't be spent to cast a nonartifact spell" (Powerstone, CR 111.10h): `filter` is
+   * about spells alone, and any other payment (an ability, a ward tax) may use the mana.
+   */
+  limitsSpellsOnly?: true;
   /** Printed text, for prompts and the event log. */
   description: string;
 }
@@ -425,7 +430,7 @@ export interface ManaEntry {
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
-  persistent?: boolean;
+  persistent?: boolean | 'combat';
   /**
    * Stands for a creature tapped for convoke, not real mana (CR 702.51b): it pays the spell's
    * cost like mana but is never counted as mana spent.
@@ -674,7 +679,12 @@ export type AttackRequirementSpec =
  * stays a bare enum here (IR carries no object ids); the runtime resolves it to the source's
  * exact ObjectId when the effect resolves (CR 611.2b).
  */
-export type GainControlIRDuration = 'permanent' | 'untilEndOfTurn' | 'whileSourceOnBattlefield';
+export type GainControlIRDuration =
+  | 'permanent'
+  | 'untilEndOfTurn'
+  | 'whileSourceOnBattlefield'
+  /** "for as long as you control ~" (Dragonlord Silumgar): also over once its control changes. */
+  | 'whileYouControlSource';
 
 /**
  * What a "targeted" primitive acts on.
@@ -834,7 +844,39 @@ export type Effect =
    * isn't one. The token is created before the counters, so state-based actions never see it
    * as 0/0.
    */
-  | { op: 'amass'; subtype: string; count: Value }
+  | {
+      op: 'amass';
+      subtype: string;
+      count: Value;
+      /** "When you do, …": a reflexive trigger (CR 603.12) whose trigger object is that Army. */
+      then?: Ability;
+      /** Later instructions of the same ability about "the amassed Army", their trigger object. */
+      thenWithArmy?: Effect[];
+    }
+  /**
+   * Earthbend N (CR 701.66a): the target land you control becomes a 0/0 land creature with haste
+   * in addition to its other types and gets N +1/+1 counters. When that land dies or is put into
+   * exile, it returns to the battlefield tapped under your control.
+   */
+  | { op: 'earthbend'; target: EffectRef; count: Value }
+  /** Earthbend's delayed return of the exact land that left, from the zone it went to. */
+  | { op: 'returnEarthbentLand' }
+  /**
+   * Airbend (CR 701.65a): exile the permanent. For as long as the card remains exiled, its owner
+   * may cast it by paying {2} rather than its mana cost. `targetSlot`: "up to one target …".
+   */
+  | { op: 'airbend'; target?: EffectRef; targetSlot?: number }
+  /**
+   * Exchange control of two permanents (CR 701.12b): all or nothing, so nothing happens unless
+   * both are still there under different controllers. It lasts indefinitely.
+   */
+  | { op: 'exchangeControl'; first: EffectRef; second: EffectRef }
+  /**
+   * Cumulative upkeep with a cost other than mana (CR 702.24a): put an age counter on the source,
+   * then its controller may pay the cost once for each age counter, all or nothing, or sacrifices
+   * it.
+   */
+  | { op: 'cumulativeUpkeep'; pay: CumulativeUpkeepCost }
   /**
    * "Choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the
    * card on top of your library." (Sylvan Library): the controller chooses `count` cards in hand
@@ -1250,7 +1292,12 @@ export type Effect =
    * "Goad each creature that player controls" (Marisi, Breaker of the Coil): every creature the
    * selector matches as the effect resolves is goaded by this effect's controller (CR 701.15).
    */
-  | { op: 'goadEach'; selector: Selector }
+  | {
+      op: 'goadEach';
+      selector: Selector;
+      /** "each creature target player controls" (Geode Rager): only that player's. */
+      controlledBy?: number;
+    }
   | { op: 'createTreasureForDeaths' }
   | { op: 'preventCombatDamageAll' }
   /**
@@ -1584,12 +1631,14 @@ export type Effect =
   /**
    * "Return all <filter> cards from your graveyard to the battlefield". `scope: 'all'` reads every
    * player's graveyard and still puts the cards onto the battlefield under the source's controller
-   * (Rise of the Dark Realms); "under their owners' control" is not this op.
+   * (Rise of the Dark Realms) unless `under` says otherwise.
    */
   | {
       op: 'graveyardToBattlefieldEach';
       filter: Selector;
       scope?: 'you' | 'all';
+      /** "… under their owners' control" (Open the Vaults); the source's controller otherwise. */
+      under?: 'owner';
       /** "… to the battlefield tapped" (Splendid Reclamation). */
       tapped?: true;
       /** "… with mana value X [or less]" (Immortal Servitude, Ascend from Avernus). */
@@ -1647,6 +1696,14 @@ export type Effect =
    * longer controls (CR 701.21a). Engine-built only.
    */
   | { op: 'removeCreatedObjects'; objectIds: string[]; how: 'sacrifice' | 'exile' }
+  /**
+   * "[Exile any number of target creatures you control.] Return those cards to the battlefield under
+   * their owner's control at the beginning of the next end step" (Eerie Interlude, Ghostway): one
+   * delayed trigger (CR 603.7) for every card the previous effect of this resolution exiled.
+   */
+  | { op: 'returnExiledThisWayAtNextEndStep'; tapped?: true }
+  /** Its delayed half: those same cards still in exile return together. Engine-built only. */
+  | { op: 'returnExiledCards'; objectIds: string[]; tapped?: true }
   /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.
@@ -1770,7 +1827,15 @@ export type Effect =
   | { op: 'cascade' }
   /** Rebound's optional next-upkeep cast from exile. */
   | { op: 'reboundCastFromExile' }
-  | { op: 'eachOpponentLosesLife'; amount: Value | number; emptyHandOnly?: true }
+  | {
+      op: 'eachOpponentLosesLife';
+      amount: Value | number;
+      emptyHandOnly?: true;
+      /** "each opponent who has three or more poison counters" (Phyrexian Atlas). */
+      minPoison?: number;
+    }
+  /** "Each opponent loses life equal to the life they lost this turn" (Wound Reflection). */
+  | { op: 'eachOpponentLosesLifeLostThisTurn' }
   /**
    * "You gain life equal to the life lost this way" (Gray Merchant of Asphodel, Exsanguinate).
    * Reads back the life ACTUALLY lost by earlier life-loss effects of the SAME resolution —
@@ -1779,7 +1844,13 @@ export type Effect =
    */
   | { op: 'gainLifeEqualToLifeLostThisWay' }
   /** Damage from the source (or the `source` object, "target creature deals …") to each opponent. */
-  | { op: 'eachOpponentDamage'; amount: number | Value; source?: EffectRef }
+  | {
+      op: 'eachOpponentDamage';
+      amount: number | Value;
+      source?: EffectRef;
+      /** "each OTHER opponent" (Hydra Omnivore): not the player the trigger's event names. */
+      exceptEventPlayer?: true;
+    }
   /** "This land deals 1 damage to you" — damage from the source to its own controller. */
   | { op: 'damageController'; amount: number }
   /** "It deals 5 damage to each creature without flying" — the untargeted mass form. */
@@ -1914,7 +1985,8 @@ export type Effect =
   | { op: 'scry'; count: Value | number }
   | { op: 'surveil'; count: number }
   /** Choose any number of eligible players and permanents, then add one of each counter they have. */
-  | { op: 'proliferate' }
+  /** `times`: "Proliferate twice" / "Proliferate X times": that many keyword actions in a row. */
+  | { op: 'proliferate'; times?: Value }
   /**
    * Ward's payoff (CR 702.21b): counter the spell or ability that triggered this, unless its
    * controller pays. Not `counter`, which targets — this acts on the object below it on the
@@ -2531,8 +2603,11 @@ export type Effect =
       fixedSymbols?: (Color | 'C')[];
       /** "Spend this mana only to cast spells" — rides on the mana produced (CR 106.6). */
       restriction?: ManaRestriction;
-      /** "Until end of turn, you don't lose this mana as steps and phases end." */
-      persistent?: boolean;
+      /**
+       * "Until end of turn, you don't lose this mana as steps and phases end." `'combat'`: only
+       * until end of combat (firebending, CR 702.189a).
+       */
+      persistent?: boolean | 'combat';
       /** "that player adds {G}{G}" (Eladamri's Vineyard): the trigger's event player gets it. */
       player?: 'eventPlayer';
     }
@@ -3199,6 +3274,17 @@ export type Effect =
  * Pest has a dies trigger and Old Gnawbone's Treasure has a mana ability. Modeling those as
  * properties of the *creating* card instead would put the trigger on the wrong object.
  */
+/** What cumulative upkeep asks for each age counter, when it is not mana. */
+export type CumulativeUpkeepCost =
+  /** "Add {R}" (Braid of Fire). */
+  | 'addRed'
+  /** "Sacrifice a creature" (Phyrexian Soulgorger). */
+  | 'sacrificeCreature'
+  /** "An opponent gains 1 life" (Wall of Shards). */
+  | 'opponentGainsLife'
+  /** "Put a +1/+1 counter on a creature an opponent controls" (Sheltering Ancient). */
+  | 'counterOnOpposingCreature';
+
 export interface TokenSpec {
   name: string;
   typeLine: string;
@@ -3372,10 +3458,12 @@ export type TriggerHead =
        * `anySpellOrAbility` (Horobi: "a spell or ability"), `yourSpellOrAbility` ("a spell or
        * ability you control"), `yourSpell` (Stormchaser Drake: "a spell you control") and
        * `opponentSpell` (Reality Smasher: "a spell an opponent controls") name the targeting
-       * object's kind and controller directly.
+       * object's kind and controller directly. `instantOrSorcerySpell` (Wild Defiance) is any
+       * player's spell of either type.
        */
       targetedBy?:
         | 'anySpell'
+        | 'instantOrSorcerySpell'
         | 'yoursFirstTimeEachTurn'
         | 'anySpellOrAbility'
         | 'yourSpellOrAbility'
@@ -3406,7 +3494,7 @@ export type TriggerHead =
        * (Psychomancer), "dies or is put into exile from the battlefield" (God-Eternal Rhonas): the
        * zones a `leavesBattlefield` event must have gone to.
        */
-      leavesTo?: ('graveyard' | 'exile')[];
+      leavesTo?: ('graveyard' | 'exile' | 'hand' | 'library' | 'command')[];
       /**
        * "Whenever ~ attacks, destroy target artifact or enchantment **defending player** controls"
        * (Kogla) — for an `attacks` trigger, `eventPlayer` is the player the creature is attacking
@@ -3522,9 +3610,23 @@ export type TriggerHead =
    * triggered ability on the stack that targets an opponent, anything an opponent controls, or a
    * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
    */
-  | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
+  | { when: 'commitsCrime'; player: 'you' | 'opponent'; oncePerTurn?: true }
   /** "Whenever an opponent plays a land" (Burgeoning): the special action, not an entry (CR 305.4). */
-  | { when: 'playsLand'; player: 'you' | 'each' | 'opponent' }
+  | {
+      when: 'playsLand';
+      player: 'you' | 'each' | 'opponent';
+      /** "plays a legendary land" (Shanid), "plays another land" (City of Traitors). */
+      filter?: Selector;
+      /** "plays a land from exile" (Pia Nalaar, Consul of Revival). */
+      playedFrom?: 'exile';
+    }
+  /**
+   * "Whenever you expend N" (CR 700.14): you spend your Nth total mana this turn, on anything.
+   * One payment can reach several thresholds; each is reached once a turn.
+   */
+  | { when: 'expends'; player: 'you'; threshold: number }
+  /** "Whenever you roll one or more dice" (CR 706): once per instruction to roll. */
+  | { when: 'rollsDice'; player: 'you' }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**
@@ -3545,6 +3647,15 @@ export type TriggerHead =
   | { when: 'foretells'; player: 'you' }
   /** "Whenever you scry" / "Whenever you surveil" (CR 701.22, 701.25): one event per keyword action. */
   | { when: 'scries'; player: 'you' }
+  /**
+   * "Whenever an opponent searches their library" (Archivist of Oghma, CR 701.23): once per
+   * search, whether or not a card is found. Someone else searching that library is not this event.
+   */
+  | { when: 'searchesLibrary'; player: 'you' | 'each' | 'opponent' }
+  /** "Whenever a spell or ability you control counters a spell" (Baral): once per spell countered. */
+  | { when: 'countersSpell'; player: 'you' }
+  /** "Whenever you proliferate" (CR 701.34): once per action, even with nothing chosen. */
+  | { when: 'proliferates'; player: 'you' }
   | { when: 'surveils'; player: 'you' }
   /**
    * "Whenever you activate an ability that isn't a mana ability" (Verrak, Rowan Kenrith's emblem):
@@ -3552,7 +3663,13 @@ export type TriggerHead =
    * never get here. `lifePaid`: "if life was paid to activate it", a fact of that activation, so
    * the CR 603.4 resolution recheck cannot change it. The amount is the `lifePaid` value.
    */
-  | { when: 'activatesAbility'; player: 'you'; lifePaid?: true }
+  | {
+      when: 'activatesAbility';
+      player: 'you' | 'opponent';
+      lifePaid?: true;
+      /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
+      sourceFilter?: Selector;
+    }
   /**
    * "Whenever damage that would be dealt to you is prevented" (Selfless Squire): queued once per
    * prevention applied to one damage event to the player, carrying the amount it prevented
@@ -3573,6 +3690,8 @@ export type TriggerHead =
       sourceController?: 'opponent' | 'you';
       /** "deals noncombat damage" (CR 120.2b): combat damage does not trigger it. */
       noncombat?: true;
+      /** "deals 5 or more damage" (Dragonborn Champion): what that source dealt in this event. */
+      minAmount?: number;
     }
   /**
    * "Whenever a player attacks ..." (Firemane Commando, Breena, Mangara, Ever-Watching Threshold,

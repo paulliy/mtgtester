@@ -280,6 +280,24 @@ export type Value =
   | { kind: 'greatestToughnessAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
   /** "the greatest power among creatures you control". */
   | { kind: 'greatestPowerAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
+  /**
+   * "three or more creatures with different powers" (coven, Redemption Choir) / "seven or more
+   * lands with different names" (Field of the Dead): how many distinct powers or names the group
+   * has. An object with no name shares none (CR 201.2b), so it adds nothing to the count of names.
+   */
+  | {
+      kind: 'differentAmong';
+      by: 'power' | 'name';
+      selector: Selector;
+      scope: 'you' | 'opponents' | 'all';
+    }
+  /** "for each poison counter your opponents have" (Phyrexian Swarmlord). */
+  | { kind: 'poisonCountersOfOpponents' }
+  /**
+   * "the number of your opponents with four or more cards in hand" (Wolfcaller's Howl); without
+   * `n`, "each opponent who has more cards in hand than you" (Wojek Investigator).
+   */
+  | { kind: 'opponentsWithCardsInHand'; n?: number }
   /** Greatest mana value among permanents matching a selector. */
   | { kind: 'greatestManaValueAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
   /**
@@ -382,7 +400,12 @@ export type Value =
   | { kind: 'cardsInTargetHand'; target: EffectRef }
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
   | { kind: 'attackingCreatures' }
-  | { kind: 'spellsCastThisTurn' }
+  /**
+   * Spells the controller cast this turn, or the event's player ("each spell they've cast this
+   * turn", Rug of Smothering), optionally only those `filter` matches ("noncreature spells",
+   * Magebane Lizard), as they were cast. The spell that fired the trigger is one of them.
+   */
+  | { kind: 'spellsCastThisTurn'; player?: 'eventPlayer'; filter?: Selector }
   /**
    * "the number of creatures in your party" (CR 700.8): the most creatures you control that can
    * fill distinct Cleric, Rogue, Warrior and Wizard slots, one creature to a slot (0 to 4).
@@ -440,6 +463,9 @@ export function isDynamicValue(value: Value): boolean {
     case 'countOpponents':
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
+    case 'differentAmong':
+    case 'poisonCountersOfOpponents':
+    case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':
@@ -602,6 +628,9 @@ export function needsScope(value: Value): boolean {
     case 'countOpponents':
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
+    case 'differentAmong':
+    case 'poisonCountersOfOpponents':
+    case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':
@@ -850,6 +879,9 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'countOpponents':
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
+    case 'differentAmong':
+    case 'poisonCountersOfOpponents':
+    case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':

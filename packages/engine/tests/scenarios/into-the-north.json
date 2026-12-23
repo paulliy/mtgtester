@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Into the North",
+  "supportCards": [
+    {
+      "name": "Scenario Glacier",
+      "typeLine": "Snow Land",
+      "oracleText": "{T}: Add {G}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "into-the-north-snow-land",
+      "title": "Into the North: find a snow land",
+      "clauses": [1],
+      "instructions": ["Cast Into the North and choose Scenario Glacier."],
+      "expectedOutcome": "Only the snow land can be found. It enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Into the North"],
+          "battlefield": ["Forest", "Forest"],
+          "libraryTop": ["Island", "Scenario Glacier"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Into the North/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Glacier/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Glacier"],
+            "lacks": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Glacier",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

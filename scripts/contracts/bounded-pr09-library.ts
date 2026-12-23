@@ -281,6 +281,7 @@ export function boundedPr09Library(id: Pr09LibraryCompositionId): CardDefinition
     definition.triggers = [
       triggered(onBeginCombat(), {
         condition: { kind: 'castSpellThisTurn', category: 'noncreature', cmp: '>=', n: 1 },
+        optional: false,
         effects: [{ op: 'discover', count: constant(6) }],
       }),
     ];
@@ -315,7 +316,10 @@ export function boundedPr09Library(id: Pr09LibraryCompositionId): CardDefinition
     definition.toughness = 6;
     definition.keywords = ['trample'];
     definition.triggers = [
-      triggered(onEtb(), { effects: [{ op: 'discover', count: constant(5) }] }),
+      triggered(onEtb(), {
+        optional: false,
+        effects: [{ op: 'discover', count: constant(5) }],
+      }),
     ];
     definition.activatedAbilities = [
       activated({

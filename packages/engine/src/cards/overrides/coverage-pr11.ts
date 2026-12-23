@@ -26,7 +26,7 @@ import {
 } from '../templates';
 import type { Ability } from '../ability';
 import { constant } from '../value';
-import { KNIGHT_2_2_WHITE_VIGILANCE, SKELETON_4_1_BLACK_MENACE } from '../tokens';
+import { SKELETON_4_1_BLACK_MENACE } from '../tokens';
 import { defineCard, extendCard, replaceCard } from './index';
 
 export function registerCoveragePr11Overrides(): void {
@@ -55,32 +55,6 @@ export function registerCoveragePr11Overrides(): void {
       ],
     },
     'PR11 removes and denies hexproof and shroud instead of granting menace.',
-  );
-
-  // PR11: protection from multicolored is read by the keyword line; the dies trigger reads the
-  // dying creature's last known counters (CR 603.10a).
-  extendCard(
-    '57d0c688-6206-4c83-9fcb-27fd29e2a9ed',
-    "Basri's Lieutenant",
-    [
-      'unrecognized rules text: "Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance."',
-    ],
-    {
-      triggers: [
-        triggered(
-          {
-            when: 'dies',
-            subject: { kind: 'permanent', selector: allOf(ofType('Creature'), YOURS) },
-          },
-          {
-            condition: { kind: 'triggerObjectMatches', selector: hasCounter('+1/+1') },
-            effects: [{ op: 'createToken', spec: KNIGHT_2_2_WHITE_VIGILANCE, count: constant(1) }],
-            description:
-              'When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance',
-          },
-        ),
-      ],
-    },
   );
 
   // PR11: a static of Shanna herself; spells may still target her.

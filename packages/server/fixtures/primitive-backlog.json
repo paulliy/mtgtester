@@ -46,50 +46,6 @@
     },
     {
       "rank": 2,
-      "feature": "Trigger events and filters that do not exist yet",
-      "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 192961,
-      "slotShare": 0.00022952,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "City of Traitors",
-          "rank": 1124,
-          "decks": 140127,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No trigger fires when you play a land; the land triggers fire when a land enters the battlefield, which is not the same event."
-        },
-        {
-          "name": "Font of Agonies",
-          "rank": 5546,
-          "decks": 28154,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no trigger for a player paying life, so 'whenever you pay life' cannot be expressed, and the amount paid cannot be carried into the counter placement."
-        },
-        {
-          "name": "Three Tree Scribe",
-          "rank": 8552,
-          "decks": 15634,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema's leavesBattlefield trigger can only be narrowed to graveyard or exile destinations (leavesTo), so it cannot express 'leaves the battlefield without dying' (any destination other than the graveyard)."
-        },
-        {
-          "name": "Toxin Sliver",
-          "rank": 11817,
-          "decks": 9046,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No trigger fires when a Sliver deals combat damage to a creature; the only combat-damage trigger covers damage to a player."
-        }
-      ]
-    },
-    {
-      "rank": 3,
       "feature": "Another player's optional choice on resolution",
       "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
       "cards": 4,
@@ -133,7 +89,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 3,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -178,68 +134,7 @@
       ]
     },
     {
-      "rank": 5,
-      "feature": "Conditions on the triggering object or event player",
-      "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
-      "cards": 6,
-      "weightedCards": 5.5,
-      "weightedDecks": 140600,
-      "slotShare": 0.00016723,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Transpose",
-          "rank": 2560,
-          "decks": 64578,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No Condition can test whether the spell was cast from the hand (only sourceWasCast exists), and a rebound cast from exile would wrongly create the Wizard token if the condition were approximated."
-        },
-        {
-          "name": "Price of Glory",
-          "rank": 5699,
-          "decks": 27133,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The intervening 'if it's not that player's turn' is checked against this enchantment's controller, not the player who tapped the land, and no condition names the tapping player's turn."
-        },
-        {
-          "name": "Symmetry Matrix",
-          "rank": 7562,
-          "decks": 18808,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition compares a triggering creature's power to its toughness."
-        },
-        {
-          "name": "Septic Rats",
-          "rank": 10080,
-          "decks": 12091,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no condition that tests whether the defending player is poisoned, so the attack trigger's intervening-if cannot be stated."
-        },
-        {
-          "name": "Roiling Canopy",
-          "rank": 10116,
-          "decks": 12010,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The intervening-if counts Forests 'other than' the entering Forest (the trigger object), and no condition or selector can exclude the trigger object from a permanent count."
-        },
-        {
-          "name": "Breaching Leviathan",
-          "rank": 10143,
-          "decks": 11959,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition tests that the creature was cast from your hand, and no effect makes the tapped creatures skip their controllers' next untap steps."
-        }
-      ]
-    },
-    {
-      "rank": 6,
+      "rank": 4,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 2,
@@ -267,7 +162,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 5,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 5,
@@ -319,7 +214,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 6,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 5,
@@ -371,7 +266,60 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 7,
+      "feature": "Conditions on the triggering object or event player",
+      "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
+      "cards": 5,
+      "weightedCards": 4.5,
+      "weightedDecks": 121792,
+      "slotShare": 0.00014486,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Transpose",
+          "rank": 2560,
+          "decks": 64578,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "No Condition can test whether the spell was cast from the hand (only sourceWasCast exists), and a rebound cast from exile would wrongly create the Wizard token if the condition were approximated."
+        },
+        {
+          "name": "Price of Glory",
+          "rank": 5699,
+          "decks": 27133,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The intervening 'if it's not that player's turn' is checked against this enchantment's controller, not the player who tapped the land, and no condition names the tapping player's turn."
+        },
+        {
+          "name": "Septic Rats",
+          "rank": 10080,
+          "decks": 12091,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no condition that tests whether the defending player is poisoned, so the attack trigger's intervening-if cannot be stated."
+        },
+        {
+          "name": "Roiling Canopy",
+          "rank": 10116,
+          "decks": 12010,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The intervening-if counts Forests 'other than' the entering Forest (the trigger object), and no condition or selector can exclude the trigger object from a permanent count."
+        },
+        {
+          "name": "Breaching Leviathan",
+          "rank": 10143,
+          "decks": 11959,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition tests that the creature was cast from your hand, and no effect makes the tapped creatures skip their controllers' next untap steps."
+        }
+      ]
+    },
+    {
+      "rank": 8,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 3,
@@ -407,7 +355,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Global alternative cost for spells",
       "description": "Add a static alternative cost for all/some spells (pay WUBRG, pay {0} once per turn for colorless from hand).",
       "cards": 2,
@@ -435,7 +383,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 2,
@@ -463,7 +411,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 5,
@@ -515,7 +463,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -543,7 +491,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -571,43 +519,7 @@
       ]
     },
     {
-      "rank": 15,
-      "feature": "Cross-player hand and graveyard comparison values",
-      "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 88882,
-      "slotShare": 0.00010572,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Sandstone Oracle",
-          "rank": 4014,
-          "decks": 40792,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "There is no Value for the difference between the chosen opponent's hand size and the controller's hand size, and no per-chosen-player hand count with a non-negative clamp."
-        },
-        {
-          "name": "Wojek Investigator",
-          "rank": 4532,
-          "decks": 35319,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value counting opponents with more cards in hand than you, so one Clue per such opponent cannot be stated."
-        },
-        {
-          "name": "Wolfcaller's Howl",
-          "rank": 9744,
-          "decks": 12771,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No Value counts opponents by their hand size, so 'the number of your opponents with four or more cards in hand' cannot be expressed exactly."
-        }
-      ]
-    },
-    {
-      "rank": 16,
+      "rank": 14,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -635,7 +547,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -663,7 +575,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -699,7 +611,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -735,7 +647,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 18,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -779,7 +691,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 19,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -823,7 +735,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 20,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -868,7 +780,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 21,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -913,7 +825,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 22,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -941,7 +853,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 23,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -961,7 +873,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 24,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -989,7 +901,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 25,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -1017,7 +929,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 26,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -1053,7 +965,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 27,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1089,7 +1001,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 28,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1117,7 +1029,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 29,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -1154,7 +1066,27 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 30,
+      "feature": "Cross-player hand and graveyard comparison values",
+      "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 40792,
+      "slotShare": 0.00004852,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Sandstone Oracle",
+          "rank": 4014,
+          "decks": 40792,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "There is no Value for the difference between the chosen opponent's hand size and the controller's hand size, and no per-chosen-player hand count with a non-negative clamp."
+        }
+      ]
+    },
+    {
+      "rank": 31,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -1174,7 +1106,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 1,
@@ -1190,6 +1122,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The 'no maximum hand size until your next turn' duration cannot be expressed, since noMaximumHandSize is a permanent ruleStatic with no duration."
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "feature": "Trigger events and filters that do not exist yet",
+      "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 37200,
+      "slotShare": 0.00004425,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Font of Agonies",
+          "rank": 5546,
+          "decks": 28154,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no trigger for a player paying life, so 'whenever you pay life' cannot be expressed, and the amount paid cannot be carried into the counter placement."
+        },
+        {
+          "name": "Toxin Sliver",
+          "rank": 11817,
+          "decks": 9046,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No trigger fires when a Sliver deals combat damage to a creature; the only combat-damage trigger covers damage to a player."
         }
       ]
     },
@@ -1223,34 +1183,6 @@
     },
     {
       "rank": 35,
-      "feature": "Count of objects affected by the previous effect",
-      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 32816,
-      "slotShare": 0.00003903,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Voracious Fell Beast",
-          "rank": 6730,
-          "decks": 22163,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
-        },
-        {
-          "name": "Surrounded by Orcs",
-          "rank": 10847,
-          "decks": 10653,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no reference to the amassed Army's power (amass returns no object reference), and the targeted mill op takes only a fixed number, so 'mills X cards where X is the Army's power' cannot be said."
-        }
-      ]
-    },
-    {
-      "rank": 36,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1278,7 +1210,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1314,35 +1246,27 @@
       ]
     },
     {
-      "rank": 38,
-      "feature": "Count of distinct names/powers",
-      "description": "Add Values counting differently named lands and different powers among creatures.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 20512,
-      "slotShare": 0.0000244,
-      "xmageKnown": 2,
+      "rank": 37,
+      "feature": "Count of objects affected by the previous effect",
+      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 22163,
+      "slotShare": 0.00002636,
+      "xmageKnown": 0,
       "members": [
         {
-          "name": "Survey Mechan",
-          "rank": 10348,
-          "decks": 11527,
-          "xmageBucket": "xmage-known-classes",
+          "name": "Voracious Fell Beast",
+          "rank": 6730,
+          "decks": 22163,
+          "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No value counts differently named lands, so the {X} activation cost reduction cannot be stated."
-        },
-        {
-          "name": "Stalwart Pathlighter",
-          "rank": 11856,
-          "decks": 8985,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No Value or Condition counts the number of different powers among creatures you control."
+          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
         }
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1362,7 +1286,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1382,7 +1306,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1402,7 +1326,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1426,6 +1350,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "feature": "Count of distinct names/powers",
+      "description": "Add Values counting differently named lands and different powers among creatures.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 11527,
+      "slotShare": 0.00001371,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Survey Mechan",
+          "rank": 10348,
+          "decks": 11527,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No value counts differently named lands, so the {X} activation cost reduction cannot be stated."
         }
       ]
     },
@@ -1592,14 +1536,6 @@
       "reason": "The schema can put searched cards on top of the library but cannot shuffle the library before placing them, so it cannot say shuffle then put the found cards on top in any order."
     },
     {
-      "name": "Wall of Shards",
-      "rank": 8557,
-      "decks": 15617,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no cumulative upkeep whose per-counter cost is an opponent gaining life."
-    },
-    {
       "name": "Bill the Pony",
       "rank": 9001,
       "decks": 14458,
@@ -1752,6 +1688,10 @@
     },
     {
       "name": "Chart a Course",
+      "by": "modeled"
+    },
+    {
+      "name": "City of Traitors",
       "by": "modeled"
     },
     {
@@ -1963,7 +1903,15 @@
       "by": "modeled"
     },
     {
+      "name": "Stalwart Pathlighter",
+      "by": "modeled"
+    },
+    {
       "name": "Super Intelligence",
+      "by": "modeled"
+    },
+    {
+      "name": "Surrounded by Orcs",
       "by": "modeled"
     },
     {
@@ -1972,6 +1920,10 @@
     },
     {
       "name": "Sylvan Awakening",
+      "by": "modeled"
+    },
+    {
+      "name": "Symmetry Matrix",
       "by": "modeled"
     },
     {
@@ -1992,6 +1944,10 @@
     },
     {
       "name": "Thor, Asgard's Avenger",
+      "by": "modeled"
+    },
+    {
+      "name": "Three Tree Scribe",
       "by": "modeled"
     },
     {
@@ -2016,6 +1972,18 @@
     },
     {
       "name": "Vexing Shusher",
+      "by": "modeled"
+    },
+    {
+      "name": "Wall of Shards",
+      "by": "modeled"
+    },
+    {
+      "name": "Wojek Investigator",
+      "by": "modeled"
+    },
+    {
+      "name": "Wolfcaller's Howl",
       "by": "modeled"
     }
   ],
